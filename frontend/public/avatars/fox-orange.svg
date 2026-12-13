@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 360" width="360" height="360">
+  <rect width="360" height="360" fill="#ffedd5" />
+  <!-- Pointy fox ears -->
+  <path d="M96 154 L86 72 L154 114 Z" fill="#fb923c" stroke="#5b3e31" stroke-width="6" stroke-linejoin="round" />
+  <path d="M104 140 L98 92 L138 118 Z" fill="#fef3c7" />
+  <path d="M264 154 L274 72 L206 114 Z" fill="#fb923c" stroke="#5b3e31" stroke-width="6" stroke-linejoin="round" />
+  <path d="M256 140 L262 92 L222 118 Z" fill="#fef3c7" />
+  <!-- Fluffy tail peeking on right -->
+  <path d="M226 286 C278 274, 304 226, 286 196 C268 176, 240 202, 232 232" fill="#fb923c" stroke="#5b3e31" stroke-width="6" stroke-linecap="round" />
+  <path d="M276 202 C284 196, 294 206, 288 220 C276 226, 268 214, 276 202 Z" fill="#fff7ed" />
+  <!-- Body -->
+  <path d="M122 236 C110 264, 114 312, 140 326 L220 326 C246 312, 250 264, 238 236 Z" fill="#fb923c" stroke="#5b3e31" stroke-width="6" stroke-linejoin="round" />
+  <ellipse cx="180" cy="276" rx="34" ry="38" fill="#fff7ed" />
+  <!-- Head -->
+  <ellipse cx="180" cy="176" rx="86" ry="70" fill="#fb923c" stroke="#5b3e31" stroke-width="6" />
+  <!-- Cream cheeks pattern -->
+  <path d="M96 184 C118 170, 150 186, 180 210 C210 186, 242 170, 264 184 C258 222, 224 244, 180 244 C136 244, 102 222, 96 184 Z" fill="#fff7ed" />
+  <ellipse cx="180" cy="176" rx="86" ry="70" fill="none" stroke="#5b3e31" stroke-width="6" />
+  <!-- Eyes -->
+  <circle cx="138" cy="166" r="12.5" fill="#4a3127" />
+  <circle cx="134" cy="161" r="4.5" fill="#ffffff" />
+  <circle cx="222" cy="166" r="12.5" fill="#4a3127" />
+  <circle cx="218" cy="161" r="4.5" fill="#ffffff" />
+  <!-- Nose -->
+  <ellipse cx="180" cy="184" rx="9" ry="6.5" fill="#4a3127" />
+  <path d="M170 194 Q175 202 180 195 Q185 202 190 194" fill="none" stroke="#5b3e31" stroke-width="4.5" stroke-linecap="round" />
+  <!-- Rosy cheeks -->
+  <ellipse cx="122" cy="192" rx="16" ry="9" fill="#fca5a5" opacity="0.82" />
+  <ellipse cx="238" cy="192" rx="16" ry="9" fill="#fca5a5" opacity="0.82" />
+</svg>

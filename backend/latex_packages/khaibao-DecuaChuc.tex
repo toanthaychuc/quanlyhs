@@ -1,0 +1,540 @@
+% ===================================================================
+% TỆP KHAI BÁO LATEX (PREAMBLE) TỔNG HỢP VÀ TỐI ƯU HÓA
+% ===================================================================
+
+% ===================================================================
+% 1. CÁC GÓI LỆNH CƠ BẢN & TOÁN HỌC (PACKAGES & MATH)
+% ===================================================================
+\usepackage{fouriernc} % Font chữ chính
+\usepackage[utf8]{vietnam} % Hỗ trợ tiếng Việt
+\usepackage{amsmath,amssymb,yhmath,mathrsfs,fontawesome} % Các gói toán học và icon
+\let\widering\relax % Xử lý xung đột font fourier với yhmath
+\usepackage{esvect} % Vẽ vector (\vv)
+\usepackage{enumerate} % Tùy chỉnh danh sách
+\usepackage{array} % Hỗ trợ bảng biểu nâng cao
+\usepackage{makecell} % Hỗ trợ định dạng ô trong bảng
+\usepackage{currfile} % Lấy thông tin file hiện hành
+\usepackage{lipsum} % Tạo văn bản mẫu
+\usepackage{qrcode} % Tạo mã QR
+\usepackage{stackengine, scalerel} % Hỗ trợ chèn các kí hiệu xếp chồng (dùng cho \dangersign)
+\usepackage[hidelinks,unicode]{hyperref} % Tạo bookmark, hyperlink (ẩn viền)
+
+% ===================================================================
+% 2. ĐỒ HỌA, VẼ HÌNH & BẢNG BIỂU (TIKZ, PGF, TCOLORBOX)
+% ===================================================================
+\usepackage{tikz,tkz-tab,tkz-linknodes}
+\usepackage{tkz-euclide}
+\usepackage{tikz-3dplot}
+\usetikzlibrary{shapes.geometric,arrows,calc,intersections,angles,quotes,patterns,snakes,positioning,shapes.misc}
+
+\usepackage{pgfplots}
+\usepgfplotslibrary{fillbetween}
+\pgfplotsset{compat=1.4}
+
+\usepackage{framed}
+\usepackage[most]{tcolorbox}
+\colorlet{tcbcol@back}{tcbcolback}
+\colorlet{tcbcol@frame}{tcbcolframe}
+\usepackage{forest} % Vẽ cây phân nhánh
+
+% ===================================================================
+% 3. GÓI TRẮC NGHIỆM (EX_TEST)
+% ===================================================================
+\usepackage[solcolor]{ex_test} % Gói soạn đề trắc nghiệm
+\usepackage{tasks} % Tạo list trắc nghiệm nằm ngang
+% Đổi màu chữ "Lời giải" của ex_test
+\renewcommand{\loigiaiEX}{{\fontfamily{qag}\selectfont\color{blue}\centerline{\textbf{Lời giải}}}}
+
+% ===================================================================
+% 4. THIẾT LẬP KÍCH THƯỚC TRANG (GEOMETRY)
+% ===================================================================
+\usepackage[top=1.5cm, bottom=1.5cm, left=2cm, right=1.5cm]{geometry}
+\renewcommand{\baselinestretch}{1.25} % Giãn dòng
+
+% ===================================================================
+% 5. HEADER & FOOTER (FANCYHDR)
+% ===================================================================
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\pagestyle{fancy}
+\fancyhf{} 
+
+% Định nghĩa các biến toàn cục cho Header/Footer
+\def \tenGV{\href{https://www.facebook.com/lchwcs37}{\qrcode[height=1cm]{https://beacons.ai/lchwcs37}\,\,\textbf{GV: Lê Công Chức}}}
+\def \tentruong{\href{https://www.facebook.com/TrungtamTriThucNP}{\textbf{TRUNG TÂM GIÁO DỤC TRI THỨC \textcolor{blue}{NP}}}}
+\def \tentailieu{\textbf{ÔN TẬP CHƯƠNG}}
+
+% Cài đặt vị trí hiển thị
+\lfoot{\it\sf\fontsize{12pt}{1pt}\selectfont \nouppercase{\tenGV}}
+\rfoot{\sf\fontsize{12pt}{1pt}\selectfont\faClockO\, Trang~\thepage/\pageref{LastPage}}
+\chead{\empty}
+\rhead{\it\sf\nouppercase{\fontsize{12pt}{1pt}\selectfont\faFileText\ \tentailieu}}
+\lhead{\sf\fontsize{12pt}{1pt}\selectfont\faMortarBoard~ \tentruong}
+\renewcommand{\footrulewidth}{0.4pt}
+
+% ===================================================================
+% 6. ĐỊNH DẠNG TIÊU ĐỀ & MỤC LỤC (TITLESEC, TITLETOC)
+% ===================================================================
+\setcounter{secnumdepth}{4}
+\setcounter{tocdepth}{2}
+\usepackage[explicit]{titlesec}
+\usepackage{titletoc}
+\usepackage{ifoddpage}
+
+\makeatletter % <--- MỞ KHÓA MACRO CHO MỤC LỤC & TIÊU ĐỀ
+
+% ---------- Định dạng Mục lục (Titletoc) ----------
+\titlecontents{section}[4em]{\sffamily}{\color{black}\contentslabel{2.3em}\color{black}}{}{\titlerule*[1000pc]{.}\contentspage\\\hspace*{-3em}\vspace*{2pt}\color{black}\rule{\dimexpr\textwidth-16pt\relax}{1pt}}
+\titlecontents{lsection}[5.8em]{\sffamily}{\color{black}\contentslabel{2.3em}\color{black}}{}{\titlerule*[1000pc]{.}\contentspage\\\hspace*{-5.8em}\vspace*{2pt}\color{black}\rule{\dimexpr\textwidth\relax}{1pt}}
+\titlecontents{subsection}[8em]{\sffamily}{\color{black}\contentslabel{2.3 em}\color{black}}{}{\titlerule*[1000pc]{.}\contentspage\\\hspace*{-3em}\vspace*{2pt}\color{black}\rule{\dimexpr\textwidth-55pt\relax}{1pt}}
+\titlecontents{lsubsection}[6.5em]{\sffamily}{\color{black}\contentslabel{2.6 em}\color{black}}{}{\titlerule*[1000pc]{.}\contentspage\\\hspace*{-5.2em}\vspace*{2pt}\color{black}\rule{\dimexpr\textwidth -13pt\relax}{1pt}}
+
+\renewcommand*\l@part[2]{%
+	\ifnum \c@tocdepth >\m@ne
+	\addpenalty{-\@highpenalty}%
+	\vskip 1.0em \@plus\p@
+	\setlength\@tempdima{1.5em}%
+	\begingroup
+	\parindent \z@ \rightskip \@pnumwidth
+	\parfillskip -\@pnumwidth
+	\leavevmode
+	\advance\leftskip\@tempdima
+	\hskip -\leftskip
+	\colorbox{black!50}{\strut%
+		\makebox[\dimexpr\textwidth-1\fboxsep-6pt\relax][l]{%
+			\color{white}\bfseries\fontfamily{qag}\selectfont\hspace*{0.3\textwidth} PHẦN #1%
+			\nobreak\hfill\nobreak\hb@xt@\@pnumwidth{\hss #2}}}\par\smallskip
+	\penalty\@highpenalty
+	\endgroup
+	\fi}
+
+\renewcommand*\l@chapter[2]{%
+	\ifnum \c@tocdepth >\m@ne
+	\addpenalty{-\@highpenalty}%
+	\vskip 1.0em \@plus\p@
+	\setlength\@tempdima{1.5em}%
+	\begingroup
+	\parindent \z@ \rightskip \@pnumwidth
+	\parfillskip -\@pnumwidth
+	\leavevmode
+	\advance\leftskip\@tempdima
+	\hskip -\leftskip
+	\colorbox{white}{\strut%
+		\makebox[\dimexpr\textwidth-1\fboxsep-6pt\relax][l]{%
+			\sffamily
+			\color{black}\bfseries\selectfont CHƯƠNG #1%
+			\nobreak\hfill\nobreak\hb@xt@\@pnumwidth{\hss #2}}}\par\smallskip
+	\penalty\@highpenalty
+	\endgroup
+	\fi}
+
+% ---------- Định dạng Đánh số Tiêu đề ----------
+\renewcommand\thesection{\@arabic\c@section}
+\renewcommand\thesubsection{\@Alph\c@subsection}
+\renewcommand\thesubsubsection{\@arabic\c@subsubsection}
+\makeatother % <--- ĐÓNG KHÓA MACRO
+
+% ---------- Định dạng Chapter, Section, Subsection (Titlesec) ----------
+\definecolor{chapnumberbg}{RGB}{26,40,105}
+\definecolor{chapname}{RGB}{100,117,158}
+\titlespacing{\chapter}{0pt}{-10pt}{20pt}
+\titleformat{\chapter}[display]{\normalfont}{}{0pt}{%
+	\begin{tikzpicture}
+		\node[draw=chapname, rounded corners, outer sep=0pt, inner sep=6pt, rotate=90, line width=1pt, font=\Large\color{chapnumberbg}\bfseries] (chapname) {\chaptertitlename};
+		\node[fill=chapnumberbg, minimum width=2cm, minimum height=2.3cm, rounded corners, anchor=west, font=\color{white}\fontsize{40}{48}\selectfont\bfseries] at ([xshift=6pt]chapname.south) (chapnumber) {\thechapter};
+		\node[anchor=west, text width=\textwidth-4cm, font=\bfseries\LARGE] at ([xshift=10pt]chapnumber.east) {\MakeUppercase{#1}};
+		\fill[overlay, draw=none, line width=0pt, rounded corners=1pt, left color=chapnumberbg, right color=chapnumberbg!10] ([yshift=-3pt]chapname.north west) rectangle ++(\textwidth,-3pt);  
+	\end{tikzpicture}%
+}
+\titleformat{name=\chapter,numberless}[display]{\normalfont}{}{0pt}{%
+	\begin{tikzpicture}
+		\node[anchor=west, inner sep=0pt, outer sep=0pt, text width=\textwidth, font=\bfseries\LARGE] (chaptitle) {#1};
+		\fill[overlay, draw=none, line width=0pt, rounded corners=1pt, left color=chapnumberbg, right color=chapnumberbg!10] ([yshift=-3pt]chaptitle.south west) rectangle ++(\textwidth,-3pt);  
+	\end{tikzpicture}%
+}
+
+% --- Định dạng Section ---
+\newcounter{stt}
+\def\namesection{\fontsize{33pt}{1pt}\selectfont\S}
+\titleformat{\section}[block]{
+	\setcounter{dang}{0}\setcounter{stt}{0}\setcounter{ex}{0}\setcounter{vd}{0}
+	\setcounter{bt}{0}\bfseries\centering
+}{}{0pt}{
+	\begin{tikzpicture}
+		\node[draw=blue!70!black, line width=1.5pt, fill=cyan!5, rounded corners=5pt, inner sep=10pt, text width=\textwidth-25pt, align=center] (box) {
+			{\color{red!70!black}\fontfamily{put}\selectfont\namesection{\fontsize{30pt}{1pt}\selectfont\thesection}.\,\fontsize{25pt}{10pt}\selectfont\MakeUppercase{#1}}
+		};
+	\end{tikzpicture}
+}[\vspace{10pt}]
+
+\titleformat{name=\section,numberless}[block]{
+	\setcounter{dang}{0}\setcounter{stt}{0}\setcounter{ex}{0}\setcounter{vd}{0}
+	\setcounter{bt}{0}\bfseries\centering
+}{}{0pt}{
+	\begin{tikzpicture}
+		\node[draw=blue!70!black, line width=1.5pt, fill=cyan!5, rounded corners=5pt, inner sep=10pt, text width=\textwidth-25pt, align=center] {
+			{\color{red!70!black}\fontfamily{put}\selectfont\fontsize{25pt}{10pt}\selectfont\MakeUppercase{#1}} 
+		};
+	\end{tikzpicture}\addcontentsline{toc}{section}{#1}
+}
+
+\definecolor{mybluei}{RGB}{5, 0, 100}
+\titleformat{\subsection}{\normalfont\Large\sffamily\bfseries\color{mybluei}}
+{\tcbox[colback=mybluei, colframe=mybluei, coltext=white, on line, boxsep=0pt, left=4pt, right=4pt, top=4pt, bottom=4pt]{\Alph{subsection}}} 
+{0.2em}{#1}
+
+\definecolor{subsubsection@title@color}{cmyk}{0.8,0.7,0.6,0.3}
+\definecolor{shadow@color}{cmyk}{.07,0,0,0.49}
+\renewcommand{\thesubsection}{\arabic{subsection}} % Lưu ý: Lệnh này ghi đè lệnh \@Alph ở trên, bạn cân nhắc xóa nếu muốn Subsection là A, B, C
+\titleformat{\subsubsection}[block]
+{\hspace*{0pt}\bfseries\large\color{subsubsection@title@color}\fontfamily{ugq}\selectfont}
+{\raisebox{-0.5em}{%
+		\begin{tikzpicture}
+			\node (numsec) {\fontfamily{ugq}\selectfont\thesubsubsection};
+			\fill[rounded corners=2pt,fill=shadow@color] ($(numsec.north west)+(2pt,-2pt)$) -- ($(numsec.north east)+(1mm,0mm)+(2pt,-2pt)$) -- ($(numsec.south east)+(2pt,-2pt)$) -- ($(numsec.south west)+(-1mm,0)+(2pt,-2pt)$) -- cycle;
+			\fill[rounded corners=2pt,fill=subsubsection@title@color] (numsec.north west) -- ($(numsec.north east)+(1mm,0mm)$) -- (numsec.south east) -- ($(numsec.south west)+(-1mm,0)$) -- cycle;
+			\node[white] at (numsec) {\fontfamily{ugq}\selectfont\thesubsubsection};
+		\end{tikzpicture}
+	}
+}
+{0.2em}{#1}
+
+
+% ===================================================================
+% 7. ĐỊNH NGHĨA MÔI TRƯỜNG & HỘP (THEOREMS, TCOLORBOXES)
+% ===================================================================
+
+% ---------- Môi trường Ví dụ (vd) ----------
+\colorlet{colexam}{red!75!black}
+\tcbset{
+	base/.style={
+		empty, frame engine=path, colframe=yellow!10, sharp corners,
+		attach boxed title to top left={yshift*=-\tcboxedtitleheight},
+		boxed title style={size=minimal, top=4pt, left=4pt}, coltitle=colexam
+	}
+}
+\newtheorem{vd}{\color{violet}\faEdit~\fontfamily{qag}\bfseries\selectfont Ví dụ}
+\def\beginboxVD{\begin{tcolorbox}[base, drop fuzzy shadow, borderline west={3pt}{-3pt}{colexam},]}
+\def\endbox{\end{tcolorbox}}
+\AtBeginEnvironment{vd}{
+	\exitdapso
+	\beginboxVD
+	\renewcommand{\loigiai}[1]{
+		\renewcommand{\immini}[2]{
+			\setbox\imbox=\vbox{\hbox{##2}}
+			\widthimmini=\wd\imbox
+			\IMleftright{##1}{##2}
+		}
+		\endbox
+		\begin{onlysolution}
+			#1
+		\end{onlysolution}
+		\def\endbox{}
+	}
+}
+\AtEndEnvironment{vd}{\endbox}
+
+% ---------- Môi trường Dạng toán (dang) ----------
+\newcounter{dang}\setcounter{dang}{0}
+\renewcommand{\thedang}{\arabic{dang}}
+\newtcolorbox{dang}[1]{enhanced, breakable,
+	before skip=2mm,after skip=2mm,
+	colback=black!5,colframe=black,boxrule=0.5mm,
+	attach boxed title to top left={xshift=1cm,yshift*=1mm-\tcboxedtitleheight},
+	varwidth boxed title*=-3cm,arc is angular,
+	boxed title style={frame code={
+			\path[fill=tcbcol@back!30!black] ([yshift=-1mm,xshift=-1mm]frame.north west) arc[start angle=0,end angle=180,radius=1mm] ([yshift=-1mm,xshift=1mm]frame.north east) arc[start angle=180,end angle=0,radius=1mm];
+			\path[left color=black,right color=black, middle color=black] ([xshift=-2mm]frame.north west) -- ([xshift=2mm]frame.north east) [rounded corners=1mm]-- ([xshift=1mm,yshift=-1mm]frame.north east) -- (frame.south east) -- (frame.south west) -- ([xshift=-1mm,yshift=-1mm]frame.north west) [sharp corners]-- cycle;
+		},interior engine=empty,
+	},colbacktitle=black,breakable,
+	fonttitle=\bfseries,
+	title={\fontfamily{pbk}\selectfont\faFolderOpen \ Dạng~\stepcounter{dang}\thedang.\ #1}
+	\addcontentsline{toc}{section}{\it \faFolderOpenO \ Dạng~\thedang.\ #1}
+}
+
+% ---------- Các môi trường Định lý, Tính chất, Định nghĩa ----------
+\theorembodyfont{\rm}
+\theoremseparator{.}
+\newtheorem{hq}{\fontfamily{ptm}\selectfont Hệ quả}
+\newtheorem{tc}{\fontfamily{ptm}\selectfont Tính chất}
+
+\newcounter{dl} 
+\renewcommand{\thedl}{\arabic{dl}} 
+\newenvironment{dl}
+{%
+	\refstepcounter{dl} 
+	\begin{tcolorbox}[enhanced, before skip=2mm, after skip=2mm, colbacktitle=black, colback=black!5, colframe=black!70, boxrule=0.2mm, attach boxed title to top left={xshift=10pt, yshift*=\dimexpr -\tcboxedtitleheight/2\relax}, boxed title style={arc=1ex, boxrule=0.5pt}, varwidth boxed title*=-3cm, fonttitle=\bfseries, title={\bfseries Định lý~\thedl}]
+	}
+	{\end{tcolorbox}}
+
+\newcounter{dn} 
+\renewcommand{\thedn}{\arabic{dn}}
+\newenvironment{dn}
+{%
+	\refstepcounter{dn} 
+	\begin{tcolorbox}[enhanced, breakable, colback=cyan!10, colframe=cyan, colbacktitle=cyan!50, attach boxed title to top left={yshift=-2mm, xshift=5mm}, boxed title style={rounded corners}, fonttitle=\sffamily\bfseries\color{black}, title={\sffamily\bfseries Định nghĩa~\thedn}]
+	}
+	{\end{tcolorbox}}
+
+% ---------- Các môi trường Nhận xét, Khái niệm, Lưu ý ----------
+\theoremstyle{nonumberplain}
+\newtheorem{kn}{\fontfamily{ptm}\selectfont Khái niệm}
+\theoremseparator{}
+\theorembodyfont{\it}
+
+\newcommand\dangersign[1][2ex]{%
+	\renewcommand\stacktype{L}%
+	\scaleto{\stackon[1.3pt]{\color{red}$\triangle$}{\fontsize{4}{0}\selectfont !}}{#1}%
+}
+\newtheorem{note}{{\dangersign[3ex]}}
+\newtheorem{nx}{Nhận xét.}
+
+\newtcolorbox{luuy}[1][]{enhanced,breakable, before skip=2mm,after skip=3mm, boxrule=0.4pt,left=5mm,right=2mm,top=1mm,bottom=1mm, colback=white, colframe=black!50, sharp corners,rounded corners=southeast,arc is angular,arc=3mm, underlay={%
+		\path[fill=tcbcol@back!80!black] ([yshift=3mm]interior.south east)--++(-0.4,-0.1)--++(0.1,-0.2);
+		\path[draw=tcbcol@frame,shorten <=-0.05mm,shorten >=-0.05mm] ([yshift=3mm]interior.south east)--++(-0.4,-0.1)--++(0.1,-0.2);
+		\path[fill=black!50!black,draw=none] (interior.south west) rectangle node[white]{\Huge\bfseries !} ([xshift=4mm]interior.north west);
+	}, drop fuzzy shadow, #1}
+
+\newenvironment{tomtat}{\begin{tcolorbox}[boxrule=0.5pt,arc=0mm,breakable,colback=white]}{\end{tcolorbox}}
+
+
+% ===================================================================
+% 8. CẤU TRÚC ĐỀ THI, CHẾ ĐỘ GHI CHÉP & LỆNH TOÁN TỰ TẠO
+% ===================================================================
+\newcommand{\hoac}[1]{\left[\begin{aligned}#1\end{aligned}\right.}
+\newcommand{\heva}[1]{\left\{\begin{aligned}#1\end{aligned}\right.}
+\def\vec{\vv}
+\def\overrightarrow{\vv}
+
+% Định dạng danh sách a) b) c)
+\renewcommand{\labelenumi}{\alph{enumi})}
+
+% Cấu trúc đề thi trắc nghiệm Form 2025
+\def\socaulc{12}
+\def\socauds{4}
+\def\socaukq{6}
+\def\socautl{0}
+
+% ---------- THIẾT LẬP CHẾ ĐỘ CỘT GHI CHÉP (LUÔN BÊN PHẢI) ----------
+\newlength{\ghichepcolwidth}
+\setlength{\ghichepcolwidth}{5cm}  % Độ rộng vùng cột ghi chú bên phải
+\newlength{\ghichepdotstep}
+\setlength{\ghichepdotstep}{0.75cm}  % Khoảng cách giữa các dòng chấm
+
+\tikzset{
+	ghichep vline/.style={draw=black!55, line width=0.6pt},
+	ghichep dline/.style={draw=black!45, line width=0.5pt, dash pattern=on 0.6pt off 2.2pt}
+}
+
+\makeatletter
+\newif\ifghichepmode
+\ghichepmodefalse
+\newif\ifghichep@draw
+\ghichep@drawfalse
+
+\newlength{\ghichep@ytop}
+\newlength{\ghichep@ybot}
+\newlength{\ghichep@xline}
+\newlength{\ghichep@xdotA}
+\newlength{\ghichep@xdotB}
+\newlength{\ghichep@dimA}
+\newlength{\ghichep@dimB}
+\newlength{\ghichep@dimC}
+
+% Đảm bảo khóa lề trang chẵn và offset header/footer khi gọi \ghichep ở preamble
+\AtBeginDocument{%
+	\ifghichepmode
+	\setlength{\evensidemargin}{\oddsidemargin}%
+	\fancyhfoffset[L]{0pt}%
+	\fancyhfoffset[R]{\ghichepcolwidth}%
+	\fi
+}
+
+% Lưu lề gốc của tài liệu để không bị ghi đè khi bật/tắt \ghichep
+\newlength{\ghichep@origleft}\setlength{\ghichep@origleft}{2cm}
+\newlength{\ghichep@origright}\setlength{\ghichep@origright}{1.5cm}
+\newlength{\ghichep@origtop}\setlength{\ghichep@origtop}{1.5cm}
+\newlength{\ghichep@origbottom}\setlength{\ghichep@origbottom}{1.5cm}
+
+% Đảm bảo khóa lề trang chẵn và offset header/footer khi gọi \ghichep ở preamble
+\AtBeginDocument{%
+	\ifghichepmode
+	\setlength{\evensidemargin}{\oddsidemargin}%
+	\fancyhfoffset[L]{0pt}%
+	\fancyhfoffset[R]{\ghichepcolwidth}%
+	\fi
+}
+
+% Lệnh bật chế độ ghi chép (giữ nguyên lề gốc, luôn nằm bên phải)
+\newcommand{\ghichep}{%
+	\ifghichepmode\else
+	\ghichepmodetrue
+	\ifx\@onlypreamble\@notprerr
+	\setlength{\ghichep@origleft}{\dimexpr 1in + \hoffset + \oddsidemargin \relax}%
+	\setlength{\ghichep@origright}{\dimexpr \paperwidth - 1in - \hoffset - \oddsidemargin - \textwidth \relax}%
+	\setlength{\ghichep@origtop}{\dimexpr 1in + \voffset + \topmargin + \headheight + \headsep \relax}%
+	\setlength{\ghichep@origbottom}{\dimexpr \paperheight - \ghichep@origtop - \textheight \relax}%
+	\newgeometry{top=\ghichep@origtop, bottom=\ghichep@origbottom, left=\ghichep@origleft, right=\dimexpr\ghichep@origright+\ghichepcolwidth\relax}%
+	\setlength{\evensidemargin}{\oddsidemargin}%
+	\fancyhfoffset[L]{0pt}%
+	\fancyhfoffset[R]{\ghichepcolwidth}%
+	\else
+	\geometry{right=\dimexpr\ghichep@origright+\ghichepcolwidth\relax}%
+	\fi
+	\fi
+}
+
+% Lệnh tắt chế độ ghi chép để quay lại trang toàn khổ theo đúng lề gốc
+\newcommand{\tatghichep}{%
+	\ifghichepmode
+	\ghichepmodefalse
+	\ghichep@drawfalse
+	\ifx\@onlypreamble\@notprerr
+	\newgeometry{top=\ghichep@origtop, bottom=\ghichep@origbottom, left=\ghichep@origleft, right=\ghichep@origright}%
+	\fancyhfoffset[L,R]{0pt}%
+	\else
+	\geometry{right=\ghichep@origright}%
+	\fi
+	\fi
+}
+
+% Vẽ đường kẻ dọc và dòng chấm ghi chú cố định bên phải trên mọi trang
+\AddToHook{shipout/background}{%
+	\ifghichepmode
+	\ifghichep@draw
+	\put(0,0){%
+		\setlength{\ghichep@ytop}{\dimexpr 1in + \voffset + \topmargin + \headheight + \headsep \relax}%
+		\setlength{\ghichep@ybot}{\dimexpr \ghichep@ytop + \textheight \relax}%
+		\setlength{\ghichep@xline}{\dimexpr 1in + \hoffset + \oddsidemargin + \textwidth + 0.3cm \relax}%
+		\setlength{\ghichep@xdotA}{\dimexpr 1in + \hoffset + \oddsidemargin + \textwidth + 0.5cm \relax}%
+		\setlength{\ghichep@xdotB}{\dimexpr 1in + \hoffset + \oddsidemargin + \textwidth + \ghichepcolwidth \relax}%
+		\begin{tikzpicture}[remember picture, overlay]
+			\@ifundefined{pgf@sh@ns@ghichep-top-\arabic{page}}{%
+				\coordinate (gc@start) at ($(current page.north west)+(0,-\ghichep@ytop)$);%
+			}{%
+				\coordinate (gc@start) at ($(ghichep-top-\arabic{page})+(0,-0.25cm)$);%
+			}%
+			\coordinate (gc@end) at ($(current page.north west)+(0,-\ghichep@ybot)$);%
+			\coordinate (gc@xline) at ($(current page.north west)+(\ghichep@xline,0)$);%
+			\coordinate (gc@xdotA) at ($(current page.north west)+(\ghichep@xdotA,0)$);%
+			\coordinate (gc@xdotB) at ($(current page.north west)+(\ghichep@xdotB,0)$);%
+			\pgfextracty{\ghichep@dimA}{\pgfpointanchor{gc@start}{center}}%
+			\pgfextracty{\ghichep@dimB}{\pgfpointanchor{gc@end}{center}}%
+			\setlength{\ghichep@dimC}{\dimexpr \ghichep@dimA - \ghichep@dimB - 0.35cm \relax}%
+			\ifdim\ghichep@dimC>\ghichepdotstep
+			\draw[ghichep vline] (gc@xline |- gc@start) -- (gc@xline |- gc@end);%
+			\pgfmathtruncatemacro{\ghichep@nlines}{floor(\the\ghichep@dimC/\the\ghichepdotstep)}%
+			\foreach \i in {0,...,\ghichep@nlines}{%
+				\pgfmathsetlengthmacro{\gc@dy}{-0.35cm - \i*\ghichepdotstep}%
+				\draw[ghichep dline]
+				([yshift=\gc@dy]gc@xdotA |- gc@start) --
+				([yshift=\gc@dy]gc@xdotB |- gc@start);%
+			}%
+			\fi
+		\end{tikzpicture}%
+	}%
+	\fi
+	\fi
+}
+
+% Các phần câu hỏi tự động kích hoạt vẽ cột ghi chú khi đang ở chế độ \ghichep
+\newcommand{\caulc}{%
+	\ifghichepmode\ghichep@drawtrue\fi
+	\noindent\textbf{Phần I. Câu trắc nghiệm nhiều phương án lựa chọn.~}
+	\setcounter{ex}{0}%
+}
+\newcommand{\cauds}{%
+	\ifghichepmode\ghichep@drawtrue\fi
+	\noindent\textbf{Phần II. Câu trắc nghiệm đúng sai.~}
+	\setcounter{ex}{0}%
+}
+\newcommand{\caukq}{%
+	\ifghichepmode\ghichep@drawtrue\fi
+	\noindent\textbf{Phần III. Câu trắc nghiệm trả lời ngắn.~}
+	\setcounter{ex}{0}%
+}
+\newcommand{\cautl}{%
+	\ifghichepmode\ghichep@drawtrue\fi
+	\noindent\textbf{Phần IV. Câu hỏi tự luận.~} 
+	\setcounter{ex}{0}%
+	\setcounter{bt}{0}%
+}
+
+% Nội dung chung của tiêu đề đề thi (chỉ cần sửa tại ĐÂY cho cả 2 chế độ)
+\newcommand{\ghichep@namebody}[2]{%
+	\begin{minipage}{0.52\textwidth}
+		\centering
+		{\bfseries\fontsize{13}{16pt}\selectfont #1}\\
+		\rule{3cm}{1pt}\\
+		{\large\bfseries ĐỀ SỐ \circEX{\thedemsode}}
+	\end{minipage}\hfill
+	\begin{minipage}{0.46\textwidth}
+		\centering
+		{\bfseries \MakeUppercase{#2}}\\
+		\textbf{Môn: TOÁN - Lớp 12}\\
+		\textit{Thời gian: 90 phút}
+		\addcontentsline{toc}{section}{Đề số \thedemsode.\, #2}
+	\end{minipage}%
+	\par\vspace{0.4cm}\noindent
+	\textit{Họ và tên thí sinh:}\ {\color{black!70}\leaders\hbox to 3.5pt{\hss\rule{0.45pt}{0.45pt}\hss}\hfill}\ \textit{Số báo danh:}\ \EXboxTF{}\EXboxTF{}\EXboxTF{}\EXboxTF{}\EXboxTF{}\EXboxTF{}\EXboxTF{}\EXboxTF{}%
+	\par\vspace{3pt}\noindent
+	\rule{\linewidth}{0.8pt}%
+}
+
+\newcounter{demsode}\stepcounter{demsode}
+\newenvironment{name}[2]{%
+	\ifghichepmode
+	\noindent\makebox[\textwidth][l]{%
+		\begin{minipage}[b]{\dimexpr\textwidth+\ghichepcolwidth\relax}%
+			\setlength{\textwidth}{\linewidth}%
+			\ghichep@namebody{#1}{#2}%
+		\end{minipage}%
+	}\tikz[remember picture, overlay]\coordinate (ghichep-top-\arabic{page});%
+	\par\vspace{0.25cm}%
+	\else
+	\noindent\begin{minipage}{\textwidth}%
+		\ghichep@namebody{#1}{#2}%
+	\end{minipage}%
+	\par\vspace{0.25cm}%
+	\fi
+	\stepcounter{demsode}%
+}{}
+\makeatother
+
+% Bảng hiển thị đáp án
+\newcommand{\indapan}[2]{
+	\begin{center}
+		\color{blue!50!green} \fbox{\fontfamily{qag}\bfseries\selectfont BẢNG ĐÁP ÁN}
+	\end{center}
+	{\fontfamily{lmtt}\bfseries\selectfont \inputansbox[3]{#1}{#2}}
+}
+\newcommand{\AnBangdapan}{
+	\renewcommand{\indapan}[2]{}
+}
+
+% ===================================================================
+% 9. TÙY CHỈNH NÂNG CAO (ADVANCED TWEAKS)
+% ===================================================================
+% Cấu hình đưa dòng chấm \dotline ra ngoài box (dành riêng cho ex_test + tcolorbox nếu cần tích hợp lại sau này)
+\renewcommand{\dotlinefull}[1]{
+	\renewcommand{\FalseEX}{\stepcounter{dapan}{\textbf{\Alph{dapan}}}.}
+	\renewcommand{\TrueEX}{\stepcounter{dapan}{\textbf{\Alph{dapan}}}.}
+	\def\True{\setcounter{numTrue}{\thedapan}\setcounter{numTrueSol}{\thedapan}}
+	\AtBeginEnvironment{#1}{
+		\renewcommand{\loigiai}[1]{
+			\endbox
+			\def\endbox{}
+			\setlength{\paroutindent}{\expandafter\parindent}
+			\setbox0=\vbox{
+				\hbox{
+					\noindent\begin{minipage}{\linewidth}%
+						\setlength{\parindent}{\paroutindent}##1\end{minipage}
+				}
+			}
+			\linepar=\ht0
+			\pgfmathparse{round((\linepar-\fboxsep)/(\lineheight))}
+			\par\noindent\textbf{\loigiaiEX}
+			\dotlineEX{\pgfmathresult}
+		}
+	}
+}

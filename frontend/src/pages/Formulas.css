@@ -375,8 +375,8 @@
 }
 
 .formula-viewer {
-  font-size: 1.05rem;
-  line-height: 1.6;
+  font-size: 1.1rem;
+  line-height: 1.65;
 }
 
 .empty-main, .empty-sidebar, .empty-content {
@@ -396,9 +396,9 @@
 }
 
 .formulas-modal {
-  max-width: 1700px !important;
-  width: 98vw;
-  height: 96vh;
+  max-width: none !important;
+  width: calc(100vw - 16px);
+  height: calc(100vh - 16px);
   display: flex;
   flex-direction: column;
 }

@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 360" width="360" height="360">
+  <rect width="360" height="360" fill="#fef3c7" />
+  <!-- Fluffy striped tail -->
+  <path d="M226 284 C282 280, 308 232, 286 200 C268 182, 240 206, 232 238" fill="#ea580c" stroke="#5b3e31" stroke-width="6" />
+  <!-- Fluffy ears -->
+  <path d="M98 148 C88 102, 114 82, 152 114 Z" fill="#fff7ed" stroke="#5b3e31" stroke-width="6" stroke-linejoin="round" />
+  <path d="M108 134 C102 108, 118 96, 138 116 Z" fill="#9a3412" />
+  <path d="M262 148 C272 102, 246 82, 208 114 Z" fill="#fff7ed" stroke="#5b3e31" stroke-width="6" stroke-linejoin="round" />
+  <path d="M252 134 C258 108, 242 96, 222 116 Z" fill="#9a3412" />
+  <!-- Body -->
+  <path d="M120 236 C108 264, 112 310, 138 326 L222 326 C248 310, 252 264, 240 236 Z" fill="#7c2d12" stroke="#5b3e31" stroke-width="6" stroke-linejoin="round" />
+  <!-- Head -->
+  <ellipse cx="180" cy="176" rx="88" ry="70" fill="#ea580c" stroke="#5b3e31" stroke-width="6" />
+  <!-- Cute white eyebrows & muzzle -->
+  <ellipse cx="136" cy="142" rx="14" ry="8" fill="#fff7ed" />
+  <ellipse cx="224" cy="142" rx="14" ry="8" fill="#fff7ed" />
+  <ellipse cx="136" cy="192" rx="28" ry="22" fill="#fff7ed" />
+  <ellipse cx="224" cy="192" rx="28" ry="22" fill="#fff7ed" />
+  <ellipse cx="180" cy="198" rx="30" ry="24" fill="#fff7ed" />
+  <!-- Dark cheek stripes -->
+  <path d="M126 196 Q116 210 112 222" fill="none" stroke="#9a3412" stroke-width="8" stroke-linecap="round" opacity="0.6" />
+  <path d="M234 196 Q244 210 248 222" fill="none" stroke="#9a3412" stroke-width="8" stroke-linecap="round" opacity="0.6" />
+  <!-- Eyes -->
+  <circle cx="138" cy="166" r="12" fill="#4a3127" />
+  <circle cx="134" cy="161" r="4.5" fill="#ffffff" />
+  <circle cx="222" cy="166" r="12" fill="#4a3127" />
+  <circle cx="218" cy="161" r="4.5" fill="#ffffff" />
+  <!-- Nose + smile -->
+  <ellipse cx="180" cy="186" rx="10" ry="7" fill="#4a3127" />
+  <path d="M170 198 Q175 206 180 199 Q185 206 190 198" fill="none" stroke="#5b3e31" stroke-width="4.5" stroke-linecap="round" />
+  <!-- Rosy cheeks -->
+  <ellipse cx="122" cy="186" rx="14" ry="8" fill="#fda4af" opacity="0.85" />
+  <ellipse cx="238" cy="186" rx="14" ry="8" fill="#fda4af" opacity="0.85" />
+</svg>

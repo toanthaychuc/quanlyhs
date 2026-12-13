@@ -20,7 +20,19 @@ import {
 import { useRole } from '../context/RoleContext';
 import { pushAllLocalDataToCloud, pullAllDataFromCloud } from '../services/syncService';
 import { getSetting, saveSetting } from '../services/settingService';
+import { getExams } from '../services/examService';
+import { getAssignments } from '../services/assignmentService';
+import { getFormulas } from '../services/formulaService';
+import {
+  extractTikzBlocks,
+  extractExamTikzBlocks,
+  compileTikzBlocksToCdn,
+  checkBackendHealth,
+  getTikzHash,
+} from '../utils/tikzCacheUtils';
+import { getTikzCdnStats, pruneUnusedTikzAssets } from '../services/tikzAssetService';
 import MathView from './MathView';
+import LatexCodeEditor from './LatexCodeEditor';
 
 export const GUEST_MENU_OPTIONS = [
   { path: '/exams', label: 'Thi thử' },
@@ -36,10 +48,17 @@ export const GUEST_MENU_OPTIONS = [
   { path: '/my-rank', label: 'Huy hiệu' },
 ];
 
-export const DEFAULT_LATEX_PREAMBLE = `\\usepackage{amsmath,amssymb}
+export const DEFAULT_LATEX_PREAMBLE = `\\usepackage{amsmath,amssymb,mathrsfs}
+\\usepackage[table]{xcolor}
 \\usepackage{tikz}
 \\usepackage{tkz-tab}
-\\usetikzlibrary{calc,intersections,angles,quotes,patterns,positioning,arrows,arrows.meta,decorations.pathreplacing,decorations.markings,shapes.geometric,math}`;
+\\usepackage{tkz-euclide}
+\\usepackage{tikz-3dplot}
+\\usepackage{pgfplots}
+\\pgfplotsset{compat=1.9}
+\\usepgfplotslibrary{fillbetween}
+\\usepackage{ex_tkz-euclide}
+\\usetikzlibrary{calc,intersections,angles,quotes,patterns,positioning,arrows,arrows.meta,decorations.pathreplacing,decorations.markings,decorations.pathmorphing,decorations.text,shapes,shapes.geometric,shapes.misc,shadows,fadings,shadings,through,math,matrix,chains}`;
 
 const SettingsModal = ({ isOpen, onClose }) => {
   const { isTeacher } = useRole();
@@ -57,6 +76,9 @@ const SettingsModal = ({ isOpen, onClose }) => {
   // Cloud Sync state
   const [isSyncing, setIsSyncing] = useState(false);
   const [syncStatusMsg, setSyncStatusMsg] = useState('');
+  const [tikzCdnStats, setTikzCdnStats] = useState(null);
+  const [isTikzBusy, setIsTikzBusy] = useState(false);
+  const [tikzProgressMsg, setTikzProgressMsg] = useState('');
 
   // Nạp cấu hình từ localStorage khi mở modal
   useEffect(() => {
@@ -85,10 +107,16 @@ const SettingsModal = ({ isOpen, onClose }) => {
           setGuestAllowed(['/exams', '/documents', '/forum']);
         }
 
-        // Tải cấu hình phân quyền mới nhất từ Cloud nếu có
+        // Tải cấu hình phân quyền & LaTeX Preamble mới nhất từ Cloud nếu có
         getSetting('teacher_guest_allowed_paths', null, true).then(remote => {
           if (Array.isArray(remote) && remote.length > 0) {
             setGuestAllowed(remote);
+          }
+        }).catch(() => {});
+        getSetting('teacher_latex_preamble', null, true).then(remotePreamble => {
+          if (typeof remotePreamble === 'string' && remotePreamble.trim()) {
+            localStorage.setItem('app_teacher_latex_preamble', remotePreamble);
+            setLatexPreamble(remotePreamble);
           }
         }).catch(() => {});
       }
@@ -100,6 +128,12 @@ const SettingsModal = ({ isOpen, onClose }) => {
       }
     }
   }, [isOpen, isTeacher]);
+
+  useEffect(() => {
+    if (isOpen && isTeacher && activeTab === 'cloud') {
+      getTikzCdnStats().then(setTikzCdnStats).catch(() => {});
+    }
+  }, [isOpen, isTeacher, activeTab]);
 
   if (!isOpen) return null;
 
@@ -126,9 +160,12 @@ const SettingsModal = ({ isOpen, onClose }) => {
       localStorage.setItem('app_teacher_latex_preamble', latexPreamble);
       localStorage.setItem('app_teacher_guest_allowed_paths', JSON.stringify(guestAllowed));
       
-      // Đồng bộ ngay lên Supabase Cloud để học sinh ở máy khác nhận quyền mới tức thì
+      // Đồng bộ ngay lên Supabase Cloud để các thiết bị/mục khác dùng chung 1 cấu hình chuẩn
       saveSetting('teacher_guest_allowed_paths', guestAllowed).catch(err => {
         console.error('Lỗi lưu quyền khách lên Cloud:', err);
+      });
+      saveSetting('teacher_latex_preamble', latexPreamble).catch(err => {
+        console.error('Lỗi lưu LaTeX Preamble lên Cloud:', err);
       });
 
       // Kích hoạt sự kiện để các component khác (MathView, TikZ, MainLayout) nhận biết thay đổi
@@ -173,6 +210,114 @@ const SettingsModal = ({ isOpen, onClose }) => {
       setTimeout(() => window.location.reload(), 1200);
     } else {
       setSyncStatusMsg(`❌ Lỗi tải dữ liệu: ${res.error}`);
+    }
+  };
+
+  const collectAllAppTikz = async () => {
+    const [exams, assignments, formulas] = await Promise.all([
+      getExams(true).catch(() => []),
+      getAssignments(true).catch(() => []),
+      getFormulas(true).catch(() => []),
+    ]);
+
+    const blocks = [];
+    const legacyCache = {};
+    const activeHashes = new Set();
+    const pushUniqueBlock = (block, fallbackMap) => {
+      const h = getTikzHash(block);
+      if (!h) return;
+      if (fallbackMap?.[h] && !legacyCache[h]) {
+        legacyCache[h] = fallbackMap[h];
+      }
+      if (!activeHashes.has(h)) {
+        activeHashes.add(h);
+        blocks.push(block);
+      }
+    };
+
+    for (const ex of exams || []) {
+      for (const b of extractExamTikzBlocks(ex)) {
+        pushUniqueBlock(b, ex?.cached_svgs);
+      }
+    }
+    for (const asg of assignments || []) {
+      if (asg?.latexCode) {
+        for (const b of extractTikzBlocks(asg.latexCode)) {
+          pushUniqueBlock(b, asg?.cached_svgs);
+        }
+      }
+    }
+    for (const f of formulas || []) {
+      if (f?.content) {
+        for (const b of extractTikzBlocks(f.content)) {
+          pushUniqueBlock(b, f?.cached_svgs);
+        }
+      }
+    }
+
+    return { blocks, legacyCache, activeHashes };
+  };
+
+  const handleSyncAllTikzToCdn = async () => {
+    if (isTikzBusy) return;
+    setIsTikzBusy(true);
+    setTikzProgressMsg('Đang quét toàn bộ hình TikZ trong Đề thi, Bài tập, Công thức...');
+    try {
+      const { blocks, legacyCache } = await collectAllAppTikz();
+      if (blocks.length === 0) {
+        setTikzProgressMsg('Chưa phát hiện hình vẽ TikZ nào trong dữ liệu hiện có.');
+        return;
+      }
+
+      const compilerUp = await checkBackendHealth();
+      const res = await compileTikzBlocksToCdn(
+        blocks,
+        legacyCache,
+        null,
+        (done, total) => setTikzProgressMsg(`Đang kiểm tra & biên dịch hình TikZ (${done}/${total})...`)
+      );
+
+      if (res.bucketMissing) {
+        setTikzProgressMsg(
+          '⚠️ Chưa có Storage bucket "tikz-assets" trên Supabase. Vui lòng chạy file SQL add_tikz_assets_bucket.sql trong Supabase SQL Editor rồi bấm đồng bộ lại.'
+        );
+      } else if (!compilerUp && res.failedCount > 0) {
+        setTikzProgressMsg(
+          `Đã tái sử dụng ${res.skippedCount} hình trên CDN. Còn ${res.failedCount} hình mới cần bật backend local (cd backend && npm start) hoặc Render.`
+        );
+      } else {
+        setTikzProgressMsg(
+          `🎉 Đồng bộ CDN xong! Đã có sẵn: ${res.skippedCount} hình • Mới tải lên: ${res.compiledCount} hình${res.failedCount > 0 ? ` • Lỗi: ${res.failedCount}` : ''}.`
+        );
+      }
+      const stats = await getTikzCdnStats();
+      setTikzCdnStats(stats);
+    } catch (err) {
+      setTikzProgressMsg(`❌ Lỗi đồng bộ TikZ CDN: ${err.message}`);
+    } finally {
+      setIsTikzBusy(false);
+    }
+  };
+
+  const handlePruneUnusedTikz = async () => {
+    if (isTikzBusy) return;
+    setIsTikzBusy(true);
+    setTikzProgressMsg('Đang kiểm tra các hình TikZ không còn sử dụng...');
+    try {
+      const { activeHashes } = await collectAllAppTikz();
+      const res = await pruneUnusedTikzAssets(activeHashes);
+      const freedKb = (res.freedBytes / 1024).toFixed(1);
+      setTikzProgressMsg(
+        res.removedCount > 0
+          ? `🧹 Đã dọn ${res.removedCount} hình dư thừa, giải phóng ${freedKb} KB trên CDN!`
+          : '✨ Không có hình dư thừa nào, bộ nhớ CDN đang sạch!'
+      );
+      const stats = await getTikzCdnStats();
+      setTikzCdnStats(stats);
+    } catch (err) {
+      setTikzProgressMsg(`❌ Không thể dọn dẹp CDN: ${err.message}`);
+    } finally {
+      setIsTikzBusy(false);
     }
   };
 
@@ -306,7 +451,7 @@ const SettingsModal = ({ isOpen, onClose }) => {
         )}
 
         {/* Modal Body */}
-        <div className="modal-body" style={{ flex: 1, overflowY: 'auto', padding: '1.25rem 1.5rem' }}>
+        <div key={activeTab} className="modal-body subtab-panel-smooth" style={{ flex: 1, overflowY: 'auto', padding: '1.25rem 1.5rem' }}>
           {activeTab === 'general' && (
             <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
 
@@ -584,6 +729,48 @@ const SettingsModal = ({ isOpen, onClose }) => {
                   {syncStatusMsg}
                 </div>
               )}
+
+              {/* Quản lý Bộ nhớ đệm Hình TikZ trên Supabase Storage CDN */}
+              <div style={{ background: 'var(--bg-color)', border: '1px solid var(--border-color)', borderRadius: '10px', padding: '1rem', display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
+                  <h4 style={{ margin: 0, color: 'var(--primary-color)', fontSize: '0.92rem' }}>
+                    🖼️ Kho Hình TikZ CDN (Tiết kiệm &amp; Tức thì)
+                  </h4>
+                  {tikzCdnStats && (
+                    <span style={{ fontSize: '0.78rem', fontWeight: 600, color: 'var(--text-secondary)', background: 'var(--surface-color)', padding: '2px 10px', borderRadius: '999px', border: '1px solid var(--border-color)' }}>
+                      {tikzCdnStats.totalCount} hình ({tikzCdnStats.svgCount} SVG, {tikzCdnStats.pngCount} PNG @2x) • {(tikzCdnStats.totalBytes / (1024 * 1024)).toFixed(2)} MB
+                    </span>
+                  )}
+                </div>
+                <p style={{ margin: 0, fontSize: '0.8rem', color: 'var(--text-secondary)', lineHeight: 1.45 }}>
+                  Hình TikZ được nén SVGO (hoặc PNG @2x cho hình nặng &gt; 120KB) và lưu chống trùng theo mã hash trên CDN, giúp học sinh xem đề ngay lập tức mà không cần chờ server biên dịch thức dậy.
+                </p>
+                <div style={{ display: 'flex', gap: '0.6rem', flexWrap: 'wrap' }}>
+                  <button
+                    type="button"
+                    className="btn btn-primary"
+                    style={{ flex: 1, minWidth: '180px', fontSize: '0.84rem', padding: '0.55rem 0.9rem', justifyContent: 'center' }}
+                    onClick={handleSyncAllTikzToCdn}
+                    disabled={isTikzBusy}
+                  >
+                    {isTikzBusy ? 'Đang xử lý...' : '⚡ Đồng Bộ Toàn Bộ Hình TikZ Lên CDN'}
+                  </button>
+                  <button
+                    type="button"
+                    className="btn btn-secondary"
+                    style={{ fontSize: '0.84rem', padding: '0.55rem 0.9rem' }}
+                    onClick={handlePruneUnusedTikz}
+                    disabled={isTikzBusy}
+                  >
+                    🧹 Dọn Hình Dư Thừa
+                  </button>
+                </div>
+                {tikzProgressMsg && (
+                  <div style={{ fontSize: '0.8rem', color: tikzProgressMsg.startsWith('❌') || tikzProgressMsg.startsWith('⚠️') ? '#b91c1c' : '#15803d', background: tikzProgressMsg.startsWith('❌') || tikzProgressMsg.startsWith('⚠️') ? '#fef2f2' : '#f0fdf4', padding: '0.55rem 0.75rem', borderRadius: '6px', border: '1px solid var(--border-color)' }}>
+                    {tikzProgressMsg}
+                  </div>
+                )}
+              </div>
             </div>
           )}
 
@@ -613,24 +800,12 @@ const SettingsModal = ({ isOpen, onClose }) => {
                     <RotateCcw size={12} /> Mặc định
                   </button>
                 </div>
-                <textarea
-                  className="input"
-                  style={{
-                    fontFamily: 'Consolas, Monaco, "Courier New", monospace',
-                    fontSize: '0.82rem',
-                    lineHeight: '1.45',
-                    minHeight: '220px',
-                    whiteSpace: 'pre',
-                    background: '#0f172a',
-                    color: '#e2e8f0',
-                    border: '1px solid #334155',
-                    borderRadius: '8px',
-                    padding: '0.75rem'
-                  }}
+                <LatexCodeEditor
                   value={latexPreamble}
                   onChange={(e) => setLatexPreamble(e.target.value)}
                   placeholder="Nhập các gói \usepackage{...}, \usetikzlibrary{...} hoặc \input{...}"
-                  spellCheck={false}
+                  minHeight="240px"
+                  style={{ height: '260px' }}
                 />
               </div>
             </div>

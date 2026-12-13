@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { FileText, Plus, Trash2, ExternalLink, Save, X, Edit2, ClipboardList } from 'lucide-react';
 import { useRole } from '../context/RoleContext';
-import { getSetting, saveSetting } from '../services/settingService';
+import { getSetting, saveSetting, subscribeToSetting } from '../services/settingService';
 import './Forms.css';
 
 const Forms = () => {
@@ -14,21 +14,50 @@ const Forms = () => {
   const isEditingRef = useRef(false);
   const [tempForms, setTempForms] = useState([...forms]);
 
-  // Load from Supabase (Stale-While-Revalidate)
+  // Load from Supabase + Realtime sync
   useEffect(() => {
+    let active = true;
+    const syncForms = async () => {
+      try {
+        const remoteForms = await getSetting('school_forms', [], true);
+        if (active && Array.isArray(remoteForms) && !isEditingRef.current) {
+          setForms(remoteForms);
+          setTempForms(remoteForms);
+          try { localStorage.setItem('edumanager_forms', JSON.stringify(remoteForms)); } catch {}
+        }
+      } catch (err) {
+        console.error('getSetting cloud error:', err);
+      }
+    };
+
     getSetting('school_forms', [], false).then(localForms => {
-      if (localForms && localForms.length > 0) {
+      if (active && localForms && localForms.length > 0 && !isEditingRef.current) {
         setForms(localForms);
         setTempForms(localForms);
       }
-      getSetting('school_forms', [], true).then(remoteForms => {
-        if (remoteForms && !isEditingRef.current) {
-          setForms(remoteForms);
-          setTempForms(remoteForms);
-          localStorage.setItem('edumanager_forms', JSON.stringify(remoteForms));
-        }
-      }).catch(err => console.error('getSetting cloud error:', err));
     }).catch(err => console.error('getSetting local error:', err));
+
+    syncForms();
+
+    const unsub = subscribeToSetting('school_forms', () => {
+      if (!isEditingRef.current) syncForms();
+    });
+    const handleVisible = () => {
+      if (document.visibilityState === 'visible' && !isEditingRef.current) syncForms();
+    };
+    window.addEventListener('focus', handleVisible);
+    document.addEventListener('visibilitychange', handleVisible);
+    const pollId = setInterval(() => {
+      if (!document.hidden && !isEditingRef.current) syncForms();
+    }, 15000);
+
+    return () => {
+      active = false;
+      unsub();
+      window.removeEventListener('focus', handleVisible);
+      document.removeEventListener('visibilitychange', handleVisible);
+      clearInterval(pollId);
+    };
   }, []);
 
   const handleEdit = () => {
@@ -40,17 +69,18 @@ const Forms = () => {
   const handleSave = async () => {
     // Lọc bỏ những form trống (không có tên hoặc URL)
     const validForms = tempForms.filter(f => f.name.trim() !== '' && f.url.trim() !== '');
-    
+
+    const res = await saveSetting('school_forms', validForms);
+    if (!res?.success) {
+      alert(`⚠️ Không thể lưu biểu mẫu lên máy chủ: ${res?.error || 'Lỗi kết nối'}.\nVui lòng thử lại!`);
+      return;
+    }
+
     setForms(validForms);
     setTempForms(validForms);
-    localStorage.setItem('edumanager_forms', JSON.stringify(validForms));
+    try { localStorage.setItem('edumanager_forms', JSON.stringify(validForms)); } catch {}
     setEditing(false);
     isEditingRef.current = false;
-    try {
-      await saveSetting('school_forms', validForms);
-    } catch (err) {
-      console.error('saveSetting error:', err);
-    }
   };
 
   const handleCancel = () => {

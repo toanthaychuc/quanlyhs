@@ -34,12 +34,24 @@ import { GRADE_10_CURRICULUM } from '../data/grade10Curriculum';
 import { GRADE_11_CURRICULUM } from '../data/grade11Curriculum';
 import { GRADE_12_CURRICULUM } from '../data/grade12Curriculum';
 import DailyReview from '../components/DailyReview';
-import { getClasses } from '../services/classService';
-import { getExams, getStudentHistory, getGamification } from '../services/examService';
-import { getNotices, saveNotice, saveAllNotices, deleteNotice } from '../services/noticeService';
+import { getClasses, subscribeToClasses } from '../services/classService';
+import { getExams, getStudentHistory, getGamification, subscribeToExams } from '../services/examService';
+import { getNotices, saveNotice, deleteNotice, subscribeToNotices } from '../services/noticeService';
+import { getAssignments, subscribeToAssignments } from '../services/assignmentService';
 import { calculateRank } from '../utils/rankUtils';
 import { computeStudentAnalytics, getWeakTopics } from '../utils/analyticsUtils';
 import { BADGES_CONFIG, parseUserBadges } from '../utils/badgeUtils';
+import {
+  AVATAR_OPTIONS,
+  DEFAULT_AVATAR,
+  FRAME_OPTIONS,
+  getFrameStyle,
+  getProfileAppearance,
+  saveProfileAppearance,
+  syncProfileAppearance,
+  syncTeacherProfileAppearance,
+  subscribeToAppearances,
+} from '../utils/avatarUtils';
 import BadgeDetailModal from '../components/BadgeDetailModal';
 import './Dashboard.css';
 
@@ -49,41 +61,26 @@ const CURRICULUM_MAP = {
   '12': GRADE_12_CURRICULUM,
 };
 
-const AVATAR_OPTIONS = [
-  'https://api.dicebear.com/7.x/avataaars/svg?seed=Felix&backgroundColor=b6e3f4',
-  'https://api.dicebear.com/7.x/avataaars/svg?seed=Aneka&backgroundColor=c0aede',
-  'https://api.dicebear.com/7.x/avataaars/svg?seed=Nala&backgroundColor=ffd5dc',
-  'https://api.dicebear.com/7.x/avataaars/svg?seed=Sasha&backgroundColor=d1d4f9',
-  'https://api.dicebear.com/7.x/avataaars/svg?seed=Oliver&backgroundColor=bbf7d0',
-  'https://api.dicebear.com/7.x/avataaars/svg?seed=Midnight&backgroundColor=fef08a',
-  'https://api.dicebear.com/7.x/avataaars/svg?seed=Bella&backgroundColor=ffdfbf',
-  'https://api.dicebear.com/7.x/avataaars/svg?seed=Max&backgroundColor=e9d5ff',
-  'https://api.dicebear.com/7.x/bottts/svg?seed=Robo1&backgroundColor=b6e3f4',
-  'https://api.dicebear.com/7.x/bottts/svg?seed=Robo2&backgroundColor=ffd5dc',
-  'https://api.dicebear.com/7.x/bottts/svg?seed=Robo3&backgroundColor=bbf7d0',
-  'https://api.dicebear.com/7.x/bottts/svg?seed=Robo4&backgroundColor=fef08a',
-];
-
-const FRAME_OPTIONS = [
-  { id: 'default', name: 'Mặc định', style: { border: '2px solid var(--border-color)', boxShadow: 'var(--shadow-sm)' } },
-  { id: 'gold', name: 'Vàng Kim', style: { border: '2px solid #fbbf24', boxShadow: '0 0 10px rgba(251, 191, 36, 0.5), inset 0 0 5px rgba(251, 191, 36, 0.3)' } },
-  { id: 'neon', name: 'Neon', style: { border: '2px solid #22d3ee', boxShadow: '0 0 15px rgba(34, 211, 238, 0.6), inset 0 0 10px rgba(34, 211, 238, 0.4)' } },
-  { id: 'rainbow', name: 'Cầu vồng', style: { padding: '3px', background: 'linear-gradient(45deg, #f87171, #fbbf24, #34d399, #60a5fa, #c084fc)', border: 'none' } }
-];
-
 const CHAPTER_COLORS = ['#4f46e5', '#0ea5e9', '#10b981', '#f59e0b', '#ec4899', '#8b5cf6', '#06b6d4', '#14b8a6', '#f97316'];
 
 const Dashboard = () => {
   const navigate = useNavigate();
   const { role, isTeacher, isStudent, currentStudentId } = useRole();
-  const hasLocalChangesRef = useRef(false);
-  const noticeSaveTimeoutRef = useRef(null);
-  const [isCloudSynced, setIsCloudSynced] = useState(false);
+  const [isSavingNotice, setIsSavingNotice] = useState(false);
 
   // Xác định thông tin lớp và khối của học sinh
   const [studentInfo, setStudentInfo] = useState({ grade: '12', className: 'Lớp 12T6', classId: '' });
   const [completedExamsMap, setCompletedExamsMap] = useState({});
   const [allExamsList, setAllExamsList] = useState([]);
+  const [allAssignmentsList, setAllAssignmentsList] = useState(() => {
+    try {
+      const raw = localStorage.getItem('edumanager_class_assignments_v2');
+      const parsed = raw ? JSON.parse(raw) : [];
+      return Array.isArray(parsed) ? parsed : [];
+    } catch {
+      return [];
+    }
+  });
   const [dueTasks, setDueTasks] = useState([]);
   
   // Gamification (XP, Streak, Badges)
@@ -134,67 +131,59 @@ const Dashboard = () => {
     return list;
   }, [gamificationData.badges]);
 
-  // Bảng tin thông báo
+  // Bảng tin thông báo (đồng bộ trực tiếp với Supabase, không ghi đè dữ liệu máy chủ từ localStorage)
   const [notices, setNotices] = useState(() => {
     try {
       const saved = localStorage.getItem('edumanager_notices');
-      return saved ? JSON.parse(saved) : [
-        {
-          id: 1,
-          title: '📌 Ghim: Lịch khai giảng đợt Luyện đề Nâng cao Toán 12',
-          author: 'Thầy Lê Công Chức',
-          date: 'Hôm nay lúc 07:30',
-          content: 'Tất cả các em tải đề ôn tập đợt 4 tại mục Tài liệu để chuẩn bị cho buổi học tối nay.',
-          isPinned: true,
-          targetClass: 'ALL'
-        },
-        {
-          id: 2,
-          title: 'Cập nhật bộ tài liệu 100 câu Vận dụng cao Oxyz',
-          author: 'Bộ môn Toán NP & THTH',
-          date: 'Hôm qua',
-          content: 'Đã có file PDF lời giải chi tiết và video hướng dẫn bấm máy tính Casio.',
-          isPinned: false,
-          targetClass: 'ALL'
-        }
-      ];
+      const parsed = saved ? JSON.parse(saved) : [];
+      return Array.isArray(parsed) ? parsed : [];
     } catch {
       return [];
     }
   });
 
-  // Tải notices từ Supabase (Stale-While-Revalidate)
+  // Tải & đồng bộ realtime bảng tin thông báo từ Supabase
   useEffect(() => {
-    // 1. Local
-    getNotices(false).then(data => {
-      if (data && data.length > 0) setNotices(data);
-      // 2. Cloud
-      getNotices(true).then(freshData => {
-        if (!hasLocalChangesRef.current && Array.isArray(freshData)) {
+    let active = true;
+    const syncNoticesFromCloud = async () => {
+      try {
+        const freshData = await getNotices(true);
+        if (active && Array.isArray(freshData)) {
           setNotices(freshData);
         }
-        setIsCloudSynced(true);
-      }).catch(err => {
+      } catch (err) {
         console.error('getNotices cloud error:', err);
-        setIsCloudSynced(true);
-      });
-    }).catch(err => console.error('getNotices local error:', err));
-  }, []);
+      }
+    };
 
-  // Tự động đồng bộ lên Supabase mỗi 1.5s
-  useEffect(() => {
-    localStorage.setItem('edumanager_notices', JSON.stringify(notices));
-    if (!isCloudSynced) return;
-    
-    if (noticeSaveTimeoutRef.current) clearTimeout(noticeSaveTimeoutRef.current);
-    noticeSaveTimeoutRef.current = setTimeout(() => {
-      saveAllNotices(notices);
-    }, 1500);
+    getNotices(false).then((data) => {
+      if (active && Array.isArray(data) && data.length > 0) setNotices(data);
+    }).catch(() => {});
+
+    syncNoticesFromCloud();
+
+    const unsubNotices = subscribeToNotices(syncNoticesFromCloud);
+    const handleNoticesUpdated = () => syncNoticesFromCloud();
+    const handleVisible = () => {
+      if (document.visibilityState === 'visible') syncNoticesFromCloud();
+    };
+
+    window.addEventListener('notices_updated', handleNoticesUpdated);
+    window.addEventListener('focus', handleVisible);
+    document.addEventListener('visibilitychange', handleVisible);
+    const pollId = setInterval(() => {
+      if (!document.hidden) syncNoticesFromCloud();
+    }, 15000);
 
     return () => {
-      if (noticeSaveTimeoutRef.current) clearTimeout(noticeSaveTimeoutRef.current);
+      active = false;
+      unsubNotices();
+      window.removeEventListener('notices_updated', handleNoticesUpdated);
+      window.removeEventListener('focus', handleVisible);
+      document.removeEventListener('visibilitychange', handleVisible);
+      clearInterval(pollId);
     };
-  }, [notices, isCloudSynced]);
+  }, []);
 
   const [classList, setClassList] = useState([]);
   const [showNoticeModal, setShowNoticeModal] = useState(false);
@@ -210,13 +199,22 @@ const Dashboard = () => {
     isPinned: false
   });
 
-  // Tải tất cả dữ liệu từ Supabase khi component mount
+  // Tải tất cả dữ liệu từ Supabase & đồng bộ realtime khi có thay đổi
   useEffect(() => {
+    let active = true;
     const loadData = async () => {
       try {
-        // 1. Tải danh sách lớp
-        const classes = await getClasses();
+        const [classes, exams, assignments] = await Promise.all([
+          getClasses(true),
+          getExams(true),
+          getAssignments(true),
+        ]);
+        if (!active) return;
+
         setClassList(classes || []);
+        setAllExamsList(exams || []);
+        setAllAssignmentsList(Array.isArray(assignments) ? assignments : []);
+
         for (const cls of (classes || [])) {
           const found = cls.students?.find(s => s.id === currentStudentId);
           if (found) {
@@ -225,28 +223,50 @@ const Dashboard = () => {
           }
         }
 
-        // 2. Tải danh sách đề thi
-        const exams = await getExams();
-        setAllExamsList(exams || []);
-
-        // 3. Lịch sử làm bài của học sinh
         if (isStudent && currentStudentId) {
-          const history = await getStudentHistory(currentStudentId);
-          setCompletedExamsMap(history || {});
+          const [history, myGami] = await Promise.all([
+            getStudentHistory(currentStudentId),
+            getGamification(currentStudentId),
+          ]);
+          if (!active) return;
 
+          setCompletedExamsMap(history || {});
           const stats = computeStudentAnalytics(history || {}, exams || []);
           setAnalyticsStats(stats);
           setWeakTopics(getWeakTopics(stats, 3));
-
-          // 4. Gamification
-          const myGami = await getGamification(currentStudentId);
           setGamificationData(myGami);
         }
       } catch (err) {
         console.error('Dashboard loadData error:', err);
       }
     };
+
     loadData();
+
+    const unsubClasses = subscribeToClasses(loadData);
+    const unsubExams = subscribeToExams(loadData);
+    const unsubAssignments = subscribeToAssignments(loadData);
+    const handleVisible = () => {
+      if (document.visibilityState === 'visible') loadData();
+    };
+
+    window.addEventListener('classes_updated', loadData);
+    window.addEventListener('exams_updated', loadData);
+    window.addEventListener('assignments_updated', loadData);
+    window.addEventListener('focus', handleVisible);
+    document.addEventListener('visibilitychange', handleVisible);
+
+    return () => {
+      active = false;
+      unsubClasses();
+      unsubExams();
+      unsubAssignments();
+      window.removeEventListener('classes_updated', loadData);
+      window.removeEventListener('exams_updated', loadData);
+      window.removeEventListener('assignments_updated', loadData);
+      window.removeEventListener('focus', handleVisible);
+      document.removeEventListener('visibilitychange', handleVisible);
+    };
   }, [currentStudentId, role, isStudent]);
 
   useEffect(() => {
@@ -284,76 +304,119 @@ const Dashboard = () => {
 
   const handleSaveNotice = async (e) => {
     e.preventDefault();
+    if (isSavingNotice) return;
     if (!noticeForm.title.trim() || !noticeForm.content.trim()) return;
-    hasLocalChangesRef.current = true;
 
-    let updatedNotices;
     const now = new Date();
     const formattedDate = `Hôm nay lúc ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
     const noticeId = editingNotice ? editingNotice.id : crypto.randomUUID();
 
-    if (editingNotice) {
-      updatedNotices = notices.map(n => n.id === noticeId ? {
-        ...n,
-        title: noticeForm.title.trim(),
-        content: noticeForm.content.trim(),
-        targetClass: noticeForm.targetClass,
-        isPinned: noticeForm.isPinned,
-        date: formattedDate
-      } : n);
-    } else {
-      const newNotice = {
-        id: noticeId,
-        title: noticeForm.title.trim(),
-        content: noticeForm.content.trim(),
-        author: 'Thầy Lê Công Chức',
-        date: formattedDate,
-        isPinned: noticeForm.isPinned,
-        targetClass: noticeForm.targetClass
-      };
-      updatedNotices = [newNotice, ...notices];
-    }
+    const noticePayload = {
+      id: noticeId,
+      title: noticeForm.title.trim(),
+      content: noticeForm.content.trim(),
+      author: editingNotice?.author || 'Thầy Lê Công Chức',
+      date: formattedDate,
+      isPinned: Boolean(noticeForm.isPinned),
+      targetClass: noticeForm.targetClass || 'ALL',
+    };
 
-    setNotices(updatedNotices);
-    localStorage.setItem('edumanager_notices', JSON.stringify(updatedNotices));
-    setShowNoticeModal(false);
-
+    setIsSavingNotice(true);
     try {
-      await saveNotice({ ...noticeForm, id: noticeId });
-    } catch (err) {
-      console.error(err);
+      const saveRes = await saveNotice(noticePayload);
+      if (!saveRes?.success) {
+        alert(`⚠️ Không thể lưu thông báo lên máy chủ: ${saveRes?.error || 'Lỗi kết nối'}.\nVui lòng kiểm tra kết nối mạng và thử lại!`);
+        return;
+      }
+
+      const savedNotice = saveRes.notice || noticePayload;
+      const updatedNotices = editingNotice
+        ? notices.map((n) => (n.id === editingNotice.id ? savedNotice : n))
+        : [savedNotice, ...notices.filter((n) => n.id !== savedNotice.id)];
+
+      setNotices(updatedNotices);
+      setShowNoticeModal(false);
+    } finally {
+      setIsSavingNotice(false);
     }
   };
 
-  const handleDeleteNotice = (id) => {
-    if (window.confirm('Bạn có chắc chắn muốn xóa thông báo này?')) {
-      hasLocalChangesRef.current = true;
-      const updatedNotices = notices.filter(n => n.id !== id);
-      setNotices(updatedNotices);
-      localStorage.setItem('edumanager_notices', JSON.stringify(updatedNotices));
-      deleteNotice(id);
+  const handleDeleteNotice = async (id) => {
+    if (!window.confirm('Bạn có chắc chắn muốn xóa thông báo này?')) return;
+    const prevNotices = notices;
+    const updatedNotices = notices.filter((n) => n.id !== id);
+    setNotices(updatedNotices);
+
+    const res = await deleteNotice(id);
+    if (!res?.success) {
+      setNotices(prevNotices);
+      alert(`Không thể xóa thông báo trên máy chủ: ${res?.error || 'Vui lòng thử lại.'}`);
     }
   };
 
   const studentGrade = isStudent ? studentInfo.grade : '12';
   const currentCurriculum = CURRICULUM_MAP[studentGrade] || GRADE_12_CURRICULUM;
 
-  // Trạng thái Avatar và Khung viền
-  const [userAvatar, setUserAvatar] = useState(() => {
-    return localStorage.getItem('edumanager_avatar') || AVATAR_OPTIONS[0];
-  });
-  const [userFrame, setUserFrame] = useState(() => {
-    return localStorage.getItem('edumanager_frame') || 'default';
-  });
+  // Trạng thái Avatar và Khung viền (đồng bộ với Sidebar góc trái dưới & đa thiết bị)
+  const [userAvatar, setUserAvatar] = useState(() => getProfileAppearance({ isTeacher, studentId: currentStudentId }).avatar);
+  const [userFrame, setUserFrame] = useState(() => getProfileAppearance({ isTeacher, studentId: currentStudentId }).frame);
+  const [teacherAppearance, setTeacherAppearance] = useState(() => getProfileAppearance({ isTeacher: true }));
+  const [draftAvatar, setDraftAvatar] = useState(userAvatar);
+  const [draftFrame, setDraftFrame] = useState(userFrame);
   const [showAvatarModal, setShowAvatarModal] = useState(false);
 
-  const saveAvatarSettings = (avatar, frameId) => {
+  const openAvatarModal = () => {
+    setDraftAvatar(userAvatar);
+    setDraftFrame(userFrame);
+    setShowAvatarModal(true);
+  };
+
+  useEffect(() => {
+    const syncFromStorage = () => {
+      const appearance = getProfileAppearance({ isTeacher, studentId: currentStudentId });
+      setUserAvatar(appearance.avatar);
+      setUserFrame(appearance.frame);
+      setTeacherAppearance(getProfileAppearance({ isTeacher: true }));
+    };
+
+    const syncFromCloud = () => {
+      syncProfileAppearance({ isTeacher, studentId: currentStudentId }).then((appearance) => {
+        if (appearance) {
+          setUserAvatar(appearance.avatar);
+          setUserFrame(appearance.frame);
+        }
+      });
+      syncTeacherProfileAppearance().then((tApp) => {
+        if (tApp) setTeacherAppearance(tApp);
+      });
+    };
+
+    syncFromStorage();
+    syncFromCloud();
+
+    const unsubAppearances = subscribeToAppearances(syncFromCloud);
+    const handleFocus = () => {
+      if (document.visibilityState === 'visible') syncFromCloud();
+    };
+
+    window.addEventListener('avatar_updated', syncFromStorage);
+    window.addEventListener('storage', syncFromStorage);
+    window.addEventListener('focus', handleFocus);
+    document.addEventListener('visibilitychange', handleFocus);
+    return () => {
+      unsubAppearances();
+      window.removeEventListener('avatar_updated', syncFromStorage);
+      window.removeEventListener('storage', syncFromStorage);
+      window.removeEventListener('focus', handleFocus);
+      document.removeEventListener('visibilitychange', handleFocus);
+    };
+  }, [isTeacher, currentStudentId]);
+
+  const saveAvatarSettings = async (avatar, frameId) => {
     setUserAvatar(avatar);
     setUserFrame(frameId);
-    localStorage.setItem('edumanager_avatar', avatar);
-    localStorage.setItem('edumanager_frame', frameId);
     setShowAvatarModal(false);
-    window.dispatchEvent(new Event('avatar_updated'));
+    await saveProfileAppearance({ avatar, frame: frameId, isTeacher, studentId: currentStudentId });
   };
 
   // Tính toán % tiến độ thực tế theo từng chương an toàn
@@ -390,69 +453,59 @@ const Dashboard = () => {
   const totalPercentSum = topicProgressList.reduce((acc, curr) => acc + curr.progress, 0);
   const averageProgressPercent = topicProgressList.length > 0 ? Math.round(totalPercentSum / topicProgressList.length) : 0;
 
-  // Lấy danh sách bài tập sắp đến hạn (Due Soon) cho học sinh
+  // Lấy danh sách bài tập sắp đến hạn (Due Soon) cho học sinh từ dữ liệu đã đồng bộ Supabase
   useEffect(() => {
     if (isStudent && currentStudentId && studentInfo.classId) {
       try {
-        const asgRaw = localStorage.getItem('edumanager_class_assignments_v2');
-        if (asgRaw) {
-          const allAssignments = JSON.parse(asgRaw);
-          const now = new Date();
-          const msIn3Days = 3 * 24 * 60 * 60 * 1000;
-          
-          const filtered = allAssignments.filter(asg => {
-             if (asg.classId !== studentInfo.classId) return false;
-             if (asg.isHidden) return false;
-             
-             // Bỏ qua các bài đã nộp
-             const submissions = asg.submissions || {};
-             const submitted = submissions[currentStudentId] || submissions[currentStudentId.replace('10T8-', 'HS')] || submissions[currentStudentId.replace('HS', '10T8-')];
-             if (submitted) return false;
+        const now = new Date();
+        const msIn3Days = 3 * 24 * 60 * 60 * 1000;
 
-             if (!asg.deadline) return false;
-             const deadlineDate = new Date(asg.deadline);
-             const diff = deadlineDate.getTime() - now.getTime();
-             
-             // Nằm trong tương lai và trong vòng 3 ngày
-             return diff > 0 && diff <= msIn3Days;
-          });
+        const filtered = (allAssignmentsList || []).filter(asg => {
+          if (asg.classId !== studentInfo.classId) return false;
+          if (asg.isHidden) return false;
 
-          const formattedTasks = filtered.map(asg => {
-             const deadlineDate = new Date(asg.deadline);
-             const diffHours = (deadlineDate.getTime() - now.getTime()) / (1000 * 3600);
-             
-             let deadlineText = '';
-             const hours = String(deadlineDate.getHours()).padStart(2, '0');
-             const mins = String(deadlineDate.getMinutes()).padStart(2, '0');
-             if (diffHours <= 24) deadlineText = `Hôm nay, ${hours}:${mins}`;
-             else if (diffHours <= 48) deadlineText = `Ngày mai, ${hours}:${mins}`;
-             else deadlineText = `${deadlineDate.toLocaleDateString('vi-VN')} ${hours}:${mins}`;
+          const submissions = asg.submissions || {};
+          const submitted = submissions[currentStudentId] || submissions[currentStudentId.replace('10T8-', 'HS')] || submissions[currentStudentId.replace('HS', '10T8-')];
+          if (submitted) return false;
 
-             return {
-               id: asg.id,
-               title: asg.title,
-               subject: asg.className || 'Bài tập',
-               deadline: deadlineText,
-               isUrgent: diffHours <= 24,
-               questions: asg.questionsCount || 0,
-               link: '/assignments'
-             };
-          });
+          if (!asg.deadline) return false;
+          const deadlineDate = new Date(asg.deadline);
+          const diff = deadlineDate.getTime() - now.getTime();
 
-          // Sắp xếp theo hạn nộp gần nhất
-          formattedTasks.sort((a, b) => {
-             return a.isUrgent === b.isUrgent ? 0 : a.isUrgent ? -1 : 1;
-          });
+          return diff > 0 && diff <= msIn3Days;
+        });
 
-          setDueTasks(formattedTasks);
-        }
+        const formattedTasks = filtered.map(asg => {
+          const deadlineDate = new Date(asg.deadline);
+          const diffHours = (deadlineDate.getTime() - now.getTime()) / (1000 * 3600);
+
+          let deadlineText = '';
+          const hours = String(deadlineDate.getHours()).padStart(2, '0');
+          const mins = String(deadlineDate.getMinutes()).padStart(2, '0');
+          if (diffHours <= 24) deadlineText = `Hôm nay, ${hours}:${mins}`;
+          else if (diffHours <= 48) deadlineText = `Ngày mai, ${hours}:${mins}`;
+          else deadlineText = `${deadlineDate.toLocaleDateString('vi-VN')} ${hours}:${mins}`;
+
+          return {
+            id: asg.id,
+            title: asg.title,
+            subject: asg.className || 'Bài tập',
+            deadline: deadlineText,
+            isUrgent: diffHours <= 24,
+            questions: asg.questionsCount || 0,
+            link: '/assignments'
+          };
+        });
+
+        formattedTasks.sort((a, b) => (a.isUrgent === b.isUrgent ? 0 : a.isUrgent ? -1 : 1));
+        setDueTasks(formattedTasks);
       } catch (e) {
         console.error(e);
       }
     } else {
       setDueTasks([]);
     }
-  }, [isStudent, currentStudentId, studentInfo.classId]);
+  }, [isStudent, currentStudentId, studentInfo.classId, allAssignmentsList]);
 
   const [inProgressExam, setInProgressExam] = useState(null);
   const [suggestedExams, setSuggestedExams] = useState([]);
@@ -613,15 +666,22 @@ const Dashboard = () => {
   });
 
   // Lọc thông báo hiển thị cho học sinh và giáo viên
-  const displayedNotices = isTeacher 
-    ? notices 
-    : notices.filter(n => !n.targetClass || n.targetClass === 'ALL' || n.targetClass === studentInfo.className);
+  const displayedNotices = isTeacher
+    ? notices
+    : notices.filter(n => {
+        const target = (n.targetClass || 'ALL').trim();
+        if (!target || target === 'ALL') return true;
+        if (target.toLowerCase().startsWith('khoi ') || target.toLowerCase().startsWith('khối ')) {
+          return target.split(/\s+/)[1] === String(studentInfo.grade);
+        }
+        return target === studentInfo.classId || target === studentInfo.className;
+      });
 
   // --- TEACHER SPECIFIC DATA ---
   const teacherStats = {
     totalClasses: classList.length,
     totalStudents: classList.reduce((sum, cls) => sum + (cls.students?.length || 0), 0),
-    totalExams: allExamsList.length,
+    totalExams: (allExamsList || []).filter(e => Array.isArray(e.questions) && e.questions.length > 0).length,
     recentAssignments: [],
     needsAttention: [],
     classAverages: []
@@ -629,9 +689,8 @@ const Dashboard = () => {
 
   if (isTeacher) {
     try {
-      const asgRaw = localStorage.getItem('edumanager_class_assignments_v2');
-      if (asgRaw) {
-        const allAssignments = JSON.parse(asgRaw).filter(a => !a.isHidden);
+      const allAssignments = (allAssignmentsList || []).filter(a => !a.isHidden);
+      if (allAssignments.length > 0) {
         const sorted = [...allAssignments].sort((a, b) => new Date(b.createdAt || 0) - new Date(a.createdAt || 0));
         
         teacherStats.recentAssignments = sorted.slice(0, 3).map(asg => {
@@ -751,7 +810,7 @@ const Dashboard = () => {
         {/* Top Right Action */}
         <div style={{ position: 'absolute', top: '1.25rem', right: '1.25rem', zIndex: 2 }}>
           <button 
-            onClick={() => setShowAvatarModal(true)}
+            onClick={openAvatarModal}
             style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', background: 'rgba(0,0,0,0.3)', border: '1px solid rgba(255,255,255,0.1)', color: 'white', padding: '0.4rem 0.75rem', borderRadius: '20px', fontSize: '0.75rem', fontWeight: 600, cursor: 'pointer', transition: 'background 0.2s' }}
             onMouseOver={(e) => e.currentTarget.style.background = 'rgba(0,0,0,0.5)'}
             onMouseOut={(e) => e.currentTarget.style.background = 'rgba(0,0,0,0.3)'}
@@ -775,7 +834,7 @@ const Dashboard = () => {
               ...FRAME_OPTIONS.find(f => f.id === userFrame)?.style,
               border: userFrame === 'default' ? '3px solid rgba(255,255,255,0.8)' : FRAME_OPTIONS.find(f => f.id === userFrame)?.style.border
             }}
-            onClick={() => setShowAvatarModal(true)}
+            onClick={openAvatarModal}
           >
             <img src={userAvatar} alt="Avatar" style={{ width: '100%', height: '100%', objectFit: 'cover', borderRadius: userFrame === 'rainbow' ? '21px' : '20px' }} />
             {userFrame === 'gold' && <div style={{ position: 'absolute', bottom: '-8px', left: '50%', transform: 'translateX(-50%)', background: 'linear-gradient(45deg, #fbbf24, #f59e0b)', borderRadius: '50%', padding: '2px', border: '2px solid white' }}><Award size={14} color="white" /></div>}
@@ -791,7 +850,6 @@ const Dashboard = () => {
                 <>
                   <span style={{ background: 'rgba(0,0,0,0.4)', padding: '0.2rem 0.6rem', borderRadius: '12px', fontSize: '0.7rem', fontWeight: 700, display: 'flex', alignItems: 'center', gap: '4px', border: '1px solid rgba(255,255,255,0.1)' }}>QUẢN TRỊ VIÊN</span>
                   <span style={{ background: 'rgba(0,0,0,0.4)', padding: '0.2rem 0.6rem', borderRadius: '12px', fontSize: '0.7rem', fontWeight: 700, display: 'flex', alignItems: 'center', gap: '4px', border: '1px solid rgba(255,255,255,0.1)' }}>GIÁO VIÊN TOÁN</span>
-                  <span style={{ background: 'rgba(0,0,0,0.4)', padding: '0.2rem 0.6rem', borderRadius: '12px', fontSize: '0.7rem', fontWeight: 700, display: 'flex', alignItems: 'center', gap: '4px', border: '1px solid rgba(255,255,255,0.1)' }}><Award size={10} /> ID: GV-001</span>
                 </>
               ) : (
                 <>
@@ -1140,7 +1198,22 @@ const Dashboard = () => {
         <div className="card">
           <div className="card-title-bar">
             <h3>
-              <Bell size={18} color="#f59e0b" />
+              {!isTeacher ? (
+                <img
+                  src={teacherAppearance?.avatar || DEFAULT_AVATAR}
+                  alt="GV"
+                  style={{
+                    width: '24px',
+                    height: '24px',
+                    borderRadius: '50%',
+                    objectFit: 'cover',
+                    backgroundColor: 'white',
+                    ...getFrameStyle(teacherAppearance?.frame),
+                  }}
+                />
+              ) : (
+                <Bell size={18} color="#f59e0b" />
+              )}
               Bảng Tin {isTeacher ? 'Lớp Học' : 'Giáo Viên'}
             </h3>
             <div className="flex items-center gap-2">
@@ -1678,15 +1751,15 @@ const Dashboard = () => {
             <div style={{ padding: '1.5rem' }}>
               <div style={{ marginBottom: '1.5rem' }}>
                 <h4 style={{ fontSize: '0.95rem', fontWeight: 600, marginBottom: '0.75rem' }}>Chọn Avatar</h4>
-                <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap' }}>
+                <div style={{ display: 'flex', gap: '0.9rem', flexWrap: 'wrap', maxHeight: '240px', overflowY: 'auto', padding: '6px 4px' }}>
                   {AVATAR_OPTIONS.map((avatar, idx) => (
                     <div 
                       key={idx}
-                      onClick={() => setUserAvatar(avatar)}
+                      onClick={() => setDraftAvatar(avatar)}
                       style={{ 
                         width: '64px', height: '64px', borderRadius: '50%', cursor: 'pointer',
-                        border: userAvatar === avatar ? '3px solid var(--primary-color)' : '3px solid transparent',
-                        transition: 'transform 0.2s', transform: userAvatar === avatar ? 'scale(1.1)' : 'scale(1)',
+                        border: draftAvatar === avatar ? '3px solid var(--primary-color)' : '3px solid transparent',
+                        transition: 'transform 0.2s', transform: draftAvatar === avatar ? 'scale(1.1)' : 'scale(1)',
                         backgroundColor: 'white'
                       }}
                     >
@@ -1702,12 +1775,12 @@ const Dashboard = () => {
                   {FRAME_OPTIONS.map((frame) => (
                     <div 
                       key={frame.id}
-                      onClick={() => setUserFrame(frame.id)}
+                      onClick={() => setDraftFrame(frame.id)}
                       style={{ 
                         padding: '0.75rem', borderRadius: 'var(--radius-md)', cursor: 'pointer',
                         textAlign: 'center', fontSize: '0.85rem', fontWeight: 500,
-                        border: userFrame === frame.id ? '2px solid var(--primary-color)' : '1px solid var(--border-color)',
-                        background: userFrame === frame.id ? 'var(--bg-color)' : 'transparent',
+                        border: draftFrame === frame.id ? '2px solid var(--primary-color)' : '1px solid var(--border-color)',
+                        background: draftFrame === frame.id ? 'var(--bg-color)' : 'transparent',
                         color: 'var(--text-primary)'
                       }}
                     >
@@ -1724,7 +1797,7 @@ const Dashboard = () => {
 
             <div className="modal-actions" style={{ display: 'flex', justifyContent: 'flex-end', gap: '0.75rem', padding: '0 1.5rem 1.5rem' }}>
               <button className="btn btn-secondary" onClick={() => setShowAvatarModal(false)}>Đóng</button>
-              <button className="btn btn-primary" onClick={() => saveAvatarSettings(userAvatar, userFrame)}>Lưu thay đổi</button>
+              <button className="btn btn-primary" onClick={() => saveAvatarSettings(draftAvatar, draftFrame)}>Lưu thay đổi</button>
             </div>
           </div>
         </div>

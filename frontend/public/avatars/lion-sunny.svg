@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 360" width="360" height="360">
+  <rect width="360" height="360" fill="#fef9c3" />
+  <!-- Fluffy scalloped sunny mane -->
+  <circle cx="180" cy="174" r="106" fill="#fb923c" stroke="#5b3e31" stroke-width="6" stroke-dasharray="34 10" />
+  <circle cx="180" cy="174" r="98" fill="#fb923c" stroke="#5b3e31" stroke-width="5.5" />
+  <!-- Ears -->
+  <circle cx="116" cy="108" r="22" fill="#fcd34d" stroke="#5b3e31" stroke-width="5.5" />
+  <circle cx="116" cy="108" r="11" fill="#fb923c" />
+  <circle cx="244" cy="108" r="22" fill="#fcd34d" stroke="#5b3e31" stroke-width="5.5" />
+  <circle cx="244" cy="108" r="11" fill="#fb923c" />
+  <!-- Body -->
+  <path d="M126 254 C116 280, 118 314, 140 328 L220 328 C242 314, 244 280, 234 254 Z" fill="#fcd34d" stroke="#5b3e31" stroke-width="6" stroke-linejoin="round" />
+  <!-- Face -->
+  <ellipse cx="180" cy="178" rx="74" ry="64" fill="#fde68a" stroke="#5b3e31" stroke-width="5.5" />
+  <!-- Eyes -->
+  <circle cx="144" cy="168" r="12" fill="#4a3127" />
+  <circle cx="140" cy="163" r="4.5" fill="#ffffff" />
+  <circle cx="216" cy="168" r="12" fill="#4a3127" />
+  <circle cx="212" cy="163" r="4.5" fill="#ffffff" />
+  <!-- Muzzle & nose -->
+  <ellipse cx="180" cy="192" rx="22" ry="16" fill="#fef9c3" />
+  <polygon points="171,182 189,182 180,192" fill="#5b3e31" stroke="#5b3e31" stroke-width="3" stroke-linejoin="round" />
+  <path d="M170 200 Q175 207 180 201 Q185 207 190 200" fill="none" stroke="#5b3e31" stroke-width="4.5" stroke-linecap="round" />
+  <!-- Rosy cheeks -->
+  <ellipse cx="128" cy="190" rx="15" ry="9" fill="#fca5a5" opacity="0.8" />
+  <ellipse cx="232" cy="190" rx="15" ry="9" fill="#fca5a5" opacity="0.8" />
+</svg>

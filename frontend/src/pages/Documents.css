@@ -700,6 +700,14 @@
   to { transform: translateY(0); opacity: 1; }
 }
 
+@keyframes docSpin {
+  to { transform: rotate(360deg); }
+}
+
+.doc-spin {
+  animation: docSpin 1s linear infinite;
+}
+
 @media (max-width: 768px) {
   .page-header {
     flex-direction: column;

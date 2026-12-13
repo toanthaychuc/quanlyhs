@@ -1,4 +1,4 @@
-// Bộ xử lý và chuẩn hóa toàn diện theo ex_test.sty và bộ macro cá nhân của giáo viên
+// Bộ xử lý và chuẩn hóa toàn diện theo ex_test.sty và LaTeX chuẩn
 
 export const stripLatexComments = (text = '') => {
   if (!text) return '';
@@ -31,15 +31,49 @@ export const cleanQuestionObj = (q) => {
   };
 };
 
+// Kiểm tra ký tự tại pos có bị escape bởi số lẻ dấu '\' phía trước không
+export const isEscapedAt = (str, pos) => {
+  let backslashes = 0;
+  for (let i = pos - 1; i >= 0 && str[i] === '\\'; i--) {
+    backslashes++;
+  }
+  return backslashes % 2 === 1;
+};
+
+// Trích xuất một nhóm cân bằng {...} hoặc [...] bắt đầu từ startPos (bỏ qua khoảng trắng)
+export const extractBalancedGroupAt = (str, fromPos, openCh = '{', closeCh = '}') => {
+  let pos = fromPos;
+  while (pos < str.length && /\s/.test(str[pos])) pos++;
+  if (pos >= str.length || str[pos] !== openCh) return null;
+
+  let depth = 0;
+  const startContent = pos + 1;
+  for (let i = pos; i < str.length; i++) {
+    if (str[i] === openCh && !isEscapedAt(str, i)) {
+      depth++;
+    } else if (str[i] === closeCh && !isEscapedAt(str, i)) {
+      depth--;
+      if (depth === 0) {
+        return {
+          content: str.slice(startContent, i),
+          startPos: pos,
+          endPos: i + 1
+        };
+      }
+    }
+  }
+  return null;
+};
+
 export const extractBracedBlocks = (text = '') => {
   const list = [];
   let depth = 0;
   let start = -1;
   for (let i = 0; i < text.length; i++) {
-    if (text[i] === '{') {
+    if (text[i] === '{' && !isEscapedAt(text, i)) {
       if (depth === 0) start = i + 1;
       depth++;
-    } else if (text[i] === '}') {
+    } else if (text[i] === '}' && !isEscapedAt(text, i)) {
       depth--;
       if (depth === 0 && start !== -1) {
         list.push(text.slice(start, i));
@@ -51,11 +85,12 @@ export const extractBracedBlocks = (text = '') => {
 };
 
 // Hàm bóc tách cấu trúc \immini / \imminiL kèm mọi tham số tuỳ chọn [thm], [d], [1]...
-export const parseImminiBlock = (text = '') => {
+export const parseImminiBlock = (text = '', startFrom = 0, { allowPartial = false } = {}) => {
   if (!text) return null;
-  const match = text.match(/\\(?:immini|imminiL)\b/);
+  const sub = text.slice(startFrom);
+  const match = sub.match(/\\(?:immini|imminiL)\b/);
   if (!match) return null;
-  const imIdx = match.index;
+  const imIdx = startFrom + match.index;
   const isLeftMode = match[0] === '\\imminiL';
 
   let pos = imIdx + match[0].length;
@@ -64,44 +99,43 @@ export const parseImminiBlock = (text = '') => {
     if (/\s/.test(text[pos])) {
       pos++;
     } else if (text[pos] === '[') {
-      const closeBracket = text.indexOf(']', pos);
-      if (closeBracket !== -1) {
-        pos = closeBracket + 1;
-      } else {
-        break;
-      }
+      const optGroup = extractBalancedGroupAt(text, pos, '[', ']');
+      if (optGroup) pos = optGroup.endPos;
+      else break;
     } else {
       break;
     }
   }
 
-  // Hàm trích xuất 1 khối {...} cân bằng
-  const extractNextBraced = (str, fromPos) => {
-    while (fromPos < str.length && /\s/.test(str[fromPos])) fromPos++;
-    if (fromPos >= str.length || str[fromPos] !== '{') return null;
+  const firstArg = extractBalancedGroupAt(text, pos, '{', '}');
+  if (!firstArg) {
+    if (!allowPartial) return null;
+    return {
+      imIdx,
+      fullEndPos: pos,
+      isLeftMode,
+      leftPart: null,
+      rightPart: null,
+      malformed: true,
+      beforeText: text.slice(0, imIdx),
+      afterText: text.slice(pos)
+    };
+  }
 
-    let depth = 0;
-    let startContent = fromPos + 1;
-    for (let i = fromPos; i < str.length; i++) {
-      if (str[i] === '{') depth++;
-      else if (str[i] === '}') {
-        depth--;
-        if (depth === 0) {
-          return {
-            content: str.slice(startContent, i),
-            endPos: i + 1
-          };
-        }
-      }
-    }
-    return null;
-  };
-
-  const firstArg = extractNextBraced(text, pos);
-  if (!firstArg) return null;
-
-  const secondArg = extractNextBraced(text, firstArg.endPos);
-  if (!secondArg) return null;
+  const secondArg = extractBalancedGroupAt(text, firstArg.endPos, '{', '}');
+  if (!secondArg) {
+    if (!allowPartial) return null;
+    return {
+      imIdx,
+      fullEndPos: firstArg.endPos,
+      isLeftMode,
+      leftPart: firstArg.content,
+      rightPart: null,
+      singleArg: true,
+      beforeText: text.slice(0, imIdx),
+      afterText: text.slice(firstArg.endPos)
+    };
+  }
 
   return {
     imIdx,
@@ -114,8 +148,8 @@ export const parseImminiBlock = (text = '') => {
   };
 };
 
-// Hàm thay thế các macro LaTeX có dấu ngoặc nhọn {...} lồng nhau cân bằng
-export const replaceMacroWithBraces = (text, macroName, transformFn) => {
+// Hàm thay thế các macro LaTeX có dấu ngoặc nhọn {...} lồng nhau cân bằng (hỗ trợ bỏ qua [opt])
+export const replaceMacroWithBraces = (text, macroName, transformFn, allowOptionalBracket = false) => {
   let result = '';
   let i = 0;
   while (i < text.length) {
@@ -125,39 +159,35 @@ export const replaceMacroWithBraces = (text, macroName, transformFn) => {
       break;
     }
 
-    result += text.slice(i, idx);
-    let openIdx = text.indexOf('{', idx + macroName.length);
-    const inBetween = text.slice(idx + macroName.length, openIdx);
+    // Đảm bảo match đúng tên lệnh (không khớp tiền tố của lệnh dài hơn)
+    const charAfter = text[idx + macroName.length];
+    if (charAfter && /[a-zA-Z]/.test(charAfter)) {
+      result += text.slice(i, idx + macroName.length);
+      i = idx + macroName.length;
+      continue;
+    }
 
-    if (openIdx === -1 || inBetween.trim() !== '') {
+    result += text.slice(i, idx);
+    let scanPos = idx + macroName.length;
+    while (scanPos < text.length && /\s/.test(text[scanPos])) scanPos++;
+
+    if (allowOptionalBracket && text[scanPos] === '[') {
+      const opt = extractBalancedGroupAt(text, scanPos, '[', ']');
+      if (opt) {
+        scanPos = opt.endPos;
+        while (scanPos < text.length && /\s/.test(text[scanPos])) scanPos++;
+      }
+    }
+
+    const argGroup = extractBalancedGroupAt(text, scanPos, '{', '}');
+    if (!argGroup) {
       result += macroName;
       i = idx + macroName.length;
       continue;
     }
 
-    let depth = 1;
-    let closeIdx = -1;
-    for (let k = openIdx + 1; k < text.length; k++) {
-      if (text[k] === '{') depth++;
-      else if (text[k] === '}') {
-        depth--;
-        if (depth === 0) {
-          closeIdx = k;
-          break;
-        }
-      }
-    }
-
-    if (closeIdx === -1) {
-      result += text.slice(idx);
-      break;
-    }
-
-    const content = text.slice(openIdx + 1, closeIdx);
-
-    // Bắt thêm đoạn hệ quả đi kèm phía sau (ví dụ: \heva{...} \Rightarrow \vv{AB}=\vv{DC})
     let trailingMath = '';
-    let nextIdx = closeIdx + 1;
+    let nextIdx = argGroup.endPos;
     const remaining = text.slice(nextIdx);
     const trailingMatch = remaining.match(/^(\s*\\(?:Rightarrow|Leftrightarrow|=)\s*[^$\n\r]+)/);
     if (trailingMatch) {
@@ -165,13 +195,13 @@ export const replaceMacroWithBraces = (text, macroName, transformFn) => {
       nextIdx += trailingMatch[0].length;
     }
 
-    result += transformFn(content, trailingMath);
+    result += transformFn(argGroup.content, trailingMath);
     i = nextIdx;
   }
   return result;
 };
 
-export const replaceTwoArgMacro = (text, macroName, transformFn) => {
+export const replaceTwoArgMacro = (text, macroName, transformFn, allowOptionalBracket = false) => {
   let result = '';
   let i = 0;
   while (i < text.length) {
@@ -181,67 +211,79 @@ export const replaceTwoArgMacro = (text, macroName, transformFn) => {
       break;
     }
 
-    result += text.slice(i, idx);
-    let openIdx1 = text.indexOf('{', idx + macroName.length);
-    const inBetween1 = text.slice(idx + macroName.length, openIdx1);
+    const charAfter = text[idx + macroName.length];
+    if (charAfter && /[a-zA-Z]/.test(charAfter)) {
+      result += text.slice(i, idx + macroName.length);
+      i = idx + macroName.length;
+      continue;
+    }
 
-    if (openIdx1 === -1 || inBetween1.trim() !== '') {
+    result += text.slice(i, idx);
+    let scanPos = idx + macroName.length;
+    while (scanPos < text.length && /\s/.test(text[scanPos])) scanPos++;
+
+    if (allowOptionalBracket && text[scanPos] === '[') {
+      const opt = extractBalancedGroupAt(text, scanPos, '[', ']');
+      if (opt) {
+        scanPos = opt.endPos;
+        while (scanPos < text.length && /\s/.test(text[scanPos])) scanPos++;
+      }
+    }
+
+    const arg1 = extractBalancedGroupAt(text, scanPos, '{', '}');
+    if (!arg1) {
       result += macroName;
       i = idx + macroName.length;
       continue;
     }
 
-    let depth1 = 1;
-    let closeIdx1 = -1;
-    for (let k = openIdx1 + 1; k < text.length; k++) {
-      if (text[k] === '{') depth1++;
-      else if (text[k] === '}') {
-        depth1--;
-        if (depth1 === 0) {
-          closeIdx1 = k;
-          break;
-        }
-      }
-    }
-
-    if (closeIdx1 === -1) {
-      result += text.slice(idx);
-      break;
-    }
-
-    const arg1 = text.slice(openIdx1 + 1, closeIdx1);
-
-    let openIdx2 = text.indexOf('{', closeIdx1 + 1);
-    const inBetween2 = text.slice(closeIdx1 + 1, openIdx2);
-
-    if (openIdx2 === -1 || inBetween2.trim() !== '') {
-      result += text.slice(idx, closeIdx1 + 1);
-      i = closeIdx1 + 1;
+    const arg2 = extractBalancedGroupAt(text, arg1.endPos, '{', '}');
+    if (!arg2) {
+      result += text.slice(idx, arg1.endPos);
+      i = arg1.endPos;
       continue;
     }
 
-    let depth2 = 1;
-    let closeIdx2 = -1;
-    for (let k = openIdx2 + 1; k < text.length; k++) {
-      if (text[k] === '{') depth2++;
-      else if (text[k] === '}') {
-        depth2--;
-        if (depth2 === 0) {
-          closeIdx2 = k;
-          break;
+    result += transformFn(arg1.content, arg2.content);
+    i = arg2.endPos;
+  }
+  return result;
+};
+
+// Xóa bỏ các khai báo preamble/macro không render nội dung (hỗ trợ nhiều cặp {...} và [...])
+const stripDeclarationMacro = (text, regexPattern, argSpecs) => {
+  const regex = new RegExp(regexPattern, 'g');
+  let result = '';
+  let pos = 0;
+  let match;
+
+  while ((match = regex.exec(text)) !== null) {
+    if (match.index < pos) continue;
+    result += text.slice(pos, match.index);
+    let scan = match.index + match[0].length;
+
+    for (const spec of argSpecs) {
+      while (scan < text.length && /\s/.test(text[scan])) scan++;
+      if (spec === '?[]' && text[scan] === '[') {
+        const g = extractBalancedGroupAt(text, scan, '[', ']');
+        if (g) scan = g.endPos;
+      } else if (spec === '{}') {
+        if (text[scan] === '{') {
+          const g = extractBalancedGroupAt(text, scan, '{', '}');
+          if (g) scan = g.endPos;
+        } else if (text[scan] === '\\') {
+          // Hỗ trợ \renewcommand\arraystretch{1.3} hoặc \def\dotEX{}
+          const cmdMatch = text.slice(scan).match(/^\\[a-zA-Z@]+/);
+          if (cmdMatch) scan += cmdMatch[0].length;
         }
       }
     }
 
-    if (closeIdx2 === -1) {
-      result += text.slice(idx);
-      break;
-    }
-
-    const arg2 = text.slice(openIdx2 + 1, closeIdx2);
-    result += transformFn(arg1, arg2);
-    i = closeIdx2 + 1;
+    pos = scan;
+    regex.lastIndex = scan;
   }
+
+  result += text.slice(pos);
   return result;
 };
 
@@ -264,21 +306,19 @@ export const extractBalancedTabulars = (text) => {
     // Bỏ qua tuỳ chọn [t], [b], v.v.
     while (pos < text.length && /\s/.test(text[pos])) pos++;
     if (text[pos] === '[') {
-      const closeBracket = text.indexOf(']', pos);
-      if (closeBracket !== -1) pos = closeBracket + 1;
+      const opt = extractBalancedGroupAt(text, pos, '[', ']');
+      if (opt) pos = opt.endPos;
+    }
+
+    // Với tabular*: bỏ qua width {len} trước {cols}
+    if (envName.toLowerCase().startsWith('tabular*')) {
+      const widthArg = extractBalancedGroupAt(text, pos, '{', '}');
+      if (widthArg) pos = widthArg.endPos;
     }
 
     // Bỏ qua định nghĩa cột {cols}, có thể lồng ngoặc nhọn như {*{3}{c}}
-    while (pos < text.length && /\s/.test(text[pos])) pos++;
-    if (text[pos] === '{') {
-      let bDepth = 1;
-      pos++;
-      while (pos < text.length && bDepth > 0) {
-        if (text[pos] === '{') bDepth++;
-        else if (text[pos] === '}') bDepth--;
-        pos++;
-      }
-    }
+    const colArg = extractBalancedGroupAt(text, pos, '{', '}');
+    if (colArg) pos = colArg.endPos;
 
     const contentStart = pos;
     let depth = 1;
@@ -336,19 +376,44 @@ export const extractBalancedTabulars = (text) => {
 export const normalizeLatexString = (str = '') => {
   if (!str) return '';
 
-  let text = stripLatexComments(str);
+  let text = stripLatexComments(String(str).normalize('NFC'));
 
   // Khử các khoảng trắng/tab thụt lề thừa từ source code LaTeX ở đầu mỗi dòng
   text = text.replace(/^[ \t]+/gm, '');
 
-  // 0. Xử lý các dạng \immini, \imminiL kèm mọi tuỳ chọn [thm], [d]... trước khi bị mất ngoặc nhọn
-  let imData;
-  while ((imData = parseImminiBlock(text)) !== null) {
-    const { imIdx, fullEndPos, leftPart, rightPart, isLeftMode } = imData;
-    const mode = isLeftMode ? 'IMMINI_LEFT' : 'IMMINI_RIGHT';
-    text = text.slice(0, imIdx) + 
-           `\n\n__BEGIN_${mode}__\n\n${leftPart.trim()}\n\n__MID_IMMINI__\n\n${rightPart.trim()}\n\n__END_${mode}__\n\n` + 
-           text.slice(fullEndPos);
+  // [BẢO VỆ TIKZ ĐÃ ĐƯỢC TAG TRƯỚC ĐÓ] (khi gọi lại normalizeLatexString trên cell của bảng)
+  const protectedTikzBlocks = [];
+  text = text.replace(/__BEGIN_TIKZ__([\s\S]*?)__END_TIKZ__/g, (match, inner) => {
+    protectedTikzBlocks.push(inner.trim());
+    return `__TIKZ_RAW_BLOCK_${protectedTikzBlocks.length - 1}__`;
+  });
+
+  // 0. Xử lý các dạng \immini, \imminiL kèm mọi tuỳ chọn [thm], [d]... (resilient với khối thiếu arg)
+  let imSearchStart = 0;
+  let imGuard = 0;
+  while (imGuard++ < 100) {
+    const imData = parseImminiBlock(text, imSearchStart, { allowPartial: true });
+    if (!imData) break;
+
+    if (imData.malformed) {
+      // Bỏ token \immini lỗi để không lọt ra văn bản
+      text = text.slice(0, imData.imIdx) + text.slice(imData.fullEndPos);
+      imSearchStart = imData.imIdx;
+      continue;
+    }
+
+    if (imData.singleArg) {
+      // Nếu chỉ có 1 đối số {...}, giữ lại nội dung bên trong
+      const unwrapped = imData.leftPart.trim();
+      text = text.slice(0, imData.imIdx) + unwrapped + text.slice(imData.fullEndPos);
+      imSearchStart = imData.imIdx;
+      continue;
+    }
+
+    const mode = imData.isLeftMode ? 'IMMINI_LEFT' : 'IMMINI_RIGHT';
+    const replacement = `\n\n__BEGIN_${mode}__\n\n${imData.leftPart.trim()}\n\n__MID_IMMINI__\n\n${imData.rightPart.trim()}\n\n__END_${mode}__\n\n`;
+    text = text.slice(0, imData.imIdx) + replacement + text.slice(imData.fullEndPos);
+    imSearchStart = imData.imIdx + replacement.length;
   }
 
   // Loại bỏ cặp ngoặc nhọn bao quanh toàn bộ hình vẽ TikZ (do người dùng hay gõ nhóm hình)
@@ -361,36 +426,52 @@ export const normalizeLatexString = (str = '') => {
   }
 
   // [BẢO VỆ TIKZ] Trích xuất nguyên vẹn các khối TikZ trước khi các hàm biến đổi văn bản làm sai lệch cú pháp & hash
-  const protectedTikzBlocks = [];
   const tikzExtractRegex = /((?:(?:\\definecolor\{[^}]+\}\{[^}]+\}\{[^}]+\}\s*|\\colorlet\{[^}]+\}\{[^}]+\}\s*)*)\\begin\{tikzpicture(?:\[[^\]]*\])?\}?(?:\[[^\]]*\])?[\s\S]*?\\end\{tikzpicture\})/gi;
   text = text.replace(tikzExtractRegex, (match) => {
     protectedTikzBlocks.push(match.trim());
     return `__TIKZ_RAW_BLOCK_${protectedTikzBlocks.length - 1}__`;
   });
 
-  // 1. Tự động loại bỏ Preamble khai báo gói và cài đặt trang nếu giáo viên dán cả file .tex
-  text = text.replace(/\\documentclass(?:\[[^\]]*\])?\{[^}]*\}/gi, '');
-  text = text.replace(/\\usepackage(?:\[[^\]]*\])?\{[^}]*\}/gi, '');
-  text = text.replace(/\\usetikzlibrary\{[^}]*\}/gi, '');
-  text = text.replace(/\\usepgfplotslibrary\{[^}]*\}/gi, '');
-  text = text.replace(/\\pgfplotsset\{[^}]*\}/gi, '');
-  text = text.replace(/\\DeclareSymbolFont\{[^}]*\}\{[^}]*\}\{[^}]*\}\{[^}]*\}/gi, '');
-  text = text.replace(/\\DeclareMathSymbol\{[^}]*\}\{[^}]*\}\{[^}]*\}\{[^}]*\}/gi, '');
-  text = text.replace(/\\titlespacing\*?\{[^}]*\}\{[^}]*\}\{[^}]*\}\{[^}]*\}(?:\[[^\]]*\])?/gi, '');
-  text = text.replace(/\\titleformat\*?\{[^}]*\}(?:\[[^\]]*\])?\{[^}]*\}\{[^}]*\}\{[^}]*\}\{[^}]*\}(?:\[[^\]]*\])?/gi, '');
-  text = text.replace(/\\titlecontents\*?\{[^}]*\}(?:\[[^\]]*\])?\{[^}]*\}\{[^}]*\}\{[^}]*\}(?:\[[^\]]*\])?/gi, '');
-  text = text.replace(/\\newcolumntype\{[^}]*\}\[[^\]]*\]\{[^}]*\}/gi, '');
-  text = text.replace(/\\(?:makeatletter|makeatother|ExplSyntaxOn|ExplSyntaxOff|tableofcontents|cleardoublepage|thispagestyle|pagestyle|pagenumbering|Closesolutionfile|Opensolutionfile|indapan)\b(?:\{[^}]*\})*/gi, '');
-  text = text.replace(/\\(?:newcounter|setcounter|stepcounter|addtocounter|renewcommand)\{[^}]*\}(?:\{[^}]*\})?/gi, '');
-  // 2. Chuyển đổi các tiêu đề phần trắc nghiệm trong file của giáo viên (\caulc, \cauds, \caukq, \cautl)
-  text = text.replace(/\\caulc\b/gi, '\n\n### 📋 PHẦN 1. CÂU TRẮC NGHIỆM NHIỀU PHƯƠNG ÁN LỰA CHỌN\n\n');
-  text = text.replace(/\\cauds\b/gi, '\n\n### ⚖️ PHẦN 2. CÂU TRẮC NGHIỆM ĐÚNG SAI\n\n');
-  text = text.replace(/\\caukq\b/gi, '\n\n### ✍️ PHẦN 3. CÂU TRẮC NGHIỆM TRẢ LỜI NGẮN\n\n');
-  text = text.replace(/\\cautl\b/gi, '\n\n### 📝 PHẦN 4. CÂU HỎI TỰ LUẬN\n\n');
+  // 1. Tự động loại bỏ Preamble khai báo gói, lệnh định nghĩa & cài đặt trang (dùng balanced brace)
+  text = stripDeclarationMacro(text, '\\\\documentclass\\b', ['?[]', '{}']);
+  text = stripDeclarationMacro(text, '\\\\usepackage\\b', ['?[]', '{}']);
+  text = stripDeclarationMacro(text, '\\\\usetikzlibrary\\b', ['{}']);
+  text = stripDeclarationMacro(text, '\\\\usepgfplotslibrary\\b', ['{}']);
+  text = stripDeclarationMacro(text, '\\\\pgfplotsset\\b', ['{}']);
+  text = stripDeclarationMacro(text, '\\\\tikzset\\b', ['{}']);
+  text = stripDeclarationMacro(text, '\\\\definecolor\\b', ['{}', '{}', '{}']);
+  text = stripDeclarationMacro(text, '\\\\providecolor\\b', ['{}', '{}', '{}']);
+  text = stripDeclarationMacro(text, '\\\\colorlet\\b', ['{}', '{}']);
+  text = stripDeclarationMacro(text, '\\\\DeclareSymbolFont\\b', ['{}', '{}', '{}', '{}']);
+  text = stripDeclarationMacro(text, '\\\\DeclareMathSymbol\\b', ['{}', '{}', '{}', '{}']);
+  text = stripDeclarationMacro(text, '\\\\SetSymbolFont\\b', ['{}', '{}', '{}', '{}', '{}', '{}']);
+  text = stripDeclarationMacro(text, '\\\\(?:DeclareMathVersion|newlength|newif|listenumerate|listtheorem|theoremstyle|theorembodyfont|theoremseparator|theoremheaderfont|RequirePackage)\\b', ['{}']);
+  text = stripDeclarationMacro(text, '\\\\(?:titlespacing|titleformat|titlecontents)\\*?', ['{}', '?[]', '{}', '?{}', '?{}', '?{}', '?[]']);
+  text = stripDeclarationMacro(text, '\\\\newcolumntype\\b', ['{}', '?[]', '{}']);
+  text = stripDeclarationMacro(text, '\\\\(?:new|renew|provide)command\\*?', ['{}', '?[]', '?[]', '{}']);
+  text = stripDeclarationMacro(text, '\\\\(?:NewDocumentCommand|RenewDocumentCommand|DeclareRobustCommand)\\*?', ['{}', '{}', '{}']);
+  text = stripDeclarationMacro(text, '\\\\(?:newenvironment|renewenvironment|newtcolorbox)\\*?', ['?[]', '{}', '?[]', '?[]', '{}', '?{}']);
+  text = stripDeclarationMacro(text, '\\\\(?:tcbset|fancyhead|fancyfoot|fancypagestyle|AtBeginDocument|AtEndDocument|AddToHook|AddToHookNext)\\b', ['?[]', '{}']);
+  text = stripDeclarationMacro(text, '\\\\(?:AtBeginEnvironment|AtEndEnvironment)\\b', ['{}', '{}']);
+  text = stripDeclarationMacro(text, '\\\\newtheorem\\*?', ['{}', '?[]', '{}', '?[]']);
+  text = stripDeclarationMacro(text, '\\\\(?:g|e|x)?def\\b', ['{}', '{}']);
+  text = stripDeclarationMacro(text, '\\\\(?:newcounter|setcounter|stepcounter|refstepcounter|addtocounter|setlength|addtolength|settowidth|counterwithin\\*?)\\b', ['{}', '{}']);
+  text = stripDeclarationMacro(text, '\\\\label\\b', ['{}']);
+  text = stripDeclarationMacro(text, '\\\\addcontentsline\\b', ['{}', '{}', '{}']);
+  text = stripDeclarationMacro(text, '\\\\markboth\\b', ['{}', '{}']);
+  text = stripDeclarationMacro(text, '\\\\(?:lhead|rhead|chead|lfoot|rfoot|fancyhfoffset|geometry|newgeometry|nameex|loigiaiEX|dotlinefull)\\b', ['?[]', '{}']);
+  text = stripDeclarationMacro(text, '\\\\(?:vspace|hspace|socaulc|socauds|socaukq|socautl|contentsmargin|fiximmini|choicew)\\*?', ['?[]', '{}']);
+  text = text.replace(/\\(?:makeatletter|makeatother|ExplSyntaxOn|ExplSyntaxOff|tableofcontents|cleardoublepage|thispagestyle|pagestyle|pagenumbering|Closesolutionfile|Opensolutionfile|indapan|AnBangdapan|muclucchinh|strictpagecheck|ghichep|tatghichep|fancyhf|exitdapso|showdapso|exitshowansEX|exithideansEX|AutoSplit|CancelSplit|hidedotlineEX|restoregeometry)\b(?:\[[^\]]*\])*(?:\{[^}]*\})*/gi, '');
 
-  // Xử lý section và subsection
+  // 2. Chuyển đổi các tiêu đề phần trắc nghiệm trong file của giáo viên (\caulc, \cauds, \caukq, \cautl)
+  text = text.replace(/\\caulc\b/gi, '\n\n__SECTION__📋 PHẦN 1. CÂU TRẮC NGHIỆM NHIỀU PHƯƠNG ÁN LỰA CHỌN__END_SECTION__\n\n');
+  text = text.replace(/\\cauds\b/gi, '\n\n__SECTION__⚖️ PHẦN 2. CÂU TRẮC NGHIỆM ĐÚNG SAI__END_SECTION__\n\n');
+  text = text.replace(/\\caukq\b/gi, '\n\n__SECTION__✍️ PHẦN 3. CÂU TRẮC NGHIỆM TRẢ LỜI NGẮN__END_SECTION__\n\n');
+  text = text.replace(/\\cautl\b/gi, '\n\n__SECTION__📝 PHẦN 4. CÂU HỎI TỰ LUẬN__END_SECTION__\n\n');
+
+  // Xử lý section, subsection, subsubsection, paragraph
   const toRoman = (num) => {
-    const lookup = {M:1000,CM:900,D:500,CD:400,C:100,XC:90,L:50,XL:40,X:10,IX:9,V:5,IV:4,I:1};
+    const lookup = { M: 1000, CM: 900, D: 500, CD: 400, C: 100, XC: 90, L: 50, XL: 40, X: 10, IX: 9, V: 5, IV: 4, I: 1 };
     let roman = '';
     for (let i in lookup) {
       while (num >= lookup[i]) { roman += i; num -= lookup[i]; }
@@ -403,68 +484,64 @@ export const normalizeLatexString = (str = '') => {
   let subsubsectionCounter = 0;
   let paragraphCounter = 0;
 
-  const extractHeading = (text, type, formatter) => {
+  const extractHeading = (src, type, formatter) => {
     let result = '';
     let currentIndex = 0;
-    const regex = new RegExp(`\\\\${type}(?:\\*|\\s)*(?:\\[[^\\]]*\\])?\\s*\\{`, 'gi');
-    
+    const regex = new RegExp(`\\\\${type}\\*?(?![a-zA-Z])`, 'gi');
+
     while (true) {
       regex.lastIndex = currentIndex;
-      const match = regex.exec(text);
+      const match = regex.exec(src);
       if (!match) {
-        result += text.slice(currentIndex);
+        result += src.slice(currentIndex);
         break;
       }
-      
+
       const startIdx = match.index;
-      result += text.slice(currentIndex, startIdx);
-      
-      const openIdx = match.index + match[0].length - 1; // '{' is the last char of the match
-      let depth = 1;
-      let closeIdx = -1;
-      for (let k = openIdx + 1; k < text.length; k++) {
-        if (text[k] === '{') depth++;
-        else if (text[k] === '}') {
-          depth--;
-          if (depth === 0) {
-            closeIdx = k;
-            break;
-          }
-        }
+      result += src.slice(currentIndex, startIdx);
+
+      let scanPos = startIdx + match[0].length;
+      while (scanPos < src.length && /\s/.test(src[scanPos])) scanPos++;
+      if (src[scanPos] === '[') {
+        const opt = extractBalancedGroupAt(src, scanPos, '[', ']');
+        if (opt) scanPos = opt.endPos;
       }
-      
-      if (closeIdx !== -1) {
-        const title = text.slice(openIdx + 1, closeIdx);
-        result += formatter(title);
-        currentIndex = closeIdx + 1;
+
+      const titleGroup = extractBalancedGroupAt(src, scanPos, '{', '}');
+      if (titleGroup) {
+        result += formatter(titleGroup.content);
+        currentIndex = titleGroup.endPos;
       } else {
         result += match[0];
-        currentIndex = openIdx + 1;
+        currentIndex = startIdx + match[0].length;
       }
     }
     return result;
   };
 
+  text = extractHeading(text, 'chapter', (title) => `\n\n__SECTION__CHƯƠNG: ${title}__END_SECTION__\n\n`);
+  text = extractHeading(text, 'part', (title) => `\n\n__SECTION__PHẦN: ${title}__END_SECTION__\n\n`);
+
   text = extractHeading(text, 'section', (title) => {
     subsectionCounter = 0;
-    return `\n\n**${title}**\n\n`;
+    return `\n\n__SECTION__${title}__END_SECTION__\n\n`;
   });
-  
+
   text = extractHeading(text, 'subsection', (title) => {
     subsectionCounter++;
     subsubsectionCounter = 0;
     return `\n\n__SUBSECTION__${toRoman(subsectionCounter)}__${title}__END_SUBSECTION__\n\n`;
   });
-  
+
   text = extractHeading(text, 'subsubsection', (title) => {
     subsubsectionCounter++;
     paragraphCounter = 0;
     return `\n\n__SUBSUBSECTION__${subsubsectionCounter}__${title}__END_SUBSUBSECTION__\n\n`;
   });
-  
+
   text = extractHeading(text, 'paragraph', (title) => {
     paragraphCounter++;
-    return `\n\n**${toAlpha(paragraphCounter)}) ${title}**\n\n`;
+    return `\n\n__SECTION__${toAlpha(paragraphCounter)}) ${title}__END_SECTION__\n\n`;
   });
 
   // 3. Khử môi trường bao bọc, căn lề và khoảng trắng:
@@ -477,69 +554,76 @@ export const normalizeLatexString = (str = '') => {
     const match = text.substring(i).match(/\{\s*(?:\\par\s*)?\\centering\b/);
     if (!match) break;
     const startIdx = i + match.index;
-    let depth = 1;
-    let endIdx = -1;
-    for (let k = startIdx + 1; k < text.length; k++) {
-      if (text[k] === '{') depth++;
-      else if (text[k] === '}') {
-        depth--;
-        if (depth === 0) {
-          endIdx = k;
-          break;
-        }
-      }
-    }
-    if (endIdx === -1) {
+    const group = extractBalancedGroupAt(text, startIdx, '{', '}');
+    if (!group) {
       i = startIdx + match[0].length;
       continue;
     }
-    let inner = text.slice(startIdx + match[0].length, endIdx);
-    inner = inner.replace(/\\par\s*$/, '');
-    if (inner.trim().startsWith('{') && inner.trim().endsWith('}')) {
-      let innerTrimmed = inner.trim();
-      let innerDepth = 0;
-      let valid = true;
-      for (let j = 0; j < innerTrimmed.length - 1; j++) {
-        if (innerTrimmed[j] === '{') innerDepth++;
-        else if (innerTrimmed[j] === '}') innerDepth--;
-        if (innerDepth === 0) { valid = false; break; }
-      }
-      if (valid) inner = innerTrimmed.slice(1, -1);
+    let inner = text.slice(startIdx + match[0].length, group.endPos - 1);
+    inner = inner.replace(/\\par\s*$/, '').trim();
+    const innerGroup = extractBalancedGroupAt(inner, 0, '{', '}');
+    if (innerGroup && innerGroup.endPos === inner.length) {
+      inner = innerGroup.content;
     }
-    text = text.slice(0, startIdx) + '\n\n__BEGIN_CENTER__\n\n' + inner.trim() + '\n\n__END_CENTER__\n\n' + text.slice(endIdx + 1);
-    i = startIdx + 20; // Move past __BEGIN_CENTER__
+    text = text.slice(0, startIdx) + '\n\n__BEGIN_CENTER__\n\n' + inner.trim() + '\n\n__END_CENTER__\n\n' + text.slice(group.endPos);
+    i = startIdx + 20;
   }
 
-  text = text.replace(/\\(?:begin|end)\{(?:flushleft|flushright|paracol|tcolorbox|window|onlysolution|document)\}(?:\[[^\]]*\])?/gi, '');
-  text = text.replace(/\\(?:centering|noindent|raggedright|raggedleft|leavevmode|unskip|ignorespaces|hfill|dotfill|strut|filbreak|breakIM|vspaceIM|newpage|clearpage|break|columnbreak)\b/gi, '');
-  text = text.replace(/\\(?:vspace|hspace)\*?\{[^}]*\}/gi, '');
-  text = text.replace(/\\setlength\{[^}]*\}\{[^}]*\}/gi, '');
+  // Strip balanced optional args from tcolorbox, figure, table, minipage, adjustwidth, name, etc.
+  text = stripDeclarationMacro(text, '\\\\begin\\{(?:tcolorbox|figure|table|minipage|wrapfigure|adjustwidth|varwidth)\\*?\\}', ['?[]', '?[]', '?{}', '?{}']);
+  text = text.replace(/\\end\{(?:tcolorbox|figure|table|minipage|wrapfigure|adjustwidth|varwidth|name)\*?\}/gi, '');
+  text = replaceTwoArgMacro(text, '\\begin{name}', (org, examTitle) =>
+    `\n\n__SECTION__${org.trim()} — ${examTitle.trim()}__END_SECTION__\n\n`, true);
+  text = replaceTwoArgMacro(text, '\\parbox', (_, body) => body, true);
+  text = replaceMacroWithBraces(text, '\\qrcode', (url) => `🔗 ${url}`, true);
+  text = replaceTwoArgMacro(text, '\\diagbox', (a, b) => `${a.trim()} / ${b.trim()}`, true);
+  text = replaceTwoArgMacro(text, '\\slashbox', (a, b) => `${a.trim()} / ${b.trim()}`, true);
+  text = replaceMacroWithBraces(text, '\\dapso', (ans) => `\n\n\\textbf{🔑 Đáp số: }${ans}`, true);
+  text = replaceMacroWithBraces(text, '\\dapsoSA', (ans) => `\n\n\\textbf{🔑 Đáp số: }${ans}`, true);
+  text = replaceMacroWithBraces(text, '\\dapsoTL', (ans) => `\n\n\\textbf{🔑 Đáp số: }${ans}`, true);
+  text = replaceMacroWithBraces(text, '\\dotlineEX', (n) => {
+    const count = Math.min(Math.max(parseInt(n, 10) || 1, 1), 6);
+    return '\n' + Array(count).fill('............................................................................').join('\n') + '\n';
+  }, true);
+  text = replaceMacroWithBraces(text, '\\cham', (n) => {
+    const count = Math.min(Math.max(parseInt(n, 10) || 1, 1), 6);
+    return '\n' + Array(count).fill('............................................................................').join('\n') + '\n';
+  }, true);
+  text = replaceMacroWithBraces(text, '\\dongcham', (n) => {
+    const count = Math.min(Math.max(parseInt(n, 10) || 1, 1), 6);
+    return '\n' + Array(count).fill('............................................................................').join('\n') + '\n';
+  }, true);
+  text = text.replace(/\\(?:begin|end)\{(?:flushleft|flushright|paracol|window|onlysolution|document|quote|quotation|theorem|proof|example|solution|remark|note|lemma|proposition|corollary)\*?\}(?:\[[^\]]*\])?/gi, '');
+  text = text.replace(/\\(?:centering|noindent|raggedright|raggedleft|leavevmode|unskip|ignorespaces|hfill|vfill|dotfill|strut|filbreak|breakIM|vspaceIM|newpage|clearpage|pagebreak|break|columnbreak|smallskip|medskip|bigskip|hrule|allowdisplaybreaks|arraybackslash|dotEX|toprule|midrule|bottomrule|endfirsthead|endhead|endfoot|endlastfoot|damEX|qedEX)\b/gi, '');
+  text = text.replace(/\\(?:cmidrule)(?:\([^)]*\))?\{[^}]*\}/gi, '');
+  text = text.replace(/\\addlinespace(?:\[[^\]]*\])?/gi, '');
 
   // 4. Xử lý các môi trường khối lý thuyết / bài tập của giáo viên:
-  // Khối multicols
-  text = text.replace(/\\begin\{multicols\}\s*\{2\}(?:\[[^\]]*\])?/gi, '\n\n__BEGIN_MULTICOLS__\n\n');
+  text = text.replace(/\\begin\{multicols\}\s*\{\d+\}(?:\[[^\]]*\])?/gi, '\n\n__BEGIN_MULTICOLS__\n\n');
   text = text.replace(/\\end\{multicols\}/gi, '\n\n__END_MULTICOLS__\n\n');
 
-  // Khối định nghĩa (dn) - Kiến thức trọng tâm
-  text = text.replace(/\\begin\{(?:dn|boxdn|boxdl)\}(?:\[[^\]]*\])?/gi, '\n\n__BEGIN_BOX__\n\n');
-  text = text.replace(/\\end\{(?:dn|boxdn|boxdl)\}/gi, '\n\n__END_BOX__\n\n');
+  text = text.replace(/\\begin\{(?:dn|boxdn|boxdl|tomtat)\}(?:\[[^\]]*\])?/gi, '\n\n__BEGIN_BOX__\n\n');
+  text = text.replace(/\\end\{(?:dn|boxdn|boxdl|tomtat)\}/gi, '\n\n__END_BOX__\n\n');
 
-  // Khối chú ý (chuy)
   text = text.replace(/\\begin\{chuy\}(?:\[[^\]]*\])?/gi, '\n\n__BEGIN_CHUY__\n\n');
   text = text.replace(/\\end\{chuy\}/gi, '\n\n__END_CHUY__\n\n');
 
-  // Khối nhận xét (nx)
+  text = text.replace(/\\begin\{luuy\}(?:\[[^\]]*\])?/gi, '\n\n__BEGIN_LUUY__\n\n');
+  text = text.replace(/\\end\{luuy\}/gi, '\n\n__END_LUUY__\n\n');
+
   text = text.replace(/\\begin\{nx\}(?:\[[^\]]*\])?/gi, '\n\n__BEGIN_NX__\n\n');
   text = text.replace(/\\end\{nx\}/gi, '\n\n__END_NX__\n\n');
 
-  // Khối tính chất (tc)
   text = text.replace(/\\begin\{tc\}(?:\[[^\]]*\])?/gi, '\n\n__BEGIN_TC__\n\n');
   text = text.replace(/\\end\{tc\}/gi, '\n\n__END_TC__\n\n');
 
-  text = text.replace(/\\begin\{(?:dang|noidung|khung4|boxkn)\}(?:\[[^\]]*\])?\{([^}]+)\}/gi, '\n**📍 $1**\n');
-  text = text.replace(/\\(?:begin|end)\{(?:vidu|luyentap|vandung|baitap|ghichu|luuy|hd|dl|hq|binhluan|tomtat|gachsoc|mydn|mydl|mytc|myhq|mynx)\}(?:\[[^\]]*\])?/gi, '');
+  ['\\begin{dang}', '\\begin{noidung}', '\\begin{khung4}', '\\begin{boxkn}'].forEach(envCmd => {
+    text = replaceMacroWithBraces(text, envCmd, (title) => `\n\\textbf{📍 ${title}}\n`, true);
+  });
+  text = text.replace(/\\(?:begin|end)\{(?:ex|bt|vd|cau|loigiai|vidu|luyentap|vandung|baitap|hoatdong|ghichu|myghichu|hd|dl|dn|kn|hq|pp|phuongphap|note|binhluan|gachsoc|mydn|mydl|mytc|myhq|mynx|dang|noidung|khung4|boxkn)\}(?:\[[^\]]*\])?/gi, '');
 
-  // 5. Chuyển đổi FontAwesome & Icon symbols sang biểu tượng trực quan
+  // 5. Chuyển đổi FontAwesome, Casio/Book Icon symbols sang biểu tượng trực quan
+  text = text.replace(/\\dangersign(?:\[[^\]]*\])?/g, '⚠️');
   const iconMap = {
     '\\faGg': '💠',
     '\\faCheckSquareO': '☑️',
@@ -555,9 +639,18 @@ export const normalizeLatexString = (str = '') => {
     '\\faPaperclip': '📎',
     '\\faEdit': '✏️',
     '\\faBell': '🔔',
-    '\\faToggleOn': '▶️',
-    '\\faAlignRight': '📐',
+    '\\faToggleOn': '🟢',
+    '\\faAlignRight': '📝',
     '\\faCommenting': '💬',
+    '\\faMortarBoard': '🎓',
+    '\\faClockO': '🕒',
+    '\\faFileText': '📄',
+    '\\faKey': '🔑',
+    '\\faYoutubePlay': '▶️',
+    '\\faQuestionCircle': '❓',
+    '\\faLightbulbO': '💡',
+    '\\faBook': '📖',
+    '\\faInfoCircle': 'ℹ️',
     '\\iconGN': '📝',
     '\\iconNS': '⭐',
     '\\iconQS': '📂',
@@ -577,8 +670,8 @@ export const normalizeLatexString = (str = '') => {
   // 6. Dấu ngoặc kép tiếng Việt \lq\lq ... \rq\rq
   text = text.replace(/\\lq\s*\\lq/g, '“');
   text = text.replace(/\\rq\s*\\rq/g, '”');
-  text = text.replace(/\\lq/g, '‘');
-  text = text.replace(/\\rq/g, '’');
+  text = text.replace(/\\lq(?![a-zA-Z])/g, '‘');
+  text = text.replace(/\\rq(?![a-zA-Z])/g, '’');
 
   // 7. Môi trường danh sách: itemchoice, enumEX, enumEXV, listEX, taskEX, enumerate, itemize
   let prevTextList;
@@ -603,7 +696,7 @@ export const normalizeLatexString = (str = '') => {
 
       let replacedInner = inner.replace(/\\(?:item|itemch|Eitem|Esubitemch)\b(?:\[([^\]]*)\])?\s*/gi, (itemMatch, itemOpt) => {
         if (itemOpt) {
-          return `\n• **${itemOpt}** `;
+          return `\n• \\textbf{${itemOpt}} `;
         }
 
         let label = '';
@@ -623,189 +716,67 @@ export const normalizeLatexString = (str = '') => {
           label = '•';
         }
         counter++;
-        return `\n**${label}** `;
+        return label === '•' ? '\n• ' : `\n\\textbf{${label}} `;
       });
       return `\n\n__BEGIN_LIST__\n${replacedInner}\n__END_LIST__\n\n`;
     });
   } while (text !== prevTextList);
 
-  // Fallback dự phòng cho các thẻ lỗi hoặc chưa đóng
+  // Fallback dự phòng cho các thẻ list lỗi hoặc chưa đóng
   text = text.replace(/\\begin\{(?:itemchoice|listEX|enumEX|enumEXV|taskEX|enumerate|itemize)\}\s*(?:\[[^\]]*\])?\s*(?:\([^)]*\))?/gi, '');
   text = text.replace(/\\end\{(?:itemchoice|listEX|enumEX|enumEXV|taskEX|enumerate|itemize)\}/gi, '');
 
   let itemchCounter = 0;
   text = text.replace(/\\itemch\b\s*/gi, () => {
-    const chars = ['a) ', 'b) ', 'c) ', 'd) '];
+    const chars = ['a)', 'b)', 'c)', 'd)'];
     const bullet = chars[itemchCounter % 4];
     itemchCounter++;
-    return `\n**${bullet}**`;
+    return `\n\\textbf{${bullet}} `;
   });
 
-  text = text.replace(/\\(?:item|Eitem|Esubitemch)\b\s*/gi, '\n• ');
+  text = text.replace(/\\(?:item|Eitem|Esubitemch)\b(?:\[([^\]]*)\])?\s*/gi, (m, opt) =>
+    opt ? `\n• \\textbf{${opt}} ` : '\n• '
+  );
 
   // Loại bỏ các thẻ [thm] độc lập nếu còn sót lại ở đầu văn bản
   text = text.replace(/^\s*\[(?:thm|[a-zA-Z0-9_-]+)\]\s*\{?/gmi, '');
 
-  // 9. Chuẩn hóa vector \vv và \vec
-  text = replaceMacroWithBraces(text, '\\vv', content => `\\overrightarrow{${content}}`);
-  text = text.replace(/\\vv\s+([A-Za-z]{2,})\b/g, '\\overrightarrow{$1}');
-  text = text.replace(/\\vv\s+([A-Za-z])\b/g, '\\vec{$1}');
-  text = text.replace(/\\varparallel\b/g, '\\parallel');
-
-
-  // 11. Chuẩn hóa góc \goc
-  text = replaceMacroWithBraces(text, '\\goc', content => `\\widehat{${content}}`);
-
-  // 12. Chuẩn hóa đơn vị đo độ và ký hiệu
-  text = text.replace(/\\degree/g, '^\\circ');
-  text = text.replace(/\\ang\{([^}]+)\}/g, '$1^\\circ');
-  text = text.replace(/\\qedEX/g, '$\\square$');
-
-  // 13. Định dạng font chữ (\textbf, \textit, \inden, \indam...)
-  ['\\inden', '\\indam', '\\indamm', '\\ind'].forEach(m => {
-    text = replaceMacroWithBraces(text, m, c => `**${c}**`);
-  });
-  text = replaceMacroWithBraces(text, '\\tron', c => `(${c})`);
-  ['\\boxmini', '\\boxminit'].forEach(m => {
-    text = replaceMacroWithBraces(text, m, c => `[${c}]`);
-  });
-
-  // Bỏ các lệnh không được hỗ trợ bởi KaTeX nhưng hay gặp
-  text = text.replace(/\\allowdisplaybreaks\b/g, '');
-  text = text.replace(/\\begin\{eqnarray\*?\}([\s\S]*?)\\end\{eqnarray\*?\}/g, (match, inner) => {
-    let fixedInner = inner.replace(/&&/g, '&');
-    fixedInner = fixedInner.replace(/&([^&\n\r]+)&/g, '&$1 ');
-    return `\\begin{aligned}${fixedInner}\\end{aligned}`;
-  });
-
-  // [BẢO VỆ BẢNG TABULAR] Trích xuất cân bằng các khối bảng (kể cả bảng lồng bảng/hình ảnh) trước khi xử lý ngắt dòng \par và \\
+  // [BẢO VỆ BẢNG TABULAR] Trích xuất cân bằng các khối bảng trước khi biến đổi dấu ngắt dòng \par / \\ bên ngoài bảng
   const { text: textWithoutTabulars, blocks: protectedTabularBlocks } = extractBalancedTabulars(text);
   text = textWithoutTabulars;
 
-  // Temporarily replace math blocks with placeholders to protect internal LaTeX syntax (like \\ inside array/cases/matrix)
+  // Tạm bảo vệ các khối toán học chuẩn để xử lý \par và \\ an toàn trong văn bản thường
   const mathBlocks = [];
-  text = text.replace(/(\$\$[\s\S]*?\$\$|\\\[[\s\S]*?\\\]|\\begin\{((?:aligned|eqnarray|align|equation|cases|matrix|pmatrix|bmatrix|Bmatrix|vmatrix|Vmatrix|array)\*?)\}(?:\[.*?\])?[\s\S]*?\\end\{\2\}|\$[^$]+?\$|\\\([\s\S]*?\\\))/g, (match) => {
+  text = text.replace(/(\$\$[\s\S]*?\$\$|\\\[[\s\S]*?\\\]|\\begin\{((?:aligned|eqnarray|align|equation|cases|dcases|rcases|matrix|pmatrix|bmatrix|Bmatrix|vmatrix|Vmatrix|smallmatrix|array|gather|gathered|multline|split|flalign|alignat|CD)\*?)\}(?:\[[^\]]*\])?[\s\S]*?\\end\{\2\}|\$(?:\\\$|[^$])+?\$|\\\([\s\S]*?\\\))/g, (match) => {
     mathBlocks.push(match);
     return `__MATH_BLOCK_PLACEHOLDER_${mathBlocks.length - 1}__`;
   });
 
-  // 10. Bọc các lệnh \hoac, \heva mồ côi (không nằm trong math block)
+  // Bọc các lệnh \hoac, \heva mồ côi (không nằm trong math block)
   text = replaceMacroWithBraces(text, '\\heva', c => `$\\heva{${c}}$`);
   text = replaceMacroWithBraces(text, '\\hoac', c => `$\\hoac{${c}}$`);
 
-  const unwrapInnerBraces = (str) => {
-    let inner = (str || '').trim();
-    inner = inner.replace(/^\\(?:bf|boldmath)\s*/, '');
-    inner = inner.replace(/^\\text\{([^}]+)\}$/, '$1');
-    while (inner.startsWith('{') && inner.endsWith('}')) {
-      let d = 0;
-      let ok = true;
-      for (let j = 0; j < inner.length - 1; j++) {
-        if (inner[j] === '{') d++;
-        else if (inner[j] === '}') d--;
-        if (d === 0) { ok = false; break; }
-      }
-      if (ok) inner = inner.slice(1, -1).trim();
-      else break;
-    }
-    return inner;
-  };
+  // Chuẩn hóa tên macro định dạng cũ của giáo viên sang lệnh chuẩn để trình AST render thống nhất
+  ['\\inden', '\\indam', '\\indamm', '\\ind'].forEach(m => {
+    text = replaceMacroWithBraces(text, m, c => `\\textbf{${c}}`);
+  });
 
-  text = replaceMacroWithBraces(text, '\\textbf', c => `**${unwrapInnerBraces(c)}**`);
-  text = replaceMacroWithBraces(text, '\\textit', c => `*${unwrapInnerBraces(c)}*`);
-  text = replaceMacroWithBraces(text, '\\underline', c => `<u>${unwrapInnerBraces(c)}</u>`);
+  // Dấu xuống dòng \\ và lệnh \par trong văn bản (chỉ ngoài math và ngoài bảng)
+  text = text.replace(/\\par\b\s*/gi, '\n\n');
+  text = text.replace(/\\\\(?:\[[^\]]*\])?\s*/g, '\n');
+  text = text.replace(/\\\s+/g, ' ');
 
-  // Xử lý các nhóm đổi font có ngoặc nhọn: {\bf ...}, {\it ...}, {\rm ...}, {\em ...} (hỗ trợ ngoặc lồng như {\bf{sai}})
-  let balancedFontResult = '';
-  let fIdx = 0;
-  while (fIdx < text.length) {
-    const fMatch = text.slice(fIdx).match(/^\{\s*\\(bf|it|rm|em)(?:series)?(?![a-zA-Z])/);
-    if (!fMatch) {
-      balancedFontResult += text[fIdx];
-      fIdx++;
-      continue;
-    }
-
-    const fontType = fMatch[1];
-    const prefixLen = fMatch[0].length;
-    let depth = 1;
-    let closeIdx = -1;
-
-    for (let k = fIdx + 1; k < text.length; k++) {
-      if (text[k] === '{') depth++;
-      else if (text[k] === '}') {
-        depth--;
-        if (depth === 0) {
-          closeIdx = k;
-          break;
-        }
-      }
-    }
-
-    if (closeIdx === -1) {
-      balancedFontResult += text[fIdx];
-      fIdx++;
-      continue;
-    }
-
-    let inner = text.slice(fIdx + prefixLen, closeIdx);
-    inner = unwrapInnerBraces(inner);
-
-    if (fontType === 'it' || fontType === 'em') {
-      balancedFontResult += `*${inner}*`;
-    } else if (fontType === 'bf') {
-      balancedFontResult += `**${inner}**`;
-    } else {
-      balancedFontResult += inner;
-    }
-
-    fIdx = closeIdx + 1;
-  }
-  text = balancedFontResult;
-
-  // Xử lý \bf{...} hoặc \it{...} trực tiếp (không có ngoặc mở ở trước \bf)
-  text = text.replace(/\\bf\s*\{([^{}]+)\}/g, (m, c) => `**${unwrapInnerBraces(c)}**`);
-  text = text.replace(/\\it\s*\{([^{}]+)\}/g, (m, c) => `*${unwrapInnerBraces(c)}*`);
-
-  // Xử lý \bf từ đơn (ví dụ \bf sai hoặc \bf đúng)
-  text = text.replace(/\\bf\s+([a-zA-Z0-9_\u00C0-\u024F\u1EA0-\u1EF9]+)/g, '**$1**');
-  text = text.replace(/\\(?:bfseries|rm)\b/g, '');
-
-  // 14. Các macro phụ trợ trong ex_test: \boxEX, \EXbox, \circled, \circEX, \squareEX, \TF
-  text = text.replace(/\\TF\{([^}]+)\}/g, '$1');
-  text = text.replace(/\\circled\{([^}]+)\}/g, '($1)');
-  text = text.replace(/\\circEX(?:\[[^\]]*\])?\{([^}]+)\}/g, '($1)');
-  text = text.replace(/\\squareEX(?:\[[^\]]*\])?\{([^}]+)\}/g, '[$1]');
-  text = text.replace(/\\boxEX(?:\[[^\]]*\])?\{([^}]+)\}/g, '$1');
-
-  // Xóa các macro định dạng không được hỗ trợ để tránh rác text
-  text = replaceTwoArgMacro(text, '\\scalebox', (arg1, arg2) => arg2);
-  text = replaceTwoArgMacro(text, '\\textcolor', (arg1, arg2) => arg2);
-  text = text.replace(/\{\s*\\color\s*\{[^}]+\}\s*([^}]+)\}/g, '$1');
-  text = replaceMacroWithBraces(text, '\\fbox', c => c);
-  text = replaceMacroWithBraces(text, '\\mbox', c => c);
-  
-  // Loại bỏ cặp ngoặc nhọn kẹp \par\noindent...
-  text = text.replace(/\{\s*\\(?:par|noindent|vspace\{[^}]*\})+\s*([\s\S]*?)\s*(?:\\par\s*)?\}/gi, (match, inner) => inner);
-  text = text.replace(/\{\s*\\(?:par|noindent|vspace\{[^}]*\})*\s*([\s\S]*?)\s*\\(?:par)\s*\}/gi, (match, inner) => inner);
-  text = text.replace(/\\tagEX\{([^}]+)\}/g, ' ($1)');
-
-  // 15. Dấu xuống dòng \\ và lệnh \par trong văn bản
-  text = text.replace(/\\par\b/gi, '\n\n');
-  text = text.replace(/\\\\\s*/g, '\n');
-  text = text.replace(/\\\s/g, ' ');
-
-  // Restore protected math blocks
+  // Phục hồi math blocks
   text = text.replace(/__MATH_BLOCK_PLACEHOLDER_(\d+)__/g, (match, idx) => {
     return mathBlocks[parseInt(idx, 10)];
   });
 
-  // Phục hồi các khối bảng Tabular nguyên bản vào dạng __BEGIN_TABULAR__
+  // Phục hồi các khối bảng Tabular
   text = text.replace(/__TABULAR_RAW_BLOCK_(\d+)__/g, (match, idx) => {
     return `\n\n__BEGIN_TABULAR__\n\n${protectedTabularBlocks[parseInt(idx, 10)].content}\n\n__END_TABULAR__\n\n`;
   });
 
-  // Phục hồi các khối TikZ nguyên bản đã được bảo vệ vào dạng __BEGIN_TIKZ__
+  // Phục hồi các khối TikZ
   text = text.replace(/__TIKZ_RAW_BLOCK_(\d+)__/g, (match, idx) => {
     return `\n\n__BEGIN_TIKZ__\n\n${protectedTikzBlocks[parseInt(idx, 10)]}\n\n__END_TIKZ__\n\n`;
   });

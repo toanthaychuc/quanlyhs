@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 360" width="360" height="360">
+  <rect width="360" height="360" fill="#cffafe" />
+  <!-- Chubby round seal body -->
+  <path d="M84 218 C84 140, 126 104, 180 104 C234 104, 276 140, 276 218 C276 268, 236 292, 180 292 C124 292, 84 268, 84 218 Z" fill="#ffffff" stroke="#5b3e31" stroke-width="6" />
+  <!-- Cute flippers -->
+  <path d="M98 228 C78 242, 76 264, 94 268 C108 270, 118 256, 122 242" fill="#f1f5f9" stroke="#5b3e31" stroke-width="5.5" stroke-linecap="round" />
+  <path d="M262 228 C282 242, 284 264, 266 268 C252 270, 242 256, 238 242" fill="#f1f5f9" stroke="#5b3e31" stroke-width="5.5" stroke-linecap="round" />
+  <!-- Cute starfish held in front -->
+  <polygon points="180,224 190,244 212,247 196,262 200,284 180,273 160,284 164,262 148,247 170,244" fill="#fda4af" stroke="#5b3e31" stroke-width="4.5" stroke-linejoin="round" />
+  <!-- Highlight -->
+  <ellipse cx="144" cy="130" rx="12" ry="6" transform="rotate(-24 144 130)" fill="#e2e8f0" opacity="0.6" />
+  <!-- Eyes -->
+  <circle cx="136" cy="168" r="12" fill="#4a3127" />
+  <circle cx="132" cy="163" r="4.5" fill="#ffffff" />
+  <circle cx="224" cy="168" r="12" fill="#4a3127" />
+  <circle cx="220" cy="163" r="4.5" fill="#ffffff" />
+  <!-- Whiskers -->
+  <path d="M110 182 L90 178 M110 192 L90 194 M250 182 L270 178 M250 192 L270 194" stroke="#5b3e31" stroke-width="3.5" stroke-linecap="round" />
+  <!-- Nose + 'w' mouth -->
+  <ellipse cx="180" cy="178" rx="9" ry="6.5" fill="#4a3127" />
+  <path d="M169 190 Q174 197 180 190 Q186 197 191 190" fill="none" stroke="#5b3e31" stroke-width="4.5" stroke-linecap="round" />
+  <!-- Rosy cheeks -->
+  <ellipse cx="122" cy="188" rx="16" ry="9" fill="#fda4af" opacity="0.82" />
+  <ellipse cx="238" cy="188" rx="16" ry="9" fill="#fda4af" opacity="0.82" />
+</svg>

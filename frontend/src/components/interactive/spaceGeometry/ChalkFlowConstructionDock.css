@@ -1,0 +1,370 @@
+/* ChalkFlow-style vertical construction dock for Space Geometry 3D */
+
+.cf-dock-anchor {
+  position: absolute;
+  top: 50%;
+  left: 12px;
+  transform: translateY(-50%);
+  z-index: 24;
+  user-select: none;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.cf-dock-pill {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  max-height: calc(100% - 24px);
+  overflow-y: auto;
+  padding: 6px;
+  border-radius: 16px;
+  border: 1px solid #e2dcd6;
+  background: #ffffff;
+  box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.14), 0 4px 10px -2px rgba(15, 23, 42, 0.06);
+  scrollbar-width: none;
+}
+
+.cf-dock-pill::-webkit-scrollbar {
+  display: none;
+}
+
+.cf-dock-btn {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  border-radius: 12px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: #334155;
+  cursor: pointer;
+  padding: 0;
+  transition: all 0.16s ease;
+}
+
+.cf-dock-btn:hover {
+  border-color: #e5dfd9;
+  background: #f7f4f1;
+}
+
+.cf-dock-btn.active {
+  border-color: #6b1420;
+  background: #f6eaec;
+  color: #5b121b;
+  box-shadow: 0 0 0 1px rgba(107, 20, 32, 0.25);
+}
+
+.cf-dock-btn.flyout-open {
+  border-color: rgba(159, 18, 57, 0.5);
+  background: #faf4f5;
+  color: #1e293b;
+}
+
+.cf-dock-corner-tri {
+  pointer-events: none;
+  position: absolute;
+  right: 4px;
+  bottom: 4px;
+  width: 0;
+  height: 0;
+  border-bottom: 5px solid #94a3b8;
+  border-left: 5px solid transparent;
+}
+
+.cf-dock-btn.active .cf-dock-corner-tri {
+  border-bottom-color: #5b121b;
+}
+
+.cf-dock-badge {
+  position: absolute;
+  top: -3px;
+  right: -3px;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  border-radius: 999px;
+  background: #6b1420;
+  color: #ffffff;
+  font-size: 9.5px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1.5px solid #ffffff;
+  pointer-events: none;
+}
+
+.cf-dock-divider {
+  width: 100%;
+  height: 1px;
+  margin: 2px 0;
+  background: #e8e2dc;
+}
+
+.cf-dock-util-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 36px;
+  flex-shrink: 0;
+  border-radius: 12px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: #475569;
+  cursor: pointer;
+  padding: 0;
+  transition: all 0.16s ease;
+}
+
+.cf-dock-util-btn:hover {
+  background: #f7f4f1;
+}
+
+.cf-dock-util-btn.magnet-on {
+  border-color: #6ee7b7;
+  background: #ecfdf5;
+  color: #047857;
+  box-shadow: 0 1px 2px rgba(16, 185, 129, 0.15);
+}
+
+.cf-dock-util-btn.options-open {
+  border-color: #6b1420;
+  background: #f6eaec;
+  color: #5b121b;
+}
+
+.cf-dock-util-btn.close-btn {
+  height: 32px;
+  color: #94a3b8;
+}
+
+.cf-dock-util-btn.close-btn:hover {
+  background: #fff1f2;
+  color: #6b1420;
+}
+
+.cf-mini-icon-box {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  flex-shrink: 0;
+  overflow: hidden;
+  border-radius: 6px;
+  border: 1px solid rgba(203, 213, 225, 0.9);
+  background: #ffffff;
+  box-shadow: 0 1px 1px rgba(0, 0, 0, 0.04);
+}
+
+.cf-flyout-layer {
+  position: relative;
+}
+
+.cf-flyout-panel {
+  position: absolute;
+  left: 0;
+  width: 268px;
+  max-height: 62vh;
+  overflow-y: auto;
+  border-radius: 16px;
+  border: 1px solid #e2dcd6;
+  background: #ffffff;
+  padding: 8px;
+  color: #1e293b;
+  box-shadow: 0 20px 30px -10px rgba(15, 23, 42, 0.18);
+  animation: cfFlyoutSlide 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes cfFlyoutSlide {
+  from {
+    opacity: 0;
+    transform: translate3d(-12px, 0, 0) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.cf-flyout-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #ece7e2;
+  padding: 2px 8px 6px;
+  margin-bottom: 6px;
+}
+
+.cf-flyout-title {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #5b121b;
+}
+
+.cf-flyout-count {
+  font-size: 10px;
+  font-weight: 500;
+  color: #94a3b8;
+}
+
+.cf-flyout-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.cf-flyout-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  min-height: 36px;
+  padding: 6px 10px;
+  border-radius: 11px;
+  border: none;
+  background: transparent;
+  color: #334155;
+  font-size: 12.5px;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+
+.cf-flyout-item:hover {
+  background: #f7f4f1;
+}
+
+.cf-flyout-item.selected {
+  background: #f6eaec;
+  color: #5b121b;
+  box-shadow: inset 0 0 0 1px rgba(107, 20, 32, 0.28);
+  font-weight: 600;
+}
+
+.cf-flyout-item-left {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+}
+
+.cf-flyout-opt-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 7px 10px;
+  border-radius: 11px;
+  border: none;
+  background: transparent;
+  color: #475569;
+  font-size: 12px;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+
+.cf-flyout-opt-item:hover {
+  background: #f7f4f1;
+}
+
+.cf-flyout-opt-item.checked {
+  background: #f6eaec;
+  color: #5b121b;
+  font-weight: 600;
+}
+
+.cf-reopen-btn {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 24;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  border: 1px solid #e2dcd6;
+  background: rgba(255, 255, 255, 0.96);
+  color: #5b121b;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.1);
+  transition: all 0.16s ease;
+}
+
+.cf-reopen-btn:hover {
+  background: #f6eaec;
+  border-color: #6b1420;
+}
+
+/* Top-level Parallel / Perpendicular Tabs in Sidebar */
+.sg-mode-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 12px;
+  background: #f1f5f9;
+  border: 1px solid #e2e8f0;
+}
+
+.sg-mode-tab {
+  padding: 8px 10px;
+  border-radius: 9px;
+  border: none;
+  background: transparent;
+  color: #475569;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.18s ease;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.sg-mode-tab:hover {
+  color: #1e293b;
+}
+
+.sg-mode-tab.active {
+  background: #ffffff;
+  color: #6b1420;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+  font-weight: 700;
+}
+
+@media (max-width: 768px) {
+  .cf-dock-anchor {
+    left: 8px;
+  }
+  .cf-dock-pill {
+    padding: 4px;
+    gap: 3px;
+  }
+  .cf-dock-btn {
+    width: 34px;
+    height: 34px;
+  }
+  .cf-dock-util-btn {
+    width: 34px;
+    height: 32px;
+  }
+  .cf-flyout-panel {
+    width: 225px;
+  }
+}

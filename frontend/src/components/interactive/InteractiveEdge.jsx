@@ -4,15 +4,21 @@ import { Line } from '@react-three/drei';
 
 /**
  * InteractiveEdge:
- * Renders an invisible hit-cylinder around any 3D line segment to provide
- * effortless click/hover direct-manipulation on the 3D Canvas.
+ * Renders an invisible hit-cylinder around any 3D line segment for edge-point placement
+ * and SmartSnap point detection. Whole-edge hover highlight is only shown when
+ * `showHoverHighlight` is enabled (point-on-edge tools).
  */
 export const InteractiveEdge = ({
   edge,
   vertices,
   isInteractive,
   isSelected,
-  onClick
+  showHoverHighlight = true,
+  hasActiveSnap = false,
+  captureEdgeClick = true,
+  onClick,
+  onPointerMoveEdge,
+  onPointerLeaveEdge,
 }) => {
   const [hovered, setHovered] = useState(false);
   const downPosRef = useRef({ x: 0, y: 0 });
@@ -30,62 +36,80 @@ export const InteractiveEdge = ({
     const mid = new THREE.Vector3().addVectors(v1, v2).multiplyScalar(0.5);
     const dir = new THREE.Vector3().subVectors(v2, v1).normalize();
     const quat = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir);
-    return { mid, length, quat, v1, v2 };
+    // Trim hit-cylinder away from both endpoints so back-face vertices are never shadowed
+    const hitLength = Math.max(0.05, length - Math.min(0.44, length * 0.4));
+    return { mid, length, hitLength, quat, v1, v2 };
   }, [p1, p2]);
 
   if (!cylinderData) return null;
-  const { mid, length, quat, v1, v2 } = cylinderData;
+  const { mid, hitLength, quat, v1, v2 } = cylinderData;
+
+  const shouldCaptureClick = captureEdgeClick || hasActiveSnap;
 
   const handlePointerDown = (e) => {
-    if (!isInteractive) return;
+    if (!isInteractive || !shouldCaptureClick) return;
     e.stopPropagation();
     downPosRef.current = { x: e.clientX, y: e.clientY };
   };
 
   const handlePointerUp = (e) => {
-    if (!isInteractive) return;
+    if (!isInteractive || !shouldCaptureClick) return;
     e.stopPropagation();
     const dx = e.clientX - downPosRef.current.x;
     const dy = e.clientY - downPosRef.current.y;
-    // Only trigger click if mouse didn't drag to rotate camera
-    if (Math.hypot(dx, dy) <= 6) {
-      if (onClick) onClick(edge);
+    if (Math.hypot(dx, dy) <= 6 && onClick) {
+      onClick(edge, e.point ? e.point.clone() : null);
+    }
+  };
+
+  const handlePointerMove = (e) => {
+    if (!isInteractive) return;
+    if (shouldCaptureClick) e.stopPropagation();
+    if (onPointerMoveEdge && e.point) {
+      onPointerMoveEdge(edge, e.point.clone());
     }
   };
 
   const handlePointerOver = (e) => {
     if (!isInteractive) return;
-    e.stopPropagation();
+    if (shouldCaptureClick) e.stopPropagation();
     setHovered(true);
-    document.body.style.cursor = 'pointer';
+    if (showHoverHighlight || hasActiveSnap) {
+      document.body.style.cursor = 'pointer';
+    }
+    if (onPointerMoveEdge && e.point) {
+      onPointerMoveEdge(edge, e.point.clone());
+    }
   };
 
   const handlePointerOut = (e) => {
     if (!isInteractive) return;
-    e.stopPropagation();
+    if (shouldCaptureClick) e.stopPropagation();
     setHovered(false);
     document.body.style.cursor = 'auto';
+    if (onPointerLeaveEdge) {
+      onPointerLeaveEdge(edge);
+    }
   };
 
   return (
     <group>
-      {/* Invisible hit cylinder for easy mouse/touch selection */}
       {isInteractive && (
         <mesh
           position={[mid.x, mid.y, mid.z]}
           quaternion={quat}
           onPointerDown={handlePointerDown}
           onPointerUp={handlePointerUp}
+          onPointerMove={handlePointerMove}
           onPointerOver={handlePointerOver}
           onPointerOut={handlePointerOut}
         >
-          <cylinderGeometry args={[0.18, 0.18, length, 8]} />
+          <cylinderGeometry args={[0.11, 0.11, hitLength, 8]} />
           <meshBasicMaterial transparent opacity={0} depthWrite={false} />
         </mesh>
       )}
 
-      {/* Luminous glow highlight when hovered or selected */}
-      {(hovered || isSelected) && (
+      {((hovered && showHoverHighlight) || isSelected) && (
         <Line
           points={[[v1.x, v1.y, v1.z], [v2.x, v2.y, v2.z]]}
           color={isSelected ? '#f59e0b' : '#38bdf8'}

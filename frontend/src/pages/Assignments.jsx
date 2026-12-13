@@ -1,4 +1,6 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef, useMemo } from 'react';
+import { createPortal } from 'react-dom';
+import { useDebouncedValue } from '../hooks/useDebouncedValue';
 import imageCompression from 'browser-image-compression';
 import { 
   BookOpen, 
@@ -27,11 +29,29 @@ import {
 } from 'lucide-react';
 import { useLocation } from 'react-router-dom';
 import { useRole } from '../context/RoleContext';
-import { getClasses } from '../services/classService';
-import { getAssignments, saveAllAssignments, deleteAssignment } from '../services/assignmentService';
+import { getClasses, subscribeToClasses } from '../services/classService';
+import {
+  getAssignments,
+  saveAssignment,
+  saveAssignmentSubmission,
+  deleteAssignment,
+  subscribeToAssignments,
+} from '../services/assignmentService';
 import { supabase } from '../lib/supabase';
 import MathView from '../components/MathView';
-import { stripLatexComments, extractBracedBlocks, parseImminiBlock, cleanQuestionObj } from '../utils/latexUtils';
+import LatexCodeEditor from '../components/LatexCodeEditor';
+import ExamAnswerKeyTable from '../components/ExamAnswerKeyTable';
+import {
+  parseLatexStringToQuestions,
+  groupQuestionsBySection,
+  LATEX_QUESTION_PLACEHOLDER,
+} from '../utils/latexQuestionParser';
+import {
+  extractTikzBlocks,
+  compileTikzBlocksToCdn,
+  checkBackendHealth,
+  warmUpCompilerBackend,
+} from '../utils/tikzCacheUtils';
 import './Assignments.css';
 
 const getDownloadUrl = (url, fileName) => {
@@ -42,179 +62,6 @@ const getDownloadUrl = (url, fileName) => {
     return urlObj.toString();
   } catch {
     return url;
-  }
-};
-
-// Phân tích mã nguồn LaTeX đa năng hỗ trợ các dạng câu hỏi chuẩn
-const parseLatexStringToQuestions = (rawText) => {
-  if (!rawText || !rawText.trim()) return [];
-
-  try {
-    const cleanSource = stripLatexComments(rawText);
-    let blocks = [];
-
-    const envRegex = /\\begin\s*\{\s*(?:ex|bt|vd|cau)\s*\}(?:\[[^\]]*\])*([\s\S]*?)\\end\s*\{\s*(?:ex|bt|vd|cau)\s*\}/gi;
-    let match;
-    while ((match = envRegex.exec(cleanSource)) !== null) {
-      blocks.push(match[1]);
-    }
-
-    if (blocks.length === 0) {
-      blocks = cleanSource.split(/(?:^|\n)(?:Câu\s*\d+[:.]|Bài\s*\d+[:.])/i).filter(b => b.trim().length > 0);
-    }
-
-    if (blocks.length === 0) {
-      blocks = [cleanSource];
-    }
-
-    let expandedBlocks = [];
-    blocks.forEach((rawBlock) => {
-      let block = rawBlock.trim();
-      const chcRegex = /\\begin\s*\{chc\}(?:\[[^\]]*\])*([\s\S]*?)\\end\s*\{chc\}/gi;
-      let chcMatch;
-      let firstChcIndex = block.indexOf('\\begin{chc}');
-      
-      if (firstChcIndex !== -1) {
-        let clusterContext = block.substring(0, firstChcIndex).trim();
-        clusterContext = clusterContext.replace(/\\sochc\s*\{[^}]*\}/g, '').trim();
-        
-        let subBlocks = [];
-        while ((chcMatch = chcRegex.exec(block)) !== null) {
-          subBlocks.push(chcMatch[1].trim());
-        }
-        
-        subBlocks.forEach((chcContent, idx) => {
-          expandedBlocks.push({
-            text: chcContent,
-            clusterContext: idx === 0 ? clusterContext : null,
-            clusterLength: subBlocks.length
-          });
-        });
-      } else {
-        expandedBlocks.push({ text: block });
-      }
-    });
-
-    return expandedBlocks.map((rawBlockObj, index) => {
-      let block = rawBlockObj.text.trim();
-
-      // Trích xuất tất cả ID và tag câu hỏi (VD: %[1D1N2-4]%[Dự án A]%[THPT Chuyên] hoặc [1D1N2-4][...]) 
-      let tags = [];
-      const tagPrefixMatch = block.match(/^\s*(?:%?\s*\[[^\]]+\]\s*)+/);
-      if (tagPrefixMatch) {
-        const prefix = tagPrefixMatch[0];
-        const bracketRegex = /\[([^\]]+)\]/g;
-        let bMatch;
-        while ((bMatch = bracketRegex.exec(prefix)) !== null) {
-          const t = bMatch[1].trim();
-          if (t) tags.push(t);
-        }
-        block = block.slice(tagPrefixMatch[0].length).trim();
-      }
-
-      block = block.replace(/^\s*(?:\[[^\]]*\]\s*)+/g, '').trim();
-      block = block.replace(/\\par\s*(?=\\shortans)/gi, '').trim();
-
-      const imData = parseImminiBlock(block);
-      if (imData) {
-        const { isLeftMode, leftPart, rightPart, beforeText, afterText } = imData;
-        const choiceMatch = leftPart.match(/\\(?:choice|haicot|boncot|motcot|choiceTF|shortans)\b/i);
-        if (choiceMatch) {
-          const pureText = leftPart.slice(0, choiceMatch.index).trim();
-          const choicesPart = leftPart.slice(choiceMatch.index).trim();
-          const macro = isLeftMode ? '\\imminiL' : '\\immini';
-          block = `${beforeText}\n${macro}{${pureText}}{\n${rightPart}\n}\n${choicesPart}\n${afterText}`.trim();
-        }
-      }
-
-      let explanation = '';
-      const loigiaiEnvMatch = block.match(/\\begin\{loigiai\}([\s\S]*?)\\end\{loigiai\}/i);
-      if (loigiaiEnvMatch) {
-        explanation = loigiaiEnvMatch[1].trim();
-        block = block.replace(loigiaiEnvMatch[0], '');
-      } else {
-        const loigiaiIdx = block.indexOf('\\loigiai');
-        if (loigiaiIdx !== -1) {
-          const afterLoigiai = block.slice(loigiaiIdx + 8).trim();
-          const braced = extractBracedBlocks(afterLoigiai);
-          if (braced.length > 0) {
-            explanation = braced[0].trim();
-          } else {
-            explanation = afterLoigiai;
-          }
-          block = block.slice(0, loigiaiIdx).trim();
-        }
-      }
-
-      let questionType = 'multiple_choice';
-      let options = [];
-      let correctAnswer = 'A';
-      let questionContent = block;
-
-      const choiceTFMatch = block.match(/\\choiceTF/i);
-      if (choiceTFMatch) {
-        questionType = 'true_false';
-        const tfIndex = choiceTFMatch.index;
-        questionContent = block.slice(0, tfIndex).trim();
-        const choicesPart = block.slice(tfIndex + choiceTFMatch[0].length).trim();
-        const rawChoices = extractBracedBlocks(choicesPart);
-        const keys = ['a', 'b', 'c', 'd'];
-        rawChoices.slice(0, 4).forEach((cText, optIdx) => {
-          const key = keys[optIdx] || `ý ${optIdx + 1}`;
-          const isTrue = /\\True/i.test(cText);
-          const cleanedText = cText.replace(/\\True/gi, '').trim();
-          options.push({ key, text: cleanedText, isCorrectTrue: isTrue });
-        });
-      } else if (/\\shortans/i.test(block)) {
-        questionType = 'short_answer';
-        const shortansIdx = block.indexOf('\\shortans');
-        questionContent = block.slice(0, shortansIdx).trim();
-        if (questionContent.endsWith('\\par')) {
-          questionContent = questionContent.slice(0, -4).trim();
-        }
-        const afterShortans = block.slice(shortansIdx + 9).trim();
-        const braced = extractBracedBlocks(afterShortans);
-        if (braced.length > 0) {
-          correctAnswer = braced[0].replace(/\{,\}/g, ',').replace(/\$/g, '').trim();
-        } else {
-          const simpleMatch = afterShortans.match(/^\{?([^{}\n]+)\}?/);
-          correctAnswer = simpleMatch ? simpleMatch[1].replace(/\{,\}/g, ',').replace(/\$/g, '').trim() : '';
-        }
-      } else if (/\\(?:choice|haicot|boncot|motcot)/i.test(block)) {
-        questionType = 'multiple_choice';
-        const choiceMatch = block.match(/\\(?:choice|haicot|boncot|motcot)/i);
-        const choiceIndex = choiceMatch.index;
-        questionContent = block.slice(0, choiceIndex).trim();
-        const choicesPart = block.slice(choiceIndex + choiceMatch[0].length).trim();
-        const rawChoices = extractBracedBlocks(choicesPart);
-        const keys = ['A', 'B', 'C', 'D'];
-        rawChoices.slice(0, 4).forEach((cText, optIdx) => {
-          const key = keys[optIdx] || 'A';
-          if (/\\True/i.test(cText)) {
-            correctAnswer = key;
-          }
-          const cleanedText = cText.replace(/\\True/gi, '').trim();
-          options.push({ key, text: cleanedText });
-        });
-      } else {
-        questionType = 'multiple_choice';
-      }
-
-      return cleanQuestionObj({
-        id: 'q_' + Date.now() + '_' + index,
-        questionType,
-        content: questionContent || `Câu hỏi ${index + 1}`,
-        options,
-        correctAnswer,
-        explanation,
-        clusterContext: rawBlockObj.clusterContext,
-        clusterLength: rawBlockObj.clusterLength,
-        tags: tags.length > 0 ? tags : undefined
-      });
-    });
-  } catch (err) {
-    console.error('Error parsing LaTeX in assignments:', err);
-    return [];
   }
 };
 
@@ -248,10 +95,16 @@ const Assignments = () => {
 
   const [classesList, setClassesList] = useState([]);
   const [activeClassId, setActiveClassId] = useState('np-10t8');
-  const [isCloudSynced, setIsCloudSynced] = useState(false);
-  const asgSaveTimeoutRef = useRef(null);
-  const hasLocalChangesRef = useRef(false);
+  const [isSavingAssignment, setIsSavingAssignment] = useState(false);
+  const [tikzCompileStatus, setTikzCompileStatus] = useState('');
+  const gradeTimersRef = useRef({});
   
+  useEffect(() => {
+    if (showCreateModal && formData.type === 'online_latex') {
+      warmUpCompilerBackend();
+    }
+  }, [showCreateModal, formData.type]);
+
   // Tự động chuyển lớp và cuộn đến bài tập khi click từ thông báo
   useEffect(() => {
     const targetAsgId = location.state?.targetAssignmentId;
@@ -285,83 +138,85 @@ const Assignments = () => {
     return [];
   });
 
-  // Tải danh sách bài tập từ Supabase (Stale-While-Revalidate)
+  // Tải & đồng bộ realtime danh sách bài tập từ Supabase
   useEffect(() => {
-    // 1. Lấy dữ liệu local (nhanh, 0 độ trễ)
-    getAssignments(false).then(data => {
-      if (Array.isArray(data) && data.length > 0) setAssignments(data);
-      // 2. Kéo dữ liệu mới nhất từ mây ở chế độ nền
-      getAssignments(true).then(freshData => {
-        if (!hasLocalChangesRef.current && Array.isArray(freshData)) {
+    let active = true;
+    const syncAssignmentsFromCloud = async () => {
+      try {
+        const freshData = await getAssignments(true);
+        if (active && Array.isArray(freshData)) {
           setAssignments(freshData);
         }
-        setIsCloudSynced(true);
-      }).catch(err => {
+      } catch (err) {
         console.error('Background sync assignments error:', err);
-        setIsCloudSynced(true);
-      });
-    }).catch(err => {
-      console.error('Local assignments error:', err);
-      setIsCloudSynced(true);
-    });
+      }
+    };
+
+    getAssignments(false).then(data => {
+      if (active && Array.isArray(data) && data.length > 0) setAssignments(data);
+    }).catch(err => console.error('Local assignments error:', err));
+
+    syncAssignmentsFromCloud();
+
+    const unsubAsg = subscribeToAssignments(syncAssignmentsFromCloud);
+    const handleAsgUpdated = () => syncAssignmentsFromCloud();
+    const handleVisible = () => {
+      if (document.visibilityState === 'visible') syncAssignmentsFromCloud();
+    };
+
+    window.addEventListener('assignments_updated', handleAsgUpdated);
+    window.addEventListener('focus', handleVisible);
+    document.addEventListener('visibilitychange', handleVisible);
+    const pollId = setInterval(() => {
+      if (!document.hidden) syncAssignmentsFromCloud();
+    }, 15000);
+
+    return () => {
+      active = false;
+      unsubAsg();
+      window.removeEventListener('assignments_updated', handleAsgUpdated);
+      window.removeEventListener('focus', handleVisible);
+      document.removeEventListener('visibilitychange', handleVisible);
+      clearInterval(pollId);
+    };
   }, []);
 
-  // Tải danh sách lớp (Stale-While-Revalidate)
+  // Tải & đồng bộ danh sách lớp từ Supabase
   useEffect(() => {
+    let active = true;
     const handleClasses = (cls) => {
-      if (cls && cls.length > 0) {
+      if (active && cls && cls.length > 0) {
         setClassesList(cls);
         if (isStudent) {
           const myCls = cls.find(c => (c.students || []).some(s => s.id === currentStudentId));
           if (myCls) setActiveClassId(myCls.id);
         } else {
-          setActiveClassId(cls[0].id);
+          setActiveClassId(prev => (cls.some(c => c.id === prev) ? prev : cls[0].id));
         }
       }
     };
-    // 1. Lấy dữ liệu local
+    const syncClasses = () => {
+      getClasses(true).then(handleClasses).catch(err => console.error(err));
+    };
+
     getClasses(false).then(handleClasses).catch(err => console.error(err));
-    // 2. Cập nhật nền từ mây
-    getClasses(true).then(handleClasses).catch(err => console.error(err));
+    syncClasses();
+
+    const unsubClasses = subscribeToClasses(syncClasses);
+    window.addEventListener('classes_updated', syncClasses);
+    return () => {
+      active = false;
+      unsubClasses();
+      window.removeEventListener('classes_updated', syncClasses);
+    };
   }, [isStudent, currentStudentId]);
 
-  // Tự động đồng bộ bài tập lên Supabase (debounced)
+  // Cache localStorage an toàn (không chặn hoặc crash khi vượt quota)
   useEffect(() => {
-    localStorage.setItem(ASSIGNMENTS_STORAGE_KEY, JSON.stringify(assignments));
-    
-    // BẢO VỆ DỮ LIỆU: Chỉ push lên cloud nếu đã kéo xong data mới nhất từ cloud
-    if (!isCloudSynced) return;
-
-    if (asgSaveTimeoutRef.current) clearTimeout(asgSaveTimeoutRef.current);
-    asgSaveTimeoutRef.current = setTimeout(() => {
-      saveAllAssignments(assignments);
-    }, 1500);
-    return () => {
-      if (asgSaveTimeoutRef.current) clearTimeout(asgSaveTimeoutRef.current);
-    };
-  }, [assignments, isCloudSynced]);
-
-  // Xóa dữ liệu điểm ảo (điểm 9 tự động) cũ của file nộp
-  useEffect(() => {
-    if (!isCloudSynced || assignments.length === 0) return;
-    let hasDummy = false;
-    const cleanAssignments = assignments.map(a => {
-      if (!a.submissions) return a;
-      let modified = false;
-      const newSubmissions = { ...a.submissions };
-      for (const stId in newSubmissions) {
-        if (newSubmissions[stId].type === 'file' && newSubmissions[stId].score === 9) {
-          newSubmissions[stId] = { ...newSubmissions[stId], score: null };
-          modified = true;
-          hasDummy = true;
-        }
-      }
-      return modified ? { ...a, submissions: newSubmissions } : a;
-    });
-    if (hasDummy) {
-      setAssignments(cleanAssignments);
-    }
-  }, [isCloudSynced, assignments.length]);
+    try {
+      localStorage.setItem(ASSIGNMENTS_STORAGE_KEY, JSON.stringify(assignments));
+    } catch {}
+  }, [assignments]);
 
   // Modal nộp file của học sinh
   const [submittingFileAsg, setSubmittingFileAsg] = useState(null);
@@ -376,7 +231,7 @@ const Assignments = () => {
     if (!file) return;
     const reader = new FileReader();
     reader.onload = (event) => {
-      const content = event.target.result;
+      const content = String(event.target.result || '').normalize('NFC');
       setFormData(prev => ({ ...prev, latexCode: content }));
       alert(`Đã nạp thành công mã nguồn từ file "${file.name}"!`);
     };
@@ -421,6 +276,11 @@ const Assignments = () => {
     questionsCount: 20,
     latexCode: ''
   });
+  const debouncedAsgLatex = useDebouncedValue(formData.latexCode, 260);
+  const parsedPreviewQuestions = useMemo(() => {
+    if (formData.type !== 'online_latex') return [];
+    return parseLatexStringToQuestions(debouncedAsgLatex, { defaultExplanation: '' });
+  }, [formData.type, debouncedAsgLatex]);
 
   // Modal tạo / chỉnh sửa bài tập
   const [showCreateModal, setShowCreateModal] = useState(false);
@@ -471,32 +331,36 @@ const Assignments = () => {
   };
 
   // Bật / Tắt trạng thái Ẩn / Hiện (Public / Hide) bài tập
-  const handleToggleAssignmentVisibility = (asgId) => {
-    hasLocalChangesRef.current = true;
-    setAssignments(prev => prev.map(a => {
-      if (a.id !== asgId) return a;
-      const nextHidden = !a.isHidden;
-      return { ...a, isHidden: nextHidden };
-    }));
+  const handleToggleAssignmentVisibility = async (asgId) => {
+    const target = assignments.find(a => a.id === asgId);
+    if (!target) return;
+    const updated = { ...target, isHidden: !target.isHidden };
+    setAssignments(prev => prev.map(a => (a.id === asgId ? updated : a)));
+
+    const res = await saveAssignment(updated);
+    if (!res?.success) {
+      setAssignments(prev => prev.map(a => (a.id === asgId ? target : a)));
+      alert(`Không thể cập nhật trạng thái ẩn/hiện bài tập: ${res?.error || 'Vui lòng thử lại.'}`);
+    } else if (res.assignment) {
+      setAssignments(prev => prev.map(a => (a.id === asgId ? res.assignment : a)));
+    }
   };
 
   // Lưu bài tập (Tạo mới hoặc Cập nhật)
-  const handleSaveAssignment = (e) => {
+  const handleSaveAssignment = async (e) => {
     e.preventDefault();
+    if (isSavingAssignment) return;
     if (!formData.title.trim()) return;
 
-    hasLocalChangesRef.current = true;
     const targetCls = classesList.find(c => c.id === formData.classId);
+    const existingAsg = editingAssignmentId ? assignments.find(a => a.id === editingAssignmentId) : null;
 
-    if (editingAssignmentId) {
-      // Cập nhật bài tập đã có
-      setAssignments(prev => prev.map(a => {
-        if (a.id !== editingAssignmentId) return a;
-        return {
-          ...a,
+    const payload = existingAsg
+      ? {
+          ...existingAsg,
           classId: formData.classId,
-          className: targetCls?.name || a.className,
-          school: targetCls?.school || a.school,
+          className: targetCls?.name || existingAsg.className,
+          school: targetCls?.school || existingAsg.school,
           type: formData.type,
           title: formData.title.trim(),
           description: formData.description.trim(),
@@ -504,44 +368,77 @@ const Assignments = () => {
           duration: Number(formData.duration) || 45,
           questionsCount: Number(formData.questionsCount) || (formData.type === 'online_latex' ? 10 : 5),
           latexCode: formData.type === 'online_latex' ? formData.latexCode : '',
+        }
+      : {
+          id: `asg-${Date.now()}`,
+          classId: formData.classId,
+          className: targetCls?.name || 'Lớp học',
+          school: targetCls?.school || 'NP',
+          type: formData.type,
+          title: formData.title.trim(),
+          description: formData.description.trim(),
+          deadline: formData.deadline,
+          duration: Number(formData.duration) || 45,
+          questionsCount: Number(formData.questionsCount) || (formData.type === 'online_latex' ? 10 : 5),
+          latexCode: formData.type === 'online_latex' ? formData.latexCode : '',
+          assignedAt: new Date().toISOString().slice(0, 10),
+          isHidden: false,
+          submissions: {}
         };
-      }));
-    } else {
-      // Tạo bài tập mới
-      const newAsg = {
-        id: `asg-${Date.now()}`,
-        classId: formData.classId,
-        className: targetCls?.name || 'Lớp học',
-        school: targetCls?.school || 'NP',
-        type: formData.type,
-        title: formData.title.trim(),
-        description: formData.description.trim(),
-        deadline: formData.deadline,
-        duration: Number(formData.duration) || 45,
-        questionsCount: Number(formData.questionsCount) || (formData.type === 'online_latex' ? 10 : 5),
-        latexCode: formData.type === 'online_latex' ? formData.latexCode : '',
-        assignedAt: new Date().toISOString().slice(0, 10),
-        isHidden: false, // Mặc định là Public hiển thị cho học sinh
-        submissions: {}
-      };
 
-      setAssignments([newAsg, ...assignments]);
+    setIsSavingAssignment(true);
+    setTikzCompileStatus('');
+    try {
+      if (payload.type === 'online_latex' && payload.latexCode) {
+        const blocks = extractTikzBlocks(payload.latexCode);
+        if (blocks.length > 0 && (await checkBackendHealth())) {
+          setTikzCompileStatus(`Đang biên dịch hình TikZ (0/${blocks.length})...`);
+          const tikzRes = await compileTikzBlocksToCdn(
+            blocks,
+            existingAsg?.cached_svgs || {},
+            null,
+            (done, total) => setTikzCompileStatus(`Đang biên dịch hình TikZ (${done}/${total})...`)
+          );
+          if (tikzRes.bucketMissing && Object.keys(tikzRes.fallbackCache || {}).length > 0) {
+            payload.cached_svgs = { ...(existingAsg?.cached_svgs || {}), ...tikzRes.fallbackCache };
+          }
+        }
+      }
+      setTikzCompileStatus('Đang lưu bài tập...');
+
+      const saveRes = await saveAssignment(payload);
+      if (!saveRes?.success) {
+        alert(`⚠️ Không thể lưu bài tập lên máy chủ: ${saveRes?.error || 'Lỗi kết nối'}.\nVui lòng thử lại!`);
+        return;
+      }
+
+      const savedAsg = saveRes.assignment || payload;
+      if (editingAssignmentId) {
+        setAssignments(prev => prev.map(a => (a.id === editingAssignmentId ? savedAsg : a)));
+      } else {
+        setAssignments(prev => [savedAsg, ...prev.filter(a => a.id !== savedAsg.id)]);
+      }
+
+      setShowCreateModal(false);
+      setEditingAssignmentId(null);
+    } finally {
+      setIsSavingAssignment(false);
+      setTikzCompileStatus('');
     }
-
-    setShowCreateModal(false);
-    setEditingAssignmentId(null);
   };
 
   // Xóa bài tập
   const handleDeleteAssignment = async (asgId) => {
     if (window.confirm('Bạn có chắc chắn muốn xóa nhiệm vụ bài tập này khỏi lớp?')) {
       try {
-        hasLocalChangesRef.current = true;
-        await deleteAssignment(asgId);
+        const res = await deleteAssignment(asgId);
+        if (!res?.success) {
+          throw new Error(res?.error || 'Không thể xóa trên máy chủ');
+        }
         setAssignments(prev => prev.filter(a => a.id !== asgId));
       } catch (err) {
         console.error('Lỗi khi xóa bài tập:', err);
-        alert('Không thể xóa bài tập. Vui lòng thử lại.');
+        alert('Không thể xóa bài tập: ' + (err.message || 'Vui lòng thử lại.'));
       }
     }
   };
@@ -625,41 +522,44 @@ const Assignments = () => {
       return;
     }
 
-    setAssignments(prev => prev.map(a => {
-      if (a.id !== submittingFileAsg.id) return a;
-      
-      const existingSub = a.submissions?.[currentStudentId];
-      let existingFiles = existingSub?.files || [];
-      if (!existingFiles.length && existingSub?.fileName) {
-        existingFiles.push({
-          fileName: existingSub.fileName,
-          fileSize: existingSub.fileSize || '',
-          fileUrl: existingSub.fileUrl
-        });
-      }
-      
-      const mergedFiles = [...existingFiles, ...uploadedUrls];
+    const existingSub = submittingFileAsg.submissions?.[currentStudentId];
+    let existingFiles = existingSub?.files ? [...existingSub.files] : [];
+    if (!existingFiles.length && existingSub?.fileName) {
+      existingFiles.push({
+        fileName: existingSub.fileName,
+        fileSize: existingSub.fileSize || '',
+        fileUrl: existingSub.fileUrl
+      });
+    }
+    const mergedFiles = [...existingFiles, ...uploadedUrls];
 
-      return {
-        ...a,
-        submissions: {
-          ...a.submissions,
-          [currentStudentId]: {
-            ...existingSub,
-            submittedAt: new Date().toLocaleString('vi-VN'),
-            score: existingSub?.score !== undefined ? existingSub.score : null,
-            status: 'submitted',
-            type: 'file',
-            files: mergedFiles,
-            fileName: mergedFiles[0]?.fileName,
-            fileSize: mergedFiles[0]?.fileSize,
-            fileUrl: mergedFiles[0]?.fileUrl
-          }
-        }
-      };
-    }));
+    const newSubmission = {
+      ...existingSub,
+      submittedAt: new Date().toLocaleString('vi-VN'),
+      score: existingSub?.score !== undefined ? existingSub.score : null,
+      status: 'submitted',
+      type: 'file',
+      files: mergedFiles,
+      fileName: mergedFiles[0]?.fileName,
+      fileSize: mergedFiles[0]?.fileSize,
+      fileUrl: mergedFiles[0]?.fileUrl
+    };
 
+    const saveRes = await saveAssignmentSubmission(
+      submittingFileAsg.id,
+      currentStudentId,
+      newSubmission,
+      submittingFileAsg
+    );
     setIsCompressing(false);
+
+    if (!saveRes?.success) {
+      alert(`⚠️ Đã tải file lên nhưng lưu bài nộp thất bại: ${saveRes?.error || 'Lỗi kết nối'}. Vui lòng thử lại!`);
+      return;
+    }
+
+    const updatedAsg = saveRes.assignment;
+    setAssignments(prev => prev.map(a => (a.id === submittingFileAsg.id && updatedAsg ? updatedAsg : a)));
     alert(`🎉 Đã tải lên và nộp thành công ${uploadedUrls.length} file!`);
     setSubmittingFileAsg(null);
     setUploadedFiles([]);
@@ -667,48 +567,40 @@ const Assignments = () => {
 
   const handleDeleteSubmittedFile = async (asgId, fileIndex) => {
     if (!window.confirm("Bạn có chắc chắn muốn xóa file này khỏi bài nộp?")) return;
-    
-    setAssignments(prev => prev.map(a => {
-      if (a.id !== asgId) return a;
-      
-      const existingSub = a.submissions?.[currentStudentId];
-      if (!existingSub) return a;
 
-      let existingFiles = existingSub.files || [];
-      if (!existingFiles.length && existingSub.fileName) {
-        existingFiles.push({
-          fileName: existingSub.fileName,
-          fileSize: existingSub.fileSize || '',
-          fileUrl: existingSub.fileUrl
-        });
-      }
+    const targetAsg = assignments.find(a => a.id === asgId);
+    const existingSub = targetAsg?.submissions?.[currentStudentId];
+    if (!targetAsg || !existingSub) return;
 
-      const newFiles = existingFiles.filter((_, i) => i !== fileIndex);
-      
-      if (newFiles.length === 0) {
-        // Nếu xóa hết file, coi như chưa nộp
-        const newSubmissions = { ...a.submissions };
-        delete newSubmissions[currentStudentId];
-        return {
-          ...a,
-          submissions: newSubmissions
+    let existingFiles = existingSub.files ? [...existingSub.files] : [];
+    if (!existingFiles.length && existingSub.fileName) {
+      existingFiles.push({
+        fileName: existingSub.fileName,
+        fileSize: existingSub.fileSize || '',
+        fileUrl: existingSub.fileUrl
+      });
+    }
+
+    const newFiles = existingFiles.filter((_, i) => i !== fileIndex);
+    const nextSubmission = newFiles.length === 0
+      ? null
+      : {
+          ...existingSub,
+          files: newFiles,
+          fileName: newFiles[0]?.fileName,
+          fileSize: newFiles[0]?.fileSize,
+          fileUrl: newFiles[0]?.fileUrl
         };
-      }
 
-      return {
-        ...a,
-        submissions: {
-          ...a.submissions,
-          [currentStudentId]: {
-            ...existingSub,
-            files: newFiles,
-            fileName: newFiles[0]?.fileName,
-            fileSize: newFiles[0]?.fileSize,
-            fileUrl: newFiles[0]?.fileUrl
-          }
-        }
-      };
-    }));
+    const res = await saveAssignmentSubmission(asgId, currentStudentId, nextSubmission, targetAsg);
+    if (!res?.success) {
+      alert(`Không thể xóa file khỏi bài nộp trên máy chủ: ${res?.error || 'Vui lòng thử lại.'}`);
+      return;
+    }
+
+    if (res.assignment) {
+      setAssignments(prev => prev.map(a => (a.id === asgId ? res.assignment : a)));
+    }
     alert("Đã xóa file khỏi bài nộp thành công.");
   };
 
@@ -716,40 +608,54 @@ const Assignments = () => {
     setUploadedFiles(prev => prev.filter((_, i) => i !== index));
   };
 
-  // Giáo viên chấm điểm
+  // Giáo viên chấm điểm (đồng bộ nguyên tử theo từng bài nộp của học sinh)
   const handleGradeSubmission = (asgId, studentId, newScore) => {
+    const parsedScore = newScore === '' ? null : Number(newScore);
+    const targetAsg = assignments.find(a => a.id === asgId);
+    const prevSub = targetAsg?.submissions?.[studentId] || {};
+    const updatedSub = { ...prevSub, score: parsedScore };
+
     setAssignments(prev => prev.map(a => {
       if (a.id !== asgId) return a;
       return {
         ...a,
         submissions: {
           ...a.submissions,
-          [studentId]: {
-            ...a.submissions[studentId],
-            score: newScore === '' ? null : Number(newScore)
-          }
+          [studentId]: updatedSub
         }
       };
     }));
+
+    const key = `${asgId}::${studentId}`;
+    if (gradeTimersRef.current[key]) clearTimeout(gradeTimersRef.current[key]);
+    gradeTimersRef.current[key] = setTimeout(async () => {
+      const res = await saveAssignmentSubmission(asgId, studentId, updatedSub, targetAsg);
+      if (!res?.success) {
+        console.error('Lỗi lưu điểm bài tập:', res?.error);
+      } else if (res.assignment) {
+        setAssignments(prev => prev.map(a => (a.id === asgId ? res.assignment : a)));
+      }
+    }, 500);
   };
 
   // Học sinh làm bài online trực tiếp
-  const handleStudentDoOnline = (asg) => {
-    setAssignments(prev => prev.map(a => {
-      if (a.id !== asg.id) return a;
-      return {
-        ...a,
-        submissions: {
-          ...a.submissions,
-          [currentStudentId]: {
-            submittedAt: new Date().toLocaleString('vi-VN'),
-            score: null,
-            status: 'submitted',
-            type: 'online'
-          }
-        }
-      };
-    }));
+  const handleStudentDoOnline = async (asg) => {
+    const onlineSub = {
+      submittedAt: new Date().toLocaleString('vi-VN'),
+      score: null,
+      status: 'submitted',
+      type: 'online'
+    };
+
+    const res = await saveAssignmentSubmission(asg.id, currentStudentId, onlineSub, asg);
+    if (!res?.success) {
+      alert(`Không thể lưu bài nộp lên máy chủ: ${res?.error || 'Vui lòng thử lại.'}`);
+      return;
+    }
+
+    if (res.assignment) {
+      setAssignments(prev => prev.map(a => (a.id === asg.id ? res.assignment : a)));
+    }
     alert(`🎉 Bạn đã nộp bài tập trực tuyến thành công!`);
   };
 
@@ -842,7 +748,7 @@ const Assignments = () => {
       </div>
 
       {/* Danh sách nhiệm vụ */}
-      <div className="assignments-list">
+      <div key={activeClassId} className="assignments-list tab-panel-smooth">
         {currentClassAssignments.length > 0 ? (
           currentClassAssignments.map((asg) => {
             const classStudents = currentClass?.students || [];
@@ -911,8 +817,8 @@ const Assignments = () => {
                       <Sparkles size={14} color="#4f46e5" />
                       Nội dung đề bài LaTeX hiển thị công thức:
                     </div>
-                    <div style={{ fontSize: '0.9rem' }}>
-                      <MathView text={asg.latexCode} />
+                    <div style={{ fontSize: '1.05rem', lineHeight: 1.6 }}>
+                      <MathView text={asg.latexCode} cachedSvgs={asg.cached_svgs || null} />
                     </div>
                   </div>
                 )}
@@ -1224,9 +1130,15 @@ const Assignments = () => {
       </div>
 
       {/* Modal 1: Giáo viên Giao Bài Tập Mới (Chia 2 hình thức: Làm trực tuyến LaTeX kèm Live Preview / Nộp file PDF, Ảnh) */}
-      {showCreateModal && (
-        <div className="modal-overlay" onClick={() => setShowCreateModal(false)}>
-          <div className="modal-content modal-content-wide" onClick={(e) => e.stopPropagation()}>
+      {showCreateModal && createPortal(
+        <div
+          className="modal-overlay latex-fullscreen-overlay"
+          onClick={() => setShowCreateModal(false)}
+        >
+          <div
+            className="modal-content latex-fullscreen-modal asg-fullscreen-latex"
+            onClick={(e) => e.stopPropagation()}
+          >
             <div className="modal-header">
               <h3>{editingAssignmentId ? 'Chỉnh Sửa Đề Bài & Nhiệm Vụ' : 'Giao Nhiệm Vụ Bài Tập Cho Lớp'}</h3>
               <button className="btn-icon" onClick={() => setShowCreateModal(false)}>
@@ -1234,43 +1146,14 @@ const Assignments = () => {
               </button>
             </div>
 
-            <form onSubmit={handleSaveAssignment} style={{ display: 'flex', flexDirection: 'column', flex: 1, overflow: 'hidden' }}>
-              <div className="modal-body" style={{ overflowY: 'auto', flex: 1, padding: '1.25rem' }}>
-                {/* 2 Lựa chọn hình thức giao bài */}
-                <label style={{ fontSize: '0.875rem', fontWeight: 600, display: 'block', marginBottom: '0.5rem' }}>
-                  Hình thức làm bài của học sinh *
-                </label>
-                <div className="asg-type-tabs">
-                  <div 
-                    className={`asg-type-btn ${formData.type === 'online_latex' ? 'active' : ''}`}
-                    onClick={() => setFormData({ ...formData, type: 'online_latex' })}
-                  >
-                    <div className="asg-type-title">
-                      <Code2 size={18} color="#4f46e5" />
-                      <span>1. Làm trực tiếp trên Web</span>
-                    </div>
-                    <span className="asg-type-desc">Nhập đề bài LaTeX & Biên dịch trực tiếp bên phải</span>
-                  </div>
-
-                  <div 
-                    className={`asg-type-btn ${formData.type === 'file_upload' ? 'active' : ''}`}
-                    onClick={() => setFormData({ ...formData, type: 'file_upload' })}
-                  >
-                    <div className="asg-type-title">
-                      <UploadCloud size={18} color="#d97706" />
-                      <span>2. Nộp File PDF / Hình ảnh</span>
-                    </div>
-                    <span className="asg-type-desc">Học sinh làm ra giấy và tải file chụp lên</span>
-                  </div>
-                </div>
-
-                {/* Bố cục 2 Cột khi chọn dạng Làm trực tiếp LaTeX */}
-                <div className={formData.type === 'online_latex' ? 'asg-split-layout' : ''}>
-                  {/* Cột Trái: Các trường nhập liệu & Code LaTeX */}
-                  <div className="asg-editor-column">
+            <form onSubmit={handleSaveAssignment} style={{ display: 'flex', flexDirection: 'column', flex: 1, minHeight: 0, overflow: 'hidden' }}>
+              {(() => {
+                const isLatexMode = formData.type === 'online_latex';
+                const metadataFields = (
+                  <div className={isLatexMode ? 'asg-meta-bar-row' : 'asg-editor-column'}>
                     <div className="form-group">
                       <label>Chọn Lớp Học Được Giao *</label>
-                      <select 
+                      <select
                         className="input"
                         value={formData.classId}
                         onChange={(e) => setFormData({ ...formData, classId: e.target.value })}
@@ -1285,9 +1168,9 @@ const Assignments = () => {
 
                     <div className="form-group">
                       <label>Tiêu Đề Bài Tập / Nhiệm Vụ *</label>
-                      <input 
-                        type="text" 
-                        className="input" 
+                      <input
+                        type="text"
+                        className="input"
                         value={formData.title}
                         onChange={(e) => setFormData({ ...formData, title: e.target.value })}
                         placeholder="VD: Bài tập Chuyên đề Vectơ & Tọa độ Oxy tuần 24"
@@ -1297,139 +1180,198 @@ const Assignments = () => {
 
                     <div className="form-group">
                       <label>Mô Tả & Hướng Dẫn Làm Bài</label>
-                      <textarea 
-                        className="input" 
-                        rows={2}
-                        value={formData.description}
-                        onInput={(e) => {
-                          e.target.style.height = 'auto';
-                          e.target.style.height = `${Math.max(60, e.target.scrollHeight)}px`;
-                        }}
-                        onChange={(e) => setFormData({ ...formData, description: e.target.value })}
-                        placeholder="VD: Yêu cầu các em hoàn thành các bài tập trước buổi học tối Thứ 5..."
-                      />
+                      {isLatexMode ? (
+                        <input
+                          type="text"
+                          className="input"
+                          value={formData.description}
+                          onChange={(e) => setFormData({ ...formData, description: e.target.value })}
+                          placeholder="VD: Hoàn thành trước buổi học..."
+                        />
+                      ) : (
+                        <textarea
+                          className="input"
+                          rows={2}
+                          value={formData.description}
+                          onInput={(e) => {
+                            e.target.style.height = 'auto';
+                            e.target.style.height = `${Math.max(60, e.target.scrollHeight)}px`;
+                          }}
+                          onChange={(e) => setFormData({ ...formData, description: e.target.value })}
+                          placeholder="VD: Yêu cầu các em hoàn thành các bài tập trước buổi học tối Thứ 5..."
+                        />
+                      )}
                     </div>
 
-                    <div className="form-row">
-                      <div className="form-group">
-                        <label>Hạn Chót Nộp Bài *</label>
-                        <input 
-                          type="datetime-local" 
-                          className="input" 
-                          value={formData.deadline}
-                          onChange={(e) => setFormData({ ...formData, deadline: e.target.value })}
-                          required
-                        />
-                      </div>
-
-                      <div className="form-group">
-                        <label>Thời Lượng (Phút)</label>
-                        <input 
-                          type="number" 
-                          min="5" 
-                          max="180" 
-                          className="input" 
-                          value={formData.duration}
-                          onChange={(e) => setFormData({ ...formData, duration: e.target.value })}
-                        />
-                      </div>
-                    </div>
-
-                    {/* Nếu chọn hình thức 1: Nhập đề LaTeX */}
-                    {formData.type === 'online_latex' ? (
-                      <div className="form-group">
-                        <div className="flex items-center justify-between" style={{ marginBottom: '0.4rem' }}>
-                          <label style={{ margin: 0 }}>Mã Nguồn Đề Bài (LaTeX):</label>
-                          <div className="flex items-center gap-2">
-                            <input 
-                              type="file" 
-                              ref={texFileInputRef} 
-                              accept=".tex,.txt"
-                              style={{ display: 'none' }}
-                              onChange={handleUploadTexFile}
-                            />
-                            <button 
-                              type="button" 
-                              className="btn btn-outline"
-                              style={{ padding: '0.2rem 0.55rem', fontSize: '0.75rem' }}
-                              onClick={() => texFileInputRef.current?.click()}
-                            >
-                              <Paperclip size={13} /> Tải file .tex
-                            </button>
-                          </div>
-                        </div>
-
-                        <div 
-                          className={`latex-dropzone-container ${isDraggingFile ? 'is-dragging' : ''}`}
-                          onDragOver={handleDragOver}
-                          onDragLeave={handleDragLeave}
-                          onDrop={handleDrop}
-                          style={{ position: 'relative' }}
-                        >
-                          {isDraggingFile && (
-                            <div className="drag-overlay-indicator" style={{
-                              position: 'absolute',
-                              inset: 0,
-                              background: 'rgba(79, 70, 229, 0.92)',
-                              borderRadius: 'var(--radius-md)',
-                              display: 'flex',
-                              flexDirection: 'column',
-                              alignItems: 'center',
-                              justifyContent: 'center',
-                              color: 'white',
-                              zIndex: 10,
-                              pointerEvents: 'none'
-                            }}>
-                              <UploadCloud size={36} />
-                              <strong style={{ marginTop: '0.5rem', fontSize: '0.9rem' }}>📂 Thả file .tex hoặc .txt vào đây</strong>
-                              <span style={{ fontSize: '0.75rem', opacity: 0.85 }}>Tự động nạp mã nguồn đề bài</span>
-                            </div>
-                          )}
-
-                          <textarea 
-                            className="input latex-input-box" 
-                            rows={8}
-                            spellCheck="false"
-                            value={formData.latexCode}
-                            onInput={(e) => {
-                              e.target.style.height = 'auto';
-                              e.target.style.height = `${Math.max(160, e.target.scrollHeight)}px`;
-                            }}
-                            onChange={(e) => setFormData({ ...formData, latexCode: e.target.value })}
-                            placeholder={`\\begin{ex}%[Mã câu hỏi]
-	Nhập câu hỏi với công thức LaTeX $...$
-	\\choice
-	{Phương án A}
-	{\\True Phương án B đúng}
-	{Phương án C}
-	{Phương án D}
-	\\loigiai{
-		Lời giải chi tiết bài toán...
-	}
-\\end{ex}`}
+                    {isLatexMode ? (
+                      <>
+                        <div className="form-group">
+                          <label>Hạn Chót Nộp Bài *</label>
+                          <input
+                            type="datetime-local"
+                            className="input"
+                            value={formData.deadline}
+                            onChange={(e) => setFormData({ ...formData, deadline: e.target.value })}
+                            required
                           />
                         </div>
-                      </div>
+                        <div className="form-group">
+                          <label>Phút</label>
+                          <input
+                            type="number"
+                            min="5"
+                            max="180"
+                            className="input"
+                            value={formData.duration}
+                            onChange={(e) => setFormData({ ...formData, duration: e.target.value })}
+                          />
+                        </div>
+                      </>
                     ) : (
-                      <div className="form-group">
-                        <label>File Đề Bài Đính Kèm Của Giáo Viên (Nếu có):</label>
-                        <div className="file-drop-zone">
-                          <UploadCloud size={28} color="#64748b" />
-                          <span style={{ fontSize: '0.825rem', color: '#475569' }}>
-                            Kéo thả file PDF / Word đề bài hoặc click để chọn tệp
-                          </span>
-                          <input type="file" style={{ display: 'none' }} id="teacher-asg-file" />
-                          <label htmlFor="teacher-asg-file" className="btn btn-secondary" style={{ padding: '0.3rem 0.75rem', fontSize: '0.75rem', cursor: 'pointer' }}>
-                            Chọn file đề bài
-                          </label>
+                      <div className="form-row">
+                        <div className="form-group">
+                          <label>Hạn Chót Nộp Bài *</label>
+                          <input
+                            type="datetime-local"
+                            className="input"
+                            value={formData.deadline}
+                            onChange={(e) => setFormData({ ...formData, deadline: e.target.value })}
+                            required
+                          />
+                        </div>
+
+                        <div className="form-group">
+                          <label>Thời Lượng (Phút)</label>
+                          <input
+                            type="number"
+                            min="5"
+                            max="180"
+                            className="input"
+                            value={formData.duration}
+                            onChange={(e) => setFormData({ ...formData, duration: e.target.value })}
+                          />
                         </div>
                       </div>
                     )}
                   </div>
+                );
+
+                return (
+                  <div className={`modal-body asg-modal-body-fs ${!isLatexMode ? 'is-file-mode' : ''}`}>
+                    <div className="asg-top-meta-strip">
+                      <div className="asg-type-tabs">
+                        <div
+                          className={`asg-type-btn ${formData.type === 'online_latex' ? 'active' : ''}`}
+                          onClick={() => setFormData({ ...formData, type: 'online_latex' })}
+                        >
+                          <div className="asg-type-title">
+                            <Code2 size={18} color="#4f46e5" />
+                            <span>1. Làm trực tiếp trên Web</span>
+                          </div>
+                        </div>
+
+                        <div
+                          className={`asg-type-btn ${formData.type === 'file_upload' ? 'active' : ''}`}
+                          onClick={() => setFormData({ ...formData, type: 'file_upload' })}
+                        >
+                          <div className="asg-type-title">
+                            <UploadCloud size={18} color="#d97706" />
+                            <span>2. Nộp File PDF / Hình ảnh</span>
+                          </div>
+                        </div>
+                      </div>
+
+                      {isLatexMode && metadataFields}
+                    </div>
+
+                    {/* Bố cục 2 Cột toàn màn hình khi chọn dạng Làm trực tiếp LaTeX; giữ nguyên độ rộng toàn khung khi chọn Nộp file */}
+                    <div className={isLatexMode ? 'asg-split-layout' : 'asg-file-mode-wrap'} style={isLatexMode ? undefined : { display: 'flex', flexDirection: 'column', gap: '1rem', flex: 1, minHeight: 0 }}>
+                      {/* Cột Trái: Mã nguồn LaTeX (hoặc form upload file) */}
+                      <div className={isLatexMode ? 'asg-editor-column' : ''} style={isLatexMode ? undefined : { display: 'flex', flexDirection: 'column', gap: '1rem', flex: 1 }}>
+                        {!isLatexMode && metadataFields}
+
+                        {isLatexMode ? (
+                          <div className="form-group" style={{ display: 'flex', flexDirection: 'column', flex: 1, minHeight: 0, margin: 0 }}>
+                            <div className="flex items-center justify-between" style={{ marginBottom: '0.35rem', flexShrink: 0 }}>
+                              <label style={{ margin: 0 }}>Mã Nguồn Đề Bài (LaTeX):</label>
+                              <div className="flex items-center gap-2">
+                                <input
+                                  type="file"
+                                  ref={texFileInputRef}
+                                  accept=".tex,.txt"
+                                  style={{ display: 'none' }}
+                                  onChange={handleUploadTexFile}
+                                />
+                                <button
+                                  type="button"
+                                  className="btn btn-outline"
+                                  style={{ padding: '0.2rem 0.55rem', fontSize: '0.75rem' }}
+                                  onClick={() => texFileInputRef.current?.click()}
+                                >
+                                  <Paperclip size={13} /> Tải file .tex
+                                </button>
+                              </div>
+                            </div>
+
+                            <div
+                              className={`latex-dropzone-container ${isDraggingFile ? 'is-dragging' : ''}`}
+                              onDragOver={handleDragOver}
+                              onDragLeave={handleDragLeave}
+                              onDrop={handleDrop}
+                              style={{ position: 'relative', flex: 1, minHeight: '240px', height: '100%' }}
+                            >
+                              {isDraggingFile && (
+                                <div className="drag-overlay-indicator" style={{
+                                  position: 'absolute',
+                                  inset: 0,
+                                  background: 'rgba(79, 70, 229, 0.92)',
+                                  borderRadius: 'var(--radius-md)',
+                                  display: 'flex',
+                                  flexDirection: 'column',
+                                  alignItems: 'center',
+                                  justifyContent: 'center',
+                                  color: 'white',
+                                  zIndex: 10,
+                                  pointerEvents: 'none'
+                                }}>
+                                  <UploadCloud size={36} />
+                                  <strong style={{ marginTop: '0.5rem', fontSize: '0.9rem' }}>📂 Thả file .tex hoặc .txt vào đây</strong>
+                                  <span style={{ fontSize: '0.75rem', opacity: 0.85 }}>Tự động nạp mã nguồn đề bài</span>
+                                </div>
+                              )}
+
+                              <LatexCodeEditor
+                                value={formData.latexCode}
+                                onChange={(e) => {
+                                  const val = e.target.value.normalize('NFC');
+                                  setFormData((prev) => ({ ...prev, latexCode: val }));
+                                }}
+                                placeholder={LATEX_QUESTION_PLACEHOLDER}
+                                minHeight="240px"
+                                style={{ flex: 1, height: '100%' }}
+                              />
+                            </div>
+                          </div>
+                        ) : (
+                          <div className="form-group" style={{ flex: 1, display: 'flex', flexDirection: 'column', minHeight: '220px' }}>
+                            <label>File Đề Bài Đính Kèm Của Giáo Viên (Nếu có):</label>
+                            <div className="file-drop-zone" style={{ flex: 1, justifyContent: 'center' }}>
+                              <UploadCloud size={34} color="#64748b" />
+                              <span style={{ fontSize: '0.9rem', color: '#475569' }}>
+                                Kéo thả file PDF / Word đề bài hoặc click để chọn tệp
+                              </span>
+                              <input type="file" style={{ display: 'none' }} id="teacher-asg-file" />
+                              <label htmlFor="teacher-asg-file" className="btn btn-secondary" style={{ padding: '0.4rem 0.9rem', fontSize: '0.82rem', cursor: 'pointer' }}>
+                                Chọn file đề bài
+                              </label>
+                            </div>
+                          </div>
+                        )}
+                      </div>
 
                   {/* Cột Phải: XEM TRƯỚC BIÊN DỊCH LATEX (LIVE PREVIEW GIỐNG TAB THI THỬ) */}
                   {formData.type === 'online_latex' && (() => {
-                    const parsedQuestions = parseLatexStringToQuestions(formData.latexCode);
+                    const parsedQuestions = parsedPreviewQuestions;
                     return (
                       <div className="asg-preview-column">
                         <div className="asg-preview-header">
@@ -1450,39 +1392,52 @@ const Assignments = () => {
                               <span style={{ fontSize: '0.775rem' }}>Nhập mã LaTeX hoặc kéo thả file <code>.tex</code> ở cột bên trái để xem kết quả.</span>
                             </div>
                           ) : (
-                            parsedQuestions.map((q, qIdx) => (
-                              <React.Fragment key={q.id || qIdx}>
-                                {q.clusterContext && (
-                                  <div className="cluster-context-box" style={{ marginBottom: '1rem', padding: '1.25rem', background: '#f8fafc', borderLeft: '4px solid #3b82f6', borderRadius: '6px', boxShadow: '0 1px 3px rgba(0,0,0,0.05)' }}>
-                                    <p style={{ fontWeight: 700, marginBottom: '0.75rem', color: '#1e293b', fontSize: '0.95rem' }}>
-                                      Dựa vào thông tin dưới đây để trả lời các câu từ {qIdx + 1} đến {qIdx + q.clusterLength}.
-                                    </p>
-                                    <div style={{ fontSize: '0.9rem', color: '#334155' }}>
-                                      <MathView text={q.clusterContext} />
-                                    </div>
-                                  </div>
-                                )}
-                              <div className="asg-preview-question-card">
-                                <div className="asg-q-header">
-                                  <span style={{ background: '#e0e7ff', color: '#4338ca', padding: '2px 8px', borderRadius: '4px', fontSize: '0.75rem' }}>
-                                    Câu {qIdx + 1}
-                                  </span>
+                            groupQuestionsBySection(parsedQuestions).map((section) => (
+                              <React.Fragment key={`asg-sec-${section.partIndex}`}>
+                                <div className="exam-section-banner">
+                                  <h3 className="exam-section-banner-title">{section.title}</h3>
+                                  <span className="exam-section-banner-count">{section.items.length} câu</span>
+                                </div>
+                                {section.items.map(({ question: q, globalIndex: qIdx, localNumber }) => (
+                                  <React.Fragment key={q.id || qIdx}>
+                                    {q.clusterContext && (
+                                      <div className="cluster-context-box" style={{ marginBottom: '1rem', padding: '1.25rem', background: '#f8fafc', borderLeft: '4px solid #3b82f6', borderRadius: '6px', boxShadow: '0 1px 3px rgba(0,0,0,0.05)' }}>
+                                        <p style={{ fontWeight: 700, marginBottom: '0.75rem', color: '#1e293b', fontSize: '1.05rem' }}>
+                                          Dựa vào thông tin dưới đây để trả lời các câu từ {localNumber} đến {localNumber + q.clusterLength - 1}.
+                                        </p>
+                                        <div style={{ fontSize: '1.05rem', color: '#334155', lineHeight: 1.6 }}>
+                                          <MathView text={q.clusterContext} />
+                                        </div>
+                                      </div>
+                                    )}
+                                  <div className="asg-preview-question-card">
+                                    <div className="asg-q-header">
+                                      <span style={{ background: '#e0e7ff', color: '#4338ca', padding: '2px 8px', borderRadius: '4px', fontSize: '0.75rem' }}>
+                                        Câu {localNumber}
+                                      </span>
                                   {q.questionType === 'multiple_choice' && q.correctAnswer && (
                                     <span style={{ color: '#059669', fontSize: '0.75rem', fontWeight: 700 }}>
                                       Đáp án đúng: <strong>{q.correctAnswer}</strong>
                                     </span>
                                   )}
+                                  {q.questionType === 'short_answer' && (
+                                    <span style={{ color: '#059669', fontSize: '0.75rem', fontWeight: 700 }}>
+                                      Đáp án: <strong>{q.correctAnswer}</strong>
+                                    </span>
+                                  )}
                                 </div>
 
-                                <div style={{ fontSize: '0.875rem', lineHeight: 1.5, marginBottom: '0.75rem' }}>
+                                <div style={{ fontSize: '1.06rem', lineHeight: 1.65, marginBottom: '0.75rem' }}>
                                   <MathView text={q.content} />
                                 </div>
 
-                                {/* 4 Lựa chọn phương án */}
+                                {/* Lựa chọn phương án (Trắc nghiệm 4 lựa chọn / Đúng-Sai) */}
                                 {q.options && q.options.length > 0 && (
                                   <div className="asg-options-preview">
                                     {q.options.map(opt => {
-                                      const isCorrect = opt.key === q.correctAnswer || opt.isCorrectTrue;
+                                      const isCorrect = q.questionType === 'true_false'
+                                        ? opt.isCorrectTrue
+                                        : opt.key === q.correctAnswer;
                                       return (
                                         <div 
                                           key={opt.key} 
@@ -1493,6 +1448,11 @@ const Assignments = () => {
                                           <div>
                                             <MathView text={opt.text} />
                                           </div>
+                                          {q.questionType === 'true_false' && (
+                                            <span style={{ marginLeft: 'auto', fontSize: '0.7rem', fontWeight: 700, color: opt.isCorrectTrue ? '#059669' : '#dc2626' }}>
+                                              {opt.isCorrectTrue ? '✓ ĐÚNG' : '✗ SAI'}
+                                            </span>
+                                          )}
                                         </div>
                                       );
                                     })}
@@ -1501,8 +1461,8 @@ const Assignments = () => {
 
                                 {/* Lời giải chi tiết */}
                                 {q.explanation && (
-                                  <div style={{ marginTop: '0.75rem', background: '#f8fafc', borderLeft: '3px solid #6366f1', padding: '0.5rem 0.75rem', borderRadius: '0 4px 4px 0', fontSize: '0.8rem' }}>
-                                    <strong style={{ color: '#4338ca', display: 'flex', alignItems: 'center', gap: '4px', marginBottom: '0.2rem' }}>
+                                  <div style={{ marginTop: '0.75rem', background: '#f8fafc', borderLeft: '3px solid #6366f1', padding: '0.6rem 0.85rem', borderRadius: '0 4px 4px 0', fontSize: '1.02rem', lineHeight: 1.6 }}>
+                                    <strong style={{ color: '#4338ca', display: 'flex', alignItems: 'center', gap: '4px', marginBottom: '0.25rem', fontSize: '0.88rem' }}>
                                       <Sparkles size={13} /> Lời giải chi tiết:
                                     </strong>
                                     <MathView text={q.explanation} />
@@ -1510,21 +1470,31 @@ const Assignments = () => {
                                 )}
                               </div>
                               </React.Fragment>
+                                ))}
+                              </React.Fragment>
                             ))
+                          )}
+
+                          {parsedQuestions.length > 0 && (
+                            <ExamAnswerKeyTable questions={parsedQuestions} />
                           )}
                         </div>
                       </div>
                     );
                   })()}
                 </div>
-              </div>
+                  </div>
+                );
+              })()}
 
-              <div className="modal-footer" style={{ borderTop: '1px solid var(--border-color)', padding: '0.75rem 1.25rem' }}>
-                <button type="button" className="btn btn-secondary" onClick={() => setShowCreateModal(false)}>
+              <div className="modal-footer" style={{ borderTop: '1px solid var(--border-color)', padding: '0.65rem 1.25rem', flexShrink: 0 }}>
+                <button type="button" className="btn btn-secondary" onClick={() => setShowCreateModal(false)} disabled={isSavingAssignment}>
                   Hủy Bỏ
                 </button>
-                <button type="submit" className="btn btn-primary">
-                  {editingAssignmentId ? (
+                <button type="submit" className="btn btn-primary" disabled={isSavingAssignment}>
+                  {isSavingAssignment ? (
+                    tikzCompileStatus || 'Đang lưu...'
+                  ) : editingAssignmentId ? (
                     <>
                       <Check size={16} /> Lưu Thay Đổi Đề Bài
                     </>
@@ -1537,7 +1507,8 @@ const Assignments = () => {
               </div>
             </form>
           </div>
-        </div>
+        </div>,
+        document.body
       )}
 
       {/* Modal 2: Học sinh Nộp File PDF / Hình ảnh */}

@@ -33,6 +33,7 @@ import {
 } from 'lucide-react';
 import katex from 'katex';
 import 'katex/dist/katex.min.css';
+import { KATEX_MACROS } from '../utils/latexRenderer';
 import { 
   MATH_CATEGORIES, 
   CLASSROOM_PHRASE_CATEGORIES, 
@@ -51,6 +52,7 @@ const renderLatex = (latex) => {
     return katex.renderToString(latex, {
       throwOnError: false,
       displayMode: false,
+      macros: KATEX_MACROS,
     });
   } catch {
     return latex;
@@ -1008,8 +1010,9 @@ const MathEng = () => {
 
           {/* Main Scrollable View Area */}
           <div 
+            key={activeTab}
             ref={contentScrollRef}
-            className="matheng-content-scroll-wrap"
+            className="matheng-content-scroll-wrap tab-panel-smooth"
             onScroll={handleScrollWrap}
           >
             {/* ======================= TAB 1: VOCABULARY ======================= */}

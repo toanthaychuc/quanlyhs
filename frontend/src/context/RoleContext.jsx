@@ -4,13 +4,36 @@ import { processDailyLogin } from '../services/examService';
 const RoleContext = createContext();
 
 export const TEACHER_EMAIL = 'lecongchuc02@gmail.com';
+const TAB_PREVIEW_STORAGE_KEY = 'edumanager_tab_student_preview';
+
+function getInitialTabPreviewStudentId() {
+  if (typeof window === 'undefined') return '';
+  try {
+    const params = new URLSearchParams(window.location.search);
+    const fromUrl = params.get('studentView');
+    if (fromUrl && fromUrl.trim()) {
+      const cleanId = fromUrl.trim();
+      sessionStorage.setItem(TAB_PREVIEW_STORAGE_KEY, cleanId);
+      return cleanId;
+    }
+    const fromSession = sessionStorage.getItem(TAB_PREVIEW_STORAGE_KEY);
+    return fromSession ? fromSession.trim() : '';
+  } catch {
+    return '';
+  }
+}
 
 export const RoleProvider = ({ children }) => {
   const isRoomUrl = typeof window !== 'undefined' && window.location.href.includes('room=');
+  const [tabPreviewStudentId, setTabPreviewStudentId] = useState(getInitialTabPreviewStudentId);
+  const isStudentPreviewTab = Boolean(tabPreviewStudentId);
 
   // Email tài khoản đăng nhập hiện tại
   const [currentUserEmail, setCurrentUserEmail] = useState(() => {
     try {
+      if (tabPreviewStudentId) {
+        return `${tabPreviewStudentId.toLowerCase()}@school.edu.vn`;
+      }
       const savedEmail = localStorage.getItem('edumanager_user_email');
       const savedRole = localStorage.getItem('edumanager_user_role');
       const savedStudentId = localStorage.getItem('edumanager_current_student_id');
@@ -37,6 +60,9 @@ export const RoleProvider = ({ children }) => {
   // Vai trò: 'teacher' hoặc 'student'
   const [role, setRole] = useState(() => {
     try {
+      if (tabPreviewStudentId) {
+        return 'student';
+      }
       if (isRoomUrl && !localStorage.getItem('edumanager_user_role')) {
         return 'student';
       }
@@ -54,6 +80,9 @@ export const RoleProvider = ({ children }) => {
   // Học sinh đang đăng nhập
   const [currentStudentId, setCurrentStudentId] = useState(() => {
     try {
+      if (tabPreviewStudentId) {
+        return tabPreviewStudentId;
+      }
       if (isRoomUrl && !localStorage.getItem('edumanager_current_student_id')) {
         return '';
       }
@@ -65,7 +94,7 @@ export const RoleProvider = ({ children }) => {
 
   // Trạng thái đã vượt qua màn hình Chào mừng (Slide Landing) hay chưa
   const [hasEnteredApp, setHasEnteredApp] = useState(() => {
-    if (isRoomUrl) {
+    if (tabPreviewStudentId || isRoomUrl) {
       return true;
     }
     return localStorage.getItem('edumanager_has_entered') === 'true';
@@ -74,6 +103,9 @@ export const RoleProvider = ({ children }) => {
   // Chế độ khách (Học mà không cần đăng nhập)
   const [isGuestMode, setIsGuestMode] = useState(() => {
     try {
+      if (tabPreviewStudentId) {
+        return false;
+      }
       const savedRole = localStorage.getItem('edumanager_user_role');
       const savedStudentId = localStorage.getItem('edumanager_current_student_id');
       const hasRealStudent = savedStudentId && savedStudentId !== 'khach_tudolamde@gmail.com' && String(savedStudentId).trim() !== '';
@@ -90,8 +122,9 @@ export const RoleProvider = ({ children }) => {
     }
   });
 
-  // Khi email thay đổi, kiểm tra quyền nghiêm ngặt
+  // Khi email thay đổi, kiểm tra quyền nghiêm ngặt (không ghi đè localStorage của tab giáo viên khi đang ở tab xem thử HS)
   useEffect(() => {
+    if (isStudentPreviewTab) return;
     if (currentUserEmail) {
       localStorage.setItem('edumanager_user_email', currentUserEmail);
     }
@@ -101,13 +134,15 @@ export const RoleProvider = ({ children }) => {
       setRole('student');
       localStorage.setItem('edumanager_user_role', 'student');
     }
-  }, [currentUserEmail]);
+  }, [currentUserEmail, isStudentPreviewTab]);
 
   useEffect(() => {
+    if (isStudentPreviewTab) return;
     localStorage.setItem('edumanager_user_role', role);
-  }, [role]);
+  }, [role, isStudentPreviewTab]);
 
   useEffect(() => {
+    if (isStudentPreviewTab) return;
     localStorage.setItem('edumanager_current_student_id', currentStudentId);
     
     // Nếu có mã học sinh chính thức -> Chắc chắn không phải là khách
@@ -125,7 +160,7 @@ export const RoleProvider = ({ children }) => {
         console.error('Error processing daily login:', err);
       });
     }
-  }, [currentStudentId, role]);
+  }, [currentStudentId, role, isStudentPreviewTab]);
 
   // Hàm chuyển đổi vai trò có bảo mật
   const handleSetRole = (newRole) => {
@@ -155,12 +190,14 @@ export const RoleProvider = ({ children }) => {
   }, []);
 
   useEffect(() => {
+    if (isStudentPreviewTab) return;
     localStorage.setItem('edumanager_has_entered', hasEnteredApp ? 'true' : 'false');
-  }, [hasEnteredApp]);
+  }, [hasEnteredApp, isStudentPreviewTab]);
 
   useEffect(() => {
+    if (isStudentPreviewTab) return;
     localStorage.setItem('edumanager_is_guest', isGuestMode ? 'true' : 'false');
-  }, [isGuestMode]);
+  }, [isGuestMode, isStudentPreviewTab]);
 
   // Hàm vào học dạng khách không cần đăng nhập
   const loginAsGuest = () => {
@@ -250,6 +287,21 @@ export const RoleProvider = ({ children }) => {
 
   // Hàm đăng xuất
   const logout = () => {
+    if (isStudentPreviewTab) {
+      try {
+        sessionStorage.removeItem(TAB_PREVIEW_STORAGE_KEY);
+        if (typeof window !== 'undefined' && window.location.search.includes('studentView=')) {
+          window.history.replaceState(null, '', window.location.pathname + window.location.hash);
+        }
+      } catch {}
+      setTabPreviewStudentId('');
+      setCurrentUserEmail('');
+      setCurrentStudentId('');
+      setRole('student');
+      setHasEnteredApp(false);
+      setIsGuestMode(true);
+      return;
+    }
     setCurrentUserEmail('');
     setCurrentStudentId('');
     setRole('student');
@@ -289,7 +341,8 @@ export const RoleProvider = ({ children }) => {
       loginWithEmail,
       logout,
       currentStudentId,
-      setCurrentStudentId
+      setCurrentStudentId,
+      isStudentPreviewTab
     }}>
       {children}
     </RoleContext.Provider>

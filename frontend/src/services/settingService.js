@@ -38,18 +38,50 @@ export async function getSetting(key, defaultValue = null, forceSync = false) {
   }
 }
 
+export function subscribeToSetting(key, onChange) {
+  if (!isSupabaseReady()) return () => {};
+
+  const channel = supabase
+    .channel(`setting-${key}-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`)
+    .on(
+      'postgres_changes',
+      { event: '*', schema: 'public', table: 'system_settings', filter: `key=eq.${key}` },
+      (payload) => {
+        if (payload?.new?.value !== undefined) {
+          saveLocalSetting(key, payload.new.value);
+        }
+        if (onChange) onChange(payload?.new?.value);
+      }
+    )
+    .subscribe();
+
+  return () => {
+    try {
+      supabase.removeChannel(channel);
+    } catch {}
+  };
+}
+
 export async function saveSetting(key, value) {
   saveLocalSetting(key, value);
 
-  if (!isSupabaseReady()) return { success: true };
+  if (!isSupabaseReady()) {
+    if (typeof window !== 'undefined') {
+      window.dispatchEvent(new CustomEvent('setting_updated', { detail: { key, value } }));
+    }
+    return { success: true };
+  }
 
   try {
     const { error } = await supabase
       .from('system_settings')
-      .upsert({ key, value }, { onConflict: 'key' });
+      .upsert({ key, value, updated_at: new Date().toISOString() }, { onConflict: 'key' });
     if (error) {
       console.error('[settingService] Supabase Error:', error);
       throw error;
+    }
+    if (typeof window !== 'undefined') {
+      window.dispatchEvent(new CustomEvent('setting_updated', { detail: { key, value } }));
     }
     return { success: true };
   } catch (err) {

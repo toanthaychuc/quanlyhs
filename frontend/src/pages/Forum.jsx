@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { MessageSquare, Globe, MonitorPlay, Mail, Edit2, Save, X, ExternalLink } from 'lucide-react';
 import { useRole } from '../context/RoleContext';
-import { getSetting, saveSetting } from '../services/settingService';
+import { getSetting, saveSetting, subscribeToSetting } from '../services/settingService';
 import './Forum.css';
 
 const DEFAULT_LINKS = {
@@ -22,23 +22,50 @@ const Forum = () => {
   const isEditingRef = useRef(false);
   const [tempLinks, setTempLinks] = useState({ ...links });
 
-  // Tải liên kết mới nhất từ Supabase (Stale-While-Revalidate)
+  // Tải liên kết mới nhất từ Supabase + Realtime sync
   useEffect(() => {
-    // 1. Local
+    let active = true;
+    const syncLinks = async () => {
+      try {
+        const remoteLinks = await getSetting('social_links', DEFAULT_LINKS, true);
+        if (active && remoteLinks && !isEditingRef.current) {
+          setLinks(remoteLinks);
+          setTempLinks(remoteLinks);
+          try { localStorage.setItem('edumanager_social_links', JSON.stringify(remoteLinks)); } catch {}
+        }
+      } catch (err) {
+        console.error('getSetting cloud error:', err);
+      }
+    };
+
     getSetting('social_links', DEFAULT_LINKS, false).then(localLinks => {
-      if (localLinks) {
+      if (active && localLinks && !isEditingRef.current) {
         setLinks(localLinks);
         setTempLinks(localLinks);
       }
-      // 2. Cloud
-      getSetting('social_links', DEFAULT_LINKS, true).then(remoteLinks => {
-        if (remoteLinks && !isEditingRef.current) {
-          setLinks(remoteLinks);
-          setTempLinks(remoteLinks);
-          localStorage.setItem('edumanager_social_links', JSON.stringify(remoteLinks));
-        }
-      }).catch(err => console.error('getSetting cloud error:', err));
     }).catch(err => console.error('getSetting local error:', err));
+
+    syncLinks();
+
+    const unsub = subscribeToSetting('social_links', () => {
+      if (!isEditingRef.current) syncLinks();
+    });
+    const handleVisible = () => {
+      if (document.visibilityState === 'visible' && !isEditingRef.current) syncLinks();
+    };
+    window.addEventListener('focus', handleVisible);
+    document.addEventListener('visibilitychange', handleVisible);
+    const pollId = setInterval(() => {
+      if (!document.hidden && !isEditingRef.current) syncLinks();
+    }, 15000);
+
+    return () => {
+      active = false;
+      unsub();
+      window.removeEventListener('focus', handleVisible);
+      document.removeEventListener('visibilitychange', handleVisible);
+      clearInterval(pollId);
+    };
   }, []);
 
   const handleEdit = () => {
@@ -47,15 +74,16 @@ const Forum = () => {
   };
 
   const handleSave = async () => {
+    const res = await saveSetting('social_links', tempLinks);
+    if (!res?.success) {
+      alert(`⚠️ Không thể lưu liên kết lên máy chủ: ${res?.error || 'Lỗi kết nối'}.\nVui lòng thử lại!`);
+      return;
+    }
+
     setLinks(tempLinks);
-    localStorage.setItem('edumanager_social_links', JSON.stringify(tempLinks));
+    try { localStorage.setItem('edumanager_social_links', JSON.stringify(tempLinks)); } catch {}
     setEditing(false);
     isEditingRef.current = false;
-    try {
-      await saveSetting('social_links', tempLinks);
-    } catch (err) {
-      console.error('saveSetting error:', err);
-    }
   };
 
   const handleCancel = () => {

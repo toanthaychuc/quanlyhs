@@ -76,6 +76,15 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+/* Cân bằng tỉ lệ công thức KaTeX ngang bằng cỡ chữ văn bản bên ngoài (thay cho 1.21em mặc định của KaTeX) */
+body .katex {
+  font-size: 1.04em;
+}
+
+body .katex-display > .katex {
+  font-size: 1.1em;
+}
+
 h1, h2, h3, h4, h5, h6 {
   font-weight: 600;
   color: var(--text-primary);
@@ -353,4 +362,180 @@ math-field::part(virtual-keyboard-toggle) {
 }
 math-field::part(menu-toggle) {
   display: none;
+}
+
+/* Tiêu đề phần đề thi / bài tập (\caulc, \cauds, \caukq, \cautl) — Sáng & Tối đồng bộ */
+.exam-section-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.78rem 1.05rem;
+  margin: 0.5rem 0 0.35rem;
+  border-radius: 10px;
+  border-left: 4px solid var(--primary-color, #4f46e5);
+  border-top: 1px solid rgba(99, 102, 241, 0.16);
+  border-right: 1px solid rgba(99, 102, 241, 0.16);
+  border-bottom: 1px solid rgba(99, 102, 241, 0.16);
+  background: linear-gradient(90deg, rgba(79, 70, 229, 0.09) 0%, rgba(99, 102, 241, 0.03) 100%);
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+}
+
+.exam-section-banner-title {
+  margin: 0;
+  font-size: 0.98rem;
+  font-weight: 800;
+  line-height: 1.4;
+  color: #1e1b4b;
+  letter-spacing: -0.01em;
+}
+
+.exam-section-banner-count {
+  flex-shrink: 0;
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--primary-color, #4f46e5);
+  background: rgba(79, 70, 229, 0.12);
+  padding: 0.22rem 0.65rem;
+  border-radius: 9999px;
+}
+
+[data-theme='dark'] .exam-section-banner {
+  background: linear-gradient(90deg, rgba(129, 140, 248, 0.18) 0%, rgba(79, 70, 229, 0.06) 100%);
+  border-top-color: rgba(129, 140, 248, 0.28);
+  border-right-color: rgba(129, 140, 248, 0.28);
+  border-bottom-color: rgba(129, 140, 248, 0.28);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+}
+
+[data-theme='dark'] .exam-section-banner-title {
+  color: #e0e7ff;
+}
+
+[data-theme='dark'] .exam-section-banner-count {
+  color: #c7d2fe;
+  background: rgba(129, 140, 248, 0.22);
+}
+
+.palette-section-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  margin-bottom: 0.85rem;
+}
+
+.palette-section-label {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--primary-color, #4f46e5);
+  text-transform: none;
+  padding-bottom: 0.2rem;
+  border-bottom: 1px dashed var(--border-color, #cbd5e1);
+}
+
+/* Fullscreen LaTeX authoring modals (Exams, Assignments, Formulas) */
+.modal-overlay.latex-fullscreen-overlay {
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  padding: 8px !important;
+  z-index: 3500 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  background: rgba(15, 23, 42, 0.58) !important;
+  backdrop-filter: blur(4px);
+  overflow: hidden !important;
+}
+
+.modal-content.latex-fullscreen-modal {
+  width: calc(100vw - 16px) !important;
+  max-width: none !important;
+  height: calc(100vh - 16px) !important;
+  max-height: calc(100vh - 16px) !important;
+  margin: 0 !important;
+  border-radius: 10px !important;
+  background: var(--surface-color) !important;
+  display: flex !important;
+  flex-direction: column !important;
+  overflow: hidden !important;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.28) !important;
+}
+
+.modal-content.latex-fullscreen-modal > .modal-header {
+  padding: 0.65rem 1.25rem !important;
+  flex-shrink: 0;
+}
+
+.modal-content.latex-fullscreen-modal .modal-body {
+  max-height: none !important;
+}
+
+/* ==========================================================================
+   GPU-Composited Tab, Sub-Tab & Micro-Interaction Motion (60-120fps)
+   ========================================================================== */
+@keyframes uiPanelGlideIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0) scale(0.995);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes uiSoftFadeIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 5px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.tab-panel-smooth {
+  animation: uiPanelGlideIn 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
+  will-change: transform, opacity;
+}
+
+.subtab-panel-smooth {
+  animation: uiSoftFadeIn 0.2s cubic-bezier(0.22, 1, 0.36, 1) both;
+  will-change: transform, opacity;
+}
+
+.school-tab-btn,
+.filter-pill,
+.category-tab,
+.sub-pill,
+.grade-tab,
+.sg-mode-tab,
+.class-tab-item,
+.asg-type-btn {
+  transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.school-tab-btn:active,
+.filter-pill:active,
+.category-tab:active,
+.sub-pill:active,
+.grade-tab:active,
+.sg-mode-tab:active,
+.class-tab-item:active,
+.btn:active {
+  transform: scale(0.97);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tab-panel-smooth,
+  .subtab-panel-smooth {
+    animation: none !important;
+  }
 }

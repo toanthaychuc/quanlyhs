@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 360" width="360" height="360">
+  <rect width="360" height="360" fill="#fed7aa" />
+  <!-- Spiky brown coat -->
+  <path d="M92 224 L76 196 L96 176 L84 146 L112 132 L114 100 L146 106 L168 82 L192 100 L220 84 L230 112 L262 114 L256 144 L284 162 L268 190 L282 220 C268 274, 232 296, 180 296 C128 296, 98 272, 92 224 Z" fill="#a1623d" stroke="#5b3e31" stroke-width="6" stroke-linejoin="round" />
+  <!-- Cream face -->
+  <ellipse cx="180" cy="204" rx="74" ry="60" fill="#fff7ed" stroke="#5b3e31" stroke-width="5.5" />
+  <!-- Little round ears -->
+  <circle cx="118" cy="150" r="18" fill="#fed7aa" stroke="#5b3e31" stroke-width="5.5" />
+  <circle cx="118" cy="150" r="9" fill="#fca5a5" opacity="0.6" />
+  <circle cx="242" cy="150" r="18" fill="#fed7aa" stroke="#5b3e31" stroke-width="5.5" />
+  <circle cx="242" cy="150" r="9" fill="#fca5a5" opacity="0.6" />
+  <!-- Tiny shiny apple on head -->
+  <g transform="translate(180 86)">
+    <path d="M0 -8 C2 -18, 10 -22, 14 -20" fill="none" stroke="#5b3e31" stroke-width="4" stroke-linecap="round" />
+    <ellipse cx="11" cy="-16" rx="7" ry="4" transform="rotate(-20 11 -16)" fill="#4ade80" stroke="#5b3e31" stroke-width="3" />
+    <circle cx="0" cy="2" r="16" fill="#fb7185" stroke="#5b3e31" stroke-width="4.5" />
+    <circle cx="-5" cy="-3" r="3" fill="#ffffff" opacity="0.7" />
+  </g>
+  <!-- Eyes -->
+  <circle cx="144" cy="196" r="12" fill="#4a3127" />
+  <circle cx="140" cy="191" r="4.5" fill="#ffffff" />
+  <circle cx="216" cy="196" r="12" fill="#4a3127" />
+  <circle cx="212" cy="191" r="4.5" fill="#ffffff" />
+  <!-- Cute nose + smile -->
+  <circle cx="180" cy="204" r="7" fill="#5b3e31" />
+  <path d="M170 218 Q180 226 190 218" fill="none" stroke="#5b3e31" stroke-width="4.5" stroke-linecap="round" />
+  <!-- Rosy cheeks -->
+  <ellipse cx="128" cy="214" rx="16" ry="9" fill="#fca5a5" opacity="0.82" />
+  <ellipse cx="232" cy="214" rx="16" ry="9" fill="#fca5a5" opacity="0.82" />
+</svg>

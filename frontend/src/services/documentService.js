@@ -1,6 +1,6 @@
 /**
  * documentService.js
- * CRUD operations for teacher documents via Supabase with localStorage fallback.
+ * CRUD + realtime sync for teacher documents via Supabase with localStorage cache.
  */
 import supabase from '../lib/supabase';
 
@@ -16,22 +16,37 @@ function rowToDoc(row) {
     category: row.category,
     subCategory: row.sub_category,
     subject: row.subject,
-    coverUrl: row.cover_url,
-    driveLink: row.drive_link,
+    coverUrl: row.cover_url || '',
+    driveLink: row.drive_link || '',
     createdAt: row.created_at,
+    updatedAt: row.updated_at || row.created_at,
   };
 }
 
 function docToRow(doc) {
-  return {
+  const nowIso = new Date().toISOString();
+  const row = {
     id: String(doc.id),
-    title: doc.title,
+    title: String(doc.title || '').trim(),
     category: doc.category || 'grade-12',
     sub_category: doc.subCategory || 'book',
-    subject: doc.subject || '',
+    subject: String(doc.subject || '').trim(),
     cover_url: doc.coverUrl || null,
-    drive_link: doc.driveLink || '',
+    drive_link: String(doc.driveLink || '').trim(),
+    updated_at: doc.updatedAt || nowIso,
   };
+  if (doc.createdAt) {
+    row.created_at = doc.createdAt;
+  }
+  return row;
+}
+
+function setLocalDocuments(list) {
+  try {
+    localStorage.setItem(LOCAL_KEY, JSON.stringify(list));
+  } catch (e) {
+    console.warn('[documentService] Could not cache documents in localStorage:', e);
+  }
 }
 
 export async function getDocuments(forceSync = false) {
@@ -52,11 +67,7 @@ export async function getDocuments(forceSync = false) {
     if (error) throw error;
     if (Array.isArray(data)) {
       const formatted = data.map(rowToDoc);
-      try {
-        localStorage.setItem(LOCAL_KEY, JSON.stringify(formatted));
-      } catch (e) {
-        console.warn('Could not save documents to localStorage:', e);
-      }
+      setLocalDocuments(formatted);
       return formatted;
     }
     return getLocalDocuments();
@@ -67,13 +78,20 @@ export async function getDocuments(forceSync = false) {
 }
 
 export async function saveDocument(doc) {
+  const nowIso = new Date().toISOString();
   const docId = doc.id || `doc_${Date.now()}`;
-  const fullDoc = { ...doc, id: docId };
+  const fullDoc = {
+    ...doc,
+    id: String(docId),
+    createdAt: doc.createdAt || nowIso,
+    updatedAt: nowIso,
+  };
 
-  // Save to local
-  saveLocalDocument(fullDoc);
-
-  if (!isSupabaseReady()) return { success: true, document: fullDoc };
+  if (!isSupabaseReady()) {
+    saveLocalDocument(fullDoc);
+    window.dispatchEvent(new Event('documents_updated'));
+    return { success: true, document: fullDoc };
+  }
 
   try {
     const row = docToRow(fullDoc);
@@ -84,7 +102,10 @@ export async function saveDocument(doc) {
       .single();
 
     if (error) throw error;
-    return { success: true, document: rowToDoc(data) };
+    const savedDoc = rowToDoc(data);
+    saveLocalDocument(savedDoc);
+    window.dispatchEvent(new Event('documents_updated'));
+    return { success: true, document: savedDoc };
   } catch (err) {
     console.error('[documentService] saveDocument error:', err);
     return { success: false, error: err.message };
@@ -92,13 +113,20 @@ export async function saveDocument(doc) {
 }
 
 export async function saveAllDocuments(docs) {
-  localStorage.setItem(LOCAL_KEY, JSON.stringify(docs));
-  if (!isSupabaseReady()) return { success: true };
+  setLocalDocuments(docs);
+  if (!isSupabaseReady()) {
+    window.dispatchEvent(new Event('documents_updated'));
+    return { success: true };
+  }
+  if (!Array.isArray(docs) || docs.length === 0) {
+    return { success: true };
+  }
 
   try {
     const rows = docs.map(docToRow);
     const { error } = await supabase.from('documents').upsert(rows, { onConflict: 'id' });
     if (error) throw error;
+    window.dispatchEvent(new Event('documents_updated'));
     return { success: true };
   } catch (err) {
     console.error('[documentService] saveAllDocuments error:', err);
@@ -107,12 +135,17 @@ export async function saveAllDocuments(docs) {
 }
 
 export async function deleteDocument(id) {
-  deleteLocalDocument(id);
-  if (!isSupabaseReady()) return { success: true };
+  if (!isSupabaseReady()) {
+    deleteLocalDocument(id);
+    window.dispatchEvent(new Event('documents_updated'));
+    return { success: true };
+  }
 
   try {
     const { error } = await supabase.from('documents').delete().eq('id', String(id));
     if (error) throw error;
+    deleteLocalDocument(id);
+    window.dispatchEvent(new Event('documents_updated'));
     return { success: true };
   } catch (err) {
     console.error('[documentService] deleteDocument error:', err);
@@ -120,7 +153,34 @@ export async function deleteDocument(id) {
   }
 }
 
-function getLocalDocuments() {
+/**
+ * Subscribe to real-time INSERT / UPDATE / DELETE changes on the documents table.
+ * Returns an unsubscribe callback.
+ */
+export function subscribeToDocuments(onChange) {
+  if (!isSupabaseReady() || typeof onChange !== 'function') return () => {};
+
+  const channel = supabase
+    .channel(`documents-live-${Math.random().toString(36).slice(2, 8)}`)
+    .on(
+      'postgres_changes',
+      { event: '*', schema: 'public', table: 'documents' },
+      (payload) => onChange(payload)
+    )
+    .subscribe();
+
+  return () => {
+    try {
+      supabase.removeChannel(channel);
+    } catch {
+      try {
+        channel.unsubscribe();
+      } catch {}
+    }
+  };
+}
+
+export function getLocalDocuments() {
   try {
     const raw = localStorage.getItem(LOCAL_KEY);
     return raw ? JSON.parse(raw) : [];
@@ -130,18 +190,14 @@ function getLocalDocuments() {
 }
 
 function saveLocalDocument(doc) {
-  try {
-    const list = getLocalDocuments();
-    const idx = list.findIndex(d => d.id === doc.id);
-    if (idx >= 0) list[idx] = doc;
-    else list.unshift(doc);
-    localStorage.setItem(LOCAL_KEY, JSON.stringify(list));
-  } catch {}
+  const list = getLocalDocuments();
+  const idx = list.findIndex((d) => String(d.id) === String(doc.id));
+  if (idx >= 0) list[idx] = doc;
+  else list.unshift(doc);
+  setLocalDocuments(list);
 }
 
 function deleteLocalDocument(id) {
-  try {
-    const list = getLocalDocuments().filter(d => d.id !== id);
-    localStorage.setItem(LOCAL_KEY, JSON.stringify(list));
-  } catch {}
+  const list = getLocalDocuments().filter((d) => String(d.id) !== String(id));
+  setLocalDocuments(list);
 }

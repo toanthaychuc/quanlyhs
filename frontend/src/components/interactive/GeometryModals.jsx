@@ -33,6 +33,7 @@ export const EdgePointModal = ({
   edge,
   defaultLabel,
   existingLabels,
+  initialRatio,
   onSubmit,
   onClose
 }) => {
@@ -48,13 +49,27 @@ export const EdgePointModal = ({
     if (isOpen) {
       setLabel(defaultLabel || 'M');
       setPlacement('inside');
-      setNum(1);
-      setDen(2);
-      setDirectK('0.5');
-      setIsDirectK(false);
+      if (typeof initialRatio === 'number' && !Number.isNaN(initialRatio)) {
+        if (Math.abs(initialRatio - 1 / 3) < 0.015) {
+          setNum(1); setDen(3); setDirectK('0.33'); setIsDirectK(false);
+        } else if (Math.abs(initialRatio - 2 / 3) < 0.015) {
+          setNum(2); setDen(3); setDirectK('0.67'); setIsDirectK(false);
+        } else if (Math.abs(initialRatio - 0.25) < 0.015) {
+          setNum(1); setDen(4); setDirectK('0.25'); setIsDirectK(false);
+        } else if (Math.abs(initialRatio - 0.75) < 0.015) {
+          setNum(3); setDen(4); setDirectK('0.75'); setIsDirectK(false);
+        } else {
+          setNum(1); setDen(2); setDirectK('0.5'); setIsDirectK(false);
+        }
+      } else {
+        setNum(1);
+        setDen(2);
+        setDirectK('0.5');
+        setIsDirectK(false);
+      }
       setTimeout(() => inputRef.current?.focus(), 50);
     }
-  }, [isOpen, defaultLabel]);
+  }, [isOpen, defaultLabel, initialRatio]);
 
   if (!isOpen || !edge) return null;
 
@@ -219,8 +234,8 @@ export const EdgePointModal = ({
               <div className="geom-ratio-presets">
                 {[
                   { label: '1/2 (Trung điểm)', n: 1, d: 2, k: 0.5 },
-                  { label: '1/3', n: 1, d: 3, k: 1/3 },
-                  { label: '2/3', n: 2, d: 3, k: 2/3 },
+                  { label: '1/3', n: 1, d: 3, k: 1 / 3 },
+                  { label: '2/3', n: 2, d: 3, k: 2 / 3 },
                   { label: '1/4', n: 1, d: 4, k: 0.25 },
                   { label: '3/4', n: 3, d: 4, k: 0.75 },
                 ].map(p => (
@@ -243,7 +258,7 @@ export const EdgePointModal = ({
                   { label: `${u} là trung điểm ${label || 'M'}${v} (k = -1)`, n: 1, d: 1, k: -1 },
                   { label: `${u}${label || 'M'} = 1/2 ${u}${v} (k = -0.5)`, n: 1, d: 2, k: -0.5 },
                   { label: `${u}${label || 'M'} = 2 ${u}${v} (k = -2)`, n: 2, d: 1, k: -2 },
-                  { label: `${u}${label || 'M'} = 1/3 ${u}${v} (k = -0.33)`, n: 1, d: 3, k: -1/3 },
+                  { label: `${u}${label || 'M'} = 1/3 ${u}${v} (k = -0.33)`, n: 1, d: 3, k: -1 / 3 },
                 ].map(p => (
                   <button
                     key={p.label}
@@ -264,7 +279,7 @@ export const EdgePointModal = ({
                   { label: `${v} là trung điểm ${u}${label || 'M'} (k = 2)`, n: 1, d: 1, k: 2 },
                   { label: `${v}${label || 'M'} = 1/2 ${u}${v} (k = 1.5)`, n: 1, d: 2, k: 1.5 },
                   { label: `${v}${label || 'M'} = 2 ${u}${v} (k = 3)`, n: 2, d: 1, k: 3 },
-                  { label: `${v}${label || 'M'} = 1/3 ${u}${v} (k = 1.33)`, n: 1, d: 3, k: 4/3 },
+                  { label: `${v}${label || 'M'} = 1/3 ${u}${v} (k = 1.33)`, n: 1, d: 3, k: 4 / 3 },
                 ].map(p => (
                   <button
                     key={p.label}
@@ -463,6 +478,7 @@ export const PerpendicularModal = ({
   targetLine,
   defaultLabel,
   existingLabels,
+  isProjection = false,
   onSubmit,
   onClose
 }) => {
@@ -501,14 +517,22 @@ export const PerpendicularModal = ({
         <div className="geom-modal-header">
           <div className="geom-modal-title">
             <span className="geom-modal-icon">📐</span>
-            Hạ đường vuông góc từ <strong>{point}</strong> xuống <strong>{targetStr}</strong>
+            {isProjection ? (
+              <>
+                Hình chiếu vuông góc của <strong>{point}</strong> lên <strong>{targetStr}</strong>
+              </>
+            ) : (
+              <>
+                Hạ đường vuông góc từ <strong>{point}</strong> xuống <strong>{targetStr}</strong>
+              </>
+            )}
           </div>
           <button className="geom-modal-close" onClick={onClose} type="button">×</button>
         </div>
 
         <form onSubmit={handleSubmit} className="geom-modal-body">
           <div className="geom-modal-row">
-            <label>Tên chân đường cao:</label>
+            <label>{isProjection ? 'Tên hình chiếu:' : 'Tên chân đường cao:'}</label>
             <input
               ref={inputRef}
               type="text"
@@ -527,7 +551,7 @@ export const PerpendicularModal = ({
               Hủy
             </button>
             <button type="submit" className="geom-modal-btn confirm">
-              Hạ đường vuông góc (Enter)
+              {isProjection ? 'Tạo hình chiếu (Enter)' : 'Hạ đường vuông góc (Enter)'}
             </button>
           </div>
         </form>
@@ -689,6 +713,160 @@ export const PerpendicularBisectorModal = ({
             </button>
             <button type="submit" className="geom-modal-btn confirm">
               Kẻ đường trung trực (Enter)
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  );
+};
+
+/**
+ * TextNoteModal:
+ * Popup dialog for attaching a short text/math annotation onto a point or edge.
+ */
+export const TextNoteModal = ({
+  isOpen,
+  targetLabel,
+  onSubmit,
+  onClose
+}) => {
+  const [text, setText] = useState('');
+  const inputRef = useRef(null);
+
+  useEffect(() => {
+    if (isOpen) {
+      setText('');
+      setTimeout(() => inputRef.current?.focus(), 50);
+    }
+  }, [isOpen]);
+
+  if (!isOpen) return null;
+
+  const handleSubmit = (e) => {
+    e?.preventDefault();
+    const cleaned = text.trim();
+    if (!cleaned) return;
+    onSubmit(cleaned);
+  };
+
+  return renderPortal(
+    <div className="geom-modal-backdrop" onClick={onClose}>
+      <div className="geom-modal-box" onClick={e => e.stopPropagation()} style={{ maxWidth: '400px' }}>
+        <div className="geom-modal-header">
+          <div className="geom-modal-title">
+            <span className="geom-modal-icon">🏷️</span>
+            Chèn ghi chú {targetLabel ? `tại ${targetLabel}` : ''}
+          </div>
+          <button className="geom-modal-close" onClick={onClose} type="button">×</button>
+        </div>
+
+        <form onSubmit={handleSubmit} className="geom-modal-body">
+          <div className="geom-modal-row" style={{ flexDirection: 'column', alignItems: 'stretch', gap: '6px' }}>
+            <label>Nội dung chữ / độ dài / góc (ví dụ: a, 60°, a√2):</label>
+            <input
+              ref={inputRef}
+              type="text"
+              className="geom-modal-input"
+              style={{ width: '100%', textAlign: 'left' }}
+              value={text}
+              onChange={e => setText(e.target.value)}
+              placeholder="Ví dụ: a√2 hoặc 60°"
+              required
+            />
+          </div>
+
+          <div className="geom-modal-footer">
+            <button type="button" className="geom-modal-btn cancel" onClick={onClose}>
+              Hủy
+            </button>
+            <button type="submit" className="geom-modal-btn confirm">
+              Gắn ghi chú (Enter)
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  );
+};
+
+/**
+ * TransformParamModal:
+ * Popup dialog for entering numeric parameter (angle degrees for rotate/fixed-angle,
+ * or scale ratio k for homothety).
+ */
+export const TransformParamModal = ({
+  isOpen,
+  title,
+  promptLabel,
+  defaultValue = '60',
+  presets = [],
+  onSubmit,
+  onClose,
+}) => {
+  const [val, setVal] = useState(defaultValue);
+  const inputRef = useRef(null);
+
+  useEffect(() => {
+    if (isOpen) {
+      setVal(String(defaultValue));
+      setTimeout(() => inputRef.current?.focus(), 50);
+    }
+  }, [isOpen, defaultValue]);
+
+  if (!isOpen) return null;
+
+  const handleSubmit = (e) => {
+    e?.preventDefault();
+    if (!String(val).trim()) return;
+    onSubmit(String(val).trim());
+  };
+
+  return renderPortal(
+    <div className="geom-modal-backdrop" onClick={onClose}>
+      <div className="geom-modal-box" onClick={(e) => e.stopPropagation()} style={{ maxWidth: '410px' }}>
+        <div className="geom-modal-header">
+          <div className="geom-modal-title">
+            <span className="geom-modal-icon">🔄</span>
+            {title || 'Nhập tham số phép biến hình'}
+          </div>
+          <button className="geom-modal-close" onClick={onClose} type="button">×</button>
+        </div>
+
+        <form onSubmit={handleSubmit} className="geom-modal-body">
+          <div className="geom-modal-row" style={{ flexDirection: 'column', alignItems: 'stretch', gap: '8px' }}>
+            <label>{promptLabel}</label>
+            <input
+              ref={inputRef}
+              type="text"
+              className="geom-modal-input"
+              style={{ width: '100%', textAlign: 'left' }}
+              value={val}
+              onChange={(e) => setVal(e.target.value)}
+              required
+            />
+            {presets.length > 0 && (
+              <div className="geom-ratio-presets">
+                {presets.map((p) => (
+                  <button
+                    key={p}
+                    type="button"
+                    className={`geom-ratio-chip ${String(val) === String(p) ? 'active' : ''}`}
+                    onClick={() => setVal(String(p))}
+                  >
+                    {p}
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
+
+          <div className="geom-modal-footer">
+            <button type="button" className="geom-modal-btn cancel" onClick={onClose}>
+              Hủy
+            </button>
+            <button type="submit" className="geom-modal-btn confirm">
+              Thực hiện (Enter)
             </button>
           </div>
         </form>

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 360" width="360" height="360">
+  <rect width="360" height="360" fill="#dbeafe" />
+  <!-- Pastel rainbow mane behind -->
+  <circle cx="236" cy="140" r="32" fill="#f9a8d4" stroke="#5b3e31" stroke-width="5" />
+  <circle cx="250" cy="186" r="30" fill="#fde047" stroke="#5b3e31" stroke-width="5" />
+  <circle cx="242" cy="232" r="28" fill="#93c5fd" stroke="#5b3e31" stroke-width="5" />
+  <!-- Unicorn ears -->
+  <path d="M110 138 L94 86 L144 114 Z" fill="#ffffff" stroke="#5b3e31" stroke-width="6" stroke-linejoin="round" />
+  <path d="M114 128 L104 98 L134 116 Z" fill="#fbcfe8" />
+  <path d="M242 138 L258 86 L208 114 Z" fill="#ffffff" stroke="#5b3e31" stroke-width="6" stroke-linejoin="round" />
+  <path d="M238 128 L248 98 L218 116 Z" fill="#fbcfe8" />
+  <!-- Golden horn -->
+  <path d="M164 114 L180 56 L196 114 Z" fill="#fde047" stroke="#5b3e31" stroke-width="5.5" stroke-linejoin="round" />
+  <path d="M170 96 L190 92 M174 80 L186 77" stroke="#f59e0b" stroke-width="4" stroke-linecap="round" />
+  <!-- Body -->
+  <path d="M122 238 C110 266, 114 312, 140 326 L220 326 C246 312, 250 266, 238 238 Z" fill="#ffffff" stroke="#5b3e31" stroke-width="6" stroke-linejoin="round" />
+  <!-- Head -->
+  <ellipse cx="176" cy="178" rx="82" ry="68" fill="#ffffff" stroke="#5b3e31" stroke-width="6" />
+  <!-- Pastel bang tuft -->
+  <path d="M144 116 C154 98, 178 96, 188 116 C198 106, 212 114, 206 128 C184 134, 158 134, 144 116 Z" fill="#f9a8d4" stroke="#5b3e31" stroke-width="5" />
+  <!-- Eyes -->
+  <circle cx="136" cy="176" r="12.5" fill="#4a3127" />
+  <circle cx="132" cy="171" r="4.5" fill="#ffffff" />
+  <circle cx="216" cy="176" r="12.5" fill="#4a3127" />
+  <circle cx="212" cy="171" r="4.5" fill="#ffffff" />
+  <!-- Smile + cheeks -->
+  <ellipse cx="120" cy="198" rx="16" ry="9" fill="#fbcfe8" opacity="0.9" />
+  <ellipse cx="232" cy="198" rx="16" ry="9" fill="#fbcfe8" opacity="0.9" />
+  <path d="M168 198 Q176 208 184 198" fill="none" stroke="#5b3e31" stroke-width="4.5" stroke-linecap="round" />
+</svg>

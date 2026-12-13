@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 360" width="360" height="360">
+  <rect width="360" height="360" fill="#d1fae5" />
+  <!-- Cute round otter ears -->
+  <circle cx="104" cy="134" r="22" fill="#b08968" stroke="#5b3e31" stroke-width="6" />
+  <circle cx="104" cy="134" r="10" fill="#eddcd2" />
+  <circle cx="256" cy="134" r="22" fill="#b08968" stroke="#5b3e31" stroke-width="6" />
+  <circle cx="256" cy="134" r="10" fill="#eddcd2" />
+  <!-- Body -->
+  <path d="M114 234 C100 262, 102 310, 128 326 L232 326 C258 310, 260 262, 246 234 Z" fill="#b08968" stroke="#5b3e31" stroke-width="6" stroke-linejoin="round" />
+  <ellipse cx="180" cy="284" rx="44" ry="34" fill="#f3e9dc" />
+  <!-- Head -->
+  <ellipse cx="180" cy="176" rx="88" ry="68" fill="#c39e7f" stroke="#5b3e31" stroke-width="6" />
+  <!-- Cream face patch -->
+  <ellipse cx="180" cy="196" rx="56" ry="40" fill="#f3e9dc" />
+  <!-- Eyes -->
+  <circle cx="136" cy="164" r="12" fill="#4a3127" />
+  <circle cx="132" cy="159" r="4.5" fill="#ffffff" />
+  <circle cx="224" cy="164" r="12" fill="#4a3127" />
+  <circle cx="220" cy="159" r="4.5" fill="#ffffff" />
+  <!-- Triangle nose & smile -->
+  <polygon points="171,176 189,176 180,186" fill="#5b3e31" stroke="#5b3e31" stroke-width="3" stroke-linejoin="round" />
+  <path d="M168 194 Q174 202 180 194 Q186 202 192 194" fill="none" stroke="#5b3e31" stroke-width="4.5" stroke-linecap="round" />
+  <!-- Rosy cheeks -->
+  <ellipse cx="122" cy="184" rx="16" ry="9" fill="#fca5a5" opacity="0.8" />
+  <ellipse cx="238" cy="184" rx="16" ry="9" fill="#fca5a5" opacity="0.8" />
+  <!-- Cute pink clam shell held in paws -->
+  <path d="M154 276 C154 252, 206 252, 206 276 C206 290, 194 298, 180 298 C166 298, 154 290, 154 276 Z" fill="#fbcfe8" stroke="#5b3e31" stroke-width="4.5" />
+  <path d="M180 258 L180 296 M168 262 L173 296 M192 262 L187 296" stroke="#f472b6" stroke-width="3" stroke-linecap="round" />
+  <ellipse cx="144" cy="274" rx="14" ry="11" fill="#c39e7f" stroke="#5b3e31" stroke-width="4.5" />
+  <ellipse cx="216" cy="274" rx="14" ry="11" fill="#c39e7f" stroke="#5b3e31" stroke-width="4.5" />
+</svg>

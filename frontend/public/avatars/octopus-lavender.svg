@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 360" width="360" height="360">
+  <rect width="360" height="360" fill="#f3e8ff" />
+  <!-- Cute tentacles -->
+  <path d="M98 242 C78 264, 84 294, 104 292 C118 290, 122 268, 126 254" fill="#d8b4fe" stroke="#5b3e31" stroke-width="6" stroke-linecap="round" />
+  <path d="M134 252 C122 282, 134 306, 152 302 C164 298, 164 274, 166 256" fill="#d8b4fe" stroke="#5b3e31" stroke-width="6" stroke-linecap="round" />
+  <path d="M194 256 C196 274, 196 298, 208 302 C226 306, 238 282, 226 252" fill="#d8b4fe" stroke="#5b3e31" stroke-width="6" stroke-linecap="round" />
+  <path d="M234 254 C238 268, 242 290, 256 292 C276 294, 282 264, 262 242" fill="#d8b4fe" stroke="#5b3e31" stroke-width="6" stroke-linecap="round" />
+  <!-- Chubby round head -->
+  <ellipse cx="180" cy="176" rx="88" ry="82" fill="#d8b4fe" stroke="#5b3e31" stroke-width="6" />
+  <!-- Tiny yellow star clip -->
+  <polygon points="228,96 234,108 247,110 237,119 240,132 228,126 216,132 219,119 209,110 222,108" fill="#fde047" stroke="#5b3e31" stroke-width="4" stroke-linejoin="round" />
+  <!-- Gloss highlight -->
+  <ellipse cx="138" cy="122" rx="12" ry="6" transform="rotate(-25 138 122)" fill="#f3e8ff" />
+  <!-- Sparkly eyes -->
+  <circle cx="138" cy="176" r="13.5" fill="#4a3127" />
+  <circle cx="133" cy="171" r="5" fill="#ffffff" />
+  <circle cx="222" cy="176" r="13.5" fill="#4a3127" />
+  <circle cx="217" cy="171" r="5" fill="#ffffff" />
+  <!-- Cheeks -->
+  <ellipse cx="118" cy="202" rx="17" ry="10" fill="#fda4af" opacity="0.82" />
+  <ellipse cx="242" cy="202" rx="17" ry="10" fill="#fda4af" opacity="0.82" />
+  <!-- Cute 'o' mouth -->
+  <ellipse cx="180" cy="202" rx="8" ry="10" fill="#fda4af" stroke="#5b3e31" stroke-width="4.5" />
+</svg>

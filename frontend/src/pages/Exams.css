@@ -566,16 +566,16 @@
 
 /* ================== EXAMS GRID FOR OTHER GRADES ================== */
 .exams-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-  gap: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
 }
 
 .exam-card {
   display: flex;
   flex-direction: column;
-  gap: 1rem;
-  padding: 1.5rem;
+  gap: 0.75rem;
+  padding: 1.15rem 1.5rem;
   border: 1px solid var(--border-color);
   background-color: var(--surface-color);
   border-radius: var(--radius-lg);
@@ -583,15 +583,33 @@
 }
 
 .exam-card:hover {
-  transform: translateY(-4px);
+  transform: translateY(-2px);
   box-shadow: var(--shadow-md);
   border-color: rgba(79, 70, 229, 0.3);
 }
 
+.exam-card-main-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  flex-wrap: wrap;
+}
+
+.exam-card-main-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  flex: 1 1 320px;
+  min-width: 0;
+}
+
 .exam-card-badge-row {
   display: flex;
-  justify-content: space-between;
+  justify-content: flex-start;
   align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
 }
 
 .exam-grade-badge {
@@ -599,7 +617,7 @@
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.5px;
-  padding: 0.2rem 0.5rem;
+  padding: 0.2rem 0.55rem;
   background-color: rgba(79, 70, 229, 0.1);
   color: var(--primary-color);
   border-radius: var(--radius-md);
@@ -609,13 +627,13 @@
   display: inline-flex;
   align-items: center;
   gap: 0.3rem;
-  font-size: 0.8rem;
+  font-size: 0.82rem;
   color: var(--text-secondary);
   font-weight: 500;
 }
 
 .exam-card-title {
-  font-size: 1.15rem;
+  font-size: 1.12rem;
   font-weight: 700;
   margin: 0;
   color: var(--text-primary);
@@ -624,8 +642,9 @@
 
 .exam-card-details {
   display: flex;
-  flex-direction: column;
-  gap: 0.4rem;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
   color: var(--text-secondary);
   font-size: 0.85rem;
 }
@@ -639,15 +658,14 @@
 .exam-card-footer {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  margin-top: auto;
-  padding-top: 1rem;
-  border-top: 1px solid var(--border-color);
-  gap: 0.75rem;
+  justify-content: flex-end;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+  flex-shrink: 0;
 }
 
 .btn-start-exam {
-  flex: 1;
+  white-space: nowrap;
   font-weight: 600;
 }
 
@@ -842,7 +860,7 @@
 
 .option-text {
   flex: 1;
-  font-size: 1.05rem;
+  font-size: 1.1rem;
   color: var(--text-primary);
 }
 
@@ -1087,8 +1105,8 @@
 }
 
 .review-question-content {
-  font-size: 1.05rem;
-  line-height: 1.6;
+  font-size: 1.1rem;
+  line-height: 1.65;
 }
 
 .review-options-grid {
@@ -1105,6 +1123,7 @@
   border-radius: var(--radius-md);
   background-color: var(--bg-color);
   border: 1px solid var(--border-color);
+  font-size: 1.06rem;
 }
 
 .review-option.correct-option {
@@ -1142,20 +1161,24 @@
 }
 
 .explanation-text {
-  font-size: 0.95rem;
-  line-height: 1.6;
+  font-size: 1.06rem;
+  line-height: 1.65;
   color: var(--text-primary);
 }
 
 /* ================== EXAM EDITOR MODAL ================== */
 /* ================== EXAM EDITOR MODAL (2-COLUMN DUAL PANE) ================== */
 .exam-editor-modal.modal-dual-pane {
-  max-width: 1700px;
-  width: 98vw;
-  height: 96vh;
+  max-width: none !important;
+  width: calc(100vw - 16px);
+  height: calc(100vh - 16px);
   display: flex;
   flex-direction: column;
-  padding: 1rem 1.5rem;
+  padding: 0.65rem 1.15rem;
+}
+
+.exam-editor-modal.modal-dual-pane .modal-header {
+  padding: 0.45rem 0.25rem 0.65rem;
 }
 
 .modal-title-left {
@@ -1175,8 +1198,8 @@
 
 .editor-two-columns-layout {
   display: grid;
-  grid-template-columns: 1fr 1.15fr;
-  gap: 1.25rem;
+  grid-template-columns: 1.05fr 1.05fr;
+  gap: 1.1rem;
   flex: 1;
   min-height: 0;
   overflow: hidden;
@@ -1186,9 +1209,10 @@
 .editor-left-column {
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
+  gap: 0.45rem;
   height: 100%;
   min-height: 0;
+  min-width: 0;
 }
 
 .editor-dropdowns-compact {
@@ -1291,7 +1315,7 @@
 .latex-dropzone-container {
   position: relative;
   flex: 1 1 auto;
-  min-height: 480px;
+  min-height: 280px;
   height: 100%;
   display: flex;
   flex-direction: column;
@@ -1470,6 +1494,8 @@
   border: 1px solid var(--border-color);
   box-shadow: var(--shadow-sm);
   transition: all var(--transition-fast);
+  content-visibility: auto;
+  contain-intrinsic-size: auto 220px;
 }
 
 .compiled-question-card:hover {
@@ -1501,8 +1527,8 @@
 }
 
 .compiled-q-content {
-  font-size: 0.98rem;
-  line-height: 1.6;
+  font-size: 1.1rem;
+  line-height: 1.65;
   color: var(--text-primary);
 }
 
@@ -1520,7 +1546,7 @@
   border-radius: var(--radius-md);
   background-color: var(--bg-color);
   border: 1px solid var(--border-color);
-  font-size: 0.9rem;
+  font-size: 1.04rem;
 }
 
 .compiled-option-item.is-correct-choice {
@@ -1560,24 +1586,24 @@
 .compiled-explanation-box {
   background-color: rgba(79, 70, 229, 0.04);
   border-left: 3px solid var(--primary-color);
-  padding: 0.5rem 0.85rem;
+  padding: 0.6rem 0.9rem;
   border-radius: 4px;
-  font-size: 0.85rem;
+  font-size: 1.04rem;
   display: flex;
   flex-direction: column;
-  gap: 0.2rem;
+  gap: 0.25rem;
 }
 
 .exp-label {
   font-weight: 700;
   color: var(--primary-color);
-  font-size: 0.78rem;
+  font-size: 0.85rem;
   text-transform: uppercase;
 }
 
 .exp-content {
   color: var(--text-primary);
-  line-height: 1.5;
+  line-height: 1.6;
 }
 
 /* ================== TIKZ DIAGRAM VIEWER ================== */
@@ -1686,7 +1712,7 @@
   border-radius: var(--radius-md);
   background-color: var(--bg-color);
   border: 1px solid var(--border-color);
-  font-size: 0.88rem;
+  font-size: 1.04rem;
 }
 
 .compiled-tf-item.is-tf-true {
@@ -1784,7 +1810,7 @@
 
 .tf-statement-text {
   flex: 1;
-  font-size: 0.95rem;
+  font-size: 1.06rem;
 }
 
 .tf-btn-group {
@@ -1864,6 +1890,7 @@
   background-color: var(--bg-color);
   border: 1px solid var(--border-color);
   border-radius: var(--radius-md);
+  font-size: 1.04rem;
 }
 
 .tf-review-row.is-sub-correct {
@@ -1928,11 +1955,11 @@
 /* MODAL DUAL FOOTER */
 .modal-dual-footer {
   display: flex;
-  justify-content: space-between;
+  justify-content: flex-end;
   align-items: center;
-  padding-top: 0.75rem;
+  padding-top: 0.55rem;
   border-top: 1px solid var(--border-color);
-  margin-top: 0.25rem;
+  margin-top: 0.15rem;
 }
 
 .footer-left-hint {
@@ -2052,4 +2079,115 @@
   .option-choice-item {
     padding: 0.75rem 1rem;
   }
+}
+
+.exams-page .spin {
+  animation: examsSpin 0.8s linear infinite;
+}
+
+@keyframes examsSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Score configuration bar & inputs in exam editor: compact single row, no scrollbars */
+.points-config-compact {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 5px 10px;
+  margin-bottom: 4px;
+  background: var(--surface-color);
+  border-radius: 6px;
+  border: 1px solid var(--border-color);
+  overflow: visible;
+}
+
+.points-total-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--primary-color);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.points-groups-row {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  flex: 1;
+  min-width: 0;
+  flex-wrap: nowrap;
+}
+
+.points-group-item {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.points-group-item label {
+  font-size: 11.5px;
+  color: var(--text-secondary);
+  margin: 0;
+  white-space: nowrap;
+  font-weight: 600;
+}
+
+.points-group-tf {
+  border-left: 1px solid var(--border-color);
+  padding-left: 6px;
+}
+
+.points-tf-inputs {
+  display: flex;
+  gap: 3px;
+}
+
+.points-score-input {
+  width: 44px;
+  height: 24px;
+  padding: 2px 3px;
+  font-size: 11.5px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  border-radius: 5px;
+  border: 1px solid var(--border-color);
+  background: var(--bg-color);
+  color: var(--text-color);
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+
+.points-score-input.is-tf {
+  width: 38px;
+}
+
+@media (max-width: 960px) {
+  .points-config-compact,
+  .points-groups-row {
+    flex-wrap: wrap;
+    justify-content: flex-start;
+  }
+}
+
+.points-score-input::-webkit-outer-spin-button,
+.points-score-input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.points-score-input:focus {
+  outline: none;
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 2px rgba(79, 70, 229, 0.15);
 }

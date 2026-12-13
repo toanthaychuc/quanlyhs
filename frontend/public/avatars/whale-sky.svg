@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 360" width="360" height="360">
+  <rect width="360" height="360" fill="#e0f2fe" />
+  <!-- Cute water spout droplets -->
+  <path d="M180 108 C178 86, 162 72, 146 74 C138 75, 134 84, 140 90" fill="none" stroke="#38bdf8" stroke-width="6" stroke-linecap="round" />
+  <path d="M180 108 C182 86, 198 72, 214 74 C222 75, 226 84, 220 90" fill="none" stroke="#38bdf8" stroke-width="6" stroke-linecap="round" />
+  <!-- Tiny pink heart above spout -->
+  <path d="M180 68 C174 58, 162 60, 162 70 C162 80, 180 88, 180 88 C180 88, 198 80, 198 70 C198 60, 186 58, 180 68 Z" fill="#fda4af" stroke="#5b3e31" stroke-width="4" />
+  <!-- Whale tail -->
+  <path d="M256 232 C282 224, 294 198, 286 184 C272 178, 262 198, 260 210 C276 202, 296 206, 296 222 C292 238, 268 246, 250 242 Z" fill="#7dd3fc" stroke="#5b3e31" stroke-width="5.5" stroke-linejoin="round" />
+  <!-- Chubby whale body -->
+  <path d="M78 214 C78 144, 130 114, 186 114 C244 114, 276 154, 274 218 C272 262, 232 284, 174 284 C112 284, 78 258, 78 214 Z" fill="#93c5fd" stroke="#5b3e31" stroke-width="6" />
+  <!-- White belly -->
+  <path d="M84 226 C114 238, 152 240, 188 238 C222 236, 248 242, 262 252 C244 274, 212 284, 174 284 C122 284, 90 262, 84 226 Z" fill="#f8fafc" />
+  <path d="M78 214 C78 144, 130 114, 186 114 C244 114, 276 154, 274 218 C272 262, 232 284, 174 284 C112 284, 78 258, 78 214 Z" fill="none" stroke="#5b3e31" stroke-width="6" />
+  <!-- Side fin -->
+  <path d="M188 236 C200 258, 224 264, 230 248 C232 238, 214 226, 198 228" fill="#7dd3fc" stroke="#5b3e31" stroke-width="5.5" stroke-linecap="round" />
+  <!-- Glossy highlight -->
+  <ellipse cx="144" cy="144" rx="14" ry="7" transform="rotate(-24 144 144)" fill="#dbeafe" />
+  <!-- Cute eyes -->
+  <circle cx="122" cy="194" r="12" fill="#4a3127" />
+  <circle cx="118" cy="189" r="4.5" fill="#ffffff" />
+  <circle cx="196" cy="194" r="12" fill="#4a3127" />
+  <circle cx="192" cy="189" r="4.5" fill="#ffffff" />
+  <!-- Rosy cheeks -->
+  <ellipse cx="106" cy="212" rx="15" ry="9" fill="#fca5a5" opacity="0.82" />
+  <ellipse cx="212" cy="212" rx="15" ry="9" fill="#fca5a5" opacity="0.82" />
+  <!-- Smile -->
+  <path d="M148 206 Q159 216 170 206" fill="none" stroke="#5b3e31" stroke-width="5" stroke-linecap="round" />
+</svg>

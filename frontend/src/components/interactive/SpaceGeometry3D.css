@@ -487,17 +487,25 @@
 /* Canvas Direct Manipulation Instruction Bar */
 .canvas-instruction-bar {
   position: absolute;
-  top: 60px;
-  left: 12px;
-  right: 12px;
+  top: 12px;
+  left: 72px;
+  right: 210px;
   z-index: 19;
   background: rgba(255, 255, 255, 0.95);
   backdrop-filter: blur(8px);
   border: 1px solid #e2e8f0;
-  border-radius: 10px;
+  border-radius: 12px;
   padding: 8px 12px;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
   animation: slideDownFade 0.2s ease-out;
+}
+
+@media (max-width: 768px) {
+  .canvas-instruction-bar {
+    top: 52px;
+    left: 60px;
+    right: 12px;
+  }
 }
 
 @keyframes slideDownFade {

@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 360" width="360" height="360">
+  <rect width="360" height="360" fill="#eef9d6" />
+
+  <!-- Tiny daisy flower on head -->
+  <g transform="translate(180 76)">
+    <path d="M0 16 L0 32" stroke="#5b3e31" stroke-width="5" stroke-linecap="round" />
+    <ellipse cx="0" cy="-12" rx="8" ry="11" fill="#ffffff" stroke="#5b3e31" stroke-width="4" />
+    <ellipse cx="12" cy="-2" rx="11" ry="8" fill="#ffffff" stroke="#5b3e31" stroke-width="4" />
+    <ellipse cx="7" cy="10" rx="8" ry="11" transform="rotate(35 7 10)" fill="#ffffff" stroke="#5b3e31" stroke-width="4" />
+    <ellipse cx="-7" cy="10" rx="8" ry="11" transform="rotate(-35 -7 10)" fill="#ffffff" stroke="#5b3e31" stroke-width="4" />
+    <ellipse cx="-12" cy="-2" rx="11" ry="8" fill="#ffffff" stroke="#5b3e31" stroke-width="4" />
+    <circle cx="0" cy="0" r="8" fill="#fde047" stroke="#5b3e31" stroke-width="4" />
+  </g>
+
+  <!-- Chubby body -->
+  <path d="M108 228 C94 252, 92 292, 114 312 C132 328, 228 328, 246 312 C268 292, 266 252, 252 228 Z" fill="#a7e3a2" stroke="#5b3e31" stroke-width="6" stroke-linejoin="round" />
+  <!-- Cream belly -->
+  <ellipse cx="180" cy="272" rx="52" ry="38" fill="#f7fce9" />
+
+  <!-- Cute little arms -->
+  <path d="M114 244 C92 252, 86 270, 98 280 C108 288, 122 278, 126 264" fill="#a7e3a2" stroke="#5b3e31" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M246 244 C268 252, 274 270, 262 280 C252 288, 238 278, 234 264" fill="#a7e3a2" stroke="#5b3e31" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+
+  <!-- Cute eye bumps -->
+  <circle cx="132" cy="126" r="30" fill="#a7e3a2" stroke="#5b3e31" stroke-width="6" />
+  <circle cx="228" cy="126" r="30" fill="#a7e3a2" stroke="#5b3e31" stroke-width="6" />
+
+  <!-- Head -->
+  <ellipse cx="180" cy="184" rx="92" ry="66" fill="#a7e3a2" stroke="#5b3e31" stroke-width="6" />
+  <!-- Hide inner overlap lines between eye bumps and head -->
+  <ellipse cx="180" cy="180" rx="85" ry="58" fill="#a7e3a2" />
+
+  <!-- Highlight -->
+  <ellipse cx="136" cy="108" rx="9" ry="5" transform="rotate(-25 136 108)" fill="#d8f5d0" />
+
+  <!-- Sparkly kawaii eyes -->
+  <circle cx="132" cy="134" r="14" fill="#4a3127" />
+  <circle cx="127" cy="129" r="5" fill="#ffffff" />
+  <circle cx="137" cy="139" r="2.2" fill="#ffffff" />
+
+  <circle cx="228" cy="134" r="14" fill="#4a3127" />
+  <circle cx="223" cy="129" r="5" fill="#ffffff" />
+  <circle cx="233" cy="139" r="2.2" fill="#ffffff" />
+
+  <!-- Rosy cheeks -->
+  <ellipse cx="116" cy="184" rx="18" ry="11" fill="#fca5a5" opacity="0.78" />
+  <ellipse cx="244" cy="184" rx="18" ry="11" fill="#fca5a5" opacity="0.78" />
+
+  <!-- Happy cute frog mouth -->
+  <path d="M164 178 Q172 188 180 179 Q188 188 196 178" fill="none" stroke="#5b3e31" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" />
+</svg>

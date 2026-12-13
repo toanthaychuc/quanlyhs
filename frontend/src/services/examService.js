@@ -36,7 +36,7 @@ export async function getExams(forceSync = false) {
     if (error) throw error;
 
     const dbExams = (data || []).map(rowToExam);
-    localStorage.setItem(EXAMS_KEY, JSON.stringify(dbExams));
+    saveExamsListToLocal(dbExams);
     return dbExams;
   } catch (err) {
     console.error('[examService] getExams error, fallback to local:', err);
@@ -45,11 +45,40 @@ export async function getExams(forceSync = false) {
 }
 
 /**
- * Save (upsert) an exam. Returns the saved exam with its id.
+ * Subscribe to realtime changes on the `exams` table.
+ * Returns an unsubscribe function.
+ */
+export function subscribeToExams(onChange) {
+  if (!isSupabaseReady()) return () => {};
+
+  const channel = supabase
+    .channel(`exams-realtime-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`)
+    .on(
+      'postgres_changes',
+      { event: '*', schema: 'public', table: 'exams' },
+      () => {
+        if (onChange) onChange();
+      }
+    )
+    .subscribe();
+
+  return () => {
+    try {
+      supabase.removeChannel(channel);
+    } catch {}
+  };
+}
+
+/**
+ * Save (upsert) an exam. Returns { success, exam, error? }.
  */
 export async function saveExam(exam) {
   if (!isSupabaseReady()) {
-    return saveExamToLocal(exam);
+    const saved = saveExamToLocal(exam);
+    if (typeof window !== 'undefined') {
+      window.dispatchEvent(new Event('exams_updated'));
+    }
+    return { success: true, exam: saved };
   }
 
   try {
@@ -63,13 +92,15 @@ export async function saveExam(exam) {
     if (error) throw error;
     const saved = rowToExam(data);
 
-    // Update local cache
+    // Update local cache safely
     updateLocalExam(saved);
+    if (typeof window !== 'undefined') {
+      window.dispatchEvent(new Event('exams_updated'));
+    }
     return { success: true, exam: saved };
   } catch (err) {
     console.error('[examService] saveExam error:', err);
-    const saved = saveExamToLocal(exam);
-    return { success: false, exam: saved, error: err.message };
+    return { success: false, exam, error: err.message };
   }
 }
 
@@ -79,6 +110,9 @@ export async function saveExam(exam) {
 export async function deleteExam(examId) {
   if (!isSupabaseReady()) {
     deleteExamFromLocal(examId);
+    if (typeof window !== 'undefined') {
+      window.dispatchEvent(new Event('exams_updated'));
+    }
     return { success: true };
   }
 
@@ -86,6 +120,9 @@ export async function deleteExam(examId) {
     const { error } = await supabase.from('exams').delete().eq('id', examId);
     if (error) throw error;
     deleteExamFromLocal(examId);
+    if (typeof window !== 'undefined') {
+      window.dispatchEvent(new Event('exams_updated'));
+    }
     return { success: true };
   } catch (err) {
     console.error('[examService] deleteExam error:', err);
@@ -623,6 +660,45 @@ export async function updateGamification(studentId, gamiData) {
 }
 
 /**
+ * Get gamification data for all students (teacher leaderboard & class overview).
+ */
+export async function getAllGamification() {
+  let localAll = {};
+  try {
+    localAll = JSON.parse(localStorage.getItem(GAMI_KEY) || '{}');
+  } catch {
+    localAll = {};
+  }
+
+  if (!isSupabaseReady()) {
+    return localAll;
+  }
+
+  try {
+    const { data, error } = await supabase.from('gamification').select('*');
+    if (error) throw error;
+
+    const merged = { ...localAll };
+    for (const row of (data || [])) {
+      merged[row.student_id] = {
+        xp: row.xp || 0,
+        streak: row.streak || 0,
+        lastLoginDate: row.last_login_date,
+        lastActiveDate: row.last_active_date,
+        badges: row.badges || [],
+      };
+    }
+
+    localStorage.setItem(GAMI_KEY, JSON.stringify(merged));
+    window.dispatchEvent(new Event('gamification_updated'));
+    return merged;
+  } catch (err) {
+    console.error('[examService] getAllGamification error:', err);
+    return localAll;
+  }
+}
+
+/**
  * Get gamification for a student.
  */
 export async function getGamification(studentId) {
@@ -726,7 +802,7 @@ export function subscribeToExamSessions(examId, onNewSession) {
   if (!isSupabaseReady()) return null;
 
   const channel = supabase
-    .channel(`exam-sessions-${examId}`)
+    .channel(`exam-sessions-${examId}-${Math.random().toString(36).slice(2, 8)}`)
     .on(
       'postgres_changes',
       { event: 'INSERT', schema: 'public', table: 'exam_sessions', filter: `exam_id=eq.${examId}` },
@@ -812,8 +888,21 @@ function examToRow(exam) {
     created_by: exam.createdBy || null,
     points_config: exam.pointsConfig || null,
     latex_bulk_code: exam.latexBulkCode || null,
+    updated_at: new Date().toISOString(),
   };
   return row;
+}
+
+function saveExamsListToLocal(exams) {
+  try {
+    localStorage.setItem(EXAMS_KEY, JSON.stringify(exams));
+  } catch (err) {
+    // Prevent QuotaExceededError from poisoning Supabase sync or leaving stale snapshot
+    console.warn('[examService] saveExamsListToLocal quota warning:', err?.message);
+    try {
+      localStorage.removeItem(EXAMS_KEY);
+    } catch {}
+  }
 }
 
 function getExamsFromLocal() {
@@ -825,34 +914,26 @@ function getExamsFromLocal() {
 }
 
 function updateLocalExam(exam) {
-  try {
-    const exams = getExamsFromLocal();
-    const idx = exams.findIndex(e => e.id === exam.id);
-    if (idx >= 0) exams[idx] = exam;
-    else exams.unshift(exam);
-    localStorage.setItem(EXAMS_KEY, JSON.stringify(exams));
-  } catch {}
+  const exams = getExamsFromLocal();
+  const idx = exams.findIndex(e => e.id === exam.id);
+  if (idx >= 0) exams[idx] = exam;
+  else exams.unshift(exam);
+  saveExamsListToLocal(exams);
 }
 
 function saveExamToLocal(exam) {
-  try {
-    const exams = getExamsFromLocal();
-    const saved = { ...exam, id: exam.id || `local-${Date.now()}` };
-    const idx = exams.findIndex(e => e.id === saved.id);
-    if (idx >= 0) exams[idx] = saved;
-    else exams.unshift(saved);
-    localStorage.setItem(EXAMS_KEY, JSON.stringify(exams));
-    return saved;
-  } catch {
-    return exam;
-  }
+  const exams = getExamsFromLocal();
+  const saved = { ...exam, id: exam.id || `local-${Date.now()}` };
+  const idx = exams.findIndex(e => e.id === saved.id);
+  if (idx >= 0) exams[idx] = saved;
+  else exams.unshift(saved);
+  saveExamsListToLocal(exams);
+  return saved;
 }
 
 function deleteExamFromLocal(examId) {
-  try {
-    const exams = getExamsFromLocal().filter(e => e.id !== examId);
-    localStorage.setItem(EXAMS_KEY, JSON.stringify(exams));
-  } catch {}
+  const exams = getExamsFromLocal().filter(e => e.id !== examId);
+  saveExamsListToLocal(exams);
 }
 
 function saveSessionToLocal({ examId, studentId, score, correctCount, totalQuestions, answers, flagged, timeSpent }) {

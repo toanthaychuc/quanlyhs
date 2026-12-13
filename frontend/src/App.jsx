@@ -150,7 +150,12 @@ class ErrorBoundary extends React.Component {
 }
 
 function App() {
-  const [showSplash, setShowSplash] = useState(true);
+  const [showSplash, setShowSplash] = useState(() => {
+    if (typeof window !== 'undefined' && window.location.search.includes('studentView=')) {
+      return false;
+    }
+    return true;
+  });
   const [isRadiating, setIsRadiating] = useState(false);
 
   useEffect(() => {
@@ -178,9 +183,9 @@ function App() {
           width: '100%',
           height: '100%',
           opacity: showSplash && !isRadiating ? 0 : 1,
-          transform: showSplash && !isRadiating ? 'scale(0.96)' : 'scale(1)',
-          filter: showSplash && !isRadiating ? 'blur(12px)' : 'none',
-          transition: 'opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1), transform 0.75s cubic-bezier(0.16, 1, 0.3, 1), filter 0.75s ease-out',
+          transform: showSplash && !isRadiating ? 'scale3d(0.97, 0.97, 1) translateZ(0)' : 'scale3d(1, 1, 1) translateZ(0)',
+          willChange: showSplash ? 'transform, opacity' : 'auto',
+          transition: 'opacity 0.58s cubic-bezier(0.22, 1, 0.36, 1), transform 0.58s cubic-bezier(0.22, 1, 0.36, 1)',
           pointerEvents: showSplash ? 'none' : 'auto'
         }}
       >

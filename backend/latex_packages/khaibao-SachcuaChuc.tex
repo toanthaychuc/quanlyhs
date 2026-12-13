@@ -1,0 +1,798 @@
+%%% ========================================================== %%%
+%%% TỆP KHAI BÁO LATEX (PREAMBLE) ĐÃ ĐƯỢC QUY HOẠCH & TỐI ƯU   %%%
+%%% ========================================================== %%%
+
+\makeatletter % <--- LỆNH MỞ KHÓA MACRO (Chứa ký tự @)
+
+%%% ========================================================== %%%
+%%% 1. CÁC GÓI LỆNH CƠ BẢN & TOÁN HỌC (PACKAGES & MATH)        %%%
+%%% ========================================================== %%%
+\usepackage[table]{xcolor} % Khai báo màu sắc (Đưa lên đầu để tránh xung đột)
+\usepackage{amsmath,amssymb,mathrsfs,maybemath} % Toán học cơ bản
+\usepackage{xlop,polynom} % Toán học: Tính toán, đa thức
+\usepackage{enumerate} % Hỗ trợ định dạng danh sách liệt kê
+\usepackage{pifont} % Kí hiệu đặc biệt (Dingbats)
+\usepackage{fontawesome} % Gói kí hiệu FontAwesome (\faGg, \faEdit...)
+\usepackage{currfile} % Lấy thông tin file hiện hành
+\usepackage{lipsum} % Lấy text ngẫu nhiên (Lorem ipsum)
+\usepackage[hidelinks,unicode]{hyperref} % Tạo bookmark, hyperlink (ẩn viền)
+\usepackage[outline]{contour} % Viền chữ
+\usepackage{varwidth} % Hỗ trợ hộp văn bản có độ rộng linh hoạt
+\usepackage{changepage} % Tùy chỉnh lề trang linh hoạt
+\strictpagecheck % Thuộc gói changepage (kiểm tra trang chẵn lẻ)
+\usepackage{esvect} % Gói vẽ vector (\vv)
+\usepackage{qrcode} % Tạo mã QR
+\usepackage[final]{pdfpages} % Chèn file PDF bên ngoài
+
+%%% ========================================================== %%%
+%%% 2. ĐỒ HỌA & VẼ HÌNH (TIKZ & PGF)                           %%%
+%%% ========================================================== %%%
+\usepackage{tikz} 
+\usepackage{tkz-euclide} % Vẽ hình học không gian / phẳng
+\usepackage{tikz-3dplot} % Vẽ hệ tọa độ 3D
+\usepackage{tkz-tab} % Vẽ bảng biến thiên
+\usepackage{venndiagram} % Vẽ biểu đồ Venn
+\usepackage{pgfplots} % Vẽ đồ thị hàm số
+\usepackage{pgfornament} % Vẽ hoa văn trang trí
+\usepgfplotslibrary{fillbetween} % Tô màu giữa các đồ thị
+\pgfplotsset{compat=1.9} % Tương thích phiên bản PGFPlots
+
+% --- Tải các thư viện TikZ (Đã gộp chung cho gọn) ---
+\usetikzlibrary{math,through,calc,intersections,angles,quotes,shapes,shapes.geometric,arrows,patterns,snakes,matrix,chains,arrows.meta,decorations.shapes,decorations.fractals,decorations.markings,shadows,positioning,decorations.text,decorations.pathmorphing,shadings,fadings}
+
+%%% ========================================================== %%%
+%%% 3. BẢNG BIỂU & CỘT (TABLES & COLUMNS)                      %%%
+%%% ========================================================== %%%
+\usepackage{slashbox} % TẠM GIỮ: Tạo đường chéo bảng (Khuyên dùng diagbox thay thế)
+\usepackage{diagbox} % Tạo ô gạch chéo trong bảng
+\usepackage{longtable,multirow,makecell} % Các gói hỗ trợ bảng phức tạp
+\renewcommand{\tabcolsep}{3mm} % Khoảng cách viền cột
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}} % Cột căn giữa
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}} % Cột căn trái
+
+%%% ========================================================== %%%
+%%% 4. THIẾT LẬP KÍCH THƯỚC TRANG (GEOMETRY & MARGINS)         %%%
+%%% ========================================================== %%%
+% Các thông số lề trang
+\def\tren{1.5} \def\duoi{1.5} \def\trai{1.75} \def\phai{1.5}
+\def\topset{0.5} % kc giữa đáy header và vùng vb
+\def\botset{0.75} % kc giữa đỉnh footer và vùng vb
+
+\usepackage[top=\tren cm, bottom=\duoi cm, left=\trai cm, right=\phai cm]{geometry}
+% ---------- THIẾT LẬP CHẾ ĐỘ CỘT GHI CHÉP (KHÔNG NGẮT TRANG, LUÔN BÊN PHẢI) ----------
+\newlength{\ghichepcolwidth}
+\setlength{\ghichepcolwidth}{4cm}  % Độ rộng vùng cột ghi chú bên phải
+\newlength{\ghichepdotstep}
+\setlength{\ghichepdotstep}{0.75cm}  % Khoảng cách giữa các dòng chấm
+\newlength{\ghichep@fullw}
+\setlength{\ghichep@fullw}{\dimexpr\paperwidth-\trai cm-\phai cm\relax}
+
+\tikzset{
+	ghichep vline/.style={draw=black!55, line width=0.6pt},
+	ghichep dline/.style={draw=black!45, line width=0.5pt, dash pattern=on 0.6pt off 2.2pt}
+}
+
+\newif\ifghichepmode
+\ghichepmodefalse
+\newif\ifghichep@inbody
+\ghichep@inbodyfalse
+\newif\ifghichep@reducedtw
+\ghichep@reducedtwfalse
+\newif\ifghichep@draw
+\ghichep@drawfalse
+
+\newlength{\ghichep@ytop}
+\newlength{\ghichep@ybot}
+\newlength{\ghichep@xedge}
+\newlength{\ghichep@xline}
+\newlength{\ghichep@xdotA}
+\newlength{\ghichep@xdotB}
+\newlength{\ghichep@dimA}
+\newlength{\ghichep@dimB}
+\newlength{\ghichep@dimC}
+
+\AtBeginDocument{%
+	\setlength{\ghichep@fullw}{\dimexpr\paperwidth-\trai cm-\phai cm\relax}%
+	\ifghichep@reducedtw
+	\setlength{\evensidemargin}{\oddsidemargin}%
+	\fi
+	% Cố định longtable căn giữa trong cột bài tập bên trái khi dùng \ghichep giữa trang
+	\ifdefined\LT@array
+	\let\ghichep@orig@LT@array\LT@array
+	\def\LT@array[#1]{%
+		\ifghichep@inbody
+		\LTleft=0pt plus 1fill\relax
+		\LTright=\the\dimexpr\ghichepcolwidth\relax\space plus 1fill\relax
+		\expandafter\@firstoftwo
+		\else
+		\expandafter\@secondoftwo
+		\fi
+		{\ghichep@orig@LT@array[x]}%
+		{\ghichep@orig@LT@array[#1]}%
+	}%
+	\fi
+}
+
+% Tự động đóng môi trường nếu người dùng quên gõ \tatghichep trước \end{document}
+\AtEndDocument{%
+\ifghichep@inbody
+\global\advance\@listdepth\@ne
+\end{adjustwidth}%
+\global\ghichep@inbodyfalse
+\fi
+}
+
+% Bật chế độ ghi chép: thu hẹp lề phải tại chỗ, giữ nguyên \@listdepth để không làm lỗi \shortans
+\newcommand{\ghichep}{%
+\ifghichepmode\else
+\ghichepmodetrue
+\ifx\@onlypreamble\@notprerr
+\ghichep@inbodytrue
+\begin{adjustwidth}{0pt}{\ghichepcolwidth}%
+\global\advance\@listdepth\m@ne
+\def\centerline##1{\hb@xt@\linewidth{\hss##1\hss}}%
+\else
+\ghichep@reducedtwtrue
+\geometry{top=\tren cm, bottom=\duoi cm, left=\trai cm, right=\dimexpr\phai cm+\ghichepcolwidth\relax}%
+\fi
+\fi
+}
+
+% Tắt chế độ ghi chép để quay lại khổ toàn trang
+\newcommand{\tatghichep}{%
+	\ifghichepmode
+	\ifghichep@inbody
+	\par
+	\ifdim\pagetotal=0pt\relax
+	\global\ghichep@drawfalse
+	\else
+	\nointerlineskip\vbox to 0pt{\hbox{\tikz[remember picture, overlay]\coordinate (ghichep-bot-\arabic{page});}\vss}%
+	\AddToHookNext{shipout/after}{\ifghichepmode\else\global\ghichep@drawfalse\fi}%
+	\fi
+	\global\advance\@listdepth\@ne
+\end{adjustwidth}%
+\global\ghichep@inbodyfalse
+\global\ghichepmodefalse
+\else
+\ghichepmodefalse
+\ghichep@reducedtwfalse
+\global\ghichep@drawfalse
+\ifx\@onlypreamble\@notprerr
+\newgeometry{top=\tren cm, bottom=\duoi cm, left=\trai cm, right=\phai cm}%
+\else
+\geometry{top=\tren cm, bottom=\duoi cm, left=\trai cm, right=\phai cm}%
+\fi
+\fi
+\fi
+}
+
+% Tự động ngắt \ghichep khi sang \part, \chapter hoặc \section mới
+\AddToHook{begindocument/end}{%
+\ifdefined\part
+\NewCommandCopy{\ghichep@orig@part}{\part}%
+\renewcommand{\part}{\ifghichep@inbody\tatghichep\fi\ghichep@orig@part}%
+\fi
+\ifdefined\chapter
+\NewCommandCopy{\ghichep@orig@chapter}{\chapter}%
+\renewcommand{\chapter}{\ifghichep@inbody\tatghichep\fi\ghichep@orig@chapter}%
+\fi
+\ifdefined\section
+\NewCommandCopy{\ghichep@orig@section}{\section}%
+\renewcommand{\section}{\ifghichep@inbody\tatghichep\fi\ghichep@orig@section}%
+\fi
+}
+
+
+% Đánh dấu vị trí bắt đầu vẽ cột ghi chú ngay ngang đỉnh khung PHẦN đầu tiên trên trang
+\newcommand{\ghichep@mark}{%
+\ifghichepmode
+\ifghichep@draw\else
+\tikz[remember picture, overlay]\coordinate (ghichep-top-\arabic{page}) at (0,0.35cm);%
+\global\ghichep@drawtrue
+\fi
+\fi
+}
+
+% Tự động vẽ đường kẻ dọc và dòng chấm ghi chú cố định bên phải ở lớp nền
+\AddToHook{shipout/background}{%
+\ifghichep@draw
+\put(0,0){%
+\setlength{\ghichep@ytop}{\dimexpr 1in + \voffset + \topmargin + \headheight + \headsep \relax}%
+\setlength{\ghichep@ybot}{\dimexpr \ghichep@ytop + \textheight \relax}%
+\ifghichep@reducedtw
+\setlength{\ghichep@xedge}{\dimexpr 1in + \hoffset + \oddsidemargin + \textwidth \relax}%
+\else
+\if@twoside
+\ifodd\value{page}%
+\setlength{\ghichep@xedge}{\dimexpr 1in + \hoffset + \oddsidemargin + \textwidth - \ghichepcolwidth \relax}%
+\else
+\setlength{\ghichep@xedge}{\dimexpr 1in + \hoffset + \evensidemargin + \textwidth - \ghichepcolwidth \relax}%
+\fi
+\else
+\setlength{\ghichep@xedge}{\dimexpr 1in + \hoffset + \oddsidemargin + \textwidth - \ghichepcolwidth \relax}%
+\fi
+\fi
+\setlength{\ghichep@xline}{\dimexpr \ghichep@xedge + 0.3cm \relax}%
+\setlength{\ghichep@xdotA}{\dimexpr \ghichep@xedge + 0.5cm \relax}%
+\setlength{\ghichep@xdotB}{\dimexpr \ghichep@xedge + \ghichepcolwidth \relax}%
+\begin{tikzpicture}[remember picture, overlay]
+	\@ifundefined{pgf@sh@ns@ghichep-top-\arabic{page}}{%
+		\coordinate (gc@start) at ($(current page.north west)+(0,-\ghichep@ytop)$);%
+	}{%
+		\coordinate (gc@start) at (ghichep-top-\arabic{page});%
+	}%
+	\@ifundefined{pgf@sh@ns@ghichep-bot-\arabic{page}}{%
+		\coordinate (gc@end) at ($(current page.north west)+(0,-\ghichep@ybot)$);%
+	}{%
+		\coordinate (gc@end) at (ghichep-bot-\arabic{page});%
+	}%
+	\coordinate (gc@xline) at ($(current page.north west)+(\ghichep@xline,0)$);%
+	\coordinate (gc@xdotA) at ($(current page.north west)+(\ghichep@xdotA,0)$);%
+	\coordinate (gc@xdotB) at ($(current page.north west)+(\ghichep@xdotB,0)$);%
+	\pgfextracty{\ghichep@dimA}{\pgfpointanchor{gc@start}{center}}%
+	\pgfextracty{\ghichep@dimB}{\pgfpointanchor{gc@end}{center}}%
+	\setlength{\ghichep@dimC}{\dimexpr \ghichep@dimA - \ghichep@dimB - 0.35cm \relax}%
+	\ifdim\ghichep@dimC>\ghichepdotstep
+	\draw[ghichep vline] (gc@xline |- gc@start) -- (gc@xline |- gc@end);%
+	\pgfmathtruncatemacro{\ghichep@nlines}{floor(\the\ghichep@dimC/\the\ghichepdotstep)}%
+	\foreach \i in {0,...,\ghichep@nlines}{%
+		\pgfmathsetlengthmacro{\gc@dy}{-0.35cm - \i*\ghichepdotstep}%
+		\draw[ghichep dline]
+		([yshift=\gc@dy]gc@xdotA |- gc@start) --
+		([yshift=\gc@dy]gc@xdotB |- gc@start);%
+	}%
+	\fi
+\end{tikzpicture}%
+}%
+\fi
+}
+% Tự động đẩy công thức thừa xuống hàng, hạn chế tràn lề khi cột chữ hẹp
+\tolerance=1000
+\emergencystretch=3em
+\relpenalty=200
+\binoppenalty=300
+%%% ========================================================== %%%
+%%% 5. HEADER & FOOTER (FANCYHDR)                              %%%
+%%% ========================================================== %%%
+\usepackage{fancyhdr,lastpage} % Quản lý tiêu đề đầu/cuối trang
+\pagestyle{fancy}
+\fancyhf{} % Xóa mặc định
+\renewcommand{\footrulewidth}{0pt}
+\renewcommand{\headrulewidth}{0pt}
+
+% --- Giao diện Header ---
+\newcommand{\myfancyhead}{
+	\begin{tikzpicture}[remember picture,overlay]
+		\checkoddpage\ifoddpage % Nếu trang lẻ
+		\def\kctrai{\trai} \def\kcphai{\phai}
+		\pgfmathsetmacro{\kctren}{-\tren+0.5*\topset} 
+		\path ([yshift=\kctren cm]current page.north west) coordinate (AA) ++(\paperwidth,0)coordinate (BB); 
+		\foreach \ii/\mau in {1.35/myblue!30,1/myblue!50,0.5/myblue!70,-0.1/myblue}{
+			\fill[\mau,draw=white,line width=2pt] ([xshift=3pt,yshift=-2pt]BB)--++(-\kcphai cm-\ii cm-3pt,0)--++(-0.3,0.5cm+1pt)--++(\kcphai cm +\ii cm+3pt+0.3 cm,0)--cycle;
+		}
+		\node[anchor=south east,text=myblue,inner sep=0pt] at ([xshift=-\kcphai cm-1.35cm-8pt]BB){\fontfamily{qag}\fontsize{10pt}{12pt}\selectfont\nouppercase{Bài \rightmark}};
+		\draw[myblue, line width=1pt] ([yshift=0.5cm]AA)--([yshift=0.5cm]BB);
+		\else % Nếu trang chẵn
+		\def\kctrai{\phai} \def\kcphai{\trai}
+		\pgfmathsetmacro{\kctren}{-\tren+0.5*\topset} 
+		\path ([yshift=\kctren cm]current page.north west) coordinate (AA) ++(\paperwidth,0)coordinate (BB); 
+		\foreach \ii/\mau in {1.35/myblue!30,1/myblue!50,0.5/myblue!70,-0.1/myblue}{
+			\fill[\mau,draw=white,line width=2pt] ([xshift=-3pt,yshift=-2pt]AA)--++(\kctrai cm+\ii cm+3pt,0)--++(0.3,0.5cm+1pt)--++(-\kctrai cm -\ii cm-3pt-0.3cm,0)--cycle;
+		}
+		\node[anchor=south west,text=myblue,inner sep=0pt] at ([xshift=\kctrai cm+1.35cm+8pt]AA){\fontfamily{qag}\fontsize{10pt}{12pt}\selectfont\nouppercase{\leftmark}\bfseries};
+		\draw[myblue, line width=1pt] ([yshift=0.5cm]AA)--([yshift=0.5cm]BB);
+		\fi
+	\end{tikzpicture}
+}
+
+% --- Giao diện Footer ---
+\newcommand{\myfancyfoot}{
+	\begin{tikzpicture}[remember picture,overlay]
+		\checkoddpage\ifoddpage % Nếu trang lẻ
+		\def\kctrai{\trai} \def\kcphai{\phai}
+		\pgfmathsetmacro{\kcduoi}{\duoi-0.75*\botset} 
+		\path ([yshift=\kcduoi cm,xshift=\kctrai cm]current page.south west) coordinate (AA) ++(\ghichep@fullw,0)coordinate (BB); 
+		\fill[right color=myblue, left color=myblue!10!white, rounded corners=0mm] ([xshift=3*\phai cm,yshift=0.07 cm]BB) rectangle +(-3.3*\phai cm,-0.6cm);
+		\node[anchor=east,text=black,inner sep=0pt,xshift=0.47cm] at ([yshift=-2.3mm,xshift=1mm]BB) {\fontfamily{put}\bfseries\large\thepage};
+		\node[anchor=east,text=myblue,inner sep=0pt] (tt) at ([yshift=-2.5mm,xshift=-7mm]BB){\fontfamily{qag}\fontsize{12pt}{1pt}\selectfont \textbf{GV: Lê Công Chức}\,\, \qrcode[height=1.2cm]{https://beacons.ai/lchwcs37}};
+		\draw[myblue,opacity=0.5,line width=1pt] ([xshift=-3pt]tt.west) --++(-\ghichep@fullw,0);
+		\foreach \vt/\mau in {0/myblue!60,5/myblue!40,10/myblue!20,15/myblue!10,20/myblue!5}{
+			\fill[fill=\mau] ([xshift=-\kctrai cm +\vt mm]AA) rectangle +(3.5mm,-5mm);
+		}
+		\else % Nếu trang chẵn
+		\def\kctrai{\phai} \def\kcphai{\trai}
+		\pgfmathsetmacro{\kcduoi}{\duoi-0.75*\botset} 
+		\path ([yshift=\kcduoi cm,xshift=\kctrai cm]current page.south west) coordinate (AA) ++(\ghichep@fullw,0)coordinate (BB); 
+		\fill[left color=myblue, right color=myblue!10!white, rounded corners=0mm] ([xshift=0.2*\trai cm,yshift=0.07 cm]AA) rectangle +(-3*\trai cm,-0.6cm);
+		\node[anchor=west,text=black,inner sep=0pt,xshift=-1.7cm] at ([yshift=-2.3mm,xshift=11mm]AA) {\fontfamily{put}\bfseries\large\thepage};
+		\node[anchor=west,text=myblue,inner sep=0pt] (tentg) at ([yshift=-2.5mm,xshift=8mm]AA){\fontfamily{qag}\fontsize{12pt}{1pt}\selectfont \qrcode[height=1.2cm]{https://beacons.ai/lchwcs37}\,\,\textbf{GV: Lê Công Chức}}; 
+		\draw[myblue,opacity=0.5,line width=1pt] ([xshift=3pt]tentg.east) --++(\ghichep@fullw,0);
+		\foreach \vt/\mau in {0/myblue!60,-5/myblue!40,-10/myblue!20,-15/myblue!10,-20/myblue!5}{
+			\fill[fill=\mau] ([xshift=\kcphai cm +\vt mm]BB) rectangle +(-3.5mm,-5mm);
+		}
+		\fi
+	\end{tikzpicture}
+}
+
+\fancyhead[LO,RE]{\myfancyhead}
+\fancyfoot[LO,RE]{\myfancyfoot}
+\fancypagestyle{plain}{
+	\fancyhead[LO,RE]{}
+	\fancyfoot[LO,RE]{\myfancyfoot}
+}
+
+%%% ========================================================== %%%
+%%% 6. ĐỊNH NGHĨA MÀU SẮC & BIẾN TOÀN CỤC (COLORS & VARS)      %%%
+%%% ========================================================== %%%
+\def\mauVD{magenta!90!black} % Màu khung EX, Đáp án
+\def\mauEX{violet} % Màu khung VD
+\def\mauBT{orange!80!black} % Màu khung BT
+\def\maucham{cyan} % Màu dòng chấm Dotline
+\def\mauVIDU{green!70!black}
+\def\mauLUYENTAP{orange!70!black}
+\def\mauVANDUNG{cyan}
+\def\mauBAITAP{magenta}
+\def\mauchuong{cyan}
+\def\maufoot{magenta}
+\def\mauphan{\mauchuong}
+\def\maubai{red!70!black}
+\def\mausubsec{\maubai}
+\def\mausubsubsec{\maubai}
+\def\maudang{violet}
+\def\nensodang{cyan}
+\def\sodang{orange}
+\def\mauVuong{cyan}
+\def\mauLG{magenta}
+\def\nenLG{cyan}
+
+%%% ========================================================== %%%
+%%% 7. GÓI TRẮC NGHIỆM (EX_TEST) & CẤU HÌNH LIÊN QUAN          %%%
+%%% ========================================================== %%%
+\usepackage{tasks} % Tạo list trắc nghiệm nằm ngang
+\usepackage[loigiai]{ex_test} 
+
+\font\damEX=ugqb8v at 12pt
+\renewcommand{\nameex}{\fontfamily{pag}\bfseries\selectfont\color{myblue} Câu}
+\def\qedEX{\color{\mauVuong}\ensuremath{\square}}
+
+% Cài đặt \boxEX (ô vuông SD tài liệu)
+\def\hideboxEX{}
+\renewcommand{\boxEX}[2][15pt]{%
+	\setbox1=\hbox{#2\strut}
+	\def\sizeboxEX{#1}%
+	\ \EXbox{\hideboxEX#2\strut}\ %
+}
+
+% Tiêu đề các phần trắc nghiệm
+\newcommand{\caulc}{%
+	\begin{flushleft}
+		\ghichep@mark%
+		\color{myblue}\fbox{\begin{varwidth}{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}\fontfamily{qag}\bfseries\selectfont PHẦN 1. Câu trắc nghiệm nhiều phương án lựa chọn\end{varwidth}}%
+	\end{flushleft}
+	\setcounter{ex}{0}%
+}
+\newcommand{\cauds}{%
+	\begin{flushleft}
+		\ghichep@mark%
+		\color{myblue}\fbox{\begin{varwidth}{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}\fontfamily{qag}\bfseries\selectfont PHẦN 2. Câu trắc nghiệm đúng sai\end{varwidth}}%
+	\end{flushleft}
+	\setcounter{ex}{0}%
+}
+\newcommand{\caukq}{%
+	\begin{flushleft}
+		\ghichep@mark%
+		\color{myblue}\fbox{\begin{varwidth}{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}\fontfamily{qag}\bfseries\selectfont PHẦN 3. Câu trắc nghiệm trả lời ngắn.\end{varwidth}}%
+	\end{flushleft}
+	\setcounter{ex}{0}%
+}
+\newcommand{\cautl}{%
+	\begin{flushleft}
+		\ghichep@mark%
+		\color{myblue}\fbox{\begin{varwidth}{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}\fontfamily{qag}\bfseries\selectfont PHẦN 4. Tự luận.\end{varwidth}}%
+	\end{flushleft}
+	\setcounter{ex}{0}%
+}
+
+\foreach \moitruong in {ex,vd,bt}{
+	\AtBeginEnvironment{\moitruong}{
+		\def\loigiaiEX{
+			\tikz[]{
+				\draw (0,0)++(0.5*\linewidth,0) node[inner sep=0pt] {\color{\mauLG}\fontfamily{qag}\bfseries\strut\faCommenting\ Lời giải.};
+			}
+		}
+	}
+}
+
+% Đổi font (pag đậm) và màu (myblue) cho số câu bảng đáp án trắc nghiệm
+\DeclareMathVersion{anspag}
+\SetSymbolFont{operators}{anspag}{OT1}{pag}{b}{n}
+
+\AddToHook{begindocument/end}{%
+	\ifdefined\inputansbox
+	\NewCommandCopy{\ghichep@orig@inputansbox}{\inputansbox}%
+	\RenewDocumentCommand{\inputansbox}{s o m m}{%
+		\begingroup
+		\renewcommand{\rmdefault}{pag}%
+		\renewcommand{\sfdefault}{pag}%
+		\renewcommand{\familydefault}{pag}%
+		\colorlet{blue}{myblue}%
+		\IfNoValueTF{#2}{%
+			\mathversion{anspag}\fontfamily{pag}\bfseries\selectfont
+		}{%
+			\def\@tempa{#2}\def\@tempb{1}%
+			\ifx\@tempa\@tempb
+			\mathversion{anspag}\fontfamily{pag}\bfseries\selectfont
+			\fi
+		}%
+		\IfBooleanTF{#1}{%
+			\IfNoValueTF{#2}{\ghichep@orig@inputansbox*{#3}{#4}}{\ghichep@orig@inputansbox*[#2]{#3}{#4}}%
+		}{%
+			\IfNoValueTF{#2}{\ghichep@orig@inputansbox{#3}{#4}}{\ghichep@orig@inputansbox[#2]{#3}{#4}}%
+		}%
+		\endgroup
+	}%
+	\fi
+}
+
+%%% ========================================================== %%%
+%%% 8. LỆNH VIẾT TẮT, ICON & ĐỊNH DẠNG CHỮ (MACROS & ICONS)    %%%
+%%% ========================================================== %%%
+\def\vec{\vv} % Vecto
+\def\overrightarrow{\vv}
+\newcommand{\hoac}[1]{\left[\begin{aligned}#1\end{aligned}\right.} % Hệ hoặc
+\newcommand{\heva}[1]{\left\{\begin{aligned}#1\end{aligned}\right.} % Hệ và
+
+% --- Icons ---
+\def\iconGN{{\color{magenta}\faPencilSquareO}}
+\def\iconNS{{\color{gray}\faStar}}
+\def\iconQS{{\color{magenta}\faFolderOpen}}
+\def\iconMT{{\color{magenta!80!black}\faSunO}}
+\def\iconX{{\color{red}\faClose}}
+\def\iconCH{{\color{myblue}\faCheckCircle}}
+\def\iconVD{\faCubes}
+\def\iconCV{{\color{myblue}\faPencilSquareO}}
+
+% --- Định dạng text ---
+\newcommand{\inden}[1]{{\fontsize{12pt}{9pt}\sffamily\selectfont\bfseries\color{black!90} #1}}
+\newcommand{\indam}[1]{{\fontsize{11.5pt}{9pt}\sffamily\selectfont\bfseries\color{magenta!80!black} #1}}
+\newcommand{\indamm}[1]{{\fontsize{11.5pt}{9pt}\sffamily\selectfont\bfseries\color{myblue} #1}}
+\newcommand{\ind}[1]{{\fontsize{12.5pt}{9pt}\sffamily\selectfont\bfseries\color{red!70!black} #1}}
+\newcommand{\tron}[1]{
+	\begin{tikzpicture}[baseline=(A.base)]
+		\node[circle,draw=myblue,line width=0.5pt,fill=white,inner sep=2pt,outer sep=1pt] (A) {\color{white} #1};
+		\node[circle,draw=none,fill=myblue,inner sep=1pt,outer sep=1pt] (A) {\color{white} #1};
+	\end{tikzpicture}
+}
+
+% --- Trình bày đáp án ---
+\newcommand{\indapan}[2]{
+	\addcontentsline{toc}{subsection}{\sf Bảng đáp án} % đưa MT vào mục lục
+	\begin{center}
+		\begin{tikzpicture}
+			\node[thick,scale=1,fill=yellow!10,draw=violet,minimum width=3.5cm,minimum height=0.1cm,rounded corners=2mm]{\fontfamily{qag}\fontsize{11}{11}\selectfont\bfseries\color{blue} BẢNG ĐÁP ÁN};
+		\end{tikzpicture}
+	\end{center}
+	\inputansbox{#1}{#2}
+}
+\renewcommand{\dapso}[1]{\hspace{\fill}\mbox{}\linebreak[0]\hspace*{\fill}\mbox{\fontsize{8pt}{1pt}\selectfont\color{blue!80!black}{\color{red}{\faKey}}~#1}}
+
+%%% ========================================================== %%%
+%%% 9. TCOLORBOX & CÁC MÔI TRƯỜNG ĐÓNG KHUNG (BOXES)           %%%
+%%% ========================================================== %%%
+\usepackage[most]{tcolorbox}
+\colorlet{tcbcol@back}{tcbcolback}
+\colorlet{tcbcol@frame}{tcbcolframe}
+
+\newtcolorbox{noidung}[1]{
+	breakable, enhanced jigsaw, frame hidden, opacityback=0,
+	coltitle=violet, left=14mm, right=3mm, top=2mm, bottom=2mm,
+	before skip=2mm, after skip=3mm, boxrule=0.5pt,
+	underlay unbroken and first={
+		\fill[fill=pink!40,drop shadow=gray] ([xshift=13mm]interior.north west) arc (0:-90:8mm) --([xshift=5mm]interior.south west) --([xshift=-8mm]interior.south east) arc (-90:0:8mm) --(interior.north east) --cycle;
+		\draw[teal,line width=1pt] (interior.north east) coordinate (mot) --([xshift=13mm]interior.north west) coordinate (hai) arc (0:-90:8mm) coordinate (ba) --([xshift=5mm]interior.south west) coordinate (bon);
+		\fill[teal] (mot) circle (2pt) (hai) circle (2pt) (ba) circle (2pt) (bon) circle (2pt);
+	},
+	underlay last={
+		\fill[fill=pink!40,drop shadow=gray] ([xshift=5mm]interior.north west) --([xshift=5mm]interior.south west) --([xshift=-8mm]interior.south east) arc (-90:0:8mm) --(interior.north east) --cycle;
+		\draw[teal,line width=1pt] (interior.north east) coordinate (mot) --([xshift=5mm]interior.north west) coordinate (hai) --([xshift=5mm]interior.south west) coordinate (bon);
+		\fill[teal] (mot) circle (2pt) (hai) circle (2pt) (bon) circle (2pt);
+	},
+	fonttitle=\fontfamily{qag}\bfseries\selectfont, title={#1\phantom{T}}, attach boxed title to top left={xshift=1cm,yshift=-1mm}, boxed title style={empty},
+	underlay unbroken and first={
+		\fill[violet!70] ([xshift=5mm]interior.north west) node[white,scale=1.5]{\faEdit} circle (6.5mm);
+		\draw[white] ([xshift=5mm]interior.north west) circle (6mm);
+	},
+}
+
+\newtcolorbox[auto counter]{khung4}[1]{
+	enhanced, breakable, before skip=1mm, after skip=1mm, left=1mm, right=1mm, top=2mm, bottom=1mm,
+	colframe=cyan!70!black, colback=yellow!5, colbacktitle=cyan!10, coltitle=red!70!black, colupper=myblue, sharp corners, boxrule=0.4mm,
+	attach boxed title to top center={yshift=-0.1mm-\tcboxedtitleheight/2, yshifttext=2mm-\tcboxedtitleheight/2}, varwidth boxed title*=-3cm,
+	boxed title style={boxrule=0.3mm,
+		frame code={ \path[tcb fill frame] ([xshift=-4mm]frame.west) -- (frame.north west) -- (frame.north east) -- ([xshift=4mm]frame.east) -- (frame.south east) -- (frame.south west) -- cycle; },
+		interior code={ \path[tcb fill interior] ([xshift=-2mm]interior.west) -- (interior.north west) -- (interior.north east) -- ([xshift=2mm]interior.east) -- (interior.south east) -- (interior.south west) -- cycle;} 
+	},
+	fonttitle=\fontfamily{qag}\fontsize{10}{0}\bfseries, fontupper=\sffamily\fontsize{10}{0}, title={#1}
+}
+
+% --- Hộp Dạng Toán ---
+\newcounter{dang}\setcounter{dang}{0}
+\renewcommand{\thedang}{\arabic{dang}}
+\newtcolorbox{dang}[1]{
+	fonttitle=\fontfamily{qag}\large\bfseries\,\,, breakable, enhanced jigsaw, colbacktitle=cyan!20!white, coltitle=myblue, colframe=myblue, colback=white,
+	sharp corners, before skip=3mm, after skip=3mm, left=2mm, right=2mm, top=2mm, bottom=2mm,
+	rounded corners=southwest, rounded corners=northeast, rounded corners=northwest, rounded corners=southeast, drop fuzzy shadow=gray!75,
+	underlay unbroken and first={
+		\def\kctrai{2} \def\daikhung{1}
+		\fill[\nensodang] ([xshift=\kctrai cm,yshift=0.12cm+0.1cm]title.north west) coordinate (bai1) --++(\daikhung,0) coordinate (bai2) [rounded corners=6pt]--++(0,-0.6) coordinate (bai3) --++(-\daikhung,0) coordinate (bai4) [rounded corners=0pt]--cycle;
+		\fill[gray!50] (bai1)--++(-0.2,-0.15)--++(0.2,0)--cycle;
+		\node[circle,draw=white,fill=\sodang, line width=1pt, inner sep=3pt,text=white] (SOBAI) at ([yshift=1pt]$(bai4)!0.5!(bai3)$) {\fontsize{12.5pt}{1pt}\bfseries \thedang};
+		\draw ([yshift=-1.5pt]SOBAI.west) node[left,myblue,scale=1.2] {\damEX{Dạng} \,};	
+	},
+	title={\hspace*{2.75cm}\parbox{\textwidth-2.75cm}{#1}\stepcounter{dang}}
+	\addcontentsline{toc}{subsection}{\sffamily \faFolderOpenO \,\, Dạng toán~\thedang. #1}
+}
+
+% --- Các hộp Bài học: Hoạt động, Ví dụ, Luyện tập, Vận dụng, Bài tập ---
+\newcounter{hoatdong}\setcounter{hoatdong}{0}
+\renewcommand{\thehoatdong}{\arabic{hoatdong}}
+\newenvironment{hoatdong}{
+	\begin{tcolorbox}[enhanced jigsaw, breakable, pad at break*=1mm, colback=cyan!10, colframe=cyan, coltitle=teal, drop fuzzy shadow=gray, left=3mm, right=3mm, top=5mm, bottom=2mm, before skip=2mm, after skip=3mm, boxrule=0.5pt, arc=2mm, fonttitle=\fontfamily{qag}\bfseries\selectfont, title={HOẠT ĐỘNG \stepcounter{hoatdong} \tikz[baseline=(char.base)]{\node[circle,inner sep=2pt,text=white,fill=teal] (hd) at (0,0){\bfseries \thehoatdong};}}, attach boxed title to top left={xshift=-0.2cm,yshift=-\tcboxedtitleheight/2}, boxed title style={empty}, underlay boxed title={\fill[white,rounded corners=2mm,draw=gray] ([xshift=0pt]title.south west) rectangle ([xshift=1mm]title.north east);}, fontupper=\sffamily]
+	}{\end{tcolorbox}}
+
+\newcounter{vidu}\setcounter{vidu}{0}
+\renewcommand{\thevidu}{\arabic{vidu}}
+\newenvironment{vidu}{
+	\begin{tcolorbox}[enhanced jigsaw, opacityback=0.3, breakable, pad at break*=1mm, colback=white, colframe=white, coltitle=white, left=7mm, right=2mm, top=5mm, bottom=0mm, before skip=2mm, after skip=3mm, boxrule=0.5pt, arc=2mm, underlay={\draw[white,line width=1.5pt] ([xshift=5mm,yshift=-\tcboxedtitleheight/2-3pt]interior.north west) coordinate (1) --([xshift=5mm]interior.south west) coordinate (2); \fill[white] (1) circle (2pt) (2) circle (2pt);}, fonttitle=\fontsize{11}{0}\fontfamily{qag}\bfseries\selectfont, title={\,Ví dụ \stepcounter{vidu} \tikz[baseline=(char.base)]{\node[circle,inner sep=1pt,text=\mauVANDUNG,fill=white] (hd) at (0,0){\bfseries \thevidu};}\,}, attach boxed title to top left={xshift=-0.1cm,yshift=-\tcboxedtitleheight/2}, boxed title style={empty}, underlay boxed title={\fill[\mauVANDUNG,draw=\mauVANDUNG] ([xshift=1.5mm,yshift=2pt]title.south west) --([xshift=-1.5mm,yshift=2pt]title.south east) arc(180:90:1.5mm) --([yshift=-1.5mm-2pt,]title.north east) arc(-90:-180:1.5mm) --([xshift=1.5mm,yshift=-2pt]title.north west) arc(0:-90:1.5mm) --([yshift=1.5mm,yshift=2pt]title.south west) arc(90:0:1.5mm) --cycle;}]
+	}{\end{tcolorbox}}
+
+\newcounter{luyentap}\setcounter{luyentap}{0}
+\renewcommand{\theluyentap}{\arabic{luyentap}}
+\newenvironment{luyentap}{
+	\begin{tcolorbox}[enhanced jigsaw, breakable, pad at break*=1mm, colback=white, colframe=white, coltitle=white, left=7mm, right=2mm, top=5mm, bottom=0mm, before skip=2mm, after skip=3mm, boxrule=0.5pt, arc=2mm, underlay={\draw[white,line width=1.5pt] ([xshift=5mm,yshift=-\tcboxedtitleheight/2-3pt]interior.north west) coordinate (1) --([xshift=5mm]interior.south west) coordinate (2);}, fonttitle=\fontsize{11}{0}\fontfamily{qag}\bfseries\selectfont, title={\,LUYỆN TẬP \stepcounter{luyentap} \tikz[baseline=(char.base)]{\node[circle,inner sep=1pt,text=orange!70!black,fill=white] (hd) at (0,0){\bfseries \theluyentap};}\,}, attach boxed title to top left={xshift=-0.1cm,yshift=-\tcboxedtitleheight/2}, boxed title style={empty}, underlay boxed title={\fill[orange!70!black,draw=orange] ([xshift=1.5mm,yshift=2pt]title.south west) --([xshift=-1.5mm,yshift=2pt]title.south east) arc(180:90:1.5mm) --([yshift=-1.5mm-2pt,]title.north east) arc(-90:-180:1.5mm) --([xshift=1.5mm,yshift=-2pt]title.north west) arc(0:-90:1.5mm) --([yshift=1.5mm,yshift=2pt]title.south west) arc(90:0:1.5mm) --cycle;}]
+	}{\end{tcolorbox}}
+
+\newcounter{vandung}\setcounter{vandung}{0}
+\renewcommand{\thevandung}{\arabic{vandung}}
+\newenvironment{vandung}{
+	\begin{tcolorbox}[enhanced jigsaw, breakable, pad at break*=1mm, colback=white, colframe=white, coltitle=white, left=7mm, right=2mm, top=5mm, bottom=0mm, before skip=2mm, after skip=3mm, boxrule=0.5pt, arc=2mm, underlay={\draw[\mauVANDUNG,line width=1.5pt] ([xshift=5mm,yshift=-\tcboxedtitleheight/2-3pt]interior.north west) coordinate (1) --([xshift=5mm]interior.south west) coordinate (2); \fill[cyan] (1) circle (2pt) (2) circle (2pt);}, fonttitle=\fontsize{11}{0}\fontfamily{qag}\bfseries\selectfont, title={\,VẬN DỤNG \stepcounter{vandung} \tikz[baseline=(char.base)]{\node[circle,inner sep=1pt,text=cyan,fill=white] (hd) at (0,0){\bfseries \thevandung};}\,}, attach boxed title to top left={xshift=-0.1cm,yshift=-\tcboxedtitleheight/2}, boxed title style={empty}, underlay boxed title={\fill[cyan,draw=cyan] ([xshift=1.5mm,yshift=2pt]title.south west) --([xshift=-1.5mm,yshift=2pt]title.south east) arc(180:90:1.5mm) --([yshift=-1.5mm-2pt,]title.north east) arc(-90:-180:1.5mm) --([xshift=1.5mm,yshift=-2pt]title.north west) arc(0:-90:1.5mm) --([yshift=1.5mm,yshift=2pt]title.south west) arc(90:0:1.5mm) --cycle;}]
+	}{\end{tcolorbox}}
+
+\newcounter{baitap}\setcounter{baitap}{0}
+\renewcommand{\thebaitap}{\arabic{baitap}}
+\newenvironment{baitap}{
+	\begin{tcolorbox}[enhanced jigsaw, breakable, pad at break*=1mm, opacityback=0, boxrule=0pt, frame hidden, left=8mm, right=0pt, bottom=0pt, top=0pt, before skip=3mm, after skip=2mm, underlay unbroken and first={\fill[fill=myblue!90,draw=myblue!90,thick] ([xshift=0.3cm,yshift=-0.32cm]interior.north west) circle(0.28cm) node[white]{\fontfamily{qag}\fontsize{10}{12}\selectfont\bfseries\stepcounter{baitap}\thebaitap};}]
+	}{\end{tcolorbox}}
+
+% --- Hộp Lưu ý, Chú ý, Nhận xét, Ghi chú ---
+\newenvironment{chuy}{
+	\begin{tcolorbox}[enhanced jigsaw, breakable, pad at break*=1mm, colframe=myblue, before skip=3mm, after skip=3mm, boxrule=1pt, drop fuzzy shadow=gray, left=4mm, right=2mm, top=4mm, bottom=2mm, sharp corners, rounded corners=southwest, rounded corners=northeast, arc is angular, arc=2mm, fonttitle=\color{red!70!black}\bfseries\fontsize{13}{0}\sffamily\selectfont, title={CHÚ Ý}, colback=white, coltitle=myblue, attach boxed title to top left={xshift=0.5cm,yshift=-0.3cm}, boxed title style={empty}, underlay boxed title={\fill[white] ([xshift=4pt]title.south west) rectangle ([xshift=-4pt]title.north east);}, underlay unbroken and first={\path[fill=myblue,draw=none] (interior.north west)--++(0.2,0) --([yshift=0.5cm,xshift=0.2cm]interior.west) to[bend left=3pt]([yshift=-0.25cm,xshift=0mm]interior.west) --cycle;}, underlay unbroken and last={\path[fill=myblue,draw=none] (interior.south east)--++(0,0.2) -- ([xshift=-1.5cm,yshift=0.2cm]interior.south east) to[bend right=3pt]([xshift=-2.25cm,yshift=0mm]interior.south east) --cycle;}]
+	}{\end{tcolorbox}}
+
+\newenvironment{nx}{
+	\begin{tcolorbox}[enhanced jigsaw, breakable, pad at break*=1mm, colframe=myblue, before skip=3mm, after skip=3mm, boxrule=1pt, drop fuzzy shadow=gray, left=4mm, right=2mm, top=4mm, bottom=2mm, sharp corners, rounded corners=southwest, rounded corners=northeast, arc is angular, arc=2mm, fonttitle=\color{red!70!black}\bfseries\fontsize{13}{0}\sffamily\selectfont, title={NHẬN XÉT}, colback=white, coltitle=myblue, attach boxed title to top left={xshift=0.5cm,yshift=-0.4cm}, boxed title style={empty}, underlay boxed title={\fill[white] ([xshift=4pt]title.south west) rectangle ([xshift=-4pt]title.north east);}, underlay unbroken and first={\path[fill=myblue,draw=none] (interior.north west)--++(0.2,0) --([yshift=0.5cm,xshift=0.2cm]interior.west) to[bend left=3pt]([yshift=-0.25cm,xshift=0mm]interior.west) --cycle;}, underlay unbroken and last={\path[fill=myblue,draw=none] (interior.south east)--++(0,0.2) -- ([xshift=-1.5cm,yshift=0.2cm]interior.south east) to[bend right=3pt]([xshift=-2.25cm,yshift=0mm]interior.south east) --cycle;}]
+	}{\end{tcolorbox}}
+
+\newenvironment{luuy}{
+	\begin{tcolorbox}[enhanced jigsaw, breakable, pad at break*=1mm, colframe=myblue, before skip=3mm, after skip=3mm, boxrule=1pt, drop fuzzy shadow=gray, left=4mm, right=2mm, top=4mm, bottom=2mm, sharp corners, rounded corners=southwest, rounded corners=northeast, arc is angular, arc=2mm, fonttitle=\color{red!70!black}\bfseries\fontsize{13}{0}\sffamily\selectfont, title={LƯU Ý}, colback=white, coltitle=myblue, attach boxed title to top left={xshift=0.5cm,yshift=-0.3cm}, boxed title style={empty}, underlay boxed title={\fill[white] ([xshift=4pt]title.south west) rectangle ([xshift=-4pt]title.north east);}, underlay unbroken and first={\path[fill=myblue,draw=none] (interior.north west)--++(0.2,0) --([yshift=0.5cm,xshift=0.2cm]interior.west) to[bend left=3pt]([yshift=-0.25cm,xshift=0mm]interior.west) --cycle;}, underlay unbroken and last={\path[fill=myblue,draw=none] (interior.south east)--++(0,0.2) -- ([xshift=-1.5cm,yshift=0.2cm]interior.south east) to[bend right=3pt]([xshift=-2.25cm,yshift=0mm]interior.south east) --cycle;}]
+	}{\end{tcolorbox}}
+
+\newenvironment{ghichu}{
+	\begin{tcolorbox}[enhanced jigsaw, breakable, pad at break*=1mm, opacityback=0, boxrule=0pt, frame hidden, left=8mm, right=0pt, bottom=0pt, top=0pt, before skip=2mm, after skip=1mm, underlay unbroken and first={\draw ([xshift=0.3cm,yshift=-0.32cm]interior.north west) node[magenta,yscale=-1]{\large\bfseries \faPaperclip};}]
+	}{\end{tcolorbox}}
+\let\myghichu\ghichu 
+\renewcommand{\ghichu}{\myghichu{\bfseries\color{magenta}Ghi chú:}} 
+
+\newenvironment{gachsoc}{
+	\vspace*{-0.05cm}
+	\begin{tcolorbox}[enhanced jigsaw, breakable, pad at break*=1mm, colback=cyan!2, boxrule=0.8pt, frame hidden, left=0.8cm, right=0pt, bottom=0pt, top=0pt, borderline west={1mm}{0.5cm}{cyan}]
+	}{\end{tcolorbox}\vspace*{-0.05cm}}
+
+\newcommand{\boxmini}[1]{\begin{center}\begin{tikzpicture}[outline/.style={draw=##1,thick,fill=##1!3},outline/.default=cyan]\node [outline, sharp corners] at (0,0) {\fontfamily{qag} \selectfont\bfseries\color{black} #1};\end{tikzpicture}\end{center}}
+\newcommand{\boxminit}[1]{\begin{center}\begin{tikzpicture}[outline/.style={draw=##1,thick,fill=##1!3},outline/.default=orange]\node [outline, sharp corners] at (0,0) {\fontsize{11pt}{9pt}\sffamily \selectfont\color{black} #1};\end{tikzpicture}\end{center}}
+
+%%% ========================================================== %%%
+%%% 10. ĐỊNH DẠNG TIÊU ĐỀ & MỤC LỤC (TITLESEC & TITLETOC)      %%%
+%%% ========================================================== %%%
+\usepackage[explicit]{titlesec} 
+\usepackage{titledot} 
+
+\setcounter{secnumdepth}{4}
+\setcounter{tocdepth}{1} 
+\contentsmargin{0cm}
+\setlength{\parindent}{0pt} % Không thụt đầu dòng
+\setlength{\parskip}{2mm} % Khoảng cách đoạn
+
+\renewcommand{\thechapter}{\arabic{chapter}}
+\renewcommand{\thesection}{\arabic{section}}
+\renewcommand{\thesubsection}{\arabic{subsection}}
+\renewcommand{\thesubsubsection}{\arabic{subsubsection}}
+
+% --- Định dạng Chapter ---
+\titlespacing{\chapter}{0cm}{1.25cm}{0.5cm}[0cm] 
+\titleformat{\chapter}{\fontsize{25pt}{30pt}\fontfamily{qag}\selectfont\bfseries\color{white}}{}{-0.4cm}{
+	\parbox{15cm}{\raggedleft\MakeUppercase{#1}} 
+	\begin{tikzpicture}[remember picture,overlay,line join=round,line cap=round] 
+		\fill[top color=orange!20,bottom color=white] (current page.north west) rectangle ([yshift=-8.5cm]current page.north east);
+		\begin{scope}
+			\clip (current page.north west) rectangle ([yshift=-7cm]current page.north east);
+			\draw[line width=1pt,white,step=0.75cm,rotate=45] (current page.north west) grid ([yshift=-7cm]current page.north east);
+		\end{scope}	
+		\checkoddpage\ifoddpage \def\sokc{\phai} \else \def\sokc{\trai} \fi
+		\node[scale=2.5,text=myblue,anchor=north east,inner sep=0pt]  (tam) at ([xshift=-\sokc cm,yshift=-1.75*\tren cm]current page.north east){\bfseries\usefont{T5}{HLButlong}{m}{n}{\thechapter}};
+		\node[anchor=south east, text=myblue, inner sep=0pt,scale=1,yshift=-2pt] (chuong) at ([xshift=-4mm]tam.south west){\usefont{T5}{HLButlong}{m}{n}\chaptername};
+		\foreach \ii/\mau in {0/myblue!30,0.5/myblue!60,1.2/myblue!80}{
+			\fill[\mau,draw=white,line width=4pt] ([xshift=-4mm-\ii cm]chuong.north west)--++(-0.5,-1)--++(-\paperwidth,0)--++(0,1)--cycle;
+		}
+		\node[scale=1,text=myblue,anchor=north east,inner sep=0pt]  at ([yshift=-0.25cm]tam.south east) {\parbox{15cm}{\raggedleft\MakeUppercase{#1}}};
+	\end{tikzpicture}
+}[\vspace{1cm}]
+\titlespacing*{\chapter}{0pt}{0pt}{25pt}
+
+\titleformat{name=\chapter,numberless}[display]{\fontsize{23pt}{18pt}\fontfamily{qag}\selectfont\bfseries\color{myblue}}{}{-3em}{%
+	\begin{tikzpicture}\node[inner sep=0pt,right,scale=1.65] (ndchuong) at (0,0){\usefont{T5}{HLButlong}{m}{n}{#1}};\end{tikzpicture}
+}[\vspace{-0.25cm}\thispagestyle{empty}]
+
+% --- Định dạng Part ---
+\titlespacing{\part}{0cm}{0cm}{0cm}[0cm]
+\titleformat{\part}[display]{\bfseries}{}{0pt}{
+	\begin{tikzpicture}[remember picture, overlay]
+		\fill[yellow!20] (current page.north west) rectangle (current page.south east);
+		\fill[\mauchuong!10] (current page.north west)--++ (0,-9.5)[rounded corners=0.75cm]--([xshift=1cm,yshift=-5.5cm]current page.north)[rounded corners=0cm]--([xshift=0.5cm]current page.north)-- cycle;
+		\fill[\mauchuong!20] (current page.north west)--++ (0,-7.5)[rounded corners=0.75cm]--([xshift=1cm,yshift=-5.5cm]current page.north)[rounded corners=0cm]--([xshift=0.5cm]current page.north)-- cycle;
+		\fill[\mauchuong!50] (current page.north west)--++ (0,-6.5)[rounded corners=0.75cm]--([xshift=1.1cm,yshift=-5.6cm]current page.north)[rounded corners=0cm]--([xshift=-0.25cm]current page.north)-- cycle;
+		\node[inner sep=0pt,scale=2,left] (tenphan) at ([xshift=-7.5cm]\textwidth,-5) {\color{magenta}\fontsize{15pt}{1pt}\fontfamily{qag}\selectfont\bfseries\MakeUppercase{\partname}};
+		\node[inner sep=0pt,below left,scale=2] (partname) at ([xshift=6.5cm,yshift=-0.2cm]tenphan.south east) {\parbox{5.5cm}{\fontsize{20pt}{20pt}\fontfamily{qag}\selectfont\bfseries\color{blue}\raggedleft\MakeUppercase{#1}}};
+		\fill[magenta,rounded corners=3mm] ([xshift=0.5cm,yshift=0cm]tenphan.south east) rectangle +(6,4) node[midway,white,scale=2.25]{\fontsize{50pt}{1pt}\fontfamily{put}\selectfont\bfseries\thepart};
+	\end{tikzpicture}
+}[\vspace{2cm}\thispagestyle{empty}]
+
+% --- Định dạng Section ---
+\newcounter{stt}
+\def\namesection{\fontsize{33pt}{1pt}\selectfont\S}
+\titleformat{\section}[block]{
+	\setcounter{dang}{0}\setcounter{stt}{0}\setcounter{ex}{0}\setcounter{vd}{0}
+	\setcounter{bt}{0}\setcounter{vidu}{0}\setcounter{baitap}{0}\bfseries\centering
+}{}{0pt}{
+	\begin{tikzpicture}
+		\node[draw=myblue, line width=1.5pt, fill=cyan!5, rounded corners=5pt, inner sep=10pt, text width=\textwidth-25pt, align=center] (box) {
+			{\color{red!70!black}\fontfamily{put}\selectfont\namesection{\fontsize{30pt}{1pt}\selectfont\thesection}.\,\fontsize{25pt}{10pt}\selectfont\MakeUppercase{#1}}
+		};
+	\end{tikzpicture}
+}[\vspace{10pt}]
+
+\titleformat{name=\section,numberless}[block]{
+	\setcounter{dang}{0}\setcounter{stt}{0}\setcounter{ex}{0}\setcounter{vd}{0}
+	\setcounter{bt}{0}\setcounter{vidu}{0}\setcounter{baitap}{0}\bfseries\centering
+}{}{0pt}{
+	\begin{tikzpicture}
+		\node[draw=myblue, line width=1.5pt, fill=cyan!5, rounded corners=5pt, inner sep=10pt, text width=\textwidth-25pt, align=center] {
+			{\color{red!70!black}\fontfamily{put}\selectfont\fontsize{25pt}{10pt}\selectfont\MakeUppercase{#1}} 
+		};
+	\end{tikzpicture}
+	\addcontentsline{toc}{section}{#1}
+	\markboth{#1}{#1} % <--- THÊM DÒNG NÀY ĐỂ HIỂN THỊ LÊN HEADER
+}
+
+% --- Định dạng Subsection ---
+\newcommand{\dnsub}[1]{
+	\begin{tikzpicture}[baseline=(muccon.base),line join=round,line cap=round]
+		\node[rectangle,inner sep=7pt,text=myblue,fill=myblue,minimum width=3.5cm] (muccon) at (-1,0){\bfseries A};
+		\foreach \ii/\mau in {0/myblue!30,0.4/myblue!70,1/myblue}{
+			\fill[\mau,draw=white,line width=3pt] (muccon.north west)--([xshift=0.4cm+1cm-\ii cm]muccon.north east) --([xshift=1cm-\ii cm]muccon.south east)--(muccon.south west) --cycle;
+		}
+		\node[text=white,left=3pt] at (muccon.east) {\bfseries #1};
+	\end{tikzpicture}
+}
+\titlespacing{\subsection}{0cm}{0cm}{0cm}[0cm]
+\titleformat{\subsection}{\normalfont\fontsize{15pt}{20pt}\fontfamily{put}\selectfont\bfseries\color{myblue}}{\hspace*{-3cm}\dnsub{\thesubsection }}{2mm}{#1}[]
+
+% --- Định dạng Subsubsection & Paragraph ---
+\titleformat{\subsubsection}{\fontsize{11.5pt}{9pt}\fontfamily{qag}\selectfont\bfseries\color{myblue}}{\hspace*{-2.5mm}\begin{tikzpicture}[baseline=(char.base),line join=round,line cap=round]\node[text=white, fill=myblue,rounded corners=3pt] (char) at (0,0){\,\thesubsubsection\,};\end{tikzpicture}}{0.75em}{#1}[]
+\titlespacing{\paragraph}{0pt}{0mm}{0mm}[0cm]
+\titleformat{\paragraph}{\fontsize{11.5pt}{17pt}\fontfamily{put}\selectfont\bfseries\color{\mausubsubsec}}{\theparagraph.}{0.25em}{#1}[]
+
+% --- Định dạng TOC ---
+\renewcommand*\l@part[2]{\ifnum \c@tocdepth >-2\relax\addpenalty{-\@highpenalty}\addvspace{10pt \@plus\p@}\setlength\@tempdima{3em}\begingroup\hypersetup{linkcolor=violet}\tikz[remember picture, overlay]{\fill[green!70!black] (0,0) rectangle +(\textwidth,1);\draw (0,0.5) node[right=5pt]{\color{white}\fontsize{16pt}{1pt}\fontfamily{qag}\selectfont\bfseries  {\scshape Phần} #1};}\par\smallskip\penalty\@highpenalty\endgroup\fi}
+\titlecontents{chapter}[6.5pc]{\addvspace{0pt}\color{blue}\fontsize{13pt}{16pt}\fontfamily{put}\selectfont\bfseries}{\contentslabel[\chaptertitlename\,\thecontentslabel.]{6.5pc}}{}{\titlerule*[0.5pc]{.}\bfseries\thecontentspage}
+\titlecontents{section}[10pc]{\addvspace{0pt}\bfseries\color{teal}}{\fontsize{12.5pt}{15pt}\selectfont\sffamily\contentslabel[{Bài\,\thecontentslabel.}]{3.5pc}}{}{\titlerule*[0.5pc]{.}\thecontentspage}[]
+\titlecontents{subsection}[10pc]{\addvspace{0pt}\color{myblue}}{\fontsize{12pt}{15pt}\selectfont\sffamily\contentslabel[\thecontentslabel]{2.8pc}}{}{{\tiny\dotfill}\thecontentspage}[]
+
+\def\muclucchinh{
+	\pagenumbering{roman}
+	\thispagestyle{empty}
+	\tableofcontents 
+	\cleardoublepage 
+}
+
+%%% ========================================================== %%%
+%%% 11. ĐỊNH LÝ & CÁC MÔI TRƯỜNG TOÁN (THEOREMS)               %%%
+%%% ========================================================== %%%
+\listenumerate{dn,dl,tc,nx,ex}
+\theoremstyle{plain} 
+\theoremheaderfont{\fontfamily{put}\bfseries} 
+\theorembodyfont{\normalfont} 
+\theoremseparator {.} 
+\newtheorem{vd}{\color{myblue}\faAlignRight\ Ví dụ}
+\newtheorem{bt}{\color{\mauBT}\fontfamily{qag}\selectfont\bfseries\iconVD Bài}
+
+\theoremstyle{plain} 
+\theoremheaderfont{\normalfont\bfseries} 
+\theorembodyfont{\upshape} 
+\theoremseparator {.} 
+\newtheorem{mydn}{\color{cyan}\faToggleOn\,Định nghĩa}
+\newtheorem{mydl}{\color{cyan}\faToggleOn\,Định lí}
+\newtheorem{mytc}{\color{cyan}\faToggleOn\,Tính chất}
+\newtheorem{myhq}{\color{cyan}\faToggleOn\,Hệ quả}
+
+% Tự động reset bộ đếm về 1 sau mỗi \section (giữ nguyên kiểu số 1, 2, 3...)
+\counterwithin*{mydl}{section}
+\counterwithin*{mytc}{section}
+\counterwithin*{myhq}{section}
+
+\theoremstyle{nonumberplain} 
+\theoremheaderfont{\selectfont\normalfont\sffamily\it\bfseries} 
+\theorembodyfont{\normalfont} 
+\theoremseparator {.} 
+\newtheorem{binhluan}{\color{teal}\faToggleOn\,Bình luận}
+
+\newenvironment{boxdl}{\begin{tcolorbox}[enhanced jigsaw, breakable, pad at break*=1mm, colback=green!5, boxrule=0pt, frame hidden, left=2mm, right=0pt, bottom=1.5pt, top=1.5pt, before skip=2mm, after skip=2mm, borderline west={1mm}{0cm}{green!70!black}]}{\end{tcolorbox}}
+\newenvironment{boxdn}{\begin{tcolorbox}[enhanced jigsaw, breakable, pad at break*=1mm, colback=cyan!10, boxrule=0pt, frame hidden, left=2mm, right=0pt, bottom=1.5pt, top=1.5pt, before skip=2mm, after skip=2mm, borderline west={1mm}{0cm}{cyan}]}{\end{tcolorbox}}
+\newenvironment{boxkn}{\begin{tcolorbox}[enhanced jigsaw, breakable, pad at break*=1mm, colback=cyan!10, boxrule=0pt, frame hidden, left=1mm, right=0pt, bottom=1.5pt, top=1.5pt, before skip=2mm, after skip=2mm, borderline west={1mm}{0cm}{cyan}]}{\end{tcolorbox}}
+
+\newenvironment{dl}{\begin{boxdn}\begin{mydl}}{\end{mydl}\end{boxdn}}
+\newenvironment{tc}{\begin{boxdn}\begin{mytc}}{\end{mytc}\end{boxdn}}
+\newenvironment{hq}{\begin{boxdn}\begin{myhq}}{\end{myhq}\end{boxdn}}
+
+% Môi trường Kiến thức trọng tâm & Định nghĩa
+\tikzset{laphuong/.pic={\path[pic actions,line join=round] (0,0)--++(27.5:r)--++(152.5:r)--+(-152.5:r)--cycle (0,0)--++(0,-r)--++(152.5:r)--+(0,r)--cycle (0,0)--++(0,-r)--++(27.5:r)--+(0,r)--cycle;}}
+\newcounter{hd}[section]
+\newtcolorbox{hd}{before skip=6pt,after skip=6pt, left skip=-0.35cm, boxsep=1pt, enhanced, top=0pt, frame empty, frame hidden, opacityback=0, code={\refstepcounter{hd}}, before upper={\begin{tikzpicture}[declare function={r=0.165;},baseline=(char.base)] \path (30:1.1*r) pic[fill=myblue,draw=white]{laphuong}; \path (150:1.1*r) pic[fill=red!75!blue,draw=white]{laphuong}; \path (270:1.075*r) pic[fill=green!75!blue,draw=white]{laphuong}; \fill[darkmidnightblue] (60:{2.5*r})--+(4*r,0)--(7.5*r,0)--($(-60:{2.5*r})+(4*r,0)$)--+(-4*r,0) arc(-60:60:{2.5*r}); \draw[ultra thick,darkmidnightblue](0,0) circle (2.5*r) (8*r,0); \path (({4*r},0)+(0.5pt,-0.65pt)) node [font=\bfseries\sffamily\color{gray!65}\large] (char){\thehd}; \path ({4*r},0) node[font=\bfseries\sffamily\color{white}\large] (char){\thehd}; \end{tikzpicture}}}
+
+\newtcolorbox{dn}{enhanced, breakable, before skip=6pt, after skip=6pt, boxsep=9pt, left=1cm, right=0.25cm, bottom=0pt, frame empty, frame hidden, arc=7pt, colback=myblue!7, sharp corners, rounded corners=south, colframe=myblue!35, boxrule=0pt, borderline north={9pt}{0pt}{myblue!65}, drop fuzzy shadow=gray!75, overlay unbroken and first ={ \fill[myblue,drop shadow={opacity=0.25,shadow xshift=1pt, shadow yshift=-1.5pt,shadow scale=1.05}] (frame.north west) coordinate (A)--+(2,0)--($(A)+(0,-1.25)$)--cycle; \path ($(A)+(0.65,-0.15)$) coordinate (B) node{\begin{tikzpicture}[x=3.65pt,y=3.65pt,xscale=-1] \draw[thick,myblue,fill=white] (-1,-4) to[out=50,in=-90,looseness=1.4] (-1,-3) to[out=-160,in=0] (-2,-3.2) to[out=180,in=-120] (-2.7,-2) to[out=120,in=-120] (-2.9,-1.5) to[out=120,in=-120] (-2.95,-1.1) to[out=60,in=-30] (-3.2,-0.9) to[out=150,in=-120] (-3,0.4) to[out=60,in=-90] (-3,1.2) to[out=90,in=90,looseness=1.8] (3.3,1.2) to[out=-90,in=90,looseness=0.8] (2,-2) to[out=-90,in=150,looseness=0.8] (3.2,-4) -- cycle; \end{tikzpicture}}; \tikzset{declare function={r=0.275;}} \path (B) pic[fill=myblue,draw=white]{laphuong}; }}
+\newenvironment{tomtat}{\begin{dn}}{\end{dn}}
+
+%%% ========================================================== %%%
+%%% 12. DÒNG CHẤM (DOTLINES) VÀ CÁC THIẾT LẬP KHÁC             %%%
+%%% ========================================================== %%%
+\def\itemKN{\color{teal}\faCheckSquareO}
+\def\itemCI{\color{cyan}\faCheckCircleO}
+\renewcommand{\labelitemi}{\color{cyan}$\bullet$}
+\renewcommand{\labelitemii}{\color{myblue}$\bullet$}
+\renewcommand{\labelitemiii}{\color{orange}\bf +}
+\renewcommand{\labelenumi}{\alph{enumi})}
+
+\newcommand{\dongcham}[1]{
+	\def\sod{#1}
+	\pgfmathsetmacro{\sodong}{2*\sod -1} 
+	\columnsep=10pt
+	\vspace*{-3.5mm}
+	\begin{multicols}{2}
+		\foreach \dotline in{1,...,\sodong}{\noindent\color{cyan}{\dotfill}\\[1mm]}\noindent\color{cyan}{\dotfill}\\[-4mm]
+	\end{multicols}
+}
+\newcommand{\cham}[1]{\def\numlinedot{#1}\par\foreach \dotline in{1,...,\numlinedot}{\noindent\color{cyan}\dotfill\par}}
+\def\dotlineOne{\pgfmathsetmacro{\sodong}{\numlinedot-1}\par\foreach \dotline in{1,...,\sodong}{\noindent\color{\maucham}{\dotfill}\\[1mm]}{\noindent\color{\maucham}{\dotfill}}\\[-2mm]}
+\renewcommand{\dotlineEX}[1]{\setlength{\parindent}{0pt}\def\numlinedot{#1}\dotlineOne}
+
+% Thay đổi màu Lời giải tùy theo môi trường
+\AtBeginEnvironment{bt}{\def\mauLG{\mauBT} \def\mauDA{\mauBT} \def\mauTrue{\mauBT} \def\maucham{\mauBT}}
+\AtBeginEnvironment{ex}{\def\mauLG{\mauEX} \def\mauDA{\mauEX} \def\mauTrue{\mauEX} \def\maucham{\mauEX}}
+\AtBeginEnvironment{vd}{\def\mauLG{\mauVD} \def\mauDA{\mauVD} \def\mauTrue{\mauVD} \def\maucham{\mauVD}}
+\AtBeginEnvironment{baitap}{\def\mauLG{\mauBAITAP} \def\loigiaiEX{\hspace*{-4mm}\color{\mauLG}\fontfamily{qag}\bfseries\strut\faCommenting\ Lời giải.} \def\nenLG{\mauBAITAP} \def\maucham{\mauBAITAP}}
+\AtBeginEnvironment{vidu}{\def\nenLG{\mauVIDU} \def\maucham{\mauVIDU}}
+\AtBeginEnvironment{luyentap}{\def\nenLG{\mauLUYENTAP} \def\maucham{\mauLUYENTAP}}
+\AtBeginEnvironment{vandung}{\def\nenLG{\mauVANDUNG} \def\maucham{\mauVANDUNG}}
+
+\foreach \moitruong in {luyentap,vandung}{
+	\AtBeginEnvironment{\moitruong}{
+		\def\loigiaiEX{\\[-3mm]\hspace*{-4.5mm}\tikz[]{\fill[\nenLG] (0,0)--++(0,6mm)--++(1.7,0) arc(90:-90:3mm)--++(-1.7,0)--cycle;\node[inner sep=0pt,right] at (3mm,3mm) {\color{white}\fontsize{10}{11}\fontfamily{qag}\bfseries BÀI GIẢI};}}
+	}
+}
+
+% Cảnh báo: Các lệnh dưới đây sẽ làm mất chức năng tạo dòng chấm.
+% Nếu bạn thực sự muốn tạo dòng chấm, hãy comment hai lệnh này lại!
+%% \renewcommand{\dongcham}[1]{}
+%% \renewcommand{\cham}[1]{}
+
+\makeatother % <--- ĐÃ THÊM LỆNH ĐÓNG KHÓA

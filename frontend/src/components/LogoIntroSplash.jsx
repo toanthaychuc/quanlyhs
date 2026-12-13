@@ -16,16 +16,15 @@ const MATH_SYMBOLS = [
 const LogoIntroSplash = ({ onRadiate, onFinish }) => {
   const [isRadiating, setIsRadiating] = useState(false);
 
-  // Kích hoạt hiệu ứng "tỏa ra" để chuyển cảnh vào trang web
+  // Kích hoạt hiệu ứng "tỏa ra" để chuyển cảnh vào trang web (GPU transform + opacity mượt 60-120fps)
   const triggerRadiate = () => {
     if (isRadiating) return;
     setIsRadiating(true);
     if (onRadiate) onRadiate();
 
-    // Sau 850ms khi sóng tỏa bùng nổ và phóng to hoàn tất, gọi onFinish gỡ bỏ Splash
     setTimeout(() => {
       if (onFinish) onFinish();
-    }, 850);
+    }, 680);
   };
 
   useEffect(() => {
@@ -43,7 +42,7 @@ const LogoIntroSplash = ({ onRadiate, onFinish }) => {
       onClick={triggerRadiate}
       initial={false}
       animate={{ opacity: isRadiating ? 0 : 1 }}
-      transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
+      transition={{ duration: 0.62, ease: [0.22, 1, 0.36, 1] }}
     >
         {/* Nền hạt ký hiệu toán học bay lơ lửng */}
         <div className="math-ambient-grid">
@@ -58,14 +57,19 @@ const LogoIntroSplash = ({ onRadiate, onFinish }) => {
                 right: item.right,
                 fontSize: item.size
               }}
-              initial={{ opacity: 0, scale: 0.6 }}
-              animate={{ 
-                opacity: [0.08, 0.22, 0.08],
-                y: [0, -12, 0],
-                rotate: [0, 5, -5, 0]
+              initial={{ opacity: 0, y: 8 }}
+              animate={isRadiating ? {
+                opacity: 0,
+                scale: 1.15
+              } : { 
+                opacity: [0.1, 0.22, 0.1],
+                y: [0, -10, 0]
               }}
-              transition={{
-                duration: 4,
+              transition={isRadiating ? {
+                duration: 0.35,
+                ease: 'easeOut'
+              } : {
+                duration: 4.5,
                 repeat: Infinity,
                 delay: item.delay,
                 ease: "easeInOut"
@@ -79,32 +83,26 @@ const LogoIntroSplash = ({ onRadiate, onFinish }) => {
         {/* Quầng sáng ambient ở trung tâm */}
         <div className="ambient-center-glow"></div>
 
-        {/* Khối hiệu ứng sóng tỏa ra (Radiating Shockwave Rings) */}
+        {/* Khối hiệu ứng sóng tỏa ra (GPU-bounded layers để tránh rớt FPS khi scale lớn) */}
         {isRadiating && (
           <div className="shockwave-container">
             <motion.div 
               className="shockwave-ring ring-1"
-              initial={{ scale: 0.8, opacity: 1 }}
-              animate={{ scale: 12, opacity: 0 }}
-              transition={{ duration: 0.9, ease: [0.15, 0.85, 0.35, 1] }}
+              initial={{ scale: 0.6, opacity: 0.9 }}
+              animate={{ scale: 5.5, opacity: 0 }}
+              transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
             />
             <motion.div 
               className="shockwave-ring ring-2"
-              initial={{ scale: 0.6, opacity: 0.9 }}
-              animate={{ scale: 16, opacity: 0 }}
-              transition={{ duration: 1.05, delay: 0.1, ease: [0.15, 0.85, 0.35, 1] }}
-            />
-            <motion.div 
-              className="shockwave-ring ring-3"
-              initial={{ scale: 0.4, opacity: 0.8 }}
-              animate={{ scale: 20, opacity: 0 }}
-              transition={{ duration: 1.2, delay: 0.2, ease: [0.15, 0.85, 0.35, 1] }}
+              initial={{ scale: 0.5, opacity: 0.8 }}
+              animate={{ scale: 7.2, opacity: 0 }}
+              transition={{ duration: 0.72, delay: 0.06, ease: [0.22, 1, 0.36, 1] }}
             />
             <motion.div 
               className="shockwave-flash"
-              initial={{ scale: 0.5, opacity: 0 }}
-              animate={{ scale: [0.5, 5, 8], opacity: [0, 1, 0] }}
-              transition={{ duration: 0.7, ease: "easeOut" }}
+              initial={{ scale: 0.6, opacity: 0 }}
+              animate={{ scale: [0.6, 3.6], opacity: [0, 0.85, 0] }}
+              transition={{ duration: 0.56, ease: [0.22, 1, 0.36, 1] }}
             />
           </div>
         )}
@@ -120,20 +118,19 @@ const LogoIntroSplash = ({ onRadiate, onFinish }) => {
         {/* Cụm trung tâm: Logo LC + Tên thương hiệu */}
         <motion.div 
           className="intro-center-stage"
-          initial={{ scale: 0.7, opacity: 0, y: 30 }}
+          initial={{ scale: 0.84, opacity: 0, y: 20 }}
           animate={isRadiating ? {
-            scale: 2.8,
+            scale: 1.9,
             opacity: 0,
-            transition: { duration: 0.7, ease: [0.25, 1, 0.5, 1] }
+            transition: { duration: 0.52, ease: [0.22, 1, 0.36, 1] }
           } : {
             scale: 1,
             opacity: 1,
             y: 0,
             transition: { 
               type: "spring", 
-              damping: 18, 
-              stiffness: 140,
-              duration: 0.8 
+              damping: 22, 
+              stiffness: 180
             }
           }}
         >

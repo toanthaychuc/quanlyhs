@@ -12,6 +12,16 @@ const LOCAL_KEY = 'edumanager_classes_data_v2';
 const isSupabaseReady = () =>
   Boolean(import.meta.env.VITE_SUPABASE_URL && import.meta.env.VITE_SUPABASE_ANON_KEY);
 
+/** Trích xuất Mã HS gốc do giáo viên nhập trong danh sách lớp (bỏ tiền tố classId_) */
+export function getDisplayStudentCode(student, fallbackClassId) {
+  const sid = student?.id || '';
+  const cid = student?.classId || fallbackClassId;
+  if (cid && sid.startsWith(`${cid}_`)) {
+    return sid.slice(cid.length + 1);
+  }
+  return sid.replace(/^cls_\d+_[a-z0-9]+_/i, '');
+}
+
 /** Normalize a DB row → app shape */
 function rowToClass(row) {
   return {
@@ -46,6 +56,23 @@ function rowToStudent(row) {
   };
 }
 
+function saveClassesToLocalList(classes) {
+  try {
+    localStorage.setItem(LOCAL_KEY, JSON.stringify(classes || []));
+  } catch (err) {
+    console.warn('[classService] localStorage quota warning:', err?.message);
+    try {
+      localStorage.removeItem(LOCAL_KEY);
+    } catch {}
+  }
+}
+
+function notifyClassesUpdated() {
+  if (typeof window !== 'undefined') {
+    window.dispatchEvent(new Event('classes_updated'));
+  }
+}
+
 export async function getClasses(forceSync = false) {
   if (!forceSync) {
     const local = getClassesFromLocal();
@@ -75,7 +102,7 @@ export async function getClasses(forceSync = false) {
     }
 
     // Base result from DB
-    let mergedClasses = dbClasses.map(row => {
+    const mergedClasses = dbClasses.map(row => {
       const classStudents = studentsByClass[row.id] || [];
       // Sort students by the explicitly saved order index to perfectly preserve Excel order
       classStudents.sort((a, b) => {
@@ -89,14 +116,36 @@ export async function getClasses(forceSync = false) {
       };
     });
 
-    // Lưu cache an toàn vào localStorage
-    localStorage.setItem(LOCAL_KEY, JSON.stringify(mergedClasses));
-
+    saveClassesToLocalList(mergedClasses);
     return mergedClasses;
   } catch (err) {
     console.error('[classService] getClasses error, using localStorage fallback:', err);
     return getClassesFromLocal();
   }
+}
+
+export function subscribeToClasses(onChange) {
+  if (!isSupabaseReady()) return () => {};
+
+  const channel = supabase
+    .channel(`classes-realtime-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`)
+    .on(
+      'postgres_changes',
+      { event: '*', schema: 'public', table: 'classes' },
+      () => { if (onChange) onChange(); }
+    )
+    .on(
+      'postgres_changes',
+      { event: '*', schema: 'public', table: 'students' },
+      () => { if (onChange) onChange(); }
+    )
+    .subscribe();
+
+  return () => {
+    try {
+      supabase.removeChannel(channel);
+    } catch {}
+  };
 }
 
 function getClassesFromLocal() {
@@ -117,7 +166,9 @@ function getClassesFromLocal() {
  */
 export async function saveClass(cls) {
   if (!isSupabaseReady()) {
-    return saveClassToLocal(cls);
+    saveClassToLocal(cls);
+    notifyClassesUpdated();
+    return { success: true };
   }
 
   try {
@@ -133,6 +184,7 @@ export async function saveClass(cls) {
       subject: cls.subject,
       color: cls.color,
       score_columns: cls.scoreColumns,
+      updated_at: new Date().toISOString(),
     };
     const { error: classErr } = await supabase
       .from('classes')
@@ -141,13 +193,13 @@ export async function saveClass(cls) {
 
     // 2. Replace all students for this class
     if (cls.students && cls.students.length > 0) {
-      // Delete removed students
-      const studentIds = cls.students.map(s => s.id);
-      await supabase
+      const quotedIds = cls.students.map(s => `"${String(s.id).replace(/"/g, '')}"`).join(',');
+      const { error: delErr } = await supabase
         .from('students')
         .delete()
         .eq('class_id', cls.id)
-        .not('id', 'in', `(${studentIds.join(',')})`);
+        .not('id', 'in', `(${quotedIds})`);
+      if (delErr) throw delErr;
 
       // Upsert current students
       const studentRows = cls.students.map((s, index) => {
@@ -165,6 +217,7 @@ export async function saveClass(cls) {
           phone: s.phone || null,
           scores: enrichedScores,
           notes: s.notes || s.note || null,
+          updated_at: new Date().toISOString(),
         };
       });
       const { error: stuErr } = await supabase
@@ -172,14 +225,15 @@ export async function saveClass(cls) {
         .upsert(studentRows, { onConflict: 'id' });
       if (stuErr) throw stuErr;
     } else {
-      // Remove all students if empty
-      await supabase.from('students').delete().eq('class_id', cls.id);
+      const { error: clearErr } = await supabase.from('students').delete().eq('class_id', cls.id);
+      if (clearErr) throw clearErr;
     }
 
+    saveClassToLocal(cls);
+    notifyClassesUpdated();
     return { success: true };
   } catch (err) {
     console.error('[classService] saveClass error:', err);
-    saveClassToLocal(cls);
     return { success: false, error: err.message };
   }
 }
@@ -188,18 +242,24 @@ export async function saveClass(cls) {
  * Save multiple classes at once (batch upsert).
  */
 export async function saveAllClasses(classes) {
+  const safeList = Array.isArray(classes) ? classes : [];
   if (!isSupabaseReady()) {
-    localStorage.setItem(LOCAL_KEY, JSON.stringify(classes));
+    saveClassesToLocalList(safeList);
+    notifyClassesUpdated();
     return { success: true };
   }
 
   try {
-    await Promise.all(classes.map(cls => saveClass(cls)));
-    localStorage.setItem(LOCAL_KEY, JSON.stringify(classes));
+    const results = await Promise.all(safeList.map(cls => saveClass(cls)));
+    const failed = results.find(r => r && r.success === false);
+    if (failed) {
+      throw new Error(failed.error || 'Không thể đồng bộ toàn bộ lớp học lên máy chủ');
+    }
+    saveClassesToLocalList(safeList);
+    notifyClassesUpdated();
     return { success: true };
   } catch (err) {
     console.error('[classService] saveAllClasses error:', err);
-    localStorage.setItem(LOCAL_KEY, JSON.stringify(classes));
     return { success: false, error: err.message };
   }
 }
@@ -209,12 +269,16 @@ export async function saveAllClasses(classes) {
  */
 export async function deleteClass(classId) {
   if (!isSupabaseReady()) {
-    return deleteClassFromLocal(classId);
+    deleteClassFromLocal(classId);
+    notifyClassesUpdated();
+    return { success: true };
   }
 
   try {
     const { error } = await supabase.from('classes').delete().eq('id', classId);
     if (error) throw error;
+    deleteClassFromLocal(classId);
+    notifyClassesUpdated();
     return { success: true };
   } catch (err) {
     console.error('[classService] deleteClass error:', err);

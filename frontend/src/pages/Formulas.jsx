@@ -1,9 +1,18 @@
 import React, { useState, useEffect, useRef } from 'react';
+import { createPortal } from 'react-dom';
+import { useDebouncedValue } from '../hooks/useDebouncedValue';
 import { Plus, X, Edit, Trash2, Upload, FileText, ChevronRight, Save, Sigma, Search, SquareSigma, BookOpen, Download, PanelLeftClose, PanelLeftOpen } from 'lucide-react';
 import { useRole } from '../context/RoleContext';
-import { getFormulas, getLocalFormulas, getFormulaCachedSvgs, addFormula, updateFormula, deleteFormula, updateFormulaOrders } from '../services/formulaService';
+import { getFormulas, getLocalFormulas, getFormulaCachedSvgs, addFormula, updateFormula, deleteFormula, updateFormulaOrders, subscribeToFormulas } from '../services/formulaService';
 import MathView from '../components/MathView';
-import { extractTikzBlocks, buildFormulaCachedSvgs } from '../utils/tikzCacheUtils';
+import LatexCodeEditor from '../components/LatexCodeEditor';
+import {
+  extractTikzBlocks,
+  buildFormulaCachedSvgs,
+  checkBackendHealth,
+  warmUpCompilerBackend,
+} from '../utils/tikzCacheUtils';
+import { stripLatexPlaceholders } from '../utils/latexQuestionParser';
 import './Formulas.css';
 
 const Formulas = () => {
@@ -35,8 +44,13 @@ const Formulas = () => {
   }, []);
   
   const [isModalOpen, setIsModalOpen] = useState(false);
+
+  useEffect(() => {
+    if (isModalOpen) warmUpCompilerBackend();
+  }, [isModalOpen]);
   const [editId, setEditId] = useState(null);
   const [formData, setFormData] = useState({ title: '', content: '', order_index: 0, class_level: '', cached_svgs: {} });
+  const debouncedFormulaContent = useDebouncedValue(formData.content, 260);
   const [isSaving, setIsSaving] = useState(false);
   const [isSyncingTikz, setIsSyncingTikz] = useState(false);
   const [syncProgress, setSyncProgress] = useState({ done: 0, total: 0 });
@@ -118,7 +132,7 @@ const Formulas = () => {
     const rawText = textArea.value || '';
     
     // Strip internal placeholders added by normalizeLatexString
-    let cleanQuery = query.replace(/__(BEGIN|END|MID)_[A-Z_]+__/g, ' ').trim().normalize('NFC');
+    let cleanQuery = stripLatexPlaceholders(query).normalize('NFC');
     if (!cleanQuery) return;
 
     const normalizedText = rawText.normalize('NFC');
@@ -271,6 +285,17 @@ const Formulas = () => {
 
   useEffect(() => {
     fetchFormulas();
+    const unsub = subscribeToFormulas(() => fetchFormulas());
+    const handleVisible = () => {
+      if (document.visibilityState === 'visible') fetchFormulas();
+    };
+    window.addEventListener('focus', handleVisible);
+    document.addEventListener('visibilitychange', handleVisible);
+    return () => {
+      unsub();
+      window.removeEventListener('focus', handleVisible);
+      document.removeEventListener('visibilitychange', handleVisible);
+    };
   }, []);
 
   // Nạp ảnh TikZ SVGs theo yêu cầu (on-demand) cho mục đang xem để tối ưu tốc độ tối đa
@@ -401,18 +426,10 @@ const Formulas = () => {
 
   const handleSyncAllTikz = async () => {
     if (!isTeacher) return;
-    const apiUrl = import.meta.env.VITE_API_URL || 'http://localhost:3001';
 
-    // Kiểm tra xem backend có đang phản hồi không
-    try {
-      const pingRes = await fetch(`${apiUrl}/api/compile-tikz`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ tikzCode: '\\begin{tikzpicture}\\end{tikzpicture}' })
-      });
-      if (!pingRes.ok) throw new Error();
-    } catch {
-      alert("Máy chủ biên dịch LaTeX (backend) chưa được bật hoặc không phản hồi trên cổng 3001.\n\nThầy hãy mở terminal và chạy lệnh:\ncd backend && npm start\n(hoặc 'npm run dev:backend') rồi bấm lại nút này nhé!");
+    const isLive = await checkBackendHealth();
+    if (!isLive) {
+      alert("Máy chủ biên dịch LaTeX (backend) chưa được bật hoặc chưa phản hồi.\n\nThầy hãy chạy backend local ('cd backend && npm start') hoặc đợi Render thức dậy rồi bấm lại nhé!");
       return;
     }
 
@@ -452,7 +469,7 @@ const Formulas = () => {
   const processFile = (file) => {
     const reader = new FileReader();
     reader.onload = (event) => {
-      const content = event.target.result;
+      const content = String(event.target.result || '').normalize('NFC');
       setFormData(prev => ({ ...prev, content }));
     };
     reader.readAsText(file);
@@ -711,7 +728,7 @@ const Formulas = () => {
 
         <div className="formulas-main glass">
           {activeFormula ? (
-            <div className="formula-content-container">
+            <div key={activeFormula.id} className="formula-content-container subtab-panel-smooth">
               <div className="formula-main-header">
                 <button
                   type="button"
@@ -755,16 +772,16 @@ const Formulas = () => {
         </div>
       </div>
 
-      {isTeacher && isModalOpen && (
-        <div className="modal-overlay">
-          <div className="modal-content formulas-modal" style={{ maxWidth: '1700px', width: '98vw', height: '96vh' }}>
+      {isTeacher && isModalOpen && createPortal(
+        <div className="modal-overlay latex-fullscreen-overlay">
+          <div className="modal-content formulas-modal latex-fullscreen-modal">
             <div className="modal-header">
               <h3>{editId ? 'Sửa mục công thức' : 'Thêm mục công thức'}</h3>
               <button className="icon-btn" onClick={() => setIsModalOpen(false)}>
                 <X size={20} />
               </button>
             </div>
-            <form onSubmit={handleSave} className="modal-form flex-col h-full" style={{ display: 'flex', flexDirection: 'column', flex: 1, minHeight: 0, padding: '1rem' }}>
+            <form onSubmit={handleSave} className="modal-form flex-col h-full" style={{ display: 'flex', flexDirection: 'column', flex: 1, minHeight: 0, padding: '0.75rem 1.15rem' }}>
               <div className="form-row" style={{ display: 'flex', gap: '1rem', flexShrink: 0 }}>
                 <div className="form-group" style={{ width: '200px' }}>
                   <label>Khối lớp <span className="required">*</span></label>
@@ -838,14 +855,16 @@ const Formulas = () => {
                 onDrop={handleDrop}
                 style={{ flex: 1, display: 'flex', gap: '1rem', minHeight: 0, overflow: 'hidden' }}
               >
-                <div className="editor-pane" style={{ flex: 1, position: 'relative', display: 'flex', flexDirection: 'column', border: '1px solid var(--border-color)', borderRadius: '8px' }}>
-                  <textarea 
+                <div className="editor-pane" style={{ flex: 1, position: 'relative', display: 'flex', flexDirection: 'column', minHeight: 0 }}>
+                  <LatexCodeEditor
                     ref={texTextareaRef}
-                    className="input textarea latex-editor w-full" 
                     value={formData.content}
-                    onChange={(e) => setFormData({...formData, content: e.target.value})}
+                    onChange={(e) => {
+                      const val = e.target.value.normalize('NFC');
+                      setFormData((prev) => ({ ...prev, content: val }));
+                    }}
                     placeholder="Nhập mã LaTeX của bạn vào đây..."
-                    style={{ flex: 1, resize: 'none', margin: 0, padding: '1rem', border: 'none', fontFamily: 'monospace' }}
+                    style={{ flex: 1, height: '100%' }}
                   />
                   {isDragging && (
                     <div className="drag-overlay" style={{ position: 'absolute', inset: 0, background: 'rgba(var(--bg-color-rgb, 255, 255, 255), 0.9)', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', zIndex: 10, pointerEvents: 'none', borderRadius: '8px', backdropFilter: 'blur(2px)' }}>
@@ -857,16 +876,16 @@ const Formulas = () => {
 
                 <div className="preview-pane" 
                      onMouseUp={handlePreviewDoubleClick}
-                     style={{ flex: 1, overflowY: 'auto', border: '1px solid var(--border-color)', borderRadius: '8px', padding: '1rem', backgroundColor: 'var(--card-bg)' }}>
-                  {formData.content ? (
-                    <MathView text={formData.content} cachedSvgs={formData.cached_svgs} />
+                     style={{ flex: 1, overflowY: 'auto', border: '1px solid var(--border-color)', borderRadius: '8px', padding: '1rem', backgroundColor: 'var(--card-bg)', fontSize: '1.08rem', lineHeight: 1.65 }}>
+                  {debouncedFormulaContent ? (
+                    <MathView text={debouncedFormulaContent} cachedSvgs={formData.cached_svgs} />
                   ) : (
                     <div className="empty-content" style={{ color: 'var(--text-muted)', textAlign: 'center', marginTop: '2rem' }}>Chưa có nội dung xem trước.</div>
                   )}
                 </div>
               </div>
 
-              <div className="modal-actions" style={{ flexShrink: 0, marginTop: '1rem' }}>
+              <div className="modal-actions" style={{ flexShrink: 0, marginTop: '0.6rem' }}>
                 <button type="button" className="btn btn-secondary" onClick={() => setIsModalOpen(false)} disabled={isSaving}>Hủy</button>
                 <button type="submit" className="btn btn-primary" disabled={isSaving}>
                   <Save size={16} /> {isSaving ? 'Đang lưu & nén hình...' : 'Lưu lại'}
@@ -874,7 +893,8 @@ const Formulas = () => {
               </div>
             </form>
           </div>
-        </div>
+        </div>,
+        document.body
       )}
     </div>
   );

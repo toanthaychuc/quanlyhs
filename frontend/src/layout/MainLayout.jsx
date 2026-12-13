@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import { useOutlet, NavLink, useLocation, useNavigate } from 'react-router-dom';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion, AnimatePresence, LayoutGroup } from 'framer-motion';
 import confetti from 'canvas-confetti';
 import { 
   LayoutDashboard, 
@@ -16,7 +17,10 @@ import {
   Menu,
   ChevronLeft,
   ChevronRight,
-  SquareSigma
+  SquareSigma,
+  Search,
+  ExternalLink,
+  UserCheck
 } from 'lucide-react';
 import { 
   LayoutDashboard as I_LayoutDashboard, LayoutGrid as I_LayoutGrid,
@@ -42,10 +46,18 @@ import MobileReviewModal from '../components/MobileReviewModal';
 import NotificationBell from '../components/NotificationBell';
 import { ThemeToggleIcon } from '../components/ThemeToggleIcon';
 import AnimatedIcon from '../components/AnimatedIcon';
-import { getClasses } from '../services/classService';
+import { getClasses, getDisplayStudentCode } from '../services/classService';
 import { getGamification } from '../services/examService';
 import { getSetting } from '../services/settingService';
 import { calculateRank } from '../utils/rankUtils';
+import {
+  FRAME_OPTIONS,
+  getAllAppearances,
+  getCachedAppearances,
+  getProfileAppearance,
+  syncProfileAppearance,
+  subscribeToAppearances,
+} from '../utils/avatarUtils';
 import './MainLayout.css';
 
 export const DEFAULT_GUEST_ALLOWED_PATHS = ['/exams', '/documents', '/forum', '/math-eng'];
@@ -74,17 +86,30 @@ const NavItemRenderer = ({ item, onClick, isLocked }) => {
       onMouseLeave={() => setIsHovered(false)}
       title={isLocked ? `${item.label} (Đã bị ẩn mờ/khóa ở chế độ Khách)` : item.label}
     >
-      <AnimatedIcon 
-        defaultIcon={item.iconDefault} 
-        hoverIcon={item.iconHover} 
-        size={20} 
-        isHoveredExternal={isHovered} 
-      />
-      <span>{item.label}</span>
-      {isLocked && (
-        <span className="guest-lock-indicator" title="Mục này đã bị khóa ở chế độ khách">
-          <Lock size={12} />
-        </span>
+      {({ isActive }) => (
+        <>
+          {isActive && !isLocked && (
+            <motion.div
+              layoutId="sidebar-active-bg"
+              className="nav-active-pill"
+              transition={{ type: 'spring', stiffness: 460, damping: 35, mass: 0.75 }}
+            />
+          )}
+          <span className="nav-item-icon-wrap">
+            <AnimatedIcon 
+              defaultIcon={item.iconDefault} 
+              hoverIcon={item.iconHover} 
+              size={20} 
+              isHoveredExternal={isHovered} 
+            />
+          </span>
+          <span className="nav-item-label">{item.label}</span>
+          {isLocked && (
+            <span className="guest-lock-indicator" title="Mục này đã bị khóa ở chế độ khách">
+              <Lock size={12} />
+            </span>
+          )}
+        </>
       )}
     </NavLink>
   );
@@ -117,7 +142,8 @@ const MainLayout = () => {
     setHasEnteredApp,
     loginWithEmail, 
     logout,
-    currentStudentId
+    currentStudentId,
+    isStudentPreviewTab
   } = useRole();
 
   // Quản lý quyền truy cập cho chế độ Khách (đọc cấu hình giáo viên hoặc mặc định)
@@ -221,6 +247,10 @@ const MainLayout = () => {
 
   const isIframe = window.self !== window.top;
   const [isMobileReviewOpen, setIsMobileReviewOpen] = useState(false);
+  const [showStudentViewPicker, setShowStudentViewPicker] = useState(false);
+  const [pickerClassId, setPickerClassId] = useState('');
+  const [pickerSearch, setPickerSearch] = useState('');
+  const [pickerAppearances, setPickerAppearances] = useState(() => getCachedAppearances());
   const [emailInput, setEmailInput] = useState('');
   const [loginError, setLoginError] = useState('');
   const [levelUpData, setLevelUpData] = useState(null);
@@ -318,6 +348,31 @@ const MainLayout = () => {
   // Đảm bảo classesData luôn là mảng an toàn
   const safeClassesData = Array.isArray(classesData) ? classesData : [];
 
+  const handleOpenStudentViewPicker = () => {
+    const firstId = safeClassesData[0]?.id || '';
+    setPickerClassId(prev => (safeClassesData.some(c => c.id === prev) ? prev : firstId));
+    setPickerSearch('');
+    setPickerAppearances(getCachedAppearances());
+    setShowStudentViewPicker(true);
+    // Làm mới danh sách lớp & avatar từng học sinh mới nhất từ Cloud
+    getClasses(true).then(freshData => {
+      if (Array.isArray(freshData) && freshData.length > 0) {
+        setClassesData(freshData);
+        setPickerClassId(prev => (freshData.some(c => c.id === prev) ? prev : freshData[0].id));
+      }
+    }).catch(err => console.error('Refresh classes for student picker error:', err));
+    getAllAppearances(true).then(freshMap => {
+      if (freshMap && typeof freshMap === 'object') setPickerAppearances(freshMap);
+    }).catch(() => {});
+  };
+
+  const handleLaunchStudentTab = (student) => {
+    if (!student?.id) return;
+    const targetUrl = `${window.location.origin}${window.location.pathname}?studentView=${encodeURIComponent(student.id)}#/`;
+    window.open(targetUrl, '_blank', 'noopener');
+    setShowStudentViewPicker(false);
+  };
+
   // Tìm học sinh hiện tại
   let currentStudent = null;
   for (const cls of safeClassesData) {
@@ -328,24 +383,51 @@ const MainLayout = () => {
     }
   }
 
-  // Avatar Sync State
-  const getDefaultAvatar = () => {
-    return isTeacher 
-      ? "https://ui-avatars.com/api/?name=Cong+Chuc&background=4f46e5&color=fff" 
-      : `https://ui-avatars.com/api/?name=${encodeURIComponent(currentStudent?.name || 'Hoc Sinh')}&background=10b981&color=fff`;
-  };
-
-  const [userAvatar, setUserAvatar] = useState(() => {
-    return localStorage.getItem('edumanager_avatar') || getDefaultAvatar();
-  });
+  // Avatar Sync State (đồng bộ hoàn toàn với Dashboard)
+  const resolvedStudentId = currentStudent?.id || currentStudentId;
+  const [userAvatar, setUserAvatar] = useState(() =>
+    getProfileAppearance({ isTeacher, studentId: resolvedStudentId }).avatar
+  );
+  const [userFrame, setUserFrame] = useState(() =>
+    getProfileAppearance({ isTeacher, studentId: resolvedStudentId }).frame
+  );
 
   useEffect(() => {
-    const handleAvatarUpdate = () => {
-      setUserAvatar(localStorage.getItem('edumanager_avatar') || getDefaultAvatar());
+    const syncAppearance = () => {
+      const appearance = getProfileAppearance({ isTeacher, studentId: resolvedStudentId });
+      setUserAvatar(appearance.avatar);
+      setUserFrame(appearance.frame);
     };
-    window.addEventListener('avatar_updated', handleAvatarUpdate);
-    return () => window.removeEventListener('avatar_updated', handleAvatarUpdate);
-  }, [isTeacher, currentStudent]);
+
+    const syncFromCloud = () => {
+      syncProfileAppearance({ isTeacher, studentId: resolvedStudentId }).then((appearance) => {
+        if (appearance) {
+          setUserAvatar(appearance.avatar);
+          setUserFrame(appearance.frame);
+        }
+      });
+    };
+
+    syncAppearance();
+    syncFromCloud();
+
+    const unsubAppearances = subscribeToAppearances(syncFromCloud);
+    const handleFocus = () => {
+      if (document.visibilityState === 'visible') syncFromCloud();
+    };
+
+    window.addEventListener('avatar_updated', syncAppearance);
+    window.addEventListener('storage', syncAppearance);
+    window.addEventListener('focus', handleFocus);
+    document.addEventListener('visibilitychange', handleFocus);
+    return () => {
+      unsubAppearances();
+      window.removeEventListener('avatar_updated', syncAppearance);
+      window.removeEventListener('storage', syncAppearance);
+      window.removeEventListener('focus', handleFocus);
+      document.removeEventListener('visibilitychange', handleFocus);
+    };
+  }, [isTeacher, resolvedStudentId]);
 
   const navItems = [
     { path: '/', iconDefault: I_LayoutDashboard, iconHover: I_LayoutGrid, label: 'Dashboard' },
@@ -376,12 +458,11 @@ const MainLayout = () => {
         className="app-morph-wrapper"
         initial={false}
         animate={{
-          scale: hasEnteredApp ? 1 : 0.95,
-          opacity: hasEnteredApp ? 1 : 0,
-          filter: hasEnteredApp ? 'blur(0px)' : 'blur(10px)'
+          scale: hasEnteredApp ? 1 : 0.97,
+          opacity: hasEnteredApp ? 1 : 0
         }}
-        transition={{ duration: 0.5, ease: [0.4, 0, 0.2, 1] }}
-        style={{ width: '100%', height: '100%', display: 'flex' }}
+        transition={{ duration: 0.38, ease: [0.22, 1, 0.36, 1] }}
+        style={{ width: '100%', height: '100%', display: 'flex', willChange: hasEnteredApp ? 'auto' : 'transform, opacity' }}
       >
       {/* Overlay cho Mobile Menu */}
       {isMobileMenuOpen && (
@@ -421,18 +502,20 @@ const MainLayout = () => {
         </div>
 
         <nav className="sidebar-nav">
-          {navItems.map((item) => {
-            const allowed = Array.isArray(guestAllowedPaths) ? guestAllowedPaths : DEFAULT_GUEST_ALLOWED_PATHS;
-            const isLocked = isActualGuest && !allowed.includes(item.path);
-            return (
-              <NavItemRenderer 
-                key={item.path} 
-                item={item} 
-                isLocked={isLocked}
-                onClick={handleNavClick} 
-              />
-            );
-          })}
+          <LayoutGroup id="sidebar-nav-group">
+            {navItems.map((item) => {
+              const allowed = Array.isArray(guestAllowedPaths) ? guestAllowedPaths : DEFAULT_GUEST_ALLOWED_PATHS;
+              const isLocked = isActualGuest && !allowed.includes(item.path);
+              return (
+                <NavItemRenderer 
+                  key={item.path} 
+                  item={item} 
+                  isLocked={isLocked}
+                  onClick={handleNavClick} 
+                />
+              );
+            })}
+          </LayoutGroup>
         </nav>
 
         <div className="sidebar-footer">
@@ -449,7 +532,13 @@ const MainLayout = () => {
                   src={userAvatar}
                   alt="Profile" 
                   className="avatar" 
-                  style={{ width: '40px', height: '40px' }}
+                  style={{
+                    width: '40px',
+                    height: '40px',
+                    objectFit: 'cover',
+                    backgroundColor: 'white',
+                    ...(FRAME_OPTIONS.find(f => f.id === userFrame)?.style || {}),
+                  }}
                 />
               </div>
 
@@ -577,6 +666,23 @@ const MainLayout = () => {
                       </span>
                     </div>
                   </div>
+                  {isStudentPreviewTab && (
+                    <span
+                      style={{
+                        marginLeft: '10px',
+                        padding: '3px 10px',
+                        borderRadius: '9999px',
+                        fontSize: '0.75rem',
+                        fontWeight: 700,
+                        backgroundColor: 'rgba(16, 185, 129, 0.14)',
+                        color: '#059669',
+                        border: '1px solid rgba(16, 185, 129, 0.35)',
+                        whiteSpace: 'nowrap'
+                      }}
+                    >
+                      👁️ Đang kiểm tra tài khoản HS: {currentStudent?.name || currentStudentId}
+                    </span>
+                  )}
                 </div>
               )}
             </div>
@@ -584,7 +690,7 @@ const MainLayout = () => {
 
           <div className="header-right">
             <div className="header-tools" style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginRight: '0.5rem' }}>
-              {/* Nút Chuyển Chế độ Học sinh (Chỉ dành cho Giáo viên khi muốn kiểm tra giao diện học sinh) */}
+              {/* Nút Chuyển Chế độ Học sinh (Mở danh sách lớp & chọn học sinh để đăng nhập xem thử trên tab mới) */}
               {isTeacherAccount && (
                 <button 
                   className="btn btn-outline flex items-center justify-center group"
@@ -598,8 +704,8 @@ const MainLayout = () => {
                     boxShadow: isStudent ? '0 0 10px rgba(16, 185, 129, 0.25)' : 'none',
                     transition: 'all 0.2s ease'
                   }}
-                  onClick={() => setRole(isStudent ? 'teacher' : 'student')}
-                  title={isStudent ? "Đang ở Chế độ Học sinh (Bấm để quay lại Chế độ Giáo viên)" : "Chế độ học sinh (Xem giao diện học sinh khi điều chỉnh)"}
+                  onClick={() => (isStudent ? setRole('teacher') : handleOpenStudentViewPicker())}
+                  title={isStudent ? "Đang ở Chế độ Học sinh (Bấm để quay lại Chế độ Giáo viên)" : "Chế độ học sinh (Chọn lớp & học sinh để mở tab đăng nhập kiểm tra)"}
                 >
                   <AnimatedIcon defaultIcon={I_GraduationCap} hoverIcon={I_UserCheck} size={20} />
                   {isStudent && (
@@ -694,18 +800,15 @@ const MainLayout = () => {
         </header>
         
         <div className="page-container">
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={location.pathname}
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -10 }}
-              transition={{ duration: 0.15, ease: 'easeInOut' }}
-              style={{ width: '100%', height: '100%', display: 'flex', flexDirection: 'column' }}
-            >
-              {currentOutlet}
-            </motion.div>
-          </AnimatePresence>
+          <motion.div
+            key={location.pathname}
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+            style={{ width: '100%', height: '100%', display: 'flex', flexDirection: 'column', willChange: 'transform, opacity' }}
+          >
+            {currentOutlet}
+          </motion.div>
         </div>
       </main>
 
@@ -856,6 +959,214 @@ const MainLayout = () => {
         isOpen={isMobileReviewOpen} 
         onClose={() => setIsMobileReviewOpen(false)} 
       />
+
+      {/* Modal Chọn Lớp & Học Sinh Để Mở Tab Đăng Nhập Trực Tiếp */}
+      {isTeacherAccount && showStudentViewPicker && createPortal(
+        <div
+          className="modal-overlay"
+          style={{ zIndex: 3500 }}
+          onClick={() => setShowStudentViewPicker(false)}
+        >
+          <div
+            className="modal-content"
+            style={{
+              maxWidth: '720px',
+              width: '94vw',
+              maxHeight: '86vh',
+              display: 'flex',
+              flexDirection: 'column',
+              overflow: 'hidden',
+              background: 'var(--surface-color)'
+            }}
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="modal-header">
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem' }}>
+                <div
+                  style={{
+                    width: '36px',
+                    height: '36px',
+                    borderRadius: '50%',
+                    backgroundColor: 'rgba(99, 102, 241, 0.12)',
+                    color: 'var(--primary-color)',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center'
+                  }}
+                >
+                  <UserCheck size={19} />
+                </div>
+                <div>
+                  <h3 style={{ margin: 0, fontSize: '1.08rem' }}>Kiểm Tra Giao Diện Học Sinh</h3>
+                  <span style={{ fontSize: '0.78rem', color: 'var(--text-secondary)' }}>
+                    Chọn lớp và học sinh để mở tab mới đăng nhập trực tiếp vào tài khoản đó
+                  </span>
+                </div>
+              </div>
+              <button className="btn-icon" onClick={() => setShowStudentViewPicker(false)}>
+                <X size={18} />
+              </button>
+            </div>
+
+            {(() => {
+              const selectedClass = safeClassesData.find(c => c.id === pickerClassId) || safeClassesData[0] || null;
+              const normalizeText = (v) => String(v || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').toLowerCase();
+              const queryNorm = normalizeText(pickerSearch.trim());
+              const classStudents = selectedClass?.students || [];
+              const filteredStudents = queryNorm
+                ? classStudents.filter(s => {
+                    const displayCode = getDisplayStudentCode(s, selectedClass?.id);
+                    return (
+                      normalizeText(s.name).includes(queryNorm) ||
+                      normalizeText(displayCode).includes(queryNorm) ||
+                      normalizeText(s.id).includes(queryNorm) ||
+                      normalizeText(s.phone).includes(queryNorm)
+                    );
+                  })
+                : classStudents;
+
+              return (
+                <div className="modal-body" style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem', padding: '1rem 1.25rem', maxHeight: 'none', flex: 1, minHeight: 0, overflow: 'hidden' }}>
+                  {/* Thanh chọn lớp */}
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: '0.4rem', flexShrink: 0 }}>
+                    <span style={{ fontSize: '0.78rem', fontWeight: 700, color: 'var(--text-secondary)', textTransform: 'uppercase' }}>
+                      Danh sách lớp ({safeClassesData.length})
+                    </span>
+                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.45rem' }}>
+                      {safeClassesData.map(cls => {
+                        const isSelected = selectedClass?.id === cls.id;
+                        return (
+                          <button
+                            key={cls.id}
+                            type="button"
+                            onClick={() => setPickerClassId(cls.id)}
+                            style={{
+                              padding: '0.4rem 0.85rem',
+                              borderRadius: '9999px',
+                              fontSize: '0.84rem',
+                              fontWeight: 600,
+                              cursor: 'pointer',
+                              border: `1.5px solid ${isSelected ? 'var(--primary-color)' : 'var(--border-color)'}`,
+                              backgroundColor: isSelected ? 'var(--primary-color)' : 'var(--bg-color)',
+                              color: isSelected ? '#ffffff' : 'var(--text-primary)',
+                              transition: 'all 0.15s ease'
+                            }}
+                          >
+                            {cls.name} ({cls.students?.length || 0})
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+
+                  {/* Thanh tìm học sinh */}
+                  <div style={{ position: 'relative', flexShrink: 0 }}>
+                    <Search size={16} style={{ position: 'absolute', left: '0.85rem', top: '50%', transform: 'translateY(-50%)', color: 'var(--text-secondary)' }} />
+                    <input
+                      type="text"
+                      className="input"
+                      style={{ paddingLeft: '2.4rem' }}
+                      placeholder={`Tìm học sinh trong lớp ${selectedClass?.name || ''} (theo tên, mã HS, SĐT)...`}
+                      value={pickerSearch}
+                      onChange={(e) => setPickerSearch(e.target.value)}
+                      autoFocus
+                    />
+                  </div>
+
+                  {/* Danh sách học sinh */}
+                  <div style={{ flex: 1, minHeight: 0, overflowY: 'auto', display: 'flex', flexDirection: 'column', gap: '0.45rem', paddingRight: '4px' }}>
+                    {filteredStudents.length === 0 ? (
+                      <div style={{ textAlign: 'center', padding: '2.5rem 1rem', color: 'var(--text-secondary)', fontSize: '0.9rem' }}>
+                        {safeClassesData.length === 0
+                          ? 'Chưa có lớp học nào trong hệ thống.'
+                          : 'Không tìm thấy học sinh phù hợp.'}
+                      </div>
+                    ) : (
+                      filteredStudents.map(stu => {
+                        const stuAvatar =
+                          pickerAppearances[stu.id]?.avatar ||
+                          getProfileAppearance({ isTeacher: false, studentId: stu.id }).avatar;
+                        const displayCode = getDisplayStudentCode(stu, selectedClass?.id);
+                        return (
+                          <button
+                            key={stu.id}
+                            type="button"
+                            onClick={() => handleLaunchStudentTab(stu)}
+                            style={{
+                              display: 'flex',
+                              alignItems: 'center',
+                              justifyContent: 'space-between',
+                              gap: '0.75rem',
+                              padding: '0.65rem 0.9rem',
+                              borderRadius: 'var(--radius-md)',
+                              border: '1px solid var(--border-color)',
+                              backgroundColor: 'var(--bg-color)',
+                              color: 'var(--text-primary)',
+                              cursor: 'pointer',
+                              textAlign: 'left',
+                              transition: 'all 0.15s ease'
+                            }}
+                            onMouseEnter={(e) => {
+                              e.currentTarget.style.borderColor = 'var(--primary-color)';
+                              e.currentTarget.style.backgroundColor = 'rgba(99, 102, 241, 0.06)';
+                            }}
+                            onMouseLeave={(e) => {
+                              e.currentTarget.style.borderColor = 'var(--border-color)';
+                              e.currentTarget.style.backgroundColor = 'var(--bg-color)';
+                            }}
+                          >
+                            <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', minWidth: 0 }}>
+                              <img
+                                src={stuAvatar}
+                                alt={stu.name}
+                                style={{
+                                  width: '36px',
+                                  height: '36px',
+                                  borderRadius: '50%',
+                                  objectFit: 'cover',
+                                  backgroundColor: '#ffffff',
+                                  border: '1px solid var(--border-color)',
+                                  flexShrink: 0
+                                }}
+                              />
+                              <div style={{ display: 'flex', flexDirection: 'column', minWidth: 0 }}>
+                                <span style={{ fontWeight: 700, fontSize: '0.92rem', color: 'var(--text-primary)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                                  {stu.name}
+                                </span>
+                                <span style={{ fontSize: '0.78rem', color: 'var(--text-secondary)' }}>
+                                  Mã HS: <strong>{displayCode}</strong>{stu.phone && stu.phone !== displayCode ? ` • SĐT: ${stu.phone}` : ''}
+                                </span>
+                              </div>
+                            </div>
+
+                            <span
+                              style={{
+                                display: 'inline-flex',
+                                alignItems: 'center',
+                                gap: '0.35rem',
+                                fontSize: '0.78rem',
+                                fontWeight: 600,
+                                color: 'var(--primary-color)',
+                                backgroundColor: 'rgba(99, 102, 241, 0.1)',
+                                padding: '0.3rem 0.7rem',
+                                borderRadius: '9999px',
+                                flexShrink: 0
+                              }}
+                            >
+                              Mở tab HS <ExternalLink size={13} />
+                            </span>
+                          </button>
+                        );
+                      })
+                    )}
+                  </div>
+                </div>
+              );
+            })()}
+          </div>
+        </div>,
+        document.body
+      )}
 
 
     </div>

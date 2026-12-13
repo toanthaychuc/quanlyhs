@@ -2,11 +2,11 @@ import React, { useState, useEffect, useRef } from 'react';
 import { BookOpen, MessageSquare, X, Trash2, CheckSquare, FileText, Target } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { useRole } from '../context/RoleContext';
-import { getClasses } from '../services/classService';
-import { getNotices } from '../services/noticeService';
-import { getExams, getStudentHistory } from '../services/examService';
-import { getAssignments } from '../services/assignmentService';
-import { getDocuments } from '../services/documentService';
+import { getClasses, subscribeToClasses } from '../services/classService';
+import { getNotices, subscribeToNotices } from '../services/noticeService';
+import { getExams, getStudentHistory, subscribeToExams } from '../services/examService';
+import { getAssignments, subscribeToAssignments } from '../services/assignmentService';
+import { getDocuments, subscribeToDocuments } from '../services/documentService';
 import './NotificationBell.css';
 
 import { Bell as I_Bell, BellRing as I_BellRing } from 'lucide';
@@ -118,7 +118,7 @@ const NotificationBell = () => {
   useEffect(() => {
     const fetchNotifications = async () => {
       try {
-        const classes = await getClasses() || [];
+        const classes = await getClasses(true) || [];
         let studentClassId = null;
         let studentClassName = null;
         let studentGrade = null;
@@ -138,7 +138,7 @@ const NotificationBell = () => {
         }
 
         const deletedIds = getDeletedNotifIds();
-        const notices = await getNotices() || [];
+        const notices = await getNotices(true) || [];
         const allNotices = Array.isArray(notices) ? notices : [];
 
         const SEVEN_DAYS = 7 * 24 * 60 * 60 * 1000;
@@ -153,8 +153,8 @@ const NotificationBell = () => {
             const target = notice.targetClass || 'ALL';
             if (target === 'ALL') {
               shouldAdd = true;
-            } else if (target.toLowerCase().startsWith('khoi ')) {
-              const targetGrade = target.split(' ')[1];
+            } else if (target.toLowerCase().startsWith('khoi ') || target.toLowerCase().startsWith('khối ')) {
+              const targetGrade = target.split(/\s+/)[1];
               if (targetGrade === studentGrade) shouldAdd = true;
             } else if (target === studentClassId || target === studentClassName) {
               shouldAdd = true;
@@ -162,15 +162,19 @@ const NotificationBell = () => {
           }
 
           if (shouldAdd) {
-            let noticeTime = Date.now();
-            if (notice.createdAt) noticeTime = new Date(notice.createdAt).getTime();
-            else if (notice.date) noticeTime = new Date(notice.date).getTime();
+            const createdTs = notice.createdAt ? new Date(notice.createdAt).getTime() : 0;
+            const updatedTs = notice.updatedAt ? new Date(notice.updatedAt).getTime() : 0;
+            const parsedDate = notice.date ? new Date(notice.date).getTime() : NaN;
+            const validCreated = Number.isFinite(createdTs) && createdTs > 0 ? createdTs : 0;
+            const validUpdated = Number.isFinite(updatedTs) && updatedTs > 0 ? updatedTs : 0;
+            const noticeTime = Math.max(validCreated, validUpdated) || (!Number.isNaN(parsedDate) ? parsedDate : Date.now());
+            const isUpdated = validUpdated > validCreated + 60000;
 
             if (nowMs - noticeTime <= SEVEN_DAYS) {
               notifs.push({
-                id: `notice_${notice.id}`,
+                id: `notice_${notice.id}_${isUpdated ? Math.floor(validUpdated / 60000) : 'new'}`,
                 type: 'notice',
-                title: `Bản tin: ${notice.title}`,
+                title: `${isUpdated ? 'Bản tin cập nhật' : 'Bản tin'}: ${notice.title}`,
                 desc: notice.content ? (notice.content.substring(0, 65) + '...') : 'Giáo viên vừa đăng thông báo mới.',
                 deadlineText: null,
                 createdAt: noticeTime,
@@ -183,10 +187,12 @@ const NotificationBell = () => {
 
         // 2. VỚI HỌC SINH: BÀI TẬP, ĐỀ THI, TÀI LIỆU
         if (isStudent && currentStudentId) {
-          const exams = await getExams() || [];
-          const assignments = await getAssignments() || [];
-          const documents = await getDocuments() || [];
-          const history = await getStudentHistory(currentStudentId) || {};
+          const [exams, assignments, documents, history] = await Promise.all([
+            getExams(true).then((d) => d || []),
+            getAssignments(true).then((d) => d || []),
+            getDocuments(true).then((d) => d || []),
+            getStudentHistory(currentStudentId).then((d) => d || {}),
+          ]);
           const submittedExamIds = new Set(Object.keys(history));
 
           // A. BÀI TẬP (ASSIGNMENTS) - PHÂN BIỆT RÕ RÀNG VỚI ĐỀ THI
@@ -250,22 +256,24 @@ const NotificationBell = () => {
               return;
             }
 
-            // Đề chưa công khai
-            if (exam.isPublished === false) return;
+            // Đề chưa công khai hoặc bị ẩn
+            if (exam.isPublished === false || exam.isHidden) return;
 
             // Đã làm đề này rồi
             if (submittedExamIds.has(exam.id)) return;
 
-            let examTime = Date.now();
-            if (exam.createdAt) examTime = new Date(exam.createdAt).getTime();
+            const createdTs = exam.createdAt ? new Date(exam.createdAt).getTime() : 0;
+            const updatedTs = exam.updatedAt ? new Date(exam.updatedAt).getTime() : 0;
+            const examTime = Math.max(createdTs, updatedTs) || Date.now();
+            const isUpdated = updatedTs > createdTs + 60000;
 
             const deadlineText = exam.deadline ? formatDeadline(exam.deadline) : null;
 
             if (nowMs - examTime <= SEVEN_DAYS) {
               notifs.push({
-                id: `exam_${exam.id}`,
+                id: `exam_${exam.id}_${isUpdated ? Math.floor(updatedTs / 60000) : 'new'}`,
                 type: 'exam',
-                title: `Đề thi mới: ${exam.title}`,
+                title: `${isUpdated ? 'Đề thi cập nhật' : 'Đề thi mới'}: ${exam.title}`,
                 desc: `Khối ${exam.grade ? exam.grade.replace('grade-', '').toUpperCase() : studentGrade || ''} • Thời gian làm bài: ${exam.duration || 45} phút.`,
                 deadlineText,
                 createdAt: examTime,
@@ -282,15 +290,17 @@ const NotificationBell = () => {
             if (cat === 'grade-11' && studentGrade !== '11') return;
             if (cat === 'grade-10' && studentGrade !== '10') return;
 
-            let docTime = Date.now();
-            if (doc.createdAt) docTime = new Date(doc.createdAt).getTime();
+            const createdTs = doc.createdAt ? new Date(doc.createdAt).getTime() : 0;
+            const updatedTs = doc.updatedAt ? new Date(doc.updatedAt).getTime() : 0;
+            const docTime = Math.max(createdTs, updatedTs) || Date.now();
+            const isUpdated = updatedTs > createdTs + 60000;
 
             if (nowMs - docTime <= SEVEN_DAYS) {
               notifs.push({
-                id: `doc_${doc.id}`,
+                id: isUpdated ? `doc_${doc.id}_${updatedTs}` : `doc_${doc.id}`,
                 type: 'document',
-                title: `Tài liệu mới: ${doc.title}`,
-                desc: doc.subject ? `Chuyên đề: ${doc.subject}` : 'Giáo viên vừa thêm tài liệu mới.',
+                title: isUpdated ? `Cập nhật tài liệu: ${doc.title}` : `Tài liệu mới: ${doc.title}`,
+                desc: doc.subject ? `Chuyên đề: ${doc.subject}` : (isUpdated ? 'Giáo viên vừa cập nhật tài liệu.' : 'Giáo viên vừa thêm tài liệu mới.'),
                 deadlineText: null,
                 createdAt: docTime,
                 link: '/documents',
@@ -345,7 +355,37 @@ const NotificationBell = () => {
 
     fetchNotifications();
     const interval = setInterval(fetchNotifications, 20000);
-    return () => clearInterval(interval);
+    const unsubDocs = subscribeToDocuments(() => fetchNotifications());
+    const unsubExams = subscribeToExams(() => fetchNotifications());
+    const unsubNotices = subscribeToNotices(() => fetchNotifications());
+    const unsubAssignments = subscribeToAssignments(() => fetchNotifications());
+    const unsubClasses = subscribeToClasses(() => fetchNotifications());
+    const handleSyncEvent = () => fetchNotifications();
+    const handleVisible = () => {
+      if (document.visibilityState === 'visible') fetchNotifications();
+    };
+    window.addEventListener('documents_updated', handleSyncEvent);
+    window.addEventListener('exams_updated', handleSyncEvent);
+    window.addEventListener('notices_updated', handleSyncEvent);
+    window.addEventListener('assignments_updated', handleSyncEvent);
+    window.addEventListener('classes_updated', handleSyncEvent);
+    window.addEventListener('focus', handleVisible);
+    document.addEventListener('visibilitychange', handleVisible);
+    return () => {
+      clearInterval(interval);
+      unsubDocs();
+      unsubExams();
+      unsubNotices();
+      unsubAssignments();
+      unsubClasses();
+      window.removeEventListener('documents_updated', handleSyncEvent);
+      window.removeEventListener('exams_updated', handleSyncEvent);
+      window.removeEventListener('notices_updated', handleSyncEvent);
+      window.removeEventListener('assignments_updated', handleSyncEvent);
+      window.removeEventListener('classes_updated', handleSyncEvent);
+      window.removeEventListener('focus', handleVisible);
+      document.removeEventListener('visibilitychange', handleVisible);
+    };
   }, [isStudent, isTeacher, currentStudentId, currentUserEmail]);
 
   const handleOpenDropdown = () => {

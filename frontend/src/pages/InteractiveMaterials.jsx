@@ -13,7 +13,6 @@ import RelativePositionsOxyz from '../components/interactive/RelativePositionsOx
 import ConicSections from '../components/interactive/ConicSections';
 import CrossSection3D from '../components/interactive/CrossSection3D';
 import SpaceGeometry3D from '../components/interactive/SpaceGeometry3D';
-import PerpendicularGeometry3D from '../components/interactive/PerpendicularGeometry3D';
 import SpaceAngles3D from '../components/interactive/SpaceAngles3D';
 import CrossSectionSolidVolume from '../components/interactive/CrossSectionSolidVolume';
 
@@ -27,8 +26,7 @@ const MATERIALS_DATA = {
   '11': [
     { id: 'trig-circle', title: 'Đường tròn lượng giác', chapter: 'Hàm số lượng giác' },
     { id: 'derivatives', title: 'Ý nghĩa hình học của đạo hàm', chapter: 'Đạo hàm' },
-    { id: 'space-geometry', title: 'Quan hệ song song', chapter: 'Hình học không gian' },
-    { id: 'perpendicular-geometry', title: 'Quan hệ vuông góc', chapter: 'Hình học không gian' },
+    { id: 'space-geometry', title: 'Hình học không gian', chapter: 'Quan hệ song song & vuông góc' },
     { id: 'space-angles', title: 'Góc trong không gian', chapter: 'Hình học không gian' },
     { id: 'cross-section', title: 'Thiết diện trong không gian', chapter: 'Quan hệ song song' }
   ],
@@ -356,7 +354,7 @@ const InteractiveMaterials = () => {
       case 'space-geometry':
         return <SpaceGeometry3D />;
       case 'perpendicular-geometry':
-        return <PerpendicularGeometry3D />;
+        return <SpaceGeometry3D defaultTab="perpendicular" />;
       case 'space-angles':
         return <SpaceAngles3D />;
       case 'cross-section':
@@ -485,7 +483,9 @@ const InteractiveMaterials = () => {
             </button>
           )}
 
-          {renderMaterial()}
+          <div key={`${activeGrade}-${activeMaterialId}`} className="tab-panel-smooth" style={{ flex: 1, minHeight: 0, display: 'flex', flexDirection: 'column' }}>
+            {renderMaterial()}
+          </div>
 
           {/* Universal Resizer Bar between Customization Area and Visualizer */}
           <div

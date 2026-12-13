@@ -1,0 +1,241 @@
+.ak-wrapper {
+  --ak-accent: var(--primary-color, #4f46e5);
+  --ak-accent-soft: rgba(79, 70, 229, 0.08);
+  --ak-border: rgba(79, 70, 229, 0.45);
+  --ak-num-color: #2563eb;
+  --ak-ans-color: #059669;
+  --ak-bg: var(--surface-color, #ffffff);
+  --ak-card-bg: #ffffff;
+  --ak-circle-bg: #eef2ff;
+  --ak-circle-border: rgba(79, 70, 229, 0.45);
+  --ak-circle-text: #4338ca;
+  --ak-true-text: #059669;
+  --ak-false-text: #e11d48;
+
+  container-type: inline-size;
+  margin-top: 1.5rem;
+  padding: 1.15rem 1.15rem;
+  border-radius: 12px;
+  border: 1px solid var(--border-color, #e2e8f0);
+  background: var(--ak-bg);
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+}
+
+[data-theme='dark'] .ak-wrapper {
+  --ak-accent: #818cf8;
+  --ak-accent-soft: rgba(129, 140, 248, 0.14);
+  --ak-border: rgba(129, 140, 248, 0.5);
+  --ak-num-color: #60a5fa;
+  --ak-ans-color: #34d399;
+  --ak-bg: var(--surface-color, #111827);
+  --ak-card-bg: #1e293b;
+  --ak-circle-bg: rgba(129, 140, 248, 0.2);
+  --ak-circle-border: rgba(129, 140, 248, 0.55);
+  --ak-circle-text: #c7d2fe;
+  --ak-true-text: #34d399;
+  --ak-false-text: #fb7185;
+
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+}
+
+.ak-title-row {
+  display: flex;
+  justify-content: center;
+}
+
+.ak-title-box {
+  display: inline-block;
+  padding: 0.42rem 1.35rem;
+  border: 1.5px solid var(--ak-border);
+  background: var(--ak-accent-soft);
+  border-radius: 4px;
+  font-size: 1.05rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: var(--ak-accent);
+  text-transform: uppercase;
+}
+
+/* Phần I: Trắc nghiệm 4 phương án — đúng 12 câu / hàng, dóng thẳng 2 bên */
+.ak-mc-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 0.35rem;
+  width: 100%;
+}
+
+.ak-mc-cell {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.2rem;
+  min-width: 0;
+  padding: 0.28rem 0.38rem;
+  border: 1px solid var(--ak-border);
+  background: var(--ak-card-bg);
+  border-radius: 4px;
+  font-family: 'Times New Roman', Georgia, serif;
+  font-size: clamp(0.78rem, 1.35cqi, 0.96rem);
+  line-height: 1.25;
+}
+
+.ak-mc-num {
+  color: var(--ak-num-color);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.ak-mc-ans {
+  color: var(--ak-ans-color);
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+/* Phần II: Đúng / Sai — đúng 2 câu / hàng (4 câu = 2 hàng), dóng thẳng 2 bên */
+.ak-tf-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.45rem 0.55rem;
+  width: 100%;
+}
+
+.ak-tf-cell {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  min-width: 0;
+  padding: 0.42rem 0.65rem;
+  border: 1px solid var(--ak-border);
+  background: var(--ak-card-bg);
+  border-radius: 4px;
+}
+
+.ak-q-label {
+  color: var(--ak-accent);
+  font-family: 'Times New Roman', Georgia, serif;
+  font-weight: 700;
+  font-size: clamp(0.84rem, 1.45cqi, 0.96rem);
+  white-space: nowrap;
+}
+
+.ak-tf-items {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-wrap: nowrap;
+}
+
+.ak-tf-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.22rem;
+}
+
+.ak-tf-circle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--ak-circle-bg);
+  border: 1.25px solid var(--ak-circle-border);
+  color: var(--ak-circle-text);
+  font-family: inherit;
+  font-size: 0.76rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.ak-tf-val {
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 800;
+  min-width: 14px;
+  text-align: center;
+}
+
+.ak-tf-val.is-true {
+  color: var(--ak-true-text);
+}
+
+.ak-tf-val.is-false {
+  color: var(--ak-false-text);
+}
+
+/* Phần III: Trả lời ngắn — đúng 6 câu / hàng, dóng thẳng 2 bên */
+.ak-sa-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 0.45rem;
+  width: 100%;
+}
+
+.ak-sa-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.32rem;
+  min-width: 0;
+  padding: 0.4rem 0.45rem 0.48rem;
+  border: 1px solid var(--ak-border);
+  background: var(--ak-card-bg);
+  border-radius: 4px;
+}
+
+.ak-sa-boxes {
+  display: grid;
+  width: 100%;
+  border: 1px solid var(--ak-border);
+}
+
+.ak-sa-box {
+  height: 25px;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Times New Roman', Georgia, serif;
+  font-size: clamp(0.8rem, 1.35cqi, 0.95rem);
+  font-weight: 700;
+  color: var(--ak-ans-color);
+  border-right: 1px solid var(--ak-border);
+}
+
+.ak-sa-box:last-child {
+  border-right: none;
+}
+
+@container (max-width: 500px) {
+  .ak-mc-grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+  .ak-tf-grid {
+    grid-template-columns: 1fr;
+  }
+  .ak-sa-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* Phần IV: Tự luận (nếu có) */
+.ak-essay-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.ak-essay-cell {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.35rem 0.65rem;
+  border: 1px solid var(--ak-border);
+  background: var(--ak-card-bg);
+  border-radius: 3px;
+  font-size: 0.88rem;
+  color: var(--text-secondary, #475569);
+}

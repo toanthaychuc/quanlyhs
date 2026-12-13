@@ -1,9 +1,17 @@
 import React from 'react';
 import katex from 'katex';
 import 'katex/dist/katex.min.css';
-import { normalizeLatexString } from '../utils/latexUtils';
+import { normalizeLatexString, extractBalancedGroupAt } from '../utils/latexUtils';
+import { renderLatexInlineNodes, KATEX_MACROS } from '../utils/latexRenderer';
 import { parseTikzToSvgData, getSmoothSvgPath } from '../utils/tikzParser';
-import { getTikzHash } from '../utils/tikzCacheUtils';
+import { getTikzHash, compileSingleTikzAsset, isLocalCompilerAvailable } from '../utils/tikzCacheUtils';
+import {
+  fetchTikzAssetFromCdn,
+  getInMemoryTikzAsset,
+  normalizeRenderAsset,
+  uploadTikzAssetToCdn,
+} from '../services/tikzAssetService';
+import { useRole } from '../context/RoleContext';
 
 // ErrorBoundary cục bộ cho TikZ: Tránh làm sập toàn bộ ứng dụng khi 1 hình TikZ bị lỗi
 class TikzErrorBoundary extends React.Component {
@@ -29,13 +37,16 @@ class TikzErrorBoundary extends React.Component {
   }
 }
 
-// Component hiển thị hình vẽ TikZ & Đồ thị hàm số chuẩn xác 100% bằng Vector SVG Canvas
+// Component hiển thị hình vẽ TikZ & Đồ thị hàm số chuẩn xác 100% bằng Vector SVG / PNG CDN siêu nhẹ
 const TikzDiagramViewer = ({ tikzCode, initialSvg = null }) => {
+  const { isTeacher } = useRole();
+  const tikzHash = React.useMemo(() => getTikzHash(tikzCode), [tikzCode]);
+  const normalizedInitial = React.useMemo(() => normalizeRenderAsset(initialSvg), [initialSvg]);
   const [svgData, setSvgData] = React.useState(null);
 
-  // Phân tích và nạp dữ liệu SVG hình vẽ tức thì
+  // Phân tích dữ liệu SVG Canvas fallback (chỉ dùng khi chưa có trên CDN và không có backend)
   React.useEffect(() => {
-    if (initialSvg) return; // Đã có SVG từ cache thì không cần parse fallback
+    if (normalizedInitial) return;
     if (tikzCode) {
       try {
         const data = parseTikzToSvgData(tikzCode);
@@ -44,7 +55,7 @@ const TikzDiagramViewer = ({ tikzCode, initialSvg = null }) => {
         console.warn("Parse TikZ error:", err);
       }
     }
-  }, [tikzCode, initialSvg]);
+  }, [tikzCode, normalizedInitial]);
 
   // Tính toán vẽ SVG Canvas fallback trực tiếp
   const renderFallbackSvg = () => {
@@ -170,7 +181,7 @@ const TikzDiagramViewer = ({ tikzCode, initialSvg = null }) => {
           let katexHtml = t;
           try {
             const mathExpr = t.startsWith('$') ? t.slice(1, -1) : t;
-            katexHtml = katex.renderToString(mathExpr, { throwOnError: false, displayMode: false });
+            katexHtml = katex.renderToString(mathExpr, { throwOnError: false, displayMode: false, macros: KATEX_MACROS });
           } catch {
             katexHtml = t;
           }
@@ -186,61 +197,48 @@ const TikzDiagramViewer = ({ tikzCode, initialSvg = null }) => {
   };
 
   const containerRef = React.useRef(null);
-  const [svgHtml, setSvgHtml] = React.useState(initialSvg || null);
-  const [loading, setLoading] = React.useState(!initialSvg);
+  const [renderAsset, setRenderAsset] = React.useState(() => normalizedInitial || getInMemoryTikzAsset(tikzHash));
+  const [loading, setLoading] = React.useState(() => Boolean(tikzCode && !normalizedInitial && !getInMemoryTikzAsset(tikzHash)));
   const [errorMsg, setErrorMsg] = React.useState('');
   const [useFallback, setUseFallback] = React.useState(false);
+  const [retryTick, setRetryTick] = React.useState(0);
   const [showLightbox, setShowLightbox] = React.useState(false);
   const [zoomScale, setZoomScale] = React.useState(1);
   const lightboxSvgRef = React.useRef(null);
 
-  // Hiển thị ngay lập tức initialSvg nếu có sẵn từ cache/database
-  React.useEffect(() => {
-    if (initialSvg) {
-      setSvgHtml(initialSvg);
-      setLoading(false);
-      setErrorMsg('');
-      setUseFallback(false);
-    } else {
-      setSvgHtml(null);
-    }
-  }, [initialSvg]);
-
-  // Reset zoom khi mở lightbox
-  React.useEffect(() => {
-    if (showLightbox) {
-      setZoomScale(1);
-    }
-  }, [showLightbox]);
-
-  // Sync SVG vào lightbox khi mở hoặc thay đổi zoom
+  // Sync SVG/PNG vào lightbox khi mở hoặc thay đổi zoom
   React.useEffect(() => {
     if (showLightbox && lightboxSvgRef.current) {
       if (useFallback) {
-        // Nếu dùng fallback thì renderFallbackSvg() trả về React node, containerRef sẽ rỗng innerHTML.
         const displayedSvg = containerRef.current?.querySelector('svg');
         if (displayedSvg) {
           lightboxSvgRef.current.innerHTML = displayedSvg.outerHTML;
         }
-      } else if (svgHtml) {
-        lightboxSvgRef.current.innerHTML = svgHtml;
+      } else if (renderAsset?.format === 'png') {
+        lightboxSvgRef.current.innerHTML = '';
+        const img = document.createElement('img');
+        img.src = renderAsset.value;
+        img.alt = 'Hình TikZ phóng to';
+        lightboxSvgRef.current.appendChild(img);
+      } else if (renderAsset?.format === 'svg') {
+        lightboxSvgRef.current.innerHTML = renderAsset.value;
       } else if (containerRef.current) {
         lightboxSvgRef.current.innerHTML = containerRef.current.innerHTML;
       }
 
-      const svg = lightboxSvgRef.current.querySelector('svg');
-      if (svg) {
-        svg.style.width = 'auto';
-        svg.style.height = 'auto';
-        svg.style.minWidth = '650px';
-        svg.style.maxWidth = '100%';
-        svg.style.transition = 'transform 0.15s ease-out';
-        svg.style.transform = `scale(${zoomScale})`;
-        svg.style.transformOrigin = 'top center';
-        svg.style.display = 'block';
+      const mediaEl = lightboxSvgRef.current.querySelector('svg, img');
+      if (mediaEl) {
+        mediaEl.style.width = 'auto';
+        mediaEl.style.height = 'auto';
+        mediaEl.style.minWidth = mediaEl.tagName === 'IMG' ? '480px' : '650px';
+        mediaEl.style.maxWidth = '100%';
+        mediaEl.style.transition = 'transform 0.15s ease-out';
+        mediaEl.style.transform = `scale(${zoomScale})`;
+        mediaEl.style.transformOrigin = 'top center';
+        mediaEl.style.display = 'block';
       }
     }
-  }, [showLightbox, zoomScale, useFallback, svgHtml]);
+  }, [showLightbox, zoomScale, useFallback, renderAsset]);
 
   // Đóng bằng phím Escape, phím +/- để zoom
   React.useEffect(() => {
@@ -255,73 +253,102 @@ const TikzDiagramViewer = ({ tikzCode, initialSvg = null }) => {
     return () => window.removeEventListener('keydown', handleKey);
   }, [showLightbox]);
 
-  // Fetch compiled SVG from local API on mount or when tikzCode changes
+  // Nạp theo tầng ưu tiên: initialSvg (cũ) -> Browser Cache API & Supabase CDN -> Chỉ biên dịch backend ở phía Giáo viên
   React.useEffect(() => {
-    if (initialSvg) {
-      // Đã có SVG từ cache/database -> không cần gọi backend biên dịch
+    if (normalizedInitial) {
+      setRenderAsset(normalizedInitial);
+      setLoading(false);
+      setErrorMsg('');
+      setUseFallback(false);
       return;
     }
-    if (tikzCode) {
-      const controller = new AbortController();
-      const signal = controller.signal;
 
-      const compileTikz = async () => {
-        setLoading(true);
-        setErrorMsg('');
-        setUseFallback(false);
+    if (!tikzCode) return;
+
+    const memHit = getInMemoryTikzAsset(tikzHash);
+    if (memHit) {
+      setRenderAsset(memHit);
+      setLoading(false);
+      setErrorMsg('');
+      setUseFallback(false);
+      return;
+    }
+
+    let cancelled = false;
+    let debounceTimer = null;
+
+    const loadAsset = async () => {
+      setLoading(true);
+      setErrorMsg('');
+      setUseFallback(false);
+
+      // 1. Thử tải từ Browser Cache API hoặc Supabase Storage CDN (~30-80ms, không đánh thức Render)
+      const cdnHit = await fetchTikzAssetFromCdn(tikzHash);
+      if (cancelled) return;
+      if (cdnHit) {
+        setRenderAsset(cdnHit);
+        setLoading(false);
+        return;
+      }
+
+      // 2. Học sinh: không bao giờ đánh thức Render Free, nhưng vẫn tận dụng localhost:3001 nếu đang chạy local
+      let compilerApiOverride = '';
+      if (!isTeacher) {
+        const localUp = await isLocalCompilerAvailable();
+        if (cancelled) return;
+        if (!localUp) {
+          setRenderAsset(null);
+          setUseFallback(true);
+          setLoading(false);
+          return;
+        }
+        compilerApiOverride = 'http://localhost:3001';
+      }
+
+      // 3. Biên dịch qua pdflatex (ưu tiên localhost:3001) & đẩy thẳng lên CDN
+      debounceTimer = setTimeout(async () => {
+        if (cancelled) return;
         try {
           const storedPreamble = localStorage.getItem('app_teacher_latex_preamble');
-          const apiUrl = import.meta.env.VITE_API_URL || '';
+          const compiled = await compileSingleTikzAsset(tikzCode, storedPreamble || undefined, compilerApiOverride);
+          if (cancelled) return;
+          const normalized = normalizeRenderAsset(compiled);
+          if (!normalized) throw new Error('Empty render output');
 
-          if (!apiUrl) {
-            throw new Error('Offline Mode'); // Force fallback
-          }
-
-          const res = await fetch(`${apiUrl}/api/compile-tikz`, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              tikzCode,
-              preamble: storedPreamble || undefined
-            }),
-            signal
-          });
-
-          const data = await res.json();
-          if (!res.ok) {
-            throw new Error(data.error || 'Server error');
-          }
-
-          setSvgHtml(data.svg);
+          setRenderAsset(normalized);
+          setUseFallback(false);
+          setErrorMsg('');
+          uploadTikzAssetToCdn(tikzHash, compiled).catch(() => {});
         } catch (err) {
-          if (err.name === 'AbortError') return;
-          console.error("TikZ API Error:", err);
-
-          if (!import.meta.env.VITE_API_URL) {
-            console.warn("No VITE_API_URL, switching to offline fallback viewer.");
-            setUseFallback(true);
+          if (cancelled) return;
+          console.warn('TikZ compile error:', err?.message);
+          setRenderAsset(null);
+          if (isTeacher) {
+            const msg = String(err?.message || '');
+            setErrorMsg(
+              /failed to fetch|networkerror|load failed/i.test(msg)
+                ? 'Chưa kết nối được máy chủ biên dịch LaTeX (cổng 3001).'
+                : `Lỗi biên dịch TikZ: ${msg}`
+            );
+            setUseFallback(false);
           } else {
-            setErrorMsg(`Lỗi Backend: ${err.message}`);
+            setUseFallback(true);
           }
-
-          setSvgHtml(null);
         } finally {
-          setLoading(false);
+          if (!cancelled) setLoading(false);
         }
-      };
+      }, 300);
+    };
 
-      const debounceTimer = setTimeout(() => {
-        compileTikz();
-      }, 500);
+    loadAsset();
 
-      return () => {
-        clearTimeout(debounceTimer);
-        controller.abort();
-      };
-    }
-  }, [tikzCode, initialSvg]);
+    return () => {
+      cancelled = true;
+      if (debounceTimer) clearTimeout(debounceTimer);
+    };
+  }, [tikzCode, tikzHash, normalizedInitial, isTeacher, retryTick]);
 
-  const hasSvg = Boolean(svgHtml) || (!loading && useFallback && Boolean(svgData));
+  const hasSvg = Boolean(renderAsset) || (!loading && useFallback && Boolean(svgData));
 
   const handleZoomIn = (e) => {
     e.stopPropagation();
@@ -345,7 +372,12 @@ const TikzDiagramViewer = ({ tikzCode, initialSvg = null }) => {
       <div className="tikz-diagram-container" style={{ margin: '0.35rem', display: 'inline-flex', verticalAlign: 'middle', maxWidth: '100%', justifyContent: 'center' }}>
         <div
           className="tikz-render-output-box"
-          onClick={() => hasSvg && setShowLightbox(true)}
+          onClick={() => {
+            if (hasSvg) {
+              setZoomScale(1);
+              setShowLightbox(true);
+            }
+          }}
           style={{
             background: '#ffffff',
             borderRadius: '12px',
@@ -374,8 +406,28 @@ const TikzDiagramViewer = ({ tikzCode, initialSvg = null }) => {
           )}
 
           {errorMsg && !useFallback && (
-            <div style={{ position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '1rem', background: 'rgba(254, 226, 226, 0.9)', zIndex: 20 }}>
-              <span style={{ fontSize: '0.8rem', color: '#b91c1c', textAlign: 'center' }}>{errorMsg}</span>
+            <div style={{ position: 'relative', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: '0.4rem', padding: '0.75rem 1rem', background: 'rgba(254, 226, 226, 0.85)', borderRadius: '8px', zIndex: 20 }}>
+              <span style={{ fontSize: '0.8rem', color: '#b91c1c', textAlign: 'center', fontWeight: 500 }}>{errorMsg}</span>
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  setErrorMsg('');
+                  setRetryTick(t => t + 1);
+                }}
+                style={{
+                  fontSize: '0.75rem',
+                  fontWeight: 600,
+                  color: '#ffffff',
+                  background: '#dc2626',
+                  border: 'none',
+                  borderRadius: '6px',
+                  padding: '4px 10px',
+                  cursor: 'pointer',
+                }}
+              >
+                Thử biên dịch lại
+              </button>
             </div>
           )}
 
@@ -386,22 +438,34 @@ const TikzDiagramViewer = ({ tikzCode, initialSvg = null }) => {
             </div>
           )}
 
-          {svgHtml ? (
+          {renderAsset?.format === 'png' ? (
             <div
               ref={containerRef}
               className="tikzjax-wrapper"
-              dangerouslySetInnerHTML={{ __html: svgHtml }}
+              style={{ position: 'relative', display: 'flex', justifyContent: 'center', width: '100%', overflow: 'visible', opacity: loading ? 0.3 : 1 }}
+            >
+              <img
+                src={renderAsset.value}
+                alt="Hình vẽ TikZ"
+                style={{ maxWidth: '100%', height: 'auto', display: 'block', borderRadius: '6px' }}
+              />
+            </div>
+          ) : renderAsset?.format === 'svg' ? (
+            <div
+              ref={containerRef}
+              className="tikzjax-wrapper"
+              dangerouslySetInnerHTML={{ __html: renderAsset.value }}
               style={{ position: 'relative', display: 'flex', justifyContent: 'center', width: '100%', overflow: 'visible', opacity: loading ? 0.3 : 1 }}
             />
-          ) : (
+          ) : useFallback && !errorMsg ? (
             <div
               ref={containerRef}
               className="tikzjax-wrapper"
-              style={{ position: 'relative', display: 'flex', justifyContent: 'center', width: '100%', overflow: 'visible', opacity: (loading || (errorMsg && !useFallback)) ? 0.3 : 1 }}
+              style={{ position: 'relative', display: 'flex', justifyContent: 'center', width: '100%', overflow: 'visible', opacity: loading ? 0.3 : 1 }}
             >
-              {useFallback && renderFallbackSvg()}
+              {renderFallbackSvg()}
             </div>
-          )}
+          ) : null}
         </div>
       </div>
 
@@ -578,82 +642,74 @@ const TikzDiagramViewer = ({ tikzCode, initialSvg = null }) => {
 
 
 
-// Hàm render chữ kèm định dạng in đậm, nghiêng, gạch chân
-const renderFormattedText = (raw) => {
-  if (!raw) return null;
-  const cleaned = raw
-    .replace(/\\(?:newline|break)\b\s*/gi, '\n')
-    .replace(/\\par\b/gi, '')
-    .replace(/\\qquad/g, '        ')
-    .replace(/\\quad/g, '    ')
-    .replace(/\\[,;:]/g, ' ')
-    .replace(/\\%/g, '%');
-  const parts = cleaned.split(/(\*\*[^*]+\*\*|\*[^*]+\*|<u>[^<]+<\/u>)/g);
-  return parts.map((sub, sIdx) => {
-    if (sub.startsWith('**') && sub.endsWith('**')) {
-      return <strong key={sIdx} style={{ fontWeight: 700 }}>{sub.slice(2, -2)}</strong>;
-    }
-    if (sub.startsWith('*') && sub.endsWith('*')) {
-      return <em key={sIdx}>{sub.slice(1, -1)}</em>;
-    }
-    if (sub.startsWith('<u>') && sub.endsWith('</u>')) {
-      return <u key={sIdx}>{sub.slice(3, -4)}</u>;
-    }
-    return <span key={sIdx}>{sub}</span>;
-  });
-};
-
 const TabularViewer = ({ code, cachedSvgs = null }) => {
   if (!code) return null;
-  
-  let safeCode = code.replace(/\\cline\s*\{[^}]*\}/g, '')
-                     .replace(/\\rowcolor(?:\[[^\]]*\])?\s*\{[^}]*\}/g, '');
 
-  const unwrapMacro = (macroName) => {
+  let safeCode = code
+    .replace(/\\cline\s*\{[^}]*\}/g, '')
+    .replace(/\\cmidrule(?:\([^)]*\))?(?:\[[^\]]*\])?\s*\{[^}]*\}/g, '')
+    .replace(/\\(?:toprule|midrule|bottomrule|addlinespace)(?:\[[^\]]*\])?/g, '')
+    .replace(/\\(?:rowcolor|cellcolor|columncolor)(?:\[[^\]]*\])?\s*(?:\[[^\]]*\])?\s*\{[^}]*\}/g, '')
+    .replace(/\\arraybackslash\b/g, '')
+    .replace(/\\(?:endfirsthead|endhead|endfoot|endlastfoot)\b/g, '');
+
+  const unwrapMacro = (macroName, numSkipArgs = 0) => {
+    const token = `\\${macroName}`;
     let currentIndex = 0;
-    while ((currentIndex = safeCode.indexOf(`\\${macroName}`, currentIndex)) !== -1) {
-      let start = safeCode.indexOf('{', currentIndex);
-      if (start !== -1 && start < currentIndex + macroName.length + 5) {
-        let depth = 1;
-        let end = -1;
-        for (let i = start + 1; i < safeCode.length; i++) {
-          if (safeCode[i] === '{') depth++;
-          else if (safeCode[i] === '}') {
-            depth--;
-            if (depth === 0) {
-              end = i;
-              break;
-            }
-          }
-        }
-        if (end !== -1) {
-          const before = safeCode.substring(0, currentIndex);
-          const inner = safeCode.substring(start + 1, end).replace(/\\\\/g, '\\newline ');
-          const after = safeCode.substring(end + 1);
-          safeCode = before + inner + after;
-          currentIndex = before.length + inner.length;
-        } else {
-          currentIndex++;
-        }
+    while ((currentIndex = safeCode.indexOf(token, currentIndex)) !== -1) {
+      const nextCh = safeCode[currentIndex + token.length];
+      if (nextCh && /[a-zA-Z]/.test(nextCh)) {
+        currentIndex += token.length;
+        continue;
+      }
+      let pos = currentIndex + token.length;
+      while (pos < safeCode.length && /\s/.test(safeCode[pos])) pos++;
+      while (pos < safeCode.length && safeCode[pos] === '[') {
+        const opt = extractBalancedGroupAt(safeCode, pos, '[', ']');
+        if (opt) pos = opt.endPos;
+        else break;
+      }
+      let valid = true;
+      for (let a = 0; a < numSkipArgs; a++) {
+        const skipGrp = extractBalancedGroupAt(safeCode, pos, '{', '}');
+        if (!skipGrp) { valid = false; break; }
+        pos = skipGrp.endPos;
+      }
+      if (!valid) { currentIndex += token.length; continue; }
+      const contentGrp = extractBalancedGroupAt(safeCode, pos, '{', '}');
+      if (contentGrp) {
+        const before = safeCode.substring(0, currentIndex);
+        const inner = contentGrp.content.replace(/\\\\/g, '\\newline ');
+        const after = safeCode.substring(contentGrp.endPos);
+        safeCode = before + inner + after;
+        currentIndex = before.length + inner.length;
       } else {
-        currentIndex++;
+        currentIndex += token.length;
       }
     }
   };
 
-  unwrapMacro('makecell');
-  unwrapMacro('thead');
+  unwrapMacro('makecell', 0);
+  unwrapMacro('thead', 0);
+  unwrapMacro('multirow', 2);
 
   // Unwrap inner tabulars used for multi-line cells (like \begin{tabular}{c} ... \\ ... \end{tabular})
   safeCode = safeCode.replace(/\\begin\{tabular\*?\}\s*(?:\[[^\]]*\])?\s*\{[^{}]*\}\s*([\s\S]*?)\\end\{tabular\*?\}/gi, (match, inner) => {
     return inner.replace(/\\\\/g, '\\newline ');
   });
 
+  const isEscaped = (str, idx) => {
+    let slashes = 0;
+    for (let k = idx - 1; k >= 0 && str[k] === '\\'; k--) slashes++;
+    return slashes % 2 === 1;
+  };
+
   const splitTableRows = (source) => {
     const rows = [];
     let currentRow = '';
     let i = 0;
     let braceDepth = 0;
+    let envDepth = 0;
     let inTikz = false;
 
     while (i < source.length) {
@@ -670,15 +726,20 @@ const TabularViewer = ({ code, cachedSvgs = null }) => {
         continue;
       }
       if (!inTikz) {
-        if (source[i] === '{') braceDepth++;
-        else if (source[i] === '}') { if (braceDepth > 0) braceDepth--; }
-        else if (braceDepth === 0 && source.startsWith('\\\\', i)) {
+        if (source.startsWith('\\begin{', i)) {
+          envDepth++;
+        } else if (source.startsWith('\\end{', i) && envDepth > 0) {
+          envDepth--;
+        }
+        if (source[i] === '{' && !isEscaped(source, i)) braceDepth++;
+        else if (source[i] === '}' && !isEscaped(source, i)) { if (braceDepth > 0) braceDepth--; }
+        else if (braceDepth === 0 && envDepth === 0 && source.startsWith('\\\\', i) && !isEscaped(source, i)) {
           rows.push(currentRow.trim());
           currentRow = '';
           i += 2;
           if (source[i] === '[') {
-            const closeBracket = source.indexOf(']', i);
-            if (closeBracket !== -1) i = closeBracket + 1;
+            const opt = extractBalancedGroupAt(source, i, '[', ']');
+            if (opt) i = opt.endPos;
           }
           continue;
         }
@@ -713,9 +774,9 @@ const TabularViewer = ({ code, cachedSvgs = null }) => {
         continue;
       }
       if (!inTikz) {
-        if (rowStr[i] === '{') braceDepth++;
-        else if (rowStr[i] === '}') { if (braceDepth > 0) braceDepth--; }
-        else if (braceDepth === 0 && rowStr[i] === '&') {
+        if (rowStr[i] === '{' && !isEscaped(rowStr, i)) braceDepth++;
+        else if (rowStr[i] === '}' && !isEscaped(rowStr, i)) { if (braceDepth > 0) braceDepth--; }
+        else if (braceDepth === 0 && rowStr[i] === '&' && !isEscaped(rowStr, i)) {
           cells.push(currentCell.trim());
           currentCell = '';
           i++;
@@ -727,6 +788,21 @@ const TabularViewer = ({ code, cachedSvgs = null }) => {
     }
     cells.push(currentCell.trim());
     return cells;
+  };
+
+  const parseMulticolumnCell = (cellText) => {
+    const trimmed = cellText.trim();
+    if (!trimmed.startsWith('\\multicolumn')) return null;
+    const afterCmd = trimmed.slice('\\multicolumn'.length);
+    const colsGrp = extractBalancedGroupAt(afterCmd, 0, '{', '}');
+    if (!colsGrp) return null;
+    const alignGrp = extractBalancedGroupAt(afterCmd, colsGrp.endPos, '{', '}');
+    if (!alignGrp) return null;
+    const bodyGrp = extractBalancedGroupAt(afterCmd, alignGrp.endPos, '{', '}');
+    if (!bodyGrp) return null;
+    if (afterCmd.slice(bodyGrp.endPos).trim() !== '') return null;
+    const colSpan = parseInt(colsGrp.content.trim(), 10);
+    return Number.isFinite(colSpan) && colSpan > 0 ? { colSpan, content: bodyGrp.content } : null;
   };
 
   const rows = splitTableRows(safeCode).map(r => r.trim()).filter(Boolean);
@@ -747,33 +823,24 @@ const TabularViewer = ({ code, cachedSvgs = null }) => {
 
                   // Unwrap outer braces if the entire cell content is wrapped in {}
                   while (content.startsWith('{') && content.endsWith('}')) {
-                    let depth = 0;
-                    let singleGroup = true;
-                    for (let i = 0; i < content.length - 1; i++) {
-                      if (content[i] === '{') depth++;
-                      else if (content[i] === '}') depth--;
-                      if (depth === 0) {
-                        singleGroup = false;
-                        break;
-                      }
-                    }
-                    if (singleGroup) {
-                      content = content.slice(1, -1).trim();
+                    const grp = extractBalancedGroupAt(content, 0, '{', '}');
+                    if (grp && grp.endPos === content.length) {
+                      content = grp.content.trim();
                     } else {
                       break;
                     }
                   }
 
-                  // Phân tích \multicolumn{cols}{align}{content}
-                  const mcMatch = content.match(/\\multicolumn\s*\{(\d+)\}\s*\{[^{}]*\}\s*\{([\s\S]*?)\}\s*$/);
-                  if (mcMatch) {
-                    colSpan = parseInt(mcMatch[1], 10);
-                    content = mcMatch[2];
+                  // Phân tích \multicolumn{cols}{align}{content} bằng balanced group
+                  const mcParsed = parseMulticolumnCell(content);
+                  if (mcParsed) {
+                    colSpan = mcParsed.colSpan;
+                    content = mcParsed.content;
                   }
 
                   return (
                     <td key={cIdx} colSpan={colSpan} style={{ border: '1px solid #cbd5e1', padding: '10px 16px', textAlign: 'center', verticalAlign: 'middle' }}>
-                      <RenderMathSegment rawText={content} isNormalized={true} cachedSvgs={cachedSvgs} />
+                      <RenderMathSegment rawText={content} isNormalized={false} cachedSvgs={cachedSvgs} />
                     </td>
                   );
                 })}
@@ -786,33 +853,6 @@ const TabularViewer = ({ code, cachedSvgs = null }) => {
   );
 };
 
-const replaceMacroPure = (txt, macro, fn) => {
-  let res = '';
-  let idx = 0;
-  while (idx < txt.length) {
-    const mIdx = txt.indexOf(macro, idx);
-    if (mIdx === -1) { res += txt.slice(idx); break; }
-    res += txt.slice(idx, mIdx);
-    const openIdx = txt.indexOf('{', mIdx + macro.length);
-    const inBetween = txt.slice(mIdx + macro.length, openIdx);
-    if (openIdx === -1 || inBetween.trim() !== '') {
-      res += macro; idx = mIdx + macro.length; continue;
-    }
-    let depth = 1, closeIdx = -1;
-    for (let k = openIdx + 1; k < txt.length; k++) {
-      if (txt[k] === '{') depth++;
-      else if (txt[k] === '}') {
-        depth--;
-        if (depth === 0) { closeIdx = k; break; }
-      }
-    }
-    if (closeIdx === -1) { res += txt.slice(mIdx); break; }
-    res += fn(txt.slice(openIdx + 1, closeIdx));
-    idx = closeIdx + 1;
-  }
-  return res;
-};
-
 const RenderMathSegment = ({ rawText = '', className = '', isNormalized = false, cachedSvgs = null, style = {} }) => {
   if (!rawText) return null;
 
@@ -820,7 +860,7 @@ const RenderMathSegment = ({ rawText = '', className = '', isNormalized = false,
 
   // Helper to parse nested block environments correctly
   const parseNestedEnvironments = (text) => {
-    const envTypes = ['MULTICOLS', 'BOX', 'CHUY', 'NX', 'TC', 'LIST', 'IMMINI_LEFT', 'IMMINI_RIGHT', 'CENTER', 'TABULAR', 'TIKZ'];
+    const envTypes = ['MULTICOLS', 'BOX', 'CHUY', 'LUUY', 'NX', 'TC', 'LIST', 'IMMINI_LEFT', 'IMMINI_RIGHT', 'CENTER', 'TABULAR', 'TIKZ'];
     const segs = [];
     let currentIndex = 0;
 
@@ -911,8 +951,8 @@ const RenderMathSegment = ({ rawText = '', className = '', isNormalized = false,
     parsedSegments = [{ type: 'content', value: normalized }];
   }
 
-  // Extract subsection and subsubsection AFTER parsing environments
-  const headingRegex = /\s*__(SUBSECTION|SUBSUBSECTION)__([^_]+)__([\s\S]*?)__END_\1__\s*/g;
+  // Extract section, subsection and subsubsection AFTER parsing environments
+  const headingRegex = /\s*(?:__SECTION__([\s\S]*?)__END_SECTION__|__(SUBSECTION|SUBSUBSECTION)__([^_]+)__([\s\S]*?)__END_\2__)\s*/g;
   let segments = [];
   parsedSegments.forEach(seg => {
     if (seg.type !== 'content') { segments.push(seg); return; }
@@ -923,7 +963,11 @@ const RenderMathSegment = ({ rawText = '', className = '', isNormalized = false,
         const textSegment = seg.value.substring(lastIdx, match.index).trim();
         if (textSegment) segments.push({ type: 'content', value: textSegment });
       }
-      segments.push({ type: match[1].toLowerCase(), number: match[2], title: match[3].trim() });
+      if (match[1] !== undefined) {
+        segments.push({ type: 'section', title: match[1].trim() });
+      } else {
+        segments.push({ type: match[2].toLowerCase(), number: match[3], title: match[4].trim() });
+      }
       lastIdx = match.index + match[0].length;
     }
     if (lastIdx < seg.value.length) {
@@ -931,19 +975,6 @@ const RenderMathSegment = ({ rawText = '', className = '', isNormalized = false,
       if (textSegment) segments.push({ type: 'content', value: textSegment });
     }
   });
-
-  const katexMacros = {
-    "\\vv": "\\overrightarrow{#1}",
-    "\\heva": "\\begin{cases} #1 \\end{cases}",
-    "\\hoac": "\\left[\\begin{array}{ll} #1 \\end{array}\\right.",
-    "\\goc": "\\widehat{#1}",
-    "\\ang": "#1^\\circ",
-    "\\degree": "^\\circ",
-    "\\vect": "\\overrightarrow{#1}",
-    "\\varparallel": "\\parallel",
-    "\\wideparen": "\\overgroup{#1}",
-    "\\overparen": "\\overgroup{#1}"
-  };
 
   return (
     <span className={`math-rendered-container ${className}`} style={style}>
@@ -978,6 +1009,13 @@ const RenderMathSegment = ({ rawText = '', className = '', isNormalized = false,
         if (seg.type === 'tabular') {
           return <div key={segIdx} data-source={dataSourceAttr} className="math-source-block" style={{ width: '100%', overflowX: 'auto' }}><TabularViewer code={seg.value} cachedSvgs={cachedSvgs} /></div>;
         }
+        if (seg.type === 'section') {
+          return (
+            <div key={segIdx} data-source={dataSourceAttr} className="latex-section math-source-block" style={{ margin: '1.5rem 0 0.85rem', padding: '0.65rem 1rem', backgroundColor: 'var(--sub-heading-bg)', borderLeft: '5px solid var(--primary-color)', borderRadius: '6px', fontWeight: 800, color: 'var(--sub-heading-color)', fontSize: '1.15em' }}>
+              <RenderMathSegment rawText={seg.title} isNormalized={true} cachedSvgs={cachedSvgs} />
+            </div>
+          );
+        }
         if (seg.type === 'subsection') {
           return (
             <div key={segIdx} data-source={dataSourceAttr} className="latex-subsection math-source-block" style={{ margin: '1.5rem 0 0.75rem', padding: '0.6rem 0.85rem', backgroundColor: 'var(--sub-heading-bg)', borderLeft: '4px solid var(--primary-color)', borderRadius: '4px', fontWeight: 700, color: 'var(--sub-heading-color)', fontSize: '1.1em' }}>
@@ -1002,6 +1040,16 @@ const RenderMathSegment = ({ rawText = '', className = '', isNormalized = false,
         if (seg.type === 'box') {
           return (
             <div key={segIdx} data-source={dataSourceAttr} className="latex-framed-box math-source-block" style={{ border: '2px solid var(--primary-color)', padding: '0.75rem 1rem', borderRadius: '8px', margin: '0.75rem 0', backgroundColor: 'rgba(99, 102, 241, 0.03)', breakInside: 'avoid' }}>
+              <RenderMathSegment rawText={seg.value} isNormalized={true} cachedSvgs={cachedSvgs} />
+            </div>
+          );
+        }
+        if (seg.type === 'luuy') {
+          return (
+            <div key={segIdx} data-source={dataSourceAttr} className="latex-luuy-box math-source-block" style={{ borderLeft: '4px solid #f59e0b', padding: '0.75rem 1rem', margin: '0.75rem 0', backgroundColor: 'var(--chuy-bg, rgba(245, 158, 11, 0.1))', borderRadius: '0 8px 8px 0' }}>
+              <strong style={{ color: 'var(--chuy-title-color, #f59e0b)', display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.5rem' }}>
+                <span style={{ fontSize: '1.1em' }}>📌</span> Lưu ý
+              </strong>
               <RenderMathSegment rawText={seg.value} isNormalized={true} cachedSvgs={cachedSvgs} />
             </div>
           );
@@ -1090,111 +1138,9 @@ const RenderMathSegment = ({ rawText = '', className = '', isNormalized = false,
           );
         }
 
-        const rawContent = seg.value;
-        const parts = [];
-        const mathRegex = /(\$\$[\s\S]*?\$\$|\\\[[\s\S]*?\\\]|\\begin\{((?:aligned|eqnarray|align|equation|cases|matrix|pmatrix|bmatrix|Bmatrix|vmatrix|Vmatrix|array)\*?)\}(?:\[.*?\])?[\s\S]*?\\end\{\2\}|\$[^$]+?\$|\\\([\s\S]*?\\\))/g;
-        let lastMathIdx = 0;
-        let mathMatch;
-
-        while ((mathMatch = mathRegex.exec(rawContent)) !== null) {
-          if (mathMatch.index > lastMathIdx) {
-            parts.push({
-              type: 'text',
-              content: rawContent.substring(lastMathIdx, mathMatch.index)
-            });
-          }
-
-          const raw = mathMatch[0];
-          let isBlock = false;
-          let math = raw;
-
-          if (raw.startsWith('$$')) {
-            isBlock = true;
-            math = raw.slice(2, -2).trim();
-          } else if (raw.startsWith('\\[')) {
-            isBlock = true;
-            math = raw.slice(2, -2).trim();
-          } else if (raw.startsWith('\\begin')) {
-            isBlock = true;
-            math = raw.trim();
-          } else if (raw.startsWith('\\(')) {
-            isBlock = false;
-            math = raw.slice(2, -2).trim();
-          } else if (raw.startsWith('$')) {
-            isBlock = false;
-            math = raw.slice(1, -1).trim();
-          }
-
-          parts.push({
-            type: 'math',
-            content: math,
-            isBlock
-          });
-
-          lastMathIdx = mathMatch.index + raw.length;
-        }
-
-        if (lastMathIdx < rawContent.length) {
-          parts.push({
-            type: 'text',
-            content: rawContent.substring(lastMathIdx)
-          });
-        }
-
         return (
-          <span key={segIdx} data-source={encodeURIComponent(seg.value || '')} className="math-inline-segment math-source-block">
-            {parts.map((part, pIdx) => {
-              if (part.type === 'text') {
-                return (
-                  <span key={pIdx} style={{ whiteSpace: 'pre-wrap' }}>
-                    {renderFormattedText(part.content)}
-                  </span>
-                );
-              }
-
-              try {
-                let normalizedMath = part.content
-                  .replace(/\\vv\s*\{([A-Za-z0-9_]{2,})\}/g, '\\overrightarrow{$1}')
-                  .replace(/\\vv\s*\{([A-Za-z0-9_])\}/g, '\\vec{$1}')
-                  .replace(/\\vv\s+([A-Za-z]{2,})\b/g, '\\overrightarrow{$1}')
-                  .replace(/\\vv\s+([A-Za-z])\b/g, '\\vec{$1}')
-                  .replace(/\\varparallel\b/g, '\\parallel')
-                  // Tự động sửa lỗi phổ biến của giáo viên: dùng & ở đầu dòng trong \begin{array}{l} (chỉ có 1 cột l)
-                  .replace(/^\$+/, '')
-                  .replace(/\$+$/, '')
-                  .trim();
-
-                normalizedMath = replaceMacroPure(normalizedMath, '\\heva', inner => `\\heva{${inner.replace(/(^|\\\\)\s*&/g, '$1 ')}}`);
-                normalizedMath = replaceMacroPure(normalizedMath, '\\hoac', inner => `\\hoac{${inner.replace(/(^|\\\\)\s*&/g, '$1 ')}}`);
-
-                const html = katex.renderToString(normalizedMath, {
-                  displayMode: part.isBlock,
-                  throwOnError: true,
-                  strict: false,
-                  trust: true,
-                  macros: katexMacros
-                });
-
-                return (
-                  <span
-                    key={pIdx}
-                    dangerouslySetInnerHTML={{ __html: html }}
-                    className={part.isBlock ? 'katex-block-display' : 'katex-inline-display'}
-                  />
-                );
-              } catch {
-                return (
-                  <span key={pIdx} className="katex-error-tooltip" style={{ position: 'relative', display: 'inline-block' }}>
-                    <code style={{ color: '#ef4444', backgroundColor: '#fee2e2', padding: '0.2rem 0.4rem', borderRadius: '4px' }}>
-                      ${part.content}$
-                    </code>
-                    <span style={{ display: 'block', fontSize: '0.8rem', color: '#b91c1c', marginTop: '4px' }}>
-                      ⚠️ Lỗi cú pháp toán học. Có thể do chứa chữ tiếng Việt (cần bọc trong \text&#123;...&#125;) hoặc sai cấu trúc lệnh.
-                    </span>
-                  </span>
-                );
-              }
-            })}
+          <span key={segIdx} data-source={encodeURIComponent(seg.value || '')} className="math-inline-segment math-source-block" style={{ whiteSpace: 'pre-wrap' }}>
+            {renderLatexInlineNodes(seg.value, `seg-${segIdx}`)}
           </span>
         );
       })}

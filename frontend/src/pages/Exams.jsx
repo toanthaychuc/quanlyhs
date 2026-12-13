@@ -1,25 +1,40 @@
 import React, { useState, useEffect, useRef } from 'react';
+import { useDebouncedValue } from '../hooks/useDebouncedValue';
 import { createPortal } from 'react-dom';
-import { 
+import {
   Clock, HelpCircle, CheckCircle, X,
-  Award, Play, RotateCcw, ArrowLeft, Plus, 
-  Trash2, Edit, Save, FileText, Check, AlertTriangle, Sparkles, 
+  Award, Play, RotateCcw, ArrowLeft, Plus,
+  Trash2, Edit, Save, FileText, Check, AlertTriangle, Sparkles,
   BookOpen, Flag, ChevronDown, ChevronRight, Search, Calendar, Upload, FileCode, Eye, EyeOff, CheckSquare,
-  QrCode, ShieldAlert, UserCheck, AlertCircle
+  QrCode, ShieldAlert, UserCheck, AlertCircle, RefreshCw
 } from 'lucide-react';
 import { Download as I_Download, ArrowDownToLine as I_ArrowDownToLine } from 'lucide';
 import AnimatedIcon from '../components/AnimatedIcon';
 import { useRole } from '../context/RoleContext';
 import { useLocation, useNavigate } from 'react-router-dom';
 import MathView from '../components/MathView';
+import LatexCodeEditor from '../components/LatexCodeEditor';
+import ExamAnswerKeyTable from '../components/ExamAnswerKeyTable';
 import OnlineExamModal from '../components/OnlineExamModal';
-import { stripLatexComments, extractBracedBlocks, parseImminiBlock, cleanQuestionObj } from '../utils/latexUtils';
+import {
+  parseLatexStringToQuestions,
+  questionsToLatexString,
+  groupQuestionsBySection,
+  LATEX_QUESTION_PLACEHOLDER,
+} from '../utils/latexQuestionParser';
+import { cleanQuestionObj } from '../utils/latexUtils';
+import {
+  extractExamTikzBlocks,
+  buildExamTikzToCdn,
+  checkBackendHealth,
+  warmUpCompilerBackend,
+} from '../utils/tikzCacheUtils';
 import { GRADE_10_CURRICULUM } from '../data/grade10Curriculum';
 import { GRADE_11_CURRICULUM } from '../data/grade11Curriculum';
 import { GRADE_12_CURRICULUM } from '../data/grade12Curriculum';
 import './Exams.css';
 import {
-  getExams, saveExam, deleteExam,
+  getExams, saveExam, deleteExam, subscribeToExams,
   submitExamSession, getStudentHistory, getAllExamSessions, deleteExamSession,
   getStudentAnswerForQuestion, calculateExamScore, regradeExamSessions,
   updateGamification, getGamification,
@@ -35,6 +50,13 @@ const getInitialExams = () => {
   return [];
 };
 
+const DEFAULT_POINTS_CONFIG = {
+  multipleChoice: 0.25,
+  shortAnswer: 0.5,
+  essay: 1.0,
+  trueFalse: { correct1: 0.1, correct2: 0.25, correct3: 0.5, correct4: 1.0 }
+};
+
 const ALL_CURRICULA = {
   'grade-10': { label: 'Khối 10', data: GRADE_10_CURRICULUM },
   'grade-11': { label: 'Khối 11', data: GRADE_11_CURRICULUM },
@@ -42,332 +64,6 @@ const ALL_CURRICULA = {
   'grade-thptqg': { label: 'THPTQG', data: null },
   'grade-vact': { label: 'VACT', data: null }
 };
-
-// Chuyển danh sách câu hỏi thành chuỗi mã LaTeX chuẩn theo 4 dạng
-const questionsToLatexString = (questions) => {
-  if (!questions || questions.length === 0) return '';
-  let latexLines = [];
-  let i = 0;
-  
-  while (i < questions.length) {
-    const q = questions[i];
-    
-    if (q.clusterContext && q.clusterLength > 1) {
-      latexLines.push(`%%%=== Cụm câu ${i + 1} đến ${i + q.clusterLength} ===%%%`);
-      let exLine = `\\begin{ex}`;
-      if (q.tags && q.tags.length > 0) {
-        exLine += q.tags.map(t => `%[${t}]`).join('');
-      }
-      latexLines.push(exLine);
-      latexLines.push(`\\sochc{${q.clusterLength}}`);
-      latexLines.push(`${q.clusterContext}`);
-      
-      for (let j = 0; j < q.clusterLength; j++) {
-        const subQ = questions[i + j];
-        if (!subQ) break;
-        
-        let chcLine = `\\begin{chc}`;
-        if (subQ.tags && subQ.tags.length > 0) {
-          chcLine += subQ.tags.map(t => `%[${t}]`).join('');
-        }
-        latexLines.push(chcLine);
-        latexLines.push(`\t${subQ.content}`);
-        
-        if (subQ.questionType === 'true_false') {
-          latexLines.push(`\t\\choiceTF`);
-          (subQ.options || []).forEach(opt => {
-            latexLines.push(opt.isCorrectTrue ? `\t{\\True ${opt.text}}` : `\t{${opt.text}}`);
-          });
-        } else if (subQ.questionType === 'short_answer') {
-          const cleanAns = String(subQ.correctAnswer || '').replace(/\{,\}/g, ',').replace(/\$/g, '').trim();
-          latexLines.push(`\t\\shortans{${cleanAns}}`);
-        } else if (!subQ.questionType || subQ.questionType === 'multiple_choice') {
-          latexLines.push(`\t\\choice`);
-          (subQ.options || []).forEach(opt => {
-            latexLines.push(opt.key === subQ.correctAnswer ? `\t{\\True ${opt.text}}` : `\t{${opt.text}}`);
-          });
-        }
-
-        if (subQ.explanation) {
-          latexLines.push(`\t\\loigiai{\n\t\t${subQ.explanation}\n\t}`);
-        }
-        latexLines.push(`\\end{chc}`);
-      }
-      
-      latexLines.push(`\\end{ex}`);
-      i += q.clusterLength;
-    } else {
-      latexLines.push(`%%%=== Câu ${i + 1} ===%%%`);
-      let exLine = `\\begin{ex}`;
-      if (q.tags && q.tags.length > 0) {
-        exLine += q.tags.map(t => `%[${t}]`).join('');
-      }
-      latexLines.push(exLine);
-      latexLines.push(`\t${q.content}`);
-      
-      if (q.questionType === 'true_false') {
-        latexLines.push(`\t\\choiceTF`);
-        (q.options || []).forEach(opt => {
-          latexLines.push(opt.isCorrectTrue ? `\t{\\True ${opt.text}}` : `\t{${opt.text}}`);
-        });
-      } else if (q.questionType === 'short_answer') {
-        const cleanAns = String(q.correctAnswer || '').replace(/\{,\}/g, ',').replace(/\$/g, '').trim();
-        latexLines.push(`\t\\shortans{${cleanAns}}`);
-      } else if (!q.questionType || q.questionType === 'multiple_choice') {
-        latexLines.push(`\t\\choice`);
-        (q.options || []).forEach(opt => {
-          latexLines.push(opt.key === q.correctAnswer ? `\t{\\True ${opt.text}}` : `\t{${opt.text}}`);
-        });
-      }
-
-      if (q.explanation) {
-        latexLines.push(`\t\\loigiai{\n\t\t${q.explanation}\n\t}`);
-      }
-      latexLines.push(`\\end{ex}`);
-      
-      i++;
-    }
-  }
-  
-  return latexLines.join('\n');
-};
-
-// Phân tích mã nguồn LaTeX đa năng hỗ trợ 4 dạng câu hỏi chuẩn Bộ GD&ĐT
-const parseLatexStringToQuestions = (rawText, existingQuestions = []) => {
-  if (!rawText || !rawText.trim()) return [];
-
-  try {
-    // Loại bỏ tất cả comment % trước khi bóc tách
-    const cleanSource = stripLatexComments(rawText);
-
-    let blocks = [];
-
-    const envRegex = /\\begin\s*\{\s*(?:ex|bt|vd|cau)\s*\}(?:\[[^\]]*\])*([\s\S]*?)\\end\s*\{\s*(?:ex|bt|vd|cau)\s*\}/gi;
-    let match;
-    while ((match = envRegex.exec(cleanSource)) !== null) {
-      blocks.push(match[1]);
-    }
-
-  // Nếu không tìm thấy môi trường ex|bt|vd, thử tách theo Câu 1: / Câu 2:...
-  if (blocks.length === 0) {
-    blocks = cleanSource.split(/(?:^|\n)(?:Câu\s*\d+[:.]|Bài\s*\d+[:.])/i).filter(b => b.trim().length > 0);
-  }
-
-  if (blocks.length === 0) {
-    blocks = [cleanSource];
-  }
-
-  let expandedBlocks = [];
-  blocks.forEach((rawBlock) => {
-    let block = rawBlock.trim();
-    const chcRegex = /\\begin\s*\{chc\}(?:\[[^\]]*\])*([\s\S]*?)\\end\s*\{chc\}/gi;
-    let chcMatch;
-    let firstChcIndex = block.indexOf('\\begin{chc}');
-    
-    if (firstChcIndex !== -1) {
-      let clusterContext = block.substring(0, firstChcIndex).trim();
-      clusterContext = clusterContext.replace(/\\sochc\s*\{[^}]*\}/g, '').trim();
-      
-      let subBlocks = [];
-      while ((chcMatch = chcRegex.exec(block)) !== null) {
-        subBlocks.push(chcMatch[1].trim());
-      }
-      
-      subBlocks.forEach((chcContent, idx) => {
-        expandedBlocks.push({
-          text: chcContent,
-          clusterContext: idx === 0 ? clusterContext : null,
-          clusterLength: subBlocks.length
-        });
-      });
-    } else {
-      expandedBlocks.push({ text: block });
-    }
-  });
-
-  return expandedBlocks.map((rawBlockObj, index) => {
-    let block = rawBlockObj.text.trim();
-    
-    // Trích xuất tất cả ID và tag câu hỏi (VD: %[1D1N2-4]%[Dự án A]%[THPT Chuyên] hoặc [1D1N2-4][...]) 
-    let tags = [];
-    const tagPrefixMatch = block.match(/^\s*(?:%?\s*\[[^\]]+\]\s*)+/);
-    if (tagPrefixMatch) {
-      const prefix = tagPrefixMatch[0];
-      const bracketRegex = /\[([^\]]+)\]/g;
-      let bMatch;
-      while ((bMatch = bracketRegex.exec(prefix)) !== null) {
-        const t = bMatch[1].trim();
-        if (t) tags.push(t);
-      }
-      block = block.slice(tagPrefixMatch[0].length).trim();
-    }
-    
-    // Bỏ qua các tag phân loại câu hỏi dạng [thm] ở đầu khối nếu còn sót
-    block = block.replace(/^\s*(?:\[[^\]]*\]\s*)+/g, '').trim();
-    block = block.replace(/\\par\s*(?=\\shortans)/gi, '').trim();
-
-    // 0. Nếu \choice / \choiceTF / \shortans bị lồng bên trong khối thứ nhất của \immini, tự động tách ra ngoài
-    const imData = parseImminiBlock(block);
-    if (imData) {
-      const { isLeftMode, leftPart, rightPart, beforeText, afterText } = imData;
-      const choiceMatch = leftPart.match(/\\(?:choice|haicot|boncot|motcot|choiceTF|shortans)\b/i);
-      if (choiceMatch) {
-        const pureText = leftPart.slice(0, choiceMatch.index).trim();
-        const choicesPart = leftPart.slice(choiceMatch.index).trim();
-        const macro = isLeftMode ? '\\imminiL' : '\\immini';
-        block = `${beforeText}\n${macro}{${pureText}}{\n${rightPart}\n}\n${choicesPart}\n${afterText}`.trim();
-      }
-    }
-
-    // 1. Tách lời giải (\loigiai{...} hoặc \begin{loigiai}...\end{loigiai})
-    let explanation = '';
-    const loigiaiEnvMatch = block.match(/\\begin\{loigiai\}([\s\S]*?)\\end\{loigiai\}/i);
-    if (loigiaiEnvMatch) {
-      explanation = loigiaiEnvMatch[1].trim();
-      block = block.replace(loigiaiEnvMatch[0], '');
-    } else {
-      const loigiaiIdx = block.indexOf('\\loigiai');
-      if (loigiaiIdx !== -1) {
-        const afterLoigiai = block.slice(loigiaiIdx + 8).trim();
-        const braced = extractBracedBlocks(afterLoigiai);
-        if (braced.length > 0) {
-          explanation = braced[0].trim();
-        } else {
-          explanation = afterLoigiai;
-        }
-        block = block.slice(0, loigiaiIdx).trim();
-      } else {
-        const matchExp = block.match(/(?:Lời giải|HD|Hướng dẫn)[:\s]*([\s\S]+)/i);
-        if (matchExp) {
-          explanation = matchExp[1].trim();
-          block = block.replace(matchExp[0], '').trim();
-        }
-      }
-    }
-
-    let questionType = 'multiple_choice'; // 'multiple_choice' | 'true_false' | 'short_answer' | 'essay'
-    let options = [];
-    let correctAnswer = 'A';
-    let questionContent = block;
-
-    // 2. Kiểm tra dạng: TRẮC NGHIỆM ĐÚNG SAI (\choiceTF)
-    const choiceTFMatch = block.match(/\\choiceTF/i);
-    if (choiceTFMatch) {
-      questionType = 'true_false';
-      const tfIndex = choiceTFMatch.index;
-      questionContent = block.slice(0, tfIndex).trim();
-      const choicesPart = block.slice(tfIndex + choiceTFMatch[0].length).trim();
-      const rawChoices = extractBracedBlocks(choicesPart);
-
-      const keys = ['a', 'b', 'c', 'd'];
-      rawChoices.slice(0, 4).forEach((cText, optIdx) => {
-        const key = keys[optIdx] || `ý ${optIdx + 1}`;
-        const isTrue = /\\True/i.test(cText);
-        const cleanedText = cText.replace(/\\True/gi, '').trim();
-        options.push({
-          key,
-          text: cleanedText,
-          isCorrectTrue: isTrue
-        });
-      });
-    } 
-    // 3. Kiểm tra dạng: TRẮC NGHIỆM TRẢ LỜI NGẮN (\shortans{...})
-    else if (/\\shortans/i.test(block)) {
-      questionType = 'short_answer';
-      const shortansIdx = block.indexOf('\\shortans');
-      questionContent = block.slice(0, shortansIdx).trim();
-      if (questionContent.endsWith('\\par')) {
-        questionContent = questionContent.slice(0, -4).trim();
-      }
-      const afterShortans = block.slice(shortansIdx + 9).trim();
-      const braced = extractBracedBlocks(afterShortans);
-      if (braced.length > 0) {
-        correctAnswer = braced[0].replace(/\{,\}/g, ',').replace(/\$/g, '').trim();
-      } else {
-        const simpleMatch = afterShortans.match(/^\{?([^{}\n]+)\}?/);
-        correctAnswer = simpleMatch ? simpleMatch[1].replace(/\{,\}/g, ',').replace(/\$/g, '').trim() : '';
-      }
-    } 
-    // 4. Kiểm tra dạng: TRẮC NGHIỆM 4 PHƯƠNG ÁN (\choice, \haicot, \boncot, \motcot)
-    else if (/\\(?:choice|haicot|boncot|motcot)/i.test(block)) {
-      questionType = 'multiple_choice';
-      const choiceMatch = block.match(/\\(?:choice|haicot|boncot|motcot)/i);
-      const choiceIndex = choiceMatch.index;
-      questionContent = block.slice(0, choiceIndex).trim();
-      const choicesPart = block.slice(choiceIndex + choiceMatch[0].length).trim();
-      const rawChoices = extractBracedBlocks(choicesPart);
-
-      const keys = ['A', 'B', 'C', 'D'];
-      rawChoices.slice(0, 4).forEach((cText, optIdx) => {
-        const key = keys[optIdx] || 'A';
-        const hasTrue = /\\True/i.test(cText);
-        if (hasTrue) {
-          correctAnswer = key;
-        }
-        const cleanedText = cText.replace(/\\True/gi, '').trim();
-        options.push({
-          key,
-          text: cleanedText
-        });
-      });
-    } 
-    // 5. Kiểm tra dạng truyền thống A. ... B. ... C. ... D. ...
-    else if (/[A-D][.]\s+/.test(block)) {
-      questionType = 'multiple_choice';
-      questionContent = block.split(/(?:[A-D][.]|\{[A-D]\}|Đáp án|Lời giải)/)[0].trim();
-
-      const matchA = block.match(/A[.\s]+([^\nB-D]+)/);
-      const matchB = block.match(/B[.\s]+([^\nC-D]+)/);
-      const matchC = block.match(/C[.\s]+([^\nD\n]+)/);
-      const matchD = block.match(/D[.\s]+([^\n]+)/);
-
-      const matchAns = block.match(/(?:Đáp án|ĐA|Key)[:\s]*([A-D])/i);
-      if (matchAns) {
-        correctAnswer = matchAns[1].toUpperCase();
-      }
-
-      options = [
-        { key: 'A', text: matchA ? matchA[1].trim() : 'Đáp án A' },
-        { key: 'B', text: matchB ? matchB[1].trim() : 'Đáp án B' },
-        { key: 'C', text: matchC ? matchC[1].trim() : 'Đáp án C' },
-        { key: 'D', text: matchD ? matchD[1].trim() : 'Đáp án D' }
-      ];
-    } 
-    // 6. CÂU HỎI TỰ LUẬN (Không có choice / shortans)
-    else {
-      questionType = 'essay';
-      correctAnswer = 'Xem lời giải chi tiết';
-    }
-
-    // Đảm bảo đủ 4 lựa chọn nếu là multiple_choice
-    if (questionType === 'multiple_choice') {
-      const defaultKeys = ['A', 'B', 'C', 'D'];
-      while (options.length < 4) {
-        const nextKey = defaultKeys[options.length];
-        options.push({ key: nextKey, text: `Đáp án ${nextKey}` });
-      }
-    }
-
-      return cleanQuestionObj({
-        id: (existingQuestions && existingQuestions[index]?.id) || ('q_' + Date.now() + '_' + index),
-        questionType,
-        content: questionContent || `Câu hỏi ${index + 1}`,
-        options,
-        correctAnswer,
-        explanation: explanation || 'Xem lại kiến thức lý thuyết và phương pháp giải.',
-        _searchSnippet: rawBlockObj.text,
-        clusterContext: rawBlockObj.clusterContext,
-        clusterLength: rawBlockObj.clusterLength,
-        tags: tags.length > 0 ? tags : undefined
-      });
-    });
-  } catch (err) {
-    console.error('Error parsing LaTeX questions:', err);
-    return [];
-  }
-};
-
-
 
 const Exams = () => {
   const { isTeacher, isStudent, currentStudentId } = useRole();
@@ -410,7 +106,7 @@ const Exams = () => {
     if (!texTextareaRef.current || !query) return;
     const textArea = texTextareaRef.current;
     const rawText = textArea.value || '';
-    
+
     // Chuẩn hóa Unicode (NFC) để xử lý tiếng Việt (tránh lỗi font tổ hợp vs dựng sẵn)
     const searchString = query.trim().normalize('NFC');
     if (!searchString) return;
@@ -421,40 +117,40 @@ const Exams = () => {
     const escapeRegExp = (string) => string.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
     const searchWords = searchString.split(/\s+/).map(escapeRegExp);
     const regexPattern = searchWords.join('\\s+');
-    
+
     try {
       const regex = new RegExp(regexPattern, 'ig');
       regex.lastIndex = fromIndex;
-      
+
       let match = regex.exec(normalizedText);
       if (!match && fromIndex > 0) {
-         regex.lastIndex = 0;
-         match = regex.exec(normalizedText); // wrap around
+        regex.lastIndex = 0;
+        match = regex.exec(normalizedText); // wrap around
       }
-      
+
       if (match) {
-         const index = match.index;
-         const matchLength = match[0].length;
-         
-         // Focus để trình duyệt không tự động cuộn (sẽ cuộn bằng script sau)
-         textArea.focus({ preventScroll: true });
-         textArea.setSelectionRange(index, index + matchLength);
-         
-         const textBefore = rawText.substring(0, index);
-         const lines = textBefore.split('\n');
-         let visualLinesBefore = 0;
-         for (let i = 0; i < lines.length; i++) {
-             // Ước lượng số dòng hiển thị thực tế (word-wrap) với ~90 ký tự/dòng
-             visualLinesBefore += Math.max(1, Math.ceil(lines[i].length / 90));
-         }
-         
-         // Đợi trình duyệt cuộn xong native, sau đó điều chỉnh lại scrollTop để giữ 5 dòng phía trên (tạo context)
-         setTimeout(() => {
-             const lineHeight = 19.5; // fontSize 13px * lineHeight 1.5 = 19.5px
-             textArea.scrollTop = Math.max(0, 16 + (visualLinesBefore - 5) * lineHeight);
-         }, 10);
+        const index = match.index;
+        const matchLength = match[0].length;
+
+        // Focus để trình duyệt không tự động cuộn (sẽ cuộn bằng script sau)
+        textArea.focus({ preventScroll: true });
+        textArea.setSelectionRange(index, index + matchLength);
+
+        const textBefore = rawText.substring(0, index);
+        const lines = textBefore.split('\n');
+        let visualLinesBefore = 0;
+        for (let i = 0; i < lines.length; i++) {
+          // Ước lượng số dòng hiển thị thực tế (word-wrap) với ~90 ký tự/dòng
+          visualLinesBefore += Math.max(1, Math.ceil(lines[i].length / 90));
+        }
+
+        // Đợi trình duyệt cuộn xong native, sau đó điều chỉnh lại scrollTop để giữ 5 dòng phía trên (tạo context)
+        setTimeout(() => {
+          const lineHeight = 19.5; // fontSize 13px * lineHeight 1.5 = 19.5px
+          textArea.scrollTop = Math.max(0, 16 + (visualLinesBefore - 5) * lineHeight);
+        }, 10);
       } else {
-         alert(`Không tìm thấy "${query}" trong mã nguồn!`);
+        alert(`Không tìm thấy "${query}" trong mã nguồn!`);
       }
     } catch (err) {
       console.error("Lỗi Regex:", err);
@@ -484,7 +180,7 @@ const Exams = () => {
     if (!texTextareaRef.current) return;
     const textArea = texTextareaRef.current;
     const rawText = textArea.value || '';
-    
+
     const snippetSource = question._searchSnippet || question.content || '';
     const snippetTokens = snippetSource.replace(/\s+/g, '').substring(0, 30);
     if (!snippetTokens) return;
@@ -493,7 +189,7 @@ const Exams = () => {
     let inComment = false;
     let matchedCount = 0;
     let potentialStartIndex = -1;
-    
+
     for (let i = 0; i < rawText.length; i++) {
       const char = rawText[i];
       if (char === '%') inComment = true;
@@ -501,10 +197,10 @@ const Exams = () => {
         inComment = false;
         continue;
       }
-      
+
       if (!inComment && !/\s/.test(char)) {
         if (matchedCount === 0) potentialStartIndex = i;
-        
+
         if (char === snippetTokens[matchedCount]) {
           matchedCount++;
           if (matchedCount === snippetTokens.length) {
@@ -514,33 +210,33 @@ const Exams = () => {
         } else {
           matchedCount = 0;
           if (char === snippetTokens[0]) {
-             matchedCount = 1;
-             potentialStartIndex = i;
+            matchedCount = 1;
+            potentialStartIndex = i;
           }
         }
       }
     }
 
     if (targetIndex === -1) {
-       const simpleSearch = snippetSource.substring(0, 20).trim();
-       targetIndex = rawText.indexOf(simpleSearch);
+      const simpleSearch = snippetSource.substring(0, 20).trim();
+      targetIndex = rawText.indexOf(simpleSearch);
     }
 
     if (targetIndex !== -1) {
-       textArea.focus({ preventScroll: true });
-       textArea.setSelectionRange(targetIndex, targetIndex + 25);
-       
-       const textBefore = rawText.substring(0, targetIndex);
-       const lines = textBefore.split('\n');
-       let visualLinesBefore = 0;
-       for (let i = 0; i < lines.length; i++) {
-           visualLinesBefore += Math.max(1, Math.ceil(lines[i].length / 90));
-       }
-       
-       setTimeout(() => {
-           const lineHeight = 19.5;
-           textArea.scrollTop = Math.max(0, 16 + (visualLinesBefore - 5) * lineHeight);
-       }, 10);
+      textArea.focus({ preventScroll: true });
+      textArea.setSelectionRange(targetIndex, targetIndex + 25);
+
+      const textBefore = rawText.substring(0, targetIndex);
+      const lines = textBefore.split('\n');
+      let visualLinesBefore = 0;
+      for (let i = 0; i < lines.length; i++) {
+        visualLinesBefore += Math.max(1, Math.ceil(lines[i].length / 90));
+      }
+
+      setTimeout(() => {
+        const lineHeight = 19.5;
+        textArea.scrollTop = Math.max(0, 16 + (visualLinesBefore - 5) * lineHeight);
+      }, 10);
     }
   };
 
@@ -557,22 +253,70 @@ const Exams = () => {
     return getInitialExams();
   });
 
-  // Tải đề thi từ Supabase khi component mount
-  // Tải danh sách đề thi (Stale-While-Revalidate)
+  const [isSyncingExams, setIsSyncingExams] = useState(false);
+
+  const syncExamsFromCloud = async (showLoader = false) => {
+    if (showLoader) setIsSyncingExams(true);
+    try {
+      const freshData = await getExams(true);
+      if (Array.isArray(freshData)) {
+        setExams(freshData);
+      }
+    } catch (err) {
+      console.error('Background sync exams error:', err);
+    } finally {
+      if (showLoader) setIsSyncingExams(false);
+    }
+  };
+
+  // Tải danh sách đề thi (Stale-While-Revalidate + Realtime + Polling)
   useEffect(() => {
-    // 1. Lấy dữ liệu local (nhanh, 0 độ trễ)
+    let active = true;
+
     getExams(false).then(data => {
-      if (Array.isArray(data) && data.length > 0) setExams(data);
-      // 2. Kéo dữ liệu mới nhất từ mây ở chế độ nền
-      getExams(true).then(freshData => {
-        if (Array.isArray(freshData)) setExams(freshData);
-      }).catch(err => console.error('Background sync exams error:', err));
+      if (active && Array.isArray(data) && data.length > 0) setExams(data);
     }).catch(err => console.error('Local exams error:', err));
+
+    syncExamsFromCloud(false);
+
+    const unsubRealtime = subscribeToExams(() => syncExamsFromCloud(false));
+    const handleExamsUpdated = () => syncExamsFromCloud(false);
+    const handleVisibilityOrFocus = () => {
+      if (document.visibilityState === 'visible') {
+        syncExamsFromCloud(false);
+      }
+    };
+
+    window.addEventListener('exams_updated', handleExamsUpdated);
+    window.addEventListener('focus', handleVisibilityOrFocus);
+    document.addEventListener('visibilitychange', handleVisibilityOrFocus);
+
+    const pollInterval = setInterval(() => {
+      if (!document.hidden) {
+        syncExamsFromCloud(false);
+      }
+    }, 15000);
+
+    return () => {
+      active = false;
+      unsubRealtime();
+      window.removeEventListener('exams_updated', handleExamsUpdated);
+      window.removeEventListener('focus', handleVisibilityOrFocus);
+      document.removeEventListener('visibilitychange', handleVisibilityOrFocus);
+      clearInterval(pollInterval);
+    };
   }, []);
 
-  // Lưu cache localStorage khi exams thay đổi (đồng bộ Supabase xảy ra trong từng action)
+  // Lưu cache localStorage an toàn khi exams thay đổi (không làm sập UI nếu vượt quota)
   useEffect(() => {
-    localStorage.setItem(EXAMS_STORAGE_KEY, JSON.stringify(exams));
+    if (!Array.isArray(exams) || exams.length === 0) return;
+    try {
+      localStorage.setItem(EXAMS_STORAGE_KEY, JSON.stringify(exams));
+    } catch {
+      try {
+        localStorage.removeItem(EXAMS_STORAGE_KEY);
+      } catch { }
+    }
   }, [exams]);
 
   const currentCurriculum = ALL_CURRICULA[activeGradeFilter]?.data || null;
@@ -636,6 +380,8 @@ const Exams = () => {
 
   // Modal Soạn đề LaTeX
   const [isEditorOpen, setIsEditorOpen] = useState(false);
+  const [isSavingExam, setIsSavingExam] = useState(false);
+  const [tikzCompileStatus, setTikzCompileStatus] = useState('');
   const [editorQuestions, setEditorQuestions] = useState([]);
   const [editingExamId, setEditingExamId] = useState(null);
   const [examFormData, setExamFormData] = useState({
@@ -646,11 +392,26 @@ const Exams = () => {
     duration: 15,
     latexBulkCode: '',
     pointsConfig: {
-      multipleChoice: 0.25,
-      shortAnswer: 0.5,
-      trueFalse: { correct1: 0.1, correct2: 0.25, correct3: 0.5, correct4: 1.0 }
+      ...DEFAULT_POINTS_CONFIG,
+      trueFalse: { ...DEFAULT_POINTS_CONFIG.trueFalse }
     }
   });
+  const debouncedBulkCode = useDebouncedValue(examFormData.latexBulkCode, 280);
+  const lastImmediateParsedCodeRef = useRef('');
+
+  // Debounce re-parsing + re-rendering MathView cards when typing long LaTeX exams
+  useEffect(() => {
+    if (!isEditorOpen) return;
+    warmUpCompilerBackend();
+  }, [isEditorOpen]);
+
+  useEffect(() => {
+    if (!isEditorOpen) return;
+    if (debouncedBulkCode === lastImmediateParsedCodeRef.current) return;
+    lastImmediateParsedCodeRef.current = debouncedBulkCode;
+    const existingExam = editingExamId ? exams.find(e => e.id === editingExamId) : null;
+    setEditorQuestions(parseLatexStringToQuestions(debouncedBulkCode, existingExam?.questions || []));
+  }, [debouncedBulkCode, isEditorOpen]);
 
   // Lấy ID để lưu tiến độ (học sinh thì lấy ID thực, giáo viên thì dùng tạm để test)
   const trackingId = isStudent ? currentStudentId : (isTeacher ? 'teacher_preview' : null);
@@ -699,7 +460,7 @@ const Exams = () => {
           }
         }
       }
-    } catch {}
+    } catch { }
     return {
       id: String(currentStudentId),
       name: String(currentStudentId),
@@ -986,9 +747,9 @@ const Exams = () => {
     if (room.force_fullscreen) {
       try {
         if (!document.fullscreenElement) {
-          document.documentElement.requestFullscreen().catch(() => {});
+          document.documentElement.requestFullscreen().catch(() => { });
         }
-      } catch {}
+      } catch { }
     }
   };
 
@@ -998,7 +759,7 @@ const Exams = () => {
       document.body.classList.remove('exam-taking-mode');
       return;
     }
-    
+
     document.body.classList.add('exam-taking-mode');
 
     const maxAllowed = currentRoom.max_violations !== undefined ? Number(currentRoom.max_violations) : 1;
@@ -1106,12 +867,12 @@ const Exams = () => {
         Object.keys(allHistory).forEach(examId => {
           const validSessions = allHistory[examId]
             .filter(session => enrolledStudents[session.studentId])
-              .map(session => ({
-                ...session,
-                studentName: enrolledStudents[session.studentId]?.name || 'Ẩn danh',
-                className: enrolledStudents[session.studentId]?.className || ''
-              }));
-          
+            .map(session => ({
+              ...session,
+              studentName: enrolledStudents[session.studentId]?.name || 'Ẩn danh',
+              className: enrolledStudents[session.studentId]?.className || ''
+            }));
+
           if (validSessions.length > 0) {
             stats[examId] = validSessions;
           }
@@ -1139,7 +900,7 @@ const Exams = () => {
           setTimeLeft(entry.timeLeft || (ex.duration * 60));
           setExamMode('taking');
           setCurrentQuestionIndex(0);
-          
+
           navigate(location.pathname, { replace: true });
         }
       }
@@ -1167,7 +928,7 @@ const Exams = () => {
         } else {
           alert('Đề thi này chưa có câu hỏi hoặc đang được cập nhật.');
         }
-        
+
         // Clear state to avoid reopening on reload
         navigate(location.pathname, { replace: true, state: {} });
       }
@@ -1205,7 +966,7 @@ const Exams = () => {
   const handleStartExam = (exam) => {
     if (!exam.questions || exam.questions.length === 0) {
       if (isTeacher) {
-        handleOpenEditCurriculumExam({ id: exam.id, name: exam.title, duration: exam.duration }, { chapterId: exam.chapterId }, exam.grade);
+        handleOpenEditSpecificExam(exam, { id: exam.curriculumId || exam.id, name: exam.title, duration: exam.duration }, { chapterId: exam.chapterId }, exam.grade);
       } else {
         alert('Bài kiểm tra này đang được giáo viên cập nhật đề. Vui lòng quay lại sau!');
       }
@@ -1305,7 +1066,7 @@ const Exams = () => {
     clearInterval(timerRef.current);
 
     if (document.fullscreenElement && document.exitFullscreen) {
-      document.exitFullscreen().catch(() => {});
+      document.exitFullscreen().catch(() => { });
     }
 
     let correctCount = 0;
@@ -1329,8 +1090,8 @@ const Exams = () => {
         let subCorrect = 0;
         let hasAnyPick = false;
         (q.options || []).forEach((opt, optIdx) => {
-          let userPick = uAns?.[opt.key] 
-            ?? uAns?.[opt.key?.toLowerCase()] 
+          let userPick = uAns?.[opt.key]
+            ?? uAns?.[opt.key?.toLowerCase()]
             ?? uAns?.[opt.key?.toUpperCase()];
           if (userPick === undefined && Array.isArray(uAns)) {
             userPick = uAns[optIdx];
@@ -1405,8 +1166,8 @@ const Exams = () => {
     });
 
     const totalQuestions = currentExam.questions.length;
-    const score = hasPointsConfig 
-      ? Number(totalCalculatedScore.toFixed(2)) 
+    const score = hasPointsConfig
+      ? Number(totalCalculatedScore.toFixed(2))
       : (totalQuestions > 0 ? Number(((correctCount / totalQuestions) * 10).toFixed(1)) : 0);
     const timeSpentSeconds = (currentExam.duration * 60) - timeLeft;
 
@@ -1465,7 +1226,7 @@ const Exams = () => {
         const examHistory = await getStudentHistory(currentStudentId);
         const pastAttempts = examHistory[currentExam.id] || [];
         bestPastScore = pastAttempts.reduce((max, a) => Math.max(max, Number(a.score)), -1);
-        
+
         totalUniqueExams = Object.keys(examHistory).length;
         if (pastAttempts.length === 0) totalUniqueExams++; // Đề thi này là mới tinh
       }
@@ -1629,9 +1390,10 @@ const Exams = () => {
     let max = 0;
     const pConfig = exam.pointsConfig;
     (exam.questions || []).forEach(q => {
-      if (q.questionType === 'multiple_choice' || !q.questionType) max += pConfig.multipleChoice;
-      else if (q.questionType === 'short_answer') max += pConfig.shortAnswer;
-      else if (q.questionType === 'true_false') max += pConfig.trueFalse.correct4;
+      if (q.questionType === 'multiple_choice' || !q.questionType) max += parseFloat(pConfig.multipleChoice) || 0;
+      else if (q.questionType === 'short_answer') max += parseFloat(pConfig.shortAnswer) || 0;
+      else if (q.questionType === 'essay') max += parseFloat(pConfig.essay) || 0;
+      else if (q.questionType === 'true_false') max += parseFloat(pConfig.trueFalse?.correct4) || 0;
     });
     return Number(max.toFixed(2));
   };
@@ -1652,11 +1414,11 @@ const Exams = () => {
       duration: defaultGrade === 'grade-thptqg' ? 90 : (defaultGrade === 'grade-vact' ? 60 : 15),
       latexBulkCode: '', // Để trống để hiển thị placeholder mờ gợi ý
       pointsConfig: {
-        multipleChoice: 0.25,
-        shortAnswer: 0.5,
-        trueFalse: { correct1: 0.1, correct2: 0.25, correct3: 0.5, correct4: 1.0 }
+        ...DEFAULT_POINTS_CONFIG,
+        trueFalse: { ...DEFAULT_POINTS_CONFIG.trueFalse }
       }
     });
+    lastImmediateParsedCodeRef.current = '';
     setEditorQuestions([]);
     setIsEditorOpen(true);
   };
@@ -1674,11 +1436,11 @@ const Exams = () => {
       duration: item.duration || 15,
       latexBulkCode: '',
       pointsConfig: {
-        multipleChoice: 0.25,
-        shortAnswer: 0.5,
-        trueFalse: { correct1: 0.1, correct2: 0.25, correct3: 0.5, correct4: 1.0 }
+        ...DEFAULT_POINTS_CONFIG,
+        trueFalse: { ...DEFAULT_POINTS_CONFIG.trueFalse }
       }
     });
+    lastImmediateParsedCodeRef.current = '';
     setEditorQuestions([]);
     setIsEditorOpen(true);
   };
@@ -1687,7 +1449,9 @@ const Exams = () => {
     try {
       const qs = exam.questions || [];
       const hasExistingQs = qs.length > 0;
-      const latexStr = hasExistingQs ? questionsToLatexString(qs) : '';
+      const latexStr = (typeof exam.latexBulkCode === 'string' && exam.latexBulkCode.length > 0)
+        ? exam.latexBulkCode
+        : (hasExistingQs ? questionsToLatexString(qs) : '');
 
       setEditingExamId(exam.id);
       setExamFormData({
@@ -1697,12 +1461,15 @@ const Exams = () => {
         title: exam.title,
         duration: exam.duration || 15,
         latexBulkCode: latexStr,
-        pointsConfig: exam.pointsConfig || {
-          multipleChoice: 0.25,
-          shortAnswer: 0.5,
-          trueFalse: { correct1: 0.1, correct2: 0.25, correct3: 0.5, correct4: 1.0 }
-        }
+        pointsConfig: exam.pointsConfig
+          ? {
+              ...DEFAULT_POINTS_CONFIG,
+              ...exam.pointsConfig,
+              trueFalse: { ...DEFAULT_POINTS_CONFIG.trueFalse, ...(exam.pointsConfig.trueFalse || {}) }
+            }
+          : { ...DEFAULT_POINTS_CONFIG, trueFalse: { ...DEFAULT_POINTS_CONFIG.trueFalse } }
       });
+      lastImmediateParsedCodeRef.current = latexStr;
       setEditorQuestions(hasExistingQs ? qs.map(cleanQuestionObj) : []);
       setIsEditorOpen(true);
     } catch (e) {
@@ -1715,13 +1482,15 @@ const Exams = () => {
     try {
       const qs = exam.questions || [];
       const hasExistingQs = qs.length > 0;
-      const latexStr = hasExistingQs ? questionsToLatexString(qs) : '';
-      
+      const latexStr = (typeof exam.latexBulkCode === 'string' && exam.latexBulkCode.length > 0)
+        ? exam.latexBulkCode
+        : (hasExistingQs ? questionsToLatexString(qs) : '');
+
       if (!latexStr) {
         alert("Đề thi này chưa có nội dung (không có câu hỏi).");
         return;
       }
-      
+
       const blob = new Blob([latexStr], { type: 'text/plain;charset=utf-8' });
       const url = URL.createObjectURL(blob);
       const link = document.createElement('a');
@@ -1740,11 +1509,14 @@ const Exams = () => {
   const handleDeleteSpecificExam = async (examId, examTitle) => {
     if (window.confirm(`Bạn có chắc chắn muốn xóa đề thi "${examTitle}" không?`)) {
       try {
-        await deleteExam(examId);
+        const res = await deleteExam(examId);
+        if (res && res.success === false) {
+          throw new Error(res.error || 'Lỗi xóa đề thi trên máy chủ');
+        }
         setExams(prev => prev.filter(e => e.id !== examId));
       } catch (err) {
         console.error('Lỗi khi xóa đề thi:', err);
-        alert('Không thể xóa đề thi. Vui lòng thử lại.');
+        alert('Không thể xóa đề thi: ' + (err.message || 'Vui lòng thử lại.'));
       }
     }
   };
@@ -1752,7 +1524,9 @@ const Exams = () => {
   const handleOpenEditFreeformExam = (exam) => {
     const qs = exam.questions || [];
     const hasExistingQs = qs.length > 0;
-    const latexStr = hasExistingQs ? questionsToLatexString(qs) : '';
+    const latexStr = (typeof exam.latexBulkCode === 'string' && exam.latexBulkCode.length > 0)
+      ? exam.latexBulkCode
+      : (hasExistingQs ? questionsToLatexString(qs) : '');
 
     setEditingExamId(exam.id);
     setExamFormData({
@@ -1762,12 +1536,15 @@ const Exams = () => {
       title: exam.title,
       duration: exam.duration || 60,
       latexBulkCode: latexStr,
-      pointsConfig: exam.pointsConfig || {
-        multipleChoice: 0.25,
-        shortAnswer: 0.5,
-        trueFalse: { correct1: 0.1, correct2: 0.25, correct3: 0.5, correct4: 1.0 }
-      }
+      pointsConfig: exam.pointsConfig
+        ? {
+            ...DEFAULT_POINTS_CONFIG,
+            ...exam.pointsConfig,
+            trueFalse: { ...DEFAULT_POINTS_CONFIG.trueFalse, ...(exam.pointsConfig.trueFalse || {}) }
+          }
+        : { ...DEFAULT_POINTS_CONFIG, trueFalse: { ...DEFAULT_POINTS_CONFIG.trueFalse } }
     });
+    lastImmediateParsedCodeRef.current = latexStr;
     setEditorQuestions(hasExistingQs ? qs.map(cleanQuestionObj) : []);
     setIsEditorOpen(true);
   };
@@ -1775,11 +1552,14 @@ const Exams = () => {
   const handleDeleteFreeformExam = async (examId, examTitle) => {
     if (window.confirm(`Bạn có chắc chắn muốn xóa đề thi "${examTitle}" không?`)) {
       try {
-        await deleteExam(examId);
+        const res = await deleteExam(examId);
+        if (res && res.success === false) {
+          throw new Error(res.error || 'Lỗi xóa đề thi trên máy chủ');
+        }
         setExams(prev => prev.filter(e => e.id !== examId));
       } catch (err) {
         console.error('Lỗi khi xóa đề thi:', err);
-        alert('Không thể xóa đề thi tự do. Vui lòng thử lại.');
+        alert('Không thể xóa đề thi tự do: ' + (err.message || 'Vui lòng thử lại.'));
       }
     }
   };
@@ -1790,9 +1570,17 @@ const Exams = () => {
     const updated = { ...target, isHidden: !target.isHidden };
     setExams(prev => prev.map(ex => ex.id === examId ? updated : ex));
     try {
-      await saveExam(updated);
+      const res = await saveExam(updated);
+      if (res && res.success === false) {
+        throw new Error(res.error || 'Không thể cập nhật lên máy chủ');
+      }
+      if (res?.exam) {
+        setExams(prev => prev.map(ex => ex.id === examId ? res.exam : ex));
+      }
     } catch (err) {
       console.error('Lỗi lưu trạng thái ẩn/hiện đề thi:', err);
+      setExams(prev => prev.map(ex => ex.id === examId ? target : ex));
+      alert('Không thể cập nhật trạng thái ẩn/hiện đề thi: ' + (err.message || 'Vui lòng thử lại.'));
     }
   };
 
@@ -1802,7 +1590,7 @@ const Exams = () => {
 
     try {
       await deleteExamSession(session.id, session.studentId, examId, session.completedAt);
-      
+
       setTeacherExamStats(prev => {
         const stats = { ...prev };
         if (stats[examId]) {
@@ -1860,22 +1648,19 @@ const Exams = () => {
     if (!file) return;
     const reader = new FileReader();
     reader.onload = (event) => {
-      // Chuẩn hóa Unicode (NFC) khi đọc file
+      // Chuẩn hóa Unicode (NFC) nhưng giữ nguyên 100% nội dung mã nguồn LaTeX gốc (kể cả % dư, khoảng trắng, ghi chú)
       const content = event.target.result.normalize('NFC');
       const parsed = parseLatexStringToQuestions(content);
-      if (parsed.length > 0) {
-        setEditorQuestions(parsed);
-        const standardizedLatex = questionsToLatexString(parsed);
-        setExamFormData(prev => ({ ...prev, latexBulkCode: standardizedLatex }));
-        setTimeout(() => {
-          alert(`Đã nhận diện và chuẩn hóa thành công ${parsed.length} câu hỏi từ tệp "${file.name}"!`);
-        }, 100);
-      } else {
-        setExamFormData(prev => ({ ...prev, latexBulkCode: content }));
-        setTimeout(() => {
-          alert(`Đã tải nội dung file "${file.name}". Vui lòng kiểm tra lại cấu trúc LaTeX!`);
-        }, 100);
-      }
+      lastImmediateParsedCodeRef.current = content;
+      setEditorQuestions(parsed);
+      setExamFormData(prev => ({ ...prev, latexBulkCode: content }));
+      setTimeout(() => {
+        if (parsed.length > 0) {
+          alert(`Đã nạp toàn bộ nội dung tệp "${file.name}" và biên dịch thành công ${parsed.length} câu hỏi!`);
+        } else {
+          alert(`Đã nạp toàn bộ nội dung file "${file.name}". Vui lòng kiểm tra lại cấu trúc LaTeX!`);
+        }
+      }, 100);
     };
     reader.readAsText(file);
   };
@@ -1883,6 +1668,7 @@ const Exams = () => {
   const handleUploadTexFile = (e) => {
     const file = e.target.files?.[0];
     processUploadedFile(file);
+    if (e.target) e.target.value = '';
   };
 
   const handleDragOver = (e) => {
@@ -1909,15 +1695,13 @@ const Exams = () => {
 
   const handleParseLatexInput = () => {
     const existingExam = editingExamId ? exams.find(e => e.id === editingExamId) : null;
-    const parsed = parseLatexStringToQuestions(examFormData.latexBulkCode, existingExam?.questions || editorQuestions);
+    const rawCode = examFormData.latexBulkCode || '';
+    const parsed = parseLatexStringToQuestions(rawCode, existingExam?.questions || editorQuestions);
+    lastImmediateParsedCodeRef.current = rawCode;
+    setEditorQuestions(parsed);
     if (parsed.length > 0) {
-      setEditorQuestions(parsed);
-      
-      const standardizedLatex = questionsToLatexString(parsed);
-      setExamFormData(prev => ({ ...prev, latexBulkCode: standardizedLatex }));
-      
       setTimeout(() => {
-        alert(`Đã nhận diện và chuẩn hóa thành công ${parsed.length} câu hỏi chuẩn LaTeX!`);
+        alert(`Đã biên dịch xong ${parsed.length} câu hỏi và giữ nguyên 100% mã nguồn LaTeX!`);
       }, 100);
     } else {
       setTimeout(() => {
@@ -1928,9 +1712,10 @@ const Exams = () => {
 
   const handleSaveExam = async (e) => {
     e.preventDefault();
-    
+    if (isSavingExam) return;
+
     let finalQuestions = editorQuestions;
-    const existingExam = editingExamId ? exams.find(e => e.id === editingExamId) : null;
+    const existingExam = editingExamId ? exams.find(ex => ex.id === editingExamId) : null;
     const parsed = parseLatexStringToQuestions(examFormData.latexBulkCode, existingExam?.questions || editorQuestions);
     if (parsed.length > 0) {
       finalQuestions = parsed;
@@ -1944,6 +1729,7 @@ const Exams = () => {
     const examId = editingExamId || ('exam_' + Date.now() + '_' + Math.random().toString(36).substr(2, 5));
 
     const newExamObj = {
+      ...(existingExam || {}),
       id: examId,
       curriculumId: examFormData.itemId,
       chapterId: examFormData.chapterId,
@@ -1952,51 +1738,86 @@ const Exams = () => {
       gradeLabel: ALL_CURRICULA[examFormData.grade]?.label || 'Toán học',
       duration: parseInt(examFormData.duration, 10) || 15,
       questions: finalQuestions,
-      pointsConfig: examFormData.pointsConfig
+      latexBulkCode: examFormData.latexBulkCode,
+      pointsConfig: examFormData.pointsConfig,
+      isPublished: existingExam?.isPublished !== undefined ? existingExam.isPublished : true,
+      isHidden: existingExam?.isHidden === true,
     };
 
-    if (editingExamId) {
-      setExams(prev => prev.map(e => e.id === editingExamId ? newExamObj : e));
-    } else {
-      setExams(prev => [newExamObj, ...prev]);
-    }
+    setIsSavingExam(true);
+    setTikzCompileStatus('');
+    try {
+      // Tự động biên dịch & đẩy các hình TikZ mới lên Supabase Storage CDN (ưu tiên local localhost:3001)
+      const tikzBlocks = extractExamTikzBlocks(newExamObj);
+      if (tikzBlocks.length > 0) {
+        const isCompilerLive = await checkBackendHealth();
+        if (isCompilerLive) {
+          setTikzCompileStatus(`Đang biên dịch hình TikZ (0/${tikzBlocks.length})...`);
+          const tikzRes = await buildExamTikzToCdn(
+            newExamObj,
+            existingExam?.cached_svgs || {},
+            null,
+            (done, total) => setTikzCompileStatus(`Đang biên dịch hình TikZ (${done}/${total})...`)
+          );
+          if (tikzRes.bucketMissing && Object.keys(tikzRes.fallbackCache || {}).length > 0) {
+            newExamObj.cached_svgs = { ...(existingExam?.cached_svgs || {}), ...tikzRes.fallbackCache };
+          }
+        }
+      }
+      setTikzCompileStatus('Đang lưu lên hệ thống...');
 
-    // Lưu trực tiếp lên Supabase / LocalStorage
-    await saveExam(newExamObj);
+      // Lưu trực tiếp lên Supabase trước khi đóng modal để tránh mất đề khi reset/F5
+      const saveRes = await saveExam(newExamObj);
+      if (saveRes && saveRes.success === false) {
+        alert(`⚠️ Không thể lưu đề thi lên máy chủ: ${saveRes.error || 'Lỗi kết nối'}.\nVui lòng kiểm tra kết nối mạng và thử lưu lại!`);
+        return;
+      }
 
-    let regradeNote = '';
-    if (editingExamId) {
-      // Tự động chấm lại toàn bộ bài làm của học sinh nếu đề thi được sửa
-      try {
-        const regradeRes = await regradeExamSessions(newExamObj);
-        // Cập nhật teacherExamStats state trực tiếp để giáo viên thấy điểm mới ngay lập tức
-        setTeacherExamStats(prev => {
-          if (!prev[editingExamId]) return prev;
-          const updatedSessions = prev[editingExamId].map(session => {
-            const recalculated = calculateExamScore(newExamObj, session.answers);
+      const savedExam = saveRes?.exam ? { ...newExamObj, ...saveRes.exam } : newExamObj;
+
+      if (editingExamId) {
+        setExams(prev => prev.map(ex => ex.id === editingExamId ? savedExam : ex));
+      } else {
+        setExams(prev => [savedExam, ...prev.filter(ex => ex.id !== savedExam.id)]);
+      }
+
+      let regradeNote = '';
+      if (editingExamId) {
+        // Tự động chấm lại toàn bộ bài làm của học sinh nếu đề thi được sửa
+        try {
+          const regradeRes = await regradeExamSessions(savedExam);
+          // Cập nhật teacherExamStats state trực tiếp để giáo viên thấy điểm mới ngay lập tức
+          setTeacherExamStats(prev => {
+            if (!prev[editingExamId]) return prev;
+            const updatedSessions = prev[editingExamId].map(session => {
+              const recalculated = calculateExamScore(savedExam, session.answers);
+              return {
+                ...session,
+                score: recalculated.score,
+                correctCount: recalculated.correctCount,
+                totalQuestions: recalculated.totalQuestions
+              };
+            });
             return {
-              ...session,
-              score: recalculated.score,
-              correctCount: recalculated.correctCount,
-              totalQuestions: recalculated.totalQuestions
+              ...prev,
+              [editingExamId]: updatedSessions
             };
           });
-          return {
-            ...prev,
-            [editingExamId]: updatedSessions
-          };
-        });
 
-        if (regradeRes.updatedCount > 0) {
-          regradeNote = `\n\n🎯 Đã tự động chấm lại và cập nhật điểm mới cho ${regradeRes.updatedCount} bài làm của học sinh!`;
+          if (regradeRes.updatedCount > 0) {
+            regradeNote = `\n\n🎯 Đã tự động chấm lại và cập nhật điểm mới cho ${regradeRes.updatedCount} bài làm của học sinh!`;
+          }
+        } catch (regradeErr) {
+          console.warn('Lỗi khi tự động chấm lại bài làm sau khi sửa đề:', regradeErr);
         }
-      } catch (regradeErr) {
-        console.warn('Lỗi khi tự động chấm lại bài làm sau khi sửa đề:', regradeErr);
       }
-    }
 
-    setIsEditorOpen(false);
-    alert(`Đã lưu thành công bài kiểm tra: "${newExamObj.title}" với ${finalQuestions.length} câu hỏi!${regradeNote}`);
+      setIsEditorOpen(false);
+      alert(`Đã lưu thành công bài kiểm tra: "${savedExam.title}" với ${finalQuestions.length} câu hỏi!${regradeNote}`);
+    } finally {
+      setIsSavingExam(false);
+      setTikzCompileStatus('');
+    }
   };
 
   const handleRegradeExam = async (e, targetExam) => {
@@ -2033,18 +1854,10 @@ const Exams = () => {
     const filtered = exams.filter(e => (e.curriculumId === currId || e.id === currId) && e.questions?.length > 0);
     // Sắp xếp đề cũ lên trên (Đề 1), đề mới xuống dưới (Đề 2, 3...)
     return filtered.sort((a, b) => {
-      const timeA = parseInt(a.id.split('_')[1]) || 0;
-      const timeB = parseInt(b.id.split('_')[1]) || 0;
+      const timeA = (a.createdAt ? new Date(a.createdAt).getTime() : 0) || parseInt(String(a.id).split('_')[1], 10) || 0;
+      const timeB = (b.createdAt ? new Date(b.createdAt).getTime() : 0) || parseInt(String(b.id).split('_')[1], 10) || 0;
       return timeA - timeB;
     });
-  };
-
-  // Helper trả về nhãn loại câu hỏi
-  const getQuestionTypeBadge = (type) => {
-    if (type === 'true_false') return <span className="qtype-pill is-tf">Trắc nghiệm Đúng / Sai</span>;
-    if (type === 'short_answer') return <span className="qtype-pill is-sa">Trả lời ngắn</span>;
-    if (type === 'essay') return <span className="qtype-pill is-essay">Tự luận</span>;
-    return <span className="qtype-pill is-mc">Trắc nghiệm 4 lựa chọn</span>;
   };
 
   // Helper render popup xác nhận nộp bài thi (In-app, chống mất focus window)
@@ -2057,8 +1870,8 @@ const Exams = () => {
     const isComplete = answeredCount === totalCount;
 
     return createPortal(
-      <div 
-        className="oem-overlay" 
+      <div
+        className="oem-overlay"
         style={{ zIndex: 9999998 }}
         onClick={() => {
           setShowSubmitConfirmModal(false);
@@ -2067,15 +1880,15 @@ const Exams = () => {
           }, 600);
         }}
       >
-        <div 
-          className="card" 
-          style={{ 
-            maxWidth: 440, 
-            width: '92%', 
-            padding: '2.25rem 1.75rem', 
-            textAlign: 'center', 
-            background: 'var(--surface-color, #ffffff)', 
-            boxShadow: '0 25px 60px rgba(0, 0, 0, 0.3)', 
+        <div
+          className="card"
+          style={{
+            maxWidth: 440,
+            width: '92%',
+            padding: '2.25rem 1.75rem',
+            textAlign: 'center',
+            background: 'var(--surface-color, #ffffff)',
+            boxShadow: '0 25px 60px rgba(0, 0, 0, 0.3)',
             borderRadius: '1.25rem',
             border: '1px solid var(--border-color)',
             animation: 'oemFadeIn 0.2s ease-out'
@@ -2117,7 +1930,7 @@ const Exams = () => {
           </p>
 
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' }}>
-            <button 
+            <button
               type="button"
               className="btn btn-outline"
               style={{ padding: '0.75rem', fontSize: '0.92rem', fontWeight: 600, justifyContent: 'center' }}
@@ -2130,15 +1943,15 @@ const Exams = () => {
             >
               Làm tiếp
             </button>
-            <button 
+            <button
               type="button"
               className="btn btn-primary"
-              style={{ 
-                padding: '0.75rem', 
-                fontSize: '0.92rem', 
-                fontWeight: 700, 
-                justifyContent: 'center', 
-                background: '#10b981', 
+              style={{
+                padding: '0.75rem',
+                fontSize: '0.92rem',
+                fontWeight: 700,
+                justifyContent: 'center',
+                background: '#10b981',
                 borderColor: '#10b981',
                 boxShadow: '0 4px 14px rgba(16, 185, 129, 0.35)'
               }}
@@ -2165,29 +1978,29 @@ const Exams = () => {
 
     return createPortal(
       <div className="oem-overlay" style={{ zIndex: 9999999 }}>
-        <div 
-          className="card" 
-          style={{ 
-            maxWidth: 480, 
-            width: '92%', 
-            padding: '2.25rem 1.75rem', 
-            textAlign: 'center', 
-            border: '2px solid #ef4444', 
-            background: 'var(--surface-color, #ffffff)', 
-            boxShadow: '0 25px 60px rgba(239, 68, 68, 0.45)', 
+        <div
+          className="card"
+          style={{
+            maxWidth: 480,
+            width: '92%',
+            padding: '2.25rem 1.75rem',
+            textAlign: 'center',
+            border: '2px solid #ef4444',
+            background: 'var(--surface-color, #ffffff)',
+            boxShadow: '0 25px 60px rgba(239, 68, 68, 0.45)',
             borderRadius: '1.25rem',
             animation: 'oemFadeIn 0.25s ease-out'
           }}
         >
-          <div style={{ 
-            width: 72, 
-            height: 72, 
-            borderRadius: '50%', 
-            background: 'rgba(239, 68, 68, 0.12)', 
-            color: '#ef4444', 
-            display: 'flex', 
-            alignItems: 'center', 
-            justifyContent: 'center', 
+          <div style={{
+            width: 72,
+            height: 72,
+            borderRadius: '50%',
+            background: 'rgba(239, 68, 68, 0.12)',
+            color: '#ef4444',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
             margin: '0 auto 1.25rem',
             border: '2px dashed rgba(239, 68, 68, 0.4)'
           }}>
@@ -2202,11 +2015,11 @@ const Exams = () => {
             Hệ thống phát hiện: <strong style={{ color: '#dc2626' }}>{antiCheatReason || 'Chuyển tab hoặc rời màn hình làm bài thi'}</strong>
           </p>
 
-          <div style={{ 
-            background: 'rgba(239, 68, 68, 0.06)', 
-            border: '1.5px solid rgba(239, 68, 68, 0.25)', 
-            padding: '1.1rem 1rem', 
-            borderRadius: '0.85rem', 
+          <div style={{
+            background: 'rgba(239, 68, 68, 0.06)',
+            border: '1.5px solid rgba(239, 68, 68, 0.25)',
+            padding: '1.1rem 1rem',
+            borderRadius: '0.85rem',
             marginBottom: '1.5rem',
             textAlign: 'center'
           }}>
@@ -2232,12 +2045,12 @@ const Exams = () => {
               </div>
             </div>
 
-            <div style={{ 
-              fontSize: '0.82rem', 
-              color: '#991b1b', 
-              background: 'rgba(239, 68, 68, 0.12)', 
-              padding: '0.65rem 0.85rem', 
-              borderRadius: '0.5rem', 
+            <div style={{
+              fontSize: '0.82rem',
+              color: '#991b1b',
+              background: 'rgba(239, 68, 68, 0.12)',
+              padding: '0.65rem 0.85rem',
+              borderRadius: '0.5rem',
               fontWeight: 600,
               lineHeight: '1.45',
               textAlign: 'left'
@@ -2260,12 +2073,12 @@ const Exams = () => {
           <button
             type="button"
             className="btn btn-primary"
-            style={{ 
-              width: '100%', 
-              padding: '0.85rem', 
-              fontWeight: 700, 
-              fontSize: '1rem', 
-              background: '#ef4444', 
+            style={{
+              width: '100%',
+              padding: '0.85rem',
+              fontWeight: 700,
+              fontSize: '1rem',
+              background: '#ef4444',
               borderColor: '#dc2626',
               borderRadius: '0.75rem',
               boxShadow: '0 4px 14px rgba(239, 68, 68, 0.4)',
@@ -2280,7 +2093,7 @@ const Exams = () => {
               isWarningModalOpenRef.current = false;
               lastViolationTimeRef.current = Date.now() + 2500;
               if (currentRoom?.force_fullscreen && !document.fullscreenElement) {
-                document.documentElement.requestFullscreen().catch(() => {});
+                document.documentElement.requestFullscreen().catch(() => { });
               }
             }}
           >
@@ -2294,187 +2107,208 @@ const Exams = () => {
 
   // ===================== RENDER: GIAO DIỆN LÀM BÀI THI =====================
   if (examMode === 'taking' && currentExam) {
+    const takingSections = groupQuestionsBySection(currentExam.questions);
     return (
       <div className="exam-taking-view">
 
 
         <div className="exam-taking-body">
           <div className="exam-questions-list" style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: '20px', overflowY: 'auto', paddingRight: '10px' }}>
-            {currentExam.questions.map((q, index) => {
-              const currentAnswer = userAnswers[q.id];
-              const isFlagged = !!flaggedQuestions[q.id];
-
-              return (
-                <div key={q.id} id={`question-${index}`} className="question-display-card card" style={{ scrollMarginTop: '20px', position: 'relative', zIndex: showKeypad === q.id ? 100 : 1 }}>
-                  <div className="question-card-header">
-                    <div className="question-number-badge">
-                      Câu {index + 1} {getQuestionTypeBadge(q.questionType)}
-                    </div>
-                    <button 
-                      className={`btn-flag ${isFlagged ? 'flagged' : ''}`}
-                      onClick={() => toggleFlagQuestion(q.id)}
-                      title="Đánh dấu câu này để kiểm tra lại sau"
-                    >
-                      <Flag size={16} /> {isFlagged ? 'Đã đánh dấu' : 'Đánh dấu xem lại'}
-                    </button>
-                  </div>
-
-                  <div className="question-math-content">
-                    <MathView text={q.content} cachedSvgs={currentExam?.cached_svgs || null} />
-                  </div>
-
-                  {q.questionType === 'true_false' && (
-                    <div className="tf-options-taking-table">
-                      <div className="tf-table-header">
-                        <span>Mệnh đề phát biểu</span>
-                        <div className="tf-col-actions">
-                          <span>Đúng</span>
-                          <span>Sai</span>
-                        </div>
-                      </div>
-                      {(q.options || []).map(opt => {
-                        const userChoice = currentAnswer?.[opt.key];
-                        return (
-                          <div key={opt.key} className="tf-taking-row">
-                            <div className="tf-statement-text">
-                              <strong>{opt.key})</strong> <MathView text={opt.text} cachedSvgs={currentExam?.cached_svgs || null} />
-                            </div>
-                            <div className="tf-btn-group">
-                              <button
-                                type="button"
-                                className={`tf-pick-btn btn-true ${userChoice === 'T' ? 'selected' : ''}`}
-                                onClick={() => handleSelectTrueFalse(q.id, opt.key, 'T')}
-                              >
-                                Đúng
-                              </button>
-                              <button
-                                type="button"
-                                className={`tf-pick-btn btn-false ${userChoice === 'F' ? 'selected' : ''}`}
-                                onClick={() => handleSelectTrueFalse(q.id, opt.key, 'F')}
-                              >
-                                Sai
-                              </button>
-                            </div>
-                          </div>
-                        );
-                      })}
-                    </div>
-                  )}
-
-                  {q.questionType === 'short_answer' && (
-                    <div className="short-ans-taking-box">
-                      <label className="sa-input-label">Trả lời:</label>
-                      <div className="sa-input-wrap" style={{ display: 'flex', gap: '8px', alignItems: 'flex-start' }}>
-                        <div style={{ position: 'relative', display: 'flex', gap: '6px' }}>
-                          <input 
-                            type="text"
-                            style={{
-                              position: 'absolute', top: 0, left: 0, width: '100%', height: '100%',
-                              opacity: 0, cursor: 'text', zIndex: 10
-                            }}
-                            maxLength={4}
-                            value={currentAnswer || ''}
-                            onChange={(e) => {
-                              let val = e.target.value.replace(/\./g, ','); // Convert dot to comma for better UX with numpads
-                              val = val.replace(/[^0-9,-]/g, '').slice(0, 4);
-                              handleInputShortAns(q.id, val);
-                            }}
-                            onFocus={() => setShowKeypad(null)}
-                          />
-                          {Array.from({ length: 4 }).map((_, i) => (
-                            <div key={i} style={{
-                              width: '42px', height: '52px', 
-                              border: '2px solid var(--border-color)', borderRadius: '6px',
-                              display: 'flex', alignItems: 'center', justifyContent: 'center',
-                              fontSize: '1.4rem', fontWeight: 'bold', background: 'var(--surface-color)',
-                              color: 'var(--text-color)',
-                              boxShadow: 'inset 0 1px 3px rgba(0,0,0,0.05)'
-                            }}>
-                              {(currentAnswer || '')[i] || ''}
-                            </div>
-                          ))}
-                          {showKeypad === q.id && (
-                            <div className="virtual-keypad card" style={{ position: 'absolute', top: '100%', left: 0, marginTop: '8px', zIndex: 50, padding: '10px', display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '6px', width: '220px', backgroundColor: 'var(--bg-color)', boxShadow: '0 4px 15px rgba(0,0,0,0.1)' }}>
-                              {['1','2','3','4','5','6','7','8','9','-','0',','].map(key => (
-                                <button 
-                                  key={key} 
-                                  className="btn-secondary" 
-                                  style={{ padding: '8px 0', fontSize: '1.1rem', fontWeight: '600' }}
-                                  onClick={() => {
-                                    if ((currentAnswer || '').length < 4) {
-                                      handleInputShortAns(q.id, (currentAnswer || '') + key);
-                                    }
-                                  }}
-                                >
-                                  {key}
-                                </button>
-                              ))}
-                              <button 
-                                className="btn-secondary" 
-                                style={{ gridColumn: 'span 2', padding: '8px 0', fontSize: '0.9rem', color: 'var(--danger-color)', fontWeight: 500 }}
-                                onClick={() => handleInputShortAns(q.id, (currentAnswer || '').slice(0, -1))}
-                              >
-                                Xóa (Del)
-                              </button>
-                              <button 
-                                className="btn-primary" 
-                                style={{ padding: '8px 0', fontSize: '0.9rem' }}
-                                onClick={() => setShowKeypad(null)}
-                              >
-                                Xong
-                              </button>
-                            </div>
-                          )}
-                        </div>
-                        <button 
-                          className={`btn-secondary ${showKeypad === q.id ? 'active' : ''}`}
-                          style={{ padding: '0.7rem', flexShrink: 0, backgroundColor: showKeypad === q.id ? 'var(--primary-color)' : '', color: showKeypad === q.id ? 'white' : '' }}
-                          onClick={() => setShowKeypad(showKeypad === q.id ? null : q.id)}
-                          title="Bàn phím số"
-                        >
-                          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="4" width="18" height="16" rx="2" ry="2"></rect><line x1="7" y1="9" x2="7" y2="9"></line><line x1="12" y1="9" x2="12" y2="9"></line><line x1="17" y1="9" x2="17" y2="9"></line><line x1="7" y1="13" x2="7" y2="13"></line><line x1="12" y1="13" x2="12" y2="13"></line><line x1="17" y1="13" x2="17" y2="13"></line><line x1="7" y1="17" x2="17" y2="17"></line></svg>
-                        </button>
-                      </div>
-                    </div>
-                  )}
-
-                  {q.questionType === 'essay' && (
-                    <div className="essay-taking-box">
-                      <p className="essay-taking-hint">
-                        📝 Đây là câu hỏi tự luận. Bạn hãy làm ra giấy nháp trước, sau khi nộp bài hệ thống sẽ cung cấp lời giải và biểu điểm chi tiết.
-                      </p>
-                      <textarea 
-                        className="input textarea-input" 
-                        rows="4" 
-                        placeholder="Ghi chú câu trả lời hoặc tóm tắt lời giải của bạn..."
-                        value={currentAnswer || ''}
-                        onChange={(e) => setUserAnswers({ ...userAnswers, [q.id]: e.target.value })}
-                      />
-                    </div>
-                  )}
-
-                  {(!q.questionType || q.questionType === 'multiple_choice') && (
-                    <div className="options-grid">
-                      {q.options.map((opt) => {
-                        const isSelected = currentAnswer === opt.key;
-                        return (
-                          <div 
-                            key={opt.key} 
-                            className={`option-choice-item ${isSelected ? 'selected' : ''}`}
-                            onClick={() => handleSelectOption(q.id, opt.key)}
-                          >
-                            <div className="option-key-circle">{opt.key}</div>
-                            <div className="option-text">
-                              <MathView text={opt.text} cachedSvgs={currentExam?.cached_svgs || null} />
-                            </div>
-                          </div>
-                        );
-                      })}
-                    </div>
-                  )}
+            {takingSections.map((section) => (
+              <React.Fragment key={`sec-take-${section.partIndex}`}>
+                <div className="exam-section-banner">
+                  <h3 className="exam-section-banner-title">{section.title}</h3>
+                  <span className="exam-section-banner-count">{section.items.length} câu</span>
                 </div>
-              );
-            })}
+                {section.items.map(({ question: q, globalIndex: index, localNumber }) => {
+                  const currentAnswer = userAnswers[q.id];
+                  const isFlagged = !!flaggedQuestions[q.id];
+
+                  return (
+                    <React.Fragment key={q.id || index}>
+                      {q.clusterContext && (
+                        <div className="cluster-context-box" style={{ padding: '1.15rem', background: 'var(--surface-color, #f8fafc)', borderLeft: '4px solid #3b82f6', borderRadius: '8px', border: '1px solid var(--border-color)' }}>
+                          <p style={{ fontWeight: 700, marginBottom: '0.6rem', fontSize: '1.05rem' }}>
+                            Dựa vào thông tin dưới đây để trả lời các câu từ {localNumber} đến {localNumber + q.clusterLength - 1}.
+                          </p>
+                          <div style={{ fontSize: '1.06rem' }}>
+                            <MathView text={q.clusterContext} cachedSvgs={currentExam?.cached_svgs || null} />
+                          </div>
+                        </div>
+                      )}
+                      <div id={`question-${index}`} className="question-display-card card" style={{ scrollMarginTop: '20px', position: 'relative', zIndex: showKeypad === q.id ? 100 : 1 }}>
+                        <div className="question-card-header">
+                          <div className="question-number-badge">
+                            Câu {localNumber}
+                          </div>
+                          <button
+                            className={`btn-flag ${isFlagged ? 'flagged' : ''}`}
+                            onClick={() => toggleFlagQuestion(q.id)}
+                            title="Đánh dấu câu này để kiểm tra lại sau"
+                          >
+                            <Flag size={16} /> {isFlagged ? 'Đã đánh dấu' : 'Đánh dấu xem lại'}
+                          </button>
+                        </div>
+
+                        <div className="question-math-content">
+                          <MathView text={q.content} cachedSvgs={currentExam?.cached_svgs || null} />
+                        </div>
+
+                        {q.questionType === 'true_false' && (
+                          <div className="tf-options-taking-table">
+                            <div className="tf-table-header">
+                              <span>Mệnh đề phát biểu</span>
+                              <div className="tf-col-actions">
+                                <span>Đúng</span>
+                                <span>Sai</span>
+                              </div>
+                            </div>
+                            {(q.options || []).map(opt => {
+                              const userChoice = currentAnswer?.[opt.key];
+                              return (
+                                <div key={opt.key} className="tf-taking-row">
+                                  <div className="tf-statement-text">
+                                    <strong>{opt.key})</strong> <MathView text={opt.text} cachedSvgs={currentExam?.cached_svgs || null} />
+                                  </div>
+                                  <div className="tf-btn-group">
+                                    <button
+                                      type="button"
+                                      className={`tf-pick-btn btn-true ${userChoice === 'T' ? 'selected' : ''}`}
+                                      onClick={() => handleSelectTrueFalse(q.id, opt.key, 'T')}
+                                    >
+                                      Đúng
+                                    </button>
+                                    <button
+                                      type="button"
+                                      className={`tf-pick-btn btn-false ${userChoice === 'F' ? 'selected' : ''}`}
+                                      onClick={() => handleSelectTrueFalse(q.id, opt.key, 'F')}
+                                    >
+                                      Sai
+                                    </button>
+                                  </div>
+                                </div>
+                              );
+                            })}
+                          </div>
+                        )}
+
+                        {q.questionType === 'short_answer' && (
+                          <div className="short-ans-taking-box">
+                            <label className="sa-input-label">Trả lời:</label>
+                            <div className="sa-input-wrap" style={{ display: 'flex', gap: '8px', alignItems: 'flex-start' }}>
+                              <div style={{ position: 'relative', display: 'flex', gap: '6px' }}>
+                                <input
+                                  type="text"
+                                  style={{
+                                    position: 'absolute', top: 0, left: 0, width: '100%', height: '100%',
+                                    opacity: 0, cursor: 'text', zIndex: 10
+                                  }}
+                                  maxLength={4}
+                                  value={currentAnswer || ''}
+                                  onChange={(e) => {
+                                    let val = e.target.value.replace(/\./g, ','); // Convert dot to comma for better UX with numpads
+                                    val = val.replace(/[^0-9,-]/g, '').slice(0, 4);
+                                    handleInputShortAns(q.id, val);
+                                  }}
+                                  onFocus={() => setShowKeypad(null)}
+                                />
+                                {Array.from({ length: 4 }).map((_, i) => (
+                                  <div key={i} style={{
+                                    width: '42px', height: '52px',
+                                    border: '2px solid var(--border-color)', borderRadius: '6px',
+                                    display: 'flex', alignItems: 'center', justifyContent: 'center',
+                                    fontSize: '1.4rem', fontWeight: 'bold', background: 'var(--surface-color)',
+                                    color: 'var(--text-color)',
+                                    boxShadow: 'inset 0 1px 3px rgba(0,0,0,0.05)'
+                                  }}>
+                                    {(currentAnswer || '')[i] || ''}
+                                  </div>
+                                ))}
+                                {showKeypad === q.id && (
+                                  <div className="virtual-keypad card" style={{ position: 'absolute', top: '100%', left: 0, marginTop: '8px', zIndex: 50, padding: '10px', display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '6px', width: '220px', backgroundColor: 'var(--bg-color)', boxShadow: '0 4px 15px rgba(0,0,0,0.1)' }}>
+                                    {['1', '2', '3', '4', '5', '6', '7', '8', '9', '-', '0', ','].map(key => (
+                                      <button
+                                        key={key}
+                                        className="btn-secondary"
+                                        style={{ padding: '8px 0', fontSize: '1.1rem', fontWeight: '600' }}
+                                        onClick={() => {
+                                          if ((currentAnswer || '').length < 4) {
+                                            handleInputShortAns(q.id, (currentAnswer || '') + key);
+                                          }
+                                        }}
+                                      >
+                                        {key}
+                                      </button>
+                                    ))}
+                                    <button
+                                      className="btn-secondary"
+                                      style={{ gridColumn: 'span 2', padding: '8px 0', fontSize: '0.9rem', color: 'var(--danger-color)', fontWeight: 500 }}
+                                      onClick={() => handleInputShortAns(q.id, (currentAnswer || '').slice(0, -1))}
+                                    >
+                                      Xóa (Del)
+                                    </button>
+                                    <button
+                                      className="btn-primary"
+                                      style={{ padding: '8px 0', fontSize: '0.9rem' }}
+                                      onClick={() => setShowKeypad(null)}
+                                    >
+                                      Xong
+                                    </button>
+                                  </div>
+                                )}
+                              </div>
+                              <button
+                                className={`btn-secondary ${showKeypad === q.id ? 'active' : ''}`}
+                                style={{ padding: '0.7rem', flexShrink: 0, backgroundColor: showKeypad === q.id ? 'var(--primary-color)' : '', color: showKeypad === q.id ? 'white' : '' }}
+                                onClick={() => setShowKeypad(showKeypad === q.id ? null : q.id)}
+                                title="Bàn phím số"
+                              >
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="4" width="18" height="16" rx="2" ry="2"></rect><line x1="7" y1="9" x2="7" y2="9"></line><line x1="12" y1="9" x2="12" y2="9"></line><line x1="17" y1="9" x2="17" y2="9"></line><line x1="7" y1="13" x2="7" y2="13"></line><line x1="12" y1="13" x2="12" y2="13"></line><line x1="17" y1="13" x2="17" y2="13"></line><line x1="7" y1="17" x2="17" y2="17"></line></svg>
+                              </button>
+                            </div>
+                          </div>
+                        )}
+
+                        {q.questionType === 'essay' && (
+                          <div className="essay-taking-box">
+                            <p className="essay-taking-hint">
+                              📝 Đây là câu hỏi tự luận. Bạn hãy làm ra giấy nháp trước, sau khi nộp bài hệ thống sẽ cung cấp lời giải và biểu điểm chi tiết.
+                            </p>
+                            <textarea
+                              className="input textarea-input"
+                              rows="4"
+                              placeholder="Ghi chú câu trả lời hoặc tóm tắt lời giải của bạn..."
+                              value={currentAnswer || ''}
+                              onChange={(e) => setUserAnswers({ ...userAnswers, [q.id]: e.target.value })}
+                            />
+                          </div>
+                        )}
+
+                        {(!q.questionType || q.questionType === 'multiple_choice') && (
+                          <div className="options-grid">
+                            {q.options.map((opt) => {
+                              const isSelected = currentAnswer === opt.key;
+                              return (
+                                <div
+                                  key={opt.key}
+                                  className={`option-choice-item ${isSelected ? 'selected' : ''}`}
+                                  onClick={() => handleSelectOption(q.id, opt.key)}
+                                >
+                                  <div className="option-key-circle">{opt.key}</div>
+                                  <div className="option-text">
+                                    <MathView text={opt.text} cachedSvgs={currentExam?.cached_svgs || null} />
+                                  </div>
+                                </div>
+                              );
+                            })}
+                          </div>
+                        )}
+                      </div>
+                    </React.Fragment>
+                  );
+                })}
+              </React.Fragment>
+            ))}
           </div>
 
           <div className="questions-palette-sidebar card">
@@ -2485,7 +2319,7 @@ const Exams = () => {
                   {Object.keys(userAnswers).length} / {currentExam.questions.length} câu đã làm
                 </span>
               </div>
-              
+
               <div className="exam-timer-box" style={{ background: 'var(--bg-color)', padding: '10px', borderRadius: '8px', display: 'flex', justifyContent: 'center', alignItems: 'center', gap: '8px', border: '1px solid var(--border-color)' }}>
                 <Clock size={20} className={timeLeft < 180 ? 'timer-icon-warning' : 'text-primary'} style={{ color: timeLeft < 180 ? '' : 'var(--primary-color)' }} />
                 <span className={`timer-text ${timeLeft < 180 ? 'timer-warning' : ''}`} style={{ fontSize: '1.2rem', fontWeight: 'bold', color: timeLeft < 180 ? '' : 'var(--primary-color)' }}>
@@ -2504,30 +2338,35 @@ const Exams = () => {
             </div>
 
             <h4 className="palette-title">Danh sách câu hỏi</h4>
-            <div className="palette-grid">
-              {currentExam.questions.map((item, idx) => {
-                const answered = !!userAnswers[item.id];
-                const flagged = !!flaggedQuestions[item.id];
+            {takingSections.map((section) => (
+              <div key={`pal-sec-${section.partIndex}`} className="palette-section-group">
+                <div className="palette-section-label">{section.shortTitle}</div>
+                <div className="palette-grid">
+                  {section.items.map(({ question: item, globalIndex: idx, localNumber }) => {
+                    const answered = !!userAnswers[item.id];
+                    const flagged = !!flaggedQuestions[item.id];
 
-                let btnClass = 'palette-num-btn';
-                if (answered) btnClass += ' answered';
-                if (flagged) btnClass += ' flagged';
+                    let btnClass = 'palette-num-btn';
+                    if (answered) btnClass += ' answered';
+                    if (flagged) btnClass += ' flagged';
 
-                return (
-                  <button 
-                    key={item.id} 
-                    className={btnClass}
-                    onClick={() => {
-                      const el = document.getElementById(`question-${idx}`);
-                      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                    }}
-                  >
-                    {idx + 1}
-                    {flagged && <span className="flag-dot"></span>}
-                  </button>
-                );
-              })}
-            </div>
+                    return (
+                      <button
+                        key={item.id}
+                        className={btnClass}
+                        onClick={() => {
+                          const el = document.getElementById(`question-${idx}`);
+                          if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                        }}
+                      >
+                        {localNumber}
+                        {flagged && <span className="flag-dot"></span>}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            ))}
 
             <div className="palette-legend">
               <div className="legend-item"><span className="dot answered"></span> Đã làm</div>
@@ -2559,7 +2398,7 @@ const Exams = () => {
           <div className="score-summary-info">
             <h2>{reviewingStudentInfo ? `Bài làm của: ${reviewingStudentInfo.name} ${reviewingStudentInfo.className ? `(${reviewingStudentInfo.className})` : ''}` : 'Kết quả làm bài thi'}</h2>
             <p className="result-exam-name">{currentExam.title}</p>
-            
+
             <div className="result-stats-row">
               <div className="stat-pill">
                 <CheckCircle size={18} className="text-emerald" />
@@ -2617,157 +2456,167 @@ const Exams = () => {
 
         <div className="review-questions-list">
           <h3 className="section-heading">
-            {reviewingStudentInfo 
-              ? `Chi tiết bài làm của học sinh: ${reviewingStudentInfo.name} ${reviewingStudentInfo.className ? `(${reviewingStudentInfo.className})` : ''}` 
+            {reviewingStudentInfo
+              ? `Chi tiết bài làm của học sinh: ${reviewingStudentInfo.name} ${reviewingStudentInfo.className ? `(${reviewingStudentInfo.className})` : ''}`
               : 'Chi tiết bài làm & Lời giải'}
           </h3>
 
-          {currentExam.questions.map((q, idx) => {
-            const userChoice = getStudentAnswerForQuestion(userAnswers, q, idx);
-
-            return (
-              <div key={q.id || idx} className="review-question-card card">
-                <div className="review-card-header">
-                  <span className="review-q-num">Câu {idx + 1} {getQuestionTypeBadge(q.questionType)}</span>
-                </div>
-
-                <div className="review-question-content">
-                  <MathView text={q.content} cachedSvgs={currentExam?.cached_svgs || null} />
-                </div>
-
-                {/* Đúng sai review */}
-                {q.questionType === 'true_false' && (
-                  <div className="tf-review-table">
-                    {(q.options || []).map((opt, optIdx) => {
-                      let userPick = userChoice?.[opt.key] 
-                        || userChoice?.[opt.key?.toLowerCase()] 
-                        || userChoice?.[opt.key?.toUpperCase()];
-                      if (!userPick && Array.isArray(userChoice)) {
-                        userPick = userChoice[optIdx];
-                      }
-                      const correctPick = opt.isCorrectTrue ? 'T' : 'F';
-                      const isSubCorrect = userPick === correctPick;
-
-                      return (
-                        <div key={opt.key} className={`tf-review-row ${isSubCorrect ? 'is-sub-correct' : 'is-sub-wrong'}`}>
-                          <div className="tf-statement-text">
-                            <strong>{opt.key})</strong> <MathView text={opt.text} cachedSvgs={currentExam?.cached_svgs || null} />
-                          </div>
-                          <div className="tf-status-pills">
-                            <span className="badge-expected">Đáp án: <strong>{opt.isCorrectTrue ? 'Đúng' : 'Sai'}</strong></span>
-                            <span className={isSubCorrect ? 'badge-user-ok' : 'badge-user-bad'}>
-                              {reviewingStudentInfo ? 'Học sinh chọn:' : 'Bạn chọn:'}{' '}
-                              <strong>{userPick === 'T' ? 'Đúng' : (userPick === 'F' ? 'Sai' : 'Chưa làm')}</strong>
-                            </span>
-                          </div>
-                        </div>
-                      );
-                    })}
-                  </div>
-                )}
-
-                {/* Trả lời ngắn review */}
-                {q.questionType === 'short_answer' && (() => {
-                  const hasAnswer = userChoice !== undefined && userChoice !== null && String(userChoice).trim() !== '';
-                  const cleanUser = String(userChoice || '').trim().replace(/,/g, '.');
-                  const cleanTarget = String(q.correctAnswer || '').trim().replace(/,/g, '.');
-                  const numUser = Number(cleanUser);
-                  const numTarget = Number(cleanTarget);
-                  const isNumericMatch = !isNaN(numUser) && !isNaN(numTarget) && cleanUser !== '' && cleanTarget !== '' && numUser === numTarget;
-                  const isCorrectShortAns = hasAnswer && ((cleanUser !== '' && cleanUser === cleanTarget) || isNumericMatch);
-
-                  return (
-                    <div className="sa-review-box">
-                      <div className="sa-review-pill">
-                        <span>Đáp án đúng: <strong style={{ color: '#059669' }}>{q.correctAnswer}</strong></span>
-                      </div>
-                      <div className="sa-review-user">
-                        <span style={{ 
-                          color: !hasAnswer ? '#6b7280' : (isCorrectShortAns ? '#059669' : '#ef4444') 
-                        }}>
-                          {reviewingStudentInfo ? 'Học sinh điền:' : 'Bạn đã điền:'}{' '}
-                          <strong>{hasAnswer ? String(userChoice) : 'Chưa điền'}</strong>
-                        </span>
-                      </div>
-                    </div>
-                  );
-                })()}
-
-                {/* 4 phương án review */}
-                {(!q.questionType || q.questionType === 'multiple_choice') && (
-                  <div className="review-options-grid">
-                    {q.options.map(opt => {
-                      const isUserPick = userChoice !== undefined && userChoice !== null &&
-                        String(userChoice).trim().toUpperCase() === String(opt.key).trim().toUpperCase();
-                      const isKeyCorrect = String(opt.key).trim().toUpperCase() === String(q.correctAnswer).trim().toUpperCase();
-
-                      let optClass = 'review-option';
-                      if (isKeyCorrect) optClass += ' correct-option';
-                      if (isUserPick && !isKeyCorrect) optClass += ' wrong-option';
-
-                      return (
-                        <div key={opt.key} className={optClass} style={{ position: 'relative' }}>
-                          <span className="review-opt-key">{opt.key}</span>
-                          <div className="review-opt-text">
-                            <MathView text={opt.text} cachedSvgs={currentExam?.cached_svgs || null} />
-                          </div>
-                          {isKeyCorrect && <Check size={16} className="text-emerald check-icon" />}
-                          {isUserPick && (
-                            <span style={{
-                              marginLeft: 'auto',
-                              fontSize: '0.72rem',
-                              fontWeight: 600,
-                              padding: '2px 8px',
-                              borderRadius: '4px',
-                              background: isKeyCorrect ? 'rgba(16, 185, 129, 0.15)' : 'rgba(239, 68, 68, 0.15)',
-                              color: isKeyCorrect ? '#059669' : '#ef4444',
-                              whiteSpace: 'nowrap'
-                            }}>
-                              {reviewingStudentInfo ? 'Học sinh chọn' : 'Bạn chọn'}
-                            </span>
-                          )}
-                        </div>
-                      );
-                    })}
-                  </div>
-                )}
-
-                {/* Tự luận review */}
-                {q.questionType === 'essay' && (
-                  <div className="essay-review-box" style={{ 
-                    background: 'var(--surface-color, #f8fafc)', 
-                    padding: '0.9rem 1.1rem', 
-                    borderRadius: '8px', 
-                    border: '1px solid var(--border-color, #e2e8f0)',
-                    marginTop: '0.8rem'
-                  }}>
-                    <div style={{ fontWeight: 600, fontSize: '0.85rem', color: 'var(--text-secondary, #475569)', marginBottom: '0.35rem' }}>
-                      {reviewingStudentInfo ? 'Bài làm / Ghi chú của học sinh:' : 'Bài làm / Ghi chú của bạn:'}
-                    </div>
-                    <div style={{ 
-                      fontSize: '0.95rem', 
-                      color: userChoice ? 'var(--text-color, #1e293b)' : '#94a3b8', 
-                      fontStyle: userChoice ? 'normal' : 'italic',
-                      whiteSpace: 'pre-wrap'
-                    }}>
-                      {userChoice || '(Không có câu trả lời / ghi chú)'}
-                    </div>
-                  </div>
-                )}
-
-                {q.explanation && (
-                  <div className="review-explanation-box">
-                    <div className="explanation-title">
-                      <Sparkles size={16} /> Lời giải chi tiết:
-                    </div>
-                    <div className="explanation-text">
-                      <MathView text={q.explanation} cachedSvgs={currentExam?.cached_svgs || null} />
-                    </div>
-                  </div>
-                )}
+          {groupQuestionsBySection(currentExam.questions).map((section) => (
+            <React.Fragment key={`rev-sec-${section.partIndex}`}>
+              <div className="exam-section-banner">
+                <h3 className="exam-section-banner-title">{section.title}</h3>
+                <span className="exam-section-banner-count">{section.items.length} câu</span>
               </div>
-            );
-          })}
+              {section.items.map(({ question: q, globalIndex: idx, localNumber }) => {
+                const userChoice = getStudentAnswerForQuestion(userAnswers, q, idx);
+
+                return (
+                  <div key={q.id || idx} className="review-question-card card">
+                    <div className="review-card-header">
+                      <span className="review-q-num">Câu {localNumber}</span>
+                    </div>
+
+                    <div className="review-question-content">
+                      <MathView text={q.content} cachedSvgs={currentExam?.cached_svgs || null} />
+                    </div>
+
+                    {/* Đúng sai review */}
+                    {q.questionType === 'true_false' && (
+                      <div className="tf-review-table">
+                        {(q.options || []).map((opt, optIdx) => {
+                          let userPick = userChoice?.[opt.key]
+                            || userChoice?.[opt.key?.toLowerCase()]
+                            || userChoice?.[opt.key?.toUpperCase()];
+                          if (!userPick && Array.isArray(userChoice)) {
+                            userPick = userChoice[optIdx];
+                          }
+                          const correctPick = opt.isCorrectTrue ? 'T' : 'F';
+                          const isSubCorrect = userPick === correctPick;
+
+                          return (
+                            <div key={opt.key} className={`tf-review-row ${isSubCorrect ? 'is-sub-correct' : 'is-sub-wrong'}`}>
+                              <div className="tf-statement-text">
+                                <strong>{opt.key})</strong> <MathView text={opt.text} cachedSvgs={currentExam?.cached_svgs || null} />
+                              </div>
+                              <div className="tf-status-pills">
+                                <span className="badge-expected">Đáp án: <strong>{opt.isCorrectTrue ? 'Đúng' : 'Sai'}</strong></span>
+                                <span className={isSubCorrect ? 'badge-user-ok' : 'badge-user-bad'}>
+                                  {reviewingStudentInfo ? 'Học sinh chọn:' : 'Bạn chọn:'}{' '}
+                                  <strong>{userPick === 'T' ? 'Đúng' : (userPick === 'F' ? 'Sai' : 'Chưa làm')}</strong>
+                                </span>
+                              </div>
+                            </div>
+                          );
+                        })}
+                      </div>
+                    )}
+
+                    {/* Trả lời ngắn review */}
+                    {q.questionType === 'short_answer' && (() => {
+                      const hasAnswer = userChoice !== undefined && userChoice !== null && String(userChoice).trim() !== '';
+                      const cleanUser = String(userChoice || '').trim().replace(/,/g, '.');
+                      const cleanTarget = String(q.correctAnswer || '').trim().replace(/,/g, '.');
+                      const numUser = Number(cleanUser);
+                      const numTarget = Number(cleanTarget);
+                      const isNumericMatch = !isNaN(numUser) && !isNaN(numTarget) && cleanUser !== '' && cleanTarget !== '' && numUser === numTarget;
+                      const isCorrectShortAns = hasAnswer && ((cleanUser !== '' && cleanUser === cleanTarget) || isNumericMatch);
+
+                      return (
+                        <div className="sa-review-box">
+                          <div className="sa-review-pill">
+                            <span>Đáp án đúng: <strong style={{ color: '#059669' }}>{q.correctAnswer}</strong></span>
+                          </div>
+                          <div className="sa-review-user">
+                            <span style={{
+                              color: !hasAnswer ? '#6b7280' : (isCorrectShortAns ? '#059669' : '#ef4444')
+                            }}>
+                              {reviewingStudentInfo ? 'Học sinh điền:' : 'Bạn đã điền:'}{' '}
+                              <strong>{hasAnswer ? String(userChoice) : 'Chưa điền'}</strong>
+                            </span>
+                          </div>
+                        </div>
+                      );
+                    })()}
+
+                    {/* 4 phương án review */}
+                    {(!q.questionType || q.questionType === 'multiple_choice') && (
+                      <div className="review-options-grid">
+                        {q.options.map(opt => {
+                          const isUserPick = userChoice !== undefined && userChoice !== null &&
+                            String(userChoice).trim().toUpperCase() === String(opt.key).trim().toUpperCase();
+                          const isKeyCorrect = String(opt.key).trim().toUpperCase() === String(q.correctAnswer).trim().toUpperCase();
+
+                          let optClass = 'review-option';
+                          if (isKeyCorrect) optClass += ' correct-option';
+                          if (isUserPick && !isKeyCorrect) optClass += ' wrong-option';
+
+                          return (
+                            <div key={opt.key} className={optClass} style={{ position: 'relative' }}>
+                              <span className="review-opt-key">{opt.key}</span>
+                              <div className="review-opt-text">
+                                <MathView text={opt.text} cachedSvgs={currentExam?.cached_svgs || null} />
+                              </div>
+                              {isKeyCorrect && <Check size={16} className="text-emerald check-icon" />}
+                              {isUserPick && (
+                                <span style={{
+                                  marginLeft: 'auto',
+                                  fontSize: '0.72rem',
+                                  fontWeight: 600,
+                                  padding: '2px 8px',
+                                  borderRadius: '4px',
+                                  background: isKeyCorrect ? 'rgba(16, 185, 129, 0.15)' : 'rgba(239, 68, 68, 0.15)',
+                                  color: isKeyCorrect ? '#059669' : '#ef4444',
+                                  whiteSpace: 'nowrap'
+                                }}>
+                                  {reviewingStudentInfo ? 'Học sinh chọn' : 'Bạn chọn'}
+                                </span>
+                              )}
+                            </div>
+                          );
+                        })}
+                      </div>
+                    )}
+
+                    {/* Tự luận review */}
+                    {q.questionType === 'essay' && (
+                      <div className="essay-review-box" style={{
+                        background: 'var(--surface-color, #f8fafc)',
+                        padding: '0.9rem 1.1rem',
+                        borderRadius: '8px',
+                        border: '1px solid var(--border-color, #e2e8f0)',
+                        marginTop: '0.8rem'
+                      }}>
+                        <div style={{ fontWeight: 600, fontSize: '0.85rem', color: 'var(--text-secondary, #475569)', marginBottom: '0.35rem' }}>
+                          {reviewingStudentInfo ? 'Bài làm / Ghi chú của học sinh:' : 'Bài làm / Ghi chú của bạn:'}
+                        </div>
+                        <div style={{
+                          fontSize: '0.95rem',
+                          color: userChoice ? 'var(--text-color, #1e293b)' : '#94a3b8',
+                          fontStyle: userChoice ? 'normal' : 'italic',
+                          whiteSpace: 'pre-wrap'
+                        }}>
+                          {userChoice || '(Không có câu trả lời / ghi chú)'}
+                        </div>
+                      </div>
+                    )}
+
+                    {q.explanation && (
+                      <div className="review-explanation-box">
+                        <div className="explanation-title">
+                          <Sparkles size={16} /> Lời giải chi tiết:
+                        </div>
+                        <div className="explanation-text">
+                          <MathView text={q.explanation} cachedSvgs={currentExam?.cached_svgs || null} />
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
+            </React.Fragment>
+          ))}
+
+          <ExamAnswerKeyTable questions={currentExam.questions} />
         </div>
       </div>
     );
@@ -2785,12 +2634,25 @@ const Exams = () => {
 
         </div>
 
-        {isTeacher && (
-          <button className="btn btn-primary" onClick={handleOpenAddExam}>
-            <Plus size={20} />
-            Soạn đề thi mới
+        <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', flexWrap: 'wrap' }}>
+          <button
+            className="btn btn-outline"
+            onClick={() => syncExamsFromCloud(true)}
+            disabled={isSyncingExams}
+            title="Đồng bộ danh sách đề thi mới nhất từ máy chủ"
+            style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem' }}
+          >
+            <RefreshCw size={16} className={isSyncingExams ? 'spin' : ''} />
+            {isSyncingExams ? 'Đang đồng bộ...' : 'Làm mới'}
           </button>
-        )}
+
+          {isTeacher && (
+            <button className="btn btn-primary" onClick={handleOpenAddExam}>
+              <Plus size={20} />
+              Soạn đề thi mới
+            </button>
+          )}
+        </div>
       </div>
 
       {/* Filter Tabs (Mở tự do cho toàn bộ học sinh và giáo viên) */}
@@ -2888,19 +2750,19 @@ const Exams = () => {
                 const enrolledStudent = getEnrolledStudentInfo();
                 if (enrolledStudent) {
                   return (
-                    <div style={{ 
-                      background: 'linear-gradient(135deg, rgba(99, 102, 241, 0.08) 0%, rgba(16, 185, 129, 0.08) 100%)', 
-                      border: '1.5px solid rgba(99, 102, 241, 0.3)', 
-                      borderRadius: '12px', 
-                      padding: '1.25rem 1.5rem', 
-                      marginBottom: '1.25rem', 
-                      boxShadow: '0 4px 12px rgba(99, 102, 241, 0.06)' 
+                    <div style={{
+                      background: 'linear-gradient(135deg, rgba(99, 102, 241, 0.08) 0%, rgba(16, 185, 129, 0.08) 100%)',
+                      border: '1.5px solid rgba(99, 102, 241, 0.3)',
+                      borderRadius: '12px',
+                      padding: '1.25rem 1.5rem',
+                      marginBottom: '1.25rem',
+                      boxShadow: '0 4px 12px rgba(99, 102, 241, 0.06)'
                     }}>
                       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.75rem', marginBottom: '0.85rem' }}>
                         <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                          <div style={{ 
-                            width: 38, height: 38, borderRadius: '50%', 
-                            background: 'linear-gradient(135deg, #10b981, #059669)', 
+                          <div style={{
+                            width: 38, height: 38, borderRadius: '50%',
+                            background: 'linear-gradient(135deg, #10b981, #059669)',
                             display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#fff',
                             boxShadow: '0 2px 8px rgba(16, 185, 129, 0.3)'
                           }}>
@@ -2916,23 +2778,23 @@ const Exams = () => {
                           </div>
                         </div>
                         <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
-                          <span style={{ 
-                            background: 'rgba(99, 102, 241, 0.12)', 
-                            color: '#4f46e5', 
-                            fontWeight: 700, 
-                            padding: '0.35rem 0.75rem', 
-                            borderRadius: 8, 
-                            fontSize: '0.85rem' 
+                          <span style={{
+                            background: 'rgba(99, 102, 241, 0.12)',
+                            color: '#4f46e5',
+                            fontWeight: 700,
+                            padding: '0.35rem 0.75rem',
+                            borderRadius: 8,
+                            fontSize: '0.85rem'
                           }}>
                             Lớp: {enrolledStudent.class || 'Chưa xếp lớp'}
                           </span>
-                          <span style={{ 
-                            background: 'rgba(16, 185, 129, 0.12)', 
-                            color: '#059669', 
-                            fontWeight: 700, 
-                            padding: '0.35rem 0.75rem', 
-                            borderRadius: 8, 
-                            fontSize: '0.85rem' 
+                          <span style={{
+                            background: 'rgba(16, 185, 129, 0.12)',
+                            color: '#059669',
+                            fontWeight: 700,
+                            padding: '0.35rem 0.75rem',
+                            borderRadius: 8,
+                            fontSize: '0.85rem'
                           }}>
                             Mã HS: {enrolledStudent.id}
                           </span>
@@ -2946,13 +2808,13 @@ const Exams = () => {
                 }
 
                 return (
-                  <div style={{ 
-                    background: 'var(--surface-color, #ffffff)', 
-                    border: '1px solid var(--border-color, #e2e8f0)', 
-                    borderRadius: '12px', 
-                    padding: '1.25rem', 
-                    marginBottom: '1.25rem', 
-                    boxShadow: '0 2px 8px rgba(0, 0, 0, 0.04)' 
+                  <div style={{
+                    background: 'var(--surface-color, #ffffff)',
+                    border: '1px solid var(--border-color, #e2e8f0)',
+                    borderRadius: '12px',
+                    padding: '1.25rem',
+                    marginBottom: '1.25rem',
+                    boxShadow: '0 2px 8px rgba(0, 0, 0, 0.04)'
                   }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '0.85rem', color: 'var(--text-primary)', fontWeight: 700, fontSize: '0.95rem' }}>
                       <UserCheck size={18} style={{ color: 'var(--primary-color, #4f46e5)' }} />
@@ -2965,11 +2827,11 @@ const Exams = () => {
                         <label style={{ fontSize: '0.82rem', fontWeight: 600, display: 'block', marginBottom: 4, color: 'var(--text-primary)' }}>
                           Họ và tên thí sinh <span style={{ color: '#ef4444' }}>*</span>
                         </label>
-                        <input 
-                          type="text" 
-                          className="input" 
+                        <input
+                          type="text"
+                          className="input"
                           placeholder="Ví dụ: Nguyễn Văn A"
-                          value={candidateInfo.name} 
+                          value={candidateInfo.name}
                           onChange={e => setCandidateInfo(prev => ({ ...prev, name: e.target.value }))}
                           style={{ width: '100%', padding: '0.6rem 0.85rem', borderRadius: 8, border: '1px solid var(--border-color)', fontSize: '0.9rem' }}
                         />
@@ -2978,11 +2840,11 @@ const Exams = () => {
                         <label style={{ fontSize: '0.82rem', fontWeight: 600, display: 'block', marginBottom: 4, color: 'var(--text-primary)' }}>
                           Lớp <span style={{ color: '#ef4444' }}>*</span>
                         </label>
-                        <input 
-                          type="text" 
-                          className="input" 
+                        <input
+                          type="text"
+                          className="input"
                           placeholder="Ví dụ: 12A1"
-                          value={candidateInfo.class} 
+                          value={candidateInfo.class}
                           onChange={e => setCandidateInfo(prev => ({ ...prev, class: e.target.value }))}
                           style={{ width: '100%', padding: '0.6rem 0.85rem', borderRadius: 8, border: '1px solid var(--border-color)', fontSize: '0.9rem' }}
                         />
@@ -2991,11 +2853,11 @@ const Exams = () => {
                         <label style={{ fontSize: '0.82rem', fontWeight: 600, display: 'block', marginBottom: 4, color: 'var(--text-primary)' }}>
                           Mã học sinh <span style={{ color: '#ef4444' }}>*</span>
                         </label>
-                        <input 
-                          type="text" 
-                          className="input" 
+                        <input
+                          type="text"
+                          className="input"
                           placeholder="Ví dụ: HS123 hoặc SĐT"
-                          value={candidateInfo.phone || candidateInfo.id} 
+                          value={candidateInfo.phone || candidateInfo.id}
                           onChange={e => setCandidateInfo(prev => ({ ...prev, phone: e.target.value, id: e.target.value }))}
                           style={{ width: '100%', padding: '0.6rem 0.85rem', borderRadius: 8, border: '1px solid var(--border-color)', fontSize: '0.9rem' }}
                         />
@@ -3005,12 +2867,12 @@ const Exams = () => {
                 );
               })()}
 
-              <button 
-                className="btn btn-primary" 
-                style={{ 
-                  width: '100%', 
-                  padding: '0.85rem', 
-                  fontWeight: 700, 
+              <button
+                className="btn btn-primary"
+                style={{
+                  width: '100%',
+                  padding: '0.85rem',
+                  fontWeight: 700,
                   fontSize: '1rem',
                   display: 'flex',
                   alignItems: 'center',
@@ -3070,7 +2932,7 @@ const Exams = () => {
               </div>
             </div>
             <div style={{ display: 'flex', gap: '0.75rem' }}>
-              <button 
+              <button
                 className="btn btn-primary"
                 onClick={() => {
                   const ex = exams.find(e => e.id === pendingExamEntry.examId);
@@ -3087,7 +2949,7 @@ const Exams = () => {
               >
                 <Play size={16} /> Làm tiếp
               </button>
-              <button 
+              <button
                 className="btn btn-outline"
                 style={{ borderColor: '#ef4444', color: '#ef4444' }}
                 onClick={() => {
@@ -3106,11 +2968,11 @@ const Exams = () => {
 
       {/* GIAO DIỆN MỤC LỤC CHI TIẾT (CHO KHỐI 10, 11 VÀ 12) */}
       {currentCurriculum ? (
-        <div className="grade10-curriculum-container">
+        <div key={activeGradeFilter} className="grade10-curriculum-container tab-panel-smooth">
           <div className="curriculum-top-bar card">
             <div className="search-input-wrapper">
               <Search size={18} className="search-icon" />
-              <input 
+              <input
                 type="text"
                 className="input search-curriculum-input"
                 placeholder={`Tìm nhanh bài học ${ALL_CURRICULA[activeGradeFilter]?.label}...`}
@@ -3139,7 +3001,7 @@ const Exams = () => {
 
           <div className="chapters-list">
             {currentCurriculum.map((chapter) => {
-              const matchingItems = chapter.items.filter(item => 
+              const matchingItems = chapter.items.filter(item =>
                 item.name.toLowerCase().includes(searchLessonQuery.toLowerCase())
               );
 
@@ -3148,12 +3010,12 @@ const Exams = () => {
               const isExpanded = expandedChapters[chapter.chapterId] !== false;
 
               return (
-                <div 
-                  key={chapter.chapterId} 
+                <div
+                  key={chapter.chapterId}
                   id={`chapter-${chapter.chapterId}`}
                   className={`chapter-block card ${chapter.isTermExams ? 'term-exams-chapter' : ''}`}
                 >
-                  <div 
+                  <div
                     className="chapter-header"
                     onClick={() => toggleChapterExpand(chapter.chapterId)}
                   >
@@ -3172,12 +3034,15 @@ const Exams = () => {
                   {isExpanded && (
                     <div className="chapter-items-grid">
                       {(searchLessonQuery ? matchingItems : chapter.items).map((item) => {
-                        const lessonExams = getExamsByCurriculumId(item.id);
+                        const rawLessonExams = getExamsByCurriculumId(item.id);
+                        const lessonExams = isTeacher
+                          ? rawLessonExams
+                          : rawLessonExams.filter(ex => !ex.isHidden && ex.isPublished !== false);
                         const hasExams = lessonExams.length > 0;
 
                         return (
-                          <div 
-                            key={item.id} 
+                          <div
+                            key={item.id}
                             className={`lesson-exam-block card ${item.type === 'chapter_test' ? 'is-chapter-test' : ''} ${item.type === 'term_exam' ? 'is-term-exam' : ''}`}
                           >
                             <div className="lesson-exam-header-row">
@@ -3208,7 +3073,7 @@ const Exams = () => {
                               </div>
 
                               {isTeacher && (
-                                <button 
+                                <button
                                   className="btn btn-outline btn-sm btn-add-sub-exam"
                                   onClick={() => handleOpenAddNewExamToLesson(item, chapter, activeGradeFilter)}
                                   title="Thêm một bộ đề thi mới cho bài học này"
@@ -3224,174 +3089,175 @@ const Exams = () => {
                                 {lessonExams.filter(ex => isTeacher || !ex.isHidden).map((ex, exIdx) => {
                                   const history = completedExamsMap[ex.id] || [];
                                   return (
-                                  <div key={ex.id} className="sub-exam-container" style={{ display: 'flex', flexDirection: 'column', gap: '0.2rem', marginBottom: '0.5rem' }}>
-                                    <div className={`sub-exam-item-row ${ex.isHidden ? 'opacity-60' : ''}`} style={{ marginBottom: 0 }}>
-                                      <div className="sub-exam-left-info">
-                                        <span className="sub-exam-tag" style={ex.isHidden ? {background: '#e5e7eb', color: '#6b7280'} : {}}>Đề {exIdx + 1}</span>
-                                        <h5 className="sub-exam-title">
-                                          {ex.title}
-                                        </h5>
-                                        <span className="sub-exam-pill"><Clock size={12} /> {ex.duration} phút</span>
-                                        <span className="sub-exam-pill is-count"><CheckSquare size={12} /> {ex.questions?.length || 0} câu</span>
-                                      </div>
-
-                                      <div className="sub-exam-actions">
-                                        <button 
-                                          className="btn btn-primary btn-sm btn-take-sub-exam"
-                                          onClick={() => handleStartExam(ex)}
-                                        >
-                                          <Play size={14} /> Làm bài
-                                        </button>
-
-                                        {isTeacher && (
-                                          <button 
-                                            className={`btn btn-sm btn-create-exam-link ${activeRoomsMap[ex.id] ? 'is-active-room' : ''}`}
-                                            onClick={() => handleOpenOnlineExamModal(ex)}
-                                            title={activeRoomsMap[ex.id] ? "Xem link thi & mã QR đang mở cho học sinh" : "Tạo link thi trực tuyến & mã QR"}
-                                            style={{
-                                              display: 'inline-flex',
-                                              alignItems: 'center',
-                                              gap: '5px',
-                                              borderRadius: '8px',
-                                              padding: '0.35rem 0.65rem',
-                                              fontSize: '0.8rem',
-                                              fontWeight: 600,
-                                              background: activeRoomsMap[ex.id] ? 'rgba(16, 185, 129, 0.12)' : 'rgba(79, 70, 229, 0.08)',
-                                              color: activeRoomsMap[ex.id] ? '#10b981' : '#4f46e5',
-                                              border: `1px solid ${activeRoomsMap[ex.id] ? 'rgba(16, 185, 129, 0.3)' : 'rgba(79, 70, 229, 0.25)'}`,
-                                              cursor: 'pointer',
-                                              transition: 'all 0.2s ease',
-                                              whiteSpace: 'nowrap'
-                                            }}
-                                          >
-                                            <QrCode size={13} /> {activeRoomsMap[ex.id] ? 'Đang mở link thi' : 'Tạo link thi'}
-                                          </button>
-                                        )}
-
-                                        {isTeacher && (
-                                          <div className="teacher-sub-btn-group">
-                                            <button 
-                                              className="icon-btn group"
-                                              onClick={() => handleDownloadTex(ex)}
-                                              title="Tải file .tex để lưu trữ"
-                                            >
-                                              <AnimatedIcon defaultIcon={I_Download} hoverIcon={I_ArrowDownToLine} size={14} />
-                                            </button>
-                                            <button 
-                                              className="icon-btn"
-                                              onClick={() => handleToggleHideExam(ex.id)}
-                                              title={ex.isHidden ? "Hiển thị đề thi này" : "Ẩn đề thi này"}
-                                            >
-                                              {ex.isHidden ? <EyeOff size={14} /> : <Eye size={14} />}
-                                            </button>
-                                            <button 
-                                              className="icon-btn edit-sub-btn"
-                                              onClick={() => handleOpenEditSpecificExam(ex, item, chapter, activeGradeFilter)}
-                                              title="Chỉnh sửa đề thi này (LaTeX)"
-                                            >
-                                              <Edit size={14} />
-                                            </button>
-                                            <button 
-                                              className="icon-btn delete-sub-btn"
-                                              onClick={() => handleDeleteSpecificExam(ex.id, ex.title)}
-                                              title="Xóa đề thi này"
-                                            >
-                                              <Trash2 size={14} />
-                                            </button>
-                                          </div>
-                                        )}
-                                      </div>
-                                    </div>
-                                    {history.length > 0 && isStudent && (
-                                      <div className="sub-exam-history-badges" style={{ display: 'flex', flexDirection: 'column', gap: '0.4rem', padding: '0 0.2rem', marginTop: '0.3rem' }}>
-                                        <div style={{ fontSize: '0.7rem', color: '#9ca3af', fontStyle: 'italic', marginBottom: '-0.2rem' }}>
-                                          <Eye size={12} style={{ display: 'inline', marginRight: '3px', verticalAlign: 'text-bottom' }}/> Bấm vào lần thi để xem lại chi tiết bài làm
+                                    <div key={ex.id} className="sub-exam-container" style={{ display: 'flex', flexDirection: 'column', gap: '0.2rem', marginBottom: '0.5rem' }}>
+                                      <div className={`sub-exam-item-row ${ex.isHidden ? 'opacity-60' : ''}`} style={{ marginBottom: 0 }}>
+                                        <div className="sub-exam-left-info">
+                                          <span className="sub-exam-tag" style={ex.isHidden ? { background: '#e5e7eb', color: '#6b7280' } : {}}>Đề {exIdx + 1}</span>
+                                          <h5 className="sub-exam-title">
+                                            {ex.title}
+                                          </h5>
+                                          <span className="sub-exam-pill"><Clock size={12} /> {ex.duration} phút</span>
+                                          <span className="sub-exam-pill is-count"><CheckSquare size={12} /> {ex.questions?.length || 0} câu</span>
                                         </div>
-                                        <div style={{ display: 'flex', gap: '0.4rem', flexWrap: 'wrap' }}>
-                                          {history.map((h, i) => (
-                                            <span 
-                                              key={i} 
-                                              className="badge" 
-                                              onClick={() => handleReviewHistory(h, ex)}
-                                              title="Bấm để xem lại chi tiết bài làm"
-                                              style={{ backgroundColor: '#f3f4f6', color: '#4b5563', fontSize: '0.75rem', padding: '0.15rem 0.4rem', borderRadius: '4px', border: '1px solid #e5e7eb', cursor: 'pointer', transition: 'all 0.2s' }}
-                                              onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = '#e5e7eb'; e.currentTarget.style.borderColor = '#d1d5db'; }}
-                                              onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = '#f3f4f6'; e.currentTarget.style.borderColor = '#e5e7eb'; }}
-                                            >
-                                              Lần {i + 1}: <strong>{h.score}đ</strong> <span style={{fontSize:'0.65rem', opacity:0.8}}>({new Date(h.completedAt).toLocaleDateString('vi-VN')})</span>
-                                            </span>
-                                          ))}
-                                        </div>
-                                      </div>
-                                    )}
-                                    {teacherExamStats[ex.id]?.length > 0 && isTeacher && (
-                                      <div className="sub-exam-teacher-stats" style={{ borderTop: '1px dashed #e5e7eb', marginTop: '0.4rem', paddingTop: '0.4rem', paddingLeft: '0.5rem' }}>
-                                        <div 
-                                          style={{ fontSize: '0.75rem', color: '#6b7280', margin: '0 0 0.3rem 0', fontWeight: '500', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '6px' }}
-                                        >
-                                          <div
-                                            onClick={() => toggleTeacherStats(ex.id)}
-                                            style={{ cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '4px' }}
-                                          >
-                                            {expandedTeacherStats[ex.id] ? <ChevronDown size={14} /> : <ChevronRight size={14} />} 
-                                            Danh sách các học sinh đã làm ({teacherExamStats[ex.id].length})
-                                          </div>
+
+                                        <div className="sub-exam-actions">
                                           <button
-                                            type="button"
-                                            onClick={(e) => handleRegradeExam(e, ex)}
-                                            title="Chấm lại toàn bộ bài làm theo đáp án và cấu hình điểm mới nhất"
-                                            style={{
-                                              background: 'rgba(16, 185, 129, 0.08)',
-                                              border: '1px solid #10b981',
-                                              color: '#059669',
-                                              borderRadius: '4px',
-                                              padding: '1px 6px',
-                                              fontSize: '0.7rem',
-                                              fontWeight: 600,
-                                              cursor: 'pointer',
-                                              display: 'inline-flex',
-                                              alignItems: 'center',
-                                              gap: '3px'
-                                            }}
+                                            className="btn btn-primary btn-sm btn-take-sub-exam"
+                                            onClick={() => handleStartExam(ex)}
                                           >
-                                            <RotateCcw size={10} /> Chấm lại điểm
+                                            <Play size={14} /> Làm bài
                                           </button>
+
+                                          {isTeacher && (
+                                            <button
+                                              className={`btn btn-sm btn-create-exam-link ${activeRoomsMap[ex.id] ? 'is-active-room' : ''}`}
+                                              onClick={() => handleOpenOnlineExamModal(ex)}
+                                              title={activeRoomsMap[ex.id] ? "Xem link thi & mã QR đang mở cho học sinh" : "Tạo link thi trực tuyến & mã QR"}
+                                              style={{
+                                                display: 'inline-flex',
+                                                alignItems: 'center',
+                                                gap: '5px',
+                                                borderRadius: '8px',
+                                                padding: '0.35rem 0.65rem',
+                                                fontSize: '0.8rem',
+                                                fontWeight: 600,
+                                                background: activeRoomsMap[ex.id] ? 'rgba(16, 185, 129, 0.12)' : 'rgba(79, 70, 229, 0.08)',
+                                                color: activeRoomsMap[ex.id] ? '#10b981' : '#4f46e5',
+                                                border: `1px solid ${activeRoomsMap[ex.id] ? 'rgba(16, 185, 129, 0.3)' : 'rgba(79, 70, 229, 0.25)'}`,
+                                                cursor: 'pointer',
+                                                transition: 'all 0.2s ease',
+                                                whiteSpace: 'nowrap'
+                                              }}
+                                            >
+                                              <QrCode size={13} /> {activeRoomsMap[ex.id] ? 'Đang mở link thi' : 'Tạo link thi'}
+                                            </button>
+                                          )}
+
+                                          {isTeacher && (
+                                            <div className="teacher-sub-btn-group">
+                                              <button
+                                                className="icon-btn group"
+                                                onClick={() => handleDownloadTex(ex)}
+                                                title="Tải file .tex để lưu trữ"
+                                              >
+                                                <AnimatedIcon defaultIcon={I_Download} hoverIcon={I_ArrowDownToLine} size={14} />
+                                              </button>
+                                              <button
+                                                className="icon-btn"
+                                                onClick={() => handleToggleHideExam(ex.id)}
+                                                title={ex.isHidden ? "Hiển thị đề thi này" : "Ẩn đề thi này"}
+                                              >
+                                                {ex.isHidden ? <EyeOff size={14} /> : <Eye size={14} />}
+                                              </button>
+                                              <button
+                                                className="icon-btn edit-sub-btn"
+                                                onClick={() => handleOpenEditSpecificExam(ex, item, chapter, activeGradeFilter)}
+                                                title="Chỉnh sửa đề thi này (LaTeX)"
+                                              >
+                                                <Edit size={14} />
+                                              </button>
+                                              <button
+                                                className="icon-btn delete-sub-btn"
+                                                onClick={() => handleDeleteSpecificExam(ex.id, ex.title)}
+                                                title="Xóa đề thi này"
+                                              >
+                                                <Trash2 size={14} />
+                                              </button>
+                                            </div>
+                                          )}
                                         </div>
-                                        {expandedTeacherStats[ex.id] && (
-                                          <div style={{ display: 'flex', gap: '0.4rem', flexWrap: 'wrap', maxHeight: '150px', overflowY: 'auto' }}>
-                                            {teacherExamStats[ex.id].map((h, i) => (
-                                              <span 
-                                                key={i} 
-                                                className="badge" 
+                                      </div>
+                                      {history.length > 0 && isStudent && (
+                                        <div className="sub-exam-history-badges" style={{ display: 'flex', flexDirection: 'column', gap: '0.4rem', padding: '0 0.2rem', marginTop: '0.3rem' }}>
+                                          <div style={{ fontSize: '0.7rem', color: '#9ca3af', fontStyle: 'italic', marginBottom: '-0.2rem' }}>
+                                            <Eye size={12} style={{ display: 'inline', marginRight: '3px', verticalAlign: 'text-bottom' }} /> Bấm vào lần thi để xem lại chi tiết bài làm
+                                          </div>
+                                          <div style={{ display: 'flex', gap: '0.4rem', flexWrap: 'wrap' }}>
+                                            {history.map((h, i) => (
+                                              <span
+                                                key={i}
+                                                className="badge"
                                                 onClick={() => handleReviewHistory(h, ex)}
-                                                title="Bấm để xem lại bài làm của học sinh này"
-                                                style={{ backgroundColor: '#f3f4f6', color: '#1f2937', fontSize: '0.75rem', padding: '0.15rem 0.4rem', borderRadius: '4px', border: '1px solid #e5e7eb', display: 'flex', alignItems: 'center', gap: '0.3rem', cursor: 'pointer', transition: 'all 0.2s', position: 'relative' }}
+                                                title="Bấm để xem lại chi tiết bài làm"
+                                                style={{ backgroundColor: '#f3f4f6', color: '#4b5563', fontSize: '0.75rem', padding: '0.15rem 0.4rem', borderRadius: '4px', border: '1px solid #e5e7eb', cursor: 'pointer', transition: 'all 0.2s' }}
                                                 onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = '#e5e7eb'; e.currentTarget.style.borderColor = '#d1d5db'; }}
                                                 onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = '#f3f4f6'; e.currentTarget.style.borderColor = '#e5e7eb'; }}
                                               >
-                                                <span style={{ fontWeight: 600 }}>{h.studentName} {h.className && <span style={{fontSize: '0.7rem', fontWeight: 400, color: '#6b7280'}}>({h.className})</span>}</span>
-                                                <span style={{ color: '#059669', fontWeight: 600 }}>{h.score}đ</span>
-                                                <span style={{ fontSize: '0.65rem', opacity: 0.8 }}>({new Date(h.completedAt).toLocaleDateString('vi-VN')})</span>
-                                                <button 
-                                                  onClick={(e) => handleDeleteStudentSession(e, h, ex.id)}
-                                                  title="Xóa bài làm này"
-                                                  style={{
-                                                    background: 'none', border: 'none', padding: '2px', 
-                                                    cursor: 'pointer', display: 'flex', alignItems: 'center', 
-                                                    justifyContent: 'center', color: '#ef4444', marginLeft: '2px',
-                                                    borderRadius: '50%', hover: { backgroundColor: '#fee2e2' }
-                                                  }}
-                                                >
-                                                  <X size={12} strokeWidth={3} />
-                                                </button>
+                                                Lần {i + 1}: <strong>{h.score}đ</strong> <span style={{ fontSize: '0.65rem', opacity: 0.8 }}>({new Date(h.completedAt).toLocaleDateString('vi-VN')})</span>
                                               </span>
                                             ))}
                                           </div>
-                                        )}
-                                      </div>
-                                    )}
-                                  </div>
-                                )})}
+                                        </div>
+                                      )}
+                                      {teacherExamStats[ex.id]?.length > 0 && isTeacher && (
+                                        <div className="sub-exam-teacher-stats" style={{ borderTop: '1px dashed #e5e7eb', marginTop: '0.4rem', paddingTop: '0.4rem', paddingLeft: '0.5rem' }}>
+                                          <div
+                                            style={{ fontSize: '0.75rem', color: '#6b7280', margin: '0 0 0.3rem 0', fontWeight: '500', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '6px' }}
+                                          >
+                                            <div
+                                              onClick={() => toggleTeacherStats(ex.id)}
+                                              style={{ cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '4px' }}
+                                            >
+                                              {expandedTeacherStats[ex.id] ? <ChevronDown size={14} /> : <ChevronRight size={14} />}
+                                              Danh sách các học sinh đã làm ({teacherExamStats[ex.id].length})
+                                            </div>
+                                            <button
+                                              type="button"
+                                              onClick={(e) => handleRegradeExam(e, ex)}
+                                              title="Chấm lại toàn bộ bài làm theo đáp án và cấu hình điểm mới nhất"
+                                              style={{
+                                                background: 'rgba(16, 185, 129, 0.08)',
+                                                border: '1px solid #10b981',
+                                                color: '#059669',
+                                                borderRadius: '4px',
+                                                padding: '1px 6px',
+                                                fontSize: '0.7rem',
+                                                fontWeight: 600,
+                                                cursor: 'pointer',
+                                                display: 'inline-flex',
+                                                alignItems: 'center',
+                                                gap: '3px'
+                                              }}
+                                            >
+                                              <RotateCcw size={10} /> Chấm lại điểm
+                                            </button>
+                                          </div>
+                                          {expandedTeacherStats[ex.id] && (
+                                            <div style={{ display: 'flex', gap: '0.4rem', flexWrap: 'wrap', maxHeight: '150px', overflowY: 'auto' }}>
+                                              {teacherExamStats[ex.id].map((h, i) => (
+                                                <span
+                                                  key={i}
+                                                  className="badge"
+                                                  onClick={() => handleReviewHistory(h, ex)}
+                                                  title="Bấm để xem lại bài làm của học sinh này"
+                                                  style={{ backgroundColor: '#f3f4f6', color: '#1f2937', fontSize: '0.75rem', padding: '0.15rem 0.4rem', borderRadius: '4px', border: '1px solid #e5e7eb', display: 'flex', alignItems: 'center', gap: '0.3rem', cursor: 'pointer', transition: 'all 0.2s', position: 'relative' }}
+                                                  onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = '#e5e7eb'; e.currentTarget.style.borderColor = '#d1d5db'; }}
+                                                  onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = '#f3f4f6'; e.currentTarget.style.borderColor = '#e5e7eb'; }}
+                                                >
+                                                  <span style={{ fontWeight: 600 }}>{h.studentName} {h.className && <span style={{ fontSize: '0.7rem', fontWeight: 400, color: '#6b7280' }}>({h.className})</span>}</span>
+                                                  <span style={{ color: '#059669', fontWeight: 600 }}>{h.score}đ</span>
+                                                  <span style={{ fontSize: '0.65rem', opacity: 0.8 }}>({new Date(h.completedAt).toLocaleDateString('vi-VN')})</span>
+                                                  <button
+                                                    onClick={(e) => handleDeleteStudentSession(e, h, ex.id)}
+                                                    title="Xóa bài làm này"
+                                                    style={{
+                                                      background: 'none', border: 'none', padding: '2px',
+                                                      cursor: 'pointer', display: 'flex', alignItems: 'center',
+                                                      justifyContent: 'center', color: '#ef4444', marginLeft: '2px',
+                                                      borderRadius: '50%', hover: { backgroundColor: '#fee2e2' }
+                                                    }}
+                                                  >
+                                                    <X size={12} strokeWidth={3} />
+                                                  </button>
+                                                </span>
+                                              ))}
+                                            </div>
+                                          )}
+                                        </div>
+                                      )}
+                                    </div>
+                                  )
+                                })}
                               </div>
                             ) : (
                               !isTeacher && (
@@ -3412,11 +3278,10 @@ const Exams = () => {
         </div>
       ) : (
         /* GIAO DIỆN CHO CÁC ĐỀ THI TỰ DO (THPT QUỐC GIA & VACT) */
-        <div className="freeform-exams-wrapper">
+        <div key={activeGradeFilter} className="freeform-exams-wrapper tab-panel-smooth">
           <div className="freeform-header-bar card">
             <div className="freeform-info">
               <h3>{ALL_CURRICULA[activeGradeFilter]?.label === 'THPTQG' ? '🎯 Đề Thi Thử Tốt Nghiệp THPT Quốc Gia Môn Toán' : '⚡ Đề Thi Thử Đánh Giá Năng Lực VACT'}</h3>
-              <p>Tổng hợp các bộ đề thi thử chất lượng cao có đầy đủ công thức LaTeX và lời giải chi tiết</p>
             </div>
             {isTeacher && (
               <button className="btn btn-primary" onClick={handleOpenAddExam}>
@@ -3426,174 +3291,176 @@ const Exams = () => {
           </div>
 
           <div className="exams-grid">
-            {exams.filter(ex => ex.grade === activeGradeFilter && (isTeacher || !ex.isHidden)).map((exam) => {
+            {exams.filter(ex => ex.grade === activeGradeFilter && (isTeacher || (!ex.isHidden && ex.isPublished !== false))).map((exam) => {
               const history = completedExamsMap[exam.id] || [];
               return (
-              <div key={exam.id} className={`exam-card card ${exam.isHidden ? 'opacity-60' : ''}`}>
-                <div className="exam-card-badge-row">
-                  <span className="exam-grade-badge">{exam.gradeLabel || ALL_CURRICULA[exam.grade]?.label || 'THPTQG'}</span>
-                  <div className="exam-meta-pill">
-                    <Clock size={14} /> {exam.duration} phút
-                  </div>
-                </div>
-
-                <h3 className="exam-card-title">
-                  {exam.title}
-                </h3>
-
-                <div className="exam-card-details">
-                  <div className="detail-item">
-                    <HelpCircle size={15} /> {exam.questions?.length || 0} câu hỏi (Đầy đủ 4 dạng)
-                  </div>
-                  <div className="detail-item">
-                    <BookOpen size={15} /> Chuẩn công thức LaTeX & Lời giải
-                  </div>
-                </div>
-
-                <div className="exam-card-footer">
-                  <button className="btn btn-primary btn-start-exam" onClick={() => handleStartExam(exam)}>
-                    <Play size={16} /> Bắt đầu làm bài
-                  </button>
-
-                  {isTeacher && (
-                    <button 
-                      className={`btn btn-sm btn-create-exam-link ${activeRoomsMap[exam.id] ? 'is-active-room' : ''}`}
-                      onClick={() => handleOpenOnlineExamModal(exam)}
-                      title={activeRoomsMap[exam.id] ? "Xem link thi & mã QR đang mở cho học sinh" : "Tạo link thi trực tuyến & mã QR"}
-                      style={{
-                        display: 'inline-flex',
-                        alignItems: 'center',
-                        gap: '5px',
-                        borderRadius: '8px',
-                        padding: '0.45rem 0.8rem',
-                        fontSize: '0.85rem',
-                        fontWeight: 600,
-                        background: activeRoomsMap[exam.id] ? 'rgba(16, 185, 129, 0.12)' : 'rgba(79, 70, 229, 0.08)',
-                        color: activeRoomsMap[exam.id] ? '#10b981' : '#4f46e5',
-                        border: `1px solid ${activeRoomsMap[exam.id] ? 'rgba(16, 185, 129, 0.3)' : 'rgba(79, 70, 229, 0.25)'}`,
-                        cursor: 'pointer',
-                        transition: 'all 0.2s ease',
-                        whiteSpace: 'nowrap'
-                      }}
-                    >
-                      <QrCode size={14} /> {activeRoomsMap[exam.id] ? 'Đang mở link thi' : 'Tạo link thi'}
-                    </button>
-                  )}
-
-                  {isTeacher && (
-                    <div className="teacher-exam-actions">
-                      <button className="icon-btn" onClick={() => handleToggleHideExam(exam.id)} title={exam.isHidden ? "Hiển thị đề thi" : "Ẩn đề thi"}>
-                        {exam.isHidden ? <EyeOff size={16} /> : <Eye size={16} />}
-                      </button>
-                      <button className="icon-btn edit-btn" onClick={() => handleOpenEditFreeformExam(exam)} title="Sửa đề (LaTeX)">
-                        <Edit size={16} />
-                      </button>
-                      <button className="icon-btn delete-btn" onClick={() => handleDeleteFreeformExam(exam.id, exam.title)} title="Xóa đề">
-                        <Trash2 size={16} />
-                      </button>
-                    </div>
-                  )}
-                </div>
-                
-                {history.length > 0 && isStudent && (
-                  <div className="exam-history-section" style={{ borderTop: '1px dashed var(--border-color)', paddingTop: '0.6rem', marginTop: '0.6rem' }}>
-                    <div style={{ fontSize: '0.75rem', color: '#6b7280', margin: '0 0 0.3rem 0', fontWeight: '500' }}>
-                      Lịch sử làm bài: <span style={{ fontSize: '0.7rem', color: '#9ca3af', fontWeight: 'normal', fontStyle: 'italic', marginLeft: '4px' }}><Eye size={12} style={{ display: 'inline', marginRight: '2px', verticalAlign: 'text-bottom' }}/> Bấm vào để xem lại</span>
-                    </div>
-                    <div style={{ display: 'flex', gap: '0.3rem', flexWrap: 'wrap' }}>
-                      {history.map((h, i) => (
-                        <span 
-                          key={i} 
-                          className="badge" 
-                          onClick={() => handleReviewHistory(h, exam)}
-                          title="Bấm để xem lại chi tiết bài làm"
-                          style={{ backgroundColor: '#f8fafc', color: '#475569', fontSize: '0.75rem', padding: '0.15rem 0.4rem', borderRadius: '4px', border: '1px solid #e2e8f0', cursor: 'pointer', transition: 'all 0.2s' }}
-                          onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = '#f1f5f9'; e.currentTarget.style.borderColor = '#cbd5e1'; }}
-                          onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = '#f8fafc'; e.currentTarget.style.borderColor = '#e2e8f0'; }}
-                        >
-                          Lần {i + 1}: <strong style={{color: '#059669'}}>{h.score}đ</strong> <span style={{fontSize:'0.65rem', opacity:0.8}}>({new Date(h.completedAt).toLocaleDateString('vi-VN')})</span>
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                )}
-
-                {teacherExamStats[exam.id]?.length > 0 && isTeacher && (
-                  <div className="exam-history-section" style={{ borderTop: '1px dashed var(--border-color)', paddingTop: '0.6rem', marginTop: '0.6rem' }}>
-                    <div 
-                      style={{ fontSize: '0.75rem', color: '#6b7280', margin: '0 0 0.3rem 0', fontWeight: '500', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '6px' }}
-                    >
-                      <div
-                        onClick={() => toggleTeacherStats(exam.id)}
-                        style={{ cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '4px' }}
-                      >
-                        {expandedTeacherStats[exam.id] ? <ChevronDown size={14} /> : <ChevronRight size={14} />} 
-                        Danh sách các học sinh đã làm ({teacherExamStats[exam.id].length})
+                <div key={exam.id} className={`exam-card card ${exam.isHidden ? 'opacity-60' : ''}`}>
+                  <div className="exam-card-main-row">
+                    <div className="exam-card-main-info">
+                      <div className="exam-card-badge-row">
+                        <span className="exam-grade-badge">{exam.gradeLabel || ALL_CURRICULA[exam.grade]?.label || 'THPTQG'}</span>
+                        <div className="exam-meta-pill">
+                          <Clock size={14} /> {exam.duration} phút
+                        </div>
                       </div>
-                      <button
-                        type="button"
-                        onClick={(e) => handleRegradeExam(e, exam)}
-                        title="Chấm lại toàn bộ bài làm theo đáp án và cấu hình điểm mới nhất"
-                        style={{
-                          background: 'rgba(16, 185, 129, 0.08)',
-                          border: '1px solid #10b981',
-                          color: '#059669',
-                          borderRadius: '4px',
-                          padding: '1px 6px',
-                          fontSize: '0.7rem',
-                          fontWeight: 600,
-                          cursor: 'pointer',
-                          display: 'inline-flex',
-                          alignItems: 'center',
-                          gap: '3px'
-                        }}
-                      >
-                        <RotateCcw size={10} /> Chấm lại điểm
-                      </button>
+
+                      <h3 className="exam-card-title">
+                        {exam.title}
+                      </h3>
+
+                      <div className="exam-card-details">
+                        <div className="detail-item">
+                          <HelpCircle size={15} /> {exam.questions?.length || 0} câu hỏi (Đầy đủ 4 dạng)
+                        </div>
+                      </div>
                     </div>
-                    {expandedTeacherStats[exam.id] && (
-                      <div style={{ display: 'flex', gap: '0.3rem', flexWrap: 'wrap', maxHeight: '180px', overflowY: 'auto' }}>
-                        {teacherExamStats[exam.id].map((h, i) => (
-                          <span 
-                            key={i} 
-                            className="badge" 
+
+                    <div className="exam-card-footer">
+                      <button className="btn btn-primary btn-start-exam" onClick={() => handleStartExam(exam)}>
+                        <Play size={16} /> Bắt đầu làm bài
+                      </button>
+
+                      {isTeacher && (
+                        <button
+                          className={`btn btn-sm btn-create-exam-link ${activeRoomsMap[exam.id] ? 'is-active-room' : ''}`}
+                          onClick={() => handleOpenOnlineExamModal(exam)}
+                          title={activeRoomsMap[exam.id] ? "Xem link thi & mã QR đang mở cho học sinh" : "Tạo link thi trực tuyến & mã QR"}
+                          style={{
+                            display: 'inline-flex',
+                            alignItems: 'center',
+                            gap: '5px',
+                            borderRadius: '8px',
+                            padding: '0.45rem 0.8rem',
+                            fontSize: '0.85rem',
+                            fontWeight: 600,
+                            background: activeRoomsMap[exam.id] ? 'rgba(16, 185, 129, 0.12)' : 'rgba(79, 70, 229, 0.08)',
+                            color: activeRoomsMap[exam.id] ? '#10b981' : '#4f46e5',
+                            border: `1px solid ${activeRoomsMap[exam.id] ? 'rgba(16, 185, 129, 0.3)' : 'rgba(79, 70, 229, 0.25)'}`,
+                            cursor: 'pointer',
+                            transition: 'all 0.2s ease',
+                            whiteSpace: 'nowrap'
+                          }}
+                        >
+                          <QrCode size={14} /> {activeRoomsMap[exam.id] ? 'Đang mở link thi' : 'Tạo link thi'}
+                        </button>
+                      )}
+
+                      {isTeacher && (
+                        <div className="teacher-exam-actions">
+                          <button className="icon-btn" onClick={() => handleToggleHideExam(exam.id)} title={exam.isHidden ? "Hiển thị đề thi" : "Ẩn đề thi"}>
+                            {exam.isHidden ? <EyeOff size={16} /> : <Eye size={16} />}
+                          </button>
+                          <button className="icon-btn edit-btn" onClick={() => handleOpenEditFreeformExam(exam)} title="Sửa đề (LaTeX)">
+                            <Edit size={16} />
+                          </button>
+                          <button className="icon-btn delete-btn" onClick={() => handleDeleteFreeformExam(exam.id, exam.title)} title="Xóa đề">
+                            <Trash2 size={16} />
+                          </button>
+                        </div>
+                      )}
+                    </div>
+                  </div>
+
+                  {history.length > 0 && isStudent && (
+                    <div className="exam-history-section" style={{ borderTop: '1px dashed var(--border-color)', paddingTop: '0.6rem', marginTop: '0.6rem' }}>
+                      <div style={{ fontSize: '0.75rem', color: '#6b7280', margin: '0 0 0.3rem 0', fontWeight: '500' }}>
+                        Lịch sử làm bài: <span style={{ fontSize: '0.7rem', color: '#9ca3af', fontWeight: 'normal', fontStyle: 'italic', marginLeft: '4px' }}><Eye size={12} style={{ display: 'inline', marginRight: '2px', verticalAlign: 'text-bottom' }} /> Bấm vào để xem lại</span>
+                      </div>
+                      <div style={{ display: 'flex', gap: '0.3rem', flexWrap: 'wrap' }}>
+                        {history.map((h, i) => (
+                          <span
+                            key={i}
+                            className="badge"
                             onClick={() => handleReviewHistory(h, exam)}
-                            title="Bấm để xem lại bài làm của học sinh này"
-                            style={{ backgroundColor: '#f8fafc', color: '#1e293b', fontSize: '0.75rem', padding: '0.15rem 0.4rem', borderRadius: '4px', border: '1px solid #e2e8f0', display: 'flex', alignItems: 'center', gap: '0.3rem', cursor: 'pointer', transition: 'all 0.2s', position: 'relative' }}
+                            title="Bấm để xem lại chi tiết bài làm"
+                            style={{ backgroundColor: '#f8fafc', color: '#475569', fontSize: '0.75rem', padding: '0.15rem 0.4rem', borderRadius: '4px', border: '1px solid #e2e8f0', cursor: 'pointer', transition: 'all 0.2s' }}
                             onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = '#f1f5f9'; e.currentTarget.style.borderColor = '#cbd5e1'; }}
                             onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = '#f8fafc'; e.currentTarget.style.borderColor = '#e2e8f0'; }}
                           >
-                            <span style={{ fontWeight: 600 }}>{h.studentName} {h.className && <span style={{fontSize: '0.7rem', fontWeight: 400, color: '#6b7280'}}>({h.className})</span>}</span>
-                            <span style={{ color: '#059669', fontWeight: 600 }}>{h.score}đ</span>
-                            <span style={{ fontSize: '0.65rem', opacity: 0.8 }}>({new Date(h.completedAt).toLocaleDateString('vi-VN')})</span>
-                            <button 
-                              onClick={(e) => handleDeleteStudentSession(e, h, exam.id)}
-                              title="Xóa bài làm này"
-                              style={{
-                                background: 'none', border: 'none', padding: '2px', 
-                                cursor: 'pointer', display: 'flex', alignItems: 'center', 
-                                justifyContent: 'center', color: '#ef4444', marginLeft: '2px',
-                                borderRadius: '50%', hover: { backgroundColor: '#fee2e2' }
-                              }}
-                            >
-                              <X size={12} strokeWidth={3} />
-                            </button>
+                            Lần {i + 1}: <strong style={{ color: '#059669' }}>{h.score}đ</strong> <span style={{ fontSize: '0.65rem', opacity: 0.8 }}>({new Date(h.completedAt).toLocaleDateString('vi-VN')})</span>
                           </span>
                         ))}
                       </div>
-                    )}
-                  </div>
-                )}
-              </div>
-            )})}
+                    </div>
+                  )}
+
+                  {teacherExamStats[exam.id]?.length > 0 && isTeacher && (
+                    <div className="exam-history-section" style={{ borderTop: '1px dashed var(--border-color)', paddingTop: '0.6rem', marginTop: '0.6rem' }}>
+                      <div
+                        style={{ fontSize: '0.75rem', color: '#6b7280', margin: '0 0 0.3rem 0', fontWeight: '500', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '6px' }}
+                      >
+                        <div
+                          onClick={() => toggleTeacherStats(exam.id)}
+                          style={{ cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '4px' }}
+                        >
+                          {expandedTeacherStats[exam.id] ? <ChevronDown size={14} /> : <ChevronRight size={14} />}
+                          Danh sách các học sinh đã làm ({teacherExamStats[exam.id].length})
+                        </div>
+                        <button
+                          type="button"
+                          onClick={(e) => handleRegradeExam(e, exam)}
+                          title="Chấm lại toàn bộ bài làm theo đáp án và cấu hình điểm mới nhất"
+                          style={{
+                            background: 'rgba(16, 185, 129, 0.08)',
+                            border: '1px solid #10b981',
+                            color: '#059669',
+                            borderRadius: '4px',
+                            padding: '1px 6px',
+                            fontSize: '0.7rem',
+                            fontWeight: 600,
+                            cursor: 'pointer',
+                            display: 'inline-flex',
+                            alignItems: 'center',
+                            gap: '3px'
+                          }}
+                        >
+                          <RotateCcw size={10} /> Chấm lại điểm
+                        </button>
+                      </div>
+                      {expandedTeacherStats[exam.id] && (
+                        <div style={{ display: 'flex', gap: '0.3rem', flexWrap: 'wrap', maxHeight: '180px', overflowY: 'auto' }}>
+                          {teacherExamStats[exam.id].map((h, i) => (
+                            <span
+                              key={i}
+                              className="badge"
+                              onClick={() => handleReviewHistory(h, exam)}
+                              title="Bấm để xem lại bài làm của học sinh này"
+                              style={{ backgroundColor: '#f8fafc', color: '#1e293b', fontSize: '0.75rem', padding: '0.15rem 0.4rem', borderRadius: '4px', border: '1px solid #e2e8f0', display: 'flex', alignItems: 'center', gap: '0.3rem', cursor: 'pointer', transition: 'all 0.2s', position: 'relative' }}
+                              onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = '#f1f5f9'; e.currentTarget.style.borderColor = '#cbd5e1'; }}
+                              onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = '#f8fafc'; e.currentTarget.style.borderColor = '#e2e8f0'; }}
+                            >
+                              <span style={{ fontWeight: 600 }}>{h.studentName} {h.className && <span style={{ fontSize: '0.7rem', fontWeight: 400, color: '#6b7280' }}>({h.className})</span>}</span>
+                              <span style={{ color: '#059669', fontWeight: 600 }}>{h.score}đ</span>
+                              <span style={{ fontSize: '0.65rem', opacity: 0.8 }}>({new Date(h.completedAt).toLocaleDateString('vi-VN')})</span>
+                              <button
+                                onClick={(e) => handleDeleteStudentSession(e, h, exam.id)}
+                                title="Xóa bài làm này"
+                                style={{
+                                  background: 'none', border: 'none', padding: '2px',
+                                  cursor: 'pointer', display: 'flex', alignItems: 'center',
+                                  justifyContent: 'center', color: '#ef4444', marginLeft: '2px',
+                                  borderRadius: '50%', hover: { backgroundColor: '#fee2e2' }
+                                }}
+                              >
+                                <X size={12} strokeWidth={3} />
+                              </button>
+                            </span>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+                  )}
+                </div>
+              )
+            })}
           </div>
         </div>
       )}
 
       {/* ===================== MODAL SOẠN ĐỀ 2 CỘT (IDE LATEX & LIVE COMPILED VIEW) ===================== */}
       {isTeacher && isEditorOpen && createPortal(
-        <div className="modal-overlay">
-          <div className="modal-content glass exam-editor-modal modal-dual-pane">
+        <div className="modal-overlay latex-fullscreen-overlay">
+          <div className="modal-content exam-editor-modal modal-dual-pane latex-fullscreen-modal">
             <div className="modal-header">
               <div className="modal-title-box">
                 <div className="modal-title-left">
@@ -3616,7 +3483,7 @@ const Exams = () => {
                   <div className="editor-dropdowns-compact">
                     <div className="form-group">
                       <label>Khối:</label>
-                      <select 
+                      <select
                         className="input select-input select-compact"
                         value={examFormData.grade}
                         onChange={(e) => handleGradeChangeInModal(e.target.value)}
@@ -3632,7 +3499,7 @@ const Exams = () => {
                     {ALL_CURRICULA[examFormData.grade]?.data && (
                       <div className="form-group">
                         <label>Chương:</label>
-                        <select 
+                        <select
                           className="input select-input select-compact"
                           value={examFormData.chapterId}
                           onChange={(e) => handleChapterChangeInModal(e.target.value)}
@@ -3649,7 +3516,7 @@ const Exams = () => {
                     {ALL_CURRICULA[examFormData.grade]?.data && (
                       <div className="form-group">
                         <label>Bài học / Kỳ thi:</label>
-                        <select 
+                        <select
                           className="input select-input select-compact"
                           value={examFormData.itemId}
                           onChange={(e) => handleItemChangeInModal(e.target.value)}
@@ -3669,10 +3536,10 @@ const Exams = () => {
                     <div className="form-group time-group">
                       <label>Thời gian:</label>
                       <div className="time-input-wrap">
-                        <input 
-                          type="number" 
-                          className="input select-compact" 
-                          min="5" 
+                        <input
+                          type="number"
+                          className="input select-compact"
+                          min="5"
                           max="180"
                           value={examFormData.duration}
                           onChange={(e) => setExamFormData({ ...examFormData, duration: e.target.value })}
@@ -3683,9 +3550,9 @@ const Exams = () => {
                     </div>
                     <div className="form-group title-compact-group" style={{ flex: '1 1 250px' }}>
                       <label>Tiêu đề bài kiểm tra:</label>
-                      <input 
-                        type="text" 
-                        className="input select-compact" 
+                      <input
+                        type="text"
+                        className="input select-compact"
                         value={examFormData.title}
                         onChange={(e) => setExamFormData({ ...examFormData, title: e.target.value })}
                         required
@@ -3695,81 +3562,115 @@ const Exams = () => {
                   </div>
 
                   {/* POINTS CONFIG UI - COMPACT */}
-                  <div className="points-config-compact" style={{ display: 'flex', flexWrap: 'wrap', gap: '12px', alignItems: 'center', marginBottom: '8px', background: 'var(--surface-color)', padding: '6px 12px', borderRadius: '6px', border: '1px solid var(--border-color)' }}>
-                    <div style={{ fontSize: '13px', fontWeight: '600', color: 'var(--primary-color)', whiteSpace: 'nowrap' }}>
-                      Tổng điểm: {
-                        ((editorQuestions.filter(q => q.questionType === 'multiple_choice' || !q.questionType).length * (examFormData.pointsConfig?.multipleChoice || 0)) + 
-                        (editorQuestions.filter(q => q.questionType === 'short_answer').length * (examFormData.pointsConfig?.shortAnswer || 0)) + 
-                        (editorQuestions.filter(q => q.questionType === 'true_false').length * (examFormData.pointsConfig?.trueFalse?.correct4 || 0))).toFixed(2)
-                      }
-                    </div>
-                    
-                    <div style={{ display: 'flex', gap: '12px', flex: 1, flexWrap: 'wrap', alignItems: 'center' }}>
-                      <div style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
-                        <label style={{ fontSize: '12px', color: 'var(--text-secondary)', margin: 0, whiteSpace: 'nowrap', fontWeight: '500' }}>TN 4 PA ({editorQuestions.filter(q => q.questionType === 'multiple_choice' || !q.questionType).length}):</label>
-                        <input 
-                          type="number" step="0.01" min="0" 
-                          style={{ width: '45px', padding: '2px 4px', fontSize: '12px', borderRadius: '4px', border: '1px solid var(--border-color)', background: 'var(--bg-color)', color: 'var(--text-color)', height: '24px', fontWeight: '600' }} 
-                          value={examFormData.pointsConfig?.multipleChoice ?? 0.25} 
-                          onChange={(e) => setExamFormData(prev => ({ ...prev, pointsConfig: { ...prev.pointsConfig, multipleChoice: parseFloat(e.target.value) || 0 } }))} 
-                        />
-                      </div>
-                      
-                      <div style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
-                        <label style={{ fontSize: '12px', color: 'var(--text-secondary)', margin: 0, whiteSpace: 'nowrap', fontWeight: '500' }}>TL ngắn ({editorQuestions.filter(q => q.questionType === 'short_answer').length}):</label>
-                        <input 
-                          type="number" step="0.01" min="0" 
-                          style={{ width: '45px', padding: '2px 4px', fontSize: '12px', borderRadius: '4px', border: '1px solid var(--border-color)', background: 'var(--bg-color)', color: 'var(--text-color)', height: '24px', fontWeight: '600' }} 
-                          value={examFormData.pointsConfig?.shortAnswer ?? 0.5} 
-                          onChange={(e) => setExamFormData(prev => ({ ...prev, pointsConfig: { ...prev.pointsConfig, shortAnswer: parseFloat(e.target.value) || 0 } }))} 
-                        />
-                      </div>
-                      
-                      {editorQuestions.filter(q => q.questionType === 'true_false').length > 0 && (
-                        <div style={{ display: 'flex', alignItems: 'center', gap: '4px', borderLeft: '1px solid var(--border-color)', paddingLeft: '8px' }}>
-                          <label style={{ fontSize: '12px', color: 'var(--text-secondary)', margin: 0, whiteSpace: 'nowrap', fontWeight: '500' }}>Đúng/Sai ({editorQuestions.filter(q => q.questionType === 'true_false').length}):</label>
-                          <div style={{ display: 'flex', gap: '4px' }}>
-                            <input type="number" step="0.01" min="0" title="Đúng 1 ý" style={{ width: '36px', padding: '2px', fontSize: '11px', borderRadius: '4px', border: '1px solid var(--border-color)', background: 'var(--bg-color)', color: 'var(--text-color)', height: '24px', textAlign: 'center', fontWeight: '600' }} value={examFormData.pointsConfig?.trueFalse?.correct1 ?? 0.1} onChange={(e) => setExamFormData(prev => ({ ...prev, pointsConfig: { ...prev.pointsConfig, trueFalse: { ...prev.pointsConfig.trueFalse, correct1: parseFloat(e.target.value) || 0 } } }))} />
-                            <input type="number" step="0.01" min="0" title="Đúng 2 ý" style={{ width: '36px', padding: '2px', fontSize: '11px', borderRadius: '4px', border: '1px solid var(--border-color)', background: 'var(--bg-color)', color: 'var(--text-color)', height: '24px', textAlign: 'center', fontWeight: '600' }} value={examFormData.pointsConfig?.trueFalse?.correct2 ?? 0.25} onChange={(e) => setExamFormData(prev => ({ ...prev, pointsConfig: { ...prev.pointsConfig, trueFalse: { ...prev.pointsConfig.trueFalse, correct2: parseFloat(e.target.value) || 0 } } }))} />
-                            <input type="number" step="0.01" min="0" title="Đúng 3 ý" style={{ width: '36px', padding: '2px', fontSize: '11px', borderRadius: '4px', border: '1px solid var(--border-color)', background: 'var(--bg-color)', color: 'var(--text-color)', height: '24px', textAlign: 'center', fontWeight: '600' }} value={examFormData.pointsConfig?.trueFalse?.correct3 ?? 0.5} onChange={(e) => setExamFormData(prev => ({ ...prev, pointsConfig: { ...prev.pointsConfig, trueFalse: { ...prev.pointsConfig.trueFalse, correct3: parseFloat(e.target.value) || 0 } } }))} />
-                            <input type="number" step="0.01" min="0" title="Đúng 4 ý" style={{ width: '36px', padding: '2px', fontSize: '11px', borderRadius: '4px', border: '1px solid var(--border-color)', background: 'var(--bg-color)', color: 'var(--text-color)', height: '24px', textAlign: 'center', fontWeight: '600' }} value={examFormData.pointsConfig?.trueFalse?.correct4 ?? 1.0} onChange={(e) => setExamFormData(prev => ({ ...prev, pointsConfig: { ...prev.pointsConfig, trueFalse: { ...prev.pointsConfig.trueFalse, correct4: parseFloat(e.target.value) || 0 } } }))} />
+                  {(() => {
+                    const mcCount = editorQuestions.filter(q => q.questionType === 'multiple_choice' || !q.questionType).length;
+                    const tfCount = editorQuestions.filter(q => q.questionType === 'true_false').length;
+                    const saCount = editorQuestions.filter(q => q.questionType === 'short_answer').length;
+                    const essayCount = editorQuestions.filter(q => q.questionType === 'essay').length;
+                    const totalPoints = (
+                      mcCount * (parseFloat(examFormData.pointsConfig?.multipleChoice) || 0) +
+                      tfCount * (parseFloat(examFormData.pointsConfig?.trueFalse?.correct4) || 0) +
+                      saCount * (parseFloat(examFormData.pointsConfig?.shortAnswer) || 0) +
+                      essayCount * (parseFloat(examFormData.pointsConfig?.essay) || 0)
+                    ).toFixed(2);
+                    return (
+                      <div className="points-config-compact">
+                        <div className="points-total-label">Tổng: {totalPoints}</div>
+                        <div className="points-groups-row">
+                          <div className="points-group-item">
+                            <label>TN ({mcCount}):</label>
+                            <input
+                              type="number" step="0.01" min="0"
+                              className="points-score-input"
+                              value={examFormData.pointsConfig?.multipleChoice ?? 0.25}
+                              onChange={(e) => setExamFormData(prev => ({ ...prev, pointsConfig: { ...prev.pointsConfig, multipleChoice: parseFloat(e.target.value) || 0 } }))}
+                            />
+                          </div>
+
+                          <div className="points-group-item points-group-tf">
+                            <label>ĐS ({tfCount}):</label>
+                            <div className="points-tf-inputs">
+                              {[
+                                { key: 'correct1', def: 0.1, label: 'Đúng 1 ý' },
+                                { key: 'correct2', def: 0.25, label: 'Đúng 2 ý' },
+                                { key: 'correct3', def: 0.5, label: 'Đúng 3 ý' },
+                                { key: 'correct4', def: 1.0, label: 'Đúng 4 ý' },
+                              ].map(({ key, def, label }) => (
+                                <input
+                                  key={key}
+                                  type="number"
+                                  step="0.01"
+                                  min="0"
+                                  title={label}
+                                  className="points-score-input is-tf"
+                                  value={examFormData.pointsConfig?.trueFalse?.[key] ?? def}
+                                  onChange={(e) => setExamFormData(prev => ({
+                                    ...prev,
+                                    pointsConfig: {
+                                      ...prev.pointsConfig,
+                                      trueFalse: { ...prev.pointsConfig.trueFalse, [key]: parseFloat(e.target.value) || 0 }
+                                    }
+                                  }))}
+                                />
+                              ))}
+                            </div>
+                          </div>
+
+                          <div className="points-group-item">
+                            <label>TLN ({saCount}):</label>
+                            <input
+                              type="number" step="0.01" min="0"
+                              className="points-score-input"
+                              value={examFormData.pointsConfig?.shortAnswer ?? 0.5}
+                              onChange={(e) => setExamFormData(prev => ({ ...prev, pointsConfig: { ...prev.pointsConfig, shortAnswer: parseFloat(e.target.value) || 0 } }))}
+                            />
+                          </div>
+
+                          <div className="points-group-item">
+                            <label>TL ({essayCount}):</label>
+                            <input
+                              type="number" step="0.01" min="0"
+                              className="points-score-input"
+                              value={examFormData.pointsConfig?.essay ?? 1.0}
+                              onChange={(e) => setExamFormData(prev => ({ ...prev, pointsConfig: { ...prev.pointsConfig, essay: parseFloat(e.target.value) || 0 } }))}
+                            />
                           </div>
                         </div>
-                      )}
-                    </div>
-                  </div>
+                      </div>
+                    );
+                  })()}
 
                   <div className="latex-toolbar-compact">
                     <div className="toolbar-status-badge">
-                      <span>Mã nguồn LaTeX (Hỗ trợ 4 dạng & ex_test.sty)</span>
+                      <span>Mã nguồn LaTeX</span>
                     </div>
 
                     <div className="toolbar-actions-group" style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
-                      <button 
-                        type="button" 
+                      <button
+                        type="button"
                         className={`btn btn-outline btn-xs ${isTexSearchOpen ? 'btn-active' : ''}`}
                         onClick={() => setIsTexSearchOpen(!isTexSearchOpen)}
                         title="Tìm kiếm trong mã LaTeX"
                       >
                         <Search size={13} />
                       </button>
-                      
-                      <input 
-                        type="file" 
-                        ref={texFileInputRef} 
+
+                      <input
+                        type="file"
+                        ref={texFileInputRef}
                         accept=".tex,.txt"
                         style={{ display: 'none' }}
                         onChange={handleUploadTexFile}
                       />
-                      <button 
-                        type="button" 
+                      <button
+                        type="button"
                         className="btn btn-outline btn-xs"
                         onClick={() => texFileInputRef.current?.click()}
                       >
                         <Upload size={13} /> Tải file .tex
                       </button>
-                      <button 
-                        type="button" 
+                      <button
+                        type="button"
                         className="btn btn-primary btn-xs"
                         onClick={handleParseLatexInput}
                       >
@@ -3782,7 +3683,7 @@ const Exams = () => {
                     <div className="tex-search-bar" style={{ padding: '8px', background: 'var(--bg-secondary, #1e293b)', borderBottom: '1px solid var(--border-color, #334155)', display: 'flex', gap: '8px' }}>
                       <div className="search-input-wrapper" style={{ margin: 0, padding: 0, position: 'relative', flex: 1 }}>
                         <Search size={13} className="search-icon" style={{ left: '8px', top: '50%', transform: 'translateY(-50%)', position: 'absolute', color: '#94a3b8' }} />
-                        <input 
+                        <input
                           type="text"
                           ref={texSearchInputRef}
                           className="input input-sm"
@@ -3793,11 +3694,11 @@ const Exams = () => {
                           style={{ paddingLeft: '28px', height: '28px', fontSize: '12px', width: '100%', borderRadius: '4px', border: '1px solid var(--border-color, #334155)', background: 'var(--bg-primary, #0f172a)', color: '#fff' }}
                         />
                       </div>
-                      <button 
+                      <button
                         type="button"
                         className="btn btn-primary btn-sm"
                         onMouseDown={(e) => e.preventDefault()}
-                        onClick={(e) => { e.preventDefault(); handleTexSearchKeyDown({ key: 'Enter', preventDefault: () => {} }); }}
+                        onClick={(e) => { e.preventDefault(); handleTexSearchKeyDown({ key: 'Enter', preventDefault: () => { } }); }}
                         style={{ height: '28px', minHeight: '28px', fontSize: '12px' }}
                       >
                         Tìm tiếp
@@ -3805,7 +3706,7 @@ const Exams = () => {
                     </div>
                   )}
 
-                  <div 
+                  <div
                     className={`latex-dropzone-container flex-grow-editor ${isDraggingFile ? 'is-dragging' : ''}`}
                     onDragOver={handleDragOver}
                     onDragLeave={handleDragLeave}
@@ -3823,28 +3724,15 @@ const Exams = () => {
                       </div>
                     )}
 
-                    <textarea 
+                    <LatexCodeEditor
                       ref={texTextareaRef}
-                      className="input textarea-input latex-code-box full-height-textarea"
-                      style={{ height: '100%', minHeight: '100%', flex: 1, resize: 'none' }}
-                      placeholder={`\\begin{ex}%[Mã câu hỏi]
-	Nhập câu hỏi với công thức LaTeX $...$
-	\\choice
-	{Phương án A}
-	{\\True Phương án B đúng}
-	{Phương án C}
-	{Phương án D}
-	\\loigiai{
-		Lời giải chi tiết bài toán...
-	}
-\\end{ex}`}
+                      style={{ flex: 1, height: '100%', minHeight: '280px' }}
+                      placeholder={LATEX_QUESTION_PLACEHOLDER}
                       value={examFormData.latexBulkCode}
                       onChange={(e) => {
                         // Chuẩn hóa Unicode (NFC) ngay khi gõ để tránh lỗi tìm kiếm tiếng Việt
                         const val = e.target.value.normalize('NFC');
-                        setExamFormData({ ...examFormData, latexBulkCode: val });
-                        const parsed = parseLatexStringToQuestions(val);
-                        setEditorQuestions(parsed);
+                        setExamFormData((prev) => ({ ...prev, latexBulkCode: val }));
                       }}
                     />
                   </div>
@@ -3870,102 +3758,114 @@ const Exams = () => {
                         <span>Nhập mã LaTeX hoặc kéo thả file <code>.tex</code> ở cột bên trái để xem kết quả.</span>
                       </div>
                     ) : (
-                      editorQuestions.map((question, qIdx) => (
-                        <React.Fragment key={question.id || qIdx}>
-                          {question.clusterContext && (
-                            <div 
-                              className="cluster-context-box" 
-                              onClick={() => handleQuestionClick(question)}
-                              title="Nhấn để cuộn đến mã nguồn LaTeX của cụm này"
-                              style={{ cursor: 'pointer', marginBottom: '1rem', padding: '1.25rem', background: '#f8fafc', borderLeft: '4px solid #3b82f6', borderRadius: '6px', boxShadow: '0 1px 3px rgba(0,0,0,0.05)' }}
-                            >
-                              <p style={{ fontWeight: 700, marginBottom: '0.75rem', color: '#1e293b', fontSize: '0.95rem' }}>
-                                Dựa vào thông tin dưới đây để trả lời các câu từ {qIdx + 1} đến {qIdx + question.clusterLength}.
-                              </p>
-                              <div style={{ fontSize: '0.9rem', color: '#334155' }}>
-                                <MathView text={question.clusterContext} />
-                              </div>
-                            </div>
-                          )}
-                        <div 
-                          className="compiled-question-card"
-                          onClick={() => handleQuestionClick(question)}
-                          style={{ cursor: 'pointer' }}
-                          title="Nhấn để cuộn đến mã nguồn LaTeX của câu này"
-                        >
-                          <div className="compiled-q-header">
-                            <span className="compiled-q-badge">Câu {qIdx + 1} {getQuestionTypeBadge(question.questionType)}</span>
-                            {question.questionType === 'multiple_choice' && (
-                              <span className="compiled-correct-badge">
-                                Đáp án đúng: <strong>{question.correctAnswer}</strong>
-                              </span>
-                            )}
-                            {question.questionType === 'short_answer' && (
-                              <span className="compiled-correct-badge">
-                                Đáp án: <strong>{question.correctAnswer}</strong>
-                              </span>
-                            )}
+                      groupQuestionsBySection(editorQuestions).map((section) => (
+                        <React.Fragment key={`ed-sec-${section.partIndex}`}>
+                          <div className="exam-section-banner">
+                            <h3 className="exam-section-banner-title">{section.title}</h3>
+                            <span className="exam-section-banner-count">{section.items.length} câu</span>
                           </div>
-
-                          <div className="compiled-q-content">
-                            <MathView text={question.content} />
-                          </div>
-
-                          {/* 1. Dạng Trắc nghiệm Đúng / Sai */}
-                          {question.questionType === 'true_false' && (
-                            <div className="compiled-tf-list">
-                              {(question.options || []).map((opt) => (
-                                <div key={opt.key} className={`compiled-tf-item ${opt.isCorrectTrue ? 'is-tf-true' : 'is-tf-false'}`}>
-                                  <span className="tf-key-badge">{opt.key})</span>
-                                  <div className="tf-item-text">
-                                    <MathView text={opt.text} />
+                          {section.items.map(({ question, globalIndex: qIdx, localNumber }) => (
+                            <React.Fragment key={question.id || qIdx}>
+                              {question.clusterContext && (
+                                <div
+                                  className="cluster-context-box"
+                                  onClick={() => handleQuestionClick(question)}
+                                  title="Nhấn để cuộn đến mã nguồn LaTeX của cụm này"
+                                  style={{ cursor: 'pointer', marginBottom: '1rem', padding: '1.25rem', background: '#f8fafc', borderLeft: '4px solid #3b82f6', borderRadius: '6px', boxShadow: '0 1px 3px rgba(0,0,0,0.05)' }}
+                                >
+                                  <p style={{ fontWeight: 700, marginBottom: '0.75rem', color: '#1e293b', fontSize: '1.05rem' }}>
+                                    Dựa vào thông tin dưới đây để trả lời các câu từ {localNumber} đến {localNumber + question.clusterLength - 1}.
+                                  </p>
+                                  <div style={{ fontSize: '1.05rem', color: '#334155' }}>
+                                    <MathView text={question.clusterContext} />
                                   </div>
-                                  <span className={`tf-val-badge ${opt.isCorrectTrue ? 'val-true' : 'val-false'}`}>
-                                    {opt.isCorrectTrue ? '✓ ĐÚNG' : '✗ SAI'}
-                                  </span>
                                 </div>
-                              ))}
-                            </div>
-                          )}
+                              )}
+                              <div
+                                className="compiled-question-card"
+                                onClick={() => handleQuestionClick(question)}
+                                style={{ cursor: 'pointer' }}
+                                title="Nhấn để cuộn đến mã nguồn LaTeX của câu này"
+                              >
+                                <div className="compiled-q-header">
+                                  <span className="compiled-q-badge">Câu {localNumber}</span>
+                                  {question.questionType === 'multiple_choice' && (
+                                    <span className="compiled-correct-badge">
+                                      Đáp án đúng: <strong>{question.correctAnswer}</strong>
+                                    </span>
+                                  )}
+                                  {question.questionType === 'short_answer' && (
+                                    <span className="compiled-correct-badge">
+                                      Đáp án: <strong>{question.correctAnswer}</strong>
+                                    </span>
+                                  )}
+                                </div>
 
-                          {/* 2. Dạng Trả lời ngắn */}
-                          {question.questionType === 'short_answer' && (
-                            <div className="compiled-shortans-box">
-                              <span className="sa-label">Đáp án điền ngắn:</span>
-                              <span className="sa-value-badge">{String(question.correctAnswer || '').replace(/\{,\}/g, ',').replace(/\$/g, '').trim()}</span>
-                            </div>
-                          )}
+                                <div className="compiled-q-content">
+                                  <MathView text={question.content} />
+                                </div>
 
-                          {/* 3. Dạng 4 phương án */}
-                          {(!question.questionType || question.questionType === 'multiple_choice') && (
-                            <div className="compiled-options-grid">
-                              {question.options.map((opt) => {
-                                const isCorrect = opt.key === question.correctAnswer;
-                                return (
-                                  <div key={opt.key} className={`compiled-option-item ${isCorrect ? 'is-correct-choice' : ''}`}>
-                                    <div className="opt-key-circle-sm">{opt.key}</div>
-                                    <div className="opt-text-sm">
-                                      <MathView text={opt.text} />
-                                    </div>
-                                    {isCorrect && <Check size={14} className="text-emerald check-icon-sm" />}
+                                {/* 1. Dạng Trắc nghiệm Đúng / Sai */}
+                                {question.questionType === 'true_false' && (
+                                  <div className="compiled-tf-list">
+                                    {(question.options || []).map((opt) => (
+                                      <div key={opt.key} className={`compiled-tf-item ${opt.isCorrectTrue ? 'is-tf-true' : 'is-tf-false'}`}>
+                                        <span className="tf-key-badge">{opt.key})</span>
+                                        <div className="tf-item-text">
+                                          <MathView text={opt.text} />
+                                        </div>
+                                        <span className={`tf-val-badge ${opt.isCorrectTrue ? 'val-true' : 'val-false'}`}>
+                                          {opt.isCorrectTrue ? '✓ ĐÚNG' : '✗ SAI'}
+                                        </span>
+                                      </div>
+                                    ))}
                                   </div>
-                                );
-                              })}
-                            </div>
-                          )}
+                                )}
 
-                          {/* Lời giải chi tiết */}
-                          {question.explanation && (
-                            <div className="compiled-explanation-box">
-                              <span className="exp-label">Lời giải:</span>
-                              <div className="exp-content">
-                                <MathView text={question.explanation} />
+                                {/* 2. Dạng Trả lời ngắn */}
+                                {question.questionType === 'short_answer' && (
+                                  <div className="compiled-shortans-box">
+                                    <span className="sa-label">Đáp án điền ngắn:</span>
+                                    <span className="sa-value-badge">{String(question.correctAnswer || '').replace(/\{,\}/g, ',').replace(/\$/g, '').trim()}</span>
+                                  </div>
+                                )}
+
+                                {/* 3. Dạng 4 phương án */}
+                                {(!question.questionType || question.questionType === 'multiple_choice') && (
+                                  <div className="compiled-options-grid">
+                                    {question.options.map((opt) => {
+                                      const isCorrect = opt.key === question.correctAnswer;
+                                      return (
+                                        <div key={opt.key} className={`compiled-option-item ${isCorrect ? 'is-correct-choice' : ''}`}>
+                                          <div className="opt-key-circle-sm">{opt.key}</div>
+                                          <div className="opt-text-sm">
+                                            <MathView text={opt.text} />
+                                          </div>
+                                          {isCorrect && <Check size={14} className="text-emerald check-icon-sm" />}
+                                        </div>
+                                      );
+                                    })}
+                                  </div>
+                                )}
+
+                                {/* Lời giải chi tiết */}
+                                {question.explanation && (
+                                  <div className="compiled-explanation-box">
+                                    <span className="exp-label">Lời giải:</span>
+                                    <div className="exp-content">
+                                      <MathView text={question.explanation} />
+                                    </div>
+                                  </div>
+                                )}
                               </div>
-                            </div>
-                          )}
-                        </div>
+                            </React.Fragment>
+                          ))}
                         </React.Fragment>
                       ))
+                    )}
+
+                    {editorQuestions.length > 0 && (
+                      <ExamAnswerKeyTable questions={editorQuestions} />
                     )}
                   </div>
                 </div>
@@ -3973,15 +3873,12 @@ const Exams = () => {
 
               {/* Modal Footer */}
               <div className="modal-actions modal-dual-footer">
-                <div className="footer-left-hint">
-                  <span>💡 Hệ thống đã tự động lọc bỏ các comment <code>%</code> và hỗ trợ đầy đủ 4 dạng câu hỏi chuẩn Bộ GD&ĐT.</span>
-                </div>
                 <div className="footer-right-buttons">
-                  <button type="button" className="btn btn-outline" onClick={() => setIsEditorOpen(false)}>
+                  <button type="button" className="btn btn-outline" onClick={() => setIsEditorOpen(false)} disabled={isSavingExam}>
                     Hủy
                   </button>
-                  <button type="submit" className="btn btn-primary">
-                    <Save size={16} /> Lưu đề thi ({editorQuestions.length} câu) vào hệ thống
+                  <button type="submit" className="btn btn-primary" disabled={isSavingExam}>
+                    <Save size={16} /> {isSavingExam ? (tikzCompileStatus || 'Đang lưu lên hệ thống...') : `Lưu đề thi (${editorQuestions.length} câu) vào hệ thống`}
                   </button>
                 </div>
               </div>

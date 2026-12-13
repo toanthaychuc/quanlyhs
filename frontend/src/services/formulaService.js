@@ -58,6 +58,25 @@ export const getFormulaCachedSvgs = async (id) => {
   }
 };
 
+export const subscribeToFormulas = (onChange) => {
+  const channel = supabase
+    .channel(`formulas-realtime-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`)
+    .on(
+      'postgres_changes',
+      { event: '*', schema: 'public', table: 'formulas' },
+      () => {
+        if (onChange) onChange();
+      }
+    )
+    .subscribe();
+
+  return () => {
+    try {
+      supabase.removeChannel(channel);
+    } catch {}
+  };
+};
+
 export const getFormulas = async () => {
   try {
     // Tải danh sách công thức nhẹ (không kèm 8MB ảnh SVG thô) để giao diện mở tức thì

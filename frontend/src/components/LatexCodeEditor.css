@@ -1,0 +1,234 @@
+.lce-container {
+  --lce-gutter-w: 48px;
+  --lce-pad-x: 12px;
+  --lce-pad-y: 12px;
+  --lce-font: 'Consolas', 'Cascadia Code', 'Fira Code', 'Courier New', monospace;
+  --lce-font-size: 13.5px;
+  --lce-line-height: 21px;
+
+  /* Light / Bright mode palette */
+  --lce-bg: #ffffff;
+  --lce-gutter-bg: #f8fafc;
+  --lce-gutter-border: #e2e8f0;
+  --lce-gutter-text: #94a3b8;
+  --lce-gutter-active: #1e293b;
+  --lce-active-line-bg: rgba(37, 99, 235, 0.055);
+  --lce-guide: rgba(148, 163, 184, 0.42);
+  --lce-border: var(--border-color, #cbd5e1);
+  --lce-caret: #2563eb;
+  --lce-selection: rgba(59, 130, 246, 0.22);
+  --lce-text: #1e293b;
+  --lce-placeholder: #94a3b8;
+
+  /* Syntax colors - Light */
+  --lce-tok-beginend: #9333ea;
+  --lce-tok-envname: #0f766e;
+  --lce-tok-env-bg: rgba(15, 118, 110, 0.08);
+  --lce-tok-struct: #1d4ed8;
+  --lce-tok-true: #0284c7;
+  --lce-tok-cmd: #6d28d9;
+  --lce-tok-math-delim: #b45309;
+  --lce-tok-math-text: #15803d;
+  --lce-tok-math-cmd: #0369a1;
+  --lce-tok-brace: #d97706;
+  --lce-tok-comment: #64748b;
+  --lce-tok-num: #c2410c;
+
+  position: relative;
+  width: 100%;
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--lce-border);
+  border-radius: 8px;
+  overflow: hidden;
+  background-color: var(--lce-bg);
+  background-image: linear-gradient(
+    to right,
+    var(--lce-gutter-bg) 0,
+    var(--lce-gutter-bg) var(--lce-gutter-w),
+    var(--lce-gutter-border) var(--lce-gutter-w),
+    var(--lce-gutter-border) calc(var(--lce-gutter-w) + 1px),
+    var(--lce-bg) calc(var(--lce-gutter-w) + 1px)
+  );
+  color-scheme: light;
+}
+
+.lce-container:focus-within {
+  border-color: var(--primary-color, #4f46e5);
+  box-shadow: 0 0 0 2px rgba(79, 70, 229, 0.14);
+}
+
+[data-theme='dark'] .lce-container {
+  /* Dark IDE palette (TeXstudio / VS Code style) */
+  --lce-bg: #1e1f22;
+  --lce-gutter-bg: #18191c;
+  --lce-gutter-border: #2e3038;
+  --lce-gutter-text: #6b7280;
+  --lce-gutter-active: #e2e8f0;
+  --lce-active-line-bg: rgba(255, 255, 255, 0.06);
+  --lce-guide: rgba(148, 163, 184, 0.22);
+  --lce-border: #334155;
+  --lce-caret: #f8fafc;
+  --lce-selection: rgba(56, 189, 248, 0.26);
+  --lce-text: #e6edf3;
+  --lce-placeholder: #64748b;
+
+  /* Syntax colors - Dark */
+  --lce-tok-beginend: #c586c0;
+  --lce-tok-envname: #4ec9b0;
+  --lce-tok-env-bg: rgba(78, 201, 176, 0.12);
+  --lce-tok-struct: #569cd6;
+  --lce-tok-true: #38bdf8;
+  --lce-tok-cmd: #c4b5fd;
+  --lce-tok-math-delim: #fbbf24;
+  --lce-tok-math-text: #98c379;
+  --lce-tok-math-cmd: #67e8f9;
+  --lce-tok-brace: #e5c07b;
+  --lce-tok-comment: #7f848e;
+  --lce-tok-num: #fb923c;
+
+  color-scheme: dark;
+}
+
+.lce-backdrop,
+.lce-textarea {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: var(--lce-pad-y) var(--lce-pad-x) var(--lce-pad-y) calc(var(--lce-gutter-w) + var(--lce-pad-x));
+  box-sizing: border-box;
+  border: none;
+  outline: none;
+  font-family: var(--lce-font);
+  font-size: var(--lce-font-size);
+  line-height: var(--lce-line-height);
+  letter-spacing: 0;
+  word-spacing: 0;
+  font-weight: 400;
+  font-style: normal;
+  font-variant-ligatures: none;
+  tab-size: 4;
+  -moz-tab-size: 4;
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+  word-break: normal;
+  overflow-y: scroll;
+  overflow-x: hidden;
+}
+
+.lce-backdrop {
+  pointer-events: none;
+  z-index: 1;
+  background: transparent;
+  color: var(--lce-text);
+  user-select: none;
+}
+
+/* Reserve exact scrollbar gutter width as textarea, keep track invisible */
+.lce-backdrop::-webkit-scrollbar,
+.lce-textarea::-webkit-scrollbar {
+  width: 8px;
+}
+
+.lce-backdrop::-webkit-scrollbar-track,
+.lce-backdrop::-webkit-scrollbar-thumb {
+  background: transparent;
+}
+
+.lce-textarea::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.lce-textarea::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.45);
+  border-radius: 4px;
+}
+
+[data-theme='dark'] .lce-textarea::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.3);
+}
+
+.lce-textarea {
+  z-index: 2;
+  background: transparent !important;
+  color: transparent !important;
+  caret-color: var(--lce-caret);
+  resize: none;
+  -webkit-text-fill-color: transparent;
+}
+
+.lce-textarea::selection {
+  background: var(--lce-selection);
+  -webkit-text-fill-color: transparent;
+}
+
+.lce-textarea::placeholder {
+  color: var(--lce-placeholder);
+  -webkit-text-fill-color: var(--lce-placeholder);
+  opacity: 0.72;
+}
+
+.lce-line {
+  position: relative;
+  display: block;
+  min-height: var(--lce-line-height);
+  margin: 0;
+  padding: 0;
+}
+
+.lce-line.is-active::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(var(--lce-pad-x) * -1);
+  right: calc(var(--lce-pad-x) * -1);
+  background: var(--lce-active-line-bg);
+  pointer-events: none;
+  z-index: -1;
+}
+
+.lce-ln {
+  position: absolute;
+  top: 0;
+  left: calc((var(--lce-gutter-w) + var(--lce-pad-x)) * -1);
+  width: calc(var(--lce-gutter-w) - 8px);
+  padding-right: 4px;
+  text-align: right;
+  font-size: 12px;
+  line-height: var(--lce-line-height);
+  color: var(--lce-gutter-text);
+  user-select: none;
+  pointer-events: none;
+}
+
+.lce-ln.is-active {
+  color: var(--lce-gutter-active);
+  font-weight: 600;
+}
+
+.lce-guide {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--lce-guide);
+  pointer-events: none;
+}
+
+/* Token styling — strictly inherit font weight/style to avoid caret offset */
+.lce-tok-beginend { color: var(--lce-tok-beginend); }
+.lce-tok-envname { color: var(--lce-tok-envname); background: var(--lce-tok-env-bg); border-radius: 3px; }
+.lce-tok-struct { color: var(--lce-tok-struct); }
+.lce-tok-true { color: var(--lce-tok-true); }
+.lce-tok-cmd { color: var(--lce-tok-cmd); }
+.lce-tok-math-delim { color: var(--lce-tok-math-delim); }
+.lce-tok-math-text { color: var(--lce-tok-math-text); }
+.lce-tok-math-cmd { color: var(--lce-tok-math-cmd); }
+.lce-tok-brace { color: var(--lce-tok-brace); }
+.lce-tok-comment { color: var(--lce-tok-comment); }
+.lce-tok-num { color: var(--lce-tok-num); }

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 360" width="360" height="360">
+  <rect width="360" height="360" fill="#fdf2f8" />
+  <!-- Alpaca ears -->
+  <ellipse cx="122" cy="96" rx="16" ry="34" transform="rotate(-14 122 96)" fill="#fffbeb" stroke="#5b3e31" stroke-width="6" />
+  <ellipse cx="122" cy="98" rx="7" ry="18" transform="rotate(-14 122 98)" fill="#fecdd3" />
+  <ellipse cx="238" cy="96" rx="16" ry="34" transform="rotate(14 238 96)" fill="#fffbeb" stroke="#5b3e31" stroke-width="6" />
+  <ellipse cx="238" cy="98" rx="7" ry="18" transform="rotate(14 238 98)" fill="#fecdd3" />
+  <!-- Fluffy neck/body -->
+  <path d="M116 226 C104 260, 108 312, 134 328 L226 328 C252 312, 256 260, 244 226 Z" fill="#fffbeb" stroke="#5b3e31" stroke-width="6" stroke-linejoin="round" />
+  <!-- Cozy pastel scarf -->
+  <rect x="122" y="232" width="116" height="28" rx="14" fill="#fb7185" stroke="#5b3e31" stroke-width="5" />
+  <rect x="196" y="252" width="24" height="44" rx="10" fill="#f43f5e" stroke="#5b3e31" stroke-width="5" />
+  <!-- Fluffy cloud head -->
+  <path d="M104 166 C94 142, 110 116, 134 114 C146 96, 214 96, 226 114 C250 116, 266 142, 256 166 C264 196, 244 236, 180 236 C116 236, 96 196, 104 166 Z" fill="#fffbeb" stroke="#5b3e31" stroke-width="6" stroke-linejoin="round" />
+  <!-- Cream face patch -->
+  <ellipse cx="180" cy="182" rx="58" ry="44" fill="#fef3c7" opacity="0.55" />
+  <!-- Eyes -->
+  <circle cx="144" cy="168" r="12" fill="#4a3127" />
+  <circle cx="140" cy="163" r="4.5" fill="#ffffff" />
+  <circle cx="216" cy="168" r="12" fill="#4a3127" />
+  <circle cx="212" cy="163" r="4.5" fill="#ffffff" />
+  <!-- Y mouth -->
+  <ellipse cx="180" cy="182" rx="8" ry="5.5" fill="#f472b6" />
+  <path d="M180 187 L180 194 M168 194 Q174 202 180 194 Q186 202 192 194" fill="none" stroke="#5b3e31" stroke-width="4.5" stroke-linecap="round" />
+  <!-- Rosy cheeks -->
+  <ellipse cx="128" cy="190" rx="15" ry="9" fill="#fda4af" opacity="0.8" />
+  <ellipse cx="232" cy="190" rx="15" ry="9" fill="#fda4af" opacity="0.8" />
+</svg>
