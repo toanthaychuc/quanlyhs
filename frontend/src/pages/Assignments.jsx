@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef, useMemo } from 'react';
 import { createPortal } from 'react-dom';
+import { motion, LayoutGroup } from 'framer-motion';
 import { useDebouncedValue } from '../hooks/useDebouncedValue';
 import imageCompression from 'browser-image-compression';
 import { 
@@ -681,22 +682,32 @@ const Assignments = () => {
 
       {/* Tabs chọn lớp cho Giáo viên */}
       {isTeacher && classesList.length > 0 && (
-        <div className="class-selector-tabs">
-          {classesList.map(cls => {
-            const count = assignments.filter(a => a.classId === cls.id).length;
-            return (
-              <button
-                key={cls.id}
-                className={`class-tab-item ${activeClassId === cls.id ? 'active' : ''}`}
-                onClick={() => setActiveClassId(cls.id)}
-              >
-                <School size={16} />
-                <span>{cls.name} ({cls.school})</span>
-                <span className="class-tab-badge">{count} bài</span>
-              </button>
-            );
-          })}
-        </div>
+        <LayoutGroup id="assignments-class-tabs">
+          <div className="class-selector-tabs">
+            {classesList.map(cls => {
+              const count = assignments.filter(a => a.classId === cls.id).length;
+              const isActiveCls = activeClassId === cls.id;
+              return (
+                <button
+                  key={cls.id}
+                  className={`class-tab-item ${isActiveCls ? 'active' : ''}`}
+                  onClick={() => setActiveClassId(cls.id)}
+                >
+                  {isActiveCls && (
+                    <motion.span
+                      layoutId="assignments-class-pill-bg"
+                      className="class-tab-active-bg"
+                      transition={{ type: 'spring', stiffness: 420, damping: 32, mass: 0.78 }}
+                    />
+                  )}
+                  <School size={16} />
+                  <span>{cls.name} ({cls.school})</span>
+                  <span className="class-tab-badge">{count} bài</span>
+                </button>
+              );
+            })}
+          </div>
+        </LayoutGroup>
       )}
 
       {/* Thống kê tiến độ */}
@@ -1341,6 +1352,7 @@ const Assignments = () => {
                               )}
 
                               <LatexCodeEditor
+                                contextMode="exam"
                                 value={formData.latexCode}
                                 onChange={(e) => {
                                   const val = e.target.value.normalize('NFC');

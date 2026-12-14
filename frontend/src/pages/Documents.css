@@ -43,13 +43,17 @@
 }
 
 .category-tabs {
+  position: relative;
   display: flex;
   gap: 0.75rem;
   overflow-x: auto;
+  padding-top: 2px;
   padding-bottom: 0.5rem;
 }
 
 .category-tab {
+  position: relative;
+  isolation: isolate;
   display: inline-flex;
   align-items: center;
   gap: 0.6rem;
@@ -61,21 +65,34 @@
   font-size: 0.95rem;
   font-weight: 600;
   cursor: pointer;
-  transition: all var(--transition-fast);
+  transition: color 0.18s ease, border-color 0.18s ease, transform 0.16s cubic-bezier(0.22, 1, 0.36, 1);
   white-space: nowrap;
 }
 
-.category-tab:hover {
+.category-tab > :not(.category-tab-active-bg) {
+  position: relative;
+  z-index: 1;
+}
+
+.category-tab-active-bg {
+  position: absolute;
+  inset: -1px;
+  border-radius: var(--radius-lg);
+  background-color: var(--primary-color);
+  box-shadow: 0 4px 14px rgba(79, 70, 229, 0.28);
+  z-index: 0;
+  pointer-events: none;
+}
+
+.category-tab:hover:not(.active) {
   background-color: rgba(79, 70, 229, 0.05);
   color: var(--primary-color);
   border-color: rgba(79, 70, 229, 0.3);
 }
 
 .category-tab.active {
-  background-color: var(--primary-color);
   color: white;
-  border-color: var(--primary-color);
-  box-shadow: 0 4px 12px rgba(79, 70, 229, 0.25);
+  border-color: transparent;
 }
 
 .category-tab-wrapper {
@@ -150,12 +167,15 @@
 
 /* Sub-category Pills */
 .sub-category-pills {
+  position: relative;
   display: flex;
   gap: 0.5rem;
   align-items: center;
 }
 
 .sub-pill {
+  position: relative;
+  isolation: isolate;
   padding: 0.4rem 1rem;
   border-radius: var(--radius-full);
   font-size: 0.85rem;
@@ -164,18 +184,32 @@
   color: var(--text-secondary);
   border: 1px solid var(--border-color);
   cursor: pointer;
-  transition: all var(--transition-fast);
+  transition: color 0.18s ease, border-color 0.18s ease, transform 0.16s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.sub-pill:hover {
+.sub-pill > :not(.sub-pill-active-bg) {
+  position: relative;
+  z-index: 1;
+}
+
+.sub-pill-active-bg {
+  position: absolute;
+  inset: -1px;
+  border-radius: var(--radius-full);
+  background-color: var(--text-primary);
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.15);
+  z-index: 0;
+  pointer-events: none;
+}
+
+.sub-pill:hover:not(.active) {
   border-color: var(--primary-color);
   color: var(--primary-color);
 }
 
 .sub-pill.active {
-  background-color: var(--text-primary);
   color: var(--surface-color);
-  border-color: var(--text-primary);
+  border-color: transparent;
 }
 
 /* Bookshelf Layout - Frontal Card View */

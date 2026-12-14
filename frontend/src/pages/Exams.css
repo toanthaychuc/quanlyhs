@@ -42,6 +42,7 @@
 
 /* Filter Tabs */
 .exam-filter-tabs {
+  position: relative;
   display: flex;
   gap: 0.5rem;
   overflow-x: auto;
@@ -49,6 +50,8 @@
 }
 
 .filter-pill {
+  position: relative;
+  isolation: isolate;
   padding: 0.5rem 1.25rem;
   border-radius: var(--radius-full);
   font-size: 0.9rem;
@@ -57,20 +60,33 @@
   color: var(--text-secondary);
   border: 1px solid var(--border-color);
   cursor: pointer;
-  transition: all var(--transition-fast);
+  transition: color 0.18s ease, border-color 0.18s ease, transform 0.16s cubic-bezier(0.22, 1, 0.36, 1);
   white-space: nowrap;
 }
 
-.filter-pill:hover {
+.filter-pill > :not(.filter-pill-active-bg) {
+  position: relative;
+  z-index: 1;
+}
+
+.filter-pill-active-bg {
+  position: absolute;
+  inset: -1px;
+  border-radius: var(--radius-full);
+  background-color: var(--primary-color);
+  box-shadow: 0 4px 12px rgba(79, 70, 229, 0.28);
+  z-index: 0;
+  pointer-events: none;
+}
+
+.filter-pill:hover:not(.active) {
   border-color: var(--primary-color);
   color: var(--primary-color);
 }
 
 .filter-pill.active {
-  background-color: var(--primary-color);
   color: white;
-  border-color: var(--primary-color);
-  box-shadow: 0 4px 12px rgba(79, 70, 229, 0.25);
+  border-color: transparent;
 }
 
 /* ================== GRADE 10, 11, 12 CURRICULUM ACCORDION ================== */

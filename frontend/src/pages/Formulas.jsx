@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
+import { motion, LayoutGroup } from 'framer-motion';
 import { useDebouncedValue } from '../hooks/useDebouncedValue';
 import { Plus, X, Edit, Trash2, Upload, FileText, ChevronRight, Save, Sigma, Search, SquareSigma, BookOpen, Download, PanelLeftClose, PanelLeftOpen } from 'lucide-react';
 import { useRole } from '../context/RoleContext';
@@ -679,46 +680,58 @@ const Formulas = () => {
               {isLoading ? (
                 <div className="loading-state" style={{ textAlign: 'center', padding: '2rem 1rem', color: 'var(--text-muted)' }}>Đang tải...</div>
               ) : formulas.length > 0 ? (
-                <ul className="formulas-list">
-                  {formulas.map(formula => (
-                    <li 
-                      key={formula.id} 
-                      className={`formula-item ${activeFormulaId === formula.id ? 'active' : ''} ${dragOverId === formula.id ? 'drag-over' : ''} ${draggedId === formula.id ? 'dragging-item' : ''}`}
-                      onClick={() => {
-                        setActiveFormulaId(formula.id);
-                        if (window.innerWidth <= 768) {
-                          setIsSidebarOpen(false);
-                        }
-                      }}
-                      draggable={isTeacher}
-                      onDragStart={(e) => handleListDragStart(e, formula)}
-                      onDragOver={(e) => handleListDragOver(e, formula)}
-                      onDragLeave={handleListDragLeave}
-                      onDrop={(e) => handleListDrop(e, formula)}
-                      onDragEnd={handleListDragEnd}
-                    >
-                      <div className="formula-item-content">
-                        {formula.class_level && <span className="badge" style={{ fontSize: '0.7rem', padding: '2px 6px', background: 'var(--primary-color)', color: 'white', borderRadius: '4px', marginRight: '8px' }}>{formula.class_level.replace(/^[lL]ớp\s*/, '')}</span>}
-                        <span className="item-title">{formula.title}</span>
-                      </div>
-                      
-                      {isTeacher && (
-                        <div className="formula-item-actions">
-                          <button className="icon-btn edit-btn" onClick={(e) => openEditModal(e, formula)} title="Sửa">
-                            <Edit size={14} />
-                          </button>
-                          <button className="icon-btn download-btn" onClick={(e) => handleDownload(e, formula)} title="Tải về file TeX" style={{ color: 'var(--text-muted)' }}>
-                            <Download size={14} />
-                          </button>
-                          <button className="icon-btn delete-btn" onClick={(e) => handleDelete(e, formula.id)} title="Xóa">
-                            <Trash2 size={14} />
-                          </button>
-                        </div>
-                      )}
-                      {activeFormulaId === formula.id && !isTeacher && <ChevronRight size={16} className="active-indicator" />}
-                    </li>
-                  ))}
-                </ul>
+                <LayoutGroup id="formulas-sidebar-group">
+                  <ul className="formulas-list">
+                    {formulas.map(formula => {
+                      const isActiveItem = activeFormulaId === formula.id;
+                      return (
+                        <li
+                          key={formula.id}
+                          className={`formula-item ${isActiveItem ? 'active' : ''} ${dragOverId === formula.id ? 'drag-over' : ''} ${draggedId === formula.id ? 'dragging-item' : ''}`}
+                          onClick={() => {
+                            setActiveFormulaId(formula.id);
+                            if (window.innerWidth <= 768) {
+                              setIsSidebarOpen(false);
+                            }
+                          }}
+                          draggable={isTeacher}
+                          onDragStart={(e) => handleListDragStart(e, formula)}
+                          onDragOver={(e) => handleListDragOver(e, formula)}
+                          onDragLeave={handleListDragLeave}
+                          onDrop={(e) => handleListDrop(e, formula)}
+                          onDragEnd={handleListDragEnd}
+                        >
+                          {isActiveItem && (
+                            <motion.div
+                              layoutId="formula-sidebar-active-bg"
+                              className="formula-active-pill"
+                              transition={{ type: 'spring', stiffness: 460, damping: 35, mass: 0.75 }}
+                            />
+                          )}
+                          <div className="formula-item-content">
+                            {formula.class_level && <span className="badge" style={{ fontSize: '0.7rem', padding: '2px 6px', background: 'var(--primary-color)', color: 'white', borderRadius: '4px', marginRight: '8px' }}>{formula.class_level.replace(/^[lL]ớp\s*/, '')}</span>}
+                            <span className="item-title">{formula.title}</span>
+                          </div>
+
+                          {isTeacher && (
+                            <div className="formula-item-actions">
+                              <button className="icon-btn edit-btn" onClick={(e) => openEditModal(e, formula)} title="Sửa">
+                                <Edit size={14} />
+                              </button>
+                              <button className="icon-btn download-btn" onClick={(e) => handleDownload(e, formula)} title="Tải về file TeX" style={{ color: 'var(--text-muted)' }}>
+                                <Download size={14} />
+                              </button>
+                              <button className="icon-btn delete-btn" onClick={(e) => handleDelete(e, formula.id)} title="Xóa">
+                                <Trash2 size={14} />
+                              </button>
+                            </div>
+                          )}
+                          {isActiveItem && !isTeacher && <ChevronRight size={16} className="active-indicator" />}
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </LayoutGroup>
               ) : (
                 <div className="empty-state">Chưa có công thức nào.</div>
               )}
@@ -728,7 +741,13 @@ const Formulas = () => {
 
         <div className="formulas-main glass">
           {activeFormula ? (
-            <div key={activeFormula.id} className="formula-content-container subtab-panel-smooth">
+            <motion.div
+              key={activeFormula.id}
+              className="formula-content-container"
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+            >
               <div className="formula-main-header">
                 <button
                   type="button"
@@ -748,7 +767,7 @@ const Formulas = () => {
                   <div className="empty-content">Nội dung trống.</div>
                 )}
               </div>
-            </div>
+            </motion.div>
           ) : (
             <div className="formula-content-container">
               <div className="formula-main-header">
@@ -858,6 +877,7 @@ const Formulas = () => {
                 <div className="editor-pane" style={{ flex: 1, position: 'relative', display: 'flex', flexDirection: 'column', minHeight: 0 }}>
                   <LatexCodeEditor
                     ref={texTextareaRef}
+                    contextMode="formula"
                     value={formData.content}
                     onChange={(e) => {
                       const val = e.target.value.normalize('NFC');

@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
+import { motion, LayoutGroup } from 'framer-motion';
 import {
   Plus,
   X,
@@ -445,61 +446,85 @@ const Documents = () => {
 
       {/* Main Category Tabs */}
       <div className="category-tabs-container">
-        <div className="category-tabs">
-          {categories.map((cat) => (
-            <div key={cat.id} className="category-tab-wrapper">
-              <button
-                className={`category-tab ${activeCategory === cat.id ? 'active' : ''}`}
-                onClick={() => {
-                  setActiveCategory(cat.id);
-                  setActiveSubCategory('all');
-                }}
-              >
-                {cat.icon || <Folder size={18} />}
-                <span>{cat.label}</span>
-                <span className="count-badge">{getDocCountByCategory(cat.id)}</span>
+        <LayoutGroup id="documents-category-tabs">
+          <div className="category-tabs">
+            {categories.map((cat) => {
+              const isActiveCat = activeCategory === cat.id;
+              return (
+                <div key={cat.id} className="category-tab-wrapper">
+                  <button
+                    className={`category-tab ${isActiveCat ? 'active' : ''}`}
+                    onClick={() => {
+                      setActiveCategory(cat.id);
+                      setActiveSubCategory('all');
+                    }}
+                  >
+                    {isActiveCat && (
+                      <motion.span
+                        layoutId="documents-cat-pill"
+                        className="category-tab-active-bg"
+                        transition={{ type: 'spring', stiffness: 420, damping: 32, mass: 0.78 }}
+                      />
+                    )}
+                    {cat.icon || <Folder size={18} />}
+                    <span>{cat.label}</span>
+                    <span className="count-badge">{getDocCountByCategory(cat.id)}</span>
+                  </button>
+                  {isTeacher && !cat.isDefault && (
+                    <button
+                      className="delete-cat-btn"
+                      onClick={() => handleDeleteCategory(cat.id)}
+                      title="Xóa nhóm"
+                    >
+                      <X size={12} />
+                    </button>
+                  )}
+                </div>
+              );
+            })}
+            {isTeacher && (
+              <button className="btn-add-cat" onClick={handleAddCategory}>
+                <Plus size={16} /> Thêm nhóm
               </button>
-              {isTeacher && !cat.isDefault && (
-                <button
-                  className="delete-cat-btn"
-                  onClick={() => handleDeleteCategory(cat.id)}
-                  title="Xóa nhóm"
-                >
-                  <X size={12} />
-                </button>
-              )}
-            </div>
-          ))}
-          {isTeacher && (
-            <button className="btn-add-cat" onClick={handleAddCategory}>
-              <Plus size={16} /> Thêm nhóm
+            )}
+            <button
+              className="btn-add-cat"
+              style={{ background: 'rgba(255,255,255,0.1)' }}
+              onClick={handleManualRefresh}
+              disabled={isRefreshing}
+            >
+              <RefreshCw size={16} className={isRefreshing ? 'doc-spin' : ''} />{' '}
+              {isRefreshing ? 'Đang tải...' : 'Làm mới'}
             </button>
-          )}
-          <button
-            className="btn-add-cat"
-            style={{ background: 'rgba(255,255,255,0.1)' }}
-            onClick={handleManualRefresh}
-            disabled={isRefreshing}
-          >
-            <RefreshCw size={16} className={isRefreshing ? 'doc-spin' : ''} />{' '}
-            {isRefreshing ? 'Đang tải...' : 'Làm mới'}
-          </button>
-        </div>
+          </div>
+        </LayoutGroup>
       </div>
 
       {/* Sub Category Tabs */}
       {activeCategory !== 'handbook' && (
-        <div className="sub-category-pills">
-          {SUB_CATEGORIES.map((sub) => (
-            <button
-              key={sub.id}
-              className={`sub-pill ${activeSubCategory === sub.id ? 'active' : ''}`}
-              onClick={() => setActiveSubCategory(sub.id)}
-            >
-              {sub.label}
-            </button>
-          ))}
-        </div>
+        <LayoutGroup id="documents-sub-pills">
+          <div className="sub-category-pills">
+            {SUB_CATEGORIES.map((sub) => {
+              const isActiveSub = activeSubCategory === sub.id;
+              return (
+                <button
+                  key={sub.id}
+                  className={`sub-pill ${isActiveSub ? 'active' : ''}`}
+                  onClick={() => setActiveSubCategory(sub.id)}
+                >
+                  {isActiveSub && (
+                    <motion.span
+                      layoutId="documents-sub-pill-bg"
+                      className="sub-pill-active-bg"
+                      transition={{ type: 'spring', stiffness: 440, damping: 34, mass: 0.74 }}
+                    />
+                  )}
+                  <span>{sub.label}</span>
+                </button>
+              );
+            })}
+          </div>
+        </LayoutGroup>
       )}
 
       {/* Bookshelf */}

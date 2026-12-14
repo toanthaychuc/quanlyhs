@@ -31,6 +31,7 @@
 }
 
 .school-tabs {
+  position: relative;
   display: flex;
   background: rgba(128, 128, 128, 0.15);
   padding: 0.35rem;
@@ -39,6 +40,8 @@
 }
 
 .school-tab-btn {
+  position: relative;
+  isolation: isolate;
   border: none;
   background: transparent;
   padding: 0.5rem 1.25rem;
@@ -47,16 +50,29 @@
   font-size: 0.9rem;
   color: var(--text-secondary);
   cursor: pointer;
-  transition: all var(--transition-fast);
+  transition: color 0.18s ease, transform 0.16s cubic-bezier(0.22, 1, 0.36, 1);
   display: flex;
   align-items: center;
   gap: 0.5rem;
 }
 
-.school-tab-btn.active {
+.school-tab-btn > :not(.school-tab-active-bg):not(.matheng-mode-active-pill) {
+  position: relative;
+  z-index: 1;
+}
+
+.school-tab-active-bg {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-md);
   background: var(--surface-color);
-  color: var(--primary-color);
   box-shadow: var(--shadow-sm);
+  z-index: 0;
+  pointer-events: none;
+}
+
+.school-tab-btn.active {
+  color: var(--primary-color);
 }
 
 /* Class Grid / Selector Cards */
@@ -72,31 +88,43 @@
   border-radius: var(--radius-lg);
   padding: 1.25rem;
   cursor: pointer;
-  transition: all var(--transition-normal);
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, border-color 0.2s ease;
   display: flex;
   flex-direction: column;
   position: relative;
-  overflow: hidden;
+  isolation: isolate;
+  overflow: visible;
 }
 
-.class-card:hover {
+.class-card > :not(.class-card-active-ring) {
+  position: relative;
+  z-index: 1;
+}
+
+.class-card:hover:not(.active) {
   transform: translateY(-3px);
   box-shadow: var(--shadow-md);
   border-color: #cbd5e1;
 }
 
-.class-card.active {
-  border-color: var(--primary-color);
-  box-shadow: 0 4px 14px rgba(79, 70, 229, 0.15);
-  background: var(--surface-color);
-  position: relative;
+.class-card:active {
+  transform: scale(0.985);
 }
-.class-card.active::before {
-  content: '';
+
+.class-card.active {
+  border-color: transparent;
+  background: var(--surface-color);
+}
+
+.class-card-active-ring {
   position: absolute;
-  top: 0; left: 0; right: 0; bottom: 0;
-  background: linear-gradient(to bottom, rgba(79, 70, 229, 0.05), transparent);
+  inset: -2px;
+  border-radius: var(--radius-lg);
+  border: 2px solid var(--primary-color);
+  background: linear-gradient(to bottom, rgba(79, 70, 229, 0.06), transparent 65%);
+  box-shadow: 0 6px 18px rgba(79, 70, 229, 0.16);
   pointer-events: none;
+  z-index: 0;
 }
 
 .class-card-top {

@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useMemo, useCallback } from 'react';
+import { motion, LayoutGroup } from 'framer-motion';
 import {
   Trophy,
   Medal,
@@ -405,9 +406,6 @@ const Leaderboard = () => {
             <Star className="text-primary" size={28} />
             BẢNG XẾP HẠNG HỌC TẬP
           </h1>
-          <p className="subtitle">
-            Theo dõi thứ hạng, danh hiệu, huy hiệu đạt được và độ siêng năng của học sinh theo từng lớp
-          </p>
         </div>
 
         <div className="header-controls">
@@ -447,32 +445,51 @@ const Leaderboard = () => {
 
       {/* Quick Class Pills for Teacher */}
       {isTeacher && classes.length > 0 && (
-        <div className="class-pills-bar">
-          {classes.length > 1 && (
-            <button
-              type="button"
-              className={`class-pill-btn ${selectedClassId === 'ALL' ? 'active' : ''}`}
-              onClick={() => setSelectedClassId('ALL')}
-            >
-              <span>Tất cả các lớp</span>
-              <span className="class-pill-count">
-                {classes.reduce((sum, c) => sum + (c.students?.length || 0), 0)} HS
-              </span>
-            </button>
-          )}
-          {classes.map((cls) => (
-            <button
-              key={cls.id}
-              type="button"
-              className={`class-pill-btn ${selectedClassId === cls.id ? 'active' : ''}`}
-              onClick={() => setSelectedClassId(cls.id)}
-              title={cls.schoolFullName || cls.school || cls.name}
-            >
-              <span>{cls.name}</span>
-              <span className="class-pill-count">{cls.students?.length || 0} HS</span>
-            </button>
-          ))}
-        </div>
+        <LayoutGroup id="leaderboard-class-pills">
+          <div className="class-pills-bar">
+            {classes.length > 1 && (
+              <button
+                type="button"
+                className={`class-pill-btn ${selectedClassId === 'ALL' ? 'active' : ''}`}
+                onClick={() => setSelectedClassId('ALL')}
+              >
+                {selectedClassId === 'ALL' && (
+                  <motion.span
+                    layoutId="leaderboard-class-pill-bg"
+                    className="class-pill-active-bg"
+                    transition={{ type: 'spring', stiffness: 460, damping: 34, mass: 0.72 }}
+                  />
+                )}
+                <span className="class-pill-label">Tất cả các lớp</span>
+                <span className="class-pill-count">
+                  {classes.reduce((sum, c) => sum + (c.students?.length || 0), 0)} HS
+                </span>
+              </button>
+            )}
+            {classes.map((cls) => {
+              const isSelected = selectedClassId === cls.id;
+              return (
+                <button
+                  key={cls.id}
+                  type="button"
+                  className={`class-pill-btn ${isSelected ? 'active' : ''}`}
+                  onClick={() => setSelectedClassId(cls.id)}
+                  title={cls.schoolFullName || cls.school || cls.name}
+                >
+                  {isSelected && (
+                    <motion.span
+                      layoutId="leaderboard-class-pill-bg"
+                      className="class-pill-active-bg"
+                      transition={{ type: 'spring', stiffness: 460, damping: 34, mass: 0.72 }}
+                    />
+                  )}
+                  <span className="class-pill-label">{cls.name}</span>
+                  <span className="class-pill-count">{cls.students?.length || 0} HS</span>
+                </button>
+              );
+            })}
+          </div>
+        </LayoutGroup>
       )}
 
       {loading && classes.length === 0 ? (
@@ -487,7 +504,13 @@ const Leaderboard = () => {
           </p>
         </div>
       ) : (
-        <div className="leaderboard-content">
+        <motion.div
+          key={selectedClassId}
+          className="leaderboard-content"
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+        >
           {/* Class Summary KPIs */}
           {isTeacher && (
             <div className="leaderboard-kpi-grid">
@@ -800,7 +823,7 @@ const Leaderboard = () => {
               </div>
             )}
           </div>
-        </div>
+        </motion.div>
       )}
     </div>
   );

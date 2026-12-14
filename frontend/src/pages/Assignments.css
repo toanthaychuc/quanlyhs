@@ -31,16 +31,18 @@
 
 /* Class Tabs for Teacher */
 .class-selector-tabs {
+  position: relative;
   display: flex;
   gap: 0.5rem;
   overflow-x: auto;
-  padding-bottom: 0.25rem;
   background: rgba(0, 0, 0, 0.03);
   padding: 0.4rem;
   border-radius: var(--radius-lg);
 }
 
 .class-tab-item {
+  position: relative;
+  isolation: isolate;
   border: 1px solid transparent;
   background: transparent;
   padding: 0.55rem 1.15rem;
@@ -52,20 +54,33 @@
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  transition: all var(--transition-fast);
+  transition: color 0.18s ease, background-color 0.18s ease, transform 0.16s cubic-bezier(0.22, 1, 0.36, 1);
   white-space: nowrap;
 }
 
-.class-tab-item:hover {
+.class-tab-item > :not(.class-tab-active-bg) {
+  position: relative;
+  z-index: 1;
+}
+
+.class-tab-active-bg {
+  position: absolute;
+  inset: -1px;
+  border-radius: var(--radius-md);
+  background: var(--surface-color);
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-sm);
+  z-index: 0;
+  pointer-events: none;
+}
+
+.class-tab-item:hover:not(.active) {
   background: rgba(255, 255, 255, 0.6);
   color: var(--text-primary);
 }
 
 .class-tab-item.active {
-  background: var(--surface-color);
   color: var(--primary-color);
-  border-color: var(--border-color);
-  box-shadow: var(--shadow-sm);
 }
 
 .class-tab-badge {

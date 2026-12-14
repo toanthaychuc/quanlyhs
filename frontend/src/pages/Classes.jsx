@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
+import { motion, LayoutGroup } from 'framer-motion';
 import { 
   Users,
   UserRound,
@@ -809,28 +810,34 @@ const Classes = () => {
 
         {isTeacher && (
           <div className="flex items-center gap-2 flex-wrap">
-            <div className="school-tabs">
-              <button 
-                className={`school-tab-btn ${selectedSchool === 'ALL' ? 'active' : ''}`}
-                onClick={() => setSelectedSchool('ALL')}
-              >
-                Tất cả
-              </button>
-              <button 
-                className={`school-tab-btn ${selectedSchool === 'NP' ? 'active' : ''}`}
-                onClick={() => setSelectedSchool('NP')}
-              >
-                <School size={16} />
-                Trung tâm NP (NP)
-              </button>
-              <button 
-                className={`school-tab-btn ${selectedSchool === 'THTH' ? 'active' : ''}`}
-                onClick={() => setSelectedSchool('THTH')}
-              >
-                <School size={16} />
-                TH Thực hành (THTH)
-              </button>
-            </div>
+            <LayoutGroup id="classes-school-tabs">
+              <div className="school-tabs">
+                {[
+                  { id: 'ALL', label: 'Tất cả', showIcon: false },
+                  { id: 'NP', label: 'Trung tâm NP (NP)', showIcon: true },
+                  { id: 'THTH', label: 'TH Thực hành (THTH)', showIcon: true },
+                ].map((sch) => {
+                  const isSchActive = selectedSchool === sch.id;
+                  return (
+                    <button
+                      key={sch.id}
+                      className={`school-tab-btn ${isSchActive ? 'active' : ''}`}
+                      onClick={() => setSelectedSchool(sch.id)}
+                    >
+                      {isSchActive && (
+                        <motion.span
+                          layoutId="classes-school-pill"
+                          className="school-tab-active-bg"
+                          transition={{ type: 'spring', stiffness: 420, damping: 32, mass: 0.78 }}
+                        />
+                      )}
+                      {sch.showIcon && <School size={16} />}
+                      <span>{sch.label}</span>
+                    </button>
+                  );
+                })}
+              </div>
+            </LayoutGroup>
 
             <button 
               className="btn btn-primary flex items-center gap-1.5"
@@ -872,17 +879,25 @@ const Classes = () => {
           )}
         </div>
       ) : (
-        <div key={`grid-${selectedSchool}`} className="classes-grid tab-panel-smooth">
-          {filteredClasses.map((cls) => {
-            const isSelected = cls.id === activeClassId;
-            const globalIndex = classes.findIndex(c => c.id === cls.id);
-            return (
-              <div 
-                key={cls.id} 
-                className={`class-card ${isSelected ? 'active' : ''}`}
-                onClick={() => setActiveClassId(cls.id)}
-              >
-                <div className="class-card-top">
+        <LayoutGroup id="classes-grid-group">
+          <div key={`grid-${selectedSchool}`} className="classes-grid tab-panel-smooth">
+            {filteredClasses.map((cls) => {
+              const isSelected = cls.id === activeClassId;
+              const globalIndex = classes.findIndex(c => c.id === cls.id);
+              return (
+                <div 
+                  key={cls.id} 
+                  className={`class-card ${isSelected ? 'active' : ''}`}
+                  onClick={() => setActiveClassId(cls.id)}
+                >
+                  {isSelected && (
+                    <motion.div
+                      layoutId="classes-active-card-ring"
+                      className="class-card-active-ring"
+                      transition={{ type: 'spring', stiffness: 400, damping: 32, mass: 0.8 }}
+                    />
+                  )}
+                  <div className="class-card-top">
                   <span 
                     className="class-badge" 
                     style={{ 
@@ -963,7 +978,8 @@ const Classes = () => {
               </div>
             );
           })}
-        </div>
+          </div>
+        </LayoutGroup>
       )}
 
       {/* Banner Cá Nhân Dành Riêng Cho Học Sinh Đang Đăng Nhập */}

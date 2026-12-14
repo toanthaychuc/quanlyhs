@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useMemo, useRef, useCallback } from 'react';
+import { motion, LayoutGroup } from 'framer-motion';
 import { 
   Languages, 
   Search, 
@@ -591,47 +592,41 @@ const MathEng = () => {
         </div>
 
         {/* Mode Switcher Tabs (Styled identically to school-tabs in Lớp Học) */}
-        <div className="school-tabs matheng-header-tabs">
-          <button
-            type="button"
-            className={`school-tab-btn ${activeTab === 'vocab' ? 'active' : ''}`}
-            onClick={() => {
-              setActiveTab('vocab');
-              setDisplayLimit(60);
-            }}
-          >
-            <BookOpen size={16} />
-            <span>Thuật ngữ</span>
-            <span className="matheng-tab-badge">{MATH_VOCABULARY.length}</span>
-          </button>
-          <button
-            type="button"
-            className={`school-tab-btn ${activeTab === 'symbols' ? 'active' : ''}`}
-            onClick={() => setActiveTab('symbols')}
-          >
-            <Sigma size={16} />
-            <span>Kí hiệu</span>
-            <span className="matheng-tab-badge">{MATH_SYMBOLS.length}</span>
-          </button>
-          <button
-            type="button"
-            className={`school-tab-btn ${activeTab === 'classroom' ? 'active' : ''}`}
-            onClick={() => setActiveTab('classroom')}
-          >
-            <Users size={16} />
-            <span>Giao tiếp</span>
-            <span className="matheng-tab-badge">{CLASSROOM_PHRASES.length}</span>
-          </button>
-          <button
-            type="button"
-            className={`school-tab-btn ${activeTab === 'flashcard' ? 'active' : ''}`}
-            onClick={() => setActiveTab('flashcard')}
-          >
-            <Sparkles size={16} />
-            <span>Thẻ nhớ</span>
-            <span className="matheng-tab-badge">{MATH_FLASHCARDS.length}</span>
-          </button>
-        </div>
+        <LayoutGroup id="matheng-mode-tabs-group">
+          <div className="school-tabs matheng-header-tabs">
+            {[
+              { id: 'vocab', label: 'Thuật ngữ', icon: BookOpen, count: MATH_VOCABULARY.length },
+              { id: 'symbols', label: 'Kí hiệu', icon: Sigma, count: MATH_SYMBOLS.length },
+              { id: 'classroom', label: 'Giao tiếp', icon: Users, count: CLASSROOM_PHRASES.length },
+              { id: 'flashcard', label: 'Thẻ nhớ', icon: Sparkles, count: MATH_FLASHCARDS.length },
+            ].map((tab) => {
+              const TabIcon = tab.icon;
+              const isModeActive = activeTab === tab.id;
+              return (
+                <button
+                  key={tab.id}
+                  type="button"
+                  className={`school-tab-btn ${isModeActive ? 'active' : ''}`}
+                  onClick={() => {
+                    setActiveTab(tab.id);
+                    if (tab.id === 'vocab') setDisplayLimit(60);
+                  }}
+                >
+                  {isModeActive && (
+                    <motion.span
+                      layoutId="matheng-mode-pill"
+                      className="matheng-mode-active-pill"
+                      transition={{ type: 'spring', stiffness: 460, damping: 34, mass: 0.72 }}
+                    />
+                  )}
+                  <TabIcon size={16} />
+                  <span>{tab.label}</span>
+                  <span className="matheng-tab-badge">{tab.count}</span>
+                </button>
+              );
+            })}
+          </div>
+        </LayoutGroup>
       </div>
 
       {/* Synchronized 2-Column Layout */}
@@ -662,147 +657,100 @@ const MathEng = () => {
             <div className="sidebar-content-wrapper open">
             {/* Sidebar content for: THUẬT NGỮ TOÁN HỌC */}
             {activeTab === 'vocab' && (
-              <ul className="formulas-list">
-                {MATH_CATEGORIES.map((cat) => {
-                  const IconComp = CATEGORY_ICON_MAP[cat.id] || Layers;
-                  const isActive = selectedCategory === cat.id && !showOnlySaved;
-                  const count =
-                    cat.id === 'all'
-                      ? MATH_VOCABULARY.length
-                      : MATH_VOCABULARY.filter((t) => t.category === cat.id).length;
-
-                  return (
-                    <li
-                      key={cat.id}
-                      className={`formula-item ${isActive ? 'active' : ''}`}
-                      onClick={() => {
-                        setSelectedCategory(cat.id);
-                        setShowOnlySaved(false);
-                        setDisplayLimit(60);
-                        if (window.innerWidth <= 768) setIsSidebarOpen(false);
-                      }}
-                      title={cat.desc}
-                    >
-                      <div className="formula-item-content">
-                        <IconComp size={16} className="item-icon" />
-                        <span className="item-title">{cat.name}</span>
-                      </div>
-                      <span className="matheng-cat-count-badge">{count}</span>
-                    </li>
-                  );
-                })}
-
-                {/* Bookmarked / Saved Terms */}
-                <li
-                  className={`formula-item ${showOnlySaved ? 'active' : ''}`}
-                  onClick={() => {
-                    setShowOnlySaved(!showOnlySaved);
-                    setDisplayLimit(60);
-                    if (window.innerWidth <= 768) setIsSidebarOpen(false);
-                  }}
-                  title="Chỉ hiển thị các từ vựng đã đánh dấu yêu thích"
-                >
-                  <div className="formula-item-content">
-                    <BookmarkCheck size={16} className="item-icon" style={{ color: '#d97706' }} />
-                    <span className="item-title">Từ vựng đã lưu</span>
-                  </div>
-                  <span className="matheng-cat-count-badge saved">{savedTerms.length}</span>
-                </li>
-              </ul>
-            )}
-
-            {/* Sidebar content for: KÍ HIỆU TOÁN HỌC */}
-            {activeTab === 'symbols' && (
-              <ul className="formulas-list">
-                {MATH_SYMBOL_CATEGORIES.map((cat) => {
-                  const IconComp = CATEGORY_ICON_MAP[cat.id] || Sigma;
-                  const isActive = selectedSymbolCat === cat.id;
-                  const count =
-                    cat.id === 'all'
-                      ? MATH_SYMBOLS.length
-                      : MATH_SYMBOLS.filter((s) => s.category === cat.id).length;
-
-                  return (
-                    <li
-                      key={cat.id}
-                      className={`formula-item ${isActive ? 'active' : ''}`}
-                      onClick={() => {
-                        setSelectedSymbolCat(cat.id);
-                        if (window.innerWidth <= 768) setIsSidebarOpen(false);
-                      }}
-                      title={cat.desc}
-                    >
-                      <div className="formula-item-content">
-                        <IconComp size={16} className="item-icon" />
-                        <span className="item-title">{cat.name}</span>
-                      </div>
-                      <span className="matheng-cat-count-badge">{count}</span>
-                    </li>
-                  );
-                })}
-              </ul>
-            )}
-
-            {/* Sidebar content for: GIAO TIẾP LỚP HỌC */}
-            {activeTab === 'classroom' && (
-              <div style={{ display: 'flex', flexDirection: 'column', flex: 1, minHeight: 0 }}>
-                {/* Role Switcher */}
-                <div className="matheng-sidebar-subfilter">
-                  <div className="school-tabs mini">
-                    <button
-                      type="button"
-                      className={`school-tab-btn ${selectedRole === 'all' ? 'active' : ''}`}
-                      onClick={() => setSelectedRole('all')}
-                    >
-                      Tất cả
-                    </button>
-                    <button
-                      type="button"
-                      className={`school-tab-btn ${selectedRole === 'Teacher' ? 'active' : ''}`}
-                      onClick={() => setSelectedRole('Teacher')}
-                    >
-                      Giáo viên
-                    </button>
-                    <button
-                      type="button"
-                      className={`school-tab-btn ${selectedRole === 'Student' ? 'active' : ''}`}
-                      onClick={() => setSelectedRole('Student')}
-                    >
-                      Học sinh
-                    </button>
-                  </div>
-                </div>
-
+              <LayoutGroup id="matheng-vocab-sidebar">
                 <ul className="formulas-list">
-                  <li
-                    className={`formula-item ${selectedPhraseCat === 'all' ? 'active' : ''}`}
-                    onClick={() => {
-                      setSelectedPhraseCat('all');
-                      if (window.innerWidth <= 768) setIsSidebarOpen(false);
-                    }}
-                  >
-                    <div className="formula-item-content">
-                      <Layers size={16} className="item-icon" />
-                      <span className="item-title">Tất cả tình huống</span>
-                    </div>
-                    <span className="matheng-cat-count-badge">{CLASSROOM_PHRASES.length}</span>
-                  </li>
-
-                  {CLASSROOM_PHRASE_CATEGORIES.map((cat) => {
-                    const IconComp = CATEGORY_ICON_MAP[cat.id] || MessageCircle;
-                    const isActive = selectedPhraseCat === cat.id;
-                    const count = CLASSROOM_PHRASES.filter((p) => p.category === cat.id).length;
+                  {MATH_CATEGORIES.map((cat) => {
+                    const IconComp = CATEGORY_ICON_MAP[cat.id] || Layers;
+                    const isActive = selectedCategory === cat.id && !showOnlySaved;
+                    const count =
+                      cat.id === 'all'
+                        ? MATH_VOCABULARY.length
+                        : MATH_VOCABULARY.filter((t) => t.category === cat.id).length;
 
                     return (
                       <li
                         key={cat.id}
                         className={`formula-item ${isActive ? 'active' : ''}`}
                         onClick={() => {
-                          setSelectedPhraseCat(cat.id);
+                          setSelectedCategory(cat.id);
+                          setShowOnlySaved(false);
+                          setDisplayLimit(60);
                           if (window.innerWidth <= 768) setIsSidebarOpen(false);
                         }}
                         title={cat.desc}
                       >
+                        {isActive && (
+                          <motion.div
+                            layoutId="matheng-vocab-pill"
+                            className="formula-active-pill"
+                            transition={{ type: 'spring', stiffness: 460, damping: 35, mass: 0.75 }}
+                          />
+                        )}
+                        <div className="formula-item-content">
+                          <IconComp size={16} className="item-icon" />
+                          <span className="item-title">{cat.name}</span>
+                        </div>
+                        <span className="matheng-cat-count-badge">{count}</span>
+                      </li>
+                    );
+                  })}
+
+                  {/* Bookmarked / Saved Terms */}
+                  <li
+                    className={`formula-item ${showOnlySaved ? 'active' : ''}`}
+                    onClick={() => {
+                      setShowOnlySaved(!showOnlySaved);
+                      setDisplayLimit(60);
+                      if (window.innerWidth <= 768) setIsSidebarOpen(false);
+                    }}
+                    title="Chỉ hiển thị các từ vựng đã đánh dấu yêu thích"
+                  >
+                    {showOnlySaved && (
+                      <motion.div
+                        layoutId="matheng-vocab-pill"
+                        className="formula-active-pill"
+                        transition={{ type: 'spring', stiffness: 460, damping: 35, mass: 0.75 }}
+                      />
+                    )}
+                    <div className="formula-item-content">
+                      <BookmarkCheck size={16} className="item-icon" style={{ color: '#d97706' }} />
+                      <span className="item-title">Từ vựng đã lưu</span>
+                    </div>
+                    <span className="matheng-cat-count-badge saved">{savedTerms.length}</span>
+                  </li>
+                </ul>
+              </LayoutGroup>
+            )}
+
+            {/* Sidebar content for: KÍ HIỆU TOÁN HỌC */}
+            {activeTab === 'symbols' && (
+              <LayoutGroup id="matheng-symbols-sidebar">
+                <ul className="formulas-list">
+                  {MATH_SYMBOL_CATEGORIES.map((cat) => {
+                    const IconComp = CATEGORY_ICON_MAP[cat.id] || Sigma;
+                    const isActive = selectedSymbolCat === cat.id;
+                    const count =
+                      cat.id === 'all'
+                        ? MATH_SYMBOLS.length
+                        : MATH_SYMBOLS.filter((s) => s.category === cat.id).length;
+
+                    return (
+                      <li
+                        key={cat.id}
+                        className={`formula-item ${isActive ? 'active' : ''}`}
+                        onClick={() => {
+                          setSelectedSymbolCat(cat.id);
+                          if (window.innerWidth <= 768) setIsSidebarOpen(false);
+                        }}
+                        title={cat.desc}
+                      >
+                        {isActive && (
+                          <motion.div
+                            layoutId="matheng-symbols-pill"
+                            className="formula-active-pill"
+                            transition={{ type: 'spring', stiffness: 460, damping: 35, mass: 0.75 }}
+                          />
+                        )}
                         <div className="formula-item-content">
                           <IconComp size={16} className="item-icon" />
                           <span className="item-title">{cat.name}</span>
@@ -812,6 +760,99 @@ const MathEng = () => {
                     );
                   })}
                 </ul>
+              </LayoutGroup>
+            )}
+
+            {/* Sidebar content for: GIAO TIẾP LỚP HỌC */}
+            {activeTab === 'classroom' && (
+              <div style={{ display: 'flex', flexDirection: 'column', flex: 1, minHeight: 0 }}>
+                {/* Role Switcher */}
+                <div className="matheng-sidebar-subfilter">
+                  <LayoutGroup id="matheng-classroom-role">
+                    <div className="school-tabs mini">
+                      {[
+                        { id: 'all', label: 'Tất cả' },
+                        { id: 'Teacher', label: 'Giáo viên' },
+                        { id: 'Student', label: 'Học sinh' },
+                      ].map((roleOpt) => {
+                        const isRoleActive = selectedRole === roleOpt.id;
+                        return (
+                          <button
+                            key={roleOpt.id}
+                            type="button"
+                            className={`school-tab-btn ${isRoleActive ? 'active' : ''}`}
+                            onClick={() => setSelectedRole(roleOpt.id)}
+                          >
+                            {isRoleActive && (
+                              <motion.span
+                                layoutId="matheng-classroom-role-pill"
+                                className="matheng-mode-active-pill"
+                                transition={{ type: 'spring', stiffness: 460, damping: 34, mass: 0.72 }}
+                              />
+                            )}
+                            <span>{roleOpt.label}</span>
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </LayoutGroup>
+                </div>
+
+                <LayoutGroup id="matheng-classroom-sidebar">
+                  <ul className="formulas-list">
+                    <li
+                      className={`formula-item ${selectedPhraseCat === 'all' ? 'active' : ''}`}
+                      onClick={() => {
+                        setSelectedPhraseCat('all');
+                        if (window.innerWidth <= 768) setIsSidebarOpen(false);
+                      }}
+                    >
+                      {selectedPhraseCat === 'all' && (
+                        <motion.div
+                          layoutId="matheng-classroom-pill"
+                          className="formula-active-pill"
+                          transition={{ type: 'spring', stiffness: 460, damping: 35, mass: 0.75 }}
+                        />
+                      )}
+                      <div className="formula-item-content">
+                        <Layers size={16} className="item-icon" />
+                        <span className="item-title">Tất cả tình huống</span>
+                      </div>
+                      <span className="matheng-cat-count-badge">{CLASSROOM_PHRASES.length}</span>
+                    </li>
+
+                    {CLASSROOM_PHRASE_CATEGORIES.map((cat) => {
+                      const IconComp = CATEGORY_ICON_MAP[cat.id] || MessageCircle;
+                      const isActive = selectedPhraseCat === cat.id;
+                      const count = CLASSROOM_PHRASES.filter((p) => p.category === cat.id).length;
+
+                      return (
+                        <li
+                          key={cat.id}
+                          className={`formula-item ${isActive ? 'active' : ''}`}
+                          onClick={() => {
+                            setSelectedPhraseCat(cat.id);
+                            if (window.innerWidth <= 768) setIsSidebarOpen(false);
+                          }}
+                          title={cat.desc}
+                        >
+                          {isActive && (
+                            <motion.div
+                              layoutId="matheng-classroom-pill"
+                              className="formula-active-pill"
+                              transition={{ type: 'spring', stiffness: 460, damping: 35, mass: 0.75 }}
+                            />
+                          )}
+                          <div className="formula-item-content">
+                            <IconComp size={16} className="item-icon" />
+                            <span className="item-title">{cat.name}</span>
+                          </div>
+                          <span className="matheng-cat-count-badge">{count}</span>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </LayoutGroup>
               </div>
             )}
 
@@ -868,42 +909,58 @@ const MathEng = () => {
                 </div>
 
                 <div className="matheng-flashcard-cat-filter-title">Lọc theo chuyên đề:</div>
-                <ul className="formulas-list" style={{ maxHeight: '220px' }}>
-                  <li
-                    className={`formula-item ${selectedFlashcardCat === 'all' ? 'active' : ''}`}
-                    onClick={() => {
-                      setSelectedFlashcardCat('all');
-                      setCardIndex(0);
-                    }}
-                  >
-                    <div className="formula-item-content">
-                      <Layers size={15} className="item-icon" />
-                      <span className="item-title">Tất cả chuyên đề</span>
-                    </div>
-                    <span className="matheng-cat-count-badge">{cardList.length}</span>
-                  </li>
-                  {MATH_CATEGORIES.filter((c) => c.id !== 'all').map((cat) => {
-                    const IconComp = CATEGORY_ICON_MAP[cat.id] || Layers;
-                    const isActive = selectedFlashcardCat === cat.id;
-                    const count = cardList.filter((c) => c.category === cat.id).length;
-                    return (
-                      <li
-                        key={cat.id}
-                        className={`formula-item ${isActive ? 'active' : ''}`}
-                        onClick={() => {
-                          setSelectedFlashcardCat(cat.id);
-                          setCardIndex(0);
-                        }}
-                      >
-                        <div className="formula-item-content">
-                          <IconComp size={15} className="item-icon" />
-                          <span className="item-title">{cat.name}</span>
-                        </div>
-                        <span className="matheng-cat-count-badge">{count}</span>
-                      </li>
-                    );
-                  })}
-                </ul>
+                <LayoutGroup id="matheng-flashcard-sidebar">
+                  <ul className="formulas-list" style={{ maxHeight: '220px' }}>
+                    <li
+                      className={`formula-item ${selectedFlashcardCat === 'all' ? 'active' : ''}`}
+                      onClick={() => {
+                        setSelectedFlashcardCat('all');
+                        setCardIndex(0);
+                      }}
+                    >
+                      {selectedFlashcardCat === 'all' && (
+                        <motion.div
+                          layoutId="matheng-flashcard-pill"
+                          className="formula-active-pill"
+                          transition={{ type: 'spring', stiffness: 460, damping: 35, mass: 0.75 }}
+                        />
+                      )}
+                      <div className="formula-item-content">
+                        <Layers size={15} className="item-icon" />
+                        <span className="item-title">Tất cả chuyên đề</span>
+                      </div>
+                      <span className="matheng-cat-count-badge">{cardList.length}</span>
+                    </li>
+                    {MATH_CATEGORIES.filter((c) => c.id !== 'all').map((cat) => {
+                      const IconComp = CATEGORY_ICON_MAP[cat.id] || Layers;
+                      const isActive = selectedFlashcardCat === cat.id;
+                      const count = cardList.filter((c) => c.category === cat.id).length;
+                      return (
+                        <li
+                          key={cat.id}
+                          className={`formula-item ${isActive ? 'active' : ''}`}
+                          onClick={() => {
+                            setSelectedFlashcardCat(cat.id);
+                            setCardIndex(0);
+                          }}
+                        >
+                          {isActive && (
+                            <motion.div
+                              layoutId="matheng-flashcard-pill"
+                              className="formula-active-pill"
+                              transition={{ type: 'spring', stiffness: 460, damping: 35, mass: 0.75 }}
+                            />
+                          )}
+                          <div className="formula-item-content">
+                            <IconComp size={15} className="item-icon" />
+                            <span className="item-title">{cat.name}</span>
+                          </div>
+                          <span className="matheng-cat-count-badge">{count}</span>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </LayoutGroup>
               </div>
             )}
           </div>
@@ -1009,12 +1066,18 @@ const MathEng = () => {
           </div>
 
           {/* Main Scrollable View Area */}
-          <div 
-            key={activeTab}
+          <div
             ref={contentScrollRef}
-            className="matheng-content-scroll-wrap tab-panel-smooth"
+            className="matheng-content-scroll-wrap"
             onScroll={handleScrollWrap}
           >
+            <motion.div
+              key={`${activeTab}-${selectedCategory}-${showOnlySaved}-${selectedSymbolCat}-${selectedPhraseCat}-${selectedRole}-${selectedFlashcardCat}`}
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+              style={{ willChange: 'transform, opacity' }}
+            >
             {/* ======================= TAB 1: VOCABULARY ======================= */}
             {activeTab === 'vocab' && (
               filteredVocabulary.length > 0 ? (
@@ -1511,6 +1574,7 @@ const MathEng = () => {
                 </div>
               </div>
             )}
+            </motion.div>
           </div>
         </div>
       </div>

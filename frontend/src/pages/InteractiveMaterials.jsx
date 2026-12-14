@@ -1,4 +1,5 @@
 import React, { useState, useRef, useEffect, useCallback } from 'react';
+import { motion, LayoutGroup } from 'framer-motion';
 import { MonitorPlay, Maximize2, Minimize2, PanelLeftOpen, PanelLeftClose } from 'lucide-react';
 import './InteractiveMaterials.css';
 import SetOperations from '../components/interactive/SetOperations';
@@ -41,6 +42,7 @@ const MATERIALS_DATA = {
 
 const InteractiveMaterials = () => {
   const [activeGrade, setActiveGrade] = useState('10');
+  const [gradeDirection, setGradeDirection] = useState(1);
   const [activeMaterialId, setActiveMaterialId] = useState('set-ops');
   const [sidebarCollapsed, setSidebarCollapsed] = useState(window.innerWidth <= 768);
 
@@ -396,20 +398,36 @@ const InteractiveMaterials = () => {
         >
           <div className="interactive-sidebar-inner" style={{ flex: 1, minHeight: 0, display: 'flex', flexDirection: 'column', width: '100%' }}>
           <div style={{ padding: '1rem', borderBottom: '1px solid var(--border-color)' }}>
-            <div className="grade-tabs">
-              {['10', '11', '12'].map(grade => (
-                <button 
-                  key={grade}
-                  className={`grade-tab ${activeGrade === grade ? 'active' : ''}`}
-                  onClick={() => {
-                    setActiveGrade(grade);
-                    setActiveMaterialId(MATERIALS_DATA[grade][0].id); // Select first material of that grade
-                  }}
-                >
-                  Lớp {grade}
-                </button>
-              ))}
-            </div>
+            <LayoutGroup id="interactive-grade-tabs-group">
+              <div className="grade-tabs">
+                {['10', '11', '12'].map(grade => {
+                  const isActiveGrade = activeGrade === grade;
+                  return (
+                    <button
+                      key={grade}
+                      type="button"
+                      className={`grade-tab ${isActiveGrade ? 'active' : ''}`}
+                      onClick={() => {
+                        if (grade !== activeGrade) {
+                          setGradeDirection(Number(grade) > Number(activeGrade) ? 1 : -1);
+                        }
+                        setActiveGrade(grade);
+                        setActiveMaterialId(MATERIALS_DATA[grade][0].id);
+                      }}
+                    >
+                      {isActiveGrade && (
+                        <motion.span
+                          layoutId="interactive-grade-pill"
+                          className="grade-tab-active-pill"
+                          transition={{ type: 'spring', stiffness: 460, damping: 34, mass: 0.72 }}
+                        />
+                      )}
+                      <span className="grade-tab-label">Lớp {grade}</span>
+                    </button>
+                  );
+                })}
+              </div>
+            </LayoutGroup>
           </div>
           
           <div className="sidebar-title-container" onClick={() => setSidebarCollapsed(true)} title="Thu gọn danh mục">
@@ -418,26 +436,44 @@ const InteractiveMaterials = () => {
           </div>
           
           <div className="sidebar-content-wrapper open">
-            <ul className="formulas-list">
-              {MATERIALS_DATA[activeGrade].map(mat => (
-                <li 
-                  key={mat.id}
-                  className={`formula-item ${activeMaterialId === mat.id ? 'active' : ''}`}
-                  onClick={() => {
-                    setActiveMaterialId(mat.id);
-                    if (window.innerWidth <= 768) {
-                      setSidebarCollapsed(true);
-                    }
-                  }}
-                  style={{ cursor: 'pointer', padding: '12px 1rem' }}
-                >
-                  <span className="formula-name">
-                    <div className="mat-title" style={{ fontWeight: 600, color: 'var(--text-primary)', marginBottom: '4px' }}>{mat.title}</div>
-                    <div className="mat-chapter" style={{ fontSize: '0.75rem', color: 'var(--text-secondary)' }}>{mat.chapter}</div>
-                  </span>
-                </li>
-              ))}
-            </ul>
+            <LayoutGroup id={`interactive-materials-list-${activeGrade}`}>
+              <motion.ul
+                key={activeGrade}
+                className="formulas-list"
+                initial={{ opacity: 0, x: gradeDirection * 16 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+              >
+                {MATERIALS_DATA[activeGrade].map(mat => {
+                  const isActiveMat = activeMaterialId === mat.id;
+                  return (
+                    <li
+                      key={mat.id}
+                      className={`formula-item ${isActiveMat ? 'active' : ''}`}
+                      onClick={() => {
+                        setActiveMaterialId(mat.id);
+                        if (window.innerWidth <= 768) {
+                          setSidebarCollapsed(true);
+                        }
+                      }}
+                      style={{ cursor: 'pointer', padding: '12px 1rem' }}
+                    >
+                      {isActiveMat && (
+                        <motion.div
+                          layoutId={`interactive-item-pill-${activeGrade}`}
+                          className="formula-active-pill"
+                          transition={{ type: 'spring', stiffness: 460, damping: 35, mass: 0.75 }}
+                        />
+                      )}
+                      <span className="formula-name">
+                        <div className="mat-title">{mat.title}</div>
+                        <div className="mat-chapter" style={{ fontSize: '0.75rem', color: 'var(--text-secondary)' }}>{mat.chapter}</div>
+                      </span>
+                    </li>
+                  );
+                })}
+              </motion.ul>
+            </LayoutGroup>
           </div>
           </div>
         </div>
@@ -483,9 +519,15 @@ const InteractiveMaterials = () => {
             </button>
           )}
 
-          <div key={`${activeGrade}-${activeMaterialId}`} className="tab-panel-smooth" style={{ flex: 1, minHeight: 0, display: 'flex', flexDirection: 'column' }}>
+          <motion.div
+            key={`${activeGrade}-${activeMaterialId}`}
+            initial={{ opacity: 0, y: 10, scale: 0.992 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+            style={{ flex: 1, minHeight: 0, display: 'flex', flexDirection: 'column', willChange: 'transform, opacity' }}
+          >
             {renderMaterial()}
-          </div>
+          </motion.div>
 
           {/* Universal Resizer Bar between Customization Area and Visualizer */}
           <div

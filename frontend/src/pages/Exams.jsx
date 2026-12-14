@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
+import { motion, LayoutGroup } from 'framer-motion';
 import { useDebouncedValue } from '../hooks/useDebouncedValue';
 import { createPortal } from 'react-dom';
 import {
@@ -2656,26 +2657,38 @@ const Exams = () => {
       </div>
 
       {/* Filter Tabs (Mở tự do cho toàn bộ học sinh và giáo viên) */}
-      <div className="exam-filter-tabs">
-        {[
-          { id: 'grade-10', label: '🎓 Khối 10' },
-          { id: 'grade-11', label: '🎓 Khối 11' },
-          { id: 'grade-12', label: '🎓 Khối 12' },
-          { id: 'grade-thptqg', label: '🎯 THPTQG' },
-          { id: 'grade-vact', label: '⚡ VACT' }
-        ].map(filter => (
-          <button
-            key={filter.id}
-            className={`filter-pill ${activeGradeFilter === filter.id ? 'active' : ''}`}
-            onClick={() => {
-              setActiveGradeFilter(filter.id);
-              setSearchLessonQuery('');
-            }}
-          >
-            {filter.label}
-          </button>
-        ))}
-      </div>
+      <LayoutGroup id="exams-grade-tabs">
+        <div className="exam-filter-tabs">
+          {[
+            { id: 'grade-10', label: '🎓 Khối 10' },
+            { id: 'grade-11', label: '🎓 Khối 11' },
+            { id: 'grade-12', label: '🎓 Khối 12' },
+            { id: 'grade-thptqg', label: '🎯 THPTQG' },
+            { id: 'grade-vact', label: '⚡ VACT' }
+          ].map(filter => {
+            const isActiveFilter = activeGradeFilter === filter.id;
+            return (
+              <button
+                key={filter.id}
+                className={`filter-pill ${isActiveFilter ? 'active' : ''}`}
+                onClick={() => {
+                  setActiveGradeFilter(filter.id);
+                  setSearchLessonQuery('');
+                }}
+              >
+                {isActiveFilter && (
+                  <motion.span
+                    layoutId="exams-grade-pill-bg"
+                    className="filter-pill-active-bg"
+                    transition={{ type: 'spring', stiffness: 420, damping: 32, mass: 0.78 }}
+                  />
+                )}
+                <span>{filter.label}</span>
+              </button>
+            );
+          })}
+        </div>
+      </LayoutGroup>
 
       {/* Banner Trạng thái tải phòng thi */}
       {isLoadingUrlRoom && (
@@ -3726,6 +3739,7 @@ const Exams = () => {
 
                     <LatexCodeEditor
                       ref={texTextareaRef}
+                      contextMode="exam"
                       style={{ flex: 1, height: '100%', minHeight: '280px' }}
                       placeholder={LATEX_QUESTION_PLACEHOLDER}
                       value={examFormData.latexBulkCode}
