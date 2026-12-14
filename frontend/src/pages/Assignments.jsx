@@ -98,12 +98,6 @@ const Assignments = () => {
   const [isSavingAssignment, setIsSavingAssignment] = useState(false);
   const [tikzCompileStatus, setTikzCompileStatus] = useState('');
   const gradeTimersRef = useRef({});
-  
-  useEffect(() => {
-    if (showCreateModal && formData.type === 'online_latex') {
-      warmUpCompilerBackend();
-    }
-  }, [showCreateModal, formData.type]);
 
   // Tự động chuyển lớp và cuộn đến bài tập khi click từ thông báo
   useEffect(() => {
@@ -286,6 +280,12 @@ const Assignments = () => {
   const [showCreateModal, setShowCreateModal] = useState(false);
   const [editingAssignmentId, setEditingAssignmentId] = useState(null);
   const [expandedProgressId, setExpandedProgressId] = useState(null);
+
+  useEffect(() => {
+    if (showCreateModal && formData.type === 'online_latex') {
+      warmUpCompilerBackend();
+    }
+  }, [showCreateModal, formData.type]);
 
   const currentClass = classesList.find(c => c.id === activeClassId) || classesList[0];
   
