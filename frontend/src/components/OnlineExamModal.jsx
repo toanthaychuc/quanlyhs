@@ -18,6 +18,18 @@ import {
   extractExamTikzBlocks, buildExamTikzToCdn, checkBackendHealth, getTikzHash
 } from '../utils/tikzCacheUtils';
 import { refreshCdnTikzManifest } from '../services/tikzAssetService';
+import { getClasses, getDisplayStudentCode } from '../services/classService';
+
+const formatRoomStudentCode = (entry) => {
+  if (!entry) return '-';
+  if (entry.studentCode) return entry.studentCode;
+  const rawId = entry.studentId || '';
+  if (rawId) {
+    const cleaned = getDisplayStudentCode({ id: rawId });
+    if (cleaned) return cleaned;
+  }
+  return entry.studentPhone || '-';
+};
 
 export default function OnlineExamModal({ isOpen, onClose, exam, initialRoom = null, onRoomUpdated, onReviewSubmission }) {
   const [activeRoom, setActiveRoom] = useState(initialRoom || null);
@@ -30,6 +42,8 @@ export default function OnlineExamModal({ isOpen, onClose, exam, initialRoom = n
   const [shuffleAnswers, setShuffleAnswers] = useState(true);
   const [maxViolations, setMaxViolations] = useState(1); // 1 lần cảnh báo, lần 2 nộp
   const [forceFullscreen, setForceFullscreen] = useState(true);
+  const [classesList, setClassesList] = useState([]);
+  const [targetClassIds, setTargetClassIds] = useState([]); // [] = Tất cả các lớp
 
   // TikZ Pre-rendering & Creating State
   const [isCompilingTikz, setIsCompilingTikz] = useState(false);
@@ -70,11 +84,18 @@ export default function OnlineExamModal({ isOpen, onClose, exam, initialRoom = n
 
     setRoomTitle(`${exam.title || 'Đề kiểm tra'} - Thi trực tuyến`);
     setDuration(exam.duration || 45);
+    setTargetClassIds([]);
     setCopied(false);
     setLiveAlert(null);
     setRightPanelTab('submissions');
 
     let isMounted = true;
+    getClasses(false).then(cls => {
+      if (isMounted && Array.isArray(cls)) setClassesList(cls);
+    }).catch(() => {});
+    getClasses(true).then(cls => {
+      if (isMounted && Array.isArray(cls)) setClassesList(cls);
+    }).catch(() => {});
     const blocks = extractExamTikzBlocks(exam);
     setTikzBlocksCount(blocks.length);
 
@@ -261,6 +282,7 @@ export default function OnlineExamModal({ isOpen, onClose, exam, initialRoom = n
       }
 
       // 2. Tạo phòng thi
+      const selectedClasses = classesList.filter(c => targetClassIds.includes(c.id));
       const newRoom = await createExamRoom({
         exam_id: exam.id,
         exam_title: roomTitle,
@@ -269,6 +291,8 @@ export default function OnlineExamModal({ isOpen, onClose, exam, initialRoom = n
         shuffle_answers: shuffleAnswers,
         max_violations: Number(maxViolations),
         force_fullscreen: forceFullscreen,
+        target_class_ids: targetClassIds,
+        target_class_names: selectedClasses.map(c => c.name),
         cached_svgs: cached_svgs,
         exam_data: {
           id: exam.id,
@@ -276,7 +300,9 @@ export default function OnlineExamModal({ isOpen, onClose, exam, initialRoom = n
           duration: Number(duration),
           questions: exam.questions || [],
           pointsConfig: exam.pointsConfig || null,
-          latexBulkCode: exam.latexBulkCode || ''
+          latexBulkCode: exam.latexBulkCode || '',
+          target_class_ids: targetClassIds,
+          target_class_names: selectedClasses.map(c => c.name),
         }
       });
 
@@ -323,7 +349,7 @@ export default function OnlineExamModal({ isOpen, onClose, exam, initialRoom = n
       'STT': index + 1,
       'Họ và tên': sub.studentName || '',
       'Lớp': sub.studentClass || '',
-      'Mã HS': sub.studentId || sub.studentPhone || '',
+      'Mã HS': formatRoomStudentCode(sub),
       'Điểm': sub.score !== undefined ? Number(sub.score) : 0,
       'Số câu đúng': `${sub.correctCount || 0}/${sub.totalQuestions || 0}`,
       'Thời gian làm (phút)': sub.timeSpent ? Math.ceil(sub.timeSpent / 60) : '',
@@ -472,6 +498,9 @@ export default function OnlineExamModal({ isOpen, onClose, exam, initialRoom = n
                       <span style={{ background: 'var(--bg-color-alt)', padding: '0.2rem 0.45rem', borderRadius: '6px' }}>
                         🛡️ Cảnh báo: <b>Tối đa {activeRoom.max_violations} lần</b>
                       </span>
+                      <span style={{ background: 'rgba(79, 70, 229, 0.1)', color: 'var(--primary-color, #4f46e5)', padding: '0.2rem 0.45rem', borderRadius: '6px', fontWeight: 600 }}>
+                        👥 Lớp: {(activeRoom.target_class_names?.length > 0 ? activeRoom.target_class_names : activeRoom.exam_data?.target_class_names)?.join(', ') || 'Tất cả các lớp'}
+                      </span>
                       {activeRoom.cached_svgs && Object.keys(activeRoom.cached_svgs).length > 0 && (
                         <span style={{ background: 'rgba(16, 185, 129, 0.1)', color: '#10b981', padding: '0.2rem 0.45rem', borderRadius: '6px', fontWeight: 600 }}>
                           ⚡ {Object.keys(activeRoom.cached_svgs).length} hình TikZ đã lưu đệm
@@ -555,7 +584,7 @@ export default function OnlineExamModal({ isOpen, onClose, exam, initialRoom = n
                                   <td style={{ textAlign: 'center', color: '#64748b', fontWeight: 600 }}>{vIdx + 1}</td>
                                   <td>
                                     <div style={{ fontWeight: 600, color: 'var(--text-primary)' }}>{v.studentName}</div>
-                                    <div style={{ fontSize: '0.72rem', fontFamily: 'monospace', color: '#64748b' }}>{v.studentId}</div>
+                                    <div style={{ fontSize: '0.72rem', fontFamily: 'monospace', color: '#64748b' }}>{formatRoomStudentCode(v)}</div>
                                   </td>
                                   <td style={{ textAlign: 'center' }}>
                                     <span className="oem-class-badge">{v.studentClass || '-'}</span>
@@ -611,7 +640,7 @@ export default function OnlineExamModal({ isOpen, onClose, exam, initialRoom = n
                                   <span className="oem-class-badge">{sub.studentClass || '-'}</span>
                                 </td>
                                 <td style={{ fontFamily: 'monospace', fontSize: '0.78rem', color: '#475569' }}>
-                                  {sub.studentId || sub.studentPhone || '-'}
+                                  {formatRoomStudentCode(sub)}
                                 </td>
                                 <td style={{ textAlign: 'center' }}>
                                   <span className="oem-submission-score">{sub.score}đ</span>
@@ -733,7 +762,49 @@ export default function OnlineExamModal({ isOpen, onClose, exam, initialRoom = n
                     </div>
                   </div>
 
-                  {/* Hàng 3: Thiết lập chống gian lận */}
+                  {/* Hàng 3: Chọn lớp học làm bài */}
+                  <div className="oem-form-group">
+                    <label className="oem-label">
+                      <Users size={15} /> Chọn lớp học làm bài
+                      <span style={{ fontWeight: 400, fontSize: '0.76rem', color: 'var(--text-secondary, #6b7280)' }}>
+                        {targetClassIds.length === 0
+                          ? '(Tất cả các lớp đều nhìn thấy link)'
+                          : `(Chỉ ${targetClassIds.length} lớp được chọn nhìn thấy link)`}
+                      </span>
+                    </label>
+                    <div className="oem-classes-grid">
+                      <button
+                        type="button"
+                        className={`oem-class-pill ${targetClassIds.length === 0 ? 'active' : ''}`}
+                        onClick={() => setTargetClassIds([])}
+                      >
+                        {targetClassIds.length === 0 && <Check size={13} />}
+                        <span>Tất cả các lớp</span>
+                      </button>
+                      {classesList.map((cls) => {
+                        const isSelected = targetClassIds.includes(cls.id);
+                        return (
+                          <button
+                            key={cls.id}
+                            type="button"
+                            className={`oem-class-pill ${isSelected ? 'active' : ''}`}
+                            onClick={() => {
+                              setTargetClassIds((prev) =>
+                                prev.includes(cls.id)
+                                  ? prev.filter((id) => id !== cls.id)
+                                  : [...prev, cls.id]
+                              );
+                            }}
+                          >
+                            {isSelected && <Check size={13} />}
+                            <span>{cls.name}</span>
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+
+                  {/* Hàng 4: Thiết lập chống gian lận */}
                   <div className="oem-form-group">
                     <label className="oem-label">
                       <ShieldAlert size={15} /> Xử lý chuyển tab / Rời màn hình làm bài

@@ -1063,6 +1063,20 @@ function deleteRoomFromLocal(roomId) {
 }
 
 export async function createExamRoom(roomData) {
+  const targetClassIds = Array.isArray(roomData.target_class_ids)
+    ? roomData.target_class_ids.filter(Boolean).map(String)
+    : [];
+  const targetClassNames = Array.isArray(roomData.target_class_names)
+    ? roomData.target_class_names.filter(Boolean).map(String)
+    : [];
+  const baseExamData = roomData.exam_data
+    ? {
+        ...roomData.exam_data,
+        target_class_ids: targetClassIds,
+        target_class_names: targetClassNames,
+      }
+    : null;
+
   const room = {
     id: roomData.id || `room_${Date.now()}_${Math.random().toString(36).substring(2, 7)}`,
     exam_id: roomData.exam_id || roomData.examId,
@@ -1075,8 +1089,10 @@ export async function createExamRoom(roomData) {
     shuffle_answers: Boolean(roomData.shuffle_answers),
     max_violations: Number(roomData.max_violations) || 1, // Mặc định cảnh báo 1 lần, lần 2 tự nộp
     force_fullscreen: Boolean(roomData.force_fullscreen),
+    target_class_ids: targetClassIds,
+    target_class_names: targetClassNames,
     cached_svgs: roomData.cached_svgs || {},
-    exam_data: roomData.exam_data || null,
+    exam_data: baseExamData,
     students_attempted: {}
   };
 
@@ -1337,14 +1353,18 @@ export async function getAllExamRooms() {
     localRooms.forEach(r => {
       if (!map.has(r.id)) map.set(r.id, r);
     });
-    const merged = Array.from(map.values());
+    const merged = Array.from(map.values()).sort(
+      (a, b) => new Date(b.created_at || 0).getTime() - new Date(a.created_at || 0).getTime()
+    );
     try {
       localStorage.setItem(ROOMS_KEY, JSON.stringify(merged));
     } catch {}
     return merged;
   }
 
-  return localRooms;
+  return localRooms.sort(
+    (a, b) => new Date(b.created_at || 0).getTime() - new Date(a.created_at || 0).getTime()
+  );
 }
 
 /**
@@ -1366,6 +1386,7 @@ export async function hasStudentSubmittedRoom(roomId, studentIdentifier) {
       const studentSubmissions = allSubmissions[roomId] || [];
       const found = studentSubmissions.some(s => 
         String(s.studentId).toLowerCase() === String(studentIdentifier).toLowerCase() ||
+        String(s.studentCode || '').toLowerCase() === String(studentIdentifier).toLowerCase() ||
         String(s.studentPhone).toLowerCase() === String(studentIdentifier).toLowerCase()
       );
       if (found) return true;
@@ -1379,6 +1400,7 @@ export async function hasStudentSubmittedRoom(roomId, studentIdentifier) {
       if (data && Array.isArray(data.value)) {
         const found = data.value.some(s =>
           String(s.studentId).toLowerCase() === String(studentIdentifier).toLowerCase() ||
+          String(s.studentCode || '').toLowerCase() === String(studentIdentifier).toLowerCase() ||
           String(s.studentPhone).toLowerCase() === String(studentIdentifier).toLowerCase()
         );
         if (found) return true;
@@ -1407,6 +1429,7 @@ export async function submitRoomExamSession({
   roomId,
   examId,
   studentId,
+  studentCode = '',
   studentName,
   studentClass,
   studentPhone,
@@ -1425,6 +1448,7 @@ export async function submitRoomExamSession({
     roomId,
     examId,
     studentId,
+    studentCode: studentCode || '',
     studentName,
     studentClass: studentClass || '',
     studentPhone: studentPhone || '',
@@ -1452,6 +1476,7 @@ export async function submitRoomExamSession({
     if (room) {
       if (!room.students_attempted) room.students_attempted = {};
       room.students_attempted[studentId] = true;
+      if (studentCode) room.students_attempted[studentCode] = true;
       if (studentPhone) room.students_attempted[studentPhone] = true;
       saveRoomToLocal(room);
       if (isSupabaseReady()) {
@@ -1522,6 +1547,7 @@ export async function reportRoomViolation({
   roomId,
   examId,
   studentId,
+  studentCode = '',
   studentName,
   studentClass = '',
   reason = '',
@@ -1535,6 +1561,7 @@ export async function reportRoomViolation({
     roomId,
     examId,
     studentId: studentId || 'Thí sinh',
+    studentCode: studentCode || '',
     studentName: studentName || 'Thí sinh',
     studentClass: studentClass || '',
     reason: reason || 'Rời khỏi màn hình bài thi',

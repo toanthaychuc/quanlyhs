@@ -241,6 +241,39 @@
   white-space: nowrap;
 }
 
+.oem-classes-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.oem-class-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.45rem 0.85rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-color, #e5e7eb);
+  background: var(--bg-color-alt, rgba(0, 0, 0, 0.02));
+  color: var(--text-primary, #1f2937);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.16s ease;
+  user-select: none;
+}
+
+.oem-class-pill:hover {
+  border-color: rgba(79, 70, 229, 0.45);
+}
+
+.oem-class-pill.active {
+  border-color: var(--primary-color, #4f46e5);
+  background: rgba(79, 70, 229, 0.1);
+  color: var(--primary-color, #4f46e5);
+  box-shadow: 0 0 0 2px rgba(79, 70, 229, 0.1);
+}
+
 /* Alert Box */
 .oem-alert {
   padding: 0.85rem 1rem;

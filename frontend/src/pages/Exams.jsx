@@ -46,6 +46,32 @@ import {
   subscribeToExamRooms, subscribeToRoomRealtime
 } from '../services/examService';
 import { parseUserBadges, encodeUserBadges } from '../utils/badgeUtils';
+import { getClasses, subscribeToClasses, getDisplayStudentCode } from '../services/classService';
+
+const getRoomTargetClassIds = (room) => {
+  const ids = room?.target_class_ids || room?.exam_data?.target_class_ids || [];
+  return Array.isArray(ids) ? ids.filter(Boolean).map(String) : [];
+};
+
+const getRoomTargetClassNames = (room) => {
+  const names = room?.target_class_names || room?.exam_data?.target_class_names || [];
+  return Array.isArray(names) ? names.filter(Boolean).map(String) : [];
+};
+
+const canStudentAccessRoom = (room, enrolledStudent) => {
+  if (!room || room.status !== 'active') return false;
+  const allowedIds = getRoomTargetClassIds(room);
+  if (allowedIds.length === 0) return true; // Mở cho tất cả các lớp
+  if (!enrolledStudent) return false;
+  if (enrolledStudent.classId && allowedIds.includes(String(enrolledStudent.classId))) {
+    return true;
+  }
+  const allowedNames = getRoomTargetClassNames(room);
+  if (enrolledStudent.class && allowedNames.some(n => n.trim().toLowerCase() === String(enrolledStudent.class).trim().toLowerCase())) {
+    return true;
+  }
+  return false;
+};
 
 const EXAMS_STORAGE_KEY = 'edumanager_exams_data_v8';
 
@@ -74,28 +100,48 @@ const Exams = () => {
   const navigate = useNavigate();
 
   const [activeGradeFilter, setActiveGradeFilter] = useState('grade-12');
+  const [classesList, setClassesList] = useState(() => {
+    try {
+      const saved = localStorage.getItem('edumanager_classes_data_v2') || localStorage.getItem('edumanager_classes_data');
+      return saved ? JSON.parse(saved) : [];
+    } catch {
+      return [];
+    }
+  });
+
+  useEffect(() => {
+    let active = true;
+    const syncClasses = async (force = false) => {
+      try {
+        const data = await getClasses(force);
+        if (active && Array.isArray(data)) setClassesList(data);
+      } catch {}
+    };
+    syncClasses(false);
+    syncClasses(true);
+    const unsub = subscribeToClasses(() => syncClasses(true));
+    const onClsUpdated = () => syncClasses(true);
+    window.addEventListener('classes_updated', onClsUpdated);
+    return () => {
+      active = false;
+      unsub();
+      window.removeEventListener('classes_updated', onClsUpdated);
+    };
+  }, []);
 
   // Xác định khối của học sinh hiện tại nếu đang ở chế độ Student
   useEffect(() => {
-    if (isStudent) {
-      const saved = localStorage.getItem('edumanager_classes_data_v2') || localStorage.getItem('edumanager_classes_data');
-      if (saved) {
-        try {
-          const classes = JSON.parse(saved);
-          for (const cls of classes) {
-            const found = cls.students?.find(s => s.id === currentStudentId);
-            if (found) {
-              const gradeKey = `grade-${cls.grade || '10'}`;
-              setActiveGradeFilter(gradeKey);
-              break;
-            }
-          }
-        } catch (e) {
-          console.error(e);
+    if (isStudent && Array.isArray(classesList)) {
+      for (const cls of classesList) {
+        const found = cls.students?.find(s => String(s.id) === String(currentStudentId));
+        if (found) {
+          const gradeKey = `grade-${cls.grade || '10'}`;
+          setActiveGradeFilter(gradeKey);
+          break;
         }
       }
     }
-  }, [isStudent, currentStudentId]);
+  }, [isStudent, currentStudentId, classesList]);
 
   const [searchLessonQuery, setSearchLessonQuery] = useState('');
   const [expandedChapters, setExpandedChapters] = useState({});
@@ -454,32 +500,36 @@ const Exams = () => {
   const [isOnlineExamModalOpen, setIsOnlineExamModalOpen] = useState(false);
   const [selectedExamForModal, setSelectedExamForModal] = useState(null);
   const [activeRoomsMap, setActiveRoomsMap] = useState({});
+  const [activeRoomsList, setActiveRoomsList] = useState([]);
   const [currentRoom, setCurrentRoom] = useState(null);
   const [urlRoomData, setUrlRoomData] = useState(null);
   const [isLoadingUrlRoom, setIsLoadingUrlRoom] = useState(false);
   const [urlRoomError, setUrlRoomError] = useState(null);
   const [hasRoomSubmitted, setHasRoomSubmitted] = useState(false);
-  const [candidateInfo, setCandidateInfo] = useState({ id: '', name: '', class: '', phone: '' });
+  const [candidateInfo, setCandidateInfo] = useState({ id: '', displayCode: '', name: '', class: '', classId: '', phone: '' });
 
   // Lấy thông tin học sinh chính thức nếu đã đăng nhập tài khoản
   const getEnrolledStudentInfo = () => {
     if (!isStudent || !currentStudentId || currentStudentId === 'khach_tudolamde@gmail.com' || String(currentStudentId).trim() === '') return null;
     try {
-      const saved = localStorage.getItem('edumanager_classes_data_v2') || localStorage.getItem('edumanager_classes_data');
-      if (saved) {
-        const classes = JSON.parse(saved);
-        if (Array.isArray(classes)) {
-          for (const cls of classes) {
-            if (cls && Array.isArray(cls.students)) {
-              const found = cls.students.find(s => s && String(s.id) === String(currentStudentId));
-              if (found) {
-                return {
-                  id: String(currentStudentId),
-                  name: found.name || String(currentStudentId),
-                  class: cls.name || '',
-                  phone: found.phone || String(currentStudentId)
-                };
-              }
+      let classes = Array.isArray(classesList) && classesList.length > 0 ? classesList : null;
+      if (!classes) {
+        const saved = localStorage.getItem('edumanager_classes_data_v2') || localStorage.getItem('edumanager_classes_data');
+        if (saved) classes = JSON.parse(saved);
+      }
+      if (Array.isArray(classes)) {
+        for (const cls of classes) {
+          if (cls && Array.isArray(cls.students)) {
+            const found = cls.students.find(s => s && String(s.id) === String(currentStudentId));
+            if (found) {
+              return {
+                id: String(currentStudentId),
+                displayCode: getDisplayStudentCode(found, cls.id),
+                classId: String(cls.id || ''),
+                name: found.name || String(currentStudentId),
+                class: cls.name || '',
+                phone: found.phone || ''
+              };
             }
           }
         }
@@ -487,9 +537,11 @@ const Exams = () => {
     } catch { }
     return {
       id: String(currentStudentId),
+      displayCode: getDisplayStudentCode({ id: String(currentStudentId) }),
+      classId: '',
       name: String(currentStudentId),
       class: '',
-      phone: String(currentStudentId)
+      phone: ''
     };
   };
   const [violationsCount, setViolationsCount] = useState(0);
@@ -516,6 +568,13 @@ const Exams = () => {
       }
       return next;
     });
+    setActiveRoomsList(prev => {
+      const filtered = prev.filter(r => r && String(r.exam_id) !== String(examId) && r.id !== room?.id);
+      if (room && room.status === 'active') {
+        return [room, ...filtered];
+      }
+      return filtered;
+    });
   };
 
   // Nạp và đồng bộ tức thì danh sách các phòng thi trực tuyến đang mở (cho cả giáo viên & học sinh)
@@ -527,12 +586,12 @@ const Exams = () => {
       try {
         const rooms = await getAllExamRooms();
         if (active && Array.isArray(rooms)) {
+          const live = rooms.filter(r => r && r.status === 'active');
           const map = {};
-          rooms.forEach(r => {
-            if (r.status === 'active') {
-              map[r.exam_id] = r;
-            }
+          live.forEach(r => {
+            if (!map[r.exam_id]) map[r.exam_id] = r;
           });
+          setActiveRoomsList(live);
           setActiveRoomsMap(map);
         }
       } catch { }
@@ -596,6 +655,11 @@ const Exams = () => {
             const checkCandId = enrolled?.id || localStorage.getItem(`room_${rId}_candidate_id`);
             if (checkCandId) {
               hasStudentSubmittedRoom(rId, checkCandId).then(submitted => {
+                if (submitted) setHasRoomSubmitted(true);
+              });
+            }
+            if (enrolled?.displayCode && enrolled.displayCode !== checkCandId) {
+              hasStudentSubmittedRoom(rId, enrolled.displayCode).then(submitted => {
                 if (submitted) setHasRoomSubmitted(true);
               });
             }
@@ -829,14 +893,26 @@ const Exams = () => {
 
     const candidateToUse = candidate || getEnrolledStudentInfo() || candidateInfo;
     const studentIdent = candidateToUse?.id || candidateToUse?.phone;
+    const studentDisplayCode = candidateToUse?.displayCode || (candidateToUse?.id ? getDisplayStudentCode({ id: candidateToUse.id }) : '');
     if (studentIdent) {
-      const already = await hasStudentSubmittedRoom(room.id, studentIdent);
-      if (already) {
+      const alreadyById = await hasStudentSubmittedRoom(room.id, studentIdent);
+      const alreadyByCode = studentDisplayCode && studentDisplayCode !== studentIdent
+        ? await hasStudentSubmittedRoom(room.id, studentDisplayCode)
+        : false;
+      if (alreadyById || alreadyByCode) {
         setHasRoomSubmitted(true);
-        alert(`Mã học sinh "${studentIdent}" đã hoàn thành bài thi này rồi! Mỗi học sinh chỉ được làm 1 lần duy nhất.`);
+        alert(`Mã học sinh "${studentDisplayCode || studentIdent}" đã hoàn thành bài thi này rồi! Mỗi học sinh chỉ được làm 1 lần duy nhất.`);
         return;
       }
       localStorage.setItem(`room_${room.id}_candidate_id`, studentIdent);
+    }
+
+    if (trackingId) {
+      const existingPending = getUnfinishedExam(trackingId);
+      if (existingPending && existingPending.examId === room.exam_id) {
+        clearUnfinishedExam(trackingId);
+        setPendingExamEntry(null);
+      }
     }
 
     if (candidateToUse) {
@@ -922,6 +998,7 @@ const Exams = () => {
         roomId: currentRoom.id,
         examId: currentExam?.id,
         studentId: enrolledCand?.id || enrolledCand?.phone || currentStudentId || 'Thí sinh',
+        studentCode: enrolledCand?.displayCode || (enrolledCand?.id ? getDisplayStudentCode({ id: enrolledCand.id }) : ''),
         studentName: enrolledCand?.name || (isStudent ? 'Học sinh' : 'Thí sinh'),
         studentClass: enrolledCand?.class || '',
         reason,
@@ -1176,15 +1253,15 @@ const Exams = () => {
     return () => clearInterval(timerRef.current);
   }, [examMode, timeLeft]);
 
-  // Tự động lưu tiến độ làm bài (lưu liên tục mỗi khi có thay đổi)
+  // Tự động lưu tiến độ làm bài (chỉ áp dụng cho tự luyện tập ở nhà, không lưu khi thi phòng trực tuyến)
   useEffect(() => {
-    if (examMode !== 'taking' || !currentExam || !trackingId) return;
+    if (examMode !== 'taking' || !currentExam || !trackingId || currentRoom) return;
     saveUnfinishedExam(trackingId, currentExam.id, {
       answers: userAnswers,
       flagged: flaggedQuestions,
       timeLeft,
     });
-  }, [userAnswers, flaggedQuestions, examMode, currentExam, trackingId, timeLeft]);
+  }, [userAnswers, flaggedQuestions, examMode, currentExam, trackingId, timeLeft, currentRoom]);
 
   // Nộp bài thi: Kích hoạt modal xác nhận hoặc nộp tự động
   const handleSubmitExam = (autoSubmit = false, isViolation = false) => {
@@ -1341,12 +1418,14 @@ const Exams = () => {
     // Lưu kết quả phòng thi trực tuyến nếu đang thi qua phòng
     if (currentRoom) {
       const studentIdToSave = candidateInfo.id || candidateInfo.phone || currentStudentId || `guest_${Date.now()}`;
+      const studentCodeToSave = candidateInfo.displayCode || (candidateInfo.id ? getDisplayStudentCode({ id: candidateInfo.id }) : '') || candidateInfo.phone || '';
       const studentNameToSave = candidateInfo.name || (isStudent ? 'Học sinh' : 'Thí sinh');
       try {
         await submitRoomExamSession({
           roomId: currentRoom.id,
           examId: currentExam.id,
           studentId: studentIdToSave,
+          studentCode: studentCodeToSave,
           studentName: studentNameToSave,
           studentClass: candidateInfo.class || '',
           studentPhone: candidateInfo.phone || '',
@@ -2265,17 +2344,19 @@ const Exams = () => {
           <motion.div key="exam-taking" className="exam-taking-view" {...examViewMotion}>
             {/* Thanh công cụ cố định trên cùng khi thi trên điện thoại */}
             <div className="mobile-exam-sticky-bar">
-              <button
-                type="button"
-                className="btn btn-outline mobile-exam-exit-btn"
-                onClick={() => {
-                  setShowMobilePalette(false);
-                  setExamMode('list');
-                }}
-              >
-                <ArrowLeft size={15} />
-                <span>Tạm dừng</span>
-              </button>
+              {!currentRoom && (
+                <button
+                  type="button"
+                  className="btn btn-outline mobile-exam-exit-btn"
+                  onClick={() => {
+                    setShowMobilePalette(false);
+                    setExamMode('list');
+                  }}
+                >
+                  <ArrowLeft size={15} />
+                  <span>Tạm dừng</span>
+                </button>
+              )}
               <div className="mobile-exam-timer-pill">
                 <Clock size={14} className={timeLeft < 180 ? 'timer-icon-warning' : 'text-primary'} />
                 <span className={timeLeft < 180 ? 'timer-warning' : ''}>{formatTime(timeLeft)}</span>
@@ -2510,10 +2591,12 @@ const Exams = () => {
                     </span>
                   </div>
 
-                  <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px' }}>
-                    <button className="btn btn-outline" onClick={() => setExamMode('list')} style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px', padding: '8px', fontSize: '0.9rem' }}>
-                      <ArrowLeft size={16} /> Tạm dừng
-                    </button>
+                  <div style={{ display: 'grid', gridTemplateColumns: currentRoom ? '1fr' : '1fr 1fr', gap: '10px' }}>
+                    {!currentRoom && (
+                      <button className="btn btn-outline" onClick={() => setExamMode('list')} style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px', padding: '8px', fontSize: '0.9rem' }}>
+                        <ArrowLeft size={16} /> Tạm dừng
+                      </button>
+                    )}
                     <button className="btn btn-submit-exam" onClick={() => handleSubmitExam(false)} style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px', padding: '8px', background: 'var(--emerald-600, #10b981)', color: 'white', border: 'none', borderRadius: 'var(--radius-md)', fontSize: '0.9rem', fontWeight: '600', cursor: 'pointer' }}>
                       <CheckCircle size={16} /> Nộp bài
                     </button>
@@ -2977,9 +3060,10 @@ const Exams = () => {
               </div>
             )}
 
-            {/* Danh sách Phòng thi trực tuyến đang mở cho Học sinh vào ngay lập tức */}
-            {!isTeacher && !urlRoomData && !isLoadingUrlRoom && !urlRoomError && Object.keys(activeRoomsMap).length > 0 && (() => {
-              const liveRooms = Object.values(activeRoomsMap).filter(r => r && r.status === 'active');
+            {/* Danh sách Phòng thi trực tuyến đang mở cho Học sinh vào ngay lập tức (chỉ hiển thị đúng lớp được phép) */}
+            {!isTeacher && !urlRoomData && !isLoadingUrlRoom && !urlRoomError && activeRoomsList.length > 0 && (() => {
+              const enrolled = getEnrolledStudentInfo();
+              const liveRooms = activeRoomsList.filter(r => canStudentAccessRoom(r, enrolled));
               if (liveRooms.length === 0) return null;
               return (
                 <div className="card glass" style={{ marginBottom: '1.25rem', border: '1.5px solid rgba(16, 185, 129, 0.45)', background: 'linear-gradient(135deg, rgba(16, 185, 129, 0.06), rgba(79, 70, 229, 0.04))', padding: '0.95rem 1.15rem', borderRadius: '0.95rem' }}>
@@ -2988,30 +3072,55 @@ const Exams = () => {
                     Phòng thi trực tuyến giáo viên đang mở ({liveRooms.length})
                   </div>
                   <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
-                    {liveRooms.map((rm) => (
-                      <div key={rm.id} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.6rem', background: 'var(--surface-color, #ffffff)', padding: '0.65rem 0.9rem', borderRadius: '0.7rem', border: '1px solid var(--border-color)' }}>
-                        <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem', flexWrap: 'wrap' }}>
-                          <span style={{ fontWeight: 600, color: 'var(--text-primary)', fontSize: '0.9rem' }}>{rm.exam_title}</span>
-                          <span style={{ fontSize: '0.78rem', color: 'var(--text-secondary)' }}>⏳ {rm.duration} phút</span>
+                    {liveRooms.map((rm) => {
+                      const targetNames = getRoomTargetClassNames(rm);
+                      return (
+                        <div key={rm.id} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.6rem', background: 'var(--surface-color, #ffffff)', padding: '0.65rem 0.9rem', borderRadius: '0.7rem', border: '1px solid var(--border-color)' }}>
+                          <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem', flexWrap: 'wrap' }}>
+                            <span style={{ fontWeight: 600, color: 'var(--text-primary)', fontSize: '0.9rem' }}>{rm.exam_title}</span>
+                            <span style={{ fontSize: '0.78rem', color: 'var(--text-secondary)' }}>⏳ {rm.duration} phút</span>
+                            {targetNames.length > 0 && (
+                              <span style={{ fontSize: '0.74rem', fontWeight: 600, color: '#4f46e5', background: 'rgba(79, 70, 229, 0.08)', padding: '0.15rem 0.45rem', borderRadius: '6px' }}>
+                                Lớp {targetNames.join(', ')}
+                              </span>
+                            )}
+                          </div>
+                          <button
+                            type="button"
+                            className="btn btn-primary btn-sm"
+                            onClick={() => navigate(`/exams?room=${rm.id}`)}
+                          >
+                            <Play size={14} /> Vào phòng thi ngay
+                          </button>
                         </div>
-                        <button
-                          type="button"
-                          className="btn btn-primary btn-sm"
-                          onClick={() => navigate(`/exams?room=${rm.id}`)}
-                        >
-                          <Play size={14} /> Vào phòng thi ngay
-                        </button>
-                      </div>
-                    ))}
+                      );
+                    })}
                   </div>
                 </div>
               );
             })()}
 
             {/* Banner Phòng thi trực tuyến truy cập qua Link/QR */}
-            {urlRoomData && (
+            {urlRoomData && (() => {
+              const enrolledStudent = getEnrolledStudentInfo();
+              const allowedIds = getRoomTargetClassIds(urlRoomData);
+              const allowedNames = getRoomTargetClassNames(urlRoomData);
+              const isBlockedByClass = isStudent && allowedIds.length > 0 && Boolean(enrolledStudent) && !canStudentAccessRoom(urlRoomData, enrolledStudent);
+
+              return (
               <div className="card glass" style={{ marginBottom: '1.5rem', border: '2px solid var(--primary-color)', background: 'linear-gradient(135deg, rgba(79, 70, 229, 0.05), rgba(16, 185, 129, 0.05))', borderRadius: '1rem', padding: '1.5rem' }}>
-                {hasRoomSubmitted ? (
+                {isBlockedByClass ? (
+                  <div style={{ textAlign: 'center', padding: '1.25rem 1rem', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center' }}>
+                    <ShieldAlert size={48} style={{ color: '#ef4444', margin: '0 auto 0.75rem', display: 'block' }} />
+                    <h3 style={{ color: '#ef4444', margin: '0 auto 0.6rem auto', textAlign: 'center', width: '100%', fontSize: '1.2rem', fontWeight: 800 }}>Phòng thi không dành cho lớp của bạn</h3>
+                    <p style={{ color: 'var(--text-secondary)', fontSize: '0.92rem', maxWidth: '520px', margin: '0 auto 1.25rem auto', textAlign: 'center', lineHeight: '1.55' }}>
+                      Phòng thi <strong>"{urlRoomData.exam_title}"</strong> chỉ mở cho học sinh lớp: <b>{allowedNames.join(', ') || 'được chỉ định'}</b>. Tài khoản hiện tại của bạn (<b>{enrolledStudent.name}</b> — lớp <b>{enrolledStudent.class || 'Chưa xếp lớp'}</b>) không thuộc danh sách lớp dự thi.
+                    </p>
+                    <button className="btn btn-secondary btn-sm" style={{ margin: '0 auto' }} onClick={() => { setUrlRoomData(null); navigate('/exams'); }}>
+                      Quay lại danh sách đề
+                    </button>
+                  </div>
+                ) : hasRoomSubmitted ? (
                   <div style={{ textAlign: 'center', padding: '1.25rem 1rem', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center' }}>
                     <ShieldAlert size={48} style={{ color: '#ef4444', margin: '0 auto 0.75rem', display: 'block' }} />
                     <h3 style={{ color: '#ef4444', margin: '0 auto 0.6rem auto', textAlign: 'center', width: '100%', fontSize: '1.25rem', fontWeight: 800 }}>Bạn đã hoàn thành bài thi này!</h3>
@@ -3046,6 +3155,11 @@ const Exams = () => {
                         <span style={{ background: 'var(--bg-color)', padding: '0.3rem 0.6rem', borderRadius: 6 }}>
                           🛡️ Cảnh báo tab: <b>Tối đa {urlRoomData.max_violations} lần</b>
                         </span>
+                        {allowedNames.length > 0 && (
+                          <span style={{ background: 'rgba(79, 70, 229, 0.1)', color: '#4f46e5', padding: '0.3rem 0.6rem', borderRadius: 6 }}>
+                            👥 Lớp: <b>{allowedNames.join(', ')}</b>
+                          </span>
+                        )}
                       </div>
                     </div>
 
@@ -3055,7 +3169,6 @@ const Exams = () => {
 
                     {/* Form nhập thông tin thí sinh (Nếu đã đăng nhập thì tự động hiển thị thẻ tài khoản, nếu chưa đăng nhập thì hiện form điền) */}
                     {(() => {
-                      const enrolledStudent = getEnrolledStudentInfo();
                       if (enrolledStudent) {
                         return (
                           <div style={{
@@ -3104,7 +3217,7 @@ const Exams = () => {
                                   borderRadius: 8,
                                   fontSize: '0.85rem'
                                 }}>
-                                  Mã HS: {enrolledStudent.id}
+                                  Mã HS: {enrolledStudent.displayCode || getDisplayStudentCode(enrolledStudent)}
                                 </span>
                               </div>
                             </div>
@@ -3190,7 +3303,6 @@ const Exams = () => {
                         cursor: 'pointer'
                       }}
                       onClick={() => {
-                        const enrolledStudent = getEnrolledStudentInfo();
                         if (enrolledStudent) {
                           handleStartOnlineRoomExam(urlRoomData, enrolledStudent);
                           return;
@@ -3208,8 +3320,17 @@ const Exams = () => {
                           alert('Vui lòng nhập Mã học sinh để tiếp tục vào thi!');
                           return;
                         }
+                        if (isStudent && allowedIds.length > 0 && allowedNames.length > 0) {
+                          const normClass = candidateInfo.class.trim().toLowerCase();
+                          const matchedClass = allowedNames.some(n => n.trim().toLowerCase() === normClass);
+                          if (!matchedClass) {
+                            alert(`Phòng thi này chỉ mở cho học sinh lớp: ${allowedNames.join(', ')}.`);
+                            return;
+                          }
+                        }
                         const finalCandidate = {
                           id: stdId,
+                          displayCode: stdId,
                           name: candidateInfo.name.trim(),
                           class: candidateInfo.class.trim(),
                           phone: candidateInfo.phone?.trim() || stdId
@@ -3222,10 +3343,11 @@ const Exams = () => {
                   </div>
                 )}
               </div>
-            )}
+              );
+            })()}
 
-            {/* Banner thông báo đang làm dở đề thi */}
-            {pendingExamEntry && exams.find(e => e.id === pendingExamEntry.examId) && (
+            {/* Banner thông báo đang làm dở đề thi (ẩn khi đang ở màn hình phòng thi trực tuyến) */}
+            {!urlRoomData && pendingExamEntry && exams.find(e => e.id === pendingExamEntry.examId) && (
               <div className="card glass" style={{ marginBottom: '1.5rem', borderLeft: '4px solid #f59e0b', background: 'rgba(245, 158, 11, 0.05)' }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem' }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
