@@ -30,6 +30,7 @@ import {
 import { getTikzCdnStats, pruneUnusedTikzAssets } from '../services/tikzAssetService';
 import MathView from './MathView';
 import LatexCodeEditor from './LatexCodeEditor';
+import { DEFAULT_MASCOT_BREED, MASCOT_BREEDS, MascotPreviewIcon } from './HeaderMascotSprites';
 
 export const GUEST_MENU_OPTIONS = [
   { path: '/exams', label: 'Thi thử' },
@@ -62,6 +63,7 @@ const SettingsModal = ({ isOpen, onClose }) => {
 
   const [activeTab, setActiveTab] = useState('general'); // 'general' | 'cloud' | 'latex'
   const [fontScale, setFontScale] = useState(100);
+  const [mascotBreed, setMascotBreed] = useState(DEFAULT_MASCOT_BREED);
   const [latexPreamble, setLatexPreamble] = useState(DEFAULT_LATEX_PREAMBLE);
   const [guestAllowed, setGuestAllowed] = useState(['/exams', '/documents', '/forum']);
   const [saveSuccess, setSaveSuccess] = useState(false);
@@ -111,6 +113,7 @@ const SettingsModal = ({ isOpen, onClose }) => {
       }
       const savedScale = Math.min(130, Math.max(70, Number(localStorage.getItem('app_font_scale')) || 100));
       setFontScale(savedScale);
+      setMascotBreed(localStorage.getItem('app_header_mascot') || DEFAULT_MASCOT_BREED);
       setSaveSuccess(false);
       if (!isTeacher) {
         setActiveTab('general');
@@ -138,15 +141,23 @@ const SettingsModal = ({ isOpen, onClose }) => {
     setFontScale(validScale);
   };
 
+  const handleSelectMascot = (breedId) => {
+    setMascotBreed(breedId);
+    window.dispatchEvent(new CustomEvent('app_header_mascot_updated', { detail: { breed: breedId } }));
+  };
+
   const handleClose = () => {
-    // Hoàn tác về tỉ lệ font đã lưu nếu người dùng bấm đóng mà chưa bấm Lưu
+    // Hoàn tác về tỉ lệ font và thú cưng đã lưu nếu người dùng bấm đóng mà chưa bấm Lưu
     const savedScale = Number(localStorage.getItem('app_font_scale')) || 100;
     applyScaleVars(savedScale);
+    const savedMascot = localStorage.getItem('app_header_mascot') || DEFAULT_MASCOT_BREED;
+    window.dispatchEvent(new CustomEvent('app_header_mascot_updated', { detail: { breed: savedMascot } }));
     onClose();
   };
 
   const handleSave = () => {
     localStorage.setItem('app_font_scale', fontScale.toString());
+    localStorage.setItem('app_header_mascot', mascotBreed);
     if (isTeacher) {
       localStorage.setItem('app_teacher_latex_preamble', latexPreamble);
       localStorage.setItem('app_teacher_guest_allowed_paths', JSON.stringify(guestAllowed));
@@ -165,6 +176,7 @@ const SettingsModal = ({ isOpen, onClose }) => {
     }
 
     window.dispatchEvent(new CustomEvent('app_font_scale_updated', { detail: { scale: fontScale } }));
+    window.dispatchEvent(new CustomEvent('app_header_mascot_updated', { detail: { breed: mascotBreed } }));
 
     setSaveSuccess(true);
     setTimeout(() => {
@@ -495,6 +507,84 @@ const SettingsModal = ({ isOpen, onClose }) => {
                   >
                     <Plus size={16} />
                   </button>
+                </div>
+              </div>
+
+              {/* Chọn thú cưng trên thanh tiêu đề */}
+              <div style={{
+                background: 'var(--surface-color)',
+                border: '1px solid var(--border-color)',
+                borderRadius: '12px',
+                padding: '1.15rem 1.25rem',
+                display: 'flex',
+                flexDirection: 'column',
+                gap: '0.85rem'
+              }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.5rem' }}>
+                  <div>
+                    <div style={{ fontWeight: 600, fontSize: '0.92rem', color: 'var(--text-primary)' }}>
+                      Thú cưng trên thanh tiêu đề
+                    </div>
+                    <div style={{ fontSize: '0.78rem', color: 'var(--text-secondary)', marginTop: '0.15rem' }}>
+                      Chọn kiểu chú chó hiển thị và chạy chơi trên thanh đầu trang
+                    </div>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => handleSelectMascot(mascotBreed === 'none' ? DEFAULT_MASCOT_BREED : 'none')}
+                    className="btn btn-secondary"
+                    style={{
+                      padding: '0.3rem 0.7rem',
+                      fontSize: '0.78rem',
+                      borderRadius: '8px',
+                      borderColor: mascotBreed === 'none' ? 'var(--primary-color)' : undefined,
+                      color: mascotBreed === 'none' ? 'var(--primary-color)' : undefined,
+                    }}
+                  >
+                    {mascotBreed === 'none' ? 'Đang ẩn' : 'Ẩn thú cưng'}
+                  </button>
+                </div>
+
+                <div style={{
+                  display: 'grid',
+                  gridTemplateColumns: 'repeat(auto-fit, minmax(96px, 1fr))',
+                  gap: '0.65rem'
+                }}>
+                  {MASCOT_BREEDS.map((item) => {
+                    const isSelected = mascotBreed === item.id;
+                    return (
+                      <button
+                        key={item.id}
+                        type="button"
+                        onClick={() => handleSelectMascot(item.id)}
+                        style={{
+                          display: 'flex',
+                          flexDirection: 'column',
+                          alignItems: 'center',
+                          justifyContent: 'center',
+                          gap: '0.35rem',
+                          padding: '0.65rem 0.45rem 0.55rem',
+                          borderRadius: '12px',
+                          background: isSelected ? 'rgba(59, 130, 246, 0.08)' : 'var(--bg-color)',
+                          border: isSelected ? '2px solid var(--primary-color)' : '1px solid var(--border-color)',
+                          boxShadow: isSelected ? '0 0 0 3px rgba(59, 130, 246, 0.12)' : 'none',
+                          cursor: 'pointer',
+                          transition: 'border-color 0.16s ease, background 0.16s ease, transform 0.14s ease',
+                        }}
+                      >
+                        <MascotPreviewIcon breed={item.id} size={70} />
+                        <span style={{
+                          fontSize: '0.75rem',
+                          fontWeight: isSelected ? 700 : 500,
+                          color: isSelected ? 'var(--primary-color)' : 'var(--text-primary)',
+                          lineHeight: 1.2,
+                          textAlign: 'center',
+                        }}>
+                          {item.name}
+                        </span>
+                      </button>
+                    );
+                  })}
                 </div>
               </div>
 

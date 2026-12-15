@@ -1,7 +1,8 @@
 // Tiện ích bóc tách, băm (hash) và biên dịch hình TikZ tối ưu kèm CDN chống trùng
 import {
   refreshCdnTikzManifest,
-  fetchTikzAssetFromCdn,
+  getLocalCachedTikzAsset,
+  fetchTikzAssetFromRemoteCdn,
   uploadTikzAssetToCdn,
   setInMemoryTikzAsset,
 } from '../services/tikzAssetService';
@@ -70,8 +71,16 @@ async function pingHealth(url, timeoutMs = 450) {
 
 /**
  * Kiểm tra xem backend local (localhost:3001) có đang chạy không (không chạm vào Render).
+ * Trên trang HTTPS production (ví dụ Vercel trên điện thoại học sinh), bỏ qua ngay để tránh mixed-content/prompt mạng cục bộ.
  */
 export const isLocalCompilerAvailable = async () => {
+  if (typeof window !== 'undefined') {
+    const { protocol, hostname } = window.location;
+    const isLocalHost = hostname === 'localhost' || hostname === '127.0.0.1' || hostname === '[::1]';
+    if (protocol === 'https:' && !isLocalHost) {
+      return false;
+    }
+  }
   const now = Date.now();
   if (cachedResolvedCompiler.url === LOCAL_COMPILER_URL && now - cachedResolvedCompiler.checkedAt < 15000) {
     return true;
@@ -213,27 +222,35 @@ export const compileTikzBlocksToCdn = async (
   for (let i = 0; i < uniqueBlocks.length; i++) {
     const { code, hash } = uniqueBlocks[i];
     try {
-      // 1. Đã có trên Supabase CDN -> bỏ qua, không biên dịch lại
+      // 1. Đã có trên Supabase CDN (manifest thực tế từ Storage) -> bỏ qua, không biên dịch lại
       if (manifest.has(hash)) {
         skippedCount++;
         if (onProgress) onProgress(i + 1, uniqueBlocks.length);
         continue;
       }
 
-      // 2. Nếu có sẵn bản legacy SVG/PNG từ DB cũ thì đẩy thẳng lên CDN mà khỏi phải gọi pdflatex lại
+      // 1b. Trường hợp hiếm manifest bị lỗi mạng rỗng: kiểm tra trực tiếp remote CDN (KHÔNG đọc Browser Cache cục bộ)
+      if (manifest.size === 0) {
+        const remoteHit = await fetchTikzAssetFromRemoteCdn(hash, manifest);
+        if (remoteHit) {
+          skippedCount++;
+          if (onProgress) onProgress(i + 1, uniqueBlocks.length);
+          continue;
+        }
+      }
+
+      // 2. Tái sử dụng bản đã biên dịch từ DB cũ hoặc Browser Cache cục bộ của giáo viên để upload lên CDN (không cần gọi pdflatex lại)
       const existingVal = existingFallbackCache?.[hash];
       let compiledAsset = null;
       if (typeof existingVal === 'string' && (existingVal.includes('<svg') || existingVal.startsWith('data:image/png;base64,'))) {
         compiledAsset = existingVal;
       } else {
-        // 3. Nếu trình duyệt đã tải từ CDN rồi cũng tái sử dụng luôn
-        const cachedFromCdn = await fetchTikzAssetFromCdn(hash);
-        if (cachedFromCdn) {
-          skippedCount++;
-          if (onProgress) onProgress(i + 1, uniqueBlocks.length);
-          continue;
+        const localCached = await getLocalCachedTikzAsset(hash);
+        if (localCached) {
+          compiledAsset = localCached.value;
+        } else {
+          compiledAsset = await compileSingleTikzAsset(code, storedPreamble);
         }
-        compiledAsset = await compileSingleTikzAsset(code, storedPreamble);
       }
 
       try {

@@ -16,7 +16,7 @@
 @media (max-width: 768px) {
   :root {
     --m-header-h: 3.25rem;
-    --m-bottom-nav-h: 3.65rem;
+    --m-bottom-nav-h: calc(3.9rem + 18px);
     --m-page-pad-x: 0.75rem;
     --m-page-pad-y: 0.625rem;
     --m-card-pad: 0.75rem;
@@ -62,6 +62,13 @@
 
   .mobile-menu-btn {
     display: none !important;
+  }
+
+  .header-left {
+    width: auto !important;
+    min-width: 0;
+    flex: 0 1 auto;
+    max-width: 48%;
   }
 
   .mobile-header-logo {
@@ -131,7 +138,7 @@
      ------------------------------------------------------------------------ */
   .mobile-bottom-nav {
     height: calc(var(--m-bottom-nav-h) + env(safe-area-inset-bottom, 0px)) !important;
-    padding: 0.15rem 0.25rem env(safe-area-inset-bottom, 0px) !important;
+    padding: 0.22rem 0.25rem calc(18px + env(safe-area-inset-bottom, 0px)) !important;
     background: rgba(255, 255, 255, 0.98) !important;
     backdrop-filter: none !important;
     -webkit-backdrop-filter: none !important;
@@ -147,8 +154,8 @@
   .bottom-nav-item {
     position: relative;
     isolation: isolate;
-    gap: 0.2rem !important;
-    padding: 0.3rem 0.15rem !important;
+    gap: 0.16rem !important;
+    padding: 0.2rem 0.15rem !important;
     font-size: 0.68rem !important;
     font-weight: 600 !important;
     border-radius: 0.625rem;
@@ -162,7 +169,7 @@
 
   .bottom-nav-active-pill {
     position: absolute;
-    inset: 0.22rem 0.25rem;
+    inset: 0.14rem 0.25rem;
     border-radius: 0.625rem;
     background: rgba(79, 70, 229, 0.11);
     border: 1px solid rgba(79, 70, 229, 0.16);

@@ -303,6 +303,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 0.75rem;
   padding: 0 2rem;
   border-bottom: 1px solid rgba(255, 255, 255, 0.3);
   z-index: 100;
@@ -314,6 +315,7 @@
   display: flex;
   align-items: center;
   gap: 1rem;
+  flex-shrink: 0;
 }
 
 .header-left .page-title {
@@ -333,6 +335,7 @@
   display: flex;
   align-items: center;
   gap: 1.5rem;
+  flex-shrink: 0;
 }
 
 /* Role Switcher in Top Header */

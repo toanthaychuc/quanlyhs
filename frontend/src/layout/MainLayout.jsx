@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef, startTransition } from 'react';
+import { HeaderMascotTrack } from '../components/HeaderMascotTrack';
 import { createPortal } from 'react-dom';
 import { useOutlet, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence, LayoutGroup } from 'framer-motion';
@@ -787,6 +788,8 @@ const MainLayout = () => {
                 )}
               </div>
             </div>
+
+            <HeaderMascotTrack />
 
             <div className="header-right">
               <div className="header-tools" style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginRight: '0.5rem' }}>

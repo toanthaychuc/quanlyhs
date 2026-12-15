@@ -1,0 +1,141 @@
+.header-mascot-track {
+  flex: 1 1 0%;
+  min-width: 56px;
+  height: 100%;
+  position: relative;
+  overflow-x: clip;
+  overflow-y: visible;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.header-mascot-empty {
+  pointer-events: none;
+  cursor: default;
+}
+
+.header-mascot-walker {
+  position: absolute;
+  left: 0;
+  bottom: 2px;
+  width: 54px;
+  height: 42px;
+  will-change: transform;
+}
+
+.header-mascot-flip {
+  width: 100%;
+  height: 100%;
+  transform-origin: center center;
+  cursor: pointer;
+}
+
+.header-mascot-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: visible;
+}
+
+.dog-shadow-svg {
+  transform-box: fill-box;
+  transform-origin: center center;
+}
+
+.dog-squash-svg {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+
+.dog-tail-joint {
+  transform-box: fill-box;
+  transform-origin: 92% 86%;
+}
+
+.dog-body-joint {
+  transform-box: fill-box;
+  transform-origin: 50% 60%;
+}
+
+.dog-head-joint {
+  transform-box: fill-box;
+  transform-origin: 36% 74%;
+}
+
+.dog-ear-l {
+  transform-box: fill-box;
+  transform-origin: 48% 88%;
+}
+
+.dog-ear-r {
+  transform-box: fill-box;
+  transform-origin: 34% 88%;
+}
+
+.dog-leg {
+  transform-box: fill-box;
+  transform-origin: 50% 5px;
+}
+
+.header-mascot-tap-ripple {
+  position: absolute;
+  bottom: 4px;
+  width: 18px;
+  height: 6px;
+  border-radius: 50%;
+  transform: translateX(-50%) scale(0.35);
+  background: rgba(245, 158, 11, 0.3);
+  pointer-events: none;
+  animation: mascot-ground-ripple 0.5s ease-out forwards;
+}
+
+.header-mascot-heart {
+  position: absolute;
+  bottom: 40px;
+  transform: translateX(-50%);
+  pointer-events: none;
+  animation: mascot-heart-rise 0.82s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes mascot-ground-ripple {
+  0% {
+    opacity: 0.85;
+    transform: translateX(-50%) scale(0.35);
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(-50%) scale(1.65);
+  }
+}
+
+@keyframes mascot-heart-rise {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 6px) scale(0.5);
+  }
+  25% {
+    opacity: 1;
+    transform: translate(-50%, -4px) scale(1.12);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -18px) scale(0.8);
+  }
+}
+
+@media (max-width: 768px) {
+  .header-mascot-track {
+    min-width: 48px;
+  }
+
+  .header-mascot-walker {
+    width: 44px;
+    height: 34px;
+    bottom: 2px;
+  }
+
+  .header-mascot-heart {
+    bottom: 32px;
+  }
+}

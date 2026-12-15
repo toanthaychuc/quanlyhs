@@ -195,6 +195,57 @@ export async function getTikzCdnStats() {
 }
 
 /**
+ * Đọc tài sản TikZ chỉ từ bộ nhớ cục bộ của trình duyệt (RAM -> Browser Cache API).
+ * KHÔNG đảm bảo file đã tồn tại trên Supabase CDN.
+ */
+export async function getLocalCachedTikzAsset(hash) {
+  if (!hash) return null;
+  const mem = getInMemoryTikzAsset(hash);
+  if (mem) return mem;
+  return readFromBrowserCache(hash);
+}
+
+/**
+ * Tải trực tiếp từ Supabase Storage CDN (bỏ qua RAM/Browser Cache API) để xác thực file thực sự tồn tại trên CDN.
+ */
+export async function fetchTikzAssetFromRemoteCdn(hash, manifestOverride = null) {
+  if (!hash || !isSupabaseConfigured()) return null;
+
+  const manifest = manifestOverride || (await refreshCdnTikzManifest(false));
+  const entry = manifest.get(hash);
+  const tryExts = entry ? [entry.ext] : ['svg', 'png'];
+
+  for (const ext of tryExts) {
+    const url = getTikzCdnPublicUrl(hash, ext);
+    if (!url) continue;
+    try {
+      const res = await fetch(url, { mode: 'cors' });
+      if (!res.ok) continue;
+
+      let asset = null;
+      if (ext === 'png') {
+        const dataUrl = await blobToDataUrl(await res.blob());
+        asset = setInMemoryTikzAsset(hash, { format: 'png', dataUrl });
+      } else {
+        const svg = await res.text();
+        if (svg && svg.includes('<svg')) {
+          asset = setInMemoryTikzAsset(hash, { format: 'svg', svg });
+        }
+      }
+
+      if (asset) {
+        if (!cdnManifestMap) cdnManifestMap = new Map();
+        cdnManifestMap.set(hash, { ext, name: `${hash}.${ext}`, size: asset.value.length });
+        await writeToBrowserCache(hash, asset);
+        return asset;
+      }
+    } catch {}
+  }
+
+  return null;
+}
+
+/**
  * Tải hình TikZ theo thứ tự: RAM -> Browser Cache API -> Supabase CDN (0ms khi đã có cache).
  */
 export async function fetchTikzAssetFromCdn(hash) {
@@ -211,41 +262,7 @@ export async function fetchTikzAssetFromCdn(hash) {
     const diskCached = await readFromBrowserCache(hash);
     if (diskCached) return diskCached;
 
-    if (!isSupabaseConfigured()) return null;
-
-    // Tra manifest để biết chính xác đuôi .svg hay .png (tránh gọi thử 404)
-    const manifest = await refreshCdnTikzManifest(false);
-    const entry = manifest.get(hash);
-    const tryExts = entry ? [entry.ext] : ['svg', 'png'];
-
-    for (const ext of tryExts) {
-      const url = getTikzCdnPublicUrl(hash, ext);
-      if (!url) continue;
-      try {
-        const res = await fetch(url, { mode: 'cors' });
-        if (!res.ok) continue;
-
-        let asset = null;
-        if (ext === 'png') {
-          const dataUrl = await blobToDataUrl(await res.blob());
-          asset = setInMemoryTikzAsset(hash, { format: 'png', dataUrl });
-        } else {
-          const svg = await res.text();
-          if (svg && svg.includes('<svg')) {
-            asset = setInMemoryTikzAsset(hash, { format: 'svg', svg });
-          }
-        }
-
-        if (asset) {
-          if (!cdnManifestMap) cdnManifestMap = new Map();
-          cdnManifestMap.set(hash, { ext, name: `${hash}.${ext}`, size: asset.value.length });
-          await writeToBrowserCache(hash, asset);
-          return asset;
-        }
-      } catch {}
-    }
-
-    return null;
+    return fetchTikzAssetFromRemoteCdn(hash);
   })().finally(() => {
     inFlightFetches.delete(hash);
   });
@@ -256,6 +273,7 @@ export async function fetchTikzAssetFromCdn(hash) {
 
 /**
  * Upload hình đã biên dịch (SVG đã nén SVGO hoặc PNG @2x cho hình nặng) lên Supabase Storage CDN.
+ * Chỉ ghi vào Browser Cache API sau khi upload CDN thành công để tránh cache cục bộ đánh lừa quy trình đồng bộ CDN.
  */
 export async function uploadTikzAssetToCdn(hash, compiledResult) {
   if (!hash || !compiledResult) return null;
@@ -263,11 +281,9 @@ export async function uploadTikzAssetToCdn(hash, compiledResult) {
   const normalized = normalizeRenderAsset(compiledResult);
   if (!normalized) return null;
 
-  // Lưu ngay vào RAM và Browser Cache API của giáo viên
-  setInMemoryTikzAsset(hash, normalized);
-  await writeToBrowserCache(hash, normalized);
-
   if (!isSupabaseConfigured()) {
+    setInMemoryTikzAsset(hash, normalized);
+    await writeToBrowserCache(hash, normalized);
     return normalized;
   }
 
@@ -297,8 +313,11 @@ export async function uploadTikzAssetToCdn(hash, compiledResult) {
     throw error;
   }
 
+  // Upload thành công -> cập nhật manifest + RAM + Browser Cache API
   if (!cdnManifestMap) cdnManifestMap = new Map();
   cdnManifestMap.set(hash, { ext, name: fileName, size: blob.size });
+  setInMemoryTikzAsset(hash, normalized);
+  await writeToBrowserCache(hash, normalized);
   return normalized;
 }
 

@@ -397,6 +397,8 @@ export function buildTikzStandaloneDocument(tikzCode, preamble = '') {
   const fixedTikzCode = tikzCode
     .replace(/\/\s*[+-]?\s*\$\$\s*([,}])/g, '/$1')
     .replace(/\xA0/g, ' ')
+    .replace(/(?<!line\s)\bjoin\s*=\s*(round|bevel|miter)\b/gi, 'line join=$1')
+    .replace(/(?<!line\s)\bcap\s*=\s*(round|butt|rect)\b/gi, 'line cap=$1')
     .replace(/font=\\footnotesize/g, '')
     .replace(/\\overrightarrow/g, '\\vec');
 

@@ -885,7 +885,7 @@ const Classes = () => {
             </button>
           )}
         </div>
-      ) : (
+      ) : isTeacher ? (
         <LayoutGroup id="classes-grid-group">
           <div key={`grid-${selectedSchool}`} className="classes-grid tab-panel-smooth">
             {filteredClasses.map((cls) => {
@@ -987,7 +987,7 @@ const Classes = () => {
           })}
           </div>
         </LayoutGroup>
-      )}
+      ) : null}
 
       {/* Banner Cá Nhân Dành Riêng Cho Học Sinh Đang Đăng Nhập */}
       {isStudent && myStudentProfile && currentClass && (() => {
@@ -1113,70 +1113,68 @@ const Classes = () => {
               </div>
             </div>
 
-            {/* Nút hành động */}
-            <div className="detail-actions">
-              <button 
-                className="btn btn-secondary" 
-                onClick={handleExportExcel}
-                title="Tải về danh sách học sinh định dạng Excel (.xlsx)"
-              >
-                <Download size={16} />
-                <span>Xuất Excel</span>
-              </button>
+            {/* Nút hành động (Chỉ giáo viên mới thấy) */}
+            {isTeacher && (
+              <div className="detail-actions">
+                <button 
+                  className="btn btn-secondary" 
+                  onClick={handleExportExcel}
+                  title="Tải về danh sách học sinh định dạng Excel (.xlsx)"
+                >
+                  <Download size={16} />
+                  <span>Xuất Excel</span>
+                </button>
 
-              {isTeacher && (
-                <>
-                  <button 
-                    className="btn btn-secondary"
-                    style={{ background: '#fef3c7', color: '#92400e', border: '1px solid #fde68a' }}
-                    onClick={() => {
-                      const today = new Date().toISOString().split('T')[0];
-                      setAttendanceDate(today);
-                      const existingRecord = currentClass?.attendance?.[today];
-                      if (existingRecord) {
-                        setAttendanceData(existingRecord);
-                      } else {
-                        const initialData = {};
-                        currentClass?.students?.forEach(s => {
-                          initialData[s.id] = 'present'; // Default to present
-                        });
-                        setAttendanceData(initialData);
-                      }
-                      setShowAttendanceModal(true);
-                    }}
-                    title="Điểm danh buổi học"
-                  >
-                    <CheckCircle2 size={16} />
-                    <span>Điểm Danh</span>
-                  </button>
+                <button 
+                  className="btn btn-secondary"
+                  style={{ background: '#fef3c7', color: '#92400e', border: '1px solid #fde68a' }}
+                  onClick={() => {
+                    const today = new Date().toISOString().split('T')[0];
+                    setAttendanceDate(today);
+                    const existingRecord = currentClass?.attendance?.[today];
+                    if (existingRecord) {
+                      setAttendanceData(existingRecord);
+                    } else {
+                      const initialData = {};
+                      currentClass?.students?.forEach(s => {
+                        initialData[s.id] = 'present'; // Default to present
+                      });
+                      setAttendanceData(initialData);
+                    }
+                    setShowAttendanceModal(true);
+                  }}
+                  title="Điểm danh buổi học"
+                >
+                  <CheckCircle2 size={16} />
+                  <span>Điểm Danh</span>
+                </button>
 
-                  <button 
-                    className="btn btn-secondary"
-                    onClick={() => {
-                      setImportFile(null);
-                      setImportPreview([]);
-                      setNewScoreColumnsFromExcel([]);
-                      setImportError('');
-                      setImportSuccess('');
-                      setImportMode('merge');
-                      setShowImportModal(true);
-                    }}
-                    title="Nhập danh sách học sinh từ file Excel (.xlsx, .xls, .csv)"
-                  >
-                    <FileSpreadsheet size={16} className="text-emerald-600" />
-                    <span>Nhập từ Excel</span>
-                  </button>
+                <button 
+                  className="btn btn-secondary"
+                  onClick={() => {
+                    setImportFile(null);
+                    setImportPreview([]);
+                    setNewScoreColumnsFromExcel([]);
+                    setImportError('');
+                    setImportSuccess('');
+                    setImportMode('merge');
+                    setShowImportModal(true);
+                  }}
+                  title="Nhập danh sách học sinh từ file Excel (.xlsx, .xls, .csv)"
+                >
+                  <FileSpreadsheet size={16} className="text-emerald-600" />
+                  <span>Nhập từ Excel</span>
+                </button>
 
-                  <button 
-                    className="btn btn-primary"
-                    onClick={() => handleOpenStudentModal()}
-                  >
-                    <Plus size={16} />
-                    <span>Thêm Học Sinh</span>
-                  </button>
-                </>
-              )}
-            </div>
+                <button 
+                  className="btn btn-primary"
+                  onClick={() => handleOpenStudentModal()}
+                >
+                  <Plus size={16} />
+                  <span>Thêm Học Sinh</span>
+                </button>
+              </div>
+            )}
           </div>
 
           {/* Thanh công cụ tìm kiếm, lọc và các nút xóa */}
