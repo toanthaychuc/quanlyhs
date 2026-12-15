@@ -1,10 +1,11 @@
 import React, { useState, useEffect, useRef } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
 import { BookOpen, MessageSquare, X, Trash2, CheckSquare, FileText, Target } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { useRole } from '../context/RoleContext';
 import { getClasses, subscribeToClasses } from '../services/classService';
 import { getNotices, subscribeToNotices } from '../services/noticeService';
-import { getExams, getStudentHistory, subscribeToExams } from '../services/examService';
+import { getExams, getStudentHistory, subscribeToExams, getAllExamRooms, subscribeToExamRooms } from '../services/examService';
 import { getAssignments, subscribeToAssignments } from '../services/assignmentService';
 import { getDocuments, subscribeToDocuments } from '../services/documentService';
 import './NotificationBell.css';
@@ -283,6 +284,27 @@ const NotificationBell = () => {
             }
           });
 
+          // B2. PHÒNG THI TRỰC TUYẾN ĐANG MỞ (LIVE ROOMS)
+          try {
+            const activeRooms = await getAllExamRooms();
+            (activeRooms || []).forEach((rm) => {
+              if (!rm || rm.status !== 'active') return;
+              if (rm.students_attempted && currentStudentId && rm.students_attempted[currentStudentId]) return;
+              const rmTime = rm.created_at ? new Date(rm.created_at).getTime() : Date.now();
+              if (nowMs - rmTime <= SEVEN_DAYS) {
+                notifs.push({
+                  id: `live_room_${rm.id}`,
+                  type: 'exam',
+                  title: `🟢 Phòng thi đang mở: ${rm.exam_title}`,
+                  desc: `Thời gian làm bài: ${rm.duration || 45} phút • Bấm để vào thi ngay!`,
+                  deadlineText: null,
+                  createdAt: rmTime,
+                  link: `/exams?room=${rm.id}`,
+                });
+              }
+            });
+          } catch {}
+
           // C. TÀI LIỆU (DOCUMENTS)
           documents.forEach(doc => {
             const cat = doc.category || '';
@@ -357,6 +379,7 @@ const NotificationBell = () => {
     const interval = setInterval(fetchNotifications, 20000);
     const unsubDocs = subscribeToDocuments(() => fetchNotifications());
     const unsubExams = subscribeToExams(() => fetchNotifications());
+    const unsubExamRooms = subscribeToExamRooms(() => fetchNotifications());
     const unsubNotices = subscribeToNotices(() => fetchNotifications());
     const unsubAssignments = subscribeToAssignments(() => fetchNotifications());
     const unsubClasses = subscribeToClasses(() => fetchNotifications());
@@ -366,6 +389,7 @@ const NotificationBell = () => {
     };
     window.addEventListener('documents_updated', handleSyncEvent);
     window.addEventListener('exams_updated', handleSyncEvent);
+    window.addEventListener('exam_rooms_updated', handleSyncEvent);
     window.addEventListener('notices_updated', handleSyncEvent);
     window.addEventListener('assignments_updated', handleSyncEvent);
     window.addEventListener('classes_updated', handleSyncEvent);
@@ -375,11 +399,13 @@ const NotificationBell = () => {
       clearInterval(interval);
       unsubDocs();
       unsubExams();
+      unsubExamRooms();
       unsubNotices();
       unsubAssignments();
       unsubClasses();
       window.removeEventListener('documents_updated', handleSyncEvent);
       window.removeEventListener('exams_updated', handleSyncEvent);
+      window.removeEventListener('exam_rooms_updated', handleSyncEvent);
       window.removeEventListener('notices_updated', handleSyncEvent);
       window.removeEventListener('assignments_updated', handleSyncEvent);
       window.removeEventListener('classes_updated', handleSyncEvent);
@@ -431,10 +457,24 @@ const NotificationBell = () => {
         )}
       </button>
 
-      {isOpen && (
-        <>
-          <div className="notification-backdrop" onClick={() => setIsOpen(false)} />
-          <div className="notification-dropdown">
+      <AnimatePresence>
+        {isOpen && (
+          <>
+            <motion.div
+              className="notification-backdrop"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.16 }}
+              onClick={() => setIsOpen(false)}
+            />
+            <motion.div
+              className="notification-dropdown"
+              initial={{ opacity: 0, y: -8, scale: 0.97 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: -8, scale: 0.97 }}
+              transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
+            >
           <div className="notification-header">
             <h3>Thông báo</h3>
             <button onClick={() => setUnreadCount(0)}>Đánh dấu đã đọc</button>
@@ -490,9 +530,10 @@ const NotificationBell = () => {
               </button>
             </div>
           )}
-          </div>
-        </>
-      )}
+            </motion.div>
+          </>
+        )}
+      </AnimatePresence>
     </div>
   );
 };

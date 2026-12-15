@@ -34,7 +34,7 @@ export default function AnimatedIcon({
       onMouseEnter={() => setIsHoveredInternal(true)}
       onMouseLeave={() => setIsHoveredInternal(false)}
       className={`inline-flex items-center justify-center ${className}`}
-      style={{ width: size, height: size, ...style }}
+      style={{ width: size, height: size, zoom: 'var(--ui-scale, 1)', ...style }}
     >
       <MorphIcon
         icon={currentIcon}

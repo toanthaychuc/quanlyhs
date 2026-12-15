@@ -24,6 +24,7 @@ import {
 } from 'lucide-react';
 import { useRole } from '../context/RoleContext';
 import StudentName from '../components/StudentName';
+import AnimatedPopup from '../components/AnimatedPopup';
 import { exportStudentsToExcel, downloadTemplateExcel, parseStudentExcelFile } from '../utils/excelUtils';
 import { getClasses, saveAllClasses, deleteClass, subscribeToClasses } from '../services/classService';
 import { getSetting, saveSetting } from '../services/settingService';
@@ -188,7 +189,12 @@ const Classes = () => {
   }, []);
 
   // Lưu cache localStorage an toàn & CHỈ đồng bộ ngược lên Supabase khi GIÁO VIÊN thực sự thay đổi dữ liệu
+  const skipInitialClassesCacheRef = useRef(true);
   useEffect(() => {
+    if (skipInitialClassesCacheRef.current) {
+      skipInitialClassesCacheRef.current = false;
+      return;
+    }
     try {
       localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(classes || []));
     } catch {}
@@ -844,12 +850,13 @@ const Classes = () => {
               style={{ padding: '0.55rem 1.15rem', borderRadius: 'var(--radius-md)', fontWeight: 600 }}
               onClick={handleOpenAddClass}
             >
-              <Plus size={16} /> Thêm Lớp Học Mới
+              <Plus size={16} /> Thêm Lớp Học
             </button>
           </div>
         )}
       </div>
 
+      <div className="classes-scroll-body">
       {/* Grid Danh Sách Lớp Học */}
       {filteredClasses.length === 0 ? (
         <div key={`empty-${selectedSchool}`} className="empty-classes-card tab-panel-smooth" style={{
@@ -874,7 +881,7 @@ const Classes = () => {
               style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', margin: '0 auto' }}
               onClick={handleOpenAddClass}
             >
-              <Plus size={16} /> Thêm Lớp Học Mới
+              <Plus size={16} /> Thêm Lớp Học
             </button>
           )}
         </div>
@@ -1231,8 +1238,8 @@ const Classes = () => {
             </div>
           </div>
 
-          {/* Bảng danh sách học sinh */}
-          <div className="table-responsive">
+          {/* Bảng danh sách học sinh (Desktop) */}
+          <div className="table-responsive desktop-students-table">
             {sortedAndFilteredStudents.length > 0 ? (
               <table className="students-table">
                 <thead>
@@ -1449,13 +1456,143 @@ const Classes = () => {
               </div>
             )}
           </div>
+
+          {/* Danh sách học sinh dạng thẻ di động (Mobile Contact Cards) */}
+          <div className="mobile-student-cards">
+            {sortedAndFilteredStudents.length > 0 ? (
+              sortedAndFilteredStudents.map((student, idx) => {
+                const isChecked = selectedStudentIds.includes(student.id);
+                const isMe = isStudent && student.id === currentStudentId;
+                const canSeeScore = isTeacher || isMe;
+                const studentApp = appearancesMap[student.id] || (isMe ? getProfileAppearance({ isTeacher: false, studentId: student.id }) : null);
+                const displayCode = student.id.startsWith(`${currentClass?.id}_`) ? student.id.replace(`${currentClass?.id}_`, '') : student.id;
+                const attendanceRecords = currentClass?.attendance || {};
+                const totalSessions = Object.keys(attendanceRecords).length;
+                let presentCount = 0;
+                if (totalSessions > 0) {
+                  Object.values(attendanceRecords).forEach(session => {
+                    if (session[student.id] === 'present' || session[student.id] === 'excused') presentCount++;
+                  });
+                }
+                const attPercent = totalSessions > 0 ? Math.round((presentCount / totalSessions) * 100) : null;
+
+                return (
+                  <div
+                    key={`m-${student.id || idx}`}
+                    className={`mobile-student-card ${isMe ? 'is-me' : ''} ${isChecked ? 'is-selected' : ''}`}
+                  >
+                    <div className="m-student-card-main">
+                      {isTeacher && (
+                        <input
+                          type="checkbox"
+                          checked={isChecked}
+                          onChange={() => handleToggleSelectStudent(student.id)}
+                          className="m-student-checkbox"
+                          aria-label={`Chọn ${student.name}`}
+                        />
+                      )}
+
+                      {studentApp?.avatar ? (
+                        <div
+                          className="student-avatar m-student-avatar"
+                          style={{
+                            overflow: 'hidden',
+                            background: 'white',
+                            flexShrink: 0,
+                            ...getFrameStyle(studentApp.frame),
+                          }}
+                        >
+                          <img
+                            src={studentApp.avatar}
+                            alt={student.name}
+                            style={{ width: '100%', height: '100%', objectFit: 'cover', borderRadius: '50%' }}
+                          />
+                        </div>
+                      ) : (
+                        <div className="student-avatar m-student-avatar" style={isMe ? { background: '#2563eb', color: '#fff' } : {}}>
+                          {student.name ? student.name.charAt(student.name.lastIndexOf(' ') + 1) || student.name.charAt(0) : 'H'}
+                        </div>
+                      )}
+
+                      <div className="m-student-info">
+                        <div className="m-student-name-row">
+                          <span className="m-student-idx">#{idx + 1}</span>
+                          <StudentName
+                            studentId={student.id}
+                            name={student.name}
+                            style={{ fontWeight: 700, fontSize: '0.92rem', color: isMe ? '#1e40af' : 'var(--text-primary)' }}
+                          />
+                          {isMe && <span className="m-me-tag">Bạn</span>}
+                        </div>
+                        <div className="m-student-meta">
+                          <span>{canSeeScore ? displayCode : '🔒 Ẩn mã'}</span>
+                          <span>•</span>
+                          <span>{student.gender || 'Nam'}</span>
+                          {canSeeScore && student.scores?.avg && (
+                            <>
+                              <span>•</span>
+                              <span className={`m-score-chip ${Number(student.scores.avg) >= 8 ? 'high' : Number(student.scores.avg) >= 6.5 ? 'medium' : 'low'}`}>
+                                ĐTB {student.scores.avg}
+                              </span>
+                            </>
+                          )}
+                          {attPercent !== null && (
+                            <>
+                              <span>•</span>
+                              <span style={{ fontWeight: 700, color: attPercent < 80 ? '#ef4444' : attPercent < 90 ? '#f59e0b' : '#10b981' }}>
+                                CC {attPercent}%
+                              </span>
+                            </>
+                          )}
+                        </div>
+                        {student.note && (
+                          <div className="m-student-note">{student.note}</div>
+                        )}
+                      </div>
+
+                      {isTeacher && (
+                        <div className="m-student-actions">
+                          <button
+                            type="button"
+                            className="btn-icon edit"
+                            onClick={() => handleOpenStudentModal(student)}
+                            title="Sửa"
+                          >
+                            <Edit2 size={14} />
+                          </button>
+                          <button
+                            type="button"
+                            className="btn-icon delete"
+                            onClick={() => handleDeleteStudent(student)}
+                            title="Xóa"
+                            style={{ color: '#ef4444' }}
+                          >
+                            <Trash2 size={14} />
+                          </button>
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                );
+              })
+            ) : (
+              <div className="empty-state" style={{ padding: '2rem 1rem' }}>
+                <Users size={30} style={{ opacity: 0.45, marginBottom: '0.5rem' }} />
+                <p style={{ margin: 0, fontSize: '0.88rem', color: 'var(--text-secondary)' }}>
+                  {searchTerm ? 'Không tìm thấy học sinh phù hợp.' : 'Lớp học hiện tại đang trống.'}
+                </p>
+              </div>
+            )}
+          </div>
         </div>
       )}
+      </div>
 
       {/* Modal: Thêm / Sửa Học Sinh */}
-      {showAddModal && (
-        <div className="modal-overlay" onClick={() => setShowAddModal(false)}>
-          <div className="modal-content" onClick={(e) => e.stopPropagation()}>
+      <AnimatedPopup
+        isOpen={showAddModal}
+        onClose={() => setShowAddModal(false)}
+      >
             <div className="modal-header">
               <h3>{editingStudent ? 'Chỉnh Sửa Thông Tin Học Sinh' : `Thêm Học Sinh Vào ${currentClass?.name}`}</h3>
               <button className="btn-icon" onClick={() => setShowAddModal(false)}>
@@ -1605,14 +1742,13 @@ const Classes = () => {
                 </button>
               </div>
             </form>
-          </div>
-        </div>
-      )}
+      </AnimatedPopup>
 
       {/* Modal: Nhập từ Excel / CSV */}
-      {showImportModal && (
-        <div className="modal-overlay" onClick={() => setShowImportModal(false)}>
-          <div className="modal-content" onClick={(e) => e.stopPropagation()}>
+      <AnimatedPopup
+        isOpen={showImportModal}
+        onClose={() => setShowImportModal(false)}
+      >
             <div className="modal-header">
               <h3>Nhập Danh Sách Học Sinh Từ Excel</h3>
               <button className="btn-icon" onClick={() => setShowImportModal(false)}>
@@ -1775,13 +1911,15 @@ const Classes = () => {
                 <span>Xác nhận nhập ({importPreview.length} HS)</span>
               </button>
             </div>
-          </div>
-        </div>
-      )}
+      </AnimatedPopup>
+
       {/* Modal: Cấu Hình Cột Điểm */}
-      {showScoreConfigModal && (
-        <div className="modal-overlay" onClick={() => setShowScoreConfigModal(false)} style={{ zIndex: 1100 }}>
-          <div className="modal-content" onClick={(e) => e.stopPropagation()} style={{ maxWidth: '500px' }}>
+      <AnimatedPopup
+        isOpen={showScoreConfigModal}
+        onClose={() => setShowScoreConfigModal(false)}
+        overlayStyle={{ zIndex: 1100 }}
+        containerStyle={{ maxWidth: '500px' }}
+      >
             <div className="modal-header">
               <h3>Cấu Hình Cột Điểm</h3>
               <button className="btn-icon" onClick={() => setShowScoreConfigModal(false)}>
@@ -1869,14 +2007,15 @@ const Classes = () => {
                 Lưu Cấu Hình
               </button>
             </div>
-          </div>
-        </div>
-      )}
+      </AnimatedPopup>
 
       {/* Modal: Điểm Danh */}
-      {showAttendanceModal && isTeacher && (
-        <div className="modal-overlay" onClick={() => setShowAttendanceModal(false)} style={{ zIndex: 1100 }}>
-          <div className="modal-content" onClick={(e) => e.stopPropagation()} style={{ maxWidth: '600px', width: '95%' }}>
+      <AnimatedPopup
+        isOpen={Boolean(showAttendanceModal && isTeacher)}
+        onClose={() => setShowAttendanceModal(false)}
+        overlayStyle={{ zIndex: 1100 }}
+        containerStyle={{ maxWidth: '600px', width: '95%' }}
+      >
             <div className="modal-header">
               <h3>Điểm Danh Lớp {currentClass?.name}</h3>
               <button className="btn-icon" onClick={() => setShowAttendanceModal(false)}>
@@ -1983,14 +2122,14 @@ const Classes = () => {
                 Lưu Điểm Danh
               </button>
             </div>
-          </div>
-        </div>
-      )}
+      </AnimatedPopup>
 
       {/* Modal Thêm / Chỉnh Sửa Lớp Học */}
-      {showAddClassModal && (
-        <div className="modal-overlay" onClick={() => setShowAddClassModal(false)}>
-          <div className="modal-content" style={{ maxWidth: '520px' }} onClick={(e) => e.stopPropagation()}>
+      <AnimatedPopup
+        isOpen={showAddClassModal}
+        onClose={() => setShowAddClassModal(false)}
+        containerStyle={{ maxWidth: '520px' }}
+      >
             <div className="modal-header">
               <div className="flex items-center gap-2">
                 <School size={22} color="var(--primary-color)" />
@@ -2080,9 +2219,7 @@ const Classes = () => {
                 </button>
               </div>
             </form>
-          </div>
-        </div>
-      )}
+      </AnimatedPopup>
 
     </div>
   );

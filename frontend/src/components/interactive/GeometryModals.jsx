@@ -476,6 +476,7 @@ export const PerpendicularModal = ({
   isOpen,
   point,
   targetLine,
+  targetPlane = null,
   defaultLabel,
   existingLabels,
   isProjection = false,
@@ -492,9 +493,10 @@ export const PerpendicularModal = ({
     }
   }, [isOpen, defaultLabel]);
 
-  if (!isOpen || !point || !targetLine) return null;
+  const isPlaneTarget = Array.isArray(targetPlane) && targetPlane.length === 3;
+  if (!isOpen || !point || (!targetLine && !isPlaneTarget)) return null;
 
-  const targetStr = `${targetLine[0]}${targetLine[1]}`;
+  const targetStr = isPlaneTarget ? `(${targetPlane.join('')})` : `${targetLine[0]}${targetLine[1]}`;
 
   const handleSubmit = (e) => {
     e?.preventDefault();
@@ -507,6 +509,7 @@ export const PerpendicularModal = ({
     onSubmit({
       point,
       targetLine,
+      targetPlane: isPlaneTarget ? targetPlane : null,
       footLabel: cleanLabel
     });
   };
@@ -520,6 +523,10 @@ export const PerpendicularModal = ({
             {isProjection ? (
               <>
                 Hình chiếu vuông góc của <strong>{point}</strong> lên <strong>{targetStr}</strong>
+              </>
+            ) : isPlaneTarget ? (
+              <>
+                Hạ đoạn vuông góc từ <strong>{point}</strong> xuống mặt phẳng <strong>{targetStr}</strong>
               </>
             ) : (
               <>
@@ -551,7 +558,7 @@ export const PerpendicularModal = ({
               Hủy
             </button>
             <button type="submit" className="geom-modal-btn confirm">
-              {isProjection ? 'Tạo hình chiếu (Enter)' : 'Hạ đường vuông góc (Enter)'}
+              {isProjection ? 'Tạo hình chiếu (Enter)' : isPlaneTarget ? 'Hạ đoạn vuông góc (Enter)' : 'Hạ đường vuông góc (Enter)'}
             </button>
           </div>
         </form>
@@ -790,6 +797,86 @@ export const TextNoteModal = ({
   );
 };
 
+export const PointNameModal = ({
+  isOpen,
+  title = 'Đặt tên điểm mới',
+  subtitle = '',
+  defaultLabel = 'M',
+  existingLabels = [],
+  onSubmit,
+  onClose,
+}) => {
+  const [label, setLabel] = useState(defaultLabel || 'M');
+  const inputRef = useRef(null);
+
+  useEffect(() => {
+    if (isOpen) {
+      setLabel(defaultLabel || 'M');
+      setTimeout(() => {
+        inputRef.current?.focus();
+        inputRef.current?.select();
+      }, 50);
+    }
+  }, [isOpen, defaultLabel]);
+
+  if (!isOpen) return null;
+
+  const handleSubmit = (e) => {
+    e?.preventDefault();
+    const cleaned = (label || '').trim().toUpperCase();
+    if (!cleaned) return;
+    if (existingLabels?.includes(cleaned)) {
+      alert(`Điểm ${cleaned} đã tồn tại! Vui lòng chọn tên khác.`);
+      return;
+    }
+    onSubmit(cleaned);
+  };
+
+  return renderPortal(
+    <div className="geom-modal-backdrop" onClick={onClose}>
+      <div className="geom-modal-box" onClick={(e) => e.stopPropagation()} style={{ maxWidth: '400px' }}>
+        <div className="geom-modal-header">
+          <div className="geom-modal-title">
+            <span className="geom-modal-icon">📍</span>
+            {title}
+          </div>
+          <button className="geom-modal-close" onClick={onClose} type="button">×</button>
+        </div>
+
+        <form onSubmit={handleSubmit} className="geom-modal-body">
+          {subtitle && (
+            <div style={{ fontSize: '13px', color: '#475569', marginBottom: '10px' }}>
+              {subtitle}
+            </div>
+          )}
+          <div className="geom-modal-row">
+            <label>Tên điểm mới:</label>
+            <input
+              ref={inputRef}
+              type="text"
+              className="geom-modal-input"
+              value={label}
+              onChange={(e) => setLabel(e.target.value.toUpperCase())}
+              maxLength={3}
+              placeholder={defaultLabel || 'M'}
+              required
+            />
+          </div>
+
+          <div className="geom-modal-footer">
+            <button type="button" className="geom-modal-btn cancel" onClick={onClose}>
+              Hủy
+            </button>
+            <button type="submit" className="geom-modal-btn confirm">
+              Xác nhận (Enter)
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  );
+};
+
 /**
  * TransformParamModal:
  * Popup dialog for entering numeric parameter (angle degrees for rotate/fixed-angle,
@@ -801,25 +888,39 @@ export const TransformParamModal = ({
   promptLabel,
   defaultValue = '60',
   presets = [],
+  showPointLabelInput = false,
+  defaultPointLabel = '',
+  existingLabels = [],
   onSubmit,
   onClose,
 }) => {
   const [val, setVal] = useState(defaultValue);
+  const [ptLabel, setPtLabel] = useState(defaultPointLabel);
   const inputRef = useRef(null);
 
   useEffect(() => {
     if (isOpen) {
       setVal(String(defaultValue));
+      setPtLabel(defaultPointLabel || '');
       setTimeout(() => inputRef.current?.focus(), 50);
     }
-  }, [isOpen, defaultValue]);
+  }, [isOpen, defaultValue, defaultPointLabel]);
 
   if (!isOpen) return null;
 
   const handleSubmit = (e) => {
     e?.preventDefault();
     if (!String(val).trim()) return;
-    onSubmit(String(val).trim());
+    let cleanPointLabel = null;
+    if (showPointLabelInput) {
+      cleanPointLabel = (ptLabel || '').trim().toUpperCase();
+      if (!cleanPointLabel) return;
+      if (existingLabels?.includes(cleanPointLabel)) {
+        alert(`Điểm ${cleanPointLabel} đã tồn tại! Vui lòng chọn tên khác.`);
+        return;
+      }
+    }
+    onSubmit(String(val).trim(), cleanPointLabel);
   };
 
   return renderPortal(
@@ -860,6 +961,21 @@ export const TransformParamModal = ({
               </div>
             )}
           </div>
+
+          {showPointLabelInput && (
+            <div className="geom-modal-row" style={{ marginTop: '10px' }}>
+              <label>Tên điểm mới:</label>
+              <input
+                type="text"
+                className="geom-modal-input"
+                value={ptLabel}
+                onChange={(e) => setPtLabel(e.target.value.toUpperCase())}
+                maxLength={3}
+                placeholder={defaultPointLabel || "A'"}
+                required
+              />
+            </div>
+          )}
 
           <div className="geom-modal-footer">
             <button type="button" className="geom-modal-btn cancel" onClick={onClose}>

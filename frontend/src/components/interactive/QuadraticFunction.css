@@ -30,7 +30,7 @@
   padding: 12px 8px;
   border-radius: 8px;
   border: 1px solid var(--border-color);
-  box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
   margin-bottom: 20px;
 }
 
@@ -43,7 +43,8 @@
   font-family: inherit;
   margin: 0 4px;
   font-size: 14px;
-  -moz-appearance: textfield; /* Firefox */
+  -moz-appearance: textfield;
+  /* Firefox */
 }
 
 .coeff-input::-webkit-outer-spin-button,
@@ -55,7 +56,7 @@
 .coeff-input:focus {
   outline: none;
   border-color: #3b82f6;
-  box-shadow: 0 0 0 2px rgba(59,130,246,0.1);
+  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.1);
 }
 
 .coeff-sliders {
@@ -66,7 +67,7 @@
   padding: 15px;
   border-radius: 8px;
   border: 1px solid var(--border-color);
-  box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
   margin-bottom: 20px;
 }
 
@@ -115,19 +116,21 @@
 
 .quad-info {
   background: white;
-  padding: 15px;
+  padding: 12px 14px;
   border-radius: 8px;
   border: 1px solid var(--border-color);
-  box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 10px;
 }
 
 .info-item {
   display: flex;
-  flex-direction: column;
-  gap: 4px;
+  flex-direction: row;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 10px;
 }
 
 .info-item strong {
@@ -135,6 +138,8 @@
   font-size: 13px;
   text-transform: uppercase;
   letter-spacing: 0.5px;
+  flex-shrink: 0;
+  white-space: nowrap;
 }
 
 .quad-main {
@@ -158,8 +163,10 @@
 
 .quad-tables {
   display: flex;
-  gap: 20px;
-  height: 180px;
+  flex-direction: column;
+  gap: 15px;
+  height: auto;
+  margin-top: 20px;
   flex-shrink: 0;
 }
 
@@ -171,7 +178,7 @@
   padding: 12px;
   display: flex;
   flex-direction: column;
-  box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
 }
 
 .quad-table-box h4 {
@@ -190,7 +197,8 @@
   border: 1px solid #cbd5e1;
 }
 
-.math-table th, .math-table td {
+.math-table th,
+.math-table td {
   padding: 6px 4px;
   text-align: center;
 }
@@ -219,13 +227,13 @@
     display: flex;
     gap: 16px;
   }
-  
+
   .quad-main {
     display: flex !important;
     flex-direction: column !important;
     gap: 16px;
   }
-  
+
   .quad-sidebar {
     width: 100% !important;
     padding: 0 !important;
@@ -239,12 +247,13 @@
     background: #fff;
     border-radius: 8px;
     border: 1px solid var(--border-color);
-    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
   }
-  
+
   .quad-tables {
     flex-direction: column;
     height: auto;
-    margin-bottom: 24px;
+    margin-top: 15px;
+    margin-bottom: 0;
   }
 }

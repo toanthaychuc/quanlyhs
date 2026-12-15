@@ -1,23 +1,20 @@
 import React, { useState, useEffect } from 'react';
+import { motion, LayoutGroup } from 'framer-motion';
 import { 
   X, 
-  Key, 
-  Cpu, 
   FileCode, 
   Save, 
   RotateCcw, 
   CheckCircle, 
   Settings, 
-  Sparkles, 
   AlertCircle,
-  Eye,
-  EyeOff,
   Minus,
   Plus,
   ShieldCheck,
   Lock
 } from 'lucide-react';
 import { useRole } from '../context/RoleContext';
+import AnimatedPopup from './AnimatedPopup';
 import { pushAllLocalDataToCloud, pullAllDataFromCloud } from '../services/syncService';
 import { getSetting, saveSetting } from '../services/settingService';
 import { getExams } from '../services/examService';
@@ -63,15 +60,11 @@ export const DEFAULT_LATEX_PREAMBLE = `\\usepackage{amsmath,amssymb,mathrsfs}
 const SettingsModal = ({ isOpen, onClose }) => {
   const { isTeacher } = useRole();
 
-  const [activeTab, setActiveTab] = useState('general'); // 'general' | 'cloud' | 'latex' | 'ai'
+  const [activeTab, setActiveTab] = useState('general'); // 'general' | 'cloud' | 'latex'
   const [fontScale, setFontScale] = useState(100);
-  const [apiKey, setApiKey] = useState('');
-  const [showApiKey, setShowApiKey] = useState(false);
-  const [aiModel, setAiModel] = useState('gemini-1.5-flash');
   const [latexPreamble, setLatexPreamble] = useState(DEFAULT_LATEX_PREAMBLE);
   const [guestAllowed, setGuestAllowed] = useState(['/exams', '/documents', '/forum']);
   const [saveSuccess, setSaveSuccess] = useState(false);
-  const [customModel, setCustomModel] = useState('');
 
   // Cloud Sync state
   const [isSyncing, setIsSyncing] = useState(false);
@@ -84,12 +77,8 @@ const SettingsModal = ({ isOpen, onClose }) => {
   useEffect(() => {
     if (isOpen) {
       if (isTeacher) {
-        const savedKey = localStorage.getItem('app_teacher_ai_apikey') || '';
-        const savedModel = localStorage.getItem('app_teacher_ai_model') || 'gemini-1.5-flash';
         const savedPreamble = localStorage.getItem('app_teacher_latex_preamble');
         const savedGuest = localStorage.getItem('app_teacher_guest_allowed_paths');
-        setApiKey(savedKey);
-        setAiModel(savedModel);
         setLatexPreamble(savedPreamble !== null ? savedPreamble : DEFAULT_LATEX_PREAMBLE);
 
         if (savedGuest) {
@@ -120,7 +109,7 @@ const SettingsModal = ({ isOpen, onClose }) => {
           }
         }).catch(() => {});
       }
-      const savedScale = Number(localStorage.getItem('app_font_scale')) || 100;
+      const savedScale = Math.min(130, Math.max(70, Number(localStorage.getItem('app_font_scale')) || 100));
       setFontScale(savedScale);
       setSaveSuccess(false);
       if (!isTeacher) {
@@ -135,28 +124,30 @@ const SettingsModal = ({ isOpen, onClose }) => {
     }
   }, [isOpen, isTeacher, activeTab]);
 
-  if (!isOpen) return null;
+  const applyScaleVars = (scaleVal) => {
+    const valid = Math.min(130, Math.max(70, Number(scaleVal) || 100));
+    document.documentElement.style.setProperty('--app-font-scale', `${valid}%`);
+    document.documentElement.style.setProperty('--app-font-scale-mobile', `${(valid * 0.85).toFixed(1)}%`);
+    document.documentElement.style.setProperty('--ui-scale', (valid / 100).toFixed(3));
+    document.documentElement.style.setProperty('--ui-scale-mobile', ((valid * 0.85) / 100).toFixed(3));
+    return valid;
+  };
 
   const handleUpdateFontScale = (scale) => {
-    const validScale = Math.min(130, Math.max(75, scale));
+    const validScale = applyScaleVars(scale);
     setFontScale(validScale);
-    document.documentElement.style.setProperty('--app-font-scale', `${validScale}%`);
-    document.documentElement.style.setProperty('--app-font-scale-mobile', `${(validScale * 0.8).toFixed(1)}%`);
   };
 
   const handleClose = () => {
     // Hoàn tác về tỉ lệ font đã lưu nếu người dùng bấm đóng mà chưa bấm Lưu
     const savedScale = Number(localStorage.getItem('app_font_scale')) || 100;
-    document.documentElement.style.setProperty('--app-font-scale', `${savedScale}%`);
-    document.documentElement.style.setProperty('--app-font-scale-mobile', `${(savedScale * 0.8).toFixed(1)}%`);
+    applyScaleVars(savedScale);
     onClose();
   };
 
   const handleSave = () => {
     localStorage.setItem('app_font_scale', fontScale.toString());
     if (isTeacher) {
-      localStorage.setItem('app_teacher_ai_apikey', apiKey.trim());
-      localStorage.setItem('app_teacher_ai_model', aiModel === 'custom' ? customModel.trim() : aiModel);
       localStorage.setItem('app_teacher_latex_preamble', latexPreamble);
       localStorage.setItem('app_teacher_guest_allowed_paths', JSON.stringify(guestAllowed));
       
@@ -322,14 +313,23 @@ const SettingsModal = ({ isOpen, onClose }) => {
   };
 
   return (
-    <div className="modal-overlay" style={{ zIndex: 9999 }} onClick={handleClose}>
-      <div 
-        className="modal-content" 
-        style={{ maxWidth: '680px', width: '92%', maxHeight: '90vh', display: 'flex', flexDirection: 'column' }} 
-        onClick={(e) => e.stopPropagation()}
-      >
+    <AnimatedPopup
+      isOpen={isOpen}
+      onClose={handleClose}
+      overlayStyle={{ zIndex: 9999 }}
+      containerClassName="modal-content settings-sheet-modal"
+      containerStyle={{
+        maxWidth: '680px',
+        width: 'min(680px, 94vw)',
+        height: isTeacher ? 'min(790px, 90vh)' : 'auto',
+        maxHeight: '90vh',
+        display: 'flex',
+        flexDirection: 'column',
+        overflow: 'hidden',
+      }}
+    >
         {/* Header */}
-        <div className="modal-header" style={{ borderBottom: '1px solid var(--border-color)', paddingBottom: '1rem' }}>
+        <div className="modal-header" style={{ borderBottom: '1px solid var(--border-color)', paddingBottom: '1rem', flexShrink: 0 }}>
           <div className="flex items-center" style={{ gap: '0.85rem' }}>
             <div 
               style={{ 
@@ -360,98 +360,61 @@ const SettingsModal = ({ isOpen, onClose }) => {
 
         {/* Tab Navigation (Chỉ hiển thị khi là Giáo viên có nhiều tab) */}
         {isTeacher && (
-          <div style={{ display: 'flex', gap: '0.5rem', padding: '0.85rem 1.5rem 0', background: 'var(--bg-color)', borderBottom: '1px solid var(--border-color)', overflowX: 'auto' }}>
-            <button
-              type="button"
-              onClick={() => setActiveTab('general')}
-              style={{
-                display: 'flex',
-                alignItems: 'center',
-                gap: '0.45rem',
-                padding: '0.55rem 1rem',
-                border: 'none',
-                background: 'transparent',
-                borderBottom: activeTab === 'general' ? '2.5px solid var(--primary-color)' : '2.5px solid transparent',
-                color: activeTab === 'general' ? 'var(--primary-color)' : 'var(--text-secondary)',
-                fontWeight: activeTab === 'general' ? 700 : 500,
-                fontSize: '0.88rem',
-                cursor: 'pointer',
-                whiteSpace: 'nowrap'
-              }}
-            >
-              <Settings size={16} />
-              <span>Cài đặt</span>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => setActiveTab('cloud')}
-              style={{
-                display: 'flex',
-                alignItems: 'center',
-                gap: '0.45rem',
-                padding: '0.55rem 1rem',
-                border: 'none',
-                background: 'transparent',
-                borderBottom: activeTab === 'cloud' ? '2.5px solid var(--primary-color)' : '2.5px solid transparent',
-                color: activeTab === 'cloud' ? 'var(--primary-color)' : 'var(--text-secondary)',
-                fontWeight: activeTab === 'cloud' ? 700 : 500,
-                fontSize: '0.88rem',
-                cursor: 'pointer',
-                whiteSpace: 'nowrap'
-              }}
-            >
-              <span>☁️ Đồng bộ</span>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => setActiveTab('latex')}
-              style={{
-                display: 'flex',
-                alignItems: 'center',
-                gap: '0.45rem',
-                padding: '0.55rem 1rem',
-                border: 'none',
-                background: 'transparent',
-                borderBottom: activeTab === 'latex' ? '2.5px solid var(--primary-color)' : '2.5px solid transparent',
-                color: activeTab === 'latex' ? 'var(--primary-color)' : 'var(--text-secondary)',
-                fontWeight: activeTab === 'latex' ? 700 : 500,
-                fontSize: '0.88rem',
-                cursor: 'pointer',
-                whiteSpace: 'nowrap'
-              }}
-            >
-              <FileCode size={16} />
-              <span>Preamer</span>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => setActiveTab('ai')}
-              style={{
-                display: 'flex',
-                alignItems: 'center',
-                gap: '0.45rem',
-                padding: '0.55rem 1rem',
-                border: 'none',
-                background: 'transparent',
-                borderBottom: activeTab === 'ai' ? '2.5px solid var(--primary-color)' : '2.5px solid transparent',
-                color: activeTab === 'ai' ? 'var(--primary-color)' : 'var(--text-secondary)',
-                fontWeight: activeTab === 'ai' ? 700 : 500,
-                fontSize: '0.88rem',
-                cursor: 'pointer',
-                whiteSpace: 'nowrap'
-              }}
-            >
-              <Sparkles size={16} />
-              <span>AI</span>
-            </button>
-          </div>
+          <LayoutGroup id="settings-modal-tabs">
+            <div style={{ display: 'flex', gap: '0.5rem', padding: '0.85rem 1.5rem 0', background: 'var(--bg-color)', borderBottom: '1px solid var(--border-color)', overflowX: 'auto', flexShrink: 0 }}>
+              {[
+                { id: 'general', label: 'Cài đặt', icon: <Settings size={16} /> },
+                { id: 'cloud', label: '☁️ Đồng bộ', icon: null },
+                { id: 'latex', label: 'Preamer', icon: <FileCode size={16} /> },
+              ].map((tab) => {
+                const isTabActive = activeTab === tab.id;
+                return (
+                  <button
+                    key={tab.id}
+                    type="button"
+                    onClick={() => setActiveTab(tab.id)}
+                    style={{
+                      position: 'relative',
+                      display: 'flex',
+                      alignItems: 'center',
+                      gap: '0.45rem',
+                      padding: '0.55rem 1rem',
+                      border: 'none',
+                      background: 'transparent',
+                      color: isTabActive ? 'var(--primary-color)' : 'var(--text-secondary)',
+                      fontWeight: isTabActive ? 700 : 500,
+                      fontSize: '0.88rem',
+                      cursor: 'pointer',
+                      whiteSpace: 'nowrap',
+                      transition: 'color 0.18s ease',
+                    }}
+                  >
+                    {tab.icon}
+                    <span>{tab.label}</span>
+                    {isTabActive && (
+                      <motion.span
+                        layoutId="settings-tab-indicator"
+                        style={{
+                          position: 'absolute',
+                          left: 0,
+                          right: 0,
+                          bottom: 0,
+                          height: '2.5px',
+                          borderRadius: '2px 2px 0 0',
+                          backgroundColor: 'var(--primary-color)',
+                        }}
+                        transition={{ type: 'spring', stiffness: 460, damping: 34, mass: 0.78 }}
+                      />
+                    )}
+                  </button>
+                );
+              })}
+            </div>
+          </LayoutGroup>
         )}
 
         {/* Modal Body */}
-        <div key={activeTab} className="modal-body subtab-panel-smooth" style={{ flex: 1, overflowY: 'auto', padding: '1.25rem 1.5rem' }}>
+        <div key={activeTab} className="modal-body subtab-panel-smooth" style={{ flex: 1, minHeight: 0, maxHeight: 'none', overflowY: 'auto', padding: '1.25rem 1.5rem' }}>
           {activeTab === 'general' && (
             <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
 
@@ -496,10 +459,10 @@ const SettingsModal = ({ isOpen, onClose }) => {
                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
                   <button
                     type="button"
-                    onClick={() => handleUpdateFontScale(Math.max(75, fontScale - 5))}
+                    onClick={() => handleUpdateFontScale(Math.max(70, fontScale - 5))}
                     className="btn btn-secondary"
                     style={{ width: '36px', height: '36px', padding: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', borderRadius: '8px' }}
-                    disabled={fontScale <= 75}
+                    disabled={fontScale <= 70}
                     title="Giảm 5%"
                   >
                     <Minus size={16} />
@@ -508,7 +471,7 @@ const SettingsModal = ({ isOpen, onClose }) => {
                   <div style={{ flex: 1, position: 'relative', display: 'flex', flexDirection: 'column', gap: '0.25rem' }}>
                     <input
                       type="range"
-                      min="75"
+                      min="70"
                       max="130"
                       step="5"
                       value={fontScale}
@@ -516,7 +479,7 @@ const SettingsModal = ({ isOpen, onClose }) => {
                       style={{ width: '100%', accentColor: 'var(--primary-color)', cursor: 'pointer' }}
                     />
                     <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.72rem', color: 'var(--text-secondary)' }}>
-                      <span>75% (Gọn)</span>
+                      <span>70% (Gọn)</span>
                       <span style={{ fontWeight: 600 }}>100% (Mặc định)</span>
                       <span>130% (Lớn)</span>
                     </div>
@@ -532,41 +495,6 @@ const SettingsModal = ({ isOpen, onClose }) => {
                   >
                     <Plus size={16} />
                   </button>
-                </div>
-
-                {/* Các mức chọn nhanh */}
-                <div>
-                  <div style={{ fontSize: '0.8rem', fontWeight: 600, color: 'var(--text-secondary)', marginBottom: '0.5rem' }}>
-                    Các mức chọn nhanh:
-                  </div>
-                  <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
-                    {[
-                      { val: 85, label: '85% (Nhỏ gọn)' },
-                      { val: 90, label: '90% (Vừa)' },
-                      { val: 100, label: '100% (Chuẩn)' },
-                      { val: 110, label: '110% (Rõ nét)' },
-                      { val: 120, label: '120% (Phóng to)' }
-                    ].map(preset => (
-                      <button
-                        key={preset.val}
-                        type="button"
-                        onClick={() => handleUpdateFontScale(preset.val)}
-                        style={{
-                          padding: '0.35rem 0.75rem',
-                          borderRadius: '8px',
-                          border: fontScale === preset.val ? '1.5px solid var(--primary-color)' : '1px solid var(--border-color)',
-                          background: fontScale === preset.val ? 'rgba(79, 70, 229, 0.08)' : 'var(--bg-color)',
-                          color: fontScale === preset.val ? 'var(--primary-color)' : 'var(--text-primary)',
-                          fontWeight: fontScale === preset.val ? 700 : 500,
-                          fontSize: '0.8rem',
-                          cursor: 'pointer',
-                          transition: 'all 0.15s ease'
-                        }}
-                      >
-                        {preset.label}
-                      </button>
-                    ))}
-                  </div>
                 </div>
               </div>
 
@@ -775,8 +703,8 @@ const SettingsModal = ({ isOpen, onClose }) => {
           )}
 
           {isTeacher && activeTab === 'latex' && (
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
-              <div style={{ background: '#f0fdf4', border: '1px solid #bbf7d0', borderRadius: '8px', padding: '0.75rem 1rem' }}>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem', height: '100%', minHeight: 0 }}>
+              <div style={{ background: '#f0fdf4', border: '1px solid #bbf7d0', borderRadius: '8px', padding: '0.75rem 1rem', flexShrink: 0 }}>
                 <div style={{ fontSize: '0.8rem', color: '#166534', lineHeight: 1.5, display: 'flex', gap: '0.5rem' }}>
                   <AlertCircle size={17} style={{ flexShrink: 0, marginTop: '2px' }} />
                   <div>
@@ -785,8 +713,8 @@ const SettingsModal = ({ isOpen, onClose }) => {
                 </div>
               </div>
 
-              <div className="form-group" style={{ margin: 0 }}>
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.4rem' }}>
+              <div className="form-group" style={{ margin: 0, display: 'flex', flexDirection: 'column', flex: 1, minHeight: 0 }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.4rem', flexShrink: 0 }}>
                   <label style={{ fontWeight: 600, fontSize: '0.85rem', color: '#334155' }}>
                     Nội dung Preamble (LaTeX Header)
                   </label>
@@ -804,105 +732,16 @@ const SettingsModal = ({ isOpen, onClose }) => {
                   value={latexPreamble}
                   onChange={(e) => setLatexPreamble(e.target.value)}
                   placeholder="Nhập các gói \usepackage{...}, \usetikzlibrary{...} hoặc \input{...}"
-                  minHeight="240px"
-                  style={{ height: '260px' }}
+                  minHeight="280px"
+                  style={{ flex: 1, height: '100%' }}
                 />
-              </div>
-            </div>
-          )}
-
-          {isTeacher && activeTab === 'ai' && (
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
-              <div style={{ background: '#eef2ff', border: '1px solid #c7d2fe', borderRadius: '8px', padding: '0.75rem 1rem' }}>
-                <div style={{ fontSize: '0.8rem', color: '#3730a3', lineHeight: 1.5, display: 'flex', gap: '0.5rem' }}>
-                  <Sparkles size={17} style={{ flexShrink: 0, marginTop: '2px' }} />
-                  <div>
-                    <strong>Cấu hình Trí Tuệ Nhân Tạo (AI):</strong> Dùng để sinh đề thi, tự động soạn lời giải chi tiết, phân tích dạng toán và gợi ý hình vẽ TikZ.
-                  </div>
-                </div>
-              </div>
-
-              {/* API Key */}
-              <div className="form-group" style={{ margin: 0 }}>
-                <label style={{ fontWeight: 600, fontSize: '0.85rem', color: '#334155', display: 'flex', alignItems: 'center', gap: '0.35rem' }}>
-                  <Key size={15} color="#4f46e5" /> API Key (Google AI Studio / OpenAI)
-                </label>
-                <div style={{ position: 'relative', marginTop: '0.35rem' }}>
-                  <input
-                    type={showApiKey ? 'text' : 'password'}
-                    className="input"
-                    style={{ paddingRight: '2.5rem', fontFamily: showApiKey ? 'monospace' : 'inherit' }}
-                    value={apiKey}
-                    onChange={(e) => setApiKey(e.target.value)}
-                    placeholder="AIzaSy... (Nhập Gemini API Key hoặc OpenAI Key)"
-                  />
-                  <button
-                    type="button"
-                    onClick={() => setShowApiKey(!showApiKey)}
-                    style={{
-                      position: 'absolute',
-                      right: '0.6rem',
-                      top: '50%',
-                      transform: 'translateY(-50%)',
-                      border: 'none',
-                      background: 'transparent',
-                      color: '#64748b',
-                      cursor: 'pointer',
-                      padding: '4px'
-                    }}
-                  >
-                    {showApiKey ? <EyeOff size={16} /> : <Eye size={16} />}
-                  </button>
-                </div>
-                <span style={{ fontSize: '0.75rem', color: '#64748b', marginTop: '0.3rem', display: 'block' }}>
-                  Khóa API được lưu an toàn cục bộ trên trình duyệt của riêng bạn (LocalStorage).
-                </span>
-              </div>
-
-              {/* Model AI */}
-              <div className="form-group" style={{ margin: 0 }}>
-                <label style={{ fontWeight: 600, fontSize: '0.85rem', color: '#334155', display: 'flex', alignItems: 'center', gap: '0.35rem' }}>
-                  <Cpu size={15} color="#06b6d4" /> Chọn Model AI
-                </label>
-                <div style={{ marginTop: '0.35rem' }}>
-                  <select
-                    className="input"
-                    value={['gemini-1.5-flash', 'gemini-1.5-pro', 'gemini-2.0-flash', 'gpt-4o', 'gpt-4o-mini'].includes(aiModel) ? aiModel : 'custom'}
-                    onChange={(e) => {
-                      if (e.target.value === 'custom') {
-                        setAiModel('custom');
-                      } else {
-                        setAiModel(e.target.value);
-                      }
-                    }}
-                  >
-                    <option value="gemini-1.5-flash">Gemini 1.5 Flash (Tốc độ cao, tối ưu toán học)</option>
-                    <option value="gemini-2.0-flash">Gemini 2.0 Flash (Phiên bản mới nhất)</option>
-                    <option value="gemini-1.5-pro">Gemini 1.5 Pro (Suy luận sâu, giải đề phức tạp)</option>
-                    <option value="gpt-4o">GPT-4o (OpenAI)</option>
-                    <option value="gpt-4o-mini">GPT-4o Mini (OpenAI)</option>
-                    <option value="custom">Tùy chỉnh model khác...</option>
-                  </select>
-                </div>
-
-                {aiModel === 'custom' && (
-                  <div style={{ marginTop: '0.5rem' }}>
-                    <input
-                      type="text"
-                      className="input"
-                      value={customModel}
-                      onChange={(e) => setCustomModel(e.target.value)}
-                      placeholder="Nhập định danh model (vd: claude-3-5-sonnet-20241022, deepseek-r1)"
-                    />
-                  </div>
-                )}
               </div>
             </div>
           )}
         </div>
 
         {/* Footer */}
-        <div className="modal-footer" style={{ borderTop: '1px solid var(--border-color)', padding: '1rem 1.5rem', background: 'var(--bg-color)', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+        <div className="modal-footer" style={{ borderTop: '1px solid var(--border-color)', padding: '1rem 1.5rem', background: 'var(--bg-color)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexShrink: 0 }}>
           <div>
             {saveSuccess && (
               <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem', color: 'var(--secondary-color)', fontSize: '0.85rem', fontWeight: 600 }}>
@@ -919,8 +758,7 @@ const SettingsModal = ({ isOpen, onClose }) => {
             </button>
           </div>
         </div>
-      </div>
-    </div>
+    </AnimatedPopup>
   );
 };
 

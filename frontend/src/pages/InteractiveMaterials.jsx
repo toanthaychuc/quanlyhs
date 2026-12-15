@@ -1,6 +1,6 @@
 import React, { useState, useRef, useEffect, useCallback } from 'react';
-import { motion, LayoutGroup } from 'framer-motion';
-import { MonitorPlay, Maximize2, Minimize2, PanelLeftOpen, PanelLeftClose } from 'lucide-react';
+import { motion, LayoutGroup, AnimatePresence } from 'framer-motion';
+import { MonitorPlay, Maximize2, Minimize2, PanelLeftOpen, PanelLeftClose, ChevronsUpDown } from 'lucide-react';
 import './InteractiveMaterials.css';
 import SetOperations from '../components/interactive/SetOperations';
 import LinearInequalities from '../components/interactive/LinearInequalities';
@@ -16,6 +16,23 @@ import CrossSection3D from '../components/interactive/CrossSection3D';
 import SpaceGeometry3D from '../components/interactive/SpaceGeometry3D';
 import SpaceAngles3D from '../components/interactive/SpaceAngles3D';
 import CrossSectionSolidVolume from '../components/interactive/CrossSectionSolidVolume';
+
+const MOBILE_VISUALIZER_SELECTOR = [
+  '.interactive-material-stage .conic-container > :not(.conic-sidebar)',
+  '.interactive-material-stage .cross-section-container > :not(.cross-section-sidebar)',
+  '.interactive-material-stage .csv-container > :not(.csv-sidebar)',
+  '.interactive-material-stage .derivative-container > :not(.derivative-sidebar)',
+  '.interactive-material-stage .func-invest-container > :not(.func-invest-sidebar)',
+  '.interactive-material-stage .ineq-container > :not(.ineq-sidebar)',
+  '.interactive-material-stage .quad-container > :not(.quad-sidebar)',
+  '.interactive-material-stage .oxyz-content > :not(.oxyz-sidebar)',
+  '.interactive-material-stage .riemann-container > :not(.riemann-sidebar)',
+  '.interactive-material-stage .set-ops-container > :not(.set-ops-controls)',
+  '.interactive-material-stage .solid-revolution-container > :not(.solid-sidebar)',
+  '.interactive-material-stage .space-angles-container > :not(.space-angles-sidebar)',
+  '.interactive-material-stage .space-geom-container > :not(.space-geom-sidebar)',
+  '.interactive-material-stage .trig-container > :not(.trig-sidebar)',
+].join(', ');
 
 const MATERIALS_DATA = {
   '10': [
@@ -46,34 +63,55 @@ const InteractiveMaterials = () => {
   const [activeMaterialId, setActiveMaterialId] = useState('set-ops');
   const [sidebarCollapsed, setSidebarCollapsed] = useState(window.innerWidth <= 768);
 
-  // Persistent customizable width for customization area across ALL lessons
+  // Persistent customizable width for customization area across ALL lessons (null = auto 1/3 width, 2/3 display)
   const [materialSidebarWidth, setMaterialSidebarWidth] = useState(() => {
     try {
-      const saved = localStorage.getItem('interactive_material_sidebar_width');
+      const saved = localStorage.getItem('interactive_material_sidebar_custom_width');
       const parsed = parseInt(saved, 10);
-      return !isNaN(parsed) && parsed >= 350 && parsed <= 850 ? parsed : 360;
+      return !isNaN(parsed) && parsed >= 240 && parsed <= 850 ? parsed : null;
     } catch {
-      return 360;
+      return null;
     }
   });
 
   const [isResizingSidebar, setIsResizingSidebar] = useState(false);
   const [resizerPos, setResizerPos] = useState({ left: '380px', top: '1.5rem', height: 'calc(100% - 3rem)' });
   const [isResizerVisible, setIsResizerVisible] = useState(false);
+  const [mobileVisualizerHeight, setMobileVisualizerHeight] = useState(null);
+  const [isResizingMobile, setIsResizingMobile] = useState(false);
+  const [mobileResizerPos, setMobileResizerPos] = useState({ left: 'calc(100% - 46px)', top: '340px' });
+  const [isMobileResizerVisible, setIsMobileResizerVisible] = useState(false);
   const [isFullscreen, setIsFullscreen] = useState(false);
   const mainContentRef = useRef(null);
   const dragStartXRef = useRef(0);
   const dragStartWidthRef = useRef(360);
   const dragSidebarLeftRef = useRef(24);
+  const dragStartYRef = useRef(0);
+  const dragStartHeightRef = useRef(360);
 
-  // Dynamically calculate resizer bar position at the right edge of active lesson's sidebar
+  // Dynamically calculate resizer bar position (desktop sidebar / mobile bottom-right handle)
   const updateResizerPosition = useCallback(() => {
-    if (window.innerWidth <= 768) {
-      setIsResizerVisible(false);
-      return;
-    }
     const container = mainContentRef.current;
     if (!container) return;
+
+    if (window.innerWidth <= 768) {
+      setIsResizerVisible(false);
+      const visualizerEl = container.querySelector(MOBILE_VISUALIZER_SELECTOR);
+      if (!visualizerEl) {
+        setIsMobileResizerVisible(false);
+        return;
+      }
+      const containerRect = container.getBoundingClientRect();
+      const visRect = visualizerEl.getBoundingClientRect();
+      setMobileResizerPos({
+        left: `${Math.round(visRect.right - containerRect.left - 34)}px`,
+        top: `${Math.round(visRect.bottom - containerRect.top - 13)}px`,
+      });
+      setIsMobileResizerVisible(true);
+      return;
+    }
+
+    setIsMobileResizerVisible(false);
 
     const sidebarEl = container.querySelector(
       '.solid-sidebar, .riemann-sidebar, .func-invest-sidebar, .space-geom-sidebar, .space-angles-sidebar, .oxyz-sidebar, .cross-section-sidebar, .conic-sidebar, .trig-sidebar, .ineq-sidebar, .quad-sidebar, .derivative-sidebar, .set-ops-controls, [class*="-sidebar"]'
@@ -215,22 +253,23 @@ const InteractiveMaterials = () => {
     return () => window.removeEventListener('resize', handleResize);
   }, []);
 
-  // Update resizer position on material change, window resize or fullscreen change
+  // Update resizer position on material change, window resize, category toggle or fullscreen change
   useEffect(() => {
     const timer = setTimeout(updateResizerPosition, 80);
+    const settleTimer = setTimeout(updateResizerPosition, 340);
     window.addEventListener('resize', updateResizerPosition);
     return () => {
       clearTimeout(timer);
+      clearTimeout(settleTimer);
       window.removeEventListener('resize', updateResizerPosition);
     };
-  }, [activeMaterialId, materialSidebarWidth, isFullscreen, updateResizerPosition]);
+  }, [activeMaterialId, materialSidebarWidth, mobileVisualizerHeight, sidebarCollapsed, isFullscreen, updateResizerPosition]);
 
   // Dragging event handlers for the resizer bar
   const handleResizerMouseDown = (e) => {
     e.preventDefault();
     setIsResizingSidebar(true);
     dragStartXRef.current = e.clientX;
-    dragStartWidthRef.current = materialSidebarWidth;
 
     const container = mainContentRef.current;
     if (container) {
@@ -241,6 +280,7 @@ const InteractiveMaterials = () => {
         const containerRect = container.getBoundingClientRect();
         const sidebarRect = sidebarEl.getBoundingClientRect();
         dragSidebarLeftRef.current = sidebarRect.left - containerRect.left;
+        dragStartWidthRef.current = materialSidebarWidth ?? Math.round(sidebarRect.width);
       }
     }
   };
@@ -249,7 +289,6 @@ const InteractiveMaterials = () => {
     if (e.touches && e.touches[0]) {
       setIsResizingSidebar(true);
       dragStartXRef.current = e.touches[0].clientX;
-      dragStartWidthRef.current = materialSidebarWidth;
 
       const container = mainContentRef.current;
       if (container) {
@@ -260,16 +299,16 @@ const InteractiveMaterials = () => {
           const containerRect = container.getBoundingClientRect();
           const sidebarRect = sidebarEl.getBoundingClientRect();
           dragSidebarLeftRef.current = sidebarRect.left - containerRect.left;
+          dragStartWidthRef.current = materialSidebarWidth ?? Math.round(sidebarRect.width);
         }
       }
     }
   };
 
   const handleResizerDoubleClick = () => {
-    const defaultWidth = 360;
-    setMaterialSidebarWidth(defaultWidth);
+    setMaterialSidebarWidth(null);
     try {
-      localStorage.setItem('interactive_material_sidebar_width', String(defaultWidth));
+      localStorage.removeItem('interactive_material_sidebar_custom_width');
     } catch {}
     window.dispatchEvent(new Event('resize'));
   };
@@ -285,8 +324,8 @@ const InteractiveMaterials = () => {
       if (!container) return;
 
       const containerRect = container.getBoundingClientRect();
-      const minAllowed = 350;
-      const maxAllowed = Math.min(window.innerWidth - 300, Math.floor(containerRect.width * 0.75), 850);
+      const minAllowed = 240;
+      const maxAllowed = Math.min(window.innerWidth - 300, Math.floor(containerRect.width * 0.65), 850);
 
       const deltaX = clientX - dragStartXRef.current;
       const targetWidth = Math.round(dragStartWidthRef.current + deltaX);
@@ -310,7 +349,9 @@ const InteractiveMaterials = () => {
     const handlePointerUp = () => {
       setIsResizingSidebar(false);
       try {
-        localStorage.setItem('interactive_material_sidebar_width', String(materialSidebarWidth));
+        if (materialSidebarWidth) {
+          localStorage.setItem('interactive_material_sidebar_custom_width', String(materialSidebarWidth));
+        }
       } catch {}
       window.dispatchEvent(new Event('resize'));
       setTimeout(updateResizerPosition, 30);
@@ -328,6 +369,89 @@ const InteractiveMaterials = () => {
       window.removeEventListener('touchend', handlePointerUp);
     };
   }, [isResizingSidebar, materialSidebarWidth, updateResizerPosition]);
+
+  // Mobile vertical visualizer resizer handlers (bottom-right corner)
+  const handleMobileResizerStart = (e) => {
+    const clientY = e.clientY !== undefined ? e.clientY : e.touches?.[0]?.clientY;
+    if (clientY === undefined) return;
+    if (e.cancelable) e.preventDefault();
+    e.stopPropagation();
+    const container = mainContentRef.current;
+    const visualizerEl = container?.querySelector(MOBILE_VISUALIZER_SELECTOR);
+    if (visualizerEl) {
+      dragStartHeightRef.current = Math.round(visualizerEl.getBoundingClientRect().height);
+    }
+    dragStartYRef.current = clientY;
+    setIsResizingMobile(true);
+  };
+
+  const handleMobileResizerDoubleClick = () => {
+    setMobileVisualizerHeight(null);
+    setTimeout(() => {
+      window.dispatchEvent(new Event('resize'));
+      updateResizerPosition();
+    }, 30);
+  };
+
+  useEffect(() => {
+    if (!isResizingMobile) return;
+    let rafId = 0;
+
+    const handleMobileMove = (e) => {
+      const clientY = e.clientY !== undefined ? e.clientY : e.touches?.[0]?.clientY;
+      if (clientY === undefined) return;
+      if (e.cancelable) e.preventDefault();
+
+      const container = mainContentRef.current;
+      if (!container) return;
+      const stageEl = container.querySelector('.interactive-material-stage');
+      const stageHeight = stageEl ? stageEl.getBoundingClientRect().height : window.innerHeight * 0.78;
+      const minAllowed = 160;
+      const maxAllowed = Math.max(240, Math.floor(stageHeight - 135));
+
+      const deltaY = clientY - dragStartYRef.current;
+      const targetHeight = Math.round(dragStartHeightRef.current + deltaY);
+      const clampedHeight = Math.max(minAllowed, Math.min(maxAllowed, targetHeight));
+
+      if (targetHeight < minAllowed) {
+        dragStartYRef.current = clientY - (minAllowed - dragStartHeightRef.current);
+      } else if (targetHeight > maxAllowed) {
+        dragStartYRef.current = clientY - (maxAllowed - dragStartHeightRef.current);
+      }
+
+      setMobileVisualizerHeight(clampedHeight);
+      if (!rafId) {
+        rafId = requestAnimationFrame(() => {
+          rafId = 0;
+          updateResizerPosition();
+          window.dispatchEvent(new Event('resize'));
+        });
+      }
+    };
+
+    const handleMobileUp = () => {
+      if (rafId) {
+        cancelAnimationFrame(rafId);
+        rafId = 0;
+      }
+      setIsResizingMobile(false);
+      window.dispatchEvent(new Event('resize'));
+      setTimeout(updateResizerPosition, 30);
+    };
+
+    window.addEventListener('mousemove', handleMobileMove);
+    window.addEventListener('mouseup', handleMobileUp);
+    window.addEventListener('touchmove', handleMobileMove, { passive: false });
+    window.addEventListener('touchend', handleMobileUp);
+
+    return () => {
+      if (rafId) cancelAnimationFrame(rafId);
+      window.removeEventListener('mousemove', handleMobileMove);
+      window.removeEventListener('mouseup', handleMobileUp);
+      window.removeEventListener('touchmove', handleMobileMove);
+      window.removeEventListener('touchend', handleMobileUp);
+    };
+  }, [isResizingMobile, updateResizerPosition]);
 
   const renderMaterial = () => {
     switch (activeMaterialId) {
@@ -384,13 +508,20 @@ const InteractiveMaterials = () => {
       
       <div className="formulas-layout">
         {/* Mobile Backdrop when Category Sidebar is Open */}
-        {!sidebarCollapsed && (
-          <div 
-            className="interactive-mobile-backdrop"
-            onClick={() => setSidebarCollapsed(true)}
-            aria-hidden="true"
-          />
-        )}
+        <AnimatePresence>
+          {!sidebarCollapsed && (
+            <motion.div
+              key="interactive-mobile-backdrop"
+              className="interactive-mobile-backdrop"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.2 }}
+              onClick={() => setSidebarCollapsed(true)}
+              aria-hidden="true"
+            />
+          )}
+        </AnimatePresence>
 
         {/* Sidebar / Menu */}
         <div
@@ -413,6 +544,7 @@ const InteractiveMaterials = () => {
                         }
                         setActiveGrade(grade);
                         setActiveMaterialId(MATERIALS_DATA[grade][0].id);
+                        setMobileVisualizerHeight(null);
                       }}
                     >
                       {isActiveGrade && (
@@ -452,6 +584,7 @@ const InteractiveMaterials = () => {
                       className={`formula-item ${isActiveMat ? 'active' : ''}`}
                       onClick={() => {
                         setActiveMaterialId(mat.id);
+                        setMobileVisualizerHeight(null);
                         if (window.innerWidth <= 768) {
                           setSidebarCollapsed(true);
                         }
@@ -483,44 +616,55 @@ const InteractiveMaterials = () => {
           ref={mainContentRef}
           className={`formulas-main glass ${isFullscreen ? 'interactive-fullscreen-mode' : ''}`} 
           style={{ 
-            height: '100%', 
+            flex: 1,
+            minWidth: 0,
+            minHeight: 0,
+            alignSelf: 'stretch',
             padding: isFullscreen ? '1rem' : '1.5rem', 
             overflow: 'hidden', 
             display: 'flex', 
             flexDirection: 'column', 
             position: 'relative',
-            '--interactive-sidebar-width': `${materialSidebarWidth}px`
+            '--interactive-sidebar-width': materialSidebarWidth ? `${materialSidebarWidth}px` : 'calc((100% - 1.25rem) / 3)',
+            ...(mobileVisualizerHeight ? { '--mobile-stage-height': `${mobileVisualizerHeight}px` } : {}),
           }}
         >
-          {/* Dedicated Fullscreen Toggle Button for Active Interactive Material */}
-          <button
-            type="button"
-            className={`interactive-fullscreen-btn ${isFullscreen ? 'is-active' : ''}`}
-            onClick={toggleFullscreen}
-            title={isFullscreen ? 'Thoát toàn màn hình (Phím tắt: Esc)' : 'Toàn màn hình học liệu (Phím tắt: F)'}
-            aria-label={isFullscreen ? 'Thoát toàn màn hình' : 'Toàn màn hình học liệu'}
-          >
-            {isFullscreen ? <Minimize2 size={18} /> : <Maximize2 size={18} />}
-          </button>
+          <div className="interactive-header-controls-bar">
+            {/* Category Sidebar Toggle Button */}
+            {!isFullscreen && (
+              <button
+                type="button"
+                className={`interactive-category-title-btn ${sidebarCollapsed ? 'is-collapsed' : ''}`}
+                onClick={() => {
+                  setSidebarCollapsed(prev => !prev);
+                  setTimeout(updateResizerPosition, 150);
+                }}
+                title={sidebarCollapsed ? "Mở danh mục học liệu (Lớp 10, 11, 12)" : "Thu gọn danh mục học liệu"}
+                aria-label={sidebarCollapsed ? "Mở danh mục học liệu" : "Thu gọn danh mục học liệu"}
+              >
+                {sidebarCollapsed ? <PanelLeftOpen size={17} /> : <PanelLeftClose size={17} />}
+              </button>
+            )}
 
-          {/* Category Sidebar Toggle Button (Immediately to the left of active material title) */}
-          {!isFullscreen && (
+            <span className="interactive-mobile-material-title">
+              {MATERIALS_DATA[activeGrade]?.find(m => m.id === activeMaterialId)?.title || 'Học liệu'}
+            </span>
+
+            {/* Dedicated Fullscreen Toggle Button for Active Interactive Material */}
             <button
               type="button"
-              className={`interactive-category-title-btn ${sidebarCollapsed ? 'is-collapsed' : ''}`}
-              onClick={() => {
-                setSidebarCollapsed(prev => !prev);
-                setTimeout(updateResizerPosition, 150);
-              }}
-              title={sidebarCollapsed ? "Mở danh mục học liệu (Lớp 10, 11, 12)" : "Thu gọn danh mục học liệu"}
-              aria-label={sidebarCollapsed ? "Mở danh mục học liệu" : "Thu gọn danh mục học liệu"}
+              className={`interactive-fullscreen-btn ${isFullscreen ? 'is-active' : ''}`}
+              onClick={toggleFullscreen}
+              title={isFullscreen ? 'Thoát toàn màn hình (Phím tắt: Esc)' : 'Toàn màn hình học liệu (Phím tắt: F)'}
+              aria-label={isFullscreen ? 'Thoát toàn màn hình' : 'Toàn màn hình học liệu'}
             >
-              {sidebarCollapsed ? <PanelLeftOpen size={17} /> : <PanelLeftClose size={17} />}
+              {isFullscreen ? <Minimize2 size={18} /> : <Maximize2 size={18} />}
             </button>
-          )}
+          </div>
 
           <motion.div
             key={`${activeGrade}-${activeMaterialId}`}
+            className="interactive-material-stage"
             initial={{ opacity: 0, y: 10, scale: 0.992 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
@@ -551,9 +695,28 @@ const InteractiveMaterials = () => {
             </div>
           </div>
 
+          {/* Mobile bottom-right corner handle to expand/shrink visualizer height vertically */}
+          {isMobileResizerVisible && (
+            <button
+              type="button"
+              className={`mobile-visualizer-resizer ${isResizingMobile ? 'dragging' : ''}`}
+              style={{
+                left: mobileResizerPos.left,
+                top: mobileResizerPos.top,
+              }}
+              onMouseDown={handleMobileResizerStart}
+              onTouchStart={handleMobileResizerStart}
+              onDoubleClick={handleMobileResizerDoubleClick}
+              title="Kéo lên xuống để mở rộng hoặc thu hẹp khung hình (Nháy đúp để về mặc định)"
+              aria-label="Kéo để thay đổi chiều cao khung hiển thị"
+            >
+              <ChevronsUpDown size={14} />
+            </button>
+          )}
+
           {/* Fullscreen transparent backdrop while dragging */}
-          {isResizingSidebar && (
-            <div className="resizer-drag-backdrop" />
+          {(isResizingSidebar || isResizingMobile) && (
+            <div className={`resizer-drag-backdrop ${isResizingMobile ? 'mobile-vertical' : ''}`} />
           )}
         </div>
       </div>

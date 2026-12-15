@@ -177,6 +177,10 @@
 }
 
 /* Detail Area: Class Manager */
+.classes-scroll-body > * {
+  flex-shrink: 0;
+}
+
 .class-detail-container {
   background: var(--surface-color);
   border-radius: var(--radius-lg);
@@ -184,6 +188,7 @@
   box-shadow: var(--shadow-sm);
   display: flex;
   flex-direction: column;
+  flex-shrink: 0;
   overflow: hidden;
 }
 
@@ -513,7 +518,6 @@
   width: 100%;
   box-shadow: var(--shadow-lg);
   overflow: hidden;
-  animation: modalFadeIn 0.2s ease-out;
 }
 
 .modal-header {
@@ -673,4 +677,319 @@
   background: #ef4444 !important;
   color: #ffffff !important;
   border-color: #ef4444 !important;
+}
+
+/* ==================== MOBILE RESPONSIVE (<= 768px) ==================== */
+@media (max-width: 768px) {
+  .classes-page {
+    gap: 10px;
+  }
+
+  .classes-header {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.5rem;
+    padding-bottom: 0.5rem;
+  }
+
+  .classes-header > .flex {
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch !important;
+    gap: 0.5rem !important;
+  }
+
+  .classes-header .school-tabs {
+    width: 100%;
+    padding: 0.25rem !important;
+    border-radius: 0.65rem;
+    gap: 0.25rem !important;
+  }
+
+  .classes-header .btn-primary {
+    width: 100%;
+    justify-content: center;
+    padding: 0.5rem 0.9rem !important;
+    font-size: 0.86rem;
+  }
+
+  /* Lựa chọn A: Dải thẻ lớp học lướt ngang gọn nhẹ (Horizontal Carousel) */
+  .classes-grid {
+    display: flex !important;
+    flex-wrap: nowrap;
+    flex-shrink: 0;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    gap: 0.625rem;
+    padding: 0.25rem 0.15rem 0.4rem;
+    margin: 0;
+  }
+
+  .classes-grid::-webkit-scrollbar {
+    display: none;
+  }
+
+  .class-card {
+    flex: 0 0 11.5rem;
+    scroll-snap-align: start;
+    padding: 0.625rem 0.75rem;
+    border-radius: 0.75rem;
+    border-width: 1.5px;
+  }
+
+  .class-card-top {
+    margin-bottom: 0.25rem;
+  }
+
+  .class-badge {
+    font-size: 0.65rem;
+    padding: 0.125rem 0.45rem;
+  }
+
+  .class-name {
+    font-size: 1.05rem;
+    margin-bottom: 0.15rem;
+  }
+
+  .class-school-desc {
+    font-size: 0.72rem;
+    margin-bottom: 0.375rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .class-card-stats {
+    gap: 0.5rem;
+    padding-top: 0.375rem;
+    font-size: 0.74rem;
+  }
+
+  .class-card-stats img {
+    width: 1.25rem !important;
+    height: 1.25rem !important;
+  }
+
+  .class-card-stats .stat-item:last-child {
+    min-width: 0;
+    overflow: hidden;
+  }
+
+  .class-card-stats .stat-item:last-child span {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .class-card-actions {
+    margin-top: 6px;
+    padding-top: 6px;
+    gap: 4px;
+  }
+
+  .class-action-btn {
+    width: 1.7rem;
+    height: 1.7rem;
+  }
+
+  /* Student Banner gọn */
+  .student-banner {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 0.75rem;
+    gap: 0.625rem;
+  }
+
+  .student-banner-right {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    gap: 0.625rem;
+    padding-top: 0.5rem;
+    border-top: 1px dashed rgba(255, 255, 255, 0.25);
+  }
+
+  /* Chi tiết lớp & danh sách học sinh */
+  .detail-header {
+    padding: 0.625rem 0.75rem;
+    gap: 0.5rem;
+  }
+
+  .detail-title-group h2 {
+    font-size: 1.02rem;
+    gap: 0.375rem;
+  }
+
+  .detail-meta-info {
+    flex-wrap: wrap;
+    gap: 0.25rem 0.5rem;
+    font-size: 0.76rem;
+  }
+
+  .detail-actions {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.375rem;
+  }
+
+  .detail-actions .btn {
+    justify-content: center;
+    padding: 0.45rem 0.6rem;
+    font-size: 0.78rem;
+  }
+
+  .filter-toolbar {
+    padding: 0.625rem 0.75rem;
+    gap: 0.5rem;
+  }
+
+  .search-box {
+    min-width: 100%;
+    max-width: 100%;
+  }
+
+  .filter-group {
+    width: 100%;
+    flex-wrap: wrap;
+    gap: 0.375rem;
+  }
+
+  .filter-group select.input {
+    flex: 1;
+    min-width: 0 !important;
+    font-size: 0.82rem !important;
+  }
+
+  .desktop-students-table {
+    display: none !important;
+  }
+
+  .mobile-student-cards {
+    display: flex !important;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 0.625rem 0.75rem;
+  }
+
+  .mobile-student-card {
+    background: var(--bg-color);
+    border: 1px solid var(--border-color);
+    border-radius: 0.75rem;
+    padding: 0.55rem 0.65rem;
+  }
+
+  .mobile-student-card.is-me {
+    border-color: #3b82f6;
+    background: rgba(59, 130, 246, 0.06);
+  }
+
+  .mobile-student-card.is-selected {
+    border-color: var(--primary-color);
+    background: rgba(79, 70, 229, 0.06);
+  }
+
+  .m-student-card-main {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .m-student-checkbox {
+    flex-shrink: 0;
+    width: 1rem;
+    height: 1rem;
+  }
+
+  .m-student-avatar {
+    width: 2.15rem !important;
+    height: 2.15rem !important;
+    flex-shrink: 0;
+  }
+
+  .m-student-info {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .m-student-name-row {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    flex-wrap: wrap;
+  }
+
+  .m-student-idx {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--text-secondary);
+  }
+
+  .m-me-tag {
+    font-size: 0.65rem;
+    font-weight: 700;
+    background: #dbeafe;
+    color: #1e40af;
+    padding: 1px 6px;
+    border-radius: 999px;
+  }
+
+  .m-student-meta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 4px;
+    font-size: 0.74rem;
+    color: var(--text-secondary);
+  }
+
+  .m-score-chip {
+    font-weight: 700;
+    padding: 1px 6px;
+    border-radius: 999px;
+    background: rgba(79, 70, 229, 0.1);
+    color: var(--primary-color);
+  }
+
+  .m-score-chip.high {
+    background: rgba(16, 185, 129, 0.14);
+    color: #059669;
+  }
+
+  .m-score-chip.medium {
+    background: rgba(245, 158, 11, 0.14);
+    color: #b45309;
+  }
+
+  .m-score-chip.low {
+    background: rgba(239, 68, 68, 0.14);
+    color: #dc2626;
+  }
+
+  .m-student-note {
+    font-size: 0.72rem;
+    color: #92400e;
+    background: #fef3c7;
+    padding: 2px 6px;
+    border-radius: 6px;
+    align-self: flex-start;
+    margin-top: 2px;
+  }
+
+  .m-student-actions {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex-shrink: 0;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr;
+    gap: 0.65rem;
+  }
 }

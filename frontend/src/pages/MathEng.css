@@ -7,6 +7,8 @@
   display: flex;
   flex-direction: column;
   gap: 1.25rem;
+  flex: 1 1 0%;
+  min-height: 0;
   height: 100%;
   overflow: hidden;
 }
@@ -14,6 +16,7 @@
 /* ==================== Top Header Bar ==================== */
 .matheng-header {
   position: relative;
+  flex-shrink: 0;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -142,12 +145,6 @@
     pointer-events: none !important;
   }
   .matheng-mobile-backdrop {
-    display: none !important;
-  }
-}
-
-@media (max-width: 768px) {
-  .matheng-sidebar.collapsed {
     display: none !important;
   }
 }
@@ -338,10 +335,54 @@
   flex: 1;
   min-height: 0;
   overflow-y: auto;
+  overflow-x: hidden;
   -webkit-overflow-scrolling: touch;
   overscroll-behavior-y: contain;
   touch-action: pan-y;
   padding: 1.25rem;
+}
+
+@keyframes mathengPanelRight {
+  from {
+    opacity: 0;
+    transform: translate3d(20px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes mathengPanelLeft {
+  from {
+    opacity: 0;
+    transform: translate3d(-20px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes mathengPanelSoft {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.matheng-tab-panel.slide-from-right {
+  animation: mathengPanelRight 0.2s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+.matheng-tab-panel.slide-from-left {
+  animation: mathengPanelLeft 0.2s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+.matheng-tab-panel.slide-soft {
+  animation: mathengPanelSoft 0.16s ease-out backwards;
 }
 
 /* ==================== Vocabulary Grid & Cards ==================== */
@@ -360,6 +401,8 @@
   padding: 1.15rem;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
   transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  content-visibility: auto;
+  contain-intrinsic-size: auto 220px;
 }
 
 .matheng-term-card:hover {
@@ -655,6 +698,8 @@
   padding: 1.15rem;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
   transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  content-visibility: auto;
+  contain-intrinsic-size: auto 260px;
 }
 
 .matheng-symbol-card:hover {
@@ -831,6 +876,8 @@
   padding: 1.15rem;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
   transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  content-visibility: auto;
+  contain-intrinsic-size: auto 200px;
 }
 
 .matheng-phrase-card:hover {
@@ -1232,28 +1279,65 @@
 
 @media (max-width: 768px) {
   .matheng-header {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 0.75rem;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    flex-shrink: 0;
+    gap: 0.45rem 0.6rem;
+    padding-bottom: 0.45rem;
   }
 
   .matheng-header .formulas-title-area {
     order: 1;
+    width: auto;
+    margin-bottom: 0;
+    flex-shrink: 0;
+  }
+
+  .matheng-header .formulas-title-area h1 {
+    font-size: 0.96rem !important;
+    white-space: nowrap;
+    gap: 0.35rem;
+    margin: 0;
   }
 
   .matheng-header .formulas-global-search {
     order: 2;
-    width: 100% !important;
-    max-width: 100% !important;
+    flex: 1 1 0% !important;
+    min-width: 0 !important;
+    width: auto !important;
+    max-width: none !important;
+    height: auto !important;
     margin: 0 !important;
+  }
+
+  .matheng-header .formulas-global-search .search-input-wrapper {
+    height: 2.05rem;
+  }
+
+  .matheng-header .formulas-global-search input {
+    padding: 0.35rem 1.65rem 0.35rem 1.85rem;
+    font-size: 0.8rem;
+  }
+
+  .matheng-header .formulas-global-search .search-icon {
+    left: 0.55rem;
+    width: 14px;
+    height: 14px;
+  }
+
+  .matheng-header .formulas-global-search .clear-search-btn {
+    right: 0.3rem;
+    padding: 0.15rem;
   }
 
   .matheng-header-tabs {
     order: 3;
+    flex: 0 0 100%;
     width: 100%;
     overflow-x: auto;
     margin-left: 0;
-    padding-bottom: 0.25rem;
+    padding-bottom: 0.15rem;
     -webkit-overflow-scrolling: touch;
     flex-wrap: nowrap;
     justify-content: flex-start;
@@ -1267,9 +1351,10 @@
   }
 
   .matheng-page {
-    height: 100%;
+    height: calc(100dvh - var(--m-header-h, 3.25rem) - var(--m-page-pad-y, 0.625rem) - var(--m-bottom-nav-h, 3.65rem) - 1rem - env(safe-area-inset-bottom, 0px));
+    max-height: calc(100dvh - var(--m-header-h, 3.25rem) - var(--m-page-pad-y, 0.625rem) - var(--m-bottom-nav-h, 3.65rem) - 1rem - env(safe-area-inset-bottom, 0px));
     min-height: 0;
-    flex: 1;
+    overflow: hidden;
   }
 
   .matheng-layout {
@@ -1312,6 +1397,8 @@
     overflow-y: auto !important;
     opacity: 1 !important;
     pointer-events: auto !important;
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease !important;
+    will-change: transform, opacity;
   }
 
   [data-theme="dark"] .matheng-sidebar {
@@ -1327,7 +1414,6 @@
     opacity: 0 !important;
     pointer-events: none !important;
     box-shadow: none !important;
-    display: none !important;
   }
 
   .matheng-main,

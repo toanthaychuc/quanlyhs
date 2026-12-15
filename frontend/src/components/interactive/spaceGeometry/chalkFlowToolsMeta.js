@@ -69,6 +69,12 @@ export const CONSTRUCTION_3D_TOOL_META = {
     label: 'Đoạn vuông góc',
     shortDesc: 'Chọn điểm P (1/3), rồi chọn 2 điểm A, B (2/3, 3/3) của đoạn thẳng đích',
   },
+  'perp-plane': {
+    id: 'perp-plane',
+    label: 'Đoạn vuông góc xuống mặt phẳng',
+    shortDesc:
+      'Chọn điểm P (1/4), rồi chọn 3 điểm A, B, C (2/4, 3/4, 4/4) của mặt phẳng đích để hạ PH ⊥ (ABC)',
+  },
   'parallel-line': {
     id: 'parallel-line',
     label: 'Đường song song',
@@ -86,8 +92,9 @@ export const CONSTRUCTION_3D_TOOL_META = {
   },
   'plane-select': {
     id: 'plane-select',
-    label: 'Chọn Mặt phẳng / Đường thẳng',
-    shortDesc: 'Chọn đúng 2 điểm để xác định Đường thẳng, hoặc 3 điểm để xác định Mặt phẳng',
+    label: 'Chọn mặt phẳng',
+    shortDesc:
+      'Chọn 3 điểm bất kỳ để tô đậm mặt phẳng (tự mở rộng đa giác nếu chọn thêm điểm đồng phẳng; chọn điểm không đồng phẳng để chuyển sang mặt phẳng tiếp theo)',
   },
   'polygon-free': {
     id: 'polygon-free',
@@ -193,7 +200,7 @@ export const CHALKFLOW_3D_GROUPS = [
   {
     id: 'grp_line',
     label: 'Đoạn & Đường thẳng',
-    tools: ['segment-2pt', 'line-2pt', 'ray-2pt', 'vector-2pt'],
+    tools: ['segment-2pt', 'line-2pt', 'ray-2pt'],
   },
   {
     id: 'grp_rel_line',
@@ -201,6 +208,7 @@ export const CHALKFLOW_3D_GROUPS = [
     tools: [
       'perp-line',
       'perp-segment',
+      'perp-plane',
       'parallel-line',
       'angle-bisector',
       'angle-bisector-segment',
@@ -208,8 +216,8 @@ export const CHALKFLOW_3D_GROUPS = [
   },
   {
     id: 'grp_polygon',
-    label: 'Đa giác & Mặt phẳng',
-    tools: ['plane-select', 'polygon-free'],
+    label: 'Chọn mặt phẳng',
+    tools: ['plane-select'],
   },
   {
     id: 'grp_angle',
@@ -234,10 +242,5 @@ export const CHALKFLOW_3D_GROUPS = [
       'translate-vec',
       'homothety-pt',
     ],
-  },
-  {
-    id: 'grp_text',
-    label: 'Chèn chữ',
-    tools: ['text-with-number'],
   },
 ];

@@ -5,7 +5,7 @@
   top: 50%;
   left: 12px;
   transform: translateY(-50%);
-  z-index: 24;
+  z-index: 50;
   user-select: none;
   display: flex;
   align-items: flex-start;
@@ -171,9 +171,11 @@
 .cf-flyout-panel {
   position: absolute;
   left: 0;
-  width: 268px;
-  max-height: 62vh;
-  overflow-y: auto;
+  width: max-content;
+  min-width: 268px;
+  max-width: min(360px, calc(100vw - 88px));
+  max-height: none;
+  overflow: visible;
   border-radius: 16px;
   border: 1px solid #e2dcd6;
   background: #ffffff;
@@ -229,8 +231,8 @@
   justify-content: space-between;
   gap: 8px;
   width: 100%;
-  min-height: 36px;
-  padding: 6px 10px;
+  min-height: 34px;
+  padding: 5px 10px;
   border-radius: 11px;
   border: none;
   background: transparent;
@@ -365,6 +367,20 @@
     height: 32px;
   }
   .cf-flyout-panel {
-    width: 225px;
+    width: max-content;
+    min-width: 225px;
+    max-width: calc(100vw - 68px);
+    max-height: none;
+    overflow: visible;
+    padding: 6px;
+  }
+  .cf-flyout-item {
+    min-height: 30px;
+    padding: 4px 8px;
+    font-size: 12px;
+  }
+  .cf-mini-icon-box {
+    width: 22px;
+    height: 22px;
   }
 }

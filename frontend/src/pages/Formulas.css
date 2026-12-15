@@ -2,12 +2,15 @@
   display: flex;
   flex-direction: column;
   gap: 1.5rem;
+  flex: 1 1 0%;
+  min-height: 0;
   height: 100%;
   overflow: hidden;
 }
 
 .formulas-header {
   position: relative;
+  flex-shrink: 0;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -54,6 +57,10 @@
 }
 
 @media (min-width: 769px) {
+  .formulas-page {
+    height: calc(100dvh - 4.5rem - 3rem);
+    max-height: calc(100dvh - 4.5rem - 3rem);
+  }
   .formulas-sidebar.collapsed {
     width: 0 !important;
     min-width: 0 !important;
@@ -111,6 +118,8 @@
     overflow-y: auto !important;
     opacity: 1 !important;
     pointer-events: auto !important;
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease !important;
+    will-change: transform, opacity;
   }
 
   [data-theme="dark"] .formulas-sidebar {
@@ -126,13 +135,16 @@
     opacity: 0 !important;
     pointer-events: none !important;
     box-shadow: none !important;
-    display: none !important;
   }
 
   .formulas-main {
     width: 100%;
     flex: 1;
     min-height: 0;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-y: contain;
+    touch-action: pan-y;
   }
 
   .formula-item-actions {
@@ -140,7 +152,10 @@
   }
   
   .formulas-page {
-    padding: 1rem;
+    padding: 0;
+    height: calc(100dvh - var(--m-header-h, 3.25rem) - var(--m-page-pad-y, 0.625rem) - var(--m-bottom-nav-h, 3.65rem) - 1rem - env(safe-area-inset-bottom, 0px));
+    max-height: calc(100dvh - var(--m-header-h, 3.25rem) - var(--m-page-pad-y, 0.625rem) - var(--m-bottom-nav-h, 3.65rem) - 1rem - env(safe-area-inset-bottom, 0px));
+    overflow: hidden;
   }
 }
 
@@ -152,9 +167,9 @@
 
 /* Category Sidebar Toggle Button (Matching Học Liệu Tương Tác) */
 .category-toggle-btn {
-  width: 32px;
-  height: 32px;
-  min-width: 32px;
+  width: 2rem;
+  height: 2rem;
+  min-width: 2rem;
   padding: 0;
   display: inline-flex;
   align-items: center;
@@ -700,46 +715,92 @@
   }
 }
 
-/* Mobile screens (<= 768px): Tiêu đề ở trên, tìm kiếm và nút hành động ở dòng 2 */
+/* Mobile screens (<= 768px): Tiêu đề, tìm kiếm co giãn và nút hành động trên cùng 1 hàng */
 @media (max-width: 768px) {
-  .formulas-header {
-    gap: 0.75rem;
+  .formulas-header:not(.matheng-header) {
+    flex-wrap: nowrap !important;
+    align-items: center;
+    gap: 0.4rem !important;
+    padding-bottom: 0.5rem;
   }
 
-  .formulas-title-area {
-    width: 100%;
-    margin-bottom: 0.25rem;
+  .formulas-header:not(.matheng-header) .formulas-title-area {
+    width: auto;
+    margin-bottom: 0;
+    flex-shrink: 0;
   }
 
-  .formulas-title-area h1 {
-    font-size: 1.35rem;
+  .formulas-header:not(.matheng-header) .formulas-title-area h1 {
+    font-size: 0.95rem;
+    white-space: nowrap;
+    gap: 0.3rem;
+    margin: 0;
   }
 
-  .formulas-global-search {
-    position: relative !important;
+  .formulas-header:not(.matheng-header) .formulas-global-search {
+    position: static !important;
     left: auto !important;
     transform: none !important;
     margin-left: 0 !important;
     max-width: none !important;
-    width: 100% !important;
-    flex: 1 !important;
+    width: auto !important;
+    flex: 1 1 0% !important;
     min-width: 0 !important;
     z-index: 10 !important;
   }
 
-  .formulas-global-search .search-input-wrapper {
-    height: auto;
+  .formulas-header:not(.matheng-header) .formulas-global-search .search-input-wrapper {
+    height: 2.05rem;
   }
 
-  .formulas-global-search input {
-    padding: 0.65rem 2.25rem 0.65rem 2.5rem;
-    font-size: 0.9rem;
+  .formulas-header:not(.matheng-header) .formulas-global-search input {
+    padding: 0.35rem 1.65rem 0.35rem 1.85rem;
+    font-size: 0.8rem;
   }
 
-  .search-suggestions-dropdown {
+  .formulas-header:not(.matheng-header) .formulas-global-search .search-icon {
+    left: 0.55rem;
+    width: 14px;
+    height: 14px;
+  }
+
+  .formulas-header:not(.matheng-header) .formulas-global-search .clear-search-btn {
+    right: 0.3rem;
+    padding: 0.15rem;
+  }
+
+  .formulas-header:not(.matheng-header) .search-suggestions-dropdown {
     width: 100% !important;
     max-width: 100% !important;
     left: 0 !important;
     right: 0 !important;
+    top: calc(100% + 0.35rem);
+  }
+
+  .formulas-modal .modal-form {
+    padding: 0.6rem 0.75rem !important;
+    gap: 0.5rem;
+  }
+
+  .formulas-modal .form-row {
+    flex-direction: column;
+    gap: 0.5rem !important;
+  }
+
+  .formulas-modal .form-row .form-group {
+    width: 100% !important;
+  }
+
+  .formulas-modal .editor-toolbar {
+    flex-wrap: wrap;
+    gap: 0.5rem !important;
+  }
+
+  .formulas-modal .split-view-container.mobile-show-code .preview-pane {
+    display: none !important;
+  }
+
+  .formulas-modal .split-view-container.mobile-show-preview .editor-pane {
+    display: none !important;
   }
 }

@@ -5,6 +5,14 @@
  */
 import supabase from '../lib/supabase';
 import { calculateRank } from '../utils/rankUtils';
+import {
+  broadcastGlobalEvent,
+  subscribeGlobalEvent,
+  broadcastRoomEvent,
+  subscribeRoomRealtime,
+} from './realtimeSync';
+
+export const subscribeToRoomRealtime = subscribeRoomRealtime;
 
 const EXAMS_KEY     = 'edumanager_exams_data_v8';
 const HISTORY_KEY   = 'edumanager_completed_exams';
@@ -12,6 +20,7 @@ const UNFINISHED_KEY = 'edumanager_unfinished_exams';
 const GAMI_KEY      = 'edumanager_gamification';
 const ROOMS_KEY     = 'edumanager_online_exam_rooms';
 const ROOM_SUBMISSIONS_KEY = 'edumanager_room_submissions';
+const ROOM_VIOLATIONS_KEY = 'edumanager_room_violations';
 
 const isSupabaseReady = () =>
   Boolean(import.meta.env.VITE_SUPABASE_URL && import.meta.env.VITE_SUPABASE_ANON_KEY);
@@ -62,8 +71,13 @@ export function subscribeToExams(onChange) {
     )
     .subscribe();
 
+  const unsubBroadcast = subscribeGlobalEvent('exams_changed', () => {
+    if (onChange) onChange();
+  });
+
   return () => {
     try {
+      unsubBroadcast();
       supabase.removeChannel(channel);
     } catch {}
   };
@@ -97,6 +111,7 @@ export async function saveExam(exam) {
     if (typeof window !== 'undefined') {
       window.dispatchEvent(new Event('exams_updated'));
     }
+    broadcastGlobalEvent('exams_changed', { examId: saved.id });
     return { success: true, exam: saved };
   } catch (err) {
     console.error('[examService] saveExam error:', err);
@@ -113,6 +128,7 @@ export async function deleteExam(examId) {
     if (typeof window !== 'undefined') {
       window.dispatchEvent(new Event('exams_updated'));
     }
+    broadcastGlobalEvent('exams_changed', { examId, deleted: true });
     return { success: true };
   }
 
@@ -123,6 +139,7 @@ export async function deleteExam(examId) {
     if (typeof window !== 'undefined') {
       window.dispatchEvent(new Event('exams_updated'));
     }
+    broadcastGlobalEvent('exams_changed', { examId, deleted: true });
     return { success: true };
   } catch (err) {
     console.error('[examService] deleteExam error:', err);
@@ -1007,6 +1024,16 @@ function getAllExamSessionsFromLocal() {
 
 // ─── Online Exam Rooms (Phòng thi trực tuyến) ───────────────────────────────────
 
+let examRoomsTableAvailable = null;
+
+function markExamRoomsTableIfMissing(error) {
+  if (!error) return;
+  const msg = String(error.message || '');
+  if (error.code === 'PGRST205' || error.status === 404 || /not find the table|does not exist/i.test(msg)) {
+    examRoomsTableAvailable = false;
+  }
+}
+
 function getRoomsFromLocal() {
   try {
     const raw = localStorage.getItem(ROOMS_KEY);
@@ -1056,23 +1083,27 @@ export async function createExamRoom(roomData) {
   saveRoomToLocal(room);
 
   if (isSupabaseReady()) {
-    // 1. Thử ghi vào bảng chuyên dụng exam_rooms nếu đã tạo
-    try {
-      await supabase.from('exam_rooms').upsert({
-        id: room.id,
-        exam_id: room.exam_id,
-        exam_title: room.exam_title,
-        status: room.status,
-        duration: room.duration,
-        shuffle_questions: room.shuffle_questions,
-        shuffle_answers: room.shuffle_answers,
-        max_violations: room.max_violations,
-        force_fullscreen: room.force_fullscreen,
-        cached_svgs: room.cached_svgs,
-        exam_data: room.exam_data,
-        created_at: room.created_at
-      }, { onConflict: 'id' });
-    } catch {}
+    // 1. Thử ghi vào bảng chuyên dụng exam_rooms nếu bảng này tồn tại
+    if (examRoomsTableAvailable !== false) {
+      try {
+        const { error } = await supabase.from('exam_rooms').upsert({
+          id: room.id,
+          exam_id: room.exam_id,
+          exam_title: room.exam_title,
+          status: room.status,
+          duration: room.duration,
+          shuffle_questions: room.shuffle_questions,
+          shuffle_answers: room.shuffle_answers,
+          max_violations: room.max_violations,
+          force_fullscreen: room.force_fullscreen,
+          cached_svgs: room.cached_svgs,
+          exam_data: room.exam_data,
+          created_at: room.created_at
+        }, { onConflict: 'id' });
+        if (error) markExamRoomsTableIfMissing(error);
+        else examRoomsTableAvailable = true;
+      } catch {}
+    }
 
     // 2. Đồng thời lưu vào system_settings (bảng luôn sẵn có trong database)
     // Giúp tab ẩn danh và mọi thiết bị học sinh truy cập được phòng thi ngay lập tức
@@ -1086,6 +1117,12 @@ export async function createExamRoom(roomData) {
     }
   }
 
+  broadcastGlobalEvent('exam_rooms_changed', { roomId: room.id, examId: room.exam_id, status: room.status });
+  broadcastRoomEvent(room.id, 'room_status', { id: room.id, status: room.status });
+  if (typeof window !== 'undefined') {
+    window.dispatchEvent(new Event('exam_rooms_updated'));
+  }
+
   return room;
 }
 
@@ -1094,25 +1131,30 @@ export async function getExamRoom(roomId) {
 
   // 1. Kiểm tra Supabase nếu có
   if (isSupabaseReady()) {
-    // 1a. Thử từ bảng exam_rooms
-    try {
-      const { data, error } = await supabase
-        .from('exam_rooms')
-        .select('*')
-        .eq('id', roomId)
-        .maybeSingle();
+    // 1a. Thử từ bảng exam_rooms nếu bảng tồn tại
+    if (examRoomsTableAvailable !== false) {
+      try {
+        const { data, error } = await supabase
+          .from('exam_rooms')
+          .select('*')
+          .eq('id', roomId)
+          .maybeSingle();
 
-      if (!error && data) {
-        const localRooms = getRoomsFromLocal();
-        const existingLocal = localRooms.find(r => r.id === roomId);
-        const merged = {
-          ...data,
-          students_attempted: { ...(existingLocal?.students_attempted || {}), ...(data.students_attempted || {}) }
-        };
-        saveRoomToLocal(merged);
-        return merged;
-      }
-    } catch {}
+        if (error) {
+          markExamRoomsTableIfMissing(error);
+        } else if (data) {
+          examRoomsTableAvailable = true;
+          const localRooms = getRoomsFromLocal();
+          const existingLocal = localRooms.find(r => r.id === roomId);
+          const merged = {
+            ...data,
+            students_attempted: { ...(existingLocal?.students_attempted || {}), ...(data.students_attempted || {}) }
+          };
+          saveRoomToLocal(merged);
+          return merged;
+        }
+      } catch {}
+    }
 
     // 1b. Thử từ system_settings (key: exam_room_${roomId})
     try {
@@ -1157,12 +1199,15 @@ export async function closeExamRoom(roomId) {
   saveRoomToLocal(room);
 
   if (isSupabaseReady()) {
-    try {
-      await supabase.from('exam_rooms').update({
-        status: 'closed',
-        cached_svgs: null
-      }).eq('id', roomId);
-    } catch {}
+    if (examRoomsTableAvailable !== false) {
+      try {
+        const { error } = await supabase.from('exam_rooms').update({
+          status: 'closed',
+          cached_svgs: null
+        }).eq('id', roomId);
+        if (error) markExamRoomsTableIfMissing(error);
+      } catch {}
+    }
 
     try {
       await supabase.from('system_settings').upsert({
@@ -1172,17 +1217,63 @@ export async function closeExamRoom(roomId) {
     } catch {}
   }
 
+  broadcastGlobalEvent('exam_rooms_changed', { roomId, status: 'closed' });
+  broadcastRoomEvent(roomId, 'room_status', { id: roomId, status: 'closed' });
+  if (typeof window !== 'undefined') {
+    window.dispatchEvent(new Event('exam_rooms_updated'));
+  }
+
   return true;
 }
 
 export async function deleteExamRoom(roomId) {
   deleteRoomFromLocal(roomId);
   if (isSupabaseReady()) {
-    try { await supabase.from('exam_rooms').delete().eq('id', roomId); } catch {}
+    if (examRoomsTableAvailable !== false) {
+      try {
+        const { error } = await supabase.from('exam_rooms').delete().eq('id', roomId);
+        if (error) markExamRoomsTableIfMissing(error);
+      } catch {}
+    }
     try { await supabase.from('system_settings').delete().eq('key', `exam_room_${roomId}`); } catch {}
     try { await supabase.from('system_settings').delete().eq('key', `exam_subs_${roomId}`); } catch {}
+    try { await supabase.from('system_settings').delete().eq('key', `exam_violations_${roomId}`); } catch {}
+  }
+  broadcastGlobalEvent('exam_rooms_changed', { roomId, status: 'deleted' });
+  broadcastRoomEvent(roomId, 'room_status', { id: roomId, status: 'closed' });
+  if (typeof window !== 'undefined') {
+    window.dispatchEvent(new Event('exam_rooms_updated'));
   }
   return true;
+}
+
+export function subscribeToExamRooms(onChange) {
+  if (!isSupabaseReady()) return () => {};
+
+  const unsubBroadcast = subscribeGlobalEvent('exam_rooms_changed', (payload) => {
+    if (onChange) onChange(payload);
+  });
+
+  const channel = supabase
+    .channel(`exam-rooms-watch-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`)
+    .on(
+      'postgres_changes',
+      { event: '*', schema: 'public', table: 'system_settings' },
+      (payload) => {
+        const k = payload?.new?.key || payload?.old?.key || '';
+        if (k.startsWith('exam_room_') && onChange) {
+          onChange(payload?.new?.value || { id: k.replace('exam_room_', '') });
+        }
+      }
+    )
+    .subscribe();
+
+  return () => {
+    try {
+      unsubBroadcast();
+      supabase.removeChannel(channel);
+    } catch {}
+  };
 }
 
 export async function getActiveRoomsByExamId(examId) {
@@ -1195,16 +1286,21 @@ export async function getAllExamRooms() {
   if (!isSupabaseReady()) return localRooms;
 
   let remoteRooms = [];
-  // 1. Thử exam_rooms
-  try {
-    const { data, error } = await supabase
-      .from('exam_rooms')
-      .select('*')
-      .order('created_at', { ascending: false });
-    if (!error && Array.isArray(data) && data.length > 0) {
-      remoteRooms = data;
-    }
-  } catch {}
+  // 1. Thử exam_rooms (bỏ qua nếu đã biết bảng chưa tạo)
+  if (examRoomsTableAvailable !== false) {
+    try {
+      const { data, error } = await supabase
+        .from('exam_rooms')
+        .select('*')
+        .order('created_at', { ascending: false });
+      if (error) {
+        markExamRoomsTableIfMissing(error);
+      } else if (Array.isArray(data) && data.length > 0) {
+        examRoomsTableAvailable = true;
+        remoteRooms = data;
+      }
+    } catch {}
+  }
 
   // 2. Thử system_settings
   if (remoteRooms.length === 0) {
@@ -1219,17 +1315,20 @@ export async function getAllExamRooms() {
     } catch {}
   }
 
-  // 3. Tự động đồng bộ các phòng local chưa có trên remote lên system_settings
-  for (const lr of localRooms) {
-    if (lr.status === 'active' && !remoteRooms.some(rr => rr.id === lr.id)) {
-      try {
-        await supabase.from('system_settings').upsert({
-          key: `exam_room_${lr.id}`,
-          value: lr
-        }, { onConflict: 'key' });
-      } catch {}
-      remoteRooms.push(lr);
-    }
+  // 3. Đồng bộ nền các phòng local còn active chưa có trên remote lên system_settings
+  const unsyncedActive = localRooms.filter(
+    lr => lr.status === 'active' && !remoteRooms.some(rr => rr.id === lr.id)
+  );
+  if (unsyncedActive.length > 0) {
+    Promise.all(
+      unsyncedActive.map(lr =>
+        supabase.from('system_settings').upsert(
+          { key: `exam_room_${lr.id}`, value: lr },
+          { onConflict: 'key' }
+        ).catch(() => {})
+      )
+    );
+    remoteRooms.push(...unsyncedActive);
   }
 
   if (remoteRooms.length > 0) {
@@ -1239,7 +1338,9 @@ export async function getAllExamRooms() {
       if (!map.has(r.id)) map.set(r.id, r);
     });
     const merged = Array.from(map.values());
-    localStorage.setItem(ROOMS_KEY, JSON.stringify(merged));
+    try {
+      localStorage.setItem(ROOMS_KEY, JSON.stringify(merged));
+    } catch {}
     return merged;
   }
 
@@ -1316,7 +1417,8 @@ export async function submitRoomExamSession({
   totalQuestions,
   timeSpent,
   violationsCount = 0,
-  isViolationSubmit = false
+  isViolationSubmit = false,
+  shuffleLayout = null
 }) {
   const sessionItem = {
     id: `rs_${Date.now()}_${Math.random().toString(36).substring(2, 6)}`,
@@ -1334,6 +1436,7 @@ export async function submitRoomExamSession({
     timeSpent,
     violationsCount,
     isViolationSubmit,
+    ...(Array.isArray(shuffleLayout) && shuffleLayout.length > 0 ? { shuffleLayout } : {}),
     submittedAt: new Date().toISOString()
   };
 
@@ -1376,12 +1479,17 @@ export async function submitRoomExamSession({
     timeSpent
   });
 
+  // Phát tín hiệu realtime ngay lập tức (~50ms) để giáo viên thấy bài nộp không cần chờ DB xong
+  broadcastRoomEvent(roomId, 'submitted', sessionItem);
+
   // 3. Đẩy lên Supabase system_settings & exam_sessions nếu có
   if (isSupabaseReady()) {
     try {
       const { data } = await supabase.from('system_settings').select('value').eq('key', `exam_subs_${roomId}`).maybeSingle();
       const subs = Array.isArray(data?.value) ? data.value : [];
-      subs.unshift(sessionItem);
+      if (!subs.some(s => s?.id === sessionItem.id)) {
+        subs.unshift(sessionItem);
+      }
       await supabase.from('system_settings').upsert({ key: `exam_subs_${roomId}`, value: subs }, { onConflict: 'key' });
     } catch {}
 
@@ -1405,6 +1513,92 @@ export async function submitRoomExamSession({
   }
 
   return { success: true, session: sessionItem };
+}
+
+/**
+ * Báo cáo vi phạm trong phòng thi trực tuyến theo thời gian thực + lưu vết vào Supabase.
+ */
+export async function reportRoomViolation({
+  roomId,
+  examId,
+  studentId,
+  studentName,
+  studentClass = '',
+  reason = '',
+  violationsCount = 1,
+  maxAllowed = 1,
+  isFinalSubmit = false,
+}) {
+  if (!roomId) return null;
+  const entry = {
+    id: `viol_${Date.now()}_${Math.random().toString(36).substring(2, 6)}`,
+    roomId,
+    examId,
+    studentId: studentId || 'Thí sinh',
+    studentName: studentName || 'Thí sinh',
+    studentClass: studentClass || '',
+    reason: reason || 'Rời khỏi màn hình bài thi',
+    violationsCount: Number(violationsCount) || 1,
+    maxAllowed: Number(maxAllowed) || 0,
+    isFinalSubmit: Boolean(isFinalSubmit),
+    timestamp: new Date().toISOString(),
+  };
+
+  // Bắn ngay qua Supabase Broadcast để màn hình giáo viên báo động tức thì
+  broadcastRoomEvent(roomId, 'violation', entry);
+
+  // Lưu localStorage backup
+  try {
+    const all = JSON.parse(localStorage.getItem(ROOM_VIOLATIONS_KEY) || '{}');
+    if (!Array.isArray(all[roomId])) all[roomId] = [];
+    all[roomId].unshift(entry);
+    all[roomId] = all[roomId].slice(0, 100);
+    localStorage.setItem(ROOM_VIOLATIONS_KEY, JSON.stringify(all));
+  } catch {}
+
+  if (isSupabaseReady()) {
+    try {
+      const { data } = await supabase
+        .from('system_settings')
+        .select('value')
+        .eq('key', `exam_violations_${roomId}`)
+        .maybeSingle();
+      const list = Array.isArray(data?.value) ? data.value : [];
+      list.unshift(entry);
+      await supabase
+        .from('system_settings')
+        .upsert({ key: `exam_violations_${roomId}`, value: list.slice(0, 100) }, { onConflict: 'key' });
+    } catch {}
+  }
+
+  return entry;
+}
+
+export async function getExamRoomViolations(roomId) {
+  if (!roomId) return [];
+  let localList = [];
+  try {
+    const all = JSON.parse(localStorage.getItem(ROOM_VIOLATIONS_KEY) || '{}');
+    localList = Array.isArray(all[roomId]) ? all[roomId] : [];
+  } catch {}
+
+  if (isSupabaseReady()) {
+    try {
+      const { data } = await supabase
+        .from('system_settings')
+        .select('value')
+        .eq('key', `exam_violations_${roomId}`)
+        .maybeSingle();
+      if (data && Array.isArray(data.value)) {
+        const map = new Map();
+        localList.forEach(v => map.set(v.id, v));
+        data.value.forEach(v => map.set(v.id, v));
+        return Array.from(map.values()).sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
+      }
+    } catch {}
+  }
+
+  return localList;
 }
 
 export async function getExamRoomSubmissions(roomId) {

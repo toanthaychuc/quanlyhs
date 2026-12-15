@@ -1,16 +1,15 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { createPortal } from 'react-dom';
-import { motion, LayoutGroup } from 'framer-motion';
+import { motion, LayoutGroup, AnimatePresence } from 'framer-motion';
 import { useDebouncedValue } from '../hooks/useDebouncedValue';
 import { Plus, X, Edit, Trash2, Upload, FileText, ChevronRight, Save, Sigma, Search, SquareSigma, BookOpen, Download, PanelLeftClose, PanelLeftOpen } from 'lucide-react';
 import { useRole } from '../context/RoleContext';
 import { getFormulas, getLocalFormulas, getFormulaCachedSvgs, addFormula, updateFormula, deleteFormula, updateFormulaOrders, subscribeToFormulas } from '../services/formulaService';
 import MathView from '../components/MathView';
 import LatexCodeEditor from '../components/LatexCodeEditor';
+import AnimatedPopup from '../components/AnimatedPopup';
 import {
   extractTikzBlocks,
   buildFormulaCachedSvgs,
-  checkBackendHealth,
   warmUpCompilerBackend,
 } from '../utils/tikzCacheUtils';
 import { stripLatexPlaceholders } from '../utils/latexQuestionParser';
@@ -45,16 +44,17 @@ const Formulas = () => {
   }, []);
   
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [mobileFormulaPane, setMobileFormulaPane] = useState('code');
 
   useEffect(() => {
     if (isModalOpen) warmUpCompilerBackend();
   }, [isModalOpen]);
   const [editId, setEditId] = useState(null);
   const [formData, setFormData] = useState({ title: '', content: '', order_index: 0, class_level: '', cached_svgs: {} });
+  const initialFormulaSeedRef = useRef(null);
   const debouncedFormulaContent = useDebouncedValue(formData.content, 260);
+  const effectiveFormulaContent = initialFormulaSeedRef.current !== null ? initialFormulaSeedRef.current : debouncedFormulaContent;
   const [isSaving, setIsSaving] = useState(false);
-  const [isSyncingTikz, setIsSyncingTikz] = useState(false);
-  const [syncProgress, setSyncProgress] = useState({ done: 0, total: 0 });
   const [isDragging, setIsDragging] = useState(false);
   
   // Drag and drop states for list reordering
@@ -329,6 +329,7 @@ const Formulas = () => {
 
   const openAddModal = () => {
     if (!isTeacher) return;
+    initialFormulaSeedRef.current = '';
     setEditId(null);
     setFormData({ title: '', content: '', order_index: formulas.length, class_level: '', cached_svgs: {} });
     setIsModalOpen(true);
@@ -343,6 +344,7 @@ const Formulas = () => {
       svgs = await getFormulaCachedSvgs(formula.id);
       if (svgs) svgsCacheRef.current[formula.id] = svgs;
     }
+    initialFormulaSeedRef.current = formula.content || '';
     setFormData({ 
       title: formula.title, 
       content: formula.content || '', 
@@ -425,52 +427,11 @@ const Formulas = () => {
     }
   };
 
-  const handleSyncAllTikz = async () => {
-    if (!isTeacher) return;
-
-    const isLive = await checkBackendHealth();
-    if (!isLive) {
-      alert("Máy chủ biên dịch LaTeX (backend) chưa được bật hoặc chưa phản hồi.\n\nThầy hãy chạy backend local ('cd backend && npm start') hoặc đợi Render thức dậy rồi bấm lại nhé!");
-      return;
-    }
-
-    const formulasWithTikz = formulas.filter(f => f.content && extractTikzBlocks(f.content).length > 0);
-    if (formulasWithTikz.length === 0) {
-      alert("Hiện không có mục công thức nào chứa hình TikZ cần đồng bộ.");
-      return;
-    }
-
-    setIsSyncingTikz(true);
-    setSyncProgress({ done: 0, total: formulasWithTikz.length });
-
-    let successCount = 0;
-    const updatedFormulas = [...formulas];
-
-    for (let i = 0; i < formulasWithTikz.length; i++) {
-      const formula = formulasWithTikz[i];
-      try {
-        const cached_svgs = await buildFormulaCachedSvgs(formula.content, formula.cached_svgs || {});
-        await updateFormula(formula.id, { cached_svgs });
-        const idx = updatedFormulas.findIndex(f => f.id === formula.id);
-        if (idx !== -1) {
-          updatedFormulas[idx] = { ...updatedFormulas[idx], cached_svgs };
-        }
-        successCount++;
-      } catch (err) {
-        console.error(`Lỗi khi đồng bộ TikZ cho ${formula.title}:`, err);
-      }
-      setSyncProgress({ done: i + 1, total: formulasWithTikz.length });
-    }
-
-    setFormulas(updatedFormulas);
-    setIsSyncingTikz(false);
-    alert(`Đã hoàn tất đồng bộ hình TikZ lên Cloud cho ${successCount}/${formulasWithTikz.length} mục công thức!`);
-  };
-
   const processFile = (file) => {
     const reader = new FileReader();
     reader.onload = (event) => {
       const content = String(event.target.result || '').normalize('NFC');
+      initialFormulaSeedRef.current = content;
       setFormData(prev => ({ ...prev, content }));
     };
     reader.readAsText(file);
@@ -581,7 +542,7 @@ const Formulas = () => {
             <Search size={18} className="search-icon" />
             <input 
               type="text"
-              placeholder="Tìm kiếm danh mục, mục con (VD: Tập hợp, Định lý...)"
+              placeholder="Tìm kiếm danh mục, mục con"
               value={globalSearchQuery}
               onChange={(e) => {
                 setGlobalSearchQuery(e.target.value);
@@ -634,23 +595,9 @@ const Formulas = () => {
 
         {isTeacher && (
           <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center', flexShrink: 0 }}>
-            <button
-              type="button"
-              className="btn btn-outline"
-              onClick={handleSyncAllTikz}
-              disabled={isSyncingTikz}
-              title="Biên dịch và lưu sẵn hình TikZ lên Cloud để học sinh và thầy mở tức thì 0 giây"
-              style={{ fontSize: '0.875rem', padding: '0.5rem 0.85rem', display: 'flex', alignItems: 'center', gap: '0.4rem' }}
-            >
-              {isSyncingTikz ? (
-                <>⏳ Đang lưu hình ({syncProgress.done}/{syncProgress.total})...</>
-              ) : (
-                <>⚡ Đồng bộ hình TikZ</>
-              )}
-            </button>
             <button className="btn btn-primary" onClick={openAddModal}>
               <Plus size={20} />
-              Thêm mục mới
+              Thêm mục
             </button>
           </div>
         )}
@@ -658,13 +605,20 @@ const Formulas = () => {
 
       <div className="formulas-layout">
         {/* Mobile Backdrop when Category Sidebar is Open */}
-        {isSidebarOpen && (
-          <div 
-            className="formulas-mobile-backdrop"
-            onClick={() => setIsSidebarOpen(false)}
-            aria-hidden="true"
-          />
-        )}
+        <AnimatePresence>
+          {isSidebarOpen && (
+            <motion.div
+              key="formulas-mobile-backdrop"
+              className="formulas-mobile-backdrop"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.2 }}
+              onClick={() => setIsSidebarOpen(false)}
+              aria-hidden="true"
+            />
+          )}
+        </AnimatePresence>
 
         <div className={`formulas-sidebar glass ${!isSidebarOpen ? 'collapsed' : ''}`}>
           <div className="formulas-sidebar-inner" style={{ flex: 1, minHeight: 0, display: 'flex', flexDirection: 'column', width: '100%' }}>
@@ -744,9 +698,9 @@ const Formulas = () => {
             <motion.div
               key={activeFormula.id}
               className="formula-content-container"
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.18, ease: 'easeOut' }}
             >
               <div className="formula-main-header">
                 <button
@@ -791,9 +745,12 @@ const Formulas = () => {
         </div>
       </div>
 
-      {isTeacher && isModalOpen && createPortal(
-        <div className="modal-overlay latex-fullscreen-overlay">
-          <div className="modal-content formulas-modal latex-fullscreen-modal">
+      <AnimatedPopup
+        isOpen={Boolean(isTeacher && isModalOpen)}
+        overlayClassName="modal-overlay latex-fullscreen-overlay"
+        containerClassName="modal-content formulas-modal latex-fullscreen-modal"
+        fullscreen
+      >
             <div className="modal-header">
               <h3>{editId ? 'Sửa mục công thức' : 'Thêm mục công thức'}</h3>
               <button className="icon-btn" onClick={() => setIsModalOpen(false)}>
@@ -866,8 +823,41 @@ const Formulas = () => {
                  {/* Removed hint text */}
               </div>
 
+              <LayoutGroup id="formulas-mobile-ed-switch">
+                <div className="mobile-editor-switcher">
+                  <button
+                    type="button"
+                    className={`m-ed-switch-btn ${mobileFormulaPane === 'code' ? 'active' : ''}`}
+                    onClick={() => setMobileFormulaPane('code')}
+                  >
+                    {mobileFormulaPane === 'code' && (
+                      <motion.span
+                        layoutId="formulas-mobile-ed-pill"
+                        className="m-ed-active-pill"
+                        transition={{ type: 'spring', stiffness: 450, damping: 34, mass: 0.78 }}
+                      />
+                    )}
+                    <span className="m-ed-switch-label">Mã nguồn LaTeX</span>
+                  </button>
+                  <button
+                    type="button"
+                    className={`m-ed-switch-btn ${mobileFormulaPane === 'preview' ? 'active' : ''}`}
+                    onClick={() => setMobileFormulaPane('preview')}
+                  >
+                    {mobileFormulaPane === 'preview' && (
+                      <motion.span
+                        layoutId="formulas-mobile-ed-pill"
+                        className="m-ed-active-pill"
+                        transition={{ type: 'spring', stiffness: 450, damping: 34, mass: 0.78 }}
+                      />
+                    )}
+                    <span className="m-ed-switch-label">Xem trước</span>
+                  </button>
+                </div>
+              </LayoutGroup>
+
               <div 
-                className={`split-view-container ${isDragging ? 'dragging' : ''}`}
+                className={`split-view-container mobile-show-${mobileFormulaPane} ${isDragging ? 'dragging' : ''}`}
                 onDragEnter={handleDragEnter}
                 onDragOver={handleDragOver}
                 onDragLeave={handleDragLeave}
@@ -880,6 +870,7 @@ const Formulas = () => {
                     contextMode="formula"
                     value={formData.content}
                     onChange={(e) => {
+                      initialFormulaSeedRef.current = null;
                       const val = e.target.value.normalize('NFC');
                       setFormData((prev) => ({ ...prev, content: val }));
                     }}
@@ -897,8 +888,8 @@ const Formulas = () => {
                 <div className="preview-pane" 
                      onMouseUp={handlePreviewDoubleClick}
                      style={{ flex: 1, overflowY: 'auto', border: '1px solid var(--border-color)', borderRadius: '8px', padding: '1rem', backgroundColor: 'var(--card-bg)', fontSize: '1.08rem', lineHeight: 1.65 }}>
-                  {debouncedFormulaContent ? (
-                    <MathView text={debouncedFormulaContent} cachedSvgs={formData.cached_svgs} />
+                  {effectiveFormulaContent ? (
+                    <MathView text={effectiveFormulaContent} cachedSvgs={formData.cached_svgs} />
                   ) : (
                     <div className="empty-content" style={{ color: 'var(--text-muted)', textAlign: 'center', marginTop: '2rem' }}>Chưa có nội dung xem trước.</div>
                   )}
@@ -912,10 +903,7 @@ const Formulas = () => {
                 </button>
               </div>
             </form>
-          </div>
-        </div>,
-        document.body
-      )}
+      </AnimatedPopup>
     </div>
   );
 };

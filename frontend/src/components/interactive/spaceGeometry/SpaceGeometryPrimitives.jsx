@@ -495,22 +495,174 @@ export const ShapeHierarchySelect = ({ value, onChange, categories = [], shapes 
   );
 };
 
-export const PlaneMesh = ({ vertices, selected, color = '#3b82f6', opacity = 0.35, borderColor }) => {
+const computeSegmentFacesData = (p1, p2, shape, shapeCenter) => {
+  if (!p1 || !p2 || !shape?.faces || !shape?.vertices) return [];
+  const matched = [];
+  shape.faces.forEach((face) => {
+    const faceVerts = face.map((v) => shape.vertices[v]).filter(Boolean);
+    const res = isSegmentOnFace(p1, p2, faceVerts, shapeCenter);
+    if (res) matched.push(res);
+  });
+  return matched;
+};
+
+const isSegmentVisibleFromCamera = (
+  cameraPos,
+  facesData,
+  occlusionSamples,
+  shapeTriangles,
+  isExternalLine = false
+) => {
+  if (facesData.length > 0 && !isExternalLine) {
+    for (const fd of facesData) {
+      const camDir = new THREE.Vector3().subVectors(cameraPos, fd.center);
+      if (fd.n.dot(camDir) > -0.01) return true;
+    }
+    return false;
+  }
+  if (occlusionSamples.length > 0 && shapeTriangles.length > 0) {
+    let occCount = 0;
+    let midOcc = false;
+    for (let idx = 0; idx < occlusionSamples.length; idx++) {
+      if (isPointOccludedByShape(occlusionSamples[idx], cameraPos, shapeTriangles)) {
+        occCount++;
+        if (idx === 2) midOcc = true;
+      }
+    }
+    return !(midOcc || occCount >= 2);
+  }
+  return true;
+};
+
+const PlaneEdgeLine = ({
+  p1,
+  p2,
+  shape,
+  shapeCenter,
+  shapeTriangles,
+  useDashed = true,
+  color,
+  lineWidth = 2.5,
+  renderOrder = 9,
+}) => {
+  const solidRef = useRef();
+  const dashedRef = useRef();
+
+  const facesData = useMemo(
+    () => computeSegmentFacesData(p1, p2, shape, shapeCenter),
+    [p1, p2, shape, shapeCenter]
+  );
+
+  const occlusionSamples = useMemo(() => {
+    if (!p1 || !p2) return [];
+    return [0.15, 0.35, 0.5, 0.65, 0.85].map((t) => new THREE.Vector3().lerpVectors(p1, p2, t));
+  }, [p1, p2]);
+
+  const pts = useMemo(
+    () => (p1 && p2 ? [[p1.x, p1.y, p1.z], [p2.x, p2.y, p2.z]] : null),
+    [p1, p2]
+  );
+
+  useEffect(() => {
+    if (dashedRef.current) dashedRef.current.computeLineDistances();
+  }, [p1, p2]);
+
+  useFrame(({ camera }) => {
+    if (!solidRef.current || !dashedRef.current) return;
+    if (!useDashed || !shape) {
+      solidRef.current.visible = true;
+      dashedRef.current.visible = false;
+      return;
+    }
+    const isVisible = isSegmentVisibleFromCamera(
+      camera.position,
+      facesData,
+      occlusionSamples,
+      shapeTriangles,
+      false
+    );
+    solidRef.current.visible = isVisible;
+    dashedRef.current.visible = !isVisible;
+  });
+
+  if (!pts) return null;
+
+  return (
+    <group>
+      <Line
+        ref={solidRef}
+        points={pts}
+        color={color}
+        lineWidth={lineWidth}
+        depthTest={false}
+        renderOrder={renderOrder}
+      />
+      <Line
+        ref={dashedRef}
+        points={pts}
+        color={color}
+        lineWidth={Math.max(1.8, lineWidth - 0.3)}
+        dashed
+        dashSize={0.2}
+        gapSize={0.18}
+        depthTest={false}
+        renderOrder={renderOrder}
+      />
+    </group>
+  );
+};
+
+export const PlaneMesh = ({
+  vertices,
+  selected,
+  shape = null,
+  useDashed = true,
+  color = '#3b82f6',
+  opacity = 0.35,
+  borderColor,
+  isInteractive = false,
+  isSelectedByCursor = false,
+  onSelect,
+}) => {
+  const [hovered, setHovered] = useState(false);
+  const downPosRef = useRef({ x: 0, y: 0 });
+
+  useEffect(() => {
+    return () => {
+      if (isInteractive) document.body.style.cursor = 'auto';
+    };
+  }, [isInteractive]);
+
   const { geometry, orderedPts } = useMemo(() => {
     if (selected.length < 3) return { geometry: null, orderedPts: [] };
     const pts = selected.map((v) => vertices[v]).filter(Boolean);
     if (pts.length < 3) return { geometry: null, orderedPts: [] };
 
-    const n = new THREE.Vector3()
-      .crossVectors(
-        new THREE.Vector3().subVectors(pts[1], pts[0]),
-        new THREE.Vector3().subVectors(pts[2], pts[0])
-      )
-      .normalize();
+    let bestNormal = null;
+    let bestAreaSq = 0;
+    for (let i = 0; i < pts.length; i++) {
+      for (let j = i + 1; j < pts.length; j++) {
+        for (let k = j + 1; k < pts.length; k++) {
+          const cross = new THREE.Vector3().crossVectors(
+            new THREE.Vector3().subVectors(pts[j], pts[i]),
+            new THREE.Vector3().subVectors(pts[k], pts[i])
+          );
+          if (cross.lengthSq() > bestAreaSq) {
+            bestAreaSq = cross.lengthSq();
+            bestNormal = cross;
+          }
+        }
+      }
+    }
+    if (!bestNormal || bestAreaSq < 1e-8) return { geometry: null, orderedPts: [] };
+
+    const n = bestNormal.normalize();
     const center = new THREE.Vector3();
     pts.forEach((p) => center.add(p));
     center.divideScalar(pts.length);
-    const u = new THREE.Vector3().subVectors(pts[0], center).normalize();
+    const refPt = pts.find((p) => p.distanceToSquared(center) > 1e-8);
+    if (!refPt) return { geometry: null, orderedPts: [] };
+    const u = new THREE.Vector3().subVectors(refPt, center).normalize();
     const w = new THREE.Vector3().crossVectors(n, u).normalize();
     const ordered = [...pts].sort((a, b) => {
       const da = new THREE.Vector3().subVectors(a, center);
@@ -526,17 +678,93 @@ export const PlaneMesh = ({ vertices, selected, color = '#3b82f6', opacity = 0.3
     return { geometry: geom, orderedPts: ordered };
   }, [vertices, selected]);
 
+  const shapeCenter = useMemo(() => {
+    if (!shape?.vertices) return new THREE.Vector3();
+    const vals = Object.values(shape.vertices).filter(Boolean);
+    if (vals.length === 0) return new THREE.Vector3();
+    const sum = vals.reduce((acc, v) => acc.add(v.clone()), new THREE.Vector3());
+    return sum.divideScalar(vals.length);
+  }, [shape]);
+
+  const shapeTriangles = useMemo(() => buildShapeTriangles(shape), [shape]);
+
   if (!geometry) return null;
-  const loopPts = orderedPts.length >= 3 ? [...orderedPts, orderedPts[0]] : null;
+  const isHover = isInteractive && hovered;
+  const activeOpacity = isSelectedByCursor
+    ? Math.max(opacity, 0.54)
+    : isHover
+      ? Math.max(opacity, 0.48)
+      : opacity;
+  const activeBorder = isSelectedByCursor ? '#f59e0b' : isHover ? '#0284c7' : borderColor || color;
+  const borderWidth = isSelectedByCursor || isHover ? 4 : 2.5;
+  const borderRenderOrder = isSelectedByCursor ? 14 : 9;
 
   return (
     <group>
-      <mesh geometry={geometry}>
-        <meshBasicMaterial color={color} transparent opacity={opacity} side={THREE.DoubleSide} depthWrite={false} />
+      <mesh
+        geometry={geometry}
+        onPointerOver={
+          isInteractive
+            ? (e) => {
+                e.stopPropagation();
+                setHovered(true);
+                document.body.style.cursor = 'pointer';
+              }
+            : undefined
+        }
+        onPointerOut={
+          isInteractive
+            ? (e) => {
+                e.stopPropagation();
+                setHovered(false);
+                document.body.style.cursor = 'auto';
+              }
+            : undefined
+        }
+        onPointerDown={
+          isInteractive
+            ? (e) => {
+                downPosRef.current = { x: e.clientX, y: e.clientY };
+              }
+            : undefined
+        }
+        onClick={
+          isInteractive
+            ? (e) => {
+                e.stopPropagation();
+                if (
+                  Math.hypot(e.clientX - downPosRef.current.x, e.clientY - downPosRef.current.y) <= 6 &&
+                  onSelect
+                ) {
+                  onSelect();
+                }
+              }
+            : undefined
+        }
+      >
+        <meshBasicMaterial
+          color={isSelectedByCursor ? '#fbbf24' : color}
+          transparent
+          opacity={activeOpacity}
+          side={THREE.DoubleSide}
+          depthWrite={false}
+        />
       </mesh>
-      {loopPts && (
-        <Line points={loopPts} color={borderColor || color} lineWidth={2.5} depthTest={false} renderOrder={9} />
-      )}
+      {orderedPts.length >= 3 &&
+        orderedPts.map((pt, idx) => (
+          <PlaneEdgeLine
+            key={`plane-edge-${idx}`}
+            p1={pt}
+            p2={orderedPts[(idx + 1) % orderedPts.length]}
+            shape={shape}
+            shapeCenter={shapeCenter}
+            shapeTriangles={shapeTriangles}
+            useDashed={useDashed}
+            color={activeBorder}
+            lineWidth={borderWidth}
+            renderOrder={borderRenderOrder}
+          />
+        ))}
     </group>
   );
 };
@@ -833,6 +1061,11 @@ export const ShapeEdge = ({
     });
   }, [edgeFaces, shape, shapeCenter]);
 
+  const pts = useMemo(
+    () => (p1 && p2 ? [[p1.x, p1.y, p1.z], [p2.x, p2.y, p2.z]] : null),
+    [p1, p2]
+  );
+
   useEffect(() => {
     if (dashedRef.current) dashedRef.current.computeLineDistances();
   }, [p1, p2]);
@@ -858,7 +1091,7 @@ export const ShapeEdge = ({
     dashedRef.current.visible = !isVisible;
   });
 
-  if (!p1 || !p2) return null;
+  if (!pts) return null;
 
   const isHover = isSelectable && hovered;
   const isHighlighted = isSelected || isHover;
@@ -896,7 +1129,7 @@ export const ShapeEdge = ({
       )}
       {isHighlighted && (
         <Line
-          points={[[p1.x, p1.y, p1.z], [p2.x, p2.y, p2.z]]}
+          points={pts}
           color={isSelected ? '#f59e0b' : '#38bdf8'}
           lineWidth={isSelected ? 5.5 : 5}
           transparent
@@ -905,10 +1138,10 @@ export const ShapeEdge = ({
           renderOrder={13}
         />
       )}
-      <Line ref={solidRef} points={[[p1.x, p1.y, p1.z], [p2.x, p2.y, p2.z]]} color={isSelected ? '#f59e0b' : isHover ? '#0284c7' : '#475569'} lineWidth={isHighlighted ? 3 : 2} />
+      <Line ref={solidRef} points={pts} color={isSelected ? '#f59e0b' : isHover ? '#0284c7' : '#475569'} lineWidth={isHighlighted ? 3 : 2} />
       <Line
         ref={dashedRef}
-        points={[[p1.x, p1.y, p1.z], [p2.x, p2.y, p2.z]]}
+        points={pts}
         color={isSelected ? '#f59e0b' : isHover ? '#0284c7' : '#64748b'}
         lineWidth={isHighlighted ? 3 : 2}
         dashed
@@ -991,16 +1224,10 @@ export const CustomConnectionLine = ({
     return sum.divideScalar(vals.length);
   }, [shape]);
 
-  const facesData = useMemo(() => {
-    if (!p1 || !p2 || !shape || !shape.faces) return [];
-    const matched = [];
-    shape.faces.forEach((face) => {
-      const faceVerts = face.map((v) => shape.vertices[v]).filter(Boolean);
-      const res = isSegmentOnFace(p1, p2, faceVerts, shapeCenter);
-      if (res) matched.push(res);
-    });
-    return matched;
-  }, [p1, p2, shape, shapeCenter]);
+  const facesData = useMemo(
+    () => computeSegmentFacesData(p1, p2, shape, shapeCenter),
+    [p1, p2, shape, shapeCenter]
+  );
 
   const shapeTriangles = useMemo(() => buildShapeTriangles(shape), [shape]);
 
@@ -1008,6 +1235,11 @@ export const CustomConnectionLine = ({
     if (!drawP1 || !drawP2) return [];
     return [0.15, 0.35, 0.5, 0.65, 0.85].map((t) => new THREE.Vector3().lerpVectors(drawP1, drawP2, t));
   }, [drawP1, drawP2]);
+
+  const drawPts = useMemo(
+    () => (drawP1 && drawP2 ? [[drawP1.x, drawP1.y, drawP1.z], [drawP2.x, drawP2.y, drawP2.z]] : null),
+    [drawP1, drawP2]
+  );
 
   useEffect(() => {
     if (dashedRef.current) dashedRef.current.computeLineDistances();
@@ -1026,33 +1258,19 @@ export const CustomConnectionLine = ({
       return;
     }
 
-    let isVisible = true;
-    if (facesData.length > 0 && !isExternalLine) {
-      isVisible = false;
-      for (const fd of facesData) {
-        const camDir = new THREE.Vector3().subVectors(camera.position, fd.center);
-        if (fd.n.dot(camDir) > -0.01) {
-          isVisible = true;
-          break;
-        }
-      }
-    } else if (occlusionSamples.length > 0 && shapeTriangles.length > 0) {
-      let occCount = 0;
-      let midOcc = false;
-      for (let idx = 0; idx < occlusionSamples.length; idx++) {
-        if (isPointOccludedByShape(occlusionSamples[idx], camera.position, shapeTriangles)) {
-          occCount++;
-          if (idx === 2) midOcc = true;
-        }
-      }
-      isVisible = !(midOcc || occCount >= 2);
-    }
+    const isVisible = isSegmentVisibleFromCamera(
+      camera.position,
+      facesData,
+      occlusionSamples,
+      shapeTriangles,
+      isExternalLine
+    );
 
     solidRef.current.visible = isVisible;
     dashedRef.current.visible = !isVisible;
   });
 
-  if (!drawP1 || !drawP2) return null;
+  if (!drawPts) return null;
 
   const lineHovered = isSelectable && (hovered || isHovered);
   const isHighlighted = isSelected || lineHovered;
@@ -1094,7 +1312,7 @@ export const CustomConnectionLine = ({
       )}
       {isHighlighted && (
         <Line
-          points={[[drawP1.x, drawP1.y, drawP1.z], [drawP2.x, drawP2.y, drawP2.z]]}
+          points={drawPts}
           color={isSelected ? '#fbbf24' : '#38bdf8'}
           lineWidth={isSelected ? 7.5 : 7}
           transparent
@@ -1105,13 +1323,13 @@ export const CustomConnectionLine = ({
       )}
       <Line
         ref={solidRef}
-        points={[[drawP1.x, drawP1.y, drawP1.z], [drawP2.x, drawP2.y, drawP2.z]]}
+        points={drawPts}
         color={effectiveColor}
         lineWidth={effectiveWidth}
       />
       <Line
         ref={dashedRef}
-        points={[[drawP1.x, drawP1.y, drawP1.z], [drawP2.x, drawP2.y, drawP2.z]]}
+        points={drawPts}
         color={effectiveColor}
         lineWidth={dashed && !isHighlighted ? 2.2 : effectiveWidth}
         dashed
@@ -1961,6 +2179,7 @@ const PREVIEW_TOOLS = new Set([
   'parallel-line',
   'perp-line',
   'perp-segment',
+  'perp-plane',
   'projection',
   'intersection',
   'reflect-axis',
@@ -1994,6 +2213,7 @@ export const RubberBandPreview3D = ({
       (activeTool === 'parallel-line' ||
         activeTool === 'perp-line' ||
         activeTool === 'perp-segment' ||
+        activeTool === 'perp-plane' ||
         activeTool === 'projection' ||
         activeTool === 'reflect-axis' ||
         activeTool === 'translate-vec') &&
@@ -2133,6 +2353,35 @@ export const RubberBandPreview3D = ({
             if (perpSeg) lines.push({ pts: perpSeg, color: '#dc2626' });
           }
           dots.push({ pos: foot, color: activeTool === 'projection' ? '#10b981' : '#dc2626' });
+        }
+      }
+    }
+  } else if (activeTool === 'perp-plane' && (pickedPoints.length === 2 || pickedPoints.length === 3)) {
+    const pP = activeVertices[pickedPoints[0]];
+    const pA = activeVertices[pickedPoints[1]];
+    if (pickedPoints.length === 2) {
+      const seg = extendPreviewSegment(pA, targetPos);
+      if (seg) lines.push({ pts: seg, color: '#64748b' });
+    } else {
+      const pB = activeVertices[pickedPoints[2]];
+      const sAB = extendPreviewSegment(pA, pB);
+      const sBC = extendPreviewSegment(pB, targetPos);
+      const sCA = extendPreviewSegment(targetPos, pA);
+      if (sAB) lines.push({ pts: sAB, color: '#64748b' });
+      if (sBC) lines.push({ pts: sBC, color: '#64748b' });
+      if (sCA) lines.push({ pts: sCA, color: '#64748b' });
+      if (pP && pA && pB) {
+        const ab = new THREE.Vector3().subVectors(pB, pA);
+        const ac = new THREE.Vector3().subVectors(targetPos, pA);
+        const normal = new THREE.Vector3().crossVectors(ab, ac);
+        const lenSq = normal.lengthSq();
+        if (lenSq > 1e-6) {
+          const ap = new THREE.Vector3().subVectors(pP, pA);
+          const tNorm = ap.dot(normal) / lenSq;
+          const foot = new THREE.Vector3().copy(pP).addScaledVector(normal, -tNorm);
+          const perpSeg = extendPreviewSegment(pP, foot, 0, 0);
+          if (perpSeg) lines.push({ pts: perpSeg, color: '#dc2626' });
+          dots.push({ pos: foot, color: '#dc2626' });
         }
       }
     }

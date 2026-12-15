@@ -2,6 +2,7 @@ import React, { useState, useMemo, useEffect } from 'react';
 import { Canvas, useThree } from '@react-three/fiber';
 import { OrbitControls, Html } from '@react-three/drei';
 import * as THREE from 'three';
+import { CanvasResizeSync } from './CanvasResizeSync';
 import './CrossSection3D.css';
 
 const SHAPES = {
@@ -220,9 +221,9 @@ const CrossSection3D = () => {
     <div className="cross-section-wrapper">
       <div className="cross-section-container">
         <div className="cross-section-visualizer">
-          <div className="interaction-hint">Cuộn chuột để Thu/Phóng - Kéo thả để Xoay</div>
-          <Canvas camera={{ position: [4, 3, 5], fov: 45 }} gl={{ localClippingEnabled: true }}>
+          <Canvas camera={{ position: [4, 3, 5], fov: 45 }} gl={{ localClippingEnabled: true, preserveDrawingBuffer: true, antialias: true }}>
             <ClippingSetup />
+            <CanvasResizeSync />
             <ambientLight intensity={0.5} />
             <directionalLight position={[10, 10, 5]} intensity={1} />
             <OrbitControls />
@@ -383,4 +384,4 @@ const CrossSection3D = () => {
   );
 };
 
-export default CrossSection3D;
+export default React.memo(CrossSection3D);

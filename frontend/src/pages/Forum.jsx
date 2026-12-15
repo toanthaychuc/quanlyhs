@@ -119,6 +119,7 @@ const Forum = () => {
         )}
       </div>
 
+      <div className="forum-scroll-body">
       <div className="social-cards-grid">
         {/* Zalo */}
         <div className="social-card zalo">
@@ -211,6 +212,7 @@ const Forum = () => {
             )}
           </div>
         </div>
+      </div>
       </div>
     </div>
   );

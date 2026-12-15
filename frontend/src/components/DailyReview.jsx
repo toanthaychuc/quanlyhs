@@ -5,6 +5,7 @@ import { generateDailyReviewQuestions, submitDailyReviewAnswer } from '../servic
 import { getGamification, updateGamification } from '../services/examService';
 import { decodeQuestionId } from '../utils/idDecoder';
 import MathView from './MathView';
+import AnimatedPopup from './AnimatedPopup';
 import './DailyReview.css';
 
 const DailyReview = ({ studentId, studentGrade }) => {
@@ -150,9 +151,14 @@ const DailyReview = ({ studentId, studentGrade }) => {
         </button>
       </div>
 
-      {isModalOpen && currentQ && (
-        <div className="dr-modal-overlay">
-          <div className="dr-modal">
+      <AnimatedPopup
+        isOpen={Boolean(isModalOpen && currentQ)}
+        onClose={handleClose}
+        overlayClassName="dr-modal-overlay"
+        containerClassName="dr-modal"
+      >
+        {currentQ && (
+          <>
             <div className="dr-modal-header">
               <h3>
                 <BookOpen size={18}/> Ôn tập mỗi ngày 
@@ -265,9 +271,9 @@ const DailyReview = ({ studentId, studentGrade }) => {
                 </button>
               )}
             </div>
-          </div>
-        </div>
-      )}
+          </>
+        )}
+      </AnimatedPopup>
     </>
   );
 };

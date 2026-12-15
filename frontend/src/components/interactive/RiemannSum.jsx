@@ -1,7 +1,7 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { ZoomIn, ZoomOut, MousePointer2 } from 'lucide-react';
 import 'mathlive';
 import './RiemannSum.css';
+import { useSvgSize } from './useSvgSize';
 
 const formatNum = (num, decimals = 3) => {
   return num.toFixed(decimals).replace('.', ',');
@@ -339,21 +339,7 @@ const RiemannSum = () => {
   const [isDragging, setIsDragging] = useState(false);
   const [dragStart, setDragStart] = useState({ x: 0, y: 0 });
   const svgRef = useRef(null);
-  const [svgSize, setSvgSize] = useState({ width: 600, height: 400 });
-
-  useEffect(() => {
-    const updateSize = () => {
-      if (svgRef.current) {
-        setSvgSize({
-          width: svgRef.current.clientWidth,
-          height: svgRef.current.clientHeight
-        });
-      }
-    };
-    updateSize();
-    window.addEventListener('resize', updateSize);
-    return () => window.removeEventListener('resize', updateSize);
-  }, []);
+  const svgSize = useSvgSize(svgRef, { width: 600, height: 400 });
 
   // Center the coordinate system
   const cx = svgSize.width / 2 + pan.x;
@@ -423,12 +409,6 @@ const RiemannSum = () => {
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [scale]);
-
-  // Handle reset pan
-  const handleResetPan = () => {
-    setPan({ x: 0, y: 100 });
-    setScale(60);
-  };
 
   // Calculate Riemann sum data
   const calculateRiemann = () => {
@@ -869,24 +849,7 @@ const RiemannSum = () => {
             {/* Domain text markers */}
             <text x={toPx(currentFunc.a, 0).px} y={cy + 25} fill="#ef4444" fontWeight="bold" textAnchor="middle">a</text>
             <text x={toPx(currentFunc.b, 0).px} y={cy + 25} fill="#ef4444" fontWeight="bold" textAnchor="middle">b</text>
-
-            <text x="20" y="30" fill="#64748b" fontSize="14" fontWeight="500">
-              <tspan>Kéo chuột để di chuyển đồ thị</tspan>
-              <tspan x="20" dy="20">Cuộn chuột để thu/phóng</tspan>
-            </text>
           </svg>
-        </div>
-
-        <div className="zoom-controls">
-          <button className="zoom-btn" onClick={() => setScale(s => Math.max(10, s - 10))} title="Thu nhỏ">
-            <ZoomOut size={20} />
-          </button>
-          <button className="zoom-btn" onClick={() => setScale(s => Math.min(200, s + 10))} title="Phóng to">
-            <ZoomIn size={20} />
-          </button>
-          <button className="zoom-btn" onClick={handleResetPan} title="Mặc định">
-            <MousePointer2 size={20} />
-          </button>
         </div>
       </div>
     </div>

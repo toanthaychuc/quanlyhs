@@ -1,5 +1,4 @@
 import React, { useState, useEffect, useRef, useMemo } from 'react';
-import { createPortal } from 'react-dom';
 import { motion, LayoutGroup } from 'framer-motion';
 import { useDebouncedValue } from '../hooks/useDebouncedValue';
 import imageCompression from 'browser-image-compression';
@@ -42,6 +41,7 @@ import { supabase } from '../lib/supabase';
 import MathView from '../components/MathView';
 import LatexCodeEditor from '../components/LatexCodeEditor';
 import ExamAnswerKeyTable from '../components/ExamAnswerKeyTable';
+import AnimatedPopup from '../components/AnimatedPopup';
 import {
   parseLatexStringToQuestions,
   groupQuestionsBySection,
@@ -206,8 +206,13 @@ const Assignments = () => {
     };
   }, [isStudent, currentStudentId]);
 
-  // Cache localStorage an toàn (không chặn hoặc crash khi vượt quota)
+  // Cache localStorage an toàn (bỏ qua lần mount đầu vừa đọc từ cache)
+  const skipInitialAsgCacheRef = useRef(true);
   useEffect(() => {
+    if (skipInitialAsgCacheRef.current) {
+      skipInitialAsgCacheRef.current = false;
+      return;
+    }
     try {
       localStorage.setItem(ASSIGNMENTS_STORAGE_KEY, JSON.stringify(assignments));
     } catch {}
@@ -227,6 +232,7 @@ const Assignments = () => {
     const reader = new FileReader();
     reader.onload = (event) => {
       const content = String(event.target.result || '').normalize('NFC');
+      initialAsgSeedRef.current = content;
       setFormData(prev => ({ ...prev, latexCode: content }));
       alert(`Đã nạp thành công mã nguồn từ file "${file.name}"!`);
     };
@@ -271,14 +277,17 @@ const Assignments = () => {
     questionsCount: 20,
     latexCode: ''
   });
+  const initialAsgSeedRef = useRef(null);
   const debouncedAsgLatex = useDebouncedValue(formData.latexCode, 260);
+  const effectiveAsgLatex = initialAsgSeedRef.current !== null ? initialAsgSeedRef.current : debouncedAsgLatex;
   const parsedPreviewQuestions = useMemo(() => {
     if (formData.type !== 'online_latex') return [];
-    return parseLatexStringToQuestions(debouncedAsgLatex, { defaultExplanation: '' });
-  }, [formData.type, debouncedAsgLatex]);
+    return parseLatexStringToQuestions(effectiveAsgLatex, { defaultExplanation: '' });
+  }, [formData.type, effectiveAsgLatex]);
 
   // Modal tạo / chỉnh sửa bài tập
   const [showCreateModal, setShowCreateModal] = useState(false);
+  const [mobileAsgPane, setMobileAsgPane] = useState('code');
   const [editingAssignmentId, setEditingAssignmentId] = useState(null);
   const [expandedProgressId, setExpandedProgressId] = useState(null);
 
@@ -301,6 +310,7 @@ const Assignments = () => {
 
   // Mở modal tạo bài tập mới
   const handleOpenCreateModal = () => {
+    initialAsgSeedRef.current = '';
     setEditingAssignmentId(null);
     setFormData({
       classId: activeClassId,
@@ -317,6 +327,7 @@ const Assignments = () => {
 
   // Mở modal chỉnh sửa đề bài đã có
   const handleOpenEditAssignment = (asg) => {
+    initialAsgSeedRef.current = asg.latexCode || '';
     setEditingAssignmentId(asg.id);
     setFormData({
       classId: asg.classId,
@@ -675,11 +686,12 @@ const Assignments = () => {
         {isTeacher && (
           <button className="btn btn-primary" onClick={handleOpenCreateModal}>
             <Plus size={18} />
-            <span>Giao Bài Tập Mới</span>
+            <span>Giao Bài Tập</span>
           </button>
         )}
       </div>
 
+      <div className="assignments-scroll-body">
       {/* Tabs chọn lớp cho Giáo viên */}
       {isTeacher && classesList.length > 0 && (
         <LayoutGroup id="assignments-class-tabs">
@@ -1134,22 +1146,21 @@ const Assignments = () => {
             <BookOpen size={40} color="#94a3b8" />
             <h3 style={{ marginTop: '0.75rem' }}>Chưa có nhiệm vụ bài tập nào cho {currentClass?.name}</h3>
             <p style={{ color: 'var(--text-secondary)', fontSize: '0.875rem' }}>
-              {isTeacher ? 'Hãy nhấn nút "Giao Bài Tập Mới" ở góc phải để tạo bài tập cho lớp này.' : 'Lớp của bạn hiện chưa có bài tập mới nào được giao.'}
+              {isTeacher ? 'Hãy nhấn nút "Giao Bài Tập" ở góc phải để tạo bài tập cho lớp này.' : 'Lớp của bạn hiện chưa có bài tập mới nào được giao.'}
             </p>
           </div>
         )}
       </div>
+      </div>
 
       {/* Modal 1: Giáo viên Giao Bài Tập Mới (Chia 2 hình thức: Làm trực tuyến LaTeX kèm Live Preview / Nộp file PDF, Ảnh) */}
-      {showCreateModal && createPortal(
-        <div
-          className="modal-overlay latex-fullscreen-overlay"
-          onClick={() => setShowCreateModal(false)}
-        >
-          <div
-            className="modal-content latex-fullscreen-modal asg-fullscreen-latex"
-            onClick={(e) => e.stopPropagation()}
-          >
+      <AnimatedPopup
+        isOpen={showCreateModal}
+        onClose={() => setShowCreateModal(false)}
+        overlayClassName="modal-overlay latex-fullscreen-overlay"
+        containerClassName="modal-content latex-fullscreen-modal asg-fullscreen-latex"
+        fullscreen
+      >
             <div className="modal-header">
               <h3>{editingAssignmentId ? 'Chỉnh Sửa Đề Bài & Nhiệm Vụ' : 'Giao Nhiệm Vụ Bài Tập Cho Lớp'}</h3>
               <button className="btn-icon" onClick={() => setShowCreateModal(false)}>
@@ -1296,7 +1307,41 @@ const Assignments = () => {
                     </div>
 
                     {/* Bố cục 2 Cột toàn màn hình khi chọn dạng Làm trực tiếp LaTeX; giữ nguyên độ rộng toàn khung khi chọn Nộp file */}
-                    <div className={isLatexMode ? 'asg-split-layout' : 'asg-file-mode-wrap'} style={isLatexMode ? undefined : { display: 'flex', flexDirection: 'column', gap: '1rem', flex: 1, minHeight: 0 }}>
+                    {isLatexMode && (
+                      <LayoutGroup id="asg-mobile-ed-switch">
+                        <div className="mobile-editor-switcher">
+                          <button
+                            type="button"
+                            className={`m-ed-switch-btn ${mobileAsgPane === 'code' ? 'active' : ''}`}
+                            onClick={() => setMobileAsgPane('code')}
+                          >
+                            {mobileAsgPane === 'code' && (
+                              <motion.span
+                                layoutId="asg-mobile-ed-pill"
+                                className="m-ed-active-pill"
+                                transition={{ type: 'spring', stiffness: 450, damping: 34, mass: 0.78 }}
+                              />
+                            )}
+                            <span className="m-ed-switch-label">Mã nguồn LaTeX</span>
+                          </button>
+                          <button
+                            type="button"
+                            className={`m-ed-switch-btn ${mobileAsgPane === 'preview' ? 'active' : ''}`}
+                            onClick={() => setMobileAsgPane('preview')}
+                          >
+                            {mobileAsgPane === 'preview' && (
+                              <motion.span
+                                layoutId="asg-mobile-ed-pill"
+                                className="m-ed-active-pill"
+                                transition={{ type: 'spring', stiffness: 450, damping: 34, mass: 0.78 }}
+                              />
+                            )}
+                            <span className="m-ed-switch-label">Kết quả ({parsedPreviewQuestions.length} câu)</span>
+                          </button>
+                        </div>
+                      </LayoutGroup>
+                    )}
+                    <div className={isLatexMode ? `asg-split-layout mobile-show-${mobileAsgPane}` : 'asg-file-mode-wrap'} style={isLatexMode ? undefined : { display: 'flex', flexDirection: 'column', gap: '1rem', flex: 1, minHeight: 0 }}>
                       {/* Cột Trái: Mã nguồn LaTeX (hoặc form upload file) */}
                       <div className={isLatexMode ? 'asg-editor-column' : ''} style={isLatexMode ? undefined : { display: 'flex', flexDirection: 'column', gap: '1rem', flex: 1 }}>
                         {!isLatexMode && metadataFields}
@@ -1355,6 +1400,7 @@ const Assignments = () => {
                                 contextMode="exam"
                                 value={formData.latexCode}
                                 onChange={(e) => {
+                                  initialAsgSeedRef.current = null;
                                   const val = e.target.value.normalize('NFC');
                                   setFormData((prev) => ({ ...prev, latexCode: val }));
                                 }}
@@ -1518,15 +1564,16 @@ const Assignments = () => {
                 </button>
               </div>
             </form>
-          </div>
-        </div>,
-        document.body
-      )}
+      </AnimatedPopup>
 
       {/* Modal 2: Học sinh Nộp File PDF / Hình ảnh */}
-      {submittingFileAsg && (
-        <div className="modal-overlay" onClick={() => setSubmittingFileAsg(null)}>
-          <div className="modal-content" style={{ maxWidth: '520px' }} onClick={(e) => e.stopPropagation()}>
+      <AnimatedPopup
+        isOpen={Boolean(submittingFileAsg)}
+        onClose={() => setSubmittingFileAsg(null)}
+        containerStyle={{ maxWidth: '520px' }}
+      >
+        {submittingFileAsg && (
+          <>
             <div className="modal-header">
               <h3>Nộp File Bài Làm: {submittingFileAsg.title}</h3>
               <button className="btn-icon" onClick={() => setSubmittingFileAsg(null)}>
@@ -1596,9 +1643,9 @@ const Assignments = () => {
                 {isCompressing ? 'Đang tải lên...' : <><Check size={16} /> Xác Nhận Nộp Bài</>}
               </button>
             </div>
-          </div>
-        </div>
-      )}
+          </>
+        )}
+      </AnimatedPopup>
     </div>
   );
 };

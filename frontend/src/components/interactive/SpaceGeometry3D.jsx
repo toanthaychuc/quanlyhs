@@ -1,7 +1,9 @@
 import React, { useState, useMemo, useRef, useEffect, useCallback } from 'react';
+import { RotateCw } from 'lucide-react';
 import { Canvas } from '@react-three/fiber';
 import { OrbitControls, Line } from '@react-three/drei';
 import * as THREE from 'three';
+import { CanvasResizeSync } from './CanvasResizeSync';
 import { useRole } from '../../context/RoleContext';
 import { getSetting, saveSetting } from '../../services/settingService';
 import './SpaceGeometry3D.css';
@@ -10,6 +12,7 @@ import {
   EdgePointModal,
   IntersectionModal,
   PerpendicularModal,
+  PointNameModal,
   TextNoteModal,
   TransformParamModal,
 } from './GeometryModals';
@@ -26,7 +29,6 @@ import {
 import {
   formatRatioBadge,
   parseMathRatio,
-  getLinePlaneIntersection,
   getLinesIntersection,
   getPlanesIntersection,
   computeSnapOnEdge,
@@ -41,6 +43,8 @@ import {
   computeTranslatePoint3D,
   computeHomothetyPoint3D,
   projectPointOntoSegment,
+  projectPointOntoPlane,
+  isPointCoplanar,
 } from './spaceGeometry/spaceGeometryMath';
 import { ChalkFlowConstructionDock } from './spaceGeometry/ChalkFlowConstructionDock';
 import { CONSTRUCTION_3D_TOOL_META } from './spaceGeometry/chalkFlowToolsMeta';
@@ -117,6 +121,7 @@ const EDGE_SNAP_TOOLS = new Set([
   'parallel-line',
   'perp-line',
   'perp-segment',
+  'perp-plane',
   'projection',
   'intersection',
   'angle-bisector',
@@ -152,6 +157,7 @@ const VERTEX_CLICKABLE_TOOLS = new Set([
   'parallel-line',
   'perp-line',
   'perp-segment',
+  'perp-plane',
   'projection',
   'intersection',
   'angle-bisector',
@@ -172,6 +178,12 @@ const VERTEX_CLICKABLE_TOOLS = new Set([
   'homothety-pt',
   'text-with-number',
 ]);
+
+const compactSelectionsList = (sels) => {
+  const nonEmpty = (sels || []).filter((s) => Array.isArray(s) && s.length > 0);
+  while (nonEmpty.length < 4) nonEmpty.push([]);
+  return nonEmpty.slice(0, 4);
+};
 
 const SpaceGeometry3D = ({ defaultTab = 'parallel' }) => {
   const [mounted, setMounted] = useState(false);
@@ -220,7 +232,7 @@ const SpaceGeometry3D = ({ defaultTab = 'parallel' }) => {
     autoDashed: true,
     showVertexDots: true,
     showPointLabels: true,
-    promptPointLabel: false,
+    promptPointLabel: true,
   });
 
   const [isEditingPoints, setIsEditingPoints] = useState(false);
@@ -239,8 +251,21 @@ const SpaceGeometry3D = ({ defaultTab = 'parallel' }) => {
   // Modals
   const [edgePointModal, setEdgePointModal] = useState({ isOpen: false, edge: null, initialRatio: null });
   const [intersectionModal, setIntersectionModal] = useState({ isOpen: false, line1: null, line2: null });
-  const [perpModal, setPerpModal] = useState({ isOpen: false, point: null, targetLine: null, lineMode: 'segment' });
+  const [perpModal, setPerpModal] = useState({
+    isOpen: false,
+    point: null,
+    targetLine: null,
+    targetPlane: null,
+    lineMode: 'segment',
+  });
   const [textNoteModal, setTextNoteModal] = useState({ isOpen: false, targetLabel: null, pos: null });
+  const [pointNameModal, setPointNameModal] = useState({
+    isOpen: false,
+    title: 'Đặt tên điểm mới',
+    subtitle: '',
+    defaultLabel: 'M',
+    onConfirm: null,
+  });
   const [transformModal, setTransformModal] = useState({
     isOpen: false,
     kind: null, // 'rotate-pt' | 'homothety-pt' | 'fixed-angle'
@@ -280,23 +305,42 @@ const SpaceGeometry3D = ({ defaultTab = 'parallel' }) => {
     toastTimeoutRef.current = setTimeout(() => setActionToast(null), 2600);
   }, []);
 
-  const handleSelectTool = useCallback((toolId) => {
-    setActiveTool(toolId);
-    setPickedPoints([]);
-    setHoveredEdgeSnap(null);
-    setHoveredVertex(null);
-    setHoveredParallelLabel(null);
-    setSelectedObject(null);
-  }, []);
+  const handleSelectTool = useCallback(
+    (toolId) => {
+      setActiveTool(toolId);
+      setPickedPoints([]);
+      setHoveredEdgeSnap(null);
+      setHoveredVertex(null);
+      setHoveredParallelLabel(null);
+      setSelectedObject(null);
+      if (toolId !== 'plane-select') {
+        updateTabState((prev) => {
+          const hasIncomplete = prev.selections.some((s) => s.length > 0 && s.length < 3);
+          if (!hasIncomplete) return prev;
+          const cleaned = compactSelectionsList(prev.selections.map((s) => (s.length >= 3 ? s : [])));
+          return { ...prev, selections: cleaned };
+        });
+        setActiveSelectionSlot((prevSlot) => {
+          const nextFormedCount = (currentTabState.selections || []).filter((s) => s.length >= 3).length;
+          return prevSlot < nextFormedCount ? prevSlot : Math.max(0, nextFormedCount - 1);
+        });
+      }
+    },
+    [currentTabState.selections, updateTabState]
+  );
 
-  const handleSwitchTab = useCallback((nextTab) => {
-    setActiveTab(nextTab);
-    setPickedPoints([]);
-    setHoveredEdgeSnap(null);
-    setHoveredVertex(null);
-    setHoveredParallelLabel(null);
-    setSelectedObject(null);
-  }, []);
+  const handleSwitchTab = useCallback(
+    (nextTab) => {
+      setActiveTab(nextTab);
+      setActiveSelectionSlot(0);
+      setPickedPoints([]);
+      setHoveredEdgeSnap(null);
+      setHoveredVertex(null);
+      setHoveredParallelLabel(null);
+      setSelectedObject(null);
+    },
+    []
+  );
 
   const resetView = () => {
     const controls = controlsRef.current;
@@ -326,6 +370,7 @@ const SpaceGeometry3D = ({ defaultTab = 'parallel' }) => {
       customCircles: [],
       customTexts: [],
     });
+    setActiveSelectionSlot(0);
     setPickedPoints([]);
     setHoveredEdgeSnap(null);
     setHoveredVertex(null);
@@ -628,6 +673,26 @@ const SpaceGeometry3D = ({ defaultTab = 'parallel' }) => {
             verts[cp.label] = cp.pos;
             progress = true;
           }
+        } else if (cp.type === 'perpendicular_plane') {
+          if (cp.source && cp.targetPlane?.length === 3) {
+            const P = verts[cp.source];
+            const A = verts[cp.targetPlane[0]];
+            const B = verts[cp.targetPlane[1]];
+            const C = verts[cp.targetPlane[2]];
+            const proj = projectPointOntoPlane(P, A, B, C);
+            if (proj) {
+              verts[cp.label] = proj;
+              progress = true;
+            } else if (cp.pos) {
+              verts[cp.label] = cp.pos;
+              progress = true;
+            } else {
+              nextRemaining.push(cp);
+            }
+          } else if (cp.pos) {
+            verts[cp.label] = cp.pos;
+            progress = true;
+          }
         } else if (cp.type === 'parallelogram_4th' && cp.pts?.length === 3) {
           const pt = computeParallelogram4thPoint(verts[cp.pts[0]], verts[cp.pts[1]], verts[cp.pts[2]]);
           if (pt) {
@@ -912,25 +977,109 @@ const SpaceGeometry3D = ({ defaultTab = 'parallel' }) => {
     [activeVertices, activeLabels, customPoints, updateTabState, showToast]
   );
 
-  const toggleSelectionVertex = useCallback(
-    (index, v) => {
+  const removeSelectionPlane = useCallback(
+    (slotIdx) => {
       updateTabState((prev) => {
-        const newSels = [...prev.selections];
-        let sel = [...newSels[index]];
-        if (sel.includes(v)) {
-          sel = sel.filter((pt) => pt !== v);
-        } else {
-          if (sel.length >= 3) {
-            alert('Chỉ chọn tối đa 3 điểm (2 điểm = đường thẳng, 3 điểm = mặt phẳng)!');
-            return prev;
-          }
-          sel.push(v);
-        }
-        newSels[index] = sel;
-        return { ...prev, selections: newSels };
+        const next = prev.selections.map((sel, i) => (i === slotIdx ? [] : sel));
+        return { ...prev, selections: compactSelectionsList(next) };
+      });
+      setActiveSelectionSlot((prevSlot) => {
+        if (prevSlot === slotIdx) return Math.max(0, slotIdx - 1);
+        if (prevSlot > slotIdx) return prevSlot - 1;
+        return prevSlot;
       });
     },
     [updateTabState]
+  );
+
+  const toggleSelectionVertex = useCallback(
+    (index, v) => {
+      const sels = currentTabState.selections || [[], [], [], []];
+      const curr = sels[index] || [];
+      if (curr.includes(v)) {
+        const nextCurr = curr.filter((pt) => pt !== v);
+        updateTabState((prev) => {
+          const newSels = [...prev.selections];
+          newSels[index] = nextCurr.length < 3 ? [] : nextCurr;
+          return {
+            ...prev,
+            selections: nextCurr.length < 3 ? compactSelectionsList(newSels) : newSels,
+          };
+        });
+        return;
+      }
+      if (curr.length >= 3 && !isPointCoplanar(activeVertices, curr, v)) {
+        showToast(`Điểm ${v} không đồng phẳng với Mặt phẳng ${index + 1}!`);
+        return;
+      }
+      updateTabState((prev) => {
+        const newSels = [...prev.selections];
+        newSels[index] = [...(newSels[index] || []), v];
+        return { ...prev, selections: newSels };
+      });
+    },
+    [currentTabState.selections, activeVertices, updateTabState, showToast]
+  );
+
+  const handleCanvasPlaneVertexClick = useCallback(
+    (v) => {
+      const sels = currentTabState.selections || [[], [], [], []];
+      const safeSlot = activeSelectionSlot >= 0 && activeSelectionSlot < sels.length ? activeSelectionSlot : 0;
+      const currSel = sels[safeSlot] || [];
+
+      if (currSel.includes(v)) {
+        const nextCurr = currSel.filter((pt) => pt !== v);
+        updateTabState((prev) => {
+          const next = [...prev.selections];
+          next[safeSlot] = nextCurr;
+          return { ...prev, selections: nextCurr.length === 0 ? compactSelectionsList(next) : next };
+        });
+        return;
+      }
+
+      if (currSel.length < 3) {
+        updateTabState((prev) => {
+          const next = [...prev.selections];
+          next[safeSlot] = [...(next[safeSlot] || []), v];
+          return { ...prev, selections: next };
+        });
+        return;
+      }
+
+      if (isPointCoplanar(activeVertices, currSel, v)) {
+        updateTabState((prev) => {
+          const next = [...prev.selections];
+          next[safeSlot] = [...(next[safeSlot] || []), v];
+          return { ...prev, selections: next };
+        });
+        return;
+      }
+
+      const nextEmptySlot = sels.findIndex((s, i) => i !== safeSlot && (!s || s.length === 0));
+      const fallbackIncompleteSlot = sels.findIndex(
+        (s, i) => i !== safeSlot && s && s.length > 0 && s.length < 3
+      );
+      const targetSlot = nextEmptySlot !== -1 ? nextEmptySlot : fallbackIncompleteSlot;
+
+      if (targetSlot === -1) {
+        showToast('Đã chọn tối đa 4 mặt phẳng! Hãy xóa bớt một mặt phẳng trước khi chọn tiếp.');
+        return;
+      }
+
+      setActiveSelectionSlot(targetSlot);
+      updateTabState((prev) => {
+        const next = [...prev.selections];
+        const prevTarget = next[targetSlot] || [];
+        next[targetSlot] =
+          prevTarget.length > 0 && prevTarget.length < 3
+            ? prevTarget.includes(v)
+              ? prevTarget
+              : [...prevTarget, v]
+            : [v];
+        return { ...prev, selections: next };
+      });
+    },
+    [currentTabState.selections, activeSelectionSlot, activeVertices, updateTabState, showToast]
   );
 
   const addConnectionSafe = useCallback(
@@ -972,6 +1121,23 @@ const SpaceGeometry3D = ({ defaultTab = 'parallel' }) => {
     [pickedPoints, updateTabState, showToast]
   );
 
+  const promptOrCreatePoint = useCallback(
+    ({ title, subtitle = '', defaultLabel, onConfirm }) => {
+      if (dockOptions.promptPointLabel) {
+        setPointNameModal({
+          isOpen: true,
+          title,
+          subtitle,
+          defaultLabel,
+          onConfirm,
+        });
+      } else {
+        onConfirm(defaultLabel);
+      }
+    },
+    [dockOptions.promptPointLabel]
+  );
+
   const executeReflectAxis = useCallback(
     (pLabel, axis) => {
       const [a, b] = axis;
@@ -981,35 +1147,45 @@ const SpaceGeometry3D = ({ defaultTab = 'parallel' }) => {
       }
       const res = computeReflectAcrossLine3D(activeVertices[pLabel], activeVertices[a], activeVertices[b]);
       if (!res) return;
-      const newLbl = makePrimeLabel(pLabel);
-      updateTabState((prev) => ({
-        ...prev,
-        customPoints: [
-          ...prev.customPoints,
-          { label: newLbl, type: 'reflect_axis', source: pLabel, axis: [a, b], desc: `${newLbl} đối xứng ${pLabel} qua ${a}${b}` },
-        ],
-        connections: [...prev.connections, { from: pLabel, to: newLbl, mode: 'segment', dashed: true, color: '#dc2626' }],
-      }));
-      showToast(`Đã dựng ${newLbl} đối xứng với ${pLabel} qua ${a}${b}!`);
+      const defaultLbl = makePrimeLabel(pLabel);
+      promptOrCreatePoint({
+        title: `Đối xứng điểm ${pLabel} qua ${a}${b}`,
+        defaultLabel: defaultLbl,
+        onConfirm: (newLbl) => {
+          updateTabState((prev) => ({
+            ...prev,
+            customPoints: [
+              ...prev.customPoints,
+              { label: newLbl, type: 'reflect_axis', source: pLabel, axis: [a, b], desc: `${newLbl} đối xứng ${pLabel} qua ${a}${b}` },
+            ],
+          }));
+          showToast(`Đã dựng ${newLbl} đối xứng với ${pLabel} qua ${a}${b}!`);
+        },
+      });
     },
-    [activeVertices, makePrimeLabel, updateTabState, showToast]
+    [activeVertices, makePrimeLabel, promptOrCreatePoint, updateTabState, showToast]
   );
 
   const executeReflectCenter = useCallback(
     (pLabel, centerLabel) => {
       if (pLabel === centerLabel) return;
-      const newLbl = makePrimeLabel(pLabel);
-      updateTabState((prev) => ({
-        ...prev,
-        customPoints: [
-          ...prev.customPoints,
-          { label: newLbl, type: 'reflect_center', source: pLabel, center: centerLabel, desc: `${newLbl} đối xứng ${pLabel} qua tâm ${centerLabel}` },
-        ],
-        connections: [...prev.connections, { from: pLabel, to: newLbl, mode: 'segment', dashed: true, color: '#dc2626' }],
-      }));
-      showToast(`Đã dựng ${newLbl} đối xứng với ${pLabel} qua tâm ${centerLabel}!`);
+      const defaultLbl = makePrimeLabel(pLabel);
+      promptOrCreatePoint({
+        title: `Đối xứng điểm ${pLabel} qua tâm ${centerLabel}`,
+        defaultLabel: defaultLbl,
+        onConfirm: (newLbl) => {
+          updateTabState((prev) => ({
+            ...prev,
+            customPoints: [
+              ...prev.customPoints,
+              { label: newLbl, type: 'reflect_center', source: pLabel, center: centerLabel, desc: `${newLbl} đối xứng ${pLabel} qua tâm ${centerLabel}` },
+            ],
+          }));
+          showToast(`Đã dựng ${newLbl} đối xứng với ${pLabel} qua tâm ${centerLabel}!`);
+        },
+      });
     },
-    [makePrimeLabel, updateTabState, showToast]
+    [makePrimeLabel, promptOrCreatePoint, updateTabState, showToast]
   );
 
   const executeReflectCircle = useCallback(
@@ -1020,49 +1196,52 @@ const SpaceGeometry3D = ({ defaultTab = 'parallel' }) => {
         alert('Điểm cần lấy đối xứng không được trùng tâm đường tròn!');
         return;
       }
-      const newLbl = makePrimeLabel(pLabel);
-      updateTabState((prev) => ({
-        ...prev,
-        customPoints: [
-          ...prev.customPoints,
-          {
-            label: newLbl,
-            type: 'reflect_circle',
-            source: pLabel,
-            center: centerLabel,
-            radiusPt: rLabel,
-            desc: `${newLbl} nghịch đảo ${pLabel} qua (${centerLabel}; ${centerLabel}${rLabel})`,
-          },
-        ],
-        customCircles: [
-          ...prev.customCircles,
-          { id: `invcirc-${Date.now()}`, center: centerLabel, edgePt: rLabel, refPt: pLabel },
-        ],
-        connections: [...prev.connections, { from: pLabel, to: newLbl, mode: 'segment', dashed: true, color: '#dc2626' }],
-      }));
-      showToast(`Đã dựng ${newLbl} đối xứng ${pLabel} qua đường tròn tâm ${centerLabel}!`);
+      const defaultLbl = makePrimeLabel(pLabel);
+      promptOrCreatePoint({
+        title: `Đối xứng điểm ${pLabel} qua đường tròn tâm ${centerLabel}`,
+        defaultLabel: defaultLbl,
+        onConfirm: (newLbl) => {
+          updateTabState((prev) => ({
+            ...prev,
+            customPoints: [
+              ...prev.customPoints,
+              {
+                label: newLbl,
+                type: 'reflect_circle',
+                source: pLabel,
+                center: centerLabel,
+                radiusPt: rLabel,
+                desc: `${newLbl} nghịch đảo ${pLabel} qua (${centerLabel}; ${centerLabel}${rLabel})`,
+              },
+            ],
+          }));
+          showToast(`Đã dựng ${newLbl} đối xứng ${pLabel} qua đường tròn tâm ${centerLabel}!`);
+        },
+      });
     },
-    [activeVertices, makePrimeLabel, updateTabState, showToast]
+    [activeVertices, makePrimeLabel, promptOrCreatePoint, updateTabState, showToast]
   );
 
   const executeTranslateVec = useCallback(
     (pLabel, aLabel, bLabel) => {
       if (aLabel === bLabel) return;
-      const newLbl = makePrimeLabel(pLabel);
-      updateTabState((prev) => ({
-        ...prev,
-        customPoints: [
-          ...prev.customPoints,
-          { label: newLbl, type: 'translate_vec', source: pLabel, vec: [aLabel, bLabel], desc: `${newLbl} = T_${aLabel}${bLabel}(${pLabel})` },
-        ],
-        connections: [
-          ...prev.connections,
-          { from: pLabel, to: newLbl, mode: 'vector', dashed: true, arrowEnd: true, color: '#dc2626' },
-        ],
-      }));
-      showToast(`Đã tịnh tiến ${pLabel} theo véc tơ ${aLabel}${bLabel} → ${newLbl}!`);
+      const defaultLbl = makePrimeLabel(pLabel);
+      promptOrCreatePoint({
+        title: `Tịnh tiến điểm ${pLabel} theo véc tơ ${aLabel}${bLabel}`,
+        defaultLabel: defaultLbl,
+        onConfirm: (newLbl) => {
+          updateTabState((prev) => ({
+            ...prev,
+            customPoints: [
+              ...prev.customPoints,
+              { label: newLbl, type: 'translate_vec', source: pLabel, vec: [aLabel, bLabel], desc: `${newLbl} = T_${aLabel}${bLabel}(${pLabel})` },
+            ],
+          }));
+          showToast(`Đã tịnh tiến ${pLabel} theo véc tơ ${aLabel}${bLabel} → ${newLbl}!`);
+        },
+      });
     },
-    [makePrimeLabel, updateTabState, showToast]
+    [makePrimeLabel, promptOrCreatePoint, updateTabState, showToast]
   );
 
   // Vertex click handler supporting all tools
@@ -1078,7 +1257,7 @@ const SpaceGeometry3D = ({ defaultTab = 'parallel' }) => {
       }
 
       if (activeTool === 'plane-select') {
-        toggleSelectionVertex(activeSelectionSlot, label);
+        handleCanvasPlaneVertexClick(label);
         return;
       }
 
@@ -1129,8 +1308,12 @@ const SpaceGeometry3D = ({ defaultTab = 'parallel' }) => {
         const p1 = pickedPoints[0];
         setPickedPoints([]);
         if (p1 === label) return;
-        const created = createEdgeRatioPoint([p1, label], 0.5);
-        showToast(`Đã tạo trung điểm ${created} của ${p1}${label} (mở khóa gợi ý 1/4 & 3/4)!`);
+        if (dockOptions.promptPointLabel) {
+          setEdgePointModal({ isOpen: true, edge: [p1, label], initialRatio: 0.5 });
+        } else {
+          const created = createEdgeRatioPoint([p1, label], 0.5);
+          showToast(`Đã tạo trung điểm ${created} của ${p1}${label} (mở khóa gợi ý 1/4 & 3/4)!`);
+        }
         return;
       }
 
@@ -1143,16 +1326,22 @@ const SpaceGeometry3D = ({ defaultTab = 'parallel' }) => {
         setPickedPoints([]);
         const [a, b, c] = nextPicked;
         if (a === b || b === c || a === c) return;
-        const newLbl = nextAvailableLabel(['D', 'E', 'F', 'M', 'N', 'P', 'Q']);
-        updateTabState((prev) => ({
-          ...prev,
-          customPoints: [
-            ...prev.customPoints,
-            { label: newLbl, type: 'parallelogram_4th', pts: [a, b, c], desc: `${newLbl} là đỉnh thứ 4 HBH ${a}${b}${c}${newLbl}` },
-          ],
-          connections: [...prev.connections, [a, newLbl], [c, newLbl]],
-        }));
-        showToast(`Đã dựng đỉnh ${newLbl} của hình bình hành ${a}${b}${c}${newLbl}!`);
+        const defaultLbl = nextAvailableLabel(['D', 'E', 'F', 'M', 'N', 'P', 'Q']);
+        promptOrCreatePoint({
+          title: `Đỉnh thứ 4 của hình bình hành ${a}${b}${c}`,
+          defaultLabel: defaultLbl,
+          onConfirm: (newLbl) => {
+            updateTabState((prev) => ({
+              ...prev,
+              customPoints: [
+                ...prev.customPoints,
+                { label: newLbl, type: 'parallelogram_4th', pts: [a, b, c], desc: `${newLbl} là đỉnh thứ 4 HBH ${a}${b}${c}${newLbl}` },
+              ],
+              connections: [...prev.connections, [a, newLbl], [c, newLbl]],
+            }));
+            showToast(`Đã dựng đỉnh ${newLbl} của hình bình hành ${a}${b}${c}${newLbl}!`);
+          },
+        });
         return;
       }
 
@@ -1165,25 +1354,31 @@ const SpaceGeometry3D = ({ defaultTab = 'parallel' }) => {
         setPickedPoints([]);
         const [a, b, c] = nextPicked;
         if (a === b || b === c || a === c) return;
-        const newLbl = nextAvailableLabel(['D', 'E', 'I', 'K', 'M', 'N']);
+        const defaultLbl = nextAvailableLabel(['D', 'E', 'I', 'K', 'M', 'N']);
         const isSegment = activeTool === 'angle-bisector-segment';
-        updateTabState((prev) => ({
-          ...prev,
-          customPoints: [
-            ...prev.customPoints,
-            {
-              label: newLbl,
-              type: 'angle_bisector',
-              pts: [a, b, c],
-              desc: `${isSegment ? 'Đoạn' : 'Đường'} phân giác ${b}${newLbl} của góc ${a}${b}${c}`,
-            },
-          ],
-          connections: [
-            ...prev.connections,
-            isSegment ? [b, newLbl] : { from: b, to: newLbl, mode: 'ray', color: '#dc2626' },
-          ],
-        }));
-        showToast(`Đã dựng ${isSegment ? 'đoạn' : 'đường'} phân giác ${b}${newLbl} của góc ${a}${b}${c}!`);
+        promptOrCreatePoint({
+          title: `${isSegment ? 'Đoạn' : 'Đường'} phân giác góc ${a}${b}${c}`,
+          defaultLabel: defaultLbl,
+          onConfirm: (newLbl) => {
+            updateTabState((prev) => ({
+              ...prev,
+              customPoints: [
+                ...prev.customPoints,
+                {
+                  label: newLbl,
+                  type: 'angle_bisector',
+                  pts: [a, b, c],
+                  desc: `${isSegment ? 'Đoạn' : 'Đường'} phân giác ${b}${newLbl} của góc ${a}${b}${c}`,
+                },
+              ],
+              connections: [
+                ...prev.connections,
+                isSegment ? [b, newLbl] : { from: b, to: newLbl, mode: 'ray', color: '#dc2626' },
+              ],
+            }));
+            showToast(`Đã dựng ${isSegment ? 'đoạn' : 'đường'} phân giác ${b}${newLbl} của góc ${a}${b}${c}!`);
+          },
+        });
         return;
       }
 
@@ -1420,6 +1615,37 @@ const SpaceGeometry3D = ({ defaultTab = 'parallel' }) => {
         return;
       }
 
+      if (activeTool === 'perp-plane') {
+        if (pickedPoints.includes(label)) return;
+        const nextPicked = [...pickedPoints, label];
+        if (nextPicked.length < 4) {
+          setPickedPoints(nextPicked);
+          return;
+        }
+        const [pSrc, aLbl, bLbl, cLbl] = nextPicked;
+        const pA = activeVertices[aLbl];
+        const pB = activeVertices[bLbl];
+        const pC = activeVertices[cLbl];
+        if (!pA || !pB || !pC) return;
+        const cross = new THREE.Vector3().crossVectors(
+          new THREE.Vector3().subVectors(pB, pA),
+          new THREE.Vector3().subVectors(pC, pA)
+        );
+        if (cross.lengthSq() < 1e-6) {
+          showToast(`Ba điểm ${aLbl}, ${bLbl}, ${cLbl} thẳng hàng, không xác định được mặt phẳng!`);
+          return;
+        }
+        setPickedPoints([]);
+        setPerpModal({
+          isOpen: true,
+          point: pSrc,
+          targetLine: null,
+          targetPlane: [aLbl, bLbl, cLbl],
+          lineMode: 'plane',
+        });
+        return;
+      }
+
       if (activeTool === 'perp-line' || activeTool === 'perp-segment' || activeTool === 'projection') {
         const nextPicked = [...pickedPoints, label];
         if (nextPicked.length < 3) {
@@ -1432,6 +1658,7 @@ const SpaceGeometry3D = ({ defaultTab = 'parallel' }) => {
           isOpen: true,
           point: nextPicked[0],
           targetLine: [nextPicked[1], nextPicked[2]],
+          targetPlane: null,
           lineMode: activeTool === 'projection' ? 'point_only' : 'segment',
         });
       }
@@ -1439,14 +1666,15 @@ const SpaceGeometry3D = ({ defaultTab = 'parallel' }) => {
     [
       activeTool,
       shape.labels,
-      activeSelectionSlot,
       pickedPoints,
       activeVertices,
-      toggleSelectionVertex,
+      dockOptions.promptPointLabel,
+      handleCanvasPlaneVertexClick,
       completePolygon,
       addConnectionSafe,
       createEdgeRatioPoint,
       nextAvailableLabel,
+      promptOrCreatePoint,
       updateTabState,
       createDirectParallelLine,
       executeReflectAxis,
@@ -1581,20 +1809,35 @@ const SpaceGeometry3D = ({ defaultTab = 'parallel' }) => {
       if (snapEnabled && EDGE_SNAP_TOOLS.has(activeTool) && hitPoint) {
         const snap = computeSnapOnEdge(hitPoint, edge, activeVertices, customPoints, 0.045, snapEdgesList);
         if (snap.activeTarget) {
-          let targetLabel = snap.activeTarget.existingLabel;
-          if (!targetLabel) {
-            if (snap.activeTarget.kind === 'intersection') {
-              targetLabel = createDirectIntersectionPoint(edge, snap.activeTarget.otherEdge);
-              if (targetLabel) {
-                showToast(`Bắt dính giao điểm: tạo ${targetLabel} (${edge.join('')} ∩ ${snap.activeTarget.otherEdge.join('')})`);
-              }
-            } else {
-              targetLabel = createEdgeRatioPoint(edge, snap.activeTarget.ratio);
-              showToast(`Bắt dính ${snap.activeTarget.label}: tạo điểm ${targetLabel} ∈ ${edge.join('')}`);
-            }
+          const existingLbl = snap.activeTarget.existingLabel;
+          if (existingLbl) {
+            handleCanvasVertexClick(existingLbl);
+            return;
           }
-          if (targetLabel) {
-            handleCanvasVertexClick(targetLabel);
+          if (snap.activeTarget.kind === 'intersection') {
+            const defaultInter = nextAvailableLabel(['O', 'I', 'K', 'J', 'E', 'F', 'H', 'G', 'M', 'N', 'P', 'Q']);
+            promptOrCreatePoint({
+              title: `Đặt tên giao điểm ${edge.join('')} ∩ ${snap.activeTarget.otherEdge.join('')}`,
+              defaultLabel: defaultInter,
+              onConfirm: (lbl) => {
+                const created = createDirectIntersectionPoint(edge, snap.activeTarget.otherEdge, lbl);
+                if (created) {
+                  showToast(`Bắt dính giao điểm: tạo ${created} (${edge.join('')} ∩ ${snap.activeTarget.otherEdge.join('')})`);
+                  handleCanvasVertexClick(created);
+                }
+              },
+            });
+          } else {
+            const defaultRatioLbl = nextAvailableLabel();
+            promptOrCreatePoint({
+              title: `Đặt tên điểm (${snap.activeTarget.label} của ${edge.join('')})`,
+              defaultLabel: defaultRatioLbl,
+              onConfirm: (lbl) => {
+                const created = createEdgeRatioPoint(edge, snap.activeTarget.ratio, lbl);
+                showToast(`Bắt dính ${snap.activeTarget.label}: tạo điểm ${created} ∈ ${edge.join('')}`);
+                handleCanvasVertexClick(created);
+              },
+            });
           }
           return;
         }
@@ -1618,6 +1861,8 @@ const SpaceGeometry3D = ({ defaultTab = 'parallel' }) => {
       dockOptions.promptPointLabel,
       createEdgeRatioPoint,
       createDirectIntersectionPoint,
+      nextAvailableLabel,
+      promptOrCreatePoint,
       handleCanvasVertexClick,
       showToast,
     ]
@@ -1676,11 +1921,46 @@ const SpaceGeometry3D = ({ defaultTab = 'parallel' }) => {
     showToast(`Đã tạo giao điểm ${label} giữa ${line1[0]}${line1[1]} và ${line2[0]}${line2[1]}!`);
   };
 
-  const handlePerpendicularModalSubmit = ({ point, targetLine, footLabel }) => {
+  const handlePerpendicularModalSubmit = ({ point, targetLine, targetPlane, footLabel }) => {
     const source = activeVertices[point];
-    const target1 = activeVertices[targetLine[0]];
-    const target2 = activeVertices[targetLine[1]];
-    if (!source || !target1 || !target2) return;
+    if (!source) return;
+
+    if (Array.isArray(targetPlane) && targetPlane.length === 3) {
+      const pA = activeVertices[targetPlane[0]];
+      const pB = activeVertices[targetPlane[1]];
+      const pC = activeVertices[targetPlane[2]];
+      const closest = projectPointOntoPlane(source, pA, pB, pC);
+      if (!closest) return;
+
+      const refTarget =
+        targetPlane.find((lbl) => activeVertices[lbl] && closest.distanceTo(activeVertices[lbl]) >= 0.05) ||
+        targetPlane[0];
+
+      updateTabState((prev) => ({
+        ...prev,
+        customPoints: [
+          ...prev.customPoints,
+          {
+            label: footLabel,
+            pos: closest,
+            type: 'perpendicular_plane',
+            source: point,
+            targetPlane,
+            desc: `Hạ ${point}${footLabel} ⊥ (${targetPlane.join('')}) tại ${footLabel}`,
+          },
+        ],
+        connections: [...prev.connections, [point, footLabel]],
+        customRightAngles: [...prev.customRightAngles.filter((ang) => ang[1] !== footLabel), [point, footLabel, refTarget]],
+        customVerticesMap: { ...prev.customVerticesMap, [footLabel]: closest },
+      }));
+      setPerpModal({ isOpen: false, point: null, targetLine: null, targetPlane: null, lineMode: 'segment' });
+      showToast(`Đã hạ đoạn vuông góc ${point}${footLabel} ⊥ (${targetPlane.join('')})!`);
+      return;
+    }
+
+    const target1 = activeVertices[targetLine?.[0]];
+    const target2 = activeVertices[targetLine?.[1]];
+    if (!target1 || !target2) return;
 
     const line3 = new THREE.Line3(target1, target2);
     const closest = new THREE.Vector3();
@@ -1713,7 +1993,7 @@ const SpaceGeometry3D = ({ defaultTab = 'parallel' }) => {
         : [...prev.customRightAngles.filter((ang) => ang[1] !== footLabel), [point, footLabel, refTarget]],
       customVerticesMap: { ...prev.customVerticesMap, [footLabel]: closest },
     }));
-    setPerpModal({ isOpen: false, point: null, targetLine: null, lineMode: 'segment' });
+    setPerpModal({ isOpen: false, point: null, targetLine: null, targetPlane: null, lineMode: 'segment' });
     showToast(
       pointOnly
         ? `Đã tạo hình chiếu vuông góc ${footLabel} của ${point} lên ${targetLine[0]}${targetLine[1]}!`
@@ -1721,7 +2001,7 @@ const SpaceGeometry3D = ({ defaultTab = 'parallel' }) => {
     );
   };
 
-  const handleTransformModalSubmit = (rawVal) => {
+  const handleTransformModalSubmit = (rawVal, customPtLabel = null) => {
     const { kind, pts } = transformModal;
     setTransformModal((prev) => ({ ...prev, isOpen: false }));
     if (!pts || pts.length < 2) return;
@@ -1732,37 +2012,24 @@ const SpaceGeometry3D = ({ defaultTab = 'parallel' }) => {
       const [pLabel, oLabel] = pts;
       const deg = parseMathRatio(rawVal, 60);
       const refPt = findRefPt([pLabel, oLabel]);
-      const newLbl = makePrimeLabel(pLabel);
+      const newLbl = customPtLabel || makePrimeLabel(pLabel);
       updateTabState((prev) => ({
         ...prev,
         customPoints: [
           ...prev.customPoints,
           { label: newLbl, type: 'rotate_pt', source: pLabel, center: oLabel, angleDeg: deg, refPt, desc: `${newLbl} = Q(${oLabel}, ${deg}°)(${pLabel})` },
         ],
-        connections: [
-          ...prev.connections,
-          { from: oLabel, to: pLabel, mode: 'segment', dashed: true, color: '#dc2626' },
-          { from: oLabel, to: newLbl, mode: 'segment', dashed: true, color: '#dc2626' },
-        ],
-        customAngles: [
-          ...prev.customAngles,
-          { id: `rotang-${Date.now()}`, p1: pLabel, vertex: oLabel, p3: newLbl, doubleArc: false, tickCount: 0, label: `${deg}°` },
-        ],
       }));
       showToast(`Đã quay ${pLabel} quanh ${oLabel} góc ${deg}° → ${newLbl}!`);
     } else if (kind === 'homothety-pt') {
       const [pLabel, oLabel] = pts;
       const k = parseMathRatio(rawVal, 2);
-      const newLbl = makePrimeLabel(pLabel);
+      const newLbl = customPtLabel || makePrimeLabel(pLabel);
       updateTabState((prev) => ({
         ...prev,
         customPoints: [
           ...prev.customPoints,
           { label: newLbl, type: 'homothety_pt', source: pLabel, center: oLabel, ratioK: k, desc: `${newLbl} = V(${oLabel}, k=${rawVal})(${pLabel})` },
-        ],
-        connections: [
-          ...prev.connections,
-          { from: oLabel, to: newLbl, mode: 'segment', dashed: true, color: '#dc2626' },
         ],
       }));
       showToast(`Đã dựng ảnh vị tự ${newLbl} tâm ${oLabel} tỉ số k = ${rawVal}!`);
@@ -1770,7 +2037,7 @@ const SpaceGeometry3D = ({ defaultTab = 'parallel' }) => {
       const [aLabel, bLabel] = pts;
       const deg = parseMathRatio(rawVal, 60);
       const refPt = findRefPt([aLabel, bLabel]);
-      const newLbl = makePrimeLabel(aLabel);
+      const newLbl = customPtLabel || makePrimeLabel(aLabel);
       updateTabState((prev) => ({
         ...prev,
         customPoints: [
@@ -1840,6 +2107,7 @@ const SpaceGeometry3D = ({ defaultTab = 'parallel' }) => {
             (p.vertex && toRemove.has(p.vertex)) ||
             (p.axis && p.axis.some((v) => toRemove.has(v))) ||
             (p.vec && p.vec.some((v) => toRemove.has(v))) ||
+            (p.targetPlane && p.targetPlane.some((v) => toRemove.has(v))) ||
             (p.targetLine && (toRemove.has(p.targetLine[0]) || toRemove.has(p.targetLine[1])));
           if (dependsOnRemoved) {
             toRemove.add(p.label);
@@ -1872,7 +2140,9 @@ const SpaceGeometry3D = ({ defaultTab = 'parallel' }) => {
           }
           return p;
         }),
-      selections: prev.selections.map((sel) => (sel.some((v) => toRemove.has(v)) ? [] : sel)),
+      selections: compactSelectionsList(
+        prev.selections.map((sel) => (sel.some((v) => toRemove.has(v)) ? [] : sel))
+      ),
       customPolygons: prev.customPolygons.filter((poly) => !poly.pts.some((v) => toRemove.has(v))),
       connections: prev.connections.filter((c) => {
         const { from, to } = normalizeConn(c);
@@ -1917,6 +2187,12 @@ const SpaceGeometry3D = ({ defaultTab = 'parallel' }) => {
           ? `Đã xóa đường thẳng ${targetLbl}!`
           : `Đã xóa điểm ${targetLbl}!`
       );
+    } else if (selectedObject.kind === 'plane') {
+      const targetIdx = selectedObject.slotIndex;
+      const planeName = selectedObject.labels?.join('') || `${targetIdx + 1}`;
+      removeSelectionPlane(targetIdx);
+      setSelectedObject(null);
+      showToast(`Đã xóa chọn mặt phẳng ${planeName}!`);
     } else if (selectedObject.kind === 'connection') {
       const { index, from, to } = selectedObject;
       updateTabState((prev) => ({
@@ -1933,10 +2209,9 @@ const SpaceGeometry3D = ({ defaultTab = 'parallel' }) => {
       setSelectedObject(null);
       showToast(`Đã xóa đường ${from}${to}!`);
     }
-  }, [selectedObject, removeCustomPoint, updateTabState, showToast]);
+  }, [selectedObject, removeCustomPoint, removeSelectionPlane, updateTabState, showToast]);
 
   useEffect(() => {
-    if (activeTool !== 'move-point' || !selectedObject) return undefined;
     const onKeyDown = (e) => {
       const target = e.target;
       if (
@@ -1948,16 +2223,17 @@ const SpaceGeometry3D = ({ defaultTab = 'parallel' }) => {
       ) {
         return;
       }
-      if (e.key === 'Delete' || e.key === 'Backspace') {
+      if ((e.key === 'Delete' || e.key === 'Backspace') && activeTool === 'move-point' && selectedObject) {
         e.preventDefault();
         handleDeleteSelectedObject();
       } else if (e.key === 'Escape') {
-        setSelectedObject(null);
+        e.preventDefault();
+        handleSelectTool('move-point');
       }
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [activeTool, selectedObject, handleDeleteSelectedObject]);
+  }, [activeTool, selectedObject, handleDeleteSelectedObject, handleSelectTool]);
 
   // Manual Sidebar Form Handlers
   const handleAddPoint = () => {
@@ -2062,40 +2338,7 @@ const SpaceGeometry3D = ({ defaultTab = 'parallel' }) => {
       for (let j = i + 1; j < selections.length; j++) {
         const s1 = selections[i];
         const s2 = selections[j];
-        if (s1.length < 2 || s2.length < 2) continue;
-
-        if (s1.length === 2 && s2.length === 2) {
-          const A1 = activeVertices[s1[0]];
-          const B1 = activeVertices[s1[1]];
-          const A2 = activeVertices[s2[0]];
-          const B2 = activeVertices[s2[1]];
-          if (A1 && B1 && A2 && B2) {
-            const v1 = new THREE.Vector3().subVectors(B1, A1);
-            const v2 = new THREE.Vector3().subVectors(B2, A2);
-            const cross = new THREE.Vector3().crossVectors(v1, v2);
-            if (cross.lengthSq() < 0.001) {
-              const v3 = new THREE.Vector3().subVectors(A2, A1);
-              const cross2 = new THREE.Vector3().crossVectors(v1, v3);
-              results.push({ type: cross2.lengthSq() < 0.001 ? 'line_line_identical' : 'line_line_parallel', s1, s2 });
-            } else {
-              const v3 = new THREE.Vector3().subVectors(A2, A1);
-              const dist = Math.abs(v3.dot(cross.clone().normalize()));
-              if (dist < 0.01) {
-                const n2 = new THREE.Vector3().crossVectors(v2, cross);
-                const t1 = new THREE.Vector3().subVectors(A2, A1).dot(n2) / v1.dot(n2);
-                const pt = new THREE.Vector3().copy(v1).multiplyScalar(t1).add(A1);
-                results.push({ type: 'line_line_intersect', s1, s2, point: pt });
-              } else {
-                results.push({ type: 'line_line_skew', s1, s2 });
-              }
-            }
-          }
-        } else if ((s1.length === 2 && s2.length >= 3) || (s1.length >= 3 && s2.length === 2)) {
-          const line = s1.length === 2 ? s1 : s2;
-          const plane = s1.length >= 3 ? s1 : s2;
-          const pt = getLinePlaneIntersection(activeVertices, line[0], line[1], plane[0], plane[1], plane[2]);
-          results.push(pt ? { type: 'line_plane_intersect', line, plane, point: pt } : { type: 'line_plane_parallel', line, plane });
-        } else if (s1.length >= 3 && s2.length >= 3) {
+        if (s1.length >= 3 && s2.length >= 3) {
           const inter = getPlanesIntersection(activeVertices, s1, s2);
           results.push(inter ? { type: 'plane_plane_intersect', s1, s2, line: inter } : { type: 'plane_plane_parallel', s1, s2 });
         }
@@ -2106,24 +2349,6 @@ const SpaceGeometry3D = ({ defaultTab = 'parallel' }) => {
 
   const numPlanes = selections.filter((s) => s.length >= 3).length;
   const crossSectionPlane = numPlanes === 1 ? selections.find((s) => s.length >= 3) : null;
-
-  const getHint = () => {
-    const activeSels = selections.filter((s) => s.length >= 2);
-    if (activeSels.length === 0) return 'Hãy chọn điểm để tạo đường thẳng (2 điểm) hoặc mặt phẳng (3 điểm)';
-    if (activeSels.length === 1 && activeSels[0].length >= 3) return 'Thiết diện của mặt phẳng và khối chóp đang được hiển thị';
-    if (relations.length > 0) {
-      const rel = relations[0];
-      if (rel.type === 'line_line_intersect') return 'Hai đường thẳng cắt nhau tại 1 điểm (màu cam)';
-      if (rel.type === 'line_line_parallel') return 'Hai đường thẳng song song';
-      if (rel.type === 'line_line_skew') return 'Hai đường thẳng chéo nhau';
-      if (rel.type === 'line_line_identical') return 'Hai đường thẳng trùng nhau';
-      if (rel.type === 'line_plane_intersect') return 'Đường thẳng cắt mặt phẳng tại 1 điểm (màu cam)';
-      if (rel.type === 'line_plane_parallel') return 'Đường thẳng song song hoặc nằm trong mặt phẳng';
-      if (rel.type === 'plane_plane_intersect') return 'Giao tuyến của 2 mặt phẳng (đường màu tím)';
-      if (rel.type === 'plane_plane_parallel') return 'Hai mặt phẳng song song hoặc trùng nhau';
-    }
-    return 'Quan hệ giữa các đối tượng...';
-  };
 
   const badgeCounts = useMemo(
     () => ({
@@ -2139,8 +2364,9 @@ const SpaceGeometry3D = ({ defaultTab = 'parallel' }) => {
       'vector-2pt': connections.filter((c) => !isParallelConn(c) && normalizeConn(c).mode === 'vector' && !normalizeConn(c).dashed).length,
       'parallel-line': parallelLines.length,
       'perp-line': customPoints.filter((p) => p.type === 'perpendicular').length,
+      'perp-plane': customPoints.filter((p) => p.type === 'perpendicular_plane').length,
       'angle-bisector': customPoints.filter((p) => p.type === 'angle_bisector').length,
-      'plane-select': selections.filter((s) => s.length > 0).length,
+      'plane-select': selections.filter((s) => s.length >= 3).length,
       'polygon-free': customPolygons.length,
       'circle-center-pt': customCircles.filter((c) => c.type !== 'circumcircle').length,
       circumcircle: customCircles.filter((c) => c.type === 'circumcircle').length,
@@ -2416,19 +2642,34 @@ const SpaceGeometry3D = ({ defaultTab = 'parallel' }) => {
             <div className="geogebra-tool-banner-desc">{activeToolMeta.shortDesc}</div>
           </div>
 
-          {activeTool === 'plane-select' && (
+          {selections.some((s) => s.length >= 3) && (
             <div className="selection-panel" style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
               {selections.map((sel, idx) => {
+                if (sel.length < 3) return null;
                 const colorInfo = SELECTION_SLOT_COLORS[idx % SELECTION_SLOT_COLORS.length];
+                const isActiveCard = activeTool === 'plane-select' && activeSelectionSlot === idx;
                 return (
-                  <div className="control-group" key={`sel-${idx}`} style={{ margin: 0, borderLeft: `4px solid ${colorInfo.primary}`, paddingLeft: '8px' }}>
+                  <div
+                    className="control-group"
+                    key={`sel-${idx}`}
+                    onClick={() => {
+                      if (activeTool === 'plane-select') setActiveSelectionSlot(idx);
+                    }}
+                    style={{
+                      margin: 0,
+                      borderLeft: `4px solid ${colorInfo.primary}`,
+                      paddingLeft: '8px',
+                      boxShadow: isActiveCard ? `0 0 0 1px ${colorInfo.primary}40` : undefined,
+                      borderRadius: '8px',
+                    }}
+                  >
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
                       <label style={{ margin: 0, fontSize: '13px', color: colorInfo.text, fontWeight: 700, display: 'flex', alignItems: 'center', gap: '6px' }}>
                         <span style={{ display: 'inline-block', width: '8px', height: '8px', borderRadius: '50%', backgroundColor: colorInfo.primary }} />
-                        Chọn đường hoặc mặt {idx + 1}
+                        Mặt phẳng {idx + 1}
                       </label>
                       <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
-                        {sel.length >= 3 && numPlanes === 1 && (
+                        {numPlanes === 1 && (
                           <label style={{ fontSize: '11px', color: '#16a34a', fontWeight: 'bold', display: 'flex', alignItems: 'center', gap: '3px', cursor: 'pointer', margin: 0 }}>
                             <input
                               type="checkbox"
@@ -2439,15 +2680,29 @@ const SpaceGeometry3D = ({ defaultTab = 'parallel' }) => {
                             Thiết diện
                           </label>
                         )}
-                        {sel.length >= 3 && (
-                          <button
-                            type="button"
-                            onClick={() => setView2DPlane(sel)}
-                            style={{ fontSize: '11px', color: colorInfo.primary, background: 'none', border: 'none', cursor: 'pointer', textDecoration: 'underline', fontWeight: 600 }}
-                          >
-                            Xem 2D
-                          </button>
-                        )}
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            setView2DPlane(sel);
+                          }}
+                          style={{ fontSize: '11px', color: colorInfo.primary, background: 'none', border: 'none', cursor: 'pointer', textDecoration: 'underline', fontWeight: 600 }}
+                        >
+                          Xem 2D
+                        </button>
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            removeSelectionPlane(idx);
+                            if (selectedObject?.kind === 'plane' && selectedObject.slotIndex === idx) {
+                              setSelectedObject(null);
+                            }
+                          }}
+                          style={{ fontSize: '11px', color: '#ef4444', background: 'none', border: 'none', cursor: 'pointer', fontWeight: 600 }}
+                        >
+                          Xóa
+                        </button>
                       </div>
                     </div>
                     <div className="vertex-selector">
@@ -2463,7 +2718,10 @@ const SpaceGeometry3D = ({ defaultTab = 'parallel' }) => {
                                 ? { backgroundColor: colorInfo.bg, color: colorInfo.text, borderColor: colorInfo.primary, fontWeight: 'bold' }
                                 : undefined
                             }
-                            onClick={() => toggleSelectionVertex(idx, v)}
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              toggleSelectionVertex(idx, v);
+                            }}
                           >
                             {v}
                           </button>
@@ -2644,7 +2902,7 @@ const SpaceGeometry3D = ({ defaultTab = 'parallel' }) => {
                 💡 <b>Thao tác trên hình 3D:</b>
                 <br />• <b>Kéo chuột trái:</b> Xoay đa chiều mô hình.
                 <br />• <b>Chuột phải / Lăn chuột:</b> Di chuyển / Phóng to thu nhỏ.
-                <br />• <b>Chọn &amp; xóa đối tượng:</b> Bấm chọn điểm hoặc đường đã dựng, rồi nhấn <b>Delete</b> / <b>Backspace</b> để xóa.
+                <br />• <b>Chọn &amp; xóa đối tượng:</b> Bấm chọn điểm, đường hoặc mặt phẳng đã tô đậm, rồi nhấn <b>Delete</b> / <b>Backspace</b> để xóa.
                 <br />• <b>Thanh dựng hình bên trái:</b> Đủ công cụ Điểm, Đoạn/Đường/Véc tơ, Vuông góc/Song song/Phân giác, Phép biến hình &amp; Nam châm bắt dính.
               </div>
             )}
@@ -2756,10 +3014,6 @@ const SpaceGeometry3D = ({ defaultTab = 'parallel' }) => {
 
       {/* RIGHT 3D VIEWPORT */}
       <div className="space-geom-main">
-        <div className="hint-overlay" style={{ bottom: '16px', left: '72px', top: 'auto' }}>
-          {getHint()}
-        </div>
-
         <div className="canvas-container" style={{ position: 'relative' }}>
           <ChalkFlowConstructionDock
             activeTool={activeTool}
@@ -2788,27 +3042,28 @@ const SpaceGeometry3D = ({ defaultTab = 'parallel' }) => {
           <button
             type="button"
             onClick={resetView}
-            title="Quay về góc nhìn ban đầu"
+            title="Về vị trí ban đầu"
+            aria-label="Về vị trí ban đầu"
             style={{
               position: 'absolute',
               top: '12px',
-              right: '56px',
+              right: '12px',
               zIndex: 20,
-              display: 'flex',
+              display: 'inline-flex',
               alignItems: 'center',
-              gap: '6px',
-              padding: '8px 14px',
-              fontSize: '13px',
-              fontWeight: 600,
+              justifyContent: 'center',
+              width: '36px',
+              height: '36px',
+              padding: 0,
               cursor: 'pointer',
               color: '#334155',
               background: 'rgba(255,255,255,0.95)',
               border: '1px solid #e2e8f0',
-              borderRadius: '999px',
+              borderRadius: '10px',
               boxShadow: '0 2px 8px rgba(0,0,0,0.08)',
             }}
           >
-            ⟲ Về vị trí ban đầu
+            <RotateCw size={16} />
           </button>
 
           {view2DPlane && (
@@ -2827,6 +3082,7 @@ const SpaceGeometry3D = ({ defaultTab = 'parallel' }) => {
 
           <Canvas
             camera={{ position: [0, 4.5, 10.5], fov: 45 }}
+            gl={{ preserveDrawingBuffer: true, antialias: true }}
             onPointerMissed={() => {
               if (activeTool === 'move-point') setSelectedObject(null);
             }}
@@ -3005,27 +3261,37 @@ const SpaceGeometry3D = ({ defaultTab = 'parallel' }) => {
               <CustomPolygonMesh key={poly.id} vertices={activeVertices} pts={poly.pts} />
             ))}
 
-            {/* Plane & Line Selections */}
+            {/* Plane Selections */}
             {selections.map((sel, idx) => {
+              if (sel.length < 3) return null;
               const colorInfo = SELECTION_SLOT_COLORS[idx % SELECTION_SLOT_COLORS.length];
-              if (sel.length === 2) {
-                const p1 = activeVertices[sel[0]];
-                const p2 = activeVertices[sel[1]];
-                if (p1 && p2) {
-                  return (
-                    <group key={`sel-line-${idx}`}>
-                      <Line points={[p1, p2]} color={colorInfo.primary} lineWidth={3.5} depthTest={false} renderOrder={10} />
-                      <Line points={[p1, p2]} color={colorInfo.border} lineWidth={3.5} dashed dashSize={0.2} gapSize={0.2} />
-                    </group>
-                  );
-                }
-              } else if (sel.length >= 3) {
-                const pts = sel.map((v) => activeVertices[v]).filter(Boolean);
-                if (pts.length >= 3) {
-                  return <PlaneMesh key={`sel-plane-${idx}`} vertices={activeVertices} selected={sel} color={colorInfo.fill} opacity={colorInfo.opacity} borderColor={colorInfo.border} />;
-                }
-              }
-              return null;
+              const pts = sel.map((v) => activeVertices[v]).filter(Boolean);
+              if (pts.length < 3) return null;
+              const isPlaneSelected =
+                activeTool === 'move-point' &&
+                selectedObject?.kind === 'plane' &&
+                selectedObject.slotIndex === idx;
+              return (
+                <PlaneMesh
+                  key={`sel-plane-${idx}`}
+                  vertices={activeVertices}
+                  selected={sel}
+                  shape={{ ...shape, vertices: activeVertices }}
+                  useDashed={dockOptions.autoDashed}
+                  color={colorInfo.fill}
+                  opacity={isPlaneSelected ? 0.52 : Math.max(colorInfo.opacity, 0.42)}
+                  borderColor={isPlaneSelected ? '#f59e0b' : colorInfo.border}
+                  isInteractive={activeTool === 'move-point'}
+                  isSelectedByCursor={isPlaneSelected}
+                  onSelect={() => {
+                    setSelectedObject((prev) =>
+                      prev?.kind === 'plane' && prev.slotIndex === idx
+                        ? null
+                        : { kind: 'plane', slotIndex: idx, labels: [...sel] }
+                    );
+                  }}
+                />
+              );
             })}
 
             {/* Relations */}
@@ -3172,6 +3438,7 @@ const SpaceGeometry3D = ({ defaultTab = 'parallel' }) => {
             {crossSectionPlane && showCrossSection && (
               <CrossSectionMesh vertices={activeVertices} shapeEdges={shape.edges} selectedPts={crossSectionPlane} />
             )}
+            <CanvasResizeSync />
           </Canvas>
 
           {/* Modals */}
@@ -3199,11 +3466,14 @@ const SpaceGeometry3D = ({ defaultTab = 'parallel' }) => {
             isOpen={perpModal.isOpen}
             point={perpModal.point}
             targetLine={perpModal.targetLine}
+            targetPlane={perpModal.targetPlane}
             defaultLabel={suggestedPerpLabelComputed}
             existingLabels={activeLabels}
             isProjection={perpModal.lineMode === 'point_only'}
             onSubmit={handlePerpendicularModalSubmit}
-            onClose={() => setPerpModal({ isOpen: false, point: null, targetLine: null, lineMode: 'segment' })}
+            onClose={() =>
+              setPerpModal({ isOpen: false, point: null, targetLine: null, targetPlane: null, lineMode: 'segment' })
+            }
           />
 
           <TextNoteModal
@@ -3219,8 +3489,25 @@ const SpaceGeometry3D = ({ defaultTab = 'parallel' }) => {
             promptLabel={transformModal.promptLabel}
             defaultValue={transformModal.defaultValue}
             presets={transformModal.presets}
+            showPointLabelInput={dockOptions.promptPointLabel}
+            defaultPointLabel={transformModal.pts?.[0] ? makePrimeLabel(transformModal.pts[0]) : "A'"}
+            existingLabels={activeLabels}
             onSubmit={handleTransformModalSubmit}
             onClose={() => setTransformModal((prev) => ({ ...prev, isOpen: false }))}
+          />
+
+          <PointNameModal
+            isOpen={pointNameModal.isOpen}
+            title={pointNameModal.title}
+            subtitle={pointNameModal.subtitle}
+            defaultLabel={pointNameModal.defaultLabel}
+            existingLabels={activeLabels}
+            onSubmit={(lbl) => {
+              const cb = pointNameModal.onConfirm;
+              setPointNameModal((prev) => ({ ...prev, isOpen: false, onConfirm: null }));
+              if (cb) cb(lbl);
+            }}
+            onClose={() => setPointNameModal((prev) => ({ ...prev, isOpen: false, onConfirm: null }))}
           />
 
           {actionToast && <div className="canvas-action-toast">{actionToast}</div>}
@@ -3230,4 +3517,4 @@ const SpaceGeometry3D = ({ defaultTab = 'parallel' }) => {
   );
 };
 
-export default SpaceGeometry3D;
+export default React.memo(SpaceGeometry3D);

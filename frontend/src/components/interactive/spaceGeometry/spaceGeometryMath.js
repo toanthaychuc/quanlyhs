@@ -43,6 +43,58 @@ export const getPlaneNormal = (vertices, p1, p2, p3) => {
   return new THREE.Vector3().crossVectors(v1, v2).normalize();
 };
 
+export const projectPointOntoPlane = (p, a, b, c) => {
+  if (!p || !a || !b || !c) return null;
+  const ab = new THREE.Vector3().subVectors(b, a);
+  const ac = new THREE.Vector3().subVectors(c, a);
+  const normal = new THREE.Vector3().crossVectors(ab, ac);
+  const lenSq = normal.lengthSq();
+  if (lenSq < 1e-8) return null;
+  const ap = new THREE.Vector3().subVectors(p, a);
+  const t = ap.dot(normal) / lenSq;
+  return new THREE.Vector3().copy(p).addScaledVector(normal, -t);
+};
+
+export const isPointCoplanar = (vertices, existingLabels, candidateLabel) => {
+  const candidate = vertices[candidateLabel];
+  const pts = existingLabels.map((lbl) => vertices[lbl]).filter(Boolean);
+  if (!candidate || pts.length < 3) return true;
+
+  let bestNormal = null;
+  let bestAreaSq = 0;
+  let anchor = pts[0];
+  for (let i = 0; i < pts.length; i++) {
+    for (let j = i + 1; j < pts.length; j++) {
+      for (let k = j + 1; k < pts.length; k++) {
+        const ab = new THREE.Vector3().subVectors(pts[j], pts[i]);
+        const ac = new THREE.Vector3().subVectors(pts[k], pts[i]);
+        const cross = new THREE.Vector3().crossVectors(ab, ac);
+        const areaSq = cross.lengthSq();
+        if (areaSq > bestAreaSq) {
+          bestAreaSq = areaSq;
+          bestNormal = cross;
+          anchor = pts[i];
+        }
+      }
+    }
+  }
+
+  // If current points are collinear, candidate can complete the plane
+  if (!bestNormal || bestAreaSq < 1e-6) return true;
+
+  let maxDistSq = 0;
+  for (let i = 0; i < pts.length; i++) {
+    maxDistSq = Math.max(maxDistSq, pts[i].distanceToSquared(candidate));
+    for (let j = i + 1; j < pts.length; j++) {
+      maxDistSq = Math.max(maxDistSq, pts[i].distanceToSquared(pts[j]));
+    }
+  }
+  const scale = Math.sqrt(maxDistSq) || 1;
+  const unitNormal = bestNormal.normalize();
+  const distToPlane = Math.abs(new THREE.Vector3().subVectors(candidate, anchor).dot(unitNormal));
+  return distToPlane <= Math.max(0.05, scale * 0.02);
+};
+
 export const getLinePlaneIntersection = (vertices, l1, l2, p1, p2, p3) => {
   if ([p1, p2, p3].includes(l1)) return vertices[l1];
   if ([p1, p2, p3].includes(l2)) return vertices[l2];

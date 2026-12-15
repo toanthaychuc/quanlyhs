@@ -311,18 +311,18 @@
 
 .canvas-toolbar {
   position: absolute;
-  top: 14px;
-  right: 56px;
+  top: 12px;
+  right: 12px;
   z-index: 10;
   display: flex;
   align-items: center;
-  gap: 8px;
-  background: rgba(255, 255, 255, 0.85);
+  gap: 6px;
+  background: rgba(255, 255, 255, 0.92);
   backdrop-filter: blur(8px);
-  padding: 6px 10px;
+  padding: 4px;
   border-radius: 10px;
-  border: 1px solid rgba(226, 232, 240, 0.8);
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  border: 1px solid rgba(226, 232, 240, 0.9);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
 }
 
 [data-theme='dark'] .canvas-toolbar {

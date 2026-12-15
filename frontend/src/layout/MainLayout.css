@@ -1,6 +1,11 @@
 @keyframes fadeInPage {
-  from { opacity: 0; }
-  to { opacity: 1; }
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
 }
 
 .layout-container {
@@ -15,7 +20,7 @@
 }
 
 .sidebar {
-  width: 260px;
+  width: 16.25rem;
   background-color: var(--surface-color);
   border-right: 1px solid var(--border-color);
   display: flex;
@@ -40,7 +45,7 @@
 }
 
 .sidebar-header {
-  height: 72px;
+  height: 4.5rem;
   display: flex;
   align-items: center;
   padding: 0 1.25rem;
@@ -68,9 +73,9 @@
 .logo-icon {
   background: linear-gradient(135deg, #4f46e5, #06b6d4);
   color: white;
-  width: 40px;
-  height: 40px;
-  border-radius: 10px;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 0.625rem;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -119,13 +124,16 @@
 .sidebar-nav::-webkit-scrollbar {
   width: 4px;
 }
+
 .sidebar-nav::-webkit-scrollbar-track {
   background: transparent;
 }
+
 .sidebar-nav::-webkit-scrollbar-thumb {
   background: rgba(156, 163, 175, 0.3);
   border-radius: 10px;
 }
+
 .sidebar-nav::-webkit-scrollbar-thumb:hover {
   background: rgba(156, 163, 175, 0.5);
 }
@@ -291,7 +299,7 @@
 }
 
 .top-header {
-  height: 72px;
+  height: 4.5rem;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -389,8 +397,8 @@
 }
 
 .avatar {
-  width: 40px;
-  height: 40px;
+  width: 2.5rem;
+  height: 2.5rem;
   border-radius: var(--radius-full);
   border: 2px solid white;
   box-shadow: var(--shadow-sm);
@@ -405,8 +413,17 @@
 .page-container {
   flex: 1;
   overflow-y: auto;
-  padding: 2rem;
-  padding-bottom: 3rem; /* Add padding to prevent content from hiding behind bottom nav on mobile, extra space on desktop is fine */
+  overflow-x: hidden;
+  padding: 1.5rem 2rem;
+  /* Extra padding on mobile is handled in mobile.css */
+}
+
+.page-slide-stage {
+  position: relative;
+  width: 100%;
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
 }
 
 /* Bottom Navigation (Hidden on Desktop) */
@@ -421,7 +438,7 @@
 
 /* Sidebar Collapse Styles */
 .sidebar.collapsed {
-  width: 80px;
+  width: 5rem;
 }
 
 .sidebar.collapsed .logo-text-wrapper,
@@ -472,7 +489,7 @@
 }
 
 .sidebar-collapse-btn:hover {
-  background-color: rgba(0,0,0,0.05);
+  background-color: rgba(0, 0, 0, 0.05);
   color: var(--text-primary);
 }
 
@@ -532,9 +549,11 @@
     z-index: 1001;
     transform: translateX(-100%);
   }
+
   .sidebar.open {
     transform: translateX(0);
   }
+
   .sidebar-overlay {
     position: fixed;
     inset: 0;
@@ -542,15 +561,22 @@
     z-index: 1000;
     backdrop-filter: blur(2px);
   }
+
   .mobile-menu-btn {
-    display: flex; /* Hiển thị lại nút mobile menu */
+    display: flex;
+    /* Hiển thị lại nút mobile menu */
   }
+
   .sidebar-menu-header {
-    display: none !important; /* Ẩn nút collapse desktop trên mobile */
+    display: none !important;
+    /* Ẩn nút collapse desktop trên mobile */
   }
+
   .sidebar.collapsed {
-    width: 260px; /* Bỏ qua collapse trên mobile */
+    width: 260px;
+    /* Bỏ qua collapse trên mobile */
   }
+
   .top-header {
     padding: 0.75rem 1rem;
     height: auto;
@@ -561,45 +587,59 @@
     gap: 0.5rem;
     z-index: 1000;
   }
+
   .header-left {
     width: auto;
     gap: 0.5rem;
   }
+
   .header-left .page-title {
-    display: none !important; /* Ẩn lời chào trên mobile để gọn gàng, dùng !important để đè inline style */
+    display: none !important;
+    /* Ẩn lời chào trên mobile để gọn gàng, dùng !important để đè inline style */
   }
+
   .header-status-group {
     display: none !important;
   }
+
   .mobile-header-logo {
     display: flex;
     align-items: center;
     gap: 0.5rem;
   }
+
   .user-role-badge {
-    display: none !important; /* Ẩn chức danh trên mobile */
+    display: none !important;
+    /* Ẩn chức danh trên mobile */
   }
+
   .header-right {
     width: auto;
     justify-content: flex-end;
     flex-wrap: nowrap;
     gap: 0.75rem;
   }
+
   .page-container {
     padding: 1rem 0.75rem;
-    padding-bottom: calc(75px + env(safe-area-inset-bottom, 0px)); /* Padding for bottom nav */
+    padding-bottom: calc(75px + env(safe-area-inset-bottom, 0px));
+    /* Padding for bottom nav */
   }
+
   .role-btn span {
     display: none;
   }
+
   .role-btn {
     padding: 0.5rem;
   }
-  .btn.btn-outline span {
+
+  .top-header .btn.btn-outline span {
     display: none;
   }
-  .btn.btn-outline {
-    padding: 0.5rem;
+
+  .top-header .btn.btn-outline {
+    padding: 0.45rem;
   }
 
   .mobile-bottom-nav {
@@ -661,7 +701,7 @@
   .bottom-nav-item.active {
     color: var(--primary-color);
   }
-  
+
   .bottom-nav-item.active svg {
     filter: drop-shadow(0 2px 4px rgba(79, 70, 229, 0.3));
   }
@@ -720,7 +760,8 @@
   color: #475569;
   border-bottom: 1px solid #e2e8f0;
   z-index: 11;
-  margin-top: 15px; /* push below notch */
+  margin-top: 15px;
+  /* push below notch */
 }
 
 .mobile-simulator-iframe {
@@ -731,9 +772,17 @@
 }
 
 @keyframes pulse-green {
-  0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
-  70% { box-shadow: 0 0 0 6px rgba(16, 185, 129, 0); }
-  100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+  0% {
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+  }
+
+  70% {
+    box-shadow: 0 0 0 6px rgba(16, 185, 129, 0);
+  }
+
+  100% {
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0);
+  }
 }
 
 /* Ẩn menu sidebar và header khi học sinh đang làm bài thi trực tuyến để chống gian lận/phân tâm */

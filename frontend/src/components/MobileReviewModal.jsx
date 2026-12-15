@@ -1,5 +1,8 @@
 import React, { useState, useEffect } from 'react';
+import { createPortal } from 'react-dom';
+import { AnimatePresence, motion } from 'framer-motion';
 import { Smartphone, RotateCw, X, ExternalLink, Tablet } from 'lucide-react';
+import { POPUP_OVERLAY_MOTION, POPUP_CARD_MOTION } from './AnimatedPopup';
 import './MobileReviewModal.css';
 
 const MobileReviewModal = ({ isOpen, onClose }) => {
@@ -19,16 +22,20 @@ const MobileReviewModal = ({ isOpen, onClose }) => {
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [isOpen, onClose]);
 
-  if (!isOpen) return null;
-
   const currentUrl = window.location.href;
   // Chiều cao tiêu chuẩn của màn hình smartphone tỉ lệ 19.5:9
   const deviceHeight = deviceWidth === 375 ? 780 : 830;
 
-  return (
-    <div className="mobile-review-overlay" onClick={onClose}>
-      {/* Floating Toolbar */}
-      <div className="mobile-review-toolbar" onClick={(e) => e.stopPropagation()}>
+  return createPortal(
+    <AnimatePresence>
+      {isOpen && (
+        <motion.div
+          className="mobile-review-overlay"
+          {...POPUP_OVERLAY_MOTION}
+          onClick={onClose}
+        >
+          {/* Floating Toolbar */}
+          <motion.div className="mobile-review-toolbar" {...POPUP_CARD_MOTION} onClick={(e) => e.stopPropagation()}>
         <div className="mobile-review-title">
           <div className="icon-badge">
             <Smartphone size={16} />
@@ -84,10 +91,10 @@ const MobileReviewModal = ({ isOpen, onClose }) => {
             <X size={18} />
           </button>
         </div>
-      </div>
+          </motion.div>
 
-      {/* Smartphone Mockup Frame */}
-      <div className="mobile-device-wrapper" onClick={(e) => e.stopPropagation()}>
+          {/* Smartphone Mockup Frame */}
+          <motion.div className="mobile-device-wrapper" {...POPUP_CARD_MOTION} onClick={(e) => e.stopPropagation()}>
         <div 
           className="smartphone-frame"
           style={{
@@ -118,8 +125,11 @@ const MobileReviewModal = ({ isOpen, onClose }) => {
           {/* Home Indicator */}
           <div className="home-indicator"></div>
         </div>
-      </div>
-    </div>
+      </motion.div>
+        </motion.div>
+      )}
+    </AnimatePresence>,
+    document.body
   );
 };
 

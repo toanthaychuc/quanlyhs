@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { Check, Magnet, SlidersHorizontal, Wrench, X } from 'lucide-react';
 import { ConstructionMiniIcon } from './ChalkFlowIcons';
 import { CHALKFLOW_3D_GROUPS, CONSTRUCTION_3D_TOOL_META } from './chalkFlowToolsMeta';
@@ -19,6 +19,16 @@ export const ChalkFlowConstructionDock = ({
   const [rememberedTools, setRememberedTools] = useState({});
 
   const dockRef = useRef(null);
+  const flyoutPanelRef = useRef(null);
+
+  useLayoutEffect(() => {
+    if (!openGroupId || !dockRef.current || !flyoutPanelRef.current) return;
+    const maxTop = Math.max(
+      0,
+      dockRef.current.offsetHeight - flyoutPanelRef.current.offsetHeight
+    );
+    setFlyoutTop((prev) => Math.min(prev, maxTop));
+  }, [openGroupId]);
 
   const activeGroupId = useMemo(() => {
     const found = CHALKFLOW_3D_GROUPS.find((g) => g.tools.includes(activeTool));
@@ -98,10 +108,6 @@ export const ChalkFlowConstructionDock = ({
             : (rememberedTools[group.id] ?? group.tools[0]);
           const meta = CONSTRUCTION_3D_TOOL_META[displayTool] || { label: group.label };
           const isFlyoutOpen = openGroupId === group.id;
-          const groupBadge = group.tools.reduce(
-            (sum, tid) => sum + (badgeCounts[tid] || 0),
-            0
-          );
 
           return (
             <button
@@ -115,7 +121,6 @@ export const ChalkFlowConstructionDock = ({
             >
               <ConstructionMiniIcon id={displayTool} />
               {group.tools.length > 1 && <span className="cf-dock-corner-tri" />}
-              {groupBadge > 0 && <span className="cf-dock-badge">{groupBadge}</span>}
             </button>
           );
         })}
@@ -160,7 +165,7 @@ export const ChalkFlowConstructionDock = ({
       {openGroupId && (
         <div className="cf-flyout-layer">
           {openGroupId === 'options' ? (
-            <div className="cf-flyout-panel" style={{ top: `${Math.min(flyoutTop, 260)}px` }}>
+            <div ref={flyoutPanelRef} className="cf-flyout-panel" style={{ top: `${flyoutTop}px` }}>
               <div className="cf-flyout-header">
                 <span className="cf-flyout-title">Tùy chọn dựng hình</span>
               </div>
@@ -169,7 +174,7 @@ export const ChalkFlowConstructionDock = ({
                   { key: 'autoDashed', label: 'Nét khuất tự động (hình 3D)' },
                   { key: 'showVertexDots', label: 'Hiện chấm tròn ở các điểm' },
                   { key: 'showPointLabels', label: 'Hiển thị tên các điểm' },
-                  { key: 'promptPointLabel', label: 'Hỏi đặt tên khi bấm điểm gợi ý' },
+                  { key: 'promptPointLabel', label: 'Hỏi đặt tên khi tạo điểm mới' },
                 ].map((opt) => {
                   const checked = Boolean(options?.[opt.key]);
                   return (
@@ -187,7 +192,7 @@ export const ChalkFlowConstructionDock = ({
               </div>
             </div>
           ) : flyGroup ? (
-            <div className="cf-flyout-panel" style={{ top: `${Math.min(flyoutTop, 250)}px` }}>
+            <div ref={flyoutPanelRef} className="cf-flyout-panel" style={{ top: `${flyoutTop}px` }}>
               <div className="cf-flyout-header">
                 <span className="cf-flyout-title">{flyGroup.label}</span>
                 <span className="cf-flyout-count">{flyGroup.tools.length} công cụ</span>

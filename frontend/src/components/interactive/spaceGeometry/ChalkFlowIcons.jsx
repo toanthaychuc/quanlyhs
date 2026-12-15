@@ -165,6 +165,23 @@ export const ConstructionMiniIcon = ({ id }) => {
           </>
         );
 
+      case 'perp-plane':
+        return (
+          <>
+            <polygon
+              points="7.5,14.5 24,14.5 20.5,22 4,22"
+              fill="#f1f5f9"
+              stroke={INK}
+              strokeWidth={1.45}
+              strokeLinejoin="round"
+            />
+            <line x1={14} y1={5} x2={14} y2={18.2} stroke={RED} strokeWidth={1.6} />
+            <polyline points="14,15 17.2,15 17.2,18.2" fill="none" stroke={RED} strokeWidth={1.1} />
+            <Dot cx={14} cy={5} />
+            <Dot cx={14} cy={18.2} r={2} fill={RED} />
+          </>
+        );
+
       case 'parallel-line':
         return (
           <>

@@ -17,8 +17,11 @@
           var theme = localStorage.getItem('theme') || 'light';
           document.documentElement.setAttribute('data-theme', theme);
           var fontScale = localStorage.getItem('app_font_scale') || '100';
-          document.documentElement.style.setProperty('--app-font-scale', fontScale + '%');
-          document.documentElement.style.setProperty('--app-font-scale-mobile', (Number(fontScale) * 0.8).toFixed(1) + '%');
+          var scaleNum = Math.min(130, Math.max(70, Number(fontScale) || 100));
+          document.documentElement.style.setProperty('--app-font-scale', scaleNum + '%');
+          document.documentElement.style.setProperty('--app-font-scale-mobile', (scaleNum * 0.85).toFixed(1) + '%');
+          document.documentElement.style.setProperty('--ui-scale', (scaleNum / 100).toFixed(3));
+          document.documentElement.style.setProperty('--ui-scale-mobile', ((scaleNum * 0.85) / 100).toFixed(3));
         } catch (e) {}
       })();
     </script>

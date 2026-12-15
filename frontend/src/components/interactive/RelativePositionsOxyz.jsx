@@ -1,5 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { Rotate3d, MousePointer2, ZoomIn, ZoomOut, Link as LinkIcon } from 'lucide-react';
+import { Link as LinkIcon } from 'lucide-react';
 import MathView from '../MathView';
 import './RelativePositionsOxyz.css';
 
@@ -474,7 +474,6 @@ const RelativePositionsOxyz = () => {
       <h3 className="math-title oxyz-title">Vị trí tương đối</h3>
       <div className="oxyz-object-selector">
         <div className="object-row">
-          <span className="row-label">Đối tượng 1:</span>
           <button className={`obj-btn ${selectedObj1 === 'line' ? 'active' : ''}`} onClick={() => handleSelectObj(1, 'line')}>Đường thẳng</button>
           <button className={`obj-btn ${selectedObj1 === 'plane' ? 'active' : ''}`} onClick={() => handleSelectObj(1, 'plane')}>Mặt phẳng</button>
           <button className={`obj-btn ${selectedObj1 === 'sphere' ? 'active' : ''}`} onClick={() => handleSelectObj(1, 'sphere')}>Mặt cầu</button>
@@ -486,7 +485,6 @@ const RelativePositionsOxyz = () => {
         </div>
 
         <div className="object-row">
-          <span className="row-label">Đối tượng 2:</span>
           <button className={`obj-btn ${selectedObj2 === 'line' ? 'active' : ''}`} onClick={() => handleSelectObj(2, 'line')}>Đường thẳng</button>
           <button className={`obj-btn ${selectedObj2 === 'plane' ? 'active' : ''}`} onClick={() => handleSelectObj(2, 'plane')}>Mặt phẳng</button>
           <button className={`obj-btn ${selectedObj2 === 'sphere' ? 'active' : ''}`} onClick={() => handleSelectObj(2, 'sphere')}>Mặt cầu</button>
@@ -501,16 +499,6 @@ const RelativePositionsOxyz = () => {
           onWheel={handleWheel}
           style={{ cursor: isDragging ? 'grabbing' : 'grab' }}
         >
-          <div className="interaction-hint">
-            <Rotate3d size={16} /> Cuộn chuột để Thu/Phóng - Nhấn giữ để Xoay
-          </div>
-          
-          <div className="zoom-controls">
-            <button onClick={() => setZoom(z => Math.min(3, z + 0.2))} title="Phóng to"><ZoomIn size={18}/></button>
-            <button onClick={() => setZoom(z => Math.max(0.5, z - 0.2))} title="Thu nhỏ"><ZoomOut size={18}/></button>
-            <button onClick={() => setZoom(1)} title="Mặc định"><MousePointer2 size={18} /></button>
-          </div>
-
           <svg width="100%" height="100%" viewBox="0 0 800 500" style={{ pointerEvents: 'none' }}>
             <defs>
               <radialGradient id="sphereGrad" cx="30%" cy="30%" r="70%">

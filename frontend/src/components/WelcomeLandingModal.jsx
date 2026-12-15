@@ -45,7 +45,8 @@ const WelcomeLandingModal = ({ isOpen, onClose, classesData = [] }) => {
   const [studentCodeInput, setStudentCodeInput] = useState('');
   const [studentError, setStudentError] = useState('');
 
-  if (!isOpen || (typeof window !== 'undefined' && window.location.href.includes('room='))) return null;
+  // Không tự bật màn chào mừng nếu đang mở link phòng thi trực tuyến (?room=...)
+  const isRoomEntry = typeof window !== 'undefined' && window.location.href.includes('room=');
 
   // Xử lý học sinh chọn "Học mà không cần đăng nhập" (Guest Mode tự do làm bài thi thử)
   const handleGuestEntry = () => {
@@ -166,7 +167,7 @@ const WelcomeLandingModal = ({ isOpen, onClose, classesData = [] }) => {
 
   return (
     <AnimatePresence>
-      {isOpen && (
+      {isOpen && !isRoomEntry && (
         <motion.div 
           className="welcome-overlay"
           initial={{ opacity: 0, backdropFilter: 'blur(0px)' }}

@@ -1,0 +1,596 @@
+/* ==========================================================================
+   MOBILE-FIRST DESIGN SYSTEM (<= 768px)
+   Cô lập hoàn toàn khỏi giao diện Laptop / Desktop (> 768px).
+   ========================================================================== */
+
+/* Desktop: ẩn các tiện ích chỉ dành riêng cho màn hình điện thoại */
+.mobile-only-block,
+.mobile-only-flex,
+.mobile-exam-sticky-bar,
+.mobile-exam-bottom-bar,
+.mobile-student-cards,
+.mobile-editor-switcher {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  :root {
+    --m-header-h: 3.25rem;
+    --m-bottom-nav-h: 3.65rem;
+    --m-page-pad-x: 0.75rem;
+    --m-page-pad-y: 0.625rem;
+    --m-card-pad: 0.75rem;
+    --m-radius: 0.875rem;
+    --m-gap: 0.625rem;
+  }
+
+  html,
+  body {
+    overflow-x: hidden;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .hide-on-mobile {
+    display: none !important;
+  }
+
+  .mobile-only-block {
+    display: block !important;
+  }
+
+  .mobile-only-flex {
+    display: flex !important;
+  }
+
+  /* ------------------------------------------------------------------------
+     1. COMPACT APP BAR & PAGE CONTAINER
+     ------------------------------------------------------------------------ */
+  .top-header {
+    height: var(--m-header-h) !important;
+    min-height: var(--m-header-h) !important;
+    padding: 0 0.75rem !important;
+    gap: 0.5rem !important;
+    border-bottom: 1px solid var(--border-color) !important;
+    background: rgba(255, 255, 255, 0.97) !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+
+  [data-theme='dark'] .top-header {
+    background: rgba(17, 24, 39, 0.97) !important;
+  }
+
+  .mobile-menu-btn {
+    display: none !important;
+  }
+
+  .mobile-header-logo {
+    display: flex !important;
+    align-items: center;
+    gap: 0.5rem;
+    min-width: 0;
+  }
+
+  .mobile-header-logo .logo-icon {
+    width: 2rem !important;
+    height: 2rem !important;
+    font-size: 0.85rem !important;
+    border-radius: 0.5rem !important;
+  }
+
+  .mobile-header-brand {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    line-height: 1.15;
+  }
+
+  .mobile-header-eyebrow {
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+  }
+
+  .mobile-header-page-title {
+    font-size: 0.96rem;
+    font-weight: 800;
+    color: var(--text-primary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .header-right {
+    gap: 0.375rem !important;
+    flex-shrink: 0;
+  }
+
+  .header-tools {
+    gap: 0.375rem !important;
+    margin-right: 0 !important;
+  }
+
+  .header-tools .btn.btn-outline,
+  .top-header .notif-bell-btn,
+  .top-header .header-right > button {
+    width: 2.1rem !important;
+    height: 2.1rem !important;
+    padding: 0 !important;
+    border-radius: 9999px !important;
+  }
+
+  .page-container {
+    padding: var(--m-page-pad-y) var(--m-page-pad-x) calc(var(--m-bottom-nav-h) + 1rem + env(safe-area-inset-bottom, 0px)) !important;
+    overflow-x: hidden !important;
+  }
+
+  /* ------------------------------------------------------------------------
+     2. MOBILE BOTTOM NAVIGATION (6 MỤC CỐ ĐỊNH, CÂN ĐỐI)
+     ------------------------------------------------------------------------ */
+  .mobile-bottom-nav {
+    height: calc(var(--m-bottom-nav-h) + env(safe-area-inset-bottom, 0px)) !important;
+    padding: 0.15rem 0.25rem env(safe-area-inset-bottom, 0px) !important;
+    background: rgba(255, 255, 255, 0.98) !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    border-top: 1px solid var(--border-color) !important;
+    box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.05) !important;
+  }
+
+  [data-theme='dark'] .mobile-bottom-nav {
+    background: rgba(15, 23, 42, 0.98) !important;
+    border-top: 1px solid rgba(255, 255, 255, 0.08) !important;
+  }
+
+  .bottom-nav-item {
+    position: relative;
+    isolation: isolate;
+    gap: 0.2rem !important;
+    padding: 0.3rem 0.15rem !important;
+    font-size: 0.68rem !important;
+    font-weight: 600 !important;
+    border-radius: 0.625rem;
+  }
+
+  .bottom-nav-icon-wrap,
+  .bottom-nav-label {
+    position: relative;
+    z-index: 1;
+  }
+
+  .bottom-nav-active-pill {
+    position: absolute;
+    inset: 0.22rem 0.25rem;
+    border-radius: 0.625rem;
+    background: rgba(79, 70, 229, 0.11);
+    border: 1px solid rgba(79, 70, 229, 0.16);
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  [data-theme='dark'] .bottom-nav-active-pill {
+    background: rgba(129, 140, 248, 0.16);
+    border-color: rgba(129, 140, 248, 0.22);
+  }
+
+  .bottom-nav-item span.bottom-nav-label {
+    margin-top: 0.06rem !important;
+    font-size: 0.66rem;
+    line-height: 1.1;
+  }
+
+  .bottom-nav-item.active {
+    color: var(--primary-color) !important;
+    font-weight: 700 !important;
+  }
+
+  .sidebar {
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1) !important;
+    will-change: transform;
+  }
+
+  .bottom-nav-item.guest-locked {
+    opacity: 0.35;
+  }
+
+  /* ------------------------------------------------------------------------
+     3. GLOBAL MOBILE TYPOGRAPHY, CARDS & CONTROLS
+     ------------------------------------------------------------------------ */
+  .card {
+    padding: var(--m-card-pad) !important;
+    border-radius: var(--m-radius) !important;
+  }
+
+  .page-header {
+    gap: 0.5rem !important;
+    margin-bottom: 0.625rem !important;
+  }
+
+  .page-header h1,
+  .classes-title-area h1,
+  .formulas-title-area h1,
+  .forms-title-area h1,
+  .leaderboard-header h1,
+  .forum-header h1,
+  .assignments-header h1,
+  .exams-header h1 {
+    font-size: 1.25rem !important;
+    line-height: 1.25 !important;
+    margin: 0 !important;
+  }
+
+  .btn {
+    min-height: 2.25rem;
+    font-size: 0.88rem;
+    padding: 0.45rem 0.85rem;
+  }
+
+  .input,
+  select.input {
+    font-size: 0.9rem;
+    min-height: 2.35rem;
+    padding: 0.45rem 0.75rem;
+  }
+
+  /* Mọi thanh lọc/tab dạng pill cuộn ngang mượt trên 1 dòng (không bị nén chiều cao hay cắt bóng) */
+  .exam-filter-tabs,
+  .school-tabs,
+  .class-selector-tabs,
+  .category-tabs,
+  .sub-category-pills {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    flex-shrink: 0 !important;
+    align-items: center !important;
+    min-height: max-content !important;
+    overflow-x: auto !important;
+    overflow-y: visible !important;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    gap: 0.4rem !important;
+    padding: 0.35rem 0.25rem !important;
+    margin: 0 !important;
+  }
+
+  .class-card,
+  .sub-exam-item-row,
+  .assignment-item-card,
+  .book-card,
+  .mobile-student-card,
+  .quick-tile {
+    transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, box-shadow 0.2s ease !important;
+  }
+
+  .class-card:active,
+  .sub-exam-item-row:active,
+  .assignment-item-card:active,
+  .book-card:active,
+  .mobile-student-card:active,
+  .quick-tile:active {
+    transform: scale(0.98) !important;
+  }
+
+  .exam-filter-tabs::-webkit-scrollbar,
+  .school-tabs::-webkit-scrollbar,
+  .class-selector-tabs::-webkit-scrollbar,
+  .category-tabs::-webkit-scrollbar,
+  .sub-category-pills::-webkit-scrollbar {
+    display: none;
+  }
+
+  .filter-pill,
+  .school-tab-btn,
+  .class-tab-item,
+  .category-tab,
+  .sub-pill {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 0.35rem;
+    flex-shrink: 0 !important;
+    white-space: nowrap !important;
+    line-height: 1.25 !important;
+    min-height: 2.05rem;
+    padding: 0.4rem 0.85rem !important;
+    font-size: 0.84rem !important;
+  }
+
+  /* ------------------------------------------------------------------------
+     4. BOTTOM SHEET MODALS (TRỪ LATEX FULLSCREEN & ONLINE EXAM WIDESHEET)
+     ------------------------------------------------------------------------ */
+  .modal-overlay:not(.latex-fullscreen-overlay) {
+    align-items: flex-end !important;
+    justify-content: center !important;
+    padding: 0 !important;
+  }
+
+  .modal-overlay:not(.latex-fullscreen-overlay) > .modal-content {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    max-height: 88dvh !important;
+    border-radius: 20px 20px 0 0 !important;
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  .modal-overlay:not(.latex-fullscreen-overlay) > .modal-content.settings-sheet-modal {
+    height: 84dvh !important;
+    max-height: 84dvh !important;
+  }
+
+  .modal-overlay:not(.latex-fullscreen-overlay) > .modal-content .modal-header {
+    padding: 0.9rem 1rem !important;
+  }
+
+  .modal-overlay:not(.latex-fullscreen-overlay) > .modal-content .modal-body {
+    padding: 0.9rem 1rem !important;
+  }
+
+  .modal-overlay:not(.latex-fullscreen-overlay) > .modal-content .modal-footer,
+  .modal-overlay:not(.latex-fullscreen-overlay) > .modal-content .modal-actions {
+    padding: 0.8rem 1rem calc(0.8rem + env(safe-area-inset-bottom, 0px)) !important;
+  }
+
+  .modal-overlay.latex-fullscreen-overlay {
+    padding: 0 !important;
+  }
+
+  .modal-content.latex-fullscreen-modal {
+    width: 100vw !important;
+    height: 100dvh !important;
+    max-height: 100dvh !important;
+    border-radius: 0 !important;
+    margin: 0 !important;
+  }
+
+  .mobile-editor-switcher {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.375rem;
+    background: var(--bg-color);
+    padding: 0.25rem;
+    border-radius: 0.625rem;
+    border: 1px solid var(--border-color);
+    flex-shrink: 0;
+  }
+
+  .m-ed-switch-btn {
+    position: relative;
+    isolation: isolate;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.375rem;
+    padding: 0.375rem 0.5rem;
+    border: none;
+    border-radius: 0.45rem;
+    background: transparent;
+    color: var(--text-secondary);
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: color 0.18s ease;
+  }
+
+  .m-ed-switch-label {
+    position: relative;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+  }
+
+  .m-ed-active-pill {
+    position: absolute;
+    inset: 0;
+    border-radius: 0.45rem;
+    background: var(--surface-color);
+    box-shadow: var(--shadow-sm);
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  .m-ed-switch-btn.active {
+    color: var(--primary-color);
+  }
+
+  /* Online Exam Modal trên mobile */
+  .oem-overlay {
+    align-items: flex-end !important;
+    padding: 0 !important;
+  }
+
+  .oem-container {
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+    max-height: 90dvh !important;
+    border-radius: 1.25rem 1.25rem 0 0 !important;
+  }
+
+  /* ------------------------------------------------------------------------
+     5. DASHBOARD, FORMULAS, INTERACTIVE, LEADERBOARD, MY-RANK, FORUM, FORMS
+     ------------------------------------------------------------------------ */
+  .dashboard {
+    gap: 0.75rem !important;
+    padding-bottom: 0.75rem !important;
+  }
+
+  .dashboard-hero {
+    padding: 0.75rem 0.875rem !important;
+    border-radius: 0.875rem !important;
+    gap: 0.625rem !important;
+  }
+
+  .hero-text h1 {
+    font-size: 1.15rem !important;
+    margin-bottom: 0.25rem !important;
+  }
+
+  .hero-text p {
+    font-size: 0.82rem !important;
+  }
+
+  .hero-countdown {
+    display: flex !important;
+    align-items: center;
+    gap: 0.625rem !important;
+    width: 100%;
+    padding: 0.5rem 0.75rem !important;
+  }
+
+  .countdown-days {
+    font-size: 1.35rem !important;
+  }
+
+  .quick-tiles-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 0.5rem !important;
+  }
+
+  .quick-tile {
+    padding: 0.625rem !important;
+    gap: 0.5rem !important;
+  }
+
+  .task-card {
+    padding: 0.625rem !important;
+    gap: 0.5rem !important;
+  }
+
+  /* Bookshelf Documents: 2 cột chuẩn app đọc sách */
+  .bookshelf {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 0.625rem !important;
+  }
+
+  .book-card {
+    padding: 0.5rem !important;
+    border-radius: 0.75rem !important;
+  }
+
+  .book-title {
+    font-size: 0.84rem !important;
+    line-height: 1.3 !important;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .book-cover-wrapper {
+    aspect-ratio: 3 / 4 !important;
+  }
+
+  /* Assignments */
+  .assignment-item-card {
+    padding: 0.75rem !important;
+    gap: 0.625rem !important;
+  }
+
+  .assignment-name {
+    font-size: 0.98rem !important;
+  }
+
+  .assignment-meta-tags {
+    font-size: 0.76rem !important;
+    gap: 0.375rem !important;
+    flex-wrap: wrap;
+  }
+
+  .assignment-actions-row {
+    flex-direction: column;
+    align-items: stretch !important;
+    gap: 0.5rem !important;
+  }
+
+  .assignment-actions-row > button,
+  .assignment-actions-row .teacher-btn-group {
+    width: 100%;
+  }
+
+  /* Formulas & Math-Eng */
+  .formulas-page {
+    padding: 0 !important;
+    gap: 0.625rem !important;
+  }
+
+  .formulas-header:not(.matheng-header) {
+    gap: 0.4rem !important;
+    flex-wrap: nowrap !important;
+  }
+
+  .formulas-header:not(.matheng-header) .formulas-title-area h1 {
+    font-size: 0.96rem !important;
+    white-space: nowrap;
+  }
+
+  .formulas-header:not(.matheng-header) .btn-primary {
+    padding: 0.38rem 0.62rem !important;
+    min-height: 2.05rem !important;
+    font-size: 0.78rem !important;
+    gap: 0.25rem !important;
+    white-space: nowrap;
+  }
+
+  .formula-content-container {
+    padding: 0.75rem !important;
+  }
+
+  .formula-main-header {
+    gap: 0.5rem !important;
+    margin-bottom: 0.5rem !important;
+    padding-bottom: 0.375rem !important;
+  }
+
+  .formula-main-title {
+    font-size: 1.15rem !important;
+  }
+
+  /* KaTeX & TikZ chống tràn ngang toàn trang */
+  .math-view-container,
+  .formula-viewer,
+  .question-math-content,
+  .review-question-content {
+    max-width: 100%;
+    overflow-wrap: break-word;
+  }
+
+  .math-view-container .katex-display {
+    overflow-x: auto;
+    overflow-y: hidden;
+    max-width: 100%;
+    padding: 0.25rem 0;
+  }
+
+  .math-view-container svg,
+  .math-view-container img {
+    max-width: 100% !important;
+    height: auto !important;
+  }
+
+  /* Leaderboard & MyRank */
+  .leaderboard-kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 0.5rem !important;
+  }
+
+  .side-cards {
+    grid-template-columns: 1fr !important;
+    gap: 0.625rem !important;
+  }
+
+  .rank-display {
+    padding: 0.875rem !important;
+  }
+
+  .rank-info-main h2 {
+    font-size: 1.5rem !important;
+  }
+
+  .forum-page,
+  .forms-page {
+    padding: 0 !important;
+  }
+}

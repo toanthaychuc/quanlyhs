@@ -12,6 +12,7 @@ import {
   uploadTikzAssetToCdn,
 } from '../services/tikzAssetService';
 import { useRole } from '../context/RoleContext';
+import AnimatedPopup from './AnimatedPopup';
 
 // ErrorBoundary cục bộ cho TikZ: Tránh làm sập toàn bộ ứng dụng khi 1 hình TikZ bị lỗi
 class TikzErrorBoundary extends React.Component {
@@ -470,40 +471,39 @@ const TikzDiagramViewer = ({ tikzCode, initialSvg = null }) => {
       </div>
 
       {/* Lightbox popup phóng to có bộ điều khiển zoom */}
-      {showLightbox && (
-        <div
-          onClick={() => setShowLightbox(false)}
-          style={{
-            position: 'fixed', inset: 0, zIndex: 99999,
-            background: 'rgba(15, 23, 42, 0.85)',
-            backdropFilter: 'blur(6px)',
-            display: 'flex', alignItems: 'center', justifyContent: 'center',
-            animation: 'fadeIn 0.18s ease',
-          }}
-        >
-          <div
-            onClick={e => e.stopPropagation()}
-            onWheel={(e) => {
-              if (e.deltaY < 0) handleZoomIn(e);
-              else handleZoomOut(e);
-            }}
-            style={{
-              background: '#ffffff',
-              borderRadius: '16px',
-              padding: '1.25rem 1.5rem',
-              boxShadow: '0 25px 80px rgba(0,0,0,0.4)',
-              display: 'flex',
-              flexDirection: 'column',
-              alignItems: 'center',
-              width: '92vw',
-              maxWidth: '1200px',
-              height: '88vh',
-              maxHeight: '920px',
-              overflow: 'hidden',
-              position: 'relative',
-              animation: 'scaleIn 0.18s ease',
-            }}
-          >
+      <AnimatedPopup
+        isOpen={showLightbox}
+        onClose={() => setShowLightbox(false)}
+        overlayClassName=""
+        overlayStyle={{
+          position: 'fixed', inset: 0, zIndex: 99999,
+          background: 'rgba(15, 23, 42, 0.85)',
+          backdropFilter: 'blur(6px)',
+          display: 'flex', alignItems: 'center', justifyContent: 'center',
+        }}
+        containerClassName=""
+        containerStyle={{
+          background: '#ffffff',
+          borderRadius: '16px',
+          padding: '1.25rem 1.5rem',
+          boxShadow: '0 25px 80px rgba(0,0,0,0.4)',
+          display: 'flex',
+          flexDirection: 'column',
+          alignItems: 'center',
+          width: '92vw',
+          maxWidth: '1200px',
+          height: '88vh',
+          maxHeight: '920px',
+          overflow: 'hidden',
+          position: 'relative',
+        }}
+        containerProps={{
+          onWheel: (e) => {
+            if (e.deltaY < 0) handleZoomIn(e);
+            else handleZoomOut(e);
+          },
+        }}
+      >
             {/* Header thanh công cụ lightbox */}
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'flex-end', width: '100%', borderBottom: '1px solid #f1f5f9', paddingBottom: '0.75rem' }}>
               {/* Nhóm nút điều khiển Zoom (+ / - / Reset / Đóng) */}
@@ -627,14 +627,7 @@ const TikzDiagramViewer = ({ tikzCode, initialSvg = null }) => {
                 }}
               />
             </div>
-          </div>
-
-          <style>{`
-            @keyframes fadeIn { from { opacity: 0 } to { opacity: 1 } }
-            @keyframes scaleIn { from { transform: scale(0.92); opacity: 0 } to { transform: scale(1); opacity: 1 } }
-          `}</style>
-        </div>
-      )}
+      </AnimatedPopup>
     </>
   );
 };

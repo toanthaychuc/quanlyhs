@@ -1,32 +1,19 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { ChevronLeft, ChevronRight, ZoomIn, ZoomOut, MousePointer2 } from 'lucide-react';
+import { ChevronLeft, ChevronRight } from 'lucide-react';
 import './QuadraticFunction.css';
+import { useSvgSize } from './useSvgSize';
 
 const QuadraticFunction = () => {
   const [coeffs, setCoeffs] = useState({ a: 1, b: -2, c: -3 });
   
   const svgRef = useRef(null);
-  const [svgSize, setSvgSize] = useState({ width: 800, height: 600 });
+  const svgSize = useSvgSize(svgRef);
   const [offset, setOffset] = useState({ x: 0, y: 0 });
   const [isDraggingCanvas, setIsDraggingCanvas] = useState(false);
   const [dragStartCanvas, setDragStartCanvas] = useState({ x: 0, y: 0 });
   const [isDraggingVertex, setIsDraggingVertex] = useState(false);
   
   const [scale, setScale] = useState(40); // 40px = 1 unit
-
-  useEffect(() => {
-    const updateSize = () => {
-      if (svgRef.current) {
-        setSvgSize({
-          width: svgRef.current.clientWidth,
-          height: svgRef.current.clientHeight
-        });
-      }
-    };
-    updateSize();
-    window.addEventListener('resize', updateSize);
-    return () => window.removeEventListener('resize', updateSize);
-  }, []);
 
   const cx = svgSize.width / 2 + offset.x;
   const cy = svgSize.height / 2 + offset.y;
@@ -51,11 +38,6 @@ const QuadraticFunction = () => {
       return () => svgElement.removeEventListener('wheel', handleWheel);
     }
   }, [scale]);
-
-  const handleResetPan = () => {
-    setOffset({ x: 0, y: 0 });
-    setScale(40);
-  };
 
   // Math calculations
   const { a, b, c } = coeffs;
@@ -288,7 +270,7 @@ const QuadraticFunction = () => {
         <div className="quad-info">
           <div className="info-item">
             <strong>Phương trình:</strong>
-            <div className="math-text-normal" style={{ fontSize: '1.2em', margin: '8px 0', color: '#2563eb' }}>
+            <div className="math-text-normal" style={{ fontSize: '1.12em', color: '#2563eb', fontWeight: 600 }}>
               <span>y</span> = {formatNumber(a)}<span>x</span><sup>2</sup> {b >= 0 ? '+' : '-'} {Math.abs(formatNumber(b))}<span>x</span> {c >= 0 ? '+' : '-'} {Math.abs(formatNumber(c))}
             </div>
           </div>
@@ -318,21 +300,139 @@ const QuadraticFunction = () => {
             </>
           )}
         </div>
+
+        {isValidParabola && (
+          <div className="quad-tables">
+            <div className="quad-table-box">
+              <h4>Bảng Biến Thiên</h4>
+              <table className="math-table">
+                <tbody>
+                  <tr>
+                    <th className="label"><span>x</span></th>
+                    <td>-∞</td>
+                    <td>{formatNumber(vertexX)}</td>
+                    <td>+∞</td>
+                  </tr>
+                  <tr>
+                    <th className="label"><span>y</span></th>
+                    <td colSpan="3" style={{ height: '70px', position: 'relative', padding: 0 }}>
+                      {aVal > 0 ? (
+                        <>
+                          <span style={{ position: 'absolute', top: 5, left: 10 }}>+∞</span>
+                          <span style={{ position: 'absolute', bottom: 5, left: '50%', transform: 'translateX(-50%)' }}>{formatNumber(vertexY)}</span>
+                          <span style={{ position: 'absolute', top: 5, right: 10 }}>+∞</span>
+                          <svg style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%' }}>
+                             <defs>
+                               <marker id="arrow-head-1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                                 <path d="M 0 0 L 10 5 L 0 10 z" fill="#475569" />
+                               </marker>
+                             </defs>
+                             <line x1="15%" y1="20%" x2="45%" y2="80%" stroke="#475569" strokeWidth="1.5" markerEnd="url(#arrow-head-1)" />
+                             <line x1="55%" y1="80%" x2="85%" y2="20%" stroke="#475569" strokeWidth="1.5" markerEnd="url(#arrow-head-1)" />
+                          </svg>
+                        </>
+                      ) : (
+                        <>
+                          <span style={{ position: 'absolute', bottom: 5, left: 10 }}>-∞</span>
+                          <span style={{ position: 'absolute', top: 5, left: '50%', transform: 'translateX(-50%)' }}>{formatNumber(vertexY)}</span>
+                          <span style={{ position: 'absolute', bottom: 5, right: 10 }}>-∞</span>
+                          <svg style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%' }}>
+                             <defs>
+                               <marker id="arrow-head-2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                                 <path d="M 0 0 L 10 5 L 0 10 z" fill="#475569" />
+                               </marker>
+                             </defs>
+                             <line x1="15%" y1="80%" x2="45%" y2="20%" stroke="#475569" strokeWidth="1.5" markerEnd="url(#arrow-head-2)" />
+                             <line x1="55%" y1="20%" x2="85%" y2="80%" stroke="#475569" strokeWidth="1.5" markerEnd="url(#arrow-head-2)" />
+                          </svg>
+                        </>
+                      )}
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div className="quad-table-box">
+              <h4>Bảng Xét Dấu</h4>
+              <table className="math-table">
+                <tbody>
+                  {(() => {
+                    let sortedRoots = [...roots].sort((a,b) => a - b);
+                    if (sortedRoots.length === 2) {
+                      return (
+                        <>
+                          <tr>
+                            <th className="label"><span>x</span></th>
+                            <td>-∞</td>
+                            <td></td>
+                            <td>{formatNumber(sortedRoots[0])}</td>
+                            <td></td>
+                            <td>{formatNumber(sortedRoots[1])}</td>
+                            <td></td>
+                            <td>+∞</td>
+                          </tr>
+                          <tr>
+                            <th className="label"><span>f(x)</span></th>
+                            <td></td>
+                            <td>{aVal > 0 ? '+' : '-'}</td>
+                            <td>0</td>
+                            <td>{aVal > 0 ? '-' : '+'}</td>
+                            <td>0</td>
+                            <td>{aVal > 0 ? '+' : '-'}</td>
+                            <td></td>
+                          </tr>
+                        </>
+                      );
+                    } else if (sortedRoots.length === 1) {
+                      return (
+                        <>
+                          <tr>
+                            <th className="label"><span>x</span></th>
+                            <td>-∞</td>
+                            <td></td>
+                            <td>{formatNumber(sortedRoots[0])}</td>
+                            <td></td>
+                            <td>+∞</td>
+                          </tr>
+                          <tr>
+                            <th className="label"><span>f(x)</span></th>
+                            <td></td>
+                            <td>{aVal > 0 ? '+' : '-'}</td>
+                            <td>0</td>
+                            <td>{aVal > 0 ? '+' : '-'}</td>
+                            <td></td>
+                          </tr>
+                        </>
+                      );
+                    } else {
+                      return (
+                        <>
+                          <tr>
+                            <th className="label"><span>x</span></th>
+                            <td>-∞</td>
+                            <td></td>
+                            <td>+∞</td>
+                          </tr>
+                          <tr>
+                            <th className="label"><span>f(x)</span></th>
+                            <td></td>
+                            <td>{aVal > 0 ? '+' : '-'}</td>
+                            <td></td>
+                          </tr>
+                        </>
+                      );
+                    }
+                  })()}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        )}
       </div>
 
       <div className="quad-main">
         <div className="quad-canvas">
-          <div className="zoom-controls">
-            <button className="zoom-btn" onClick={() => setScale(s => Math.max(10, s - 10))} title="Thu nhỏ">
-              <ZoomOut size={20} />
-            </button>
-            <button className="zoom-btn" onClick={() => setScale(s => Math.min(200, s + 10))} title="Phóng to">
-              <ZoomIn size={20} />
-            </button>
-            <button className="zoom-btn" onClick={handleResetPan} title="Mặc định">
-              <MousePointer2 size={20} />
-            </button>
-          </div>
           <svg 
             ref={svgRef} 
             width="100%" height="100%"
@@ -414,135 +514,6 @@ const QuadraticFunction = () => {
             )}
           </svg>
         </div>
-
-        {isValidParabola && (
-          <div className="quad-tables">
-            <div className="quad-table-box">
-              <h4>Bảng Biến Thiên</h4>
-              <table className="math-table">
-                <tbody>
-                  <tr>
-                    <th className="label"><span>x</span></th>
-                    <td>-∞</td>
-                    <td>{formatNumber(vertexX)}</td>
-                    <td>+∞</td>
-                  </tr>
-                  <tr>
-                    <th className="label"><span>y</span></th>
-                    <td colSpan="3" style={{ height: '70px', position: 'relative', padding: 0 }}>
-                      {aVal > 0 ? (
-                        <>
-                          <span style={{ position: 'absolute', top: 5, left: 10 }}>+∞</span>
-                          <span style={{ position: 'absolute', bottom: 5, left: '50%', transform: 'translateX(-50%)' }}>{formatNumber(vertexY)}</span>
-                          <span style={{ position: 'absolute', top: 5, right: 10 }}>+∞</span>
-                          <svg style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%' }}>
-                             <defs>
-                               <marker id="arrow-head-1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                                 <path d="M 0 0 L 10 5 L 0 10 z" fill="#475569" />
-                               </marker>
-                             </defs>
-                             <line x1="15%" y1="20%" x2="45%" y2="80%" stroke="#475569" strokeWidth="1.5" markerEnd="url(#arrow-head-1)" />
-                             <line x1="55%" y1="80%" x2="85%" y2="20%" stroke="#475569" strokeWidth="1.5" markerEnd="url(#arrow-head-1)" />
-                          </svg>
-                        </>
-                      ) : (
-                        <>
-                          <span style={{ position: 'absolute', bottom: 5, left: 10 }}>-∞</span>
-                          <span style={{ position: 'absolute', top: 5, left: '50%', transform: 'translateX(-50%)' }}>{formatNumber(vertexY)}</span>
-                          <span style={{ position: 'absolute', bottom: 5, right: 10 }}>-∞</span>
-                          <svg style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%' }}>
-                             <defs>
-                               <marker id="arrow-head-2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                                 <path d="M 0 0 L 10 5 L 0 10 z" fill="#475569" />
-                               </marker>
-                             </defs>
-                             <line x1="15%" y1="80%" x2="45%" y2="20%" stroke="#475569" strokeWidth="1.5" markerEnd="url(#arrow-head-2)" />
-                             <line x1="55%" y1="20%" x2="85%" y2="80%" stroke="#475569" strokeWidth="1.5" markerEnd="url(#arrow-head-2)" />
-                          </svg>
-                        </>
-                      )}
-                    </td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-            
-            <div className="quad-table-box">
-              <h4>Bảng Xét Dấu</h4>
-              <table className="math-table">
-                <tbody>
-                  {(() => {
-                    let sortedRoots = [...roots].sort((a,b) => a - b);
-                    if (sortedRoots.length === 2) {
-                      return (
-                        <>
-                          <tr>
-                            <th className="label"><span>x</span></th>
-                            <td>-∞</td>
-                            <td></td>
-                            <td>{formatNumber(sortedRoots[0])}</td>
-                            <td></td>
-                            <td>{formatNumber(sortedRoots[1])}</td>
-                            <td></td>
-                            <td>+∞</td>
-                          </tr>
-                          <tr>
-                            <th className="label"><span>f(x)</span></th>
-                            <td></td>
-                            <td>{aVal > 0 ? '+' : '-'}</td>
-                            <td>0</td>
-                            <td>{aVal > 0 ? '-' : '+'}</td>
-                            <td>0</td>
-                            <td>{aVal > 0 ? '+' : '-'}</td>
-                            <td></td>
-                          </tr>
-                        </>
-                      );
-                    } else if (sortedRoots.length === 1) {
-                      return (
-                        <>
-                          <tr>
-                            <th className="label"><span>x</span></th>
-                            <td>-∞</td>
-                            <td></td>
-                            <td>{formatNumber(sortedRoots[0])}</td>
-                            <td></td>
-                            <td>+∞</td>
-                          </tr>
-                          <tr>
-                            <th className="label"><span>f(x)</span></th>
-                            <td></td>
-                            <td>{aVal > 0 ? '+' : '-'}</td>
-                            <td>0</td>
-                            <td>{aVal > 0 ? '+' : '-'}</td>
-                            <td></td>
-                          </tr>
-                        </>
-                      );
-                    } else {
-                      return (
-                        <>
-                          <tr>
-                            <th className="label"><span>x</span></th>
-                            <td>-∞</td>
-                            <td></td>
-                            <td>+∞</td>
-                          </tr>
-                          <tr>
-                            <th className="label"><span>f(x)</span></th>
-                            <td></td>
-                            <td>{aVal > 0 ? '+' : '-'}</td>
-                            <td></td>
-                          </tr>
-                        </>
-                      );
-                    }
-                  })()}
-                </tbody>
-              </table>
-            </div>
-          </div>
-        )}
       </div>
     </div>
   );

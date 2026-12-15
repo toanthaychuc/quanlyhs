@@ -1,6 +1,7 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { Plus, X, ZoomIn, ZoomOut, MousePointer2 } from 'lucide-react';
+import { Plus, X } from 'lucide-react';
 import './LinearInequalities.css';
+import { useSvgSize } from './useSvgSize';
 
 const LinearInequalities = () => {
   const [inequalities, setInequalities] = useState([
@@ -10,7 +11,7 @@ const LinearInequalities = () => {
   ]);
 
   const svgRef = useRef(null);
-  const [svgSize, setSvgSize] = useState({ width: 800, height: 600 });
+  const svgSize = useSvgSize(svgRef);
   const [offset, setOffset] = useState({ x: 0, y: 0 });
   const [isDragging, setIsDragging] = useState(false);
   const [dragStart, setDragStart] = useState({ x: 0, y: 0 });
@@ -59,20 +60,6 @@ const LinearInequalities = () => {
     return pts;
   }, [inequalities]);
 
-  useEffect(() => {
-    const updateSize = () => {
-      if (svgRef.current) {
-        setSvgSize({
-          width: svgRef.current.clientWidth,
-          height: svgRef.current.clientHeight
-        });
-      }
-    };
-    updateSize();
-    window.addEventListener('resize', updateSize);
-    return () => window.removeEventListener('resize', updateSize);
-  }, []);
-
   const cx = svgSize.width / 2 + offset.x;
   const cy = svgSize.height / 2 + offset.y;
 
@@ -91,11 +78,6 @@ const LinearInequalities = () => {
       return () => svgElement.removeEventListener('wheel', handleWheel);
     }
   }, [scale]);
-
-  const handleResetPan = () => {
-    setOffset({ x: 0, y: 0 });
-    setScale(40);
-  };
 
   // Mouse / Touch Dragging
   const handlePointerDown = (e) => {
@@ -370,17 +352,6 @@ const LinearInequalities = () => {
       </div>
 
       <div className="ineq-canvas">
-        <div className="zoom-controls">
-          <button className="zoom-btn" onClick={() => setScale(s => Math.max(10, s - 10))} title="Thu nhỏ">
-            <ZoomOut size={20} />
-          </button>
-          <button className="zoom-btn" onClick={() => setScale(s => Math.min(200, s + 10))} title="Phóng to">
-            <ZoomIn size={20} />
-          </button>
-          <button className="zoom-btn" onClick={handleResetPan} title="Mặc định">
-            <MousePointer2 size={20} />
-          </button>
-        </div>
         <svg 
           ref={svgRef} 
           width="100%" 

@@ -2,12 +2,13 @@ import React, { useState, useMemo, useRef, useEffect } from 'react';
 import { Canvas } from '@react-three/fiber';
 import { OrbitControls, Html, Line } from '@react-three/drei';
 import * as THREE from 'three';
+import { CanvasResizeSync } from './CanvasResizeSync';
 import {
   RotateCcw,
+  RotateCw,
   Play,
   Pause,
   BookOpen,
-  Compass,
   Eye,
   EyeOff
 } from 'lucide-react';
@@ -238,8 +239,8 @@ const SpaceAngles3D = () => {
 
   // Camera & view controls
   const controlsRef = useRef(null);
-  const [showPlane, setShowPlane] = useState(true);
-  const [showArc, setShowArc] = useState(true);
+  const showPlane = true;
+  const showArc = true;
 
   // --- TOPIC 1: TWO LINES (Tịnh tiến hai đường thẳng) ---
   const [twoLinesAngleDeg, setTwoLinesAngleDeg] = useState(60); // Góc giữa 2 đường thẳng: 0..180 deg
@@ -1121,21 +1122,7 @@ const SpaceAngles3D = () => {
             title="Đặt lại camera"
             onClick={resetCamera}
           >
-            <RotateCcw size={16} />
-          </button>
-          <button
-            className="toolbar-btn"
-            title={showPlane ? 'Ẩn mặt phẳng' : 'Hiện mặt phẳng'}
-            onClick={() => setShowPlane(!showPlane)}
-          >
-            {showPlane ? <Eye size={16} /> : <EyeOff size={16} />}
-          </button>
-          <button
-            className="toolbar-btn"
-            title={showArc ? 'Ẩn cung góc' : 'Hiện cung góc'}
-            onClick={() => setShowArc(!showArc)}
-          >
-            <Compass size={16} />
+            <RotateCw size={16} />
           </button>
         </div>
 
@@ -1210,6 +1197,7 @@ const SpaceAngles3D = () => {
         {/* 3D SCENE RENDER CANVAS */}
         <Canvas
           camera={{ position: [5.5, 4.5, 6.5], fov: 45 }}
+          gl={{ preserveDrawingBuffer: true, antialias: true }}
           style={{ width: '100%', height: '100%' }}
         >
           <color attach="background" args={['#f8fafc']} />
@@ -1648,10 +1636,11 @@ const SpaceAngles3D = () => {
               )}
             </group>
           )}
+          <CanvasResizeSync />
         </Canvas>
       </div>
     </div>
   );
 };
 
-export default SpaceAngles3D;
+export default React.memo(SpaceAngles3D);

@@ -28,6 +28,7 @@ import {
 } from '../services/documentService';
 import { getSetting, saveSetting } from '../services/settingService';
 import { getClasses } from '../services/classService';
+import AnimatedPopup from '../components/AnimatedPopup';
 import './Documents.css';
 
 const DEFAULT_CATEGORIES = [
@@ -414,6 +415,7 @@ const Documents = () => {
 
   return (
     <div className="documents-page">
+      <div className="documents-fixed-top">
       {/* Header */}
       <div className="page-header">
         <div>
@@ -439,7 +441,7 @@ const Documents = () => {
         {isTeacher && (
           <button className="btn btn-primary" onClick={openAddModal}>
             <Plus size={20} />
-            Thêm tài liệu mới
+            Thêm tài liệu
           </button>
         )}
       </div>
@@ -499,7 +501,9 @@ const Documents = () => {
           </div>
         </LayoutGroup>
       </div>
+      </div>
 
+      <div className="documents-scroll-body">
       {/* Sub Category Tabs */}
       {activeCategory !== 'handbook' && (
         <LayoutGroup id="documents-sub-pills">
@@ -613,16 +617,20 @@ const Documents = () => {
           </p>
           {isTeacher && (
             <button className="btn btn-primary" onClick={openAddModal}>
-              <Plus size={18} /> Thêm tài liệu mới ngay
+              <Plus size={18} /> Thêm tài liệu ngay
             </button>
           )}
         </div>
       )}
+      </div>
 
       {/* Modal Thêm/Sửa Tài Liệu (Chỉ Giáo viên mới mở được) */}
-      {isTeacher && isModalOpen && (
-        <div className="modal-overlay" onPaste={handlePasteImage}>
-          <div className="modal-content glass">
+      <AnimatedPopup
+        isOpen={Boolean(isTeacher && isModalOpen)}
+        onClose={closeModal}
+        containerClassName="modal-content doc-form-modal"
+        overlayProps={{ onPaste: handlePasteImage }}
+      >
             <div className="modal-header">
               <h3>{editId ? 'Chỉnh sửa tài liệu' : 'Thêm tài liệu mới'}</h3>
               <button className="icon-btn" type="button" onClick={closeModal} disabled={isSaving}>
@@ -829,9 +837,7 @@ const Documents = () => {
                 </button>
               </div>
             </form>
-          </div>
-        </div>
-      )}
+      </AnimatedPopup>
     </div>
   );
 };

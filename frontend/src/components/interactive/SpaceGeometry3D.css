@@ -159,6 +159,13 @@
   height: 100%;
 }
 
+/* Trap all R3F <Html> 3D vertex/angle labels inside Canvas z-index: 1 stacking context */
+.canvas-container > div:has(canvas) {
+  position: relative;
+  z-index: 1;
+  isolation: isolate;
+}
+
 .hint-overlay {
   position: absolute;
   top: 1rem;
@@ -484,27 +491,34 @@
   height: 24px;
 }
 
-/* Canvas Direct Manipulation Instruction Bar */
-.canvas-instruction-bar {
+/* Canvas Direct Manipulation Instruction Bar (bottom-left, flush left below dock) */
+.canvas-instruction-bar,
+.hint-overlay.cf-hint-bottom-left {
   position: absolute;
-  top: 12px;
-  left: 72px;
-  right: 210px;
+  top: auto;
+  bottom: 10px;
+  left: 12px;
+  right: auto;
+  max-width: calc(100% - 24px);
   z-index: 19;
   background: rgba(255, 255, 255, 0.95);
   backdrop-filter: blur(8px);
   border: 1px solid #e2e8f0;
-  border-radius: 12px;
-  padding: 8px 12px;
+  border-radius: 10px;
+  padding: 7px 12px;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
   animation: slideDownFade 0.2s ease-out;
 }
 
 @media (max-width: 768px) {
-  .canvas-instruction-bar {
-    top: 52px;
-    left: 60px;
-    right: 12px;
+  .canvas-instruction-bar,
+  .hint-overlay.cf-hint-bottom-left {
+    top: auto;
+    bottom: 8px;
+    left: 8px;
+    right: auto;
+    max-width: calc(100% - 16px);
+    padding: 6px 10px;
   }
 }
 

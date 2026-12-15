@@ -2,7 +2,16 @@
 /* We inherit most of the layout styles from Formulas.css (formulas-page, formulas-header, formulas-layout, etc.) */
 
 .interactive-page-container {
+  flex: 1 1 0%;
+  min-height: 0;
   height: 100%;
+}
+
+.interactive-material-stage {
+  flex: 1 1 0%;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
 }
 
 .grade-tabs {
@@ -135,6 +144,8 @@
     overflow-y: auto !important;
     opacity: 1 !important;
     pointer-events: auto !important;
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease !important;
+    will-change: transform, opacity;
   }
   
   [data-theme="dark"] .interactive-sidebar {
@@ -150,7 +161,6 @@
     opacity: 0 !important;
     pointer-events: none !important;
     box-shadow: none !important;
-    display: none !important;
   }
 }
 
@@ -164,7 +174,7 @@
    Universal Resizable Customization Sidebar across ALL Interactive Materials
    ========================================================================= */
 .interactive-page-container {
-  --interactive-sidebar-width: 360px;
+  --interactive-sidebar-width: calc((100% - 1.25rem) / 3);
 }
 
 /* =========================================================================
@@ -201,6 +211,9 @@
   padding-left: 44px !important;
   padding-right: 48px !important;
   min-height: 32px;
+  height: auto !important;
+  flex-shrink: 0 !important;
+  line-height: 1.35;
   display: flex !important;
   align-items: center !important;
   margin-top: 0 !important;
@@ -224,6 +237,39 @@
 
 
 @media (min-width: 769px) {
+  /* Pull every interactive material container & canvas full height down to match sidebar */
+  .interactive-material-stage > * {
+    flex: 1 1 0% !important;
+    min-height: 0 !important;
+    height: auto !important;
+    align-self: stretch !important;
+  }
+
+  .interactive-material-stage .conic-container,
+  .interactive-material-stage .oxyz-content {
+    flex: 1 1 0% !important;
+    min-height: 0 !important;
+    height: auto !important;
+  }
+
+  .interactive-material-stage .conic-container > *,
+  .interactive-material-stage .oxyz-content > *,
+  .interactive-material-stage .quad-container > *,
+  .interactive-material-stage .ineq-container > *,
+  .interactive-material-stage .trig-container > *,
+  .interactive-material-stage .derivative-container > *,
+  .interactive-material-stage .func-invest-container > *,
+  .interactive-material-stage .riemann-container > *,
+  .interactive-material-stage .solid-revolution-container > *,
+  .interactive-material-stage .csv-container > *,
+  .interactive-material-stage .space-geom-container > *,
+  .interactive-material-stage .space-angles-container > *,
+  .interactive-material-stage .cross-section-container > * {
+    height: auto !important;
+    min-height: 0 !important;
+    align-self: stretch !important;
+  }
+
   /* Apply customizable width to sidebar in all 14 interactive components */
   .solid-sidebar,
   .csv-sidebar,
@@ -239,11 +285,50 @@
   .quad-sidebar,
   .derivative-sidebar,
   .set-ops-controls {
-    width: var(--interactive-sidebar-width, 360px) !important;
-    min-width: 350px !important;
+    width: var(--interactive-sidebar-width, calc((100% - 1.25rem) / 3)) !important;
+    min-width: 240px !important;
     max-width: min(80vw, 850px) !important;
-    flex-shrink: 0 !important;
+    flex: none !important;
     box-sizing: border-box !important;
+    max-height: 100%;
+    overflow-y: auto;
+  }
+
+  /* Ensure display/visualizer panel always occupies the remaining 2/3 width across all 14 materials */
+  .interactive-material-stage .conic-container > :not(.conic-sidebar),
+  .interactive-material-stage .cross-section-container > :not(.cross-section-sidebar),
+  .interactive-material-stage .csv-container > :not(.csv-sidebar),
+  .interactive-material-stage .derivative-container > :not(.derivative-sidebar),
+  .interactive-material-stage .func-invest-container > :not(.func-invest-sidebar),
+  .interactive-material-stage .ineq-container > :not(.ineq-sidebar),
+  .interactive-material-stage .quad-container > :not(.quad-sidebar),
+  .interactive-material-stage .oxyz-content > :not(.oxyz-sidebar),
+  .interactive-material-stage .quad-container > :not(.quad-sidebar),
+  .interactive-material-stage .riemann-container > :not(.riemann-sidebar),
+  .interactive-material-stage .set-ops-container > :not(.set-ops-controls),
+  .interactive-material-stage .solid-revolution-container > :not(.solid-sidebar),
+  .interactive-material-stage .space-angles-container > :not(.space-angles-sidebar),
+  .interactive-material-stage .space-geom-container > :not(.space-geom-sidebar),
+  .interactive-material-stage .trig-container > :not(.trig-sidebar) {
+    flex: 1 1 0% !important;
+    min-width: 0 !important;
+  }
+
+  .solid-sidebar > *,
+  .csv-sidebar > *,
+  .riemann-sidebar > *,
+  .func-invest-sidebar > *,
+  .space-geom-sidebar > *,
+  .space-angles-sidebar > *,
+  .oxyz-sidebar > *,
+  .cross-section-sidebar > *,
+  .conic-sidebar > *,
+  .trig-sidebar > *,
+  .ineq-sidebar > *,
+  .quad-sidebar > *,
+  .derivative-sidebar > *,
+  .set-ops-controls > * {
+    flex-shrink: 0;
   }
 
   /* ConicSections: Ensure visualizer flexes while sidebar respects custom width */
@@ -258,16 +343,20 @@
   .set-ops-container {
     flex-direction: row !important;
     gap: 20px !important;
-    height: 100% !important;
+    flex: 1 1 0% !important;
+    min-height: 0 !important;
+    height: auto !important;
   }
   .set-ops-controls {
-    height: 100% !important;
+    height: auto !important;
+    align-self: stretch !important;
     overflow-y: auto !important;
     padding-right: 8px !important;
   }
   .set-ops-container .svg-container {
     flex: 1 !important;
-    height: 100% !important;
+    height: auto !important;
+    align-self: stretch !important;
     min-height: 0 !important;
   }
 }
@@ -360,6 +449,14 @@
   user-select: none !important;
   -webkit-user-select: none !important;
   background: transparent;
+}
+
+.resizer-drag-backdrop.mobile-vertical {
+  cursor: row-resize !important;
+}
+
+.mobile-visualizer-resizer {
+  display: none;
 }
 
 /* =========================================================================
@@ -507,15 +604,346 @@
   z-index: 50;
 }
 
+.interactive-header-controls-bar {
+  display: contents;
+}
+
+.interactive-mobile-material-title {
+  display: none;
+}
+
 @media (max-width: 768px) {
-  .interactive-category-title-btn {
-    top: 22px !important;
-    left: 20px !important;
+  .interactive-page-container {
+    height: calc(100dvh - var(--m-header-h, 3.25rem) - var(--m-page-pad-y, 0.625rem) - var(--m-bottom-nav-h, 3.65rem) - 1rem - env(safe-area-inset-bottom, 0px)) !important;
+    max-height: calc(100dvh - var(--m-header-h, 3.25rem) - var(--m-page-pad-y, 0.625rem) - var(--m-bottom-nav-h, 3.65rem) - 1rem - env(safe-area-inset-bottom, 0px)) !important;
+    overflow: hidden !important;
+    gap: 0.45rem !important;
+  }
+
+  .interactive-page-container .formulas-header {
+    flex-shrink: 0 !important;
+  }
+
+  .interactive-page-container .formulas-layout {
+    flex: 1 1 0% !important;
+    min-height: 0 !important;
+    overflow: hidden !important;
+    display: flex !important;
+    flex-direction: column !important;
+  }
+
+  .interactive-page-container .formulas-main {
+    flex: 1 1 0% !important;
+    min-height: 0 !important;
+    height: 0 !important;
+    overflow: hidden !important;
+    padding: 0.625rem !important;
+  }
+
+  .interactive-page-container .interactive-material-stage {
+    flex: 1 1 0% !important;
+    min-height: 0 !important;
+    height: 0 !important;
+    overflow: hidden !important;
+  }
+
+  .interactive-header-controls-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-bottom: 0.4rem;
+    flex-shrink: 0;
+    min-height: 34px;
+  }
+
+  .interactive-mobile-material-title {
+    display: block;
+    flex: 1;
+    min-width: 0;
+    font-size: 0.96rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .interactive-category-title-btn,
+  .interactive-fullscreen-btn {
+    position: static !important;
+    flex-shrink: 0;
     z-index: 60 !important;
   }
-  .interactive-fullscreen-btn {
-    top: 20px !important;
-    right: 20px !important;
-    z-index: 60 !important;
+
+  /* Hide redundant sidebar/top titles on mobile since interactive-mobile-material-title renders at top */
+  .interactive-material-stage [class*="-sidebar"] > h3:first-of-type,
+  .interactive-material-stage .conic-wrapper > .conic-title,
+  .interactive-material-stage .oxyz-container > .oxyz-title,
+  .interactive-material-stage .set-ops-controls > h3:first-of-type {
+    display: none !important;
+  }
+
+  /* Conic & Oxyz outer wrappers stay locked so only bottom controls scroll */
+  .interactive-material-stage .conic-wrapper,
+  .interactive-material-stage .oxyz-container {
+    flex: 1 1 0% !important;
+    height: 0 !important;
+    min-height: 0 !important;
+    overflow: hidden !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 0.5rem !important;
+  }
+
+  .interactive-material-stage .conic-tabs,
+  .interactive-material-stage .oxyz-object-selector {
+    flex-shrink: 0 !important;
+    margin-bottom: 0 !important;
+  }
+
+  /* All 14 interactive containers lock to stage height: FIXED 2/3 visualizer on top (order 1), SCROLLABLE 1/3 toolbar below (order 2) */
+  .interactive-material-stage .conic-container,
+  .interactive-material-stage .cross-section-container,
+  .interactive-material-stage .csv-container,
+  .interactive-material-stage .derivative-container,
+  .interactive-material-stage .func-invest-container,
+  .interactive-material-stage .ineq-container,
+  .interactive-material-stage .quad-container,
+  .interactive-material-stage .oxyz-content,
+  .interactive-material-stage .riemann-container,
+  .interactive-material-stage .set-ops-container,
+  .interactive-material-stage .solid-revolution-container,
+  .interactive-material-stage .space-angles-container,
+  .interactive-material-stage .space-geom-container,
+  .interactive-material-stage .trig-container {
+    flex: 1 1 0% !important;
+    min-height: 0 !important;
+    height: 0 !important;
+    overflow: hidden !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 0.65rem !important;
+  }
+
+  .interactive-material-stage .conic-sidebar,
+  .interactive-material-stage .cross-section-sidebar,
+  .interactive-material-stage .csv-sidebar,
+  .interactive-material-stage .derivative-sidebar,
+  .interactive-material-stage .func-invest-sidebar,
+  .interactive-material-stage .ineq-sidebar,
+  .interactive-material-stage .quad-sidebar,
+  .interactive-material-stage .oxyz-sidebar,
+  .interactive-material-stage .riemann-sidebar,
+  .interactive-material-stage .set-ops-controls,
+  .interactive-material-stage .solid-sidebar,
+  .interactive-material-stage .space-angles-sidebar,
+  .interactive-material-stage .space-geom-sidebar,
+  .interactive-material-stage .trig-sidebar {
+    order: 2 !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    flex: 1 1 0% !important;
+    min-height: 120px !important;
+    height: 0 !important;
+    max-height: none !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    overscroll-behavior-y: contain;
+    -webkit-overflow-scrolling: touch;
+    padding: 0.15rem 0.25rem 0.75rem 0.1rem !important;
+  }
+
+  .interactive-material-stage .cross-section-container > :not(.cross-section-sidebar),
+  .interactive-material-stage .csv-container > :not(.csv-sidebar),
+  .interactive-material-stage .derivative-container > :not(.derivative-sidebar),
+  .interactive-material-stage .func-invest-container > :not(.func-invest-sidebar),
+  .interactive-material-stage .ineq-container > :not(.ineq-sidebar),
+  .interactive-material-stage .quad-container > :not(.quad-sidebar),
+  .interactive-material-stage .riemann-container > :not(.riemann-sidebar),
+  .interactive-material-stage .set-ops-container > :not(.set-ops-controls),
+  .interactive-material-stage .solid-revolution-container > :not(.solid-sidebar),
+  .interactive-material-stage .space-angles-container > :not(.space-angles-sidebar),
+  .interactive-material-stage .space-geom-container > :not(.space-geom-sidebar) {
+    order: 1 !important;
+    width: 100% !important;
+    flex: none !important;
+    height: var(--mobile-stage-height, clamp(320px, 54dvh, 520px)) !important;
+    min-height: 160px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    position: relative !important;
+    margin-bottom: 0 !important;
+  }
+
+  .interactive-material-stage .conic-container > :not(.conic-sidebar),
+  .interactive-material-stage .oxyz-content > :not(.oxyz-sidebar) {
+    order: 1 !important;
+    width: 100% !important;
+    flex: none !important;
+    height: var(--mobile-stage-height, clamp(290px, 47dvh, 460px)) !important;
+    min-height: 160px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    position: relative !important;
+    margin-bottom: 0 !important;
+  }
+
+  .interactive-material-stage .trig-container > :not(.trig-sidebar) {
+    order: 1 !important;
+    width: 100% !important;
+    flex: none !important;
+    height: var(--mobile-stage-height, clamp(320px, 54dvh, 520px)) !important;
+    min-height: 160px !important;
+    max-height: none !important;
+    display: flex !important;
+    flex-direction: column !important;
+    overflow-y: auto !important;
+    margin-bottom: 0 !important;
+  }
+
+  .interactive-material-stage .quad-canvas {
+    flex: 1 1 0% !important;
+    min-height: 0 !important;
+    height: 100% !important;
+    display: flex !important;
+    flex-direction: column !important;
+    position: relative !important;
+    margin-bottom: 0 !important;
+  }
+
+  .interactive-material-stage .trig-canvas {
+    flex: 1 1 0% !important;
+    min-height: 0 !important;
+    height: 100% !important;
+    display: flex !important;
+    flex-direction: column !important;
+    position: relative !important;
+    margin-bottom: 0 !important;
+  }
+
+  .interactive-material-stage .riemann-main > .svg-container,
+  .interactive-material-stage .riemann-canvas-container,
+  .interactive-material-stage .riemann-canvas-container > .svg-container,
+  .interactive-material-stage .set-ops-container > .svg-container,
+  .interactive-material-stage .derivative-canvas {
+    flex: 1 1 0% !important;
+    min-height: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    display: flex !important;
+    flex-direction: column !important;
+    margin-bottom: 0 !important;
+  }
+
+  .interactive-material-stage .conic-visualizer > svg,
+  .interactive-material-stage .ineq-canvas > svg,
+  .interactive-material-stage .derivative-main > svg,
+  .interactive-material-stage .func-invest-main > svg,
+  .interactive-material-stage .riemann-main > svg,
+  .interactive-material-stage .riemann-main > .svg-container > svg,
+  .interactive-material-stage .riemann-canvas-container > svg,
+  .interactive-material-stage .riemann-canvas-container > .svg-container > svg,
+  .interactive-material-stage .oxyz-visualizer > svg,
+  .interactive-material-stage .set-ops-container > .svg-container > svg,
+  .interactive-material-stage .quad-canvas > svg,
+  .interactive-material-stage .trig-canvas > svg,
+  .interactive-material-stage .solid-canvas-area > .render-canvas,
+  .interactive-material-stage .csv-canvas-area > .csv-render-canvas {
+    display: block !important;
+    flex: 1 1 0% !important;
+    width: 100% !important;
+    height: 100% !important;
+    min-height: 0 !important;
+  }
+
+  .interactive-material-stage .space-geom-main > .canvas-container {
+    flex: 1 1 0% !important;
+    min-height: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    display: flex !important;
+    flex-direction: column !important;
+    position: relative !important;
+  }
+
+  .interactive-material-stage .space-geom-main > .canvas-container div:has(canvas),
+  .interactive-material-stage .cross-section-visualizer div:has(canvas),
+  .interactive-material-stage .space-angles-main div:has(canvas) {
+    display: flex !important;
+    flex-direction: column !important;
+    flex: 1 1 0% !important;
+    min-height: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+  }
+
+  .interactive-material-stage .space-geom-main > .canvas-container canvas,
+  .interactive-material-stage .cross-section-visualizer canvas,
+  .interactive-material-stage .space-angles-main canvas {
+    display: block !important;
+    flex: 1 1 0% !important;
+    width: 100% !important;
+    height: 100% !important;
+    min-height: 0 !important;
+  }
+
+  .interactive-material-stage .derivative-container > .derivative-main {
+    display: flex !important;
+    flex-direction: column !important;
+    position: relative;
+    background: #fff;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    overflow: hidden;
+  }
+
+  .interactive-material-stage .geogebra-canvas-floating-bar {
+    max-height: calc(100% - 16px);
+    overflow-y: auto;
+    scrollbar-width: none;
+    top: 8px;
+    left: 8px;
+    padding: 3px;
+  }
+
+  .interactive-material-stage .geogebra-canvas-floating-bar .geogebra-tool-button {
+    width: 30px;
+    height: 30px;
+    min-width: 30px;
+  }
+
+  .interactive-material-stage .geogebra-canvas-floating-bar .geogebra-tool-button svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .mobile-visualizer-resizer {
+    position: absolute;
+    z-index: 45;
+    width: 30px;
+    height: 24px;
+    border-radius: 999px;
+    border: 1px solid var(--border-color, #cbd5e1);
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(6px);
+    color: var(--text-secondary, #64748b);
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.12);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: row-resize;
+    user-select: none;
+    touch-action: none;
+    transition: transform 0.14s ease, border-color 0.14s ease, color 0.14s ease, background 0.14s ease;
+  }
+
+  .mobile-visualizer-resizer:hover,
+  .mobile-visualizer-resizer.dragging {
+    border-color: var(--primary-color, #4f46e5);
+    background: var(--primary-color, #4f46e5);
+    color: #ffffff;
+    transform: scale(1.06);
   }
 }

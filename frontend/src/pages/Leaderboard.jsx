@@ -4,7 +4,6 @@ import {
   Trophy,
   Medal,
   Star,
-  Filter,
   Flame,
   Award,
   Users,
@@ -409,27 +408,6 @@ const Leaderboard = () => {
         </div>
 
         <div className="header-controls">
-          {isTeacher && classes.length > 0 && (
-            <div className="class-selector">
-              <Filter size={16} className="text-gray-500" />
-              <select
-                className="input"
-                value={selectedClassId}
-                onChange={(e) => setSelectedClassId(e.target.value)}
-              >
-                {classes.length > 1 && (
-                  <option value="ALL">Tất cả các lớp ({classes.length} lớp)</option>
-                )}
-                {classes.map((cls) => (
-                  <option key={cls.id} value={cls.id}>
-                    {cls.name} ({cls.students?.length || 0} HS)
-                    {cls.schoolFullName ? ` — ${cls.schoolFullName}` : ''}
-                  </option>
-                ))}
-              </select>
-            </div>
-          )}
-
           <button
             type="button"
             className="refresh-btn"
@@ -443,6 +421,7 @@ const Leaderboard = () => {
         </div>
       </div>
 
+      <div className="leaderboard-scroll-body">
       {/* Quick Class Pills for Teacher */}
       {isTeacher && classes.length > 0 && (
         <LayoutGroup id="leaderboard-class-pills">
@@ -825,6 +804,7 @@ const Leaderboard = () => {
           </div>
         </motion.div>
       )}
+      </div>
     </div>
   );
 };

@@ -1,13 +1,10 @@
 import React, { useState, useRef, useEffect, useMemo } from 'react';
 import { 
   RotateCw, 
-  MousePointer2, 
   Play, 
   Pause, 
   Plus, 
   Trash2, 
-  ZoomIn, 
-  ZoomOut,
   Target,
   Box,
   Square,
@@ -1123,19 +1120,6 @@ const SolidOfRevolution = () => {
     return () => canvas.removeEventListener('wheel', handleWheel);
   }, [viewMode]);
 
-  // Zoom controls (+ / - buttons)
-  const handleZoom = (delta) => {
-    if (viewMode === '3d') {
-      setCamera(prev => ({
-        ...prev,
-        scale: Math.max(15, Math.min(300, prev.scale + delta))
-      }));
-    } else {
-      const factor = delta > 0 ? 1.2 : 0.83;
-      setZoom2D(prev => Math.max(0.25, Math.min(8, prev * factor)));
-    }
-  };
-
   // Reset viewport (both 3D camera and 2D pan/zoom)
   const handleResetCamera = () => {
     setCamera({ pitch: 0.42, yaw: -0.55, scale: 55 });
@@ -1506,13 +1490,6 @@ const SolidOfRevolution = () => {
               <Square size={14} /> Mặt phẳng Oxy (2D)
             </button>
           </div>
-
-          <div className="canvas-hint-badge">
-            <MousePointer2 size={14} />
-            {viewMode === '3d' 
-              ? 'Kéo chuột để xoay 3D | Lăn chuột để thu phóng' 
-              : 'Kéo chuột để di chuyển | Lăn chuột để thu phóng'}
-          </div>
         </div>
 
         {/* Bottom Floating Canvas Controls */}
@@ -1528,22 +1505,6 @@ const SolidOfRevolution = () => {
             </button>
           )}
 
-          <button 
-            type="button" 
-            className="canvas-btn" 
-            onClick={() => handleZoom(10)} 
-            title="Phóng to"
-          >
-            <ZoomIn size={16} />
-          </button>
-          <button 
-            type="button" 
-            className="canvas-btn" 
-            onClick={() => handleZoom(-10)} 
-            title="Thu nhỏ"
-          >
-            <ZoomOut size={16} />
-          </button>
           <button 
             type="button" 
             className="canvas-btn" 

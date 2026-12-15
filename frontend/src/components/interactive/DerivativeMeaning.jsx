@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { ZoomIn, ZoomOut, MousePointer2, ChevronLeft, ChevronRight } from 'lucide-react';
+import { ChevronLeft, ChevronRight } from 'lucide-react';
 import './DerivativeMeaning.css';
+import { useSvgSize } from './useSvgSize';
 
 const DerivativeMeaning = () => {
   const [x0, setX0] = useState(1);
@@ -8,27 +9,13 @@ const DerivativeMeaning = () => {
   const [showTangent, setShowTangent] = useState(false);
   
   const svgRef = useRef(null);
-  const [svgSize, setSvgSize] = useState({ width: 800, height: 600 });
+  const svgSize = useSvgSize(svgRef);
   const [isDragging, setIsDragging] = useState(null); // 'x0', 'M', or null
   const [offset, setOffset] = useState({ x: 0, y: 0 });
   const [isDraggingCanvas, setIsDraggingCanvas] = useState(false);
   const [dragStartCanvas, setDragStartCanvas] = useState({ x: 0, y: 0 });
   
   const [scale, setScale] = useState(60); // 60px = 1 unit
-
-  useEffect(() => {
-    const updateSize = () => {
-      if (svgRef.current) {
-        setSvgSize({
-          width: svgRef.current.clientWidth,
-          height: svgRef.current.clientHeight
-        });
-      }
-    };
-    updateSize();
-    window.addEventListener('resize', updateSize);
-    return () => window.removeEventListener('resize', updateSize);
-  }, []);
 
   const cx = svgSize.width / 2 + offset.x;
   const cy = svgSize.height * 0.75 + offset.y; // Origin slightly lower
@@ -80,11 +67,6 @@ const DerivativeMeaning = () => {
       return () => svgElement.removeEventListener('wheel', handleWheel);
     }
   }, [scale]);
-
-  const handleResetPan = () => {
-    setOffset({ x: 0, y: 0 });
-    setScale(60);
-  };
 
   useEffect(() => {
     const handleMove = (e) => {
@@ -269,17 +251,6 @@ const DerivativeMeaning = () => {
       </div>
 
       <div className="derivative-main">
-        <div className="zoom-controls">
-          <button className="zoom-btn" onClick={() => setScale(s => Math.max(10, s - 10))} title="Thu nhỏ">
-            <ZoomOut size={20} />
-          </button>
-          <button className="zoom-btn" onClick={() => setScale(s => Math.min(200, s + 10))} title="Phóng to">
-            <ZoomIn size={20} />
-          </button>
-          <button className="zoom-btn" onClick={handleResetPan} title="Mặc định">
-            <MousePointer2 size={20} />
-          </button>
-        </div>
         <svg 
           ref={svgRef}
           width="100%" 

@@ -1,5 +1,5 @@
-import React, { useState, useEffect, useMemo, useRef, useCallback } from 'react';
-import { motion, LayoutGroup } from 'framer-motion';
+import React, { useState, useEffect, useMemo, useRef, useCallback, startTransition } from 'react';
+import { motion, LayoutGroup, AnimatePresence } from 'framer-motion';
 import { 
   Languages, 
   Search, 
@@ -46,15 +46,23 @@ import {
 } from '../data/mathEnglishData';
 import './MathEng.css';
 
-// Render LaTeX formula safely via KaTeX
+const LATEX_HTML_CACHE = new Map();
+const MATHENG_TAB_ORDER = { vocab: 0, symbols: 1, classroom: 2, flashcard: 3 };
+
+// Render LaTeX formula safely via KaTeX (cached in memory for instant tab switches)
 const renderLatex = (latex) => {
   if (!latex) return '';
+  if (LATEX_HTML_CACHE.has(latex)) {
+    return LATEX_HTML_CACHE.get(latex);
+  }
   try {
-    return katex.renderToString(latex, {
+    const rendered = katex.renderToString(latex, {
       throwOnError: false,
       displayMode: false,
       macros: KATEX_MACROS,
     });
+    LATEX_HTML_CACHE.set(latex, rendered);
+    return rendered;
   } catch {
     return latex;
   }
@@ -176,6 +184,8 @@ const selectBestBrowserVoice = (voices, preferredLang = 'en-US') => {
 const MathEng = () => {
   // Navigation Tabs: 'vocab' | 'symbols' | 'classroom' | 'flashcard'
   const [activeTab, setActiveTab] = useState('vocab');
+  const [optimisticTab, setOptimisticTab] = useState(null);
+  const [tabSlideDir, setTabSlideDir] = useState(0);
   const [isSidebarOpen, setIsSidebarOpen] = useState(() => window.innerWidth > 768);
 
   useEffect(() => {
@@ -199,7 +209,7 @@ const MathEng = () => {
   // Vocabulary States
   const [selectedCategory, setSelectedCategory] = useState('all');
   const [showOnlySaved, setShowOnlySaved] = useState(false);
-  const [displayLimit, setDisplayLimit] = useState(60);
+  const [displayLimit, setDisplayLimit] = useState(30);
   const contentScrollRef = useRef(null);
 
   const [savedTerms, setSavedTerms] = useState(() => {
@@ -561,11 +571,11 @@ const MathEng = () => {
               type="text"
               placeholder={
                 activeTab === 'vocab'
-                  ? 'Tra cứu từ vựng toán (VD: hypotenuse, đạo hàm, tam giác, prime...)'
+                  ? 'Tra cứu từ vựng toán'
                   : activeTab === 'symbols'
-                  ? 'Tìm kí hiệu & phép toán (VD: cộng, lũy thừa, căn bậc a của b, logarit...)'
+                  ? 'Tìm kí hiệu & phép toán'
                   : activeTab === 'classroom'
-                  ? 'Tìm câu lệnh lớp học (VD: chia nhóm, lên bảng, rút gọn...)'
+                  ? 'Tìm câu lệnh lớp học'
                   : 'Tìm kiếm trong thẻ ghi nhớ...'
               }
               value={searchQuery}
@@ -601,22 +611,31 @@ const MathEng = () => {
               { id: 'flashcard', label: 'Thẻ nhớ', icon: Sparkles, count: MATH_FLASHCARDS.length },
             ].map((tab) => {
               const TabIcon = tab.icon;
-              const isModeActive = activeTab === tab.id;
+              const effectiveModeTab = optimisticTab || activeTab;
+              const isModeActive = effectiveModeTab === tab.id;
               return (
                 <button
                   key={tab.id}
                   type="button"
                   className={`school-tab-btn ${isModeActive ? 'active' : ''}`}
                   onClick={() => {
-                    setActiveTab(tab.id);
-                    if (tab.id === 'vocab') setDisplayLimit(60);
+                    if (tab.id === effectiveModeTab) return;
+                    const prevIdx = MATHENG_TAB_ORDER[effectiveModeTab] ?? 0;
+                    const nextIdx = MATHENG_TAB_ORDER[tab.id] ?? 0;
+                    setTabSlideDir(nextIdx >= prevIdx ? 1 : -1);
+                    setOptimisticTab(tab.id);
+                    startTransition(() => {
+                      setActiveTab(tab.id);
+                      if (tab.id === 'vocab') setDisplayLimit(30);
+                      setOptimisticTab(null);
+                    });
                   }}
                 >
                   {isModeActive && (
                     <motion.span
                       layoutId="matheng-mode-pill"
                       className="matheng-mode-active-pill"
-                      transition={{ type: 'spring', stiffness: 460, damping: 34, mass: 0.72 }}
+                      transition={{ type: 'spring', stiffness: 520, damping: 36, mass: 0.68 }}
                     />
                   )}
                   <TabIcon size={16} />
@@ -632,13 +651,20 @@ const MathEng = () => {
       {/* Synchronized 2-Column Layout */}
       <div className="formulas-layout matheng-layout">
         {/* Mobile Backdrop when Category Sidebar is Open */}
-        {isSidebarOpen && (
-          <div 
-            className="matheng-mobile-backdrop"
-            onClick={() => setIsSidebarOpen(false)}
-            aria-hidden="true"
-          />
-        )}
+        <AnimatePresence>
+          {isSidebarOpen && (
+            <motion.div
+              key="matheng-mobile-backdrop"
+              className="matheng-mobile-backdrop"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.2 }}
+              onClick={() => setIsSidebarOpen(false)}
+              aria-hidden="true"
+            />
+          )}
+        </AnimatePresence>
 
         {/* Left Sidebar: Danh mục */}
         <div 
@@ -1071,13 +1097,14 @@ const MathEng = () => {
             className="matheng-content-scroll-wrap"
             onScroll={handleScrollWrap}
           >
-            <motion.div
-              key={`${activeTab}-${selectedCategory}-${showOnlySaved}-${selectedSymbolCat}-${selectedPhraseCat}-${selectedRole}-${selectedFlashcardCat}`}
-              initial={{ opacity: 0, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-              style={{ willChange: 'transform, opacity' }}
+            <div
+              key={activeTab}
+              className={`matheng-tab-panel ${tabSlideDir > 0 ? 'slide-from-right' : tabSlideDir < 0 ? 'slide-from-left' : 'slide-soft'}`}
             >
+              <div
+                key={`${selectedCategory}-${showOnlySaved}-${selectedSymbolCat}-${selectedPhraseCat}-${selectedRole}-${selectedFlashcardCat}`}
+                className="matheng-tab-panel slide-soft"
+              >
             {/* ======================= TAB 1: VOCABULARY ======================= */}
             {activeTab === 'vocab' && (
               filteredVocabulary.length > 0 ? (
@@ -1574,7 +1601,8 @@ const MathEng = () => {
                 </div>
               </div>
             )}
-            </motion.div>
+              </div>
+            </div>
           </div>
         </div>
       </div>

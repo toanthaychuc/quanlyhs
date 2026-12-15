@@ -1,7 +1,8 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { ChevronLeft, ChevronRight, ZoomIn, ZoomOut, MousePointer2 } from 'lucide-react';
+import { ChevronLeft, ChevronRight } from 'lucide-react';
 import './FunctionInvestigation.css';
 import { findRootsNumeric, solveQuadratic, formatNum } from './mathHelpers';
+import { useSvgSize } from './useSvgSize';
 
 const FunctionInvestigation = () => {
   const [funcType, setFuncType] = useState('cubic'); // 'cubic' | 'rational11' | 'rational21'
@@ -28,27 +29,13 @@ const FunctionInvestigation = () => {
   const [showDerivative, setShowDerivative] = useState(false);
   
   const svgRef = useRef(null);
-  const [svgSize, setSvgSize] = useState({ width: 800, height: 600 });
+  const svgSize = useSvgSize(svgRef);
   
   const [pan, setPan] = useState({ x: 0, y: 0 });
   const [isPanning, setIsPanning] = useState(false);
   const [startPan, setStartPan] = useState({ x: 0, y: 0 });
   
   const [scale, setScale] = useState(50);
-
-  useEffect(() => {
-    const updateSize = () => {
-      if (svgRef.current) {
-        setSvgSize({
-          width: svgRef.current.clientWidth,
-          height: svgRef.current.clientHeight
-        });
-      }
-    };
-    updateSize();
-    window.addEventListener('resize', updateSize);
-    return () => window.removeEventListener('resize', updateSize);
-  }, []);
 
   const handlePointerDown = (e) => {
     if (e.button && e.button !== 0) return;
@@ -91,11 +78,6 @@ const FunctionInvestigation = () => {
       return () => svgElement.removeEventListener('wheel', handleWheel);
     }
   }, [scale]);
-
-  const handleResetPan = () => {
-    setPan({ x: 0, y: 0 });
-    setScale(50);
-  };
 
   const cx = svgSize.width / 2 + pan.x;
   const cy = svgSize.height / 2 + pan.y;
@@ -688,17 +670,6 @@ const FunctionInvestigation = () => {
       </div>
 
       <div className="func-invest-main" onPointerDown={handlePointerDown}>
-        <div className="zoom-controls">
-          <button className="zoom-btn" onClick={() => setScale(s => Math.max(10, s - 10))} title="Thu nhỏ">
-            <ZoomOut size={20} />
-          </button>
-          <button className="zoom-btn" onClick={() => setScale(s => Math.min(200, s + 10))} title="Phóng to">
-            <ZoomIn size={20} />
-          </button>
-          <button className="zoom-btn" onClick={handleResetPan} title="Mặc định">
-            <MousePointer2 size={20} />
-          </button>
-        </div>
         {showDerivative && (
           <div className="graph-derivative-legend">
             <svg width="24" height="10" style={{ overflow: 'visible' }}>

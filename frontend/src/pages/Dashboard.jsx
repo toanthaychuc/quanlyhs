@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
+import AnimatedPopup from '../components/AnimatedPopup';
 import { 
   Clock, 
   Target, 
@@ -1656,13 +1657,12 @@ const Dashboard = () => {
       </div>
 
       {/* Notice Management Modal */}
-      {showNoticeModal && isTeacher && (
-        <div className="modal-overlay" style={{ zIndex: 9999 }} onClick={() => setShowNoticeModal(false)}>
-          <div 
-            className="modal-content" 
-            style={{ maxWidth: '500px', width: '92%' }} 
-            onClick={(e) => e.stopPropagation()}
-          >
+      <AnimatedPopup
+        isOpen={Boolean(showNoticeModal && isTeacher)}
+        onClose={() => setShowNoticeModal(false)}
+        overlayStyle={{ zIndex: 9999 }}
+        containerStyle={{ maxWidth: '500px', width: '92%' }}
+      >
             <div className="modal-header">
               <h3>{editingNotice ? 'Chỉnh Sửa Thông Báo' : 'Thêm Thông Báo Mới'}</h3>
               <button className="close-btn" onClick={() => setShowNoticeModal(false)} style={{ background: 'none', border: 'none', cursor: 'pointer' }}>
@@ -1729,18 +1729,14 @@ const Dashboard = () => {
                 </button>
               </div>
             </form>
-          </div>
-        </div>
-      )}
+      </AnimatedPopup>
 
       {/* Avatar Modal */}
-      {showAvatarModal && (
-        <div className="modal-overlay" onClick={() => setShowAvatarModal(false)}>
-          <div 
-            className="modal-content" 
-            style={{ maxWidth: '600px', width: '92%' }} 
-            onClick={(e) => e.stopPropagation()}
-          >
+      <AnimatedPopup
+        isOpen={showAvatarModal}
+        onClose={() => setShowAvatarModal(false)}
+        containerStyle={{ maxWidth: '600px', width: '92%' }}
+      >
             <div className="modal-header">
               <h3>Tùy chỉnh Hồ sơ cá nhân</h3>
               <button className="close-btn" onClick={() => setShowAvatarModal(false)} style={{ background: 'none', border: 'none', cursor: 'pointer' }}>
@@ -1799,17 +1795,13 @@ const Dashboard = () => {
               <button className="btn btn-secondary" onClick={() => setShowAvatarModal(false)}>Đóng</button>
               <button className="btn btn-primary" onClick={() => saveAvatarSettings(draftAvatar, draftFrame)}>Lưu thay đổi</button>
             </div>
-          </div>
-        </div>
-      )}
+      </AnimatedPopup>
 
       {/* Badge Detail Modal */}
-      {selectedBadge && (
-        <BadgeDetailModal 
-          badge={selectedBadge} 
-          onClose={() => setSelectedBadge(null)} 
-        />
-      )}
+      <BadgeDetailModal 
+        badge={selectedBadge} 
+        onClose={() => setSelectedBadge(null)} 
+      />
     </div>
   );
 };

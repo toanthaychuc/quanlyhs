@@ -118,7 +118,7 @@ const Forms = () => {
         
         {isTeacher && !editing && (
           <button className="btn btn-primary" onClick={handleEdit}>
-            <Edit2 size={16} /> Quản lý biểu mẫu
+            <Edit2 size={16} /> Thêm biểu mẫu
           </button>
         )}
         {isTeacher && editing && (

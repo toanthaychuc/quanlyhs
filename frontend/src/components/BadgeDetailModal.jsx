@@ -1,5 +1,6 @@
 import React, { useEffect } from 'react';
 import { X, Info } from 'lucide-react';
+import AnimatedPopup from './AnimatedPopup';
 import './BadgeDetailModal.css';
 
 const BadgeDetailModal = ({ badge, onClose }) => {
@@ -13,11 +14,16 @@ const BadgeDetailModal = ({ badge, onClose }) => {
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [onClose]);
 
-  if (!badge) return null;
-
   return (
-    <div className="badge-modal-overlay" onClick={onClose}>
-      <div className="badge-modal-content" onClick={(e) => e.stopPropagation()}>
+    <AnimatedPopup
+      isOpen={Boolean(badge)}
+      onClose={onClose}
+      overlayClassName="badge-modal-overlay"
+      containerClassName="badge-modal-content"
+      portal={false}
+    >
+      {badge && (
+        <>
         <button 
           className="badge-modal-close" 
           onClick={onClose}
@@ -76,8 +82,9 @@ const BadgeDetailModal = ({ badge, onClose }) => {
             </div>
           )}
         </div>
-      </div>
-    </div>
+        </>
+      )}
+    </AnimatedPopup>
   );
 };
 

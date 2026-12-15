@@ -3,6 +3,7 @@
  * CRUD + realtime + atomic submission merging for assignments via Supabase.
  */
 import supabase from '../lib/supabase';
+import { broadcastGlobalEvent, subscribeGlobalEvent } from './realtimeSync';
 
 const LOCAL_KEY = 'edumanager_class_assignments_v2';
 
@@ -75,6 +76,7 @@ function notifyAssignmentsUpdated() {
   if (typeof window !== 'undefined') {
     window.dispatchEvent(new Event('assignments_updated'));
   }
+  broadcastGlobalEvent('assignments_changed');
 }
 
 export async function getAssignments(forceSync = false) {
@@ -119,8 +121,13 @@ export function subscribeToAssignments(onChange) {
     )
     .subscribe();
 
+  const unsubBroadcast = subscribeGlobalEvent('assignments_changed', () => {
+    if (onChange) onChange();
+  });
+
   return () => {
     try {
+      unsubBroadcast();
       supabase.removeChannel(channel);
     } catch {}
   };

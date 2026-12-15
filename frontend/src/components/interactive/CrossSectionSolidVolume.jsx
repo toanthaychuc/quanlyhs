@@ -1,11 +1,8 @@
 import React, { useState, useRef, useEffect, useMemo } from 'react';
 import {
   RotateCw,
-  MousePointer2,
   Play,
   Pause,
-  ZoomIn,
-  ZoomOut,
   Target,
   Box,
   Square,
@@ -1158,17 +1155,6 @@ const CrossSectionSolidVolume = () => {
     return () => canvas.removeEventListener('wheel', handleWheel);
   }, [viewMode]);
 
-  const handleZoom = (delta) => {
-    if (viewMode === '3d') {
-      setCamera((prev) => ({
-        ...prev,
-        scale: Math.max(18, Math.min(260, prev.scale + delta))
-      }));
-    } else {
-      setZoom2D((prev) => Math.max(0.3, Math.min(6, prev * (delta > 0 ? 1.2 : 0.84))));
-    }
-  };
-
   const handleResetCamera = () => {
     setCamera({ pitch: 0.48, yaw: -0.62, scale: 58 });
     setZoom2D(1);
@@ -1460,13 +1446,6 @@ const CrossSectionSolidVolume = () => {
               <Square size={14} /> Miền đáy Oxy (2D)
             </button>
           </div>
-
-          <div className="csv-hint-badge">
-            <MousePointer2 size={14} />
-            {viewMode === '3d'
-              ? 'Kéo chuột để xoay 3D | Lăn chuột để thu phóng'
-              : 'Kéo chuột để di chuyển | Lăn chuột để thu phóng'}
-          </div>
         </div>
 
         {/* Bottom-left Live Cross-Section Inspector Overlay */}
@@ -1515,22 +1494,6 @@ const CrossSectionSolidVolume = () => {
               {isAutoRotating ? <Pause size={16} /> : <Play size={16} />}
             </button>
           )}
-          <button
-            type="button"
-            className="csv-ctrl-btn"
-            onClick={() => handleZoom(10)}
-            title="Phóng to"
-          >
-            <ZoomIn size={16} />
-          </button>
-          <button
-            type="button"
-            className="csv-ctrl-btn"
-            onClick={() => handleZoom(-10)}
-            title="Thu nhỏ"
-          >
-            <ZoomOut size={16} />
-          </button>
           <button
             type="button"
             className="csv-ctrl-btn"
