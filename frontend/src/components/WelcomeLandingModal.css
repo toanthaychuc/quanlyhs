@@ -15,10 +15,10 @@
   --lp-text: #ccd6f6;
   --lp-text-muted: #a8b2d1;
   --lp-text-subtle: #8892b0;
-  --lp-accent: #0f766e;
-  --lp-accent-hover: #0d9488;
+  --lp-accent: #64ffda;
+  --lp-accent-hover: #8effe5;
   --lp-accent-text: #64ffda;
-  --lp-accent-contrast: #ffffff;
+  --lp-accent-contrast: #0a192f;
   --lp-emerald: #64ffda;
   --lp-emerald-soft: rgba(100, 255, 218, 0.1);
   --lp-blue-soft: rgba(100, 255, 218, 0.1);
@@ -26,8 +26,8 @@
   --lp-amber-soft: rgba(251, 191, 36, 0.14);
   --lp-nav-bg: #0a192f;
   --lp-card-shadow: 0 10px 30px -15px rgba(2, 12, 27, 0.7);
-  --lp-btn-primary-bg: #0f766e;
-  --lp-btn-primary-text: #ffffff;
+  --lp-btn-primary-bg: #64ffda;
+  --lp-btn-primary-text: #0a192f;
   --lp-input-bg: #233554;
   --lp-ease: cubic-bezier(0.22, 1, 0.36, 1);
 
@@ -401,7 +401,7 @@
   width: 4px;
   height: 16px;
   border-radius: 4px;
-  background-color: var(--lp-accent-text);
+  background-color: var(--lp-accent);
 }
 
 .lp-rail-tooltip {
