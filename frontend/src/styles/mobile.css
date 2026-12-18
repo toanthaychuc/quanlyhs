@@ -177,8 +177,8 @@
   }
 
   [data-theme='dark'] .bottom-nav-active-pill {
-    background: rgba(100, 255, 218, 0.1);
-    border-color: rgba(100, 255, 218, 0.28);
+    background: rgba(62, 198, 168, 0.14);
+    border-color: rgba(62, 198, 168, 0.34);
   }
 
   .bottom-nav-item span.bottom-nav-label {

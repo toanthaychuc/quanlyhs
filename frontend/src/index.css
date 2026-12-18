@@ -38,12 +38,12 @@
 }
 
 [data-theme='dark'] {
-  --primary-color: #64ffda; /* Brittany Chiang Mint Accent */
-  --primary-hover: #8effe5;
-  --accent-mint: #64ffda;
-  --accent-soft: rgba(100, 255, 218, 0.1); /* Green Tint */
-  --btn-primary-bg: #64ffda;
-  --btn-primary-hover: #8effe5;
+  --primary-color: #3ec6a8; /* Calm Matte Brittany Mint (zero glare) */
+  --primary-hover: #52d6b6;
+  --accent-mint: #3ec6a8;
+  --accent-soft: rgba(62, 198, 168, 0.14); /* Subtle Mint Tint */
+  --btn-primary-bg: #3ec6a8;
+  --btn-primary-hover: #52d6b6;
   --btn-primary-text: #0a192f;
   --secondary-color: #4ade80;
   --warning-color: #fbbf24;
@@ -54,11 +54,11 @@
   --text-secondary: #a8b2d1; /* Light Slate */
   --text-muted: #8892b0; /* Slate */
   --border-color: rgba(204, 214, 246, 0.1);
-  --border-strong: rgba(100, 255, 218, 0.28);
+  --border-strong: rgba(62, 198, 168, 0.34);
   --danger-color: #f87171;
-  --bg-color-alt: rgba(100, 255, 218, 0.06);
-  --sub-heading-bg: rgba(100, 255, 218, 0.1);
-  --sub-heading-color: #64ffda;
+  --bg-color-alt: rgba(62, 198, 168, 0.08);
+  --sub-heading-bg: rgba(62, 198, 168, 0.14);
+  --sub-heading-color: #5eead4;
   
   --shadow-sm: 0 2px 6px rgba(2, 12, 27, 0.45);
   --shadow-md: 0 10px 24px -8px rgba(2, 12, 27, 0.6);
@@ -370,13 +370,13 @@ math-field {
 
 [data-theme='dark'] math-field {
   color-scheme: dark;
-  --caret-color: #64ffda;
+  --caret-color: #3ec6a8;
   --selection-color: #0a192f;
-  --selection-background-color: #64ffda;
-  --contains-highlight-color: #64ffda;
-  --contains-highlight-background-color: rgba(100, 255, 218, 0.14);
-  --highlight-text: rgba(100, 255, 218, 0.2);
-  --text-highlight-background-color: rgba(100, 255, 218, 0.2);
+  --selection-background-color: #3ec6a8;
+  --contains-highlight-color: #5eead4;
+  --contains-highlight-background-color: rgba(62, 198, 168, 0.16);
+  --highlight-text: rgba(62, 198, 168, 0.22);
+  --text-highlight-background-color: rgba(62, 198, 168, 0.22);
 }
 
 /* Hide MathLive internal buttons */
@@ -435,6 +435,28 @@ math-field::part(menu-toggle) {
 [data-theme='dark'] .exam-section-banner-count {
   color: var(--sub-heading-color);
   background-color: var(--sub-heading-bg);
+}
+
+/* Dark Mode: đảm bảo chữ trên các pill/tab/badge nền mint dịu (#3ec6a8) đồng bộ màu tối #0a192f như nút chính */
+[data-theme='dark'] .filter-pill-active-bg,
+[data-theme='dark'] .category-tab-active-bg,
+[data-theme='dark'] .leaderboard-tab-active-bg {
+  box-shadow: none !important;
+}
+
+[data-theme='dark'] .filter-pill.active,
+[data-theme='dark'] .category-tab.active,
+[data-theme='dark'] .school-tab-btn.active .matheng-tab-badge,
+[data-theme='dark'] .class-action-btn:hover:not(:disabled),
+[data-theme='dark'] .palette-num-btn.current,
+[data-theme='dark'] .quiz-submit-btn,
+[data-theme='dark'] .my-rank-you-badge {
+  color: #0a192f !important;
+}
+
+[data-theme='dark'] .category-tab.active .count-badge {
+  background-color: rgba(10, 25, 47, 0.16) !important;
+  color: #0a192f !important;
 }
 
 .palette-section-group {

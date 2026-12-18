@@ -57,8 +57,8 @@
 }
 
 [data-theme='dark'] .intro-emblem {
-  background-color: rgba(100, 255, 218, 0.1);
-  border-color: #64ffda;
+  background-color: rgba(62, 198, 168, 0.14);
+  border-color: #3ec6a8;
 }
 
 .emblem-text {
@@ -70,7 +70,7 @@
 }
 
 [data-theme='dark'] .emblem-text {
-  color: #64ffda;
+  color: #5eead4;
 }
 
 .intro-brand-wrapper {

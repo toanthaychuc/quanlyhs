@@ -148,8 +148,8 @@
 }
 
 [data-theme='dark'] .dashboard-icon-box {
-  background-color: rgba(100, 255, 218, 0.1);
-  border-color: rgba(100, 255, 218, 0.24);
+  background-color: rgba(62, 198, 168, 0.12);
+  border-color: rgba(62, 198, 168, 0.28);
 }
 
 .dashboard-stat-label {
@@ -390,8 +390,8 @@
 }
 
 [data-theme='dark'] .in-progress-exam-box {
-  background-color: rgba(100, 255, 218, 0.08);
-  border-color: rgba(100, 255, 218, 0.28);
+  background-color: rgba(62, 198, 168, 0.1);
+  border-color: rgba(62, 198, 168, 0.3);
 }
 
 .upcoming-exam-item {
