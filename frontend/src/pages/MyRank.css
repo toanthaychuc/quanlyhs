@@ -47,14 +47,12 @@
   gap: 2rem;
   position: relative;
   overflow: hidden;
-  background: var(--surface-color); /* Fallback */
+  background: var(--surface-color);
+  box-shadow: var(--shadow-sm);
 }
 
-/* Dynamic Glassmorphism effect in Dark Mode */
 [data-theme='dark'] .current-rank-card {
-  background: rgba(17, 24, 39, 0.6);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  background: var(--surface-color);
 }
 
 .rank-display {
@@ -70,9 +68,9 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  border-width: 4px;
+  border-width: 3px;
   border-style: solid;
-  animation: pulse-glow 2.5s infinite alternate ease-in-out;
+  box-shadow: var(--shadow-sm);
   position: relative;
 }
 
@@ -81,14 +79,9 @@
   position: absolute;
   top: 0; left: 0; right: 0; bottom: 0;
   border-radius: 50%;
-  box-shadow: inset 0 0 30px currentColor;
-  opacity: 0.5;
+  box-shadow: inset 0 0 18px currentColor;
+  opacity: 0.25;
   pointer-events: none;
-}
-
-@keyframes pulse-glow {
-  0% { transform: scale(1); box-shadow: 0 0 20px -5px currentColor; }
-  100% { transform: scale(1.05); box-shadow: 0 0 45px 5px currentColor; }
 }
 
 .rank-info-main {
@@ -106,16 +99,17 @@
 }
 
 .rank-info-main h2 {
-  font-size: 3rem;
-  font-weight: 900;
-  margin: 0 0 0.25rem 0;
-  line-height: 1;
-  text-transform: uppercase;
+  font-size: clamp(2rem, 4vw, 2.75rem);
+  font-weight: 700;
+  margin: 0 0 0.35rem 0;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
 }
 
 .xp-total {
   font-size: 1.5rem;
   font-weight: 700;
+  font-variant-numeric: tabular-nums;
   color: var(--text-primary);
   display: flex;
   align-items: baseline;
@@ -149,6 +143,7 @@
 
 .xp-needed {
   font-weight: 700;
+  font-variant-numeric: tabular-nums;
   color: var(--text-primary);
 }
 
@@ -274,17 +269,16 @@
   border-radius: var(--radius-md);
   background: var(--bg-color);
   border: 1px solid var(--border-color);
-  transition: all 0.2s;
+  transition: border-color 0.2s, background-color 0.2s;
 }
 
 .roadmap-item.current {
-  background: rgba(79, 70, 229, 0.05);
-  border-color: rgba(79, 70, 229, 0.3);
-  transform: scale(1.02);
+  background: var(--accent-soft, var(--sub-heading-bg));
+  border-color: var(--primary-color);
 }
 
 [data-theme='dark'] .roadmap-item.current {
-  background: rgba(99, 102, 241, 0.1);
+  background: var(--accent-soft);
 }
 
 .roadmap-item.locked {
@@ -317,9 +311,9 @@
 
 .current-tag {
   font-size: 0.65rem;
-  background: var(--primary-color);
-  color: white;
-  padding: 0.1rem 0.4rem;
+  background: var(--btn-primary-bg, var(--primary-color));
+  color: var(--btn-primary-text, #ffffff);
+  padding: 0.1rem 0.45rem;
   border-radius: 4px;
   text-transform: uppercase;
   font-weight: 700;
@@ -328,6 +322,7 @@
 .roadmap-xp {
   font-size: 0.85rem;
   font-weight: 600;
+  font-variant-numeric: tabular-nums;
   color: var(--text-secondary);
 }
 
@@ -376,7 +371,7 @@
   color: var(--text-secondary);
   padding: 4px;
   border-radius: 50%;
-  transition: all 0.2s ease;
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 .badge-modal-close:hover {
   background: var(--surface-color);

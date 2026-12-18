@@ -560,8 +560,8 @@ const Leaderboard = () => {
                     <StudentName studentId={podiumSecond.id} name={podiumSecond.name} showRank={false} />
                   </div>
                   <div className="podium-rank-title">{podiumSecond.rankInfo.currentRank.name}</div>
-                  <div className="podium-score" style={{ color: '#ca8a04' }}>
-                    {podiumSecond.xp} XP · 🔥 {podiumSecond.streak}d
+                  <div className="podium-score" style={{ color: 'var(--warning-color, #ca8a04)', display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
+                    {podiumSecond.xp} XP · <Flame size={13} /> {podiumSecond.streak}d
                   </div>
                   <div className="podium-step step-2">2</div>
                 </div>
@@ -589,8 +589,8 @@ const Leaderboard = () => {
                     <StudentName studentId={podiumFirst.id} name={podiumFirst.name} showRank={false} />
                   </div>
                   <div className="podium-rank-title">{podiumFirst.rankInfo.currentRank.name}</div>
-                  <div className="podium-score" style={{ color: '#ca8a04' }}>
-                    {podiumFirst.xp} XP · 🔥 {podiumFirst.streak}d
+                  <div className="podium-score" style={{ color: 'var(--warning-color, #ca8a04)', display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
+                    {podiumFirst.xp} XP · <Flame size={13} /> {podiumFirst.streak}d
                   </div>
                   <div className="podium-step step-1">1</div>
                 </div>
@@ -617,8 +617,8 @@ const Leaderboard = () => {
                     <StudentName studentId={podiumThird.id} name={podiumThird.name} showRank={false} />
                   </div>
                   <div className="podium-rank-title">{podiumThird.rankInfo.currentRank.name}</div>
-                  <div className="podium-score" style={{ color: '#ca8a04' }}>
-                    {podiumThird.xp} XP · 🔥 {podiumThird.streak}d
+                  <div className="podium-score" style={{ color: 'var(--warning-color, #ca8a04)', display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
+                    {podiumThird.xp} XP · <Flame size={13} /> {podiumThird.streak}d
                   </div>
                   <div className="podium-step step-3">3</div>
                 </div>
@@ -677,7 +677,7 @@ const Leaderboard = () => {
                       <th>Học Sinh</th>
                       <th style={{ width: '210px' }}>Danh Hiệu</th>
                       <th style={{ width: '220px' }}>Độ Siêng</th>
-                      <th style={{ width: '120px', textAlign: 'center' }}>Kinh Nghiệm</th>
+                      <th style={{ width: '120px', textAlign: 'right' }}>Kinh Nghiệm</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -728,7 +728,7 @@ const Leaderboard = () => {
                                     showRank={false}
                                     style={{
                                       fontWeight: isMe ? '700' : '600',
-                                      color: isMe ? '#1e40af' : 'inherit',
+                                      color: isMe ? 'var(--primary-color)' : 'inherit',
                                     }}
                                   />
                                   {isMe && <span className="me-pill">Bạn</span>}
@@ -784,9 +784,9 @@ const Leaderboard = () => {
                               </div>
                             </div>
                           </td>
-                          <td style={{ textAlign: 'center', fontWeight: '800', color: '#ca8a04' }}>
+                          <td style={{ textAlign: 'right', fontWeight: '700', fontVariantNumeric: 'tabular-nums', color: 'var(--warning-color, #ca8a04)' }}>
                             {student.xp}{' '}
-                            <span style={{ fontSize: '0.75rem', fontWeight: 'bold', color: '#ca8a04' }}>
+                            <span style={{ fontSize: '0.75rem', fontWeight: '600', color: 'var(--warning-color, #ca8a04)' }}>
                               XP
                             </span>
                           </td>
