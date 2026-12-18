@@ -308,155 +308,80 @@ const WelcomeLandingModal = ({ isOpen, onClose, classesData = [], isRevisitMode 
     switch (SLIDES[activeIndex]?.id) {
       case 'hero':
         return (
-          <div className="lp-hero-split">
-            <div className="lp-hero-copy">
-              <div className="welcome-eyebrow">Toán thầy Chức · Lớp 10, 11, 12 &amp; VACT</div>
+          <div className="welcome-slide-content">
+            <div className="welcome-eyebrow">Toán thầy Chức · Lớp 10, 11, 12 &amp; VACT</div>
 
-              <h1 className="welcome-main-title">
-                Kỷ luật mỗi ngày, <br />
-                làm chủ phòng thi
-              </h1>
+            <h1 className="welcome-main-title">
+              Kỷ luật mỗi ngày, <br />
+              làm chủ phòng thi
+            </h1>
 
-              <p className="welcome-subtext">
-                Hệ thống luyện đề cấu trúc 2025+, học liệu 2D/3D trực quan và theo dõi tiến độ từng buổi học cùng Thầy Lê Công Chức.
-              </p>
+            <p className="welcome-subtext">
+              Hệ thống luyện đề cấu trúc 2025+, học liệu 2D/3D trực quan và theo dõi tiến độ từng buổi học cùng Thầy Lê Công Chức.
+            </p>
 
-              <div className="welcome-actions-group">
-                <button
-                  type="button"
-                  className="welcome-btn-primary"
-                  onClick={() => setModalStep('student_select')}
-                >
-                  <GraduationCap size={17} strokeWidth={1.75} />
-                  <span>Đăng nhập học sinh</span>
-                </button>
+            <div className="welcome-actions-group">
+              <button
+                type="button"
+                className="welcome-btn-primary"
+                onClick={() => setModalStep('student_select')}
+              >
+                <GraduationCap size={17} strokeWidth={1.75} />
+                <span>Đăng nhập học sinh</span>
+              </button>
 
-                <button
-                  type="button"
-                  className="welcome-btn-secondary"
-                  onClick={() => {
-                    setTeacherError('');
-                    setModalStep('google_teacher');
-                  }}
-                >
-                  <ShieldCheck size={17} strokeWidth={1.6} />
-                  <span>Giáo viên</span>
-                </button>
-              </div>
-
-              <div className="welcome-guest-link">
-                <button type="button" onClick={handleGuestEntry}>
-                  <span>Học thử không cần tài khoản</span>
-                  <ArrowRight size={14} strokeWidth={1.75} />
-                </button>
-              </div>
-
-              <div className="lp-hero-schools">
-                <div
-                  className="lp-school-item"
-                  title="Trường Trung học Thực hành - ĐH Sư phạm TP.HCM (THTH)"
-                >
-                  <img
-                    src={`${import.meta.env.BASE_URL}logos/logo_thth.jpg`}
-                    alt="Logo Trường THTH"
-                  />
-                  <span>THTH — ĐH Sư phạm TP.HCM</span>
-                </div>
-                <div className="lp-school-item" title="Trung tâm Tri thức NP">
-                  <img
-                    src={`${import.meta.env.BASE_URL}logos/logo_np_v2.jpg`}
-                    alt="Logo Trung tâm NP"
-                  />
-                  <span>Trung tâm Tri thức NP</span>
-                </div>
-              </div>
+              <button
+                type="button"
+                className="welcome-btn-secondary"
+                onClick={() => {
+                  setTeacherError('');
+                  setModalStep('google_teacher');
+                }}
+              >
+                <ShieldCheck size={17} strokeWidth={1.6} />
+                <span>Giáo viên</span>
+              </button>
             </div>
 
-            <div className="lp-hero-preview" aria-label="Xem trước giao diện học tập">
-              <div className="lp-preview-window">
-                <div className="lp-preview-topbar">
-                  <div className="lp-preview-title">
-                    <span className="lp-preview-dot" />
-                    <span>Phòng luyện đề 2025+ · Toán 12</span>
-                  </div>
-                  <span className="lp-preview-meta">45 phút · 22 câu</span>
-                </div>
+            <div className="welcome-guest-link">
+              <button type="button" onClick={handleGuestEntry}>
+                <span>Học thử không cần tài khoản</span>
+                <ArrowRight size={14} strokeWidth={1.75} />
+              </button>
+            </div>
 
-                <div className="lp-preview-question">
-                  <div className="lp-preview-q-head">
-                    <span>Câu 14 · Khảo sát hàm số</span>
-                    <span>Mức độ: Vận dụng</span>
-                  </div>
-                  <p className="lp-preview-q-text">
-                    Tìm giá trị thực của tham số m để hàm số y = x³ − 3mx + 2 đạt cực đại tại x = 1.
-                  </p>
-                  <div className="lp-preview-choices">
-                    <div className="lp-preview-choice is-selected">
-                      <span className="lp-choice-key">A</span>
-                      <span>m = 1</span>
-                    </div>
-                    <div className="lp-preview-choice">
-                      <span className="lp-choice-key">B</span>
-                      <span>m = −1</span>
-                    </div>
-                    <div className="lp-preview-choice">
-                      <span className="lp-choice-key">C</span>
-                      <span>m = 0</span>
-                    </div>
-                    <div className="lp-preview-choice">
-                      <span className="lp-choice-key">D</span>
-                      <span>m = 2</span>
-                    </div>
-                  </div>
-                </div>
+            <div className="lp-hero-quick-links">
+              <button type="button" className="lp-chip-btn" onClick={() => goToSlide(1)}>
+                <Play size={14} strokeWidth={1.6} />
+                <span>Xem video giới thiệu</span>
+              </button>
+              <button type="button" className="lp-chip-btn" onClick={() => goToSlide(5)}>
+                <CalendarDays size={14} strokeWidth={1.6} />
+                <span>Thời khóa biểu giảng dạy</span>
+              </button>
+              <button type="button" className="lp-chip-btn" onClick={() => goToSlide(6)}>
+                <PhoneCall size={14} strokeWidth={1.6} />
+                <span>Liên hệ giáo viên</span>
+              </button>
+            </div>
 
-                <div className="lp-preview-chart-block">
-                  <div className="lp-preview-chart-head">
-                    <span>Biến thiên điểm thi thử</span>
-                    <span className="lp-preview-score">
-                      <strong>8.8</strong>
-                      <span className="lp-preview-delta">+1.6 so với đề đầu</span>
-                    </span>
-                  </div>
-                  <svg viewBox="0 0 280 68" className="lp-preview-svg" aria-hidden="true">
-                    <line x1="0" y1="16" x2="280" y2="16" className="lp-svg-grid" />
-                    <line x1="0" y1="36" x2="280" y2="36" className="lp-svg-grid" />
-                    <line x1="0" y1="56" x2="280" y2="56" className="lp-svg-grid" />
-                    <path
-                      d="M 12 52 C 56 48, 72 42, 102 38 C 136 34, 158 26, 192 22 C 224 18, 246 14, 268 12"
-                      fill="none"
-                      className="lp-svg-line"
-                    />
-                    <circle cx="12" cy="52" r="3" className="lp-svg-point-muted" />
-                    <circle cx="102" cy="38" r="3" className="lp-svg-point-muted" />
-                    <circle cx="192" cy="22" r="3" className="lp-svg-point-muted" />
-                    <circle cx="268" cy="12" r="4" className="lp-svg-point-active" />
-                  </svg>
-                </div>
-
-                <div className="lp-preview-links">
-                  <button type="button" className="lp-preview-row" onClick={() => goToSlide(1)}>
-                    <span className="lp-preview-row-left">
-                      <Play size={14} strokeWidth={1.6} />
-                      <span>Video giới thiệu lớp học</span>
-                    </span>
-                    <span className="lp-preview-row-meta">1:18</span>
-                  </button>
-                  <button type="button" className="lp-preview-row" onClick={() => goToSlide(5)}>
-                    <span className="lp-preview-row-left">
-                      <CalendarDays size={14} strokeWidth={1.6} />
-                      <span>Thời khóa biểu giảng dạy</span>
-                    </span>
-                    <span className="lp-preview-row-meta">Lớp 10–12</span>
-                  </button>
-                  <button type="button" className="lp-preview-row" onClick={() => goToSlide(6)}>
-                    <span className="lp-preview-row-left">
-                      <PhoneCall size={14} strokeWidth={1.6} />
-                      <span>Liên hệ tư vấn xếp lớp</span>
-                    </span>
-                    <span className="lp-preview-row-meta">Zalo</span>
-                  </button>
-                </div>
+            <div className="lp-hero-schools">
+              <div
+                className="lp-school-item"
+                title="Trường Trung học Thực hành - ĐH Sư phạm TP.HCM (THTH)"
+              >
+                <img
+                  src={`${import.meta.env.BASE_URL}logos/logo_thth.jpg`}
+                  alt="Logo Trường THTH"
+                />
+                <span>THTH — ĐH Sư phạm TP.HCM</span>
+              </div>
+              <div className="lp-school-item" title="Trung tâm Tri thức NP">
+                <img
+                  src={`${import.meta.env.BASE_URL}logos/logo_np_v2.jpg`}
+                  alt="Logo Trung tâm NP"
+                />
+                <span>Trung tâm Tri thức NP</span>
               </div>
             </div>
           </div>
