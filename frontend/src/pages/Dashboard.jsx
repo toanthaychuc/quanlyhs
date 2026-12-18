@@ -23,7 +23,7 @@ import {
   X,
   Medal,
   Users,
-  Wand2
+  SlidersHorizontal
 } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { 
@@ -61,8 +61,6 @@ const CURRICULUM_MAP = {
   '11': GRADE_11_CURRICULUM,
   '12': GRADE_12_CURRICULUM,
 };
-
-const CHAPTER_COLORS = ['#4f46e5', '#0ea5e9', '#10b981', '#f59e0b', '#ec4899', '#8b5cf6', '#06b6d4', '#14b8a6', '#f97316'];
 
 const Dashboard = () => {
   const navigate = useNavigate();
@@ -446,7 +444,7 @@ const Dashboard = () => {
       progress: percent,
       doneCount: doneExamsCount,
       totalCount: totalExamsCount,
-      color: CHAPTER_COLORS[idx % CHAPTER_COLORS.length]
+      color: 'var(--primary-color)'
     };
   });
 
@@ -581,20 +579,20 @@ const Dashboard = () => {
   const scoreHistory = actualScoreHistory;
 
   let trendText = '';
-  let trendClass = '';
+  let trendColor = 'var(--text-secondary)';
   if (scoreHistory.length >= 2) {
     const firstScore = scoreHistory[0].score;
     const lastScore = scoreHistory[scoreHistory.length - 1].score;
     const diff = (lastScore - firstScore).toFixed(1);
     if (diff > 0) {
-      trendText = `📈 Xu hướng tăng (+${diff}đ)`;
-      trendClass = 'text-emerald-600';
+      trendText = `Tăng +${diff}đ`;
+      trendColor = 'var(--secondary-color)';
     } else if (diff < 0) {
-      trendText = `📉 Xu hướng giảm (${diff}đ)`;
-      trendClass = 'text-rose-600';
+      trendText = `Giảm ${diff}đ`;
+      trendColor = 'var(--danger-color)';
     } else {
-      trendText = `➖ Phong độ ổn định`;
-      trendClass = 'text-slate-500';
+      trendText = 'Ổn định';
+      trendColor = 'var(--text-secondary)';
     }
   }
 
@@ -791,127 +789,112 @@ const Dashboard = () => {
 
   return (
     <div className="dashboard">
-      {/* Profile Hero Banner Redesign */}
-      <div className="dashboard-hero profile-mode" style={{ 
-        position: 'relative', 
-        overflow: 'hidden', 
-        padding: '1.5rem 2rem', 
-        borderRadius: 'var(--radius-lg)', 
-        background: 'linear-gradient(135deg, #1e3a8a 0%, #312e81 100%)', 
-        color: 'white',
-        boxShadow: '0 10px 25px -5px rgba(30, 58, 138, 0.4)',
-        display: 'flex',
-        flexDirection: 'column',
-        gap: '1.25rem'
-      }}>
-        {/* Background Decorative Arcs */}
-        <div style={{ position: 'absolute', right: '-10%', top: '-20%', width: '300px', height: '300px', border: '1px solid rgba(255,255,255,0.1)', borderRadius: '50%', pointerEvents: 'none' }}></div>
-        <div style={{ position: 'absolute', right: '-5%', top: '-10%', width: '250px', height: '250px', border: '2px solid rgba(255,255,255,0.05)', borderRadius: '50%', pointerEvents: 'none', background: 'radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%)' }}></div>
-
-        {/* Top Right Action */}
-        <div style={{ position: 'absolute', top: '1.25rem', right: '1.25rem', zIndex: 2 }}>
-          <button 
-            onClick={openAvatarModal}
-            style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', background: 'rgba(0,0,0,0.3)', border: '1px solid rgba(255,255,255,0.1)', color: 'white', padding: '0.4rem 0.75rem', borderRadius: '20px', fontSize: '0.75rem', fontWeight: 600, cursor: 'pointer', transition: 'background 0.2s' }}
-            onMouseOver={(e) => e.currentTarget.style.background = 'rgba(0,0,0,0.5)'}
-            onMouseOut={(e) => e.currentTarget.style.background = 'rgba(0,0,0,0.3)'}
-          >
-            <Wand2 size={14} /> Trang trí
-          </button>
-        </div>
-
-        {/* Center Profile */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: '1.5rem', zIndex: 1, flexWrap: 'wrap' }}>
-          {/* Squircle Avatar */}
-          <div 
-            style={{ 
-              position: 'relative', 
-              width: '85px', 
-              height: '85px', 
-              borderRadius: '24px', 
-              backgroundColor: 'white',
-              boxShadow: '0 8px 20px rgba(0,0,0,0.2)',
-              cursor: 'pointer',
+      {/* Profile Header Banner */}
+      <div className="dashboard-profile-banner">
+        <div className="dashboard-profile-main">
+          <div
+            className="dashboard-profile-avatar-wrap"
+            style={{
               ...FRAME_OPTIONS.find(f => f.id === userFrame)?.style,
-              border: userFrame === 'default' ? '3px solid rgba(255,255,255,0.8)' : FRAME_OPTIONS.find(f => f.id === userFrame)?.style.border
+              border: userFrame === 'default' ? '2px solid var(--border-strong, var(--border-color))' : FRAME_OPTIONS.find(f => f.id === userFrame)?.style.border
             }}
             onClick={openAvatarModal}
           >
-            <img src={userAvatar} alt="Avatar" style={{ width: '100%', height: '100%', objectFit: 'cover', borderRadius: userFrame === 'rainbow' ? '21px' : '20px' }} />
-            {userFrame === 'gold' && <div style={{ position: 'absolute', bottom: '-8px', left: '50%', transform: 'translateX(-50%)', background: 'linear-gradient(45deg, #fbbf24, #f59e0b)', borderRadius: '50%', padding: '2px', border: '2px solid white' }}><Award size={14} color="white" /></div>}
+            <img
+              src={userAvatar}
+              alt="Avatar"
+              className="dashboard-profile-avatar"
+              style={{ borderRadius: userFrame === 'rainbow' ? '14px' : '12px' }}
+            />
+            {userFrame === 'gold' && (
+              <div className="dashboard-profile-award">
+                <Award size={12} color="white" />
+              </div>
+            )}
           </div>
 
-          {/* User Info */}
           <div>
-            <h1 style={{ fontSize: '1.8rem', fontWeight: 800, margin: '0 0 0.5rem 0', letterSpacing: '0.02em', textShadow: '0 2px 4px rgba(0,0,0,0.3)', color: '#ffffff' }}>
+            <h1 className="dashboard-profile-name">
               {isTeacher ? 'Thầy Công Chức' : (studentInfo.name || 'Học sinh')}
             </h1>
-            <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
+            <div className="dashboard-profile-meta">
               {isTeacher ? (
                 <>
-                  <span style={{ background: 'rgba(0,0,0,0.4)', padding: '0.2rem 0.6rem', borderRadius: '12px', fontSize: '0.7rem', fontWeight: 700, display: 'flex', alignItems: 'center', gap: '4px', border: '1px solid rgba(255,255,255,0.1)' }}>QUẢN TRỊ VIÊN</span>
-                  <span style={{ background: 'rgba(0,0,0,0.4)', padding: '0.2rem 0.6rem', borderRadius: '12px', fontSize: '0.7rem', fontWeight: 700, display: 'flex', alignItems: 'center', gap: '4px', border: '1px solid rgba(255,255,255,0.1)' }}>GIÁO VIÊN TOÁN</span>
+                  <span className="dashboard-meta-chip">Quản trị viên</span>
+                  <span className="dashboard-meta-chip">Giáo viên Toán</span>
                 </>
               ) : (
                 <>
-                  <span style={{ background: 'rgba(0,0,0,0.4)', padding: '0.2rem 0.6rem', borderRadius: '12px', fontSize: '0.7rem', fontWeight: 700, display: 'flex', alignItems: 'center', gap: '4px', border: '1px solid rgba(255,255,255,0.1)' }}>LỚP {studentInfo.grade || '12'}</span>
-                  <span style={{ background: 'rgba(0,0,0,0.4)', padding: '0.2rem 0.6rem', borderRadius: '12px', fontSize: '0.7rem', fontWeight: 700, display: 'flex', alignItems: 'center', gap: '4px', border: '1px solid rgba(255,255,255,0.1)', color: calculateRank(gamificationData.xp).currentRank.color }}>{calculateRank(gamificationData.xp).currentRank.name.toUpperCase()}</span>
-                  <span style={{ background: 'rgba(0,0,0,0.4)', padding: '0.2rem 0.6rem', borderRadius: '12px', fontSize: '0.7rem', fontWeight: 700, display: 'flex', alignItems: 'center', gap: '4px', border: '1px solid rgba(255,255,255,0.1)' }}>Mã HS: {currentStudentId.replace(new RegExp(`^${studentInfo.classId}_`), '')}</span>
+                  <span className="dashboard-meta-chip">Lớp {studentInfo.grade || '12'}</span>
+                  <span
+                    className="dashboard-meta-chip"
+                    style={{ color: calculateRank(gamificationData.xp).currentRank.color }}
+                  >
+                    {calculateRank(gamificationData.xp).currentRank.name}
+                  </span>
+                  <span className="dashboard-meta-chip">
+                    Mã HS: {currentStudentId.replace(new RegExp(`^${studentInfo.classId}_`), '')}
+                  </span>
                 </>
               )}
             </div>
           </div>
         </div>
 
+        <button
+          type="button"
+          className="dashboard-customize-btn"
+          onClick={openAvatarModal}
+        >
+          <SlidersHorizontal size={14} strokeWidth={1.6} />
+          <span>Tùy chỉnh hồ sơ</span>
+        </button>
       </div>
 
       {/* Gamification Bar (Chỉ Học Sinh) */}
       {isStudent && (
-        <div style={{
-          display: 'flex', gap: '1rem', marginBottom: '1.5rem', flexWrap: 'wrap'
-        }}>
-          {/* XP */}
-          <div style={{ flex: 1, minWidth: '150px', background: 'var(--surface-color)', padding: '1rem', borderRadius: 'var(--radius-lg)', border: '1px solid var(--border-color)', display: 'flex', alignItems: 'center', gap: '1rem' }}>
-            <div style={{ background: 'rgba(234, 179, 8, 0.15)', color: '#ca8a04', padding: '0.5rem', borderRadius: '50%' }}>
-              <Award size={24} />
+        <div className="dashboard-stats-row">
+          <div className="dashboard-stat-card">
+            <div className="dashboard-icon-box">
+              <Award size={18} strokeWidth={1.6} />
             </div>
             <div>
-              <div style={{ fontSize: '0.75rem', color: 'var(--text-secondary)', fontWeight: 600 }}>TỔNG ĐIỂM (XP)</div>
-              <div style={{ fontSize: '1.5rem', fontWeight: 800, color: 'var(--primary-color)' }}>{gamificationData.xp}</div>
-            </div>
-          </div>
-          
-          {/* Streak */}
-          <div style={{ flex: 1, minWidth: '150px', background: 'var(--surface-color)', padding: '1rem', borderRadius: 'var(--radius-lg)', border: '1px solid var(--border-color)', display: 'flex', alignItems: 'center', gap: '1rem' }}>
-            <div style={{ position: 'relative', width: '48px', height: '48px' }}>
-              <svg width="48" height="48" viewBox="0 0 48 48" style={{ transform: 'rotate(-90deg)' }}>
-                <circle cx="24" cy="24" r="20" fill="none" stroke="rgba(239, 68, 68, 0.15)" strokeWidth="4" />
-                <circle 
-                  cx="24" cy="24" r="20" fill="none" stroke="#ef4444" strokeWidth="4" 
-                  strokeDasharray={2 * Math.PI * 20} 
-                  strokeDashoffset={2 * Math.PI * 20 * (1 - Math.min(gamificationData.streak || 0, 365) / 365)} 
-                  strokeLinecap="round" 
-                  style={{ transition: 'stroke-dashoffset 1s ease-out' }}
-                />
-              </svg>
-              <div style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#ef4444' }}>
-                <Flame size={20} />
-              </div>
-            </div>
-            <div>
-              <div style={{ fontSize: '0.75rem', color: 'var(--text-secondary)', fontWeight: 600 }}>CHUỖI NGÀY</div>
-              <div style={{ fontSize: '1.5rem', fontWeight: 800, color: '#ef4444' }}>{gamificationData.streak} <span style={{ fontSize: '0.9rem', color: 'var(--text-secondary)' }}>ngày</span></div>
+              <div className="dashboard-stat-label">Tổng điểm (XP)</div>
+              <div className="dashboard-stat-value" style={{ color: 'var(--primary-color)' }}>{gamificationData.xp}</div>
             </div>
           </div>
 
-          {/* Badges */}
-          <div style={{ flex: 2, minWidth: '250px', background: 'var(--surface-color)', padding: '1rem', borderRadius: 'var(--radius-lg)', border: '1px solid var(--border-color)', display: 'flex', alignItems: 'center', gap: '1rem' }}>
-            <div style={{ background: 'rgba(99, 102, 241, 0.15)', color: '#6366f1', padding: '0.5rem', borderRadius: '50%', flexShrink: 0 }}>
-              <Medal size={24} />
+          <div className="dashboard-stat-card">
+            <div style={{ position: 'relative', width: '40px', height: '40px', flexShrink: 0 }}>
+              <svg width="40" height="40" viewBox="0 0 40 40" style={{ transform: 'rotate(-90deg)' }}>
+                <circle cx="20" cy="20" r="16" fill="none" stroke="var(--border-color)" strokeWidth="3.5" />
+                <circle
+                  cx="20" cy="20" r="16" fill="none" stroke="var(--danger-color)" strokeWidth="3.5"
+                  strokeDasharray={2 * Math.PI * 16}
+                  strokeDashoffset={2 * Math.PI * 16 * (1 - Math.min(gamificationData.streak || 0, 365) / 365)}
+                  strokeLinecap="round"
+                  style={{ transition: 'stroke-dashoffset 0.6s cubic-bezier(0.22, 1, 0.36, 1)' }}
+                />
+              </svg>
+              <div style={{ position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--danger-color)' }}>
+                <Flame size={16} strokeWidth={1.6} />
+              </div>
+            </div>
+            <div>
+              <div className="dashboard-stat-label">Chuỗi ngày</div>
+              <div className="dashboard-stat-value">
+                {gamificationData.streak} <span className="dashboard-stat-unit">ngày</span>
+              </div>
+            </div>
+          </div>
+
+          <div className="dashboard-stat-card is-wide">
+            <div className="dashboard-icon-box">
+              <Medal size={18} strokeWidth={1.6} />
             </div>
             <div style={{ flex: 1, minWidth: 0 }}>
-              <div style={{ fontSize: '0.75rem', color: 'var(--text-secondary)', fontWeight: 600, marginBottom: '0.35rem' }}>HUY HIỆU ĐÃ MỞ KHÓA</div>
-              <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap', alignItems: 'center' }}>
+              <div className="dashboard-stat-label" style={{ marginBottom: '6px' }}>Huy hiệu đã mở khóa</div>
+              <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', alignItems: 'center' }}>
                 {userBadges && userBadges.length > 0 ? (
                   userBadges.map((b) => (
                     <button
@@ -921,24 +904,18 @@ const Dashboard = () => {
                       onClick={() => setSelectedBadge(b)}
                       title={`${b.name} (${b.unlocked ? 'Đã sở hữu' : `Tiến độ: ${b.progress}/${b.maxProgress}`})`}
                       style={{
-                        width: '38px',
-                        height: '38px',
-                        borderRadius: '10px',
-                        display: 'flex',
-                        alignItems: 'center',
-                        justifyContent: 'center',
-                        background: b.unlocked ? `${b.color}18` : 'rgba(255, 255, 255, 0.04)',
-                        border: `1.5px solid ${b.unlocked ? b.color + '55' : 'rgba(255, 255, 255, 0.12)'}`,
-                        boxShadow: b.unlocked ? `0 2px 8px ${b.color}25` : 'none',
-                        cursor: 'pointer',
+                        width: '36px',
+                        height: '36px',
+                        backgroundColor: 'var(--bg-color)',
+                        border: '1px solid var(--border-color)',
                         padding: 0,
                       }}
                     >
-                      <span 
-                        style={{ 
-                          fontSize: '1.25rem', 
-                          lineHeight: 1, 
-                          filter: b.unlocked ? 'none' : 'grayscale(60%) opacity(0.7)' 
+                      <span
+                        style={{
+                          fontSize: '18px',
+                          lineHeight: 1,
+                          filter: b.unlocked ? 'none' : 'grayscale(60%) opacity(0.7)'
                         }}
                       >
                         {b.icon}
@@ -946,7 +923,7 @@ const Dashboard = () => {
                     </button>
                   ))
                 ) : (
-                  <span style={{ fontSize: '0.8rem', color: 'var(--text-secondary)' }}>Chưa có huy hiệu nào. Hãy nỗ lực nhé!</span>
+                  <span style={{ fontSize: '13px', color: 'var(--text-secondary)' }}>Chưa có huy hiệu nào</span>
                 )}
               </div>
             </div>
@@ -966,26 +943,26 @@ const Dashboard = () => {
         <div className="card">
           <div className="card-title-bar">
             <h3>
-              <Layers size={18} color="var(--primary-color)" />
-              Tiến Độ Theo Chuyên Đề
+              <Layers size={17} strokeWidth={1.6} color="var(--text-secondary)" />
+              Tiến độ theo chuyên đề
             </h3>
-            <span className="text-xs font-semibold" style={{ color: 'var(--primary-color)' }}>
+            <span style={{ fontSize: '13px', fontWeight: 500, color: 'var(--primary-color)', fontVariantNumeric: 'tabular-nums' }}>
               Trung bình: {averageProgressPercent}%
             </span>
           </div>
 
-          <div className="topic-progress-list" style={{ maxHeight: '280px', overflowY: 'auto', paddingRight: '0.25rem' }}>
+          <div className="topic-progress-list" style={{ maxHeight: '280px', overflowY: 'auto', paddingRight: '4px' }}>
             {topicProgressList.map(topic => (
               <div key={topic.id} className="topic-item">
                 <div className="topic-meta">
-                  <span style={{ fontSize: '0.825rem', color: '#334155', fontWeight: 600 }}>
+                  <span style={{ fontSize: '13px', color: 'var(--text-primary)', fontWeight: 500 }}>
                     {topic.title}
                   </span>
                   <div className="flex items-center gap-2">
-                    <span style={{ fontSize: '0.75rem', color: 'var(--text-secondary)' }}>
+                    <span style={{ fontSize: '12px', color: 'var(--text-secondary)' }}>
                       ({topic.doneCount}/{topic.totalCount} đề)
                     </span>
-                    <span style={{ color: topic.color, fontWeight: 700 }}>
+                    <span style={{ color: 'var(--primary-color)', fontWeight: 600 }}>
                       {topic.progress}%
                     </span>
                   </div>
@@ -993,7 +970,7 @@ const Dashboard = () => {
                 <div className="progress-track">
                   <div 
                     className="progress-fill" 
-                    style={{ width: `${topic.progress}%`, backgroundColor: topic.color }}
+                    style={{ width: `${topic.progress}%` }}
                   />
                 </div>
               </div>
@@ -1005,31 +982,27 @@ const Dashboard = () => {
           <div className="card">
             <div className="card-title-bar">
               <h3>
-                <Clock size={18} color="#dc2626" />
-                Nhiệm Vụ & Bài Tập Sắp Đến Hạn (Due Soon)
+                <Clock size={17} strokeWidth={1.6} color="var(--text-secondary)" />
+                Bài tập sắp đến hạn
               </h3>
-              <button className="btn btn-secondary" style={{ padding: '0.25rem 0.6rem', fontSize: '0.75rem' }} onClick={() => navigate('/exams')}>
+              <button className="btn btn-secondary" style={{ padding: '4px 10px', fontSize: '12px' }} onClick={() => navigate('/exams')}>
                 Xem tất cả
               </button>
             </div>
 
             <div className="task-list">
               {dueTasks.length === 0 && (
-                <div style={{ textAlign: 'center', padding: '1.5rem', color: 'var(--text-secondary)', fontSize: '0.85rem' }}>
-                  🎉 Tuyệt vời! Bạn không có bài tập nào sắp đến hạn nộp.
+                <div style={{ textAlign: 'center', padding: '24px 16px', color: 'var(--text-secondary)', fontSize: '13px' }}>
+                  Không có bài tập nào sắp đến hạn nộp.
                 </div>
               )}
               {dueTasks.map(t => (
                 <div key={t.id} className="task-card">
                   <div className="task-left">
                     <div 
-                      className="task-icon-circle" 
-                      style={{ 
-                        backgroundColor: t.isUrgent ? '#fee2e2' : '#e0e7ff',
-                        color: t.isUrgent ? '#dc2626' : '#4338ca'
-                      }}
+                      className={`task-icon-circle ${t.isUrgent ? 'is-urgent' : ''}`}
                     >
-                      <BookOpen size={18} />
+                      <BookOpen size={17} strokeWidth={1.6} />
                     </div>
                     <div className="task-details">
                       <h4>{t.title}</h4>
@@ -1045,7 +1018,7 @@ const Dashboard = () => {
 
                   <button 
                     className={`btn ${t.isUrgent ? 'btn-primary' : 'btn-secondary'}`}
-                    style={{ padding: '0.4rem 0.85rem', fontSize: '0.8rem', whiteSpace: 'nowrap' }}
+                    style={{ padding: '6px 12px', fontSize: '13px', whiteSpace: 'nowrap' }}
                     onClick={() => navigate(t.link)}
                   >
                     <span>Làm bài</span>
@@ -1060,45 +1033,34 @@ const Dashboard = () => {
           <div className="card">
             <div className="card-title-bar">
               <h3>
-                <GraduationCap size={18} color="#059669" />
-                Tiến Độ & Gợi Ý Luyện Đề
+                <GraduationCap size={17} strokeWidth={1.6} color="var(--text-secondary)" />
+                Tiến độ &amp; gợi ý luyện đề
               </h3>
             </div>
 
             {/* Bài đang làm dở (In Progress) */}
             {inProgressExam && (
-              <div style={{ 
-                background: '#f0fdf4', 
-                border: '1px solid #bbf7d0', 
-                borderRadius: 'var(--radius-md)', 
-                padding: '1rem 1.25rem',
-                marginBottom: '1rem',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'space-between',
-                gap: '1rem',
-                flexWrap: 'wrap'
-              }}>
+              <div className="in-progress-exam-box">
                 <div>
-                  <div className="flex items-center gap-2" style={{ marginBottom: '0.25rem' }}>
-                    <span style={{ fontSize: '0.7rem', fontWeight: 700, background: '#22c55e', color: 'white', padding: '2px 6px', borderRadius: '4px' }}>
-                      ĐANG LÀM DỞ
+                  <div className="flex items-center gap-2" style={{ marginBottom: '4px' }}>
+                    <span style={{ fontSize: '11px', fontWeight: 500, backgroundColor: 'var(--secondary-color)', color: '#ffffff', padding: '2px 8px', borderRadius: '6px' }}>
+                      Đang làm dở
                     </span>
-                    <span style={{ fontSize: '0.85rem', fontWeight: 700, color: '#15803d' }}>
+                    <span style={{ fontSize: '14px', fontWeight: 600, color: 'var(--text-primary)' }}>
                       {inProgressExam.examTitle}
                     </span>
                   </div>
-                  <div style={{ fontSize: '0.775rem', color: '#166534' }}>
-                    Đã làm <strong>{inProgressExam.answeredCount}/{inProgressExam.totalCount} câu</strong> • Thời gian còn lại: <strong>{formatTimeMinutes(inProgressExam.timeLeft)}</strong>
+                  <div style={{ fontSize: '13px', color: 'var(--text-secondary)', fontVariantNumeric: 'tabular-nums' }}>
+                    Đã làm <strong>{inProgressExam.answeredCount}/{inProgressExam.totalCount} câu</strong> • Còn lại: <strong>{formatTimeMinutes(inProgressExam.timeLeft)}</strong>
                   </div>
                 </div>
 
                 <button 
                   className="btn btn-primary" 
-                  style={{ backgroundColor: '#16a34a', borderColor: '#16a34a', padding: '0.45rem 1rem', fontSize: '0.85rem' }}
+                  style={{ backgroundColor: 'var(--secondary-color)', padding: '6px 14px', fontSize: '13px' }}
                   onClick={() => navigate('/exams', { state: { resumeExamId: inProgressExam.examId } })}
                 >
-                  <Play size={15} />
+                  <Play size={14} />
                   <span>Tiếp tục làm</span>
                 </button>
               </div>
@@ -1109,20 +1071,20 @@ const Dashboard = () => {
               {suggestedExams.map(ex => (
                 <div key={ex.id} className="upcoming-exam-item">
                   <div>
-                    <div className="flex items-center gap-2" style={{ marginBottom: '0.2rem' }}>
-                      <span className="exam-status-tag ongoing" style={{background: '#fef3c7', color: '#d97706'}}>
-                        GỢI Ý LÀM BÀI
+                    <div className="flex items-center gap-2" style={{ marginBottom: '4px' }}>
+                      <span className="exam-status-tag ongoing">
+                        Gợi ý
                       </span>
-                      <strong style={{ fontSize: '0.875rem' }}>{ex.title}</strong>
+                      <strong style={{ fontSize: '14px', fontWeight: 600, color: 'var(--text-primary)' }}>{ex.title}</strong>
                     </div>
-                    <div style={{ fontSize: '0.775rem', color: 'var(--text-secondary)' }}>
+                    <div style={{ fontSize: '12px', color: 'var(--text-secondary)', fontVariantNumeric: 'tabular-nums' }}>
                       Thời gian: {ex.duration} phút • {ex.questions?.length || 0} câu
                     </div>
                   </div>
 
                   <button 
                     className="btn btn-secondary" 
-                    style={{ padding: '0.35rem 0.75rem', fontSize: '0.8rem' }}
+                    style={{ padding: '6px 12px', fontSize: '13px' }}
                     onClick={() => navigate('/exams')}
                   >
                     Vào phòng thi
@@ -1131,8 +1093,8 @@ const Dashboard = () => {
               ))}
               
               {suggestedExams.length === 0 && (
-                <div style={{ textAlign: 'center', color: 'var(--text-secondary)', padding: '1rem', fontSize: '0.85rem' }}>
-                  Hiện tại không có đề thi gợi ý nào hoặc bạn đã hoàn thành tất cả!
+                <div style={{ textAlign: 'center', color: 'var(--text-secondary)', padding: '16px', fontSize: '13px' }}>
+                  Hiện chưa có đề thi gợi ý hoặc bạn đã hoàn thành tất cả.
                 </div>
               )}
             </div>
@@ -1141,29 +1103,29 @@ const Dashboard = () => {
 
         {/* CỘT PHẢI */}
             <div className="flex flex-col gap-4">
-              {/* 2. Phân tích năng lực (AI) */}
+              {/* Phân tích năng lực */}
         <div className="card">
           <div className="card-title-bar">
             <h3>
-              <Wand2 size={18} color="#8b5cf6" />
-              Phân Tích Năng Lực (AI)
+              <Target size={17} strokeWidth={1.6} color="var(--text-secondary)" />
+              Phân tích năng lực
             </h3>
-            <span className="text-xs text-gray-500 font-semibold">Dựa trên kết quả bài tập</span>
+            <span style={{ fontSize: '12px', color: 'var(--text-secondary)', fontWeight: 500 }}>Dựa trên kết quả bài tập</span>
           </div>
           
-          <div style={{ padding: '0.5rem', display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
             {analyticsStats && (analyticsStats.bySubject['D'] || analyticsStats.bySubject['H']) ? (
               <>
-                <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap' }}>
+                <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap' }}>
                   {['D', 'H'].map(code => {
                     const subj = analyticsStats.bySubject[code];
                     if (!subj) return null;
                     const accuracy = subj.total > 0 ? Math.round((subj.correct / subj.total) * 100) : 0;
                     return (
-                      <div key={code} style={{ flex: 1, minWidth: '120px', background: 'rgba(139, 92, 246, 0.05)', border: '1px solid rgba(139, 92, 246, 0.2)', padding: '1rem', borderRadius: '12px', textAlign: 'center' }}>
-                        <div style={{ fontSize: '0.85rem', fontWeight: 600, color: 'var(--text-secondary)' }}>{subj.name}</div>
-                        <div style={{ fontSize: '1.5rem', fontWeight: 800, color: '#8b5cf6', marginTop: '0.25rem' }}>{accuracy}%</div>
-                        <div style={{ fontSize: '0.7rem', color: 'var(--text-secondary)' }}>Đúng {subj.correct}/{subj.total}</div>
+                      <div key={code} style={{ flex: 1, minWidth: '120px', backgroundColor: 'var(--bg-color)', border: '1px solid var(--border-color)', padding: '14px', borderRadius: '8px', textAlign: 'center', fontVariantNumeric: 'tabular-nums' }}>
+                        <div style={{ fontSize: '13px', fontWeight: 500, color: 'var(--text-secondary)' }}>{subj.name}</div>
+                        <div style={{ fontSize: '24px', fontWeight: 600, color: 'var(--primary-color)', marginTop: '4px' }}>{accuracy}%</div>
+                        <div style={{ fontSize: '12px', color: 'var(--text-secondary)' }}>Đúng {subj.correct}/{subj.total}</div>
                       </div>
                     );
                   })}
@@ -1171,15 +1133,15 @@ const Dashboard = () => {
                 
                 {weakTopics && weakTopics.length > 0 && (
                   <div>
-                    <h4 style={{ fontSize: '0.85rem', fontWeight: 700, marginBottom: '0.5rem', color: 'var(--text-primary)' }}>Gợi Ý Ôn Tập Trọng Tâm:</h4>
-                    <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
+                    <h4 style={{ fontSize: '13px', fontWeight: 600, marginBottom: '8px', color: 'var(--text-primary)' }}>Chuyên đề cần ôn tập thêm</h4>
+                    <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: '8px' }}>
                       {weakTopics.map(topic => (
-                        <li key={topic.topicId} style={{ background: '#fee2e2', color: '#991b1b', padding: '0.6rem 0.8rem', borderRadius: '8px', fontSize: '0.8rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                          <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+                        <li key={topic.topicId} style={{ backgroundColor: 'rgba(220, 38, 38, 0.08)', border: '1px solid rgba(220, 38, 38, 0.22)', color: 'var(--danger-color)', padding: '8px 12px', borderRadius: '8px', fontSize: '13px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontVariantNumeric: 'tabular-nums' }}>
+                          <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                             <AlertCircle size={14} />
-                            <span style={{ fontWeight: 600 }}>{topic.label}</span>
+                            <span style={{ fontWeight: 500, color: 'var(--text-primary)' }}>{topic.label}</span>
                           </div>
-                          <span style={{ fontWeight: 700 }}>{Math.round(topic.accuracy * 100)}%</span>
+                          <span style={{ fontWeight: 600 }}>{Math.round(topic.accuracy * 100)}%</span>
                         </li>
                       ))}
                     </ul>
@@ -1187,7 +1149,7 @@ const Dashboard = () => {
                 )}
               </>
             ) : (
-              <div style={{ textAlign: 'center', padding: '2rem 1rem', color: 'var(--text-secondary)', fontSize: '0.85rem' }}>
+              <div style={{ textAlign: 'center', padding: '24px 16px', color: 'var(--text-secondary)', fontSize: '13px' }}>
                 Chưa đủ dữ liệu bài tập có gắn thẻ ID để phân tích.
               </div>
             )}
@@ -1204,8 +1166,8 @@ const Dashboard = () => {
                   src={teacherAppearance?.avatar || DEFAULT_AVATAR}
                   alt="GV"
                   style={{
-                    width: '24px',
-                    height: '24px',
+                    width: '22px',
+                    height: '22px',
                     borderRadius: '50%',
                     objectFit: 'cover',
                     backgroundColor: 'white',
@@ -1213,16 +1175,16 @@ const Dashboard = () => {
                   }}
                 />
               ) : (
-                <Bell size={18} color="#f59e0b" />
+                <Bell size={17} strokeWidth={1.6} color="var(--text-secondary)" />
               )}
-              Bảng Tin {isTeacher ? 'Lớp Học' : 'Giáo Viên'}
+              Bảng tin {isTeacher ? 'lớp học' : 'giáo viên'}
             </h3>
             <div className="flex items-center gap-2">
-              <span className="text-xs text-gray-500 font-semibold">{displayedNotices.length} tin</span>
+              <span style={{ fontSize: '12px', color: 'var(--text-secondary)', fontWeight: 500, fontVariantNumeric: 'tabular-nums' }}>{displayedNotices.length} tin</span>
               {isTeacher && (
                 <button 
                   className="btn btn-primary" 
-                  style={{ padding: '0.25rem 0.5rem', fontSize: '0.75rem', display: 'flex', alignItems: 'center', gap: '2px' }}
+                  style={{ padding: '4px 10px', fontSize: '12px', display: 'flex', alignItems: 'center', gap: '4px' }}
                   onClick={() => handleOpenNoticeModal()}
                 >
                   <Plus size={14} /> Thêm tin
@@ -1231,9 +1193,9 @@ const Dashboard = () => {
             </div>
           </div>
 
-          <div className="notice-list" style={{ maxHeight: '280px', overflowY: 'auto', paddingRight: '0.25rem' }}>
+          <div className="notice-list" style={{ maxHeight: '280px', overflowY: 'auto', paddingRight: '4px' }}>
             {displayedNotices.length === 0 ? (
-              <div style={{ textAlign: 'center', padding: '2rem 1rem', color: 'var(--text-secondary)', fontSize: '0.85rem' }}>
+              <div style={{ textAlign: 'center', padding: '24px 16px', color: 'var(--text-secondary)', fontSize: '13px' }}>
                 Chưa có thông báo nào.
               </div>
             ) : (
@@ -1244,12 +1206,12 @@ const Dashboard = () => {
                       <span className="notice-title">{n.title}</span>
                       {n.targetClass && n.targetClass !== 'ALL' && (
                         <span style={{ 
-                          fontSize: '0.675rem', 
-                          fontWeight: '700', 
-                          background: '#e0e7ff', 
-                          color: '#4338ca', 
-                          padding: '1px 6px', 
-                          borderRadius: '4px' 
+                          fontSize: '11px', 
+                          fontWeight: 500, 
+                          backgroundColor: 'var(--sub-heading-bg)', 
+                          color: 'var(--sub-heading-color)', 
+                          padding: '2px 6px', 
+                          borderRadius: '6px' 
                         }}>
                           {n.targetClass}
                         </span>
@@ -1261,14 +1223,14 @@ const Dashboard = () => {
                         <div className="flex items-center gap-1.5" style={{ marginLeft: '4px' }}>
                           <button 
                             onClick={() => handleOpenNoticeModal(n)}
-                            style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#4f46e5', padding: '2px' }}
+                            style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'var(--primary-color)', padding: '2px' }}
                             title="Sửa"
                           >
                             <Edit2 size={13} />
                           </button>
                           <button 
                             onClick={() => handleDeleteNotice(n.id)}
-                            style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#ef4444', padding: '2px' }}
+                            style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'var(--danger-color)', padding: '2px' }}
                             title="Xóa"
                           >
                             <Trash2 size={13} />
@@ -1277,7 +1239,7 @@ const Dashboard = () => {
                       )}
                     </div>
                   </div>
-                  <p style={{ margin: '0.35rem 0 0 0', color: 'var(--text-secondary)', fontSize: '0.8rem', lineHeight: 1.4, whiteSpace: 'pre-wrap' }}>
+                  <p style={{ margin: '4px 0 0 0', color: 'var(--text-secondary)', fontSize: '13px', lineHeight: 1.45, whiteSpace: 'pre-wrap' }}>
                     {n.content}
                   </p>
                 </div>
@@ -1291,83 +1253,83 @@ const Dashboard = () => {
           <div className="card">
             <div className="card-title-bar">
               <h3>
-                <TrendingUp size={18} color="#4f46e5" />
-                Biến Thiên Phong Độ Thi Thử
+                <TrendingUp size={17} strokeWidth={1.6} color="var(--text-secondary)" />
+                Biến thiên phong độ thi thử
               </h3>
               {trendText && (
-                <span className={`text-xs font-semibold ${trendClass}`}>{trendText}</span>
+                <span style={{ fontSize: '12px', fontWeight: 500, color: trendColor, fontVariantNumeric: 'tabular-nums' }}>{trendText}</span>
               )}
             </div>
 
             <div className="chart-container-custom" style={{ width: '100%', height: 250 }}>
               {scoreHistory.length > 0 ? (
                 <ResponsiveContainer width="100%" height="100%">
-                  <LineChart data={scoreHistory} margin={{ top: 15, right: 20, left: -20, bottom: 5 }}>
-                    <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#e2e8f0" />
-                    <XAxis dataKey="test" tickLine={false} axisLine={false} tick={{ fontSize: 12, fill: '#64748b' }} dy={10} />
-                    <YAxis tickLine={false} axisLine={false} tick={{ fontSize: 12, fill: '#64748b' }} domain={[0, 10]} />
+                  <LineChart data={scoreHistory} margin={{ top: 12, right: 16, left: -20, bottom: 4 }}>
+                    <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="var(--border-color)" />
+                    <XAxis dataKey="test" tickLine={false} axisLine={false} tick={{ fontSize: 12, fill: 'var(--text-secondary)' }} dy={8} />
+                    <YAxis tickLine={false} axisLine={false} tick={{ fontSize: 12, fill: 'var(--text-secondary)' }} domain={[0, 10]} />
                     <Tooltip 
-                      contentStyle={{ borderRadius: '8px', border: 'none', boxShadow: '0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1)', background: 'var(--surface-color)' }}
-                      labelStyle={{ fontWeight: 'bold', color: 'var(--text-primary)' }}
+                      contentStyle={{ borderRadius: '8px', border: '1px solid var(--border-color)', boxShadow: 'var(--shadow-md)', backgroundColor: 'var(--surface-color)', color: 'var(--text-primary)' }}
+                      labelStyle={{ fontWeight: 600, color: 'var(--text-primary)' }}
                     />
                     <Line 
                       type="monotone" 
                       dataKey="score" 
                       name="Điểm số"
-                      stroke="#4f46e5" 
-                      strokeWidth={3} 
-                      activeDot={{ r: 6, fill: '#4f46e5', stroke: '#fff', strokeWidth: 2 }}
-                      dot={{ r: 4, fill: '#fff', stroke: '#4f46e5', strokeWidth: 2 }}
+                      stroke="var(--primary-color)" 
+                      strokeWidth={2.5} 
+                      activeDot={{ r: 5, fill: 'var(--primary-color)', stroke: 'var(--surface-color)', strokeWidth: 2 }}
+                      dot={{ r: 3.5, fill: 'var(--surface-color)', stroke: 'var(--primary-color)', strokeWidth: 2 }}
                     />
                   </LineChart>
                 </ResponsiveContainer>
               ) : (
-                <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', height: '100%', color: 'var(--text-secondary)', fontSize: '0.9rem' }}>
-                  Chưa có dữ liệu thi thử. Bạn hãy làm bài để xem biến thiên phong độ nhé!
+                <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', height: '100%', color: 'var(--text-secondary)', fontSize: '13px' }}>
+                  Chưa có dữ liệu thi thử. Hãy làm bài để theo dõi biến thiên điểm số.
                 </div>
               )}
             </div>
           </div>
 
           {/* Đánh giá năng lực theo phân môn (Radar / Strength Matrix) */}
-          <div className="card hover-lift">
+          <div className="card">
             <div className="card-title-bar">
               <h3>
-                <Compass size={18} color="#0ea5e9" />
-                Đánh Giá Năng Lực Theo Phân Môn
+                <Compass size={17} strokeWidth={1.6} color="var(--text-secondary)" />
+                Đánh giá năng lực theo phân môn
               </h3>
             </div>
 
-            <div className="radar-grid" style={{ width: '100%', height: 280, display: 'flex', justifyContent: 'center', alignItems: 'center' }}>
+            <div className="radar-grid" style={{ width: '100%', height: 260, display: 'flex', justifyContent: 'center', alignItems: 'center' }}>
               <ResponsiveContainer width="100%" height="100%">
                 <RadarChart cx="50%" cy="50%" outerRadius="70%" data={branchStrengths}>
-                  <PolarGrid stroke="#e2e8f0" />
-                  <PolarAngleAxis dataKey="branch" tick={{ fill: '#475569', fontSize: 11, fontWeight: 600 }} />
-                  <PolarRadiusAxis angle={30} domain={[0, 10]} tick={{ fill: '#94a3b8', fontSize: 10 }} />
+                  <PolarGrid stroke="var(--border-color)" />
+                  <PolarAngleAxis dataKey="branch" tick={{ fill: 'var(--text-secondary)', fontSize: 11, fontWeight: 500 }} />
+                  <PolarRadiusAxis angle={30} domain={[0, 10]} tick={{ fill: 'var(--text-muted, var(--text-secondary))', fontSize: 10 }} />
                   <Radar 
                     name="Điểm TB" 
                     dataKey="score" 
-                    stroke="#0ea5e9" 
-                    fill="#0ea5e9" 
-                    fillOpacity={0.3} 
+                    stroke="var(--primary-color)" 
+                    fill="var(--primary-color)" 
+                    fillOpacity={0.2} 
                   />
                   <Tooltip 
-                    contentStyle={{ borderRadius: '8px', border: 'none', boxShadow: '0 4px 6px -1px rgb(0 0 0 / 0.1)' }}
+                    contentStyle={{ borderRadius: '8px', border: '1px solid var(--border-color)', backgroundColor: 'var(--surface-color)', color: 'var(--text-primary)' }}
                   />
                 </RadarChart>
               </ResponsiveContainer>
             </div>
             
-            <div style={{ marginTop: '0.5rem', display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
+            <div style={{ marginTop: '8px', display: 'flex', flexDirection: 'column', gap: '8px' }}>
               {branchStrengths.map((b, idx) => (
-                <div key={idx} className="radar-sub-item" style={{ padding: '0.5rem' }}>
+                <div key={idx} className="radar-sub-item">
                   <div className="radar-header">
                     <span>{b.branch}</span>
                     <span className={`radar-tag ${b.status}`}>
                       {b.score} / 10
                     </span>
                   </div>
-                  <div style={{ fontSize: '0.725rem', color: 'var(--text-secondary)', lineHeight: 1.35 }}>
+                  <div style={{ fontSize: '12px', color: 'var(--text-secondary)', lineHeight: 1.4 }}>
                     {b.desc}
                   </div>
                 </div>
@@ -1383,41 +1345,41 @@ const Dashboard = () => {
       {isTeacher && (
         <>
           {/* 4 Thẻ KPI */}
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '1rem', marginBottom: '1.5rem' }}>
-            <div className="card hover-lift flex items-center gap-4" style={{ padding: '1.25rem' }}>
-              <div style={{ background: '#e0e7ff', color: '#4338ca', padding: '0.75rem', borderRadius: '50%' }}>
-                <Layers size={24} />
+          <div className="dashboard-stats-row">
+            <div className="dashboard-stat-card">
+              <div className="dashboard-icon-box">
+                <Layers size={18} strokeWidth={1.6} />
               </div>
               <div>
-                <div style={{ fontSize: '0.8rem', color: 'var(--text-secondary)', fontWeight: 600 }}>TỔNG SỐ LỚP</div>
-                <div style={{ fontSize: '1.5rem', fontWeight: 800, color: 'var(--text-primary)' }}>{teacherStats.totalClasses}</div>
+                <div className="dashboard-stat-label">Tổng số lớp</div>
+                <div className="dashboard-stat-value">{teacherStats.totalClasses}</div>
               </div>
             </div>
-            <div className="card hover-lift flex items-center gap-4" style={{ padding: '1.25rem' }}>
-              <div style={{ background: '#ecfdf5', color: '#047857', padding: '0.75rem', borderRadius: '50%' }}>
-                <Users size={24} />
+            <div className="dashboard-stat-card">
+              <div className="dashboard-icon-box">
+                <Users size={18} strokeWidth={1.6} />
               </div>
               <div>
-                <div style={{ fontSize: '0.8rem', color: 'var(--text-secondary)', fontWeight: 600 }}>TỔNG SĨ SỐ</div>
-                <div style={{ fontSize: '1.5rem', fontWeight: 800, color: 'var(--text-primary)' }}>{teacherStats.totalStudents}</div>
+                <div className="dashboard-stat-label">Tổng sĩ số</div>
+                <div className="dashboard-stat-value">{teacherStats.totalStudents}</div>
               </div>
             </div>
-            <div className="card hover-lift flex items-center gap-4" style={{ padding: '1.25rem' }}>
-              <div style={{ background: '#fef3c7', color: '#b45309', padding: '0.75rem', borderRadius: '50%' }}>
-                <BookOpen size={24} />
+            <div className="dashboard-stat-card">
+              <div className="dashboard-icon-box">
+                <BookOpen size={18} strokeWidth={1.6} />
               </div>
               <div>
-                <div style={{ fontSize: '0.8rem', color: 'var(--text-secondary)', fontWeight: 600 }}>TỔNG ĐỀ THI</div>
-                <div style={{ fontSize: '1.5rem', fontWeight: 800, color: 'var(--text-primary)' }}>{teacherStats.totalExams}</div>
+                <div className="dashboard-stat-label">Tổng đề thi</div>
+                <div className="dashboard-stat-value">{teacherStats.totalExams}</div>
               </div>
             </div>
-            <div className="card hover-lift flex items-center gap-4" style={{ padding: '1.25rem' }}>
-              <div style={{ background: '#fdf2f8', color: '#db2777', padding: '0.75rem', borderRadius: '50%' }}>
-                <Target size={24} />
+            <div className="dashboard-stat-card">
+              <div className="dashboard-icon-box">
+                <Target size={18} strokeWidth={1.6} />
               </div>
               <div>
-                <div style={{ fontSize: '0.8rem', color: 'var(--text-secondary)', fontWeight: 600 }}>ĐIỂM TB CÁC LỚP</div>
-                <div style={{ fontSize: '1.5rem', fontWeight: 800, color: 'var(--text-primary)' }}>
+                <div className="dashboard-stat-label">Điểm TB các lớp</div>
+                <div className="dashboard-stat-value">
                   {teacherStats.classAverages.length > 0 
                     ? (teacherStats.classAverages.reduce((a,b) => a + b.avg, 0) / teacherStats.classAverages.length).toFixed(1)
                     : '-'}
@@ -1433,28 +1395,30 @@ const Dashboard = () => {
             <div className="card">
               <div className="card-title-bar">
                 <h3>
-                  <AlertCircle size={18} color="#ef4444" />
-                  Học Sinh Cần Chú Ý
+                  <AlertCircle size={17} strokeWidth={1.6} color="var(--text-secondary)" />
+                  Học sinh cần chú ý
                 </h3>
-                <span className="text-xs font-semibold text-rose-500">{teacherStats.needsAttention.length} cảnh báo</span>
+                <span style={{ fontSize: '12px', fontWeight: 500, color: 'var(--danger-color)', fontVariantNumeric: 'tabular-nums' }}>
+                  {teacherStats.needsAttention.length} cảnh báo
+                </span>
               </div>
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem', paddingRight: '0.25rem', maxHeight: '280px', overflowY: 'auto' }}>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', paddingRight: '4px', maxHeight: '280px', overflowY: 'auto' }}>
                 {teacherStats.needsAttention.length === 0 ? (
-                  <div style={{ textAlign: 'center', color: 'var(--text-secondary)', padding: '2rem 1rem', fontSize: '0.85rem' }}>
-                    Tất cả học sinh đều đang hoàn thành tốt nhiệm vụ!
+                  <div style={{ textAlign: 'center', color: 'var(--text-secondary)', padding: '24px 16px', fontSize: '13px' }}>
+                    Tất cả học sinh đều đang hoàn thành tốt nhiệm vụ.
                   </div>
                 ) : (
                   teacherStats.needsAttention.map((student, idx) => (
-                    <div key={idx} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '0.75rem', background: student.type === 'danger' ? 'rgba(239, 68, 68, 0.08)' : 'rgba(245, 158, 11, 0.08)', border: `1px solid ${student.type === 'danger' ? 'rgba(239, 68, 68, 0.2)' : 'rgba(245, 158, 11, 0.2)'}`, borderRadius: 'var(--radius-md)' }}>
+                    <div key={idx} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '10px 12px', background: student.type === 'danger' ? 'rgba(220, 38, 38, 0.08)' : 'rgba(217, 119, 6, 0.08)', border: `1px solid ${student.type === 'danger' ? 'rgba(220, 38, 38, 0.2)' : 'rgba(217, 119, 6, 0.2)'}`, borderRadius: '8px' }}>
                       <div>
-                        <div style={{ fontSize: '0.85rem', fontWeight: 700, color: student.type === 'danger' ? 'var(--danger-color)' : '#f59e0b' }}>
-                          {student.studentName} <span style={{ fontSize: '0.75rem', fontWeight: 400 }}>({student.className})</span>
+                        <div style={{ fontSize: '13px', fontWeight: 600, color: student.type === 'danger' ? 'var(--danger-color)' : '#d97706' }}>
+                          {student.studentName} <span style={{ fontSize: '12px', fontWeight: 400, color: 'var(--text-secondary)' }}>({student.className})</span>
                         </div>
-                        <div style={{ fontSize: '0.75rem', color: student.type === 'danger' ? 'var(--danger-color)' : '#f59e0b', marginTop: '0.1rem' }}>
+                        <div style={{ fontSize: '12px', color: student.type === 'danger' ? 'var(--danger-color)' : '#d97706', marginTop: '2px' }}>
                           {student.reason}
                         </div>
                       </div>
-                      <button className={`btn ${student.type === 'danger' ? 'btn-danger' : 'btn-secondary'}`} style={{ padding: '0.25rem 0.6rem', fontSize: '0.75rem', backgroundColor: student.type === 'danger' ? 'var(--danger-color)' : '#f59e0b', color: 'white', border: 'none' }} onClick={() => navigate('/classes')}>
+                      <button className="btn btn-secondary" style={{ padding: '4px 10px', fontSize: '12px', backgroundColor: student.type === 'danger' ? 'var(--danger-color)' : '#d97706', color: 'white', border: 'none' }} onClick={() => navigate('/classes')}>
                         Xem lớp
                       </button>
                     </div>
@@ -1467,36 +1431,36 @@ const Dashboard = () => {
             <div className="card flex flex-col gap-4">
               <div className="card-title-bar">
                 <h3>
-                  <CheckCircle2 size={18} color="#10b981" />
-                  Tiến Độ Nộp Bài Tập Gần Đây
+                  <CheckCircle2 size={17} strokeWidth={1.6} color="var(--text-secondary)" />
+                  Tiến độ nộp bài tập gần đây
                 </h3>
               </div>
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
                 {teacherStats.recentAssignments.length === 0 ? (
-                  <div style={{ textAlign: 'center', color: 'var(--text-secondary)', fontSize: '0.85rem', padding: '1rem' }}>
+                  <div style={{ textAlign: 'center', color: 'var(--text-secondary)', fontSize: '13px', padding: '16px' }}>
                     Chưa có bài tập nào được giao gần đây.
                   </div>
                 ) : (
                   teacherStats.recentAssignments.map(asg => (
-                    <div key={asg.id} style={{ background: 'var(--bg-color)', padding: '1rem', borderRadius: 'var(--radius-md)', border: '1px solid var(--border-color)' }}>
-                      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.5rem' }}>
+                    <div key={asg.id} style={{ background: 'var(--bg-color)', padding: '14px', borderRadius: '8px', border: '1px solid var(--border-color)' }}>
+                      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
                         <div>
-                          <strong style={{ fontSize: '0.9rem', color: 'var(--text-primary)' }}>{asg.title}</strong>
-                          <div style={{ fontSize: '0.75rem', color: 'var(--text-secondary)', marginTop: '0.2rem' }}>
-                            Lớp: <span style={{ fontWeight: 600, color: '#4f46e5' }}>{asg.className}</span> • {asg.questionsCount || 0} câu
+                          <strong style={{ fontSize: '14px', fontWeight: 600, color: 'var(--text-primary)' }}>{asg.title}</strong>
+                          <div style={{ fontSize: '12px', color: 'var(--text-secondary)', marginTop: '2px', fontVariantNumeric: 'tabular-nums' }}>
+                            Lớp: <span style={{ fontWeight: 500, color: 'var(--primary-color)' }}>{asg.className}</span> • {asg.questionsCount || 0} câu
                           </div>
                         </div>
-                        <button className="btn btn-secondary" style={{ padding: '0.25rem 0.6rem', fontSize: '0.75rem' }} onClick={() => navigate('/assignments')}>Chi tiết</button>
+                        <button className="btn btn-secondary" style={{ padding: '4px 10px', fontSize: '12px' }} onClick={() => navigate('/assignments')}>Chi tiết</button>
                       </div>
                       
-                      <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.75rem', marginBottom: '0.25rem', fontWeight: 600 }}>
+                      <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '12px', marginBottom: '4px', fontWeight: 500, fontVariantNumeric: 'tabular-nums' }}>
                         <span style={{ color: 'var(--text-secondary)' }}>Tiến độ nộp bài</span>
-                        <span style={{ color: asg.percent >= 80 ? '#10b981' : asg.percent >= 50 ? '#f59e0b' : '#ef4444' }}>
+                        <span style={{ color: asg.percent >= 80 ? 'var(--secondary-color)' : asg.percent >= 50 ? '#d97706' : 'var(--danger-color)' }}>
                           {asg.submitted} / {asg.total} ({asg.percent}%)
                         </span>
                       </div>
-                      <div style={{ height: '6px', background: 'var(--border-color)', borderRadius: '3px', overflow: 'hidden' }}>
-                        <div style={{ height: '100%', width: `${asg.percent}%`, background: asg.percent >= 80 ? '#10b981' : asg.percent >= 50 ? '#f59e0b' : '#ef4444', borderRadius: '3px', transition: 'width 0.5s ease' }}></div>
+                      <div style={{ height: '6px', background: 'var(--border-color)', borderRadius: '4px', overflow: 'hidden' }}>
+                        <div style={{ height: '100%', width: `${asg.percent}%`, background: asg.percent >= 80 ? 'var(--secondary-color)' : asg.percent >= 50 ? '#d97706' : 'var(--danger-color)', borderRadius: '4px', transition: 'width 0.4s cubic-bezier(0.22, 1, 0.36, 1)' }}></div>
                       </div>
                     </div>
                   ))
@@ -1511,23 +1475,23 @@ const Dashboard = () => {
             <div className="card">
               <div className="card-title-bar">
                 <h3>
-                  <Bell size={18} color="#f59e0b" />
-                  Quản Lý Bảng Tin Lớp
+                  <Bell size={17} strokeWidth={1.6} color="var(--text-secondary)" />
+                  Quản lý bảng tin lớp
                 </h3>
                 <div className="flex items-center gap-2">
-                  <span className="text-xs text-gray-500 font-semibold">{displayedNotices.length} tin</span>
+                  <span style={{ fontSize: '12px', color: 'var(--text-secondary)', fontWeight: 500, fontVariantNumeric: 'tabular-nums' }}>{displayedNotices.length} tin</span>
                   <button 
                     className="btn btn-primary" 
-                    style={{ padding: '0.25rem 0.5rem', fontSize: '0.75rem', display: 'flex', alignItems: 'center', gap: '2px' }}
+                    style={{ padding: '4px 10px', fontSize: '12px', display: 'flex', alignItems: 'center', gap: '4px' }}
                     onClick={() => handleOpenNoticeModal()}
                   >
                     <Plus size={14} /> Thêm tin
                   </button>
                 </div>
               </div>
-              <div className="notice-list" style={{ maxHeight: '280px', overflowY: 'auto', paddingRight: '0.25rem' }}>
+              <div className="notice-list" style={{ maxHeight: '280px', overflowY: 'auto', paddingRight: '4px' }}>
                 {displayedNotices.length === 0 ? (
-                  <div style={{ textAlign: 'center', padding: '2rem 1rem', color: 'var(--text-secondary)', fontSize: '0.85rem' }}>
+                  <div style={{ textAlign: 'center', padding: '24px 16px', color: 'var(--text-secondary)', fontSize: '13px' }}>
                     Chưa có thông báo nào.
                   </div>
                 ) : (
@@ -1537,7 +1501,7 @@ const Dashboard = () => {
                         <div className="flex items-center gap-1.5 flex-wrap">
                           <span className="notice-title">{n.title}</span>
                           {n.targetClass && n.targetClass !== 'ALL' && (
-                            <span style={{ fontSize: '0.675rem', fontWeight: '700', background: '#e0e7ff', color: '#4338ca', padding: '1px 6px', borderRadius: '4px' }}>
+                            <span style={{ fontSize: '11px', fontWeight: 500, backgroundColor: 'var(--sub-heading-bg)', color: 'var(--sub-heading-color)', padding: '2px 6px', borderRadius: '6px' }}>
                               {n.targetClass}
                             </span>
                           )}
@@ -1547,14 +1511,14 @@ const Dashboard = () => {
                           <div className="flex items-center gap-1.5" style={{ marginLeft: '4px' }}>
                             <button 
                               onClick={() => handleOpenNoticeModal(n)}
-                              style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#4f46e5', padding: '2px' }}
+                              style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'var(--primary-color)', padding: '2px' }}
                               title="Sửa"
                             >
                               <Edit2 size={13} />
                             </button>
                             <button 
                               onClick={() => handleDeleteNotice(n.id)}
-                              style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#ef4444', padding: '2px' }}
+                              style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'var(--danger-color)', padding: '2px' }}
                               title="Xóa"
                             >
                               <Trash2 size={13} />
@@ -1562,7 +1526,7 @@ const Dashboard = () => {
                           </div>
                         </div>
                       </div>
-                      <p style={{ margin: '0.35rem 0 0 0', color: 'var(--text-secondary)', fontSize: '0.8rem', lineHeight: 1.4, whiteSpace: 'pre-wrap' }}>
+                      <p style={{ margin: '4px 0 0 0', color: 'var(--text-secondary)', fontSize: '13px', lineHeight: 1.45, whiteSpace: 'pre-wrap' }}>
                         {n.content}
                       </p>
                     </div>
@@ -1575,33 +1539,33 @@ const Dashboard = () => {
             <div className="card flex flex-col gap-4">
               <div className="card-title-bar">
                 <h3>
-                  <BarChart2 size={18} color="#6366f1" />
-                  Điểm Trung Bình Các Lớp
+                  <BarChart2 size={17} strokeWidth={1.6} color="var(--text-secondary)" />
+                  Điểm trung bình các lớp
                 </h3>
               </div>
-              <div className="chart-container-custom" style={{ width: '100%', height: 250, padding: '1rem 0' }}>
+              <div className="chart-container-custom" style={{ width: '100%', height: 250, padding: '16px 4px' }}>
                 {teacherStats.classAverages.length > 0 ? (
                   <ResponsiveContainer width="100%" height="100%">
-                    <LineChart data={teacherStats.classAverages} margin={{ top: 15, right: 30, left: 0, bottom: 5 }}>
-                      <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#e2e8f0" />
-                      <XAxis dataKey="className" tickLine={false} axisLine={false} tick={{ fontSize: 12, fill: '#64748b' }} dy={10} />
-                      <YAxis tickLine={false} axisLine={false} tick={{ fontSize: 12, fill: '#64748b' }} domain={[0, 10]} />
+                    <LineChart data={teacherStats.classAverages} margin={{ top: 12, right: 24, left: 0, bottom: 4 }}>
+                      <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="var(--border-color)" />
+                      <XAxis dataKey="className" tickLine={false} axisLine={false} tick={{ fontSize: 12, fill: 'var(--text-secondary)' }} dy={8} />
+                      <YAxis tickLine={false} axisLine={false} tick={{ fontSize: 12, fill: 'var(--text-secondary)' }} domain={[0, 10]} />
                       <Tooltip 
-                        contentStyle={{ borderRadius: '8px', border: 'none', boxShadow: 'var(--shadow-md)' }}
+                        contentStyle={{ borderRadius: '8px', border: '1px solid var(--border-color)', boxShadow: 'var(--shadow-md)', backgroundColor: 'var(--surface-color)', color: 'var(--text-primary)' }}
                       />
                       <Line 
                         type="monotone" 
                         dataKey="avg" 
                         name="Điểm TB"
-                        stroke="#6366f1" 
-                        strokeWidth={4} 
-                        dot={{ r: 6, fill: '#fff', stroke: '#6366f1', strokeWidth: 2 }}
-                        activeDot={{ r: 8, fill: '#6366f1', stroke: '#fff', strokeWidth: 2 }}
+                        stroke="var(--primary-color)" 
+                        strokeWidth={2.5} 
+                        dot={{ r: 4.5, fill: 'var(--surface-color)', stroke: 'var(--primary-color)', strokeWidth: 2 }}
+                        activeDot={{ r: 6, fill: 'var(--primary-color)', stroke: 'var(--surface-color)', strokeWidth: 2 }}
                       />
                     </LineChart>
                   </ResponsiveContainer>
                 ) : (
-                  <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', height: '100%', color: 'var(--text-secondary)', fontSize: '0.85rem' }}>
+                  <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', height: '100%', color: 'var(--text-secondary)', fontSize: '13px' }}>
                     Chưa có đủ dữ liệu điểm số từ các lớp.
                   </div>
                 )}
@@ -1616,42 +1580,44 @@ const Dashboard = () => {
       <div className="card">
         <div className="card-title-bar">
           <h3>
-            <BarChart2 size={18} color="var(--primary-color)" />
-            Lối Tắt Truy Cập Nhanh
+            <BarChart2 size={17} strokeWidth={1.6} color="var(--text-secondary)" />
+            Truy cập nhanh
           </h3>
         </div>
 
         <div className="quick-tiles-grid">
-          <div className="quick-tile hover-lift" onClick={() => navigate('/exams')}>
-            <div className="tile-icon" style={{ background: '#e0e7ff', color: '#4338ca' }}>
-              <GraduationCap size={24} />
+          <div className="quick-tile" onClick={() => navigate('/exams')}>
+            <div className="tile-icon">
+              <GraduationCap size={18} strokeWidth={1.6} />
             </div>
-            <strong style={{ fontSize: '0.85rem' }}>Luyện Thi Thử</strong>
-            <span style={{ fontSize: '0.75rem', color: 'var(--text-secondary)' }}>120+ đề thi có lời giải</span>
+            <strong style={{ fontSize: '14px', fontWeight: 600 }}>Luyện thi thử</strong>
+            <span style={{ fontSize: '12px', color: 'var(--text-secondary)', fontVariantNumeric: 'tabular-nums' }}>
+              {teacherStats.totalExams > 0 ? `${teacherStats.totalExams} đề thi có lời giải` : 'Đề thi theo chuyên đề'}
+            </span>
           </div>
 
-          <div className="quick-tile hover-lift" onClick={() => navigate('/documents')}>
-            <div className="tile-icon" style={{ background: '#ecfdf5', color: '#047857' }}>
-              <FileText size={24} />
+          <div className="quick-tile" onClick={() => navigate('/documents')}>
+            <div className="tile-icon">
+              <FileText size={18} strokeWidth={1.6} />
             </div>
-            <strong style={{ fontSize: '0.85rem' }}>Kho Tài Liệu</strong>
-            <span style={{ fontSize: '0.75rem', color: 'var(--text-secondary)' }}>Lý thuyết & công thức</span>
+            <strong style={{ fontSize: '14px', fontWeight: 600 }}>Kho tài liệu</strong>
+            <span style={{ fontSize: '12px', color: 'var(--text-secondary)' }}>Lý thuyết &amp; công thức</span>
           </div>
 
-          <div className="quick-tile hover-lift" onClick={() => navigate('/classes')}>
-            <div className="tile-icon" style={{ background: '#fef3c7', color: '#b45309' }}>
-              <BookOpen size={24} />
+          <div className="quick-tile" onClick={() => navigate('/classes')}>
+            <div className="tile-icon">
+              <BookOpen size={18} strokeWidth={1.6} />
             </div>
-            <strong style={{ fontSize: '0.85rem' }}>Lớp Học Của Tôi</strong>
-            <span style={{ fontSize: '0.75rem', color: 'var(--text-secondary)' }}>Bảng điểm & bạn cùng lớp</span>
+            <strong style={{ fontSize: '14px', fontWeight: 600 }}>Lớp học của tôi</strong>
+            <span style={{ fontSize: '12px', color: 'var(--text-secondary)' }}>Bảng điểm &amp; bạn cùng lớp</span>
           </div>
 
-          <div className="quick-tile hover-lift" onClick={() => navigate('/leaderboard')}>
-            <div className="tile-icon" style={{ background: '#fdf2f8', color: '#db2777' }}>
-              <Award size={24} />
+          <div className="quick-tile" onClick={() => navigate('/leaderboard')}>
+            <div className="tile-icon">
+              <Award size={18} strokeWidth={1.6} />
             </div>
-            <strong style={{ fontSize: '0.85rem' }}>Bảng Xếp Hạng</strong>
-            <span style={{ fontSize: '0.75rem', color: 'var(--text-secondary)' }}>Top thi đua tuần & tháng</span>
+            <strong style={{ fontSize: '14px', fontWeight: 600 }}>Bảng xếp hạng</strong>
+            <span style={{ fontSize: '12px', color: 'var(--text-secondary)' }}>Top thi đua tuần &amp; tháng</span>
           </div>
         </div>
       </div>
@@ -1745,17 +1711,16 @@ const Dashboard = () => {
             </div>
             
             <div style={{ padding: '1.5rem' }}>
-              <div style={{ marginBottom: '1.5rem' }}>
-                <h4 style={{ fontSize: '0.95rem', fontWeight: 600, marginBottom: '0.75rem' }}>Chọn Avatar</h4>
-                <div style={{ display: 'flex', gap: '0.9rem', flexWrap: 'wrap', maxHeight: '240px', overflowY: 'auto', padding: '6px 4px' }}>
+              <div style={{ marginBottom: '20px' }}>
+                <h4 style={{ fontSize: '14px', fontWeight: 600, marginBottom: '12px' }}>Chọn Avatar</h4>
+                <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap', maxHeight: '240px', overflowY: 'auto', padding: '4px' }}>
                   {AVATAR_OPTIONS.map((avatar, idx) => (
                     <div 
                       key={idx}
                       onClick={() => setDraftAvatar(avatar)}
                       style={{ 
                         width: '64px', height: '64px', borderRadius: '50%', cursor: 'pointer',
-                        border: draftAvatar === avatar ? '3px solid var(--primary-color)' : '3px solid transparent',
-                        transition: 'transform 0.2s', transform: draftAvatar === avatar ? 'scale(1.1)' : 'scale(1)',
+                        border: draftAvatar === avatar ? '2.5px solid var(--primary-color)' : '2px solid transparent',
                         backgroundColor: 'white'
                       }}
                     >
