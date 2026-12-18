@@ -887,7 +887,7 @@ const Formulas = () => {
 
                 <div className="preview-pane" 
                      onMouseUp={handlePreviewDoubleClick}
-                     style={{ flex: 1, overflowY: 'auto', border: '1px solid var(--border-color)', borderRadius: '8px', padding: '1rem', backgroundColor: 'var(--card-bg)', fontSize: '1.08rem', lineHeight: 1.65 }}>
+                     style={{ flex: 1, overflowY: 'auto', border: '1px solid var(--border-color)', borderRadius: '8px', padding: '1rem', backgroundColor: 'var(--surface-color)', fontSize: '1.08rem', lineHeight: 1.65 }}>
                   {effectiveFormulaContent ? (
                     <MathView text={effectiveFormulaContent} cachedSvgs={formData.cached_svgs} />
                   ) : (
