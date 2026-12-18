@@ -306,7 +306,7 @@
 
 .lp-slide-inner {
   width: 100%;
-  max-width: 1200px;
+  max-width: 1260px;
   max-height: 100%;
   display: flex;
   flex-direction: column;
@@ -704,7 +704,7 @@
    ========================================================================== */
 .lp-teacher-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.32fr) minmax(260px, 320px);
+  grid-template-columns: minmax(0, 1.5fr) minmax(260px, 304px);
   gap: 24px;
   align-items: center;
 }
@@ -776,8 +776,8 @@
 
 .lp-metrics-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 12px;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(max-content, 1.4fr);
+  gap: 10px;
 }
 
 .lp-metric-box {
@@ -792,6 +792,7 @@
   font-weight: 600;
   color: var(--lp-text);
   font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
 
 .lp-metric-lbl {
@@ -1718,6 +1719,9 @@
   }
   .lp-metrics-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .lp-metric-val {
+    white-space: normal;
   }
   .lp-phone-bezel {
     max-width: 240px;
