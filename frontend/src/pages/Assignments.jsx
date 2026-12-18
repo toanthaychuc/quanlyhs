@@ -16,7 +16,7 @@ import {
   Check, 
   BarChart2, 
   FileText, 
-  Sparkles,
+  Clock,
   School,
   X,
   Code2,
@@ -792,7 +792,7 @@ const Assignments = () => {
               <div key={asg.id} id={`asg-${asg.id}`} className="assignment-item-card">
                 <div className="assignment-top-row">
                   <div className="assignment-title-group">
-                    <div className="assignment-type-icon" style={{ background: isOnline ? '#eef2ff' : '#fef3c7', color: isOnline ? '#4f46e5' : '#b45309' }}>
+                    <div className="assignment-type-icon" style={isOnline ? undefined : { background: 'rgba(245, 158, 11, 0.16)', color: 'var(--warning-color, #b45309)' }}>
                       {isOnline ? <Code2 size={20} /> : <UploadCloud size={20} />}
                     </div>
                     <div>
@@ -819,8 +819,8 @@ const Assignments = () => {
                           ✓ Đã nộp bài{mySubmission.score !== null ? ` (${mySubmission.score}/10đ)` : ''}
                         </span>
                       ) : (
-                        <span className="badge-tag urgent">
-                          ⏳ Chưa nộp bài
+                        <span className="badge-tag urgent" style={{ display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
+                          <Clock size={12} /> Chưa nộp bài
                         </span>
                       )}
                     </div>
@@ -828,16 +828,16 @@ const Assignments = () => {
                 </div>
 
                 {asg.description && (
-                  <p style={{ margin: 0, fontSize: '0.85rem', color: '#475569', lineHeight: 1.5, whiteSpace: 'pre-wrap', wordBreak: 'break-word' }}>
+                  <p style={{ margin: 0, fontSize: '0.85rem', color: 'var(--text-secondary)', lineHeight: 1.5, whiteSpace: 'pre-wrap', wordBreak: 'break-word' }}>
                     {renderTextWithLinks(asg.description)}
                   </p>
                 )}
 
                 {/* Khung xem trước đề LaTeX nếu là dạng trực tuyến */}
                 {isOnline && asg.latexCode && (
-                  <div style={{ background: '#f8fafc', border: '1px solid var(--border-color)', borderRadius: 'var(--radius-md)', padding: '0.75rem 1rem' }}>
-                    <div className="flex items-center gap-1 text-xs font-semibold text-gray-500 mb-2">
-                      <Sparkles size={14} color="#4f46e5" />
+                  <div style={{ background: 'var(--surface-raised, var(--bg-color))', border: '1px solid var(--border-color)', borderRadius: 'var(--radius-md)', padding: '0.75rem 1rem' }}>
+                    <div className="flex items-center gap-1 text-xs font-semibold mb-2" style={{ color: 'var(--text-secondary)' }}>
+                      <FileText size={14} color="var(--primary-color)" />
                       Nội dung đề bài LaTeX hiển thị công thức:
                     </div>
                     <div style={{ fontSize: '1.05rem', lineHeight: 1.6 }}>
@@ -861,7 +861,7 @@ const Assignments = () => {
                         className="progress-fill" 
                         style={{ 
                           width: `${submitPercent}%`, 
-                          backgroundColor: submitPercent >= 80 ? '#10b981' : '#4f46e5' 
+                          backgroundColor: submitPercent >= 80 ? '#10b981' : 'var(--primary-color)' 
                         }} 
                       />
                     </div>
@@ -1053,7 +1053,7 @@ const Assignments = () => {
                           return (
                             <tr key={st.id || i}>
                               <td>{i + 1}</td>
-                              <td style={{ fontFamily: 'monospace', fontWeight: 600, color: '#4f46e5' }}>
+                              <td style={{ fontFamily: 'monospace', fontWeight: 600, fontVariantNumeric: 'tabular-nums', color: 'var(--primary-color)' }}>
                                 {st.id?.startsWith(`${currentClass?.id}_`) ? st.id.replace(`${currentClass?.id}_`, '') : st.id}
                               </td>
                               <td style={{ fontWeight: 600 }}>{st.name}</td>
@@ -1075,13 +1075,13 @@ const Assignments = () => {
                                       {sub.files ? (
                                         sub.files.map((f, i) => (
                                           <div key={i} className="flex items-center gap-1">
-                                            <Paperclip size={13} color="#4f46e5" />
+                                            <Paperclip size={13} color="var(--primary-color)" />
                                             {f.fileUrl ? (
-                                              <a href={getDownloadUrl(f.fileUrl, f.fileName)} target="_blank" rel="noopener noreferrer" download={f.fileName} style={{ color: '#4f46e5', textDecoration: 'underline' }}>
+                                              <a href={getDownloadUrl(f.fileUrl, f.fileName)} target="_blank" rel="noopener noreferrer" download={f.fileName} style={{ color: 'var(--primary-color)', textDecoration: 'underline' }}>
                                                 {f.fileName} ({f.fileSize})
                                               </a>
                                             ) : (
-                                              <span style={{ color: '#94a3b8', fontStyle: 'italic' }}>
+                                              <span style={{ color: 'var(--text-muted)', fontStyle: 'italic' }}>
                                                 {f.fileName} (Bản cũ - Không xem được)
                                               </span>
                                             )}
@@ -1089,13 +1089,13 @@ const Assignments = () => {
                                         ))
                                       ) : (
                                         <div className="flex items-center gap-1">
-                                          <Paperclip size={13} color="#4f46e5" />
+                                          <Paperclip size={13} color="var(--primary-color)" />
                                           {sub.fileUrl ? (
-                                            <a href={getDownloadUrl(sub.fileUrl, sub.fileName)} target="_blank" rel="noopener noreferrer" download={sub.fileName} style={{ color: '#4f46e5', textDecoration: 'underline' }}>
+                                            <a href={getDownloadUrl(sub.fileUrl, sub.fileName)} target="_blank" rel="noopener noreferrer" download={sub.fileName} style={{ color: 'var(--primary-color)', textDecoration: 'underline' }}>
                                               {sub.fileName} ({sub.fileSize})
                                             </a>
                                           ) : (
-                                            <span style={{ color: '#94a3b8', fontStyle: 'italic' }}>
+                                            <span style={{ color: 'var(--text-muted)', fontStyle: 'italic' }}>
                                               {sub.fileName} (Bản cũ - Không xem được)
                                             </span>
                                           )}
@@ -1107,14 +1107,14 @@ const Assignments = () => {
                                   )
                                 ) : '—'}
                               </td>
-                              <td style={{ textAlign: 'center', fontWeight: 700 }}>
+                              <td style={{ textAlign: 'center', fontWeight: 700, fontVariantNumeric: 'tabular-nums' }}>
                                 {isDone ? (
                                   sub.type === 'file' ? (
                                     <input 
                                       type="number" 
                                       min="0" max="10" step="0.1"
                                       className="score-input"
-                                      style={{ width: '60px', padding: '2px 4px', textAlign: 'center', border: '1px solid var(--border-color)', borderRadius: '4px', background: 'var(--card-bg)', color: 'var(--text-color)' }}
+                                      style={{ width: '60px', padding: '2px 4px', textAlign: 'center', border: '1px solid var(--border-color)', borderRadius: '4px', background: 'var(--surface-color)', color: 'var(--text-primary)' }}
                                       value={sub.score === null ? '' : sub.score}
                                       onChange={(e) => handleGradeSubmission(asg.id, st.id, e.target.value)}
                                       placeholder="—"
@@ -1287,7 +1287,7 @@ const Assignments = () => {
                           onClick={() => setFormData({ ...formData, type: 'online_latex' })}
                         >
                           <div className="asg-type-title">
-                            <Code2 size={18} color="#4f46e5" />
+                            <Code2 size={18} color="var(--primary-color)" />
                             <span>1. Làm trực tiếp trên Web</span>
                           </div>
                         </div>
@@ -1380,18 +1380,19 @@ const Assignments = () => {
                                 <div className="drag-overlay-indicator" style={{
                                   position: 'absolute',
                                   inset: 0,
-                                  background: 'rgba(79, 70, 229, 0.92)',
+                                  background: 'var(--btn-primary-bg, var(--primary-color))',
+                                  opacity: 0.94,
                                   borderRadius: 'var(--radius-md)',
                                   display: 'flex',
                                   flexDirection: 'column',
                                   alignItems: 'center',
                                   justifyContent: 'center',
-                                  color: 'white',
+                                  color: 'var(--btn-primary-text, #ffffff)',
                                   zIndex: 10,
                                   pointerEvents: 'none'
                                 }}>
                                   <UploadCloud size={36} />
-                                  <strong style={{ marginTop: '0.5rem', fontSize: '0.9rem' }}>📂 Thả file .tex hoặc .txt vào đây</strong>
+                                  <strong style={{ marginTop: '0.5rem', fontSize: '0.9rem' }}>Thả file .tex hoặc .txt vào đây</strong>
                                   <span style={{ fontSize: '0.75rem', opacity: 0.85 }}>Tự động nạp mã nguồn đề bài</span>
                                 </div>
                               )}
@@ -1519,9 +1520,9 @@ const Assignments = () => {
 
                                 {/* Lời giải chi tiết */}
                                 {q.explanation && (
-                                  <div style={{ marginTop: '0.75rem', background: '#f8fafc', borderLeft: '3px solid #6366f1', padding: '0.6rem 0.85rem', borderRadius: '0 4px 4px 0', fontSize: '1.02rem', lineHeight: 1.6 }}>
-                                    <strong style={{ color: '#4338ca', display: 'flex', alignItems: 'center', gap: '4px', marginBottom: '0.25rem', fontSize: '0.88rem' }}>
-                                      <Sparkles size={13} /> Lời giải chi tiết:
+                                  <div style={{ marginTop: '0.75rem', background: 'var(--surface-raised, var(--bg-color))', borderLeft: '3px solid var(--primary-color)', padding: '0.6rem 0.85rem', borderRadius: '0 4px 4px 0', fontSize: '1.02rem', lineHeight: 1.6 }}>
+                                    <strong style={{ color: 'var(--primary-color)', display: 'flex', alignItems: 'center', gap: '4px', marginBottom: '0.25rem', fontSize: '0.88rem' }}>
+                                      <FileText size={13} /> Lời giải chi tiết:
                                     </strong>
                                     <MathView text={q.explanation} />
                                   </div>

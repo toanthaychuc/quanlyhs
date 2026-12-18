@@ -20,7 +20,9 @@ import {
   RotateCcw,
   UserX,
   ChevronLeft,
-  ChevronRight
+  ChevronRight,
+  Lock,
+  BarChart3
 } from 'lucide-react';
 import { useRole } from '../context/RoleContext';
 import StudentName from '../components/StudentName';
@@ -358,7 +360,7 @@ const Classes = () => {
     customSchool: '',
     grade: '10',
     academicYear: '2025 - 2026',
-    color: '#4f46e5'
+    color: '#9d5c63'
   });
 
   // Handler: Mở modal sửa lớp học
@@ -372,7 +374,7 @@ const Classes = () => {
       customSchool: isStandardSchool ? '' : (cls.schoolFullName || cls.school),
       grade: String(cls.grade || '10'),
       academicYear: cls.academicYear || '2025 - 2026',
-      color: cls.color || '#4f46e5'
+      color: cls.color || '#9d5c63'
     });
     setShowAddClassModal(true);
   };
@@ -386,7 +388,7 @@ const Classes = () => {
       customSchool: '',
       grade: '10',
       academicYear: '2025 - 2026',
-      color: '#4f46e5'
+      color: '#9d5c63'
     });
     setShowAddClassModal(true);
   };
@@ -459,7 +461,7 @@ const Classes = () => {
           schoolFullName: schoolFullName,
           grade: newClassForm.grade,
           academicYear: newClassForm.academicYear || '2025 - 2026',
-          color: newClassForm.color || c.color || '#4f46e5',
+          color: newClassForm.color || c.color || '#9d5c63',
         };
       }));
     } else {
@@ -473,7 +475,7 @@ const Classes = () => {
         academicYear: newClassForm.academicYear || '2025 - 2026',
         teacher: 'Thầy Lê Công Chức',
         subject: 'Toán học',
-        color: newClassForm.color || '#4f46e5',
+        color: newClassForm.color || '#9d5c63',
         scoreColumns: DEFAULT_SCORE_COLUMNS,
         students: []
       };
@@ -490,7 +492,7 @@ const Classes = () => {
       customSchool: '',
       grade: '10',
       academicYear: '2025 - 2026',
-      color: '#4f46e5'
+      color: '#9d5c63'
     });
   };
 
@@ -862,14 +864,14 @@ const Classes = () => {
         <div key={`empty-${selectedSchool}`} className="empty-classes-card tab-panel-smooth" style={{
           textAlign: 'center',
           padding: '3rem 2rem',
-          background: 'var(--card-bg, #1e293b)',
+          background: 'var(--surface-color)',
           borderRadius: 'var(--radius-lg, 16px)',
-          border: '1px dashed var(--border-color, #334155)',
+          border: '1px dashed var(--border-color)',
           margin: '1.5rem 0',
-          color: '#94a3b8'
+          color: 'var(--text-secondary)'
         }}>
-          <School size={48} style={{ margin: '0 auto 1rem', opacity: 0.5, color: '#6366f1' }} />
-          <h3 style={{ color: 'var(--text-color, #f8fafc)', fontSize: '1.2rem', marginBottom: '0.5rem' }}>
+          <School size={48} style={{ margin: '0 auto 1rem', opacity: 0.65, color: 'var(--primary-color)' }} />
+          <h3 style={{ color: 'var(--text-primary)', fontSize: '1.2rem', marginBottom: '0.5rem' }}>
             Chưa Có Lớp Học Nào
           </h3>
           <p style={{ maxWidth: '400px', margin: '0 auto 1.5rem', fontSize: '0.9rem' }}>
@@ -966,7 +968,7 @@ const Classes = () => {
                     <button 
                       type="button" 
                       className="class-action-btn"
-                      style={{ marginLeft: 'auto', marginRight: '0.25rem', color: '#4f46e5' }}
+                      style={{ marginLeft: 'auto', marginRight: '0.25rem', color: 'var(--primary-color)' }}
                       title={`Chỉnh sửa thông tin lớp ${cls.name}`}
                       onClick={(e) => handleOpenEditClass(cls, e)}
                     >
@@ -1062,7 +1064,7 @@ const Classes = () => {
           <div className="detail-header">
             <div className="detail-title-group">
               <h2>
-                <GraduationCap size={24} color={currentClass.school === 'NP' ? '#4f46e5' : '#10b981'} />
+                <GraduationCap size={24} color={currentClass.school === 'NP' ? 'var(--primary-color)' : '#10b981'} />
                 Danh Sách Lớp {currentClass.name}
               </h2>
               <div className="detail-meta-info">
@@ -1290,12 +1292,12 @@ const Classes = () => {
                         <td style={{ color: 'var(--text-secondary)', fontWeight: '500' }}>{idx + 1}</td>
                         <td>
                           {canSeeScore ? (
-                            <span style={{ fontFamily: 'monospace', fontWeight: '600', color: isMe ? '#2563eb' : '#4f46e5' }}>
+                            <span style={{ fontFamily: 'monospace', fontWeight: '600', color: 'var(--primary-color)' }}>
                               {student.id.startsWith(`${currentClass?.id}_`) ? student.id.replace(`${currentClass?.id}_`, '') : student.id}
                             </span>
                           ) : (
                             <span className="score-hidden" style={{ fontSize: '0.775rem' }}>
-                              🔒 Ẩn
+                              <Lock size={12} /> Ẩn
                             </span>
                           )}
                         </td>
@@ -1323,7 +1325,7 @@ const Classes = () => {
                                 );
                               }
                               return (
-                                <div className="student-avatar" style={isMe ? { background: '#2563eb', color: '#fff' } : {}}>
+                                <div className="student-avatar" style={isMe ? { background: 'var(--btn-primary-bg, var(--primary-color))', color: 'var(--btn-primary-text, #fff)' } : {}}>
                                   {student.name ? student.name.charAt(student.name.lastIndexOf(' ') + 1) || student.name.charAt(0) : 'H'}
                                 </div>
                               );
@@ -1332,9 +1334,9 @@ const Classes = () => {
                               <StudentName 
                                 studentId={student.id} 
                                 name={student.name} 
-                                style={{ fontWeight: isMe ? '700' : '600', color: isMe ? '#1e40af' : 'inherit' }} 
+                                style={{ fontWeight: isMe ? '700' : '600', color: isMe ? 'var(--primary-color)' : 'inherit' }} 
                               />
-                              {isMe && <span style={{ marginLeft: '6px', fontSize: '0.75rem', background: '#dbeafe', color: '#1e40af', padding: '1px 6px', borderRadius: '4px', verticalAlign: 'middle' }}>Chính bạn</span>}
+                              {isMe && <span style={{ marginLeft: '6px', fontSize: '0.75rem', background: 'var(--sub-heading-bg)', color: 'var(--sub-heading-color)', padding: '1px 6px', borderRadius: '4px', verticalAlign: 'middle', fontWeight: 600 }}>Chính bạn</span>}
                             </div>
                           </div>
                         </td>
@@ -1349,7 +1351,7 @@ const Classes = () => {
                              {canSeeScore ? (
                                <span className="score-badge">{student.scores?.[col.id] || '—'}</span>
                              ) : (
-                               <span className="score-hidden">🔒 Ẩn</span>
+                               <span className="score-hidden"><Lock size={12} /> Ẩn</span>
                              )}
                            </td>
                         ))}
@@ -1361,7 +1363,7 @@ const Classes = () => {
                               {student.scores?.avg || '—'}
                             </span>
                           ) : (
-                            <span className="score-hidden">🔒 Ẩn</span>
+                            <span className="score-hidden"><Lock size={12} /> Ẩn</span>
                           )}
                         </td>
 
@@ -1507,7 +1509,7 @@ const Classes = () => {
                           />
                         </div>
                       ) : (
-                        <div className="student-avatar m-student-avatar" style={isMe ? { background: '#2563eb', color: '#fff' } : {}}>
+                        <div className="student-avatar m-student-avatar" style={isMe ? { background: 'var(--btn-primary-bg, var(--primary-color))', color: 'var(--btn-primary-text, #fff)' } : {}}>
                           {student.name ? student.name.charAt(student.name.lastIndexOf(' ') + 1) || student.name.charAt(0) : 'H'}
                         </div>
                       )}
@@ -1518,12 +1520,14 @@ const Classes = () => {
                           <StudentName
                             studentId={student.id}
                             name={student.name}
-                            style={{ fontWeight: 700, fontSize: '0.92rem', color: isMe ? '#1e40af' : 'var(--text-primary)' }}
+                            style={{ fontWeight: 700, fontSize: '0.92rem', color: isMe ? 'var(--primary-color)' : 'var(--text-primary)' }}
                           />
                           {isMe && <span className="m-me-tag">Bạn</span>}
                         </div>
                         <div className="m-student-meta">
-                          <span>{canSeeScore ? displayCode : '🔒 Ẩn mã'}</span>
+                          <span style={{ display: 'inline-flex', alignItems: 'center', gap: '3px' }}>
+                            {canSeeScore ? displayCode : <><Lock size={11} /> Ẩn mã</>}
+                          </span>
                           <span>•</span>
                           <span>{student.gender || 'Nam'}</span>
                           {canSeeScore && student.scores?.avg && (
@@ -1695,8 +1699,8 @@ const Classes = () => {
                 {/* Phần Nhập Điểm Số Môn Học */}
                 <div style={{ marginTop: '1.25rem', paddingTop: '1rem', borderTop: '1px dashed #cbd5e1' }}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.75rem' }}>
-                    <label style={{ fontSize: '0.9rem', fontWeight: 700, color: '#4f46e5', margin: 0 }}>
-                      📊 Bảng Điểm Môn Toán
+                    <label style={{ fontSize: '0.9rem', fontWeight: 700, color: 'var(--primary-color)', margin: 0, display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
+                      <BarChart3 size={16} /> Bảng Điểm Môn Toán
                     </label>
                     <button 
                       type="button"
@@ -1830,7 +1834,7 @@ const Classes = () => {
                 onDragLeave={handleDragLeave}
                 onDrop={handleDrop}
               >
-                <Upload size={40} color={isDragging ? '#4338ca' : '#4f46e5'} style={{ transform: isDragging ? 'scale(1.15)' : 'scale(1)', transition: 'transform 0.2s' }} />
+                <Upload size={40} color={isDragging ? 'var(--primary-hover)' : 'var(--primary-color)'} style={{ transform: isDragging ? 'scale(1.12)' : 'scale(1)', transition: 'transform 0.2s' }} />
                 <div>
                   <strong>{isDragging ? 'Thả file Excel vào đây ngay!' : 'Kéo thả file Excel vào đây hoặc bấm để chọn file'}</strong>
                   <p style={{ fontSize: '0.75rem', color: 'var(--text-secondary)', margin: '4px 0 0 0' }}>
