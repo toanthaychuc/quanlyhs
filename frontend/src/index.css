@@ -440,12 +440,14 @@ math-field::part(menu-toggle) {
 /* Dark Mode: đảm bảo chữ trên các pill/tab/badge nền mint dịu (#3ec6a8) đồng bộ màu tối #0a192f như nút chính */
 [data-theme='dark'] .filter-pill-active-bg,
 [data-theme='dark'] .category-tab-active-bg,
+[data-theme='dark'] .class-pill-active-bg,
 [data-theme='dark'] .leaderboard-tab-active-bg {
   box-shadow: none !important;
 }
 
 [data-theme='dark'] .filter-pill.active,
 [data-theme='dark'] .category-tab.active,
+[data-theme='dark'] .class-pill-btn.active,
 [data-theme='dark'] .school-tab-btn.active .matheng-tab-badge,
 [data-theme='dark'] .class-action-btn:hover:not(:disabled),
 [data-theme='dark'] .palette-num-btn.current,

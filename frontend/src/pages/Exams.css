@@ -45,7 +45,7 @@
   display: flex;
   gap: 0.5rem;
   overflow-x: auto;
-  padding-bottom: 0.5rem;
+  padding: 4px 2px 8px;
 }
 
 .filter-pill {
@@ -70,8 +70,8 @@
 
 .filter-pill-active-bg {
   position: absolute;
-  inset: -1px;
-  border-radius: var(--radius-full);
+  inset: 0;
+  border-radius: inherit;
   background-color: var(--primary-color);
   box-shadow: 0 4px 12px rgba(79, 70, 229, 0.28);
   z-index: 0;
@@ -85,7 +85,7 @@
 
 .filter-pill.active {
   color: white;
-  border-color: transparent;
+  border-color: var(--primary-color);
 }
 
 /* ================== GRADE 10, 11, 12 CURRICULUM ACCORDION ================== */

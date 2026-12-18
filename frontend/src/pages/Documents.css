@@ -47,8 +47,7 @@
   display: flex;
   gap: 0.75rem;
   overflow-x: auto;
-  padding-top: 2px;
-  padding-bottom: 0.5rem;
+  padding: 4px 2px 8px;
 }
 
 .category-tab {
@@ -76,8 +75,8 @@
 
 .category-tab-active-bg {
   position: absolute;
-  inset: -1px;
-  border-radius: var(--radius-lg);
+  inset: 0;
+  border-radius: inherit;
   background-color: var(--primary-color);
   box-shadow: 0 4px 14px rgba(79, 70, 229, 0.28);
   z-index: 0;
@@ -92,7 +91,7 @@
 
 .category-tab.active {
   color: white;
-  border-color: transparent;
+  border-color: var(--primary-color);
 }
 
 .category-tab-wrapper {
@@ -194,8 +193,8 @@
 
 .sub-pill-active-bg {
   position: absolute;
-  inset: -1px;
-  border-radius: var(--radius-full);
+  inset: 0;
+  border-radius: inherit;
   background-color: var(--text-primary);
   box-shadow: 0 2px 8px rgba(15, 23, 42, 0.15);
   z-index: 0;
@@ -209,7 +208,7 @@
 
 .sub-pill.active {
   color: var(--surface-color);
-  border-color: transparent;
+  border-color: var(--text-primary);
 }
 
 /* Bookshelf Layout - Frontal Card View */

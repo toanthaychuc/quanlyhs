@@ -113,8 +113,8 @@
 
 .class-pill-active-bg {
   position: absolute;
-  inset: -1px;
-  border-radius: 999px;
+  inset: 0;
+  border-radius: inherit;
   background: var(--primary-color, #4f46e5);
   box-shadow: 0 4px 12px rgba(79, 70, 229, 0.25);
   z-index: 0;
