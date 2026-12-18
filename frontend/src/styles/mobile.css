@@ -170,15 +170,15 @@
     position: absolute;
     inset: 0.14rem 0.25rem;
     border-radius: 0.625rem;
-    background: rgba(79, 70, 229, 0.11);
-    border: 1px solid rgba(79, 70, 229, 0.16);
+    background: var(--accent-soft, #ccfbf1);
+    border: 1px solid rgba(20, 184, 166, 0.32);
     z-index: 0;
     pointer-events: none;
   }
 
   [data-theme='dark'] .bottom-nav-active-pill {
-    background: rgba(129, 140, 248, 0.16);
-    border-color: rgba(129, 140, 248, 0.22);
+    background: rgba(20, 184, 166, 0.16);
+    border-color: rgba(45, 212, 191, 0.28);
   }
 
   .bottom-nav-item span.bottom-nav-label {

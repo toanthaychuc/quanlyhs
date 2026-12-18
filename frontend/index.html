@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-    <meta name="theme-color" content="#0b0d14" />
+    <meta name="theme-color" content="#F7FAF9" id="meta-theme-color" />
     <meta name="description" content="Hệ thống Quản lý Học tập Toán Thầy Chức" />
     <meta name="application-name" content="Toán thầy Chức" />
     <meta name="apple-mobile-web-app-title" content="Toán thầy Chức" />
@@ -16,6 +16,8 @@
         try {
           var theme = localStorage.getItem('theme') || 'light';
           document.documentElement.setAttribute('data-theme', theme);
+          var metaTheme = document.getElementById('meta-theme-color');
+          if (metaTheme) metaTheme.setAttribute('content', theme === 'dark' ? '#0B2A24' : '#F7FAF9');
           var fontScale = localStorage.getItem('app_font_scale') || '100';
           var scaleNum = Math.min(130, Math.max(70, Number(fontScale) || 100));
           document.documentElement.style.setProperty('--app-font-scale', scaleNum + '%');
@@ -26,23 +28,81 @@
       })();
     </script>
     <style>
-      /* Khởi tạo màu nền tối tức thì tránh nháy sáng khi tải trang */
+      /* Khởi tạo màu nền theo đúng theme Light/Dark tránh nháy hình khi tải trang */
       html, body {
         margin: 0;
         padding: 0;
-        background-color: #0b0d14;
+        background-color: #F7FAF9;
+      }
+      #initial-loading-splash {
+        position: fixed;
+        inset: 0;
+        z-index: 999999;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        background-color: #F7FAF9;
+        user-select: none;
+      }
+      .init-splash-emblem {
+        width: 64px;
+        height: 64px;
+        border-radius: 12px;
+        background-color: #0F766E;
+        border: 1px solid rgba(11, 42, 36, 0.14);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 20px;
+      }
+      .init-splash-lc {
+        font-family: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+        font-size: 24px;
+        font-weight: 600;
+        color: #ffffff;
+        letter-spacing: -0.02em;
+      }
+      .init-splash-title {
+        margin: 0 0 6px 0;
+        font-family: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+        font-size: 22px;
+        font-weight: 600;
+        color: #0B2A24;
+        letter-spacing: -0.015em;
+      }
+      .init-splash-sub {
+        margin: 0;
+        font-family: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+        font-size: 14px;
+        font-weight: 400;
+        color: #435F59;
+      }
+      html[data-theme='dark'],
+      html[data-theme='dark'] body,
+      html[data-theme='dark'] #initial-loading-splash {
+        background-color: #0B2A24;
+      }
+      html[data-theme='dark'] .init-splash-emblem {
+        border-color: rgba(20, 184, 166, 0.35);
+      }
+      html[data-theme='dark'] .init-splash-title {
+        color: #F0FDFA;
+      }
+      html[data-theme='dark'] .init-splash-sub {
+        color: #A7D7CE;
       }
     </style>
   </head>
-  <body style="margin: 0; background-color: #0b0d14;">
+  <body>
     <div id="root">
       <!-- Màn hình khởi tạo 0ms trước khi React mount -->
-      <div id="initial-loading-splash" style="position: fixed; inset: 0; z-index: 999999; display: flex; flex-direction: column; align-items: center; justify-content: center; background-color: #0b0d14; user-select: none;">
-        <div style="width: 64px; height: 64px; border-radius: 12px; background-color: #2563eb; border: 1px solid rgba(255, 255, 255, 0.14); display: flex; align-items: center; justify-content: center; margin-bottom: 20px;">
-          <span style="font-family: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif; font-size: 24px; font-weight: 600; color: #ffffff; letter-spacing: -0.02em;">LC</span>
+      <div id="initial-loading-splash">
+        <div class="init-splash-emblem">
+          <span class="init-splash-lc">LC</span>
         </div>
-        <h1 style="margin: 0 0 6px 0; font-family: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif; font-size: 22px; font-weight: 600; color: #eef0f5; letter-spacing: -0.015em;">Toán thầy Chức</h1>
-        <p style="margin: 0; font-family: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif; font-size: 14px; font-weight: 400; color: #a3a9b8;">Kỷ luật mỗi ngày · Làm chủ phòng thi</p>
+        <h1 class="init-splash-title">Toán thầy Chức</h1>
+        <p class="init-splash-sub">Kỷ luật mỗi ngày · Làm chủ phòng thi</p>
       </div>
     </div>
     <script type="module" src="/src/main.jsx"></script>

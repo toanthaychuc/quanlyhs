@@ -107,7 +107,7 @@ const RANK_ACCENTS = {
   rank2: { light: '#e11d48', dark: '#fb7185', glow: 'rgba(225, 29, 72, 0.4)' },
   rank3: { light: '#059669', dark: '#34d399', glow: 'rgba(5, 150, 105, 0.4)' },
   rank4: { light: '#d97706', dark: '#fbbf24', glow: 'rgba(217, 119, 6, 0.4)' },
-  rank5: { light: '#2563eb', dark: '#60a5fa', glow: 'rgba(37, 99, 235, 0.4)' },
+  rank5: { light: '#0f766e', dark: '#2dd4bf', glow: 'rgba(20, 184, 166, 0.4)' },
   rank6: { light: '#7c3aed', dark: '#a78bfa', glow: 'rgba(124, 58, 237, 0.4)' },
   rank7: { light: '#db2777', dark: '#f472b6', glow: 'rgba(219, 39, 119, 0.4)' },
   rank8: { light: '#0d9488', dark: '#2dd4bf', glow: 'rgba(13, 148, 136, 0.4)' },
@@ -315,6 +315,10 @@ const MainLayout = () => {
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
+    const metaTheme = document.getElementById('meta-theme-color');
+    if (metaTheme) {
+      metaTheme.setAttribute('content', theme === 'dark' ? '#0B2A24' : '#F7FAF9');
+    }
     try { localStorage.setItem('theme', theme); } catch {}
   }, [theme]);
 
@@ -620,7 +624,7 @@ const MainLayout = () => {
                       width: '36px',
                       height: '36px',
                       objectFit: 'cover',
-                      backgroundColor: 'white',
+                      background: 'white',
                       ...(FRAME_OPTIONS.find(f => f.id === userFrame)?.style || {}),
                     }}
                   />
@@ -641,6 +645,7 @@ const MainLayout = () => {
                 style={{ width: '32px', height: '32px', color: 'var(--danger-color)', flexShrink: 0, padding: 0, background: 'rgba(220, 38, 38, 0.08)', borderRadius: '8px', border: '1px solid rgba(220, 38, 38, 0.16)' }}
                 onClick={logout}
                 title="Đăng xuất"
+                aria-label="Đăng xuất"
               >
                 <LogOut size={16} />
               </button>
@@ -656,6 +661,7 @@ const MainLayout = () => {
               <button
                 className="mobile-menu-btn"
                 onClick={() => setIsMobileMenuOpen(true)}
+                aria-label="Mở menu điều hướng"
               >
                 <Menu size={22} />
               </button>
@@ -780,7 +786,8 @@ const MainLayout = () => {
                       position: 'relative',
                     }}
                     onClick={() => (isStudent ? setRole('teacher') : handleOpenStudentViewPicker())}
-                    title={isStudent ? "Đang ở Chế độ Học sinh (Bấm để quay lại Chế độ Giáo viên)" : "Chế độ học sinh (Chọn lớp & học sinh để mở tab đăng nhập kiểm tra)"}
+                    title={isStudent ? "Đang ở Chế độ Học sinh (Bấm để quay lại Chế độ Giáo viên)" : "Chuyển sang Chế độ Học sinh (Chọn lớp & học sinh để mở tab đăng nhập kiểm tra)"}
+                    aria-label={isStudent ? "Quay lại Chế độ Giáo viên" : "Mở trình xem Chế độ Học sinh"}
                   >
                     <GraduationCap size={18} strokeWidth={1.6} />
                     {isStudent && (
@@ -813,6 +820,7 @@ const MainLayout = () => {
                     }}
                     onClick={() => setIsMobileReviewOpen(true)}
                     title="Xem trước giao diện điện thoại (Mobile Review)"
+                    aria-label="Xem trước giao diện điện thoại"
                   >
                     <Smartphone size={17} strokeWidth={1.6} />
                   </button>
@@ -830,6 +838,7 @@ const MainLayout = () => {
                   }}
                   onClick={() => setShowSettingsModal(true)}
                   title={isTeacher ? "Cài đặt hệ thống" : "Cài đặt cỡ chữ giao diện"}
+                  aria-label={isTeacher ? "Cài đặt hệ thống" : "Cài đặt cỡ chữ giao diện"}
                 >
                   <Settings size={17} strokeWidth={1.6} />
                 </button>
@@ -846,6 +855,7 @@ const MainLayout = () => {
                   }}
                   onClick={toggleTheme}
                   title={theme === 'light' ? 'Chuyển sang giao diện Tối' : 'Chuyển sang giao diện Sáng'}
+                  aria-label={theme === 'light' ? 'Chuyển sang giao diện Tối' : 'Chuyển sang giao diện Sáng'}
                 >
                   <ThemeToggleIcon size={17} isDark={theme === 'light'} />
                 </button>
@@ -864,6 +874,7 @@ const MainLayout = () => {
                 }}
                 onClick={logout}
                 title="Đăng xuất"
+                aria-label="Đăng xuất"
               >
                 <LogOut size={17} strokeWidth={1.6} />
               </button>

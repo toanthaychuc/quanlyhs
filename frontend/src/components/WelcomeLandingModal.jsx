@@ -106,12 +106,12 @@ const WelcomeLandingModal = ({ isOpen, onClose, classesData = [], isRevisitMode 
   const [studentCodeInput, setStudentCodeInput] = useState('');
   const [studentError, setStudentError] = useState('');
 
-  // Landing showcase state
+  // Landing showcase state — mặc định Light Mode tươi sáng
   const [landingTheme, setLandingTheme] = useState(() => {
     try {
-      return localStorage.getItem('edumanager_landing_theme') || 'dark';
+      return localStorage.getItem('edumanager_landing_theme') || 'light';
     } catch {
-      return 'dark';
+      return 'light';
     }
   });
   const [teacherProfile, setTeacherProfile] = useState(DEFAULT_TEACHER_PROFILE);

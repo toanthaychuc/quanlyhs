@@ -1,32 +1,32 @@
 /* ==========================================================================
    LANDING HOME PAGE — TOÁN THẦY CÔNG CHỨC
-   Palette: Ink Neutral Ramp + Cobalt Ink Accent
+   ColorMe Palette: #0B2A24 · #0F766E · #14B8A6 · #CCFBF1 · #F7FAF9
    ========================================================================== */
 
 .welcome-overlay {
-  --lp-bg: #0b0d14;
-  --lp-bg-elevated: #07080d;
-  --lp-surface: #11141c;
-  --lp-surface-strong: #151924;
-  --lp-surface-soft: #1a1e28;
-  --lp-border: rgba(238, 240, 245, 0.08);
-  --lp-border-strong: rgba(238, 240, 245, 0.16);
-  --lp-text: #eef0f5;
-  --lp-text-muted: #a3a9b8;
-  --lp-text-subtle: #7a8296;
-  --lp-accent: #2563eb;
-  --lp-accent-hover: #1d4ed8;
-  --lp-accent-text: #60a5fa;
-  --lp-emerald: #4cc38a;
-  --lp-emerald-soft: rgba(76, 195, 138, 0.12);
-  --lp-blue-soft: rgba(37, 99, 235, 0.14);
-  --lp-amber: #e5a93b;
-  --lp-amber-soft: rgba(229, 169, 59, 0.12);
-  --lp-nav-bg: #07080d;
+  --lp-bg: #08201b;
+  --lp-bg-elevated: #0b2a24;
+  --lp-surface: #0b2a24;
+  --lp-surface-strong: #10342d;
+  --lp-surface-soft: #164239;
+  --lp-border: rgba(204, 251, 241, 0.12);
+  --lp-border-strong: rgba(204, 251, 241, 0.24);
+  --lp-text: #f0fdfa;
+  --lp-text-muted: #a7d7ce;
+  --lp-text-subtle: #7ab3a8;
+  --lp-accent: #0f766e;
+  --lp-accent-hover: #0d9488;
+  --lp-accent-text: #2dd4bf;
+  --lp-emerald: #34d399;
+  --lp-emerald-soft: rgba(52, 211, 153, 0.14);
+  --lp-blue-soft: rgba(20, 184, 166, 0.16);
+  --lp-amber: #fbbf24;
+  --lp-amber-soft: rgba(251, 191, 36, 0.14);
+  --lp-nav-bg: #0b2a24;
   --lp-card-shadow: none;
-  --lp-btn-primary-bg: #eef0f5;
-  --lp-btn-primary-text: #0b0d14;
-  --lp-input-bg: #1a1e28;
+  --lp-btn-primary-bg: #0f766e;
+  --lp-btn-primary-text: #ffffff;
+  --lp-input-bg: #10342d;
   --lp-ease: cubic-bezier(0.22, 1, 0.36, 1);
 
   position: fixed;
@@ -61,29 +61,29 @@
 }
 
 .welcome-overlay[data-landing-theme='light'] {
-  --lp-bg: #f5f7fa;
+  --lp-bg: #f7faf9;
   --lp-bg-elevated: #ffffff;
   --lp-surface: #ffffff;
   --lp-surface-strong: #ffffff;
-  --lp-surface-soft: #eceff4;
-  --lp-border: rgba(17, 24, 39, 0.08);
-  --lp-border-strong: rgba(17, 24, 39, 0.16);
-  --lp-text: #111827;
-  --lp-text-muted: #4b5565;
-  --lp-text-subtle: #6b7487;
-  --lp-accent: #1d4ed8;
-  --lp-accent-hover: #1e40af;
-  --lp-accent-text: #1d4ed8;
-  --lp-emerald: #16a34a;
-  --lp-emerald-soft: rgba(22, 163, 74, 0.1);
-  --lp-blue-soft: rgba(29, 78, 216, 0.1);
+  --lp-surface-soft: #ebf5f2;
+  --lp-border: rgba(11, 42, 36, 0.09);
+  --lp-border-strong: rgba(15, 118, 110, 0.24);
+  --lp-text: #0b2a24;
+  --lp-text-muted: #435f59;
+  --lp-text-subtle: #5b756f;
+  --lp-accent: #0f766e;
+  --lp-accent-hover: #0b5c55;
+  --lp-accent-text: #0f766e;
+  --lp-emerald: #15803d;
+  --lp-emerald-soft: rgba(21, 128, 61, 0.1);
+  --lp-blue-soft: #ccfbf1;
   --lp-amber: #b45309;
   --lp-amber-soft: rgba(180, 83, 9, 0.1);
   --lp-nav-bg: #ffffff;
-  --lp-card-shadow: 0 1px 2px rgba(17, 24, 39, 0.05);
-  --lp-btn-primary-bg: #111827;
+  --lp-card-shadow: 0 1px 3px rgba(11, 42, 36, 0.06);
+  --lp-btn-primary-bg: #0f766e;
   --lp-btn-primary-text: #ffffff;
-  --lp-input-bg: #eceff4;
+  --lp-input-bg: #ebf5f2;
 }
 
 /* Subtle Math Notebook Hairline Grid (Static) */
@@ -202,14 +202,15 @@
 
 .lp-nav-item.active {
   color: var(--lp-text);
+  font-weight: 600;
 }
 
 .lp-nav-pill {
   position: absolute;
   inset: 0;
   border-radius: 8px;
-  background-color: var(--lp-surface-soft);
-  border: 1px solid var(--lp-border);
+  background-color: var(--lp-blue-soft);
+  border: 1px solid rgba(20, 184, 166, 0.35);
   z-index: -1;
 }
 
@@ -397,7 +398,7 @@
   width: 4px;
   height: 16px;
   border-radius: 4px;
-  background-color: var(--lp-accent);
+  background-color: #14b8a6;
 }
 
 .lp-rail-tooltip {
@@ -851,7 +852,7 @@
   height: 100%;
   border-radius: 14px;
   overflow: hidden;
-  background-color: #07080d;
+  background-color: #0b2a24;
 }
 
 .lp-phone-video {
@@ -864,7 +865,7 @@
 .lp-video-play-overlay {
   position: absolute;
   inset: 0;
-  background: rgba(7, 8, 13, 0.42);
+  background: rgba(11, 42, 36, 0.44);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -877,7 +878,7 @@
 }
 
 .lp-video-play-overlay:hover {
-  background: rgba(7, 8, 13, 0.28);
+  background: rgba(11, 42, 36, 0.28);
 }
 
 .lp-video-play-circle {
@@ -929,8 +930,8 @@
 }
 
 .lp-diagram-node.is-final {
-  background-color: var(--lp-emerald-soft);
-  border-color: var(--lp-border-strong);
+  background-color: var(--lp-blue-soft);
+  border-color: rgba(20, 184, 166, 0.42);
 }
 
 .lp-diagram-node-top {
@@ -948,7 +949,7 @@
 }
 
 .lp-diagram-node.is-final .lp-diagram-step {
-  color: var(--lp-emerald);
+  color: var(--lp-accent-text);
 }
 
 .lp-diagram-icon {
@@ -964,7 +965,7 @@
 }
 
 .lp-diagram-node.is-final .lp-diagram-icon {
-  color: var(--lp-emerald);
+  color: var(--lp-accent-text);
 }
 
 .lp-diagram-title {
@@ -1491,7 +1492,7 @@
   position: fixed;
   inset: 0;
   z-index: 10050;
-  background-color: rgba(7, 8, 13, 0.72);
+  background-color: rgba(11, 42, 36, 0.58);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1505,13 +1506,13 @@
   border-radius: 16px;
   width: 100%;
   max-width: 448px;
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+  box-shadow: 0 16px 40px rgba(8, 32, 27, 0.45);
   overflow: hidden;
   color: var(--lp-text);
 }
 
 .welcome-overlay[data-landing-theme='light'] .welcome-step-card {
-  box-shadow: 0 8px 24px rgba(17, 24, 39, 0.12);
+  box-shadow: 0 10px 28px rgba(11, 42, 36, 0.14);
 }
 
 .step-header {

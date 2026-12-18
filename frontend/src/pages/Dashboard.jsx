@@ -106,7 +106,7 @@ const Dashboard = () => {
             icon: '🏅',
             description: 'Huy hiệu thành tích',
             maxProgress: 1,
-            color: '#6366f1'
+            color: '#0f766e'
           };
           list.push({
             ...config,
@@ -1043,7 +1043,7 @@ const Dashboard = () => {
               <div className="in-progress-exam-box">
                 <div>
                   <div className="flex items-center gap-2" style={{ marginBottom: '4px' }}>
-                    <span style={{ fontSize: '11px', fontWeight: 500, backgroundColor: 'var(--secondary-color)', color: '#ffffff', padding: '2px 8px', borderRadius: '6px' }}>
+                    <span style={{ fontSize: '11px', fontWeight: 500, backgroundColor: '#0f766e', color: '#ffffff', padding: '2px 8px', borderRadius: '6px' }}>
                       Đang làm dở
                     </span>
                     <span style={{ fontSize: '14px', fontWeight: 600, color: 'var(--text-primary)' }}>
@@ -1057,7 +1057,7 @@ const Dashboard = () => {
 
                 <button 
                   className="btn btn-primary" 
-                  style={{ backgroundColor: 'var(--secondary-color)', padding: '6px 14px', fontSize: '13px' }}
+                  style={{ padding: '6px 14px', fontSize: '13px' }}
                   onClick={() => navigate('/exams', { state: { resumeExamId: inProgressExam.examId } })}
                 >
                   <Play size={14} />
@@ -1170,7 +1170,7 @@ const Dashboard = () => {
                     height: '22px',
                     borderRadius: '50%',
                     objectFit: 'cover',
-                    backgroundColor: 'white',
+                    background: 'white',
                     ...getFrameStyle(teacherAppearance?.frame),
                   }}
                 />
@@ -1411,14 +1411,14 @@ const Dashboard = () => {
                   teacherStats.needsAttention.map((student, idx) => (
                     <div key={idx} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '10px 12px', background: student.type === 'danger' ? 'rgba(220, 38, 38, 0.08)' : 'rgba(217, 119, 6, 0.08)', border: `1px solid ${student.type === 'danger' ? 'rgba(220, 38, 38, 0.2)' : 'rgba(217, 119, 6, 0.2)'}`, borderRadius: '8px' }}>
                       <div>
-                        <div style={{ fontSize: '13px', fontWeight: 600, color: student.type === 'danger' ? 'var(--danger-color)' : '#d97706' }}>
+                        <div style={{ fontSize: '13px', fontWeight: 600, color: student.type === 'danger' ? 'var(--danger-color)' : 'var(--warning-color, #b45309)' }}>
                           {student.studentName} <span style={{ fontSize: '12px', fontWeight: 400, color: 'var(--text-secondary)' }}>({student.className})</span>
                         </div>
-                        <div style={{ fontSize: '12px', color: student.type === 'danger' ? 'var(--danger-color)' : '#d97706', marginTop: '2px' }}>
+                        <div style={{ fontSize: '12px', color: student.type === 'danger' ? 'var(--danger-color)' : 'var(--warning-color, #b45309)', marginTop: '2px' }}>
                           {student.reason}
                         </div>
                       </div>
-                      <button className="btn btn-secondary" style={{ padding: '4px 10px', fontSize: '12px', backgroundColor: student.type === 'danger' ? 'var(--danger-color)' : '#d97706', color: 'white', border: 'none' }} onClick={() => navigate('/classes')}>
+                      <button className="btn btn-secondary" style={{ padding: '4px 10px', fontSize: '12px', backgroundColor: student.type === 'danger' ? '#dc2626' : '#b45309', color: 'white', border: 'none' }} onClick={() => navigate('/classes')}>
                         Xem lớp
                       </button>
                     </div>
@@ -1455,12 +1455,12 @@ const Dashboard = () => {
                       
                       <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '12px', marginBottom: '4px', fontWeight: 500, fontVariantNumeric: 'tabular-nums' }}>
                         <span style={{ color: 'var(--text-secondary)' }}>Tiến độ nộp bài</span>
-                        <span style={{ color: asg.percent >= 80 ? 'var(--secondary-color)' : asg.percent >= 50 ? '#d97706' : 'var(--danger-color)' }}>
+                        <span style={{ color: asg.percent >= 80 ? 'var(--secondary-color)' : asg.percent >= 50 ? 'var(--warning-color, #b45309)' : 'var(--danger-color)' }}>
                           {asg.submitted} / {asg.total} ({asg.percent}%)
                         </span>
                       </div>
-                      <div style={{ height: '6px', background: 'var(--border-color)', borderRadius: '4px', overflow: 'hidden' }}>
-                        <div style={{ height: '100%', width: `${asg.percent}%`, background: asg.percent >= 80 ? 'var(--secondary-color)' : asg.percent >= 50 ? '#d97706' : 'var(--danger-color)', borderRadius: '4px', transition: 'width 0.4s cubic-bezier(0.22, 1, 0.36, 1)' }}></div>
+                      <div style={{ height: '6px', backgroundColor: 'var(--border-color)', borderRadius: '4px', overflow: 'hidden' }}>
+                        <div style={{ height: '100%', width: `${asg.percent}%`, backgroundColor: asg.percent >= 80 ? 'var(--accent-mint, #14b8a6)' : asg.percent >= 50 ? 'var(--warning-color, #b45309)' : 'var(--danger-color)', borderRadius: '4px', transition: 'width 0.4s cubic-bezier(0.22, 1, 0.36, 1)' }}></div>
                       </div>
                     </div>
                   ))
@@ -1741,7 +1741,7 @@ const Dashboard = () => {
                         padding: '0.75rem', borderRadius: 'var(--radius-md)', cursor: 'pointer',
                         textAlign: 'center', fontSize: '0.85rem', fontWeight: 500,
                         border: draftFrame === frame.id ? '2px solid var(--primary-color)' : '1px solid var(--border-color)',
-                        background: draftFrame === frame.id ? 'var(--bg-color)' : 'transparent',
+                        backgroundColor: draftFrame === frame.id ? 'var(--bg-color)' : 'transparent',
                         color: 'var(--text-primary)'
                       }}
                     >

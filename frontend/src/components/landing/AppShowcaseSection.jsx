@@ -17,7 +17,7 @@ const APP_FEATURES = [
     title: 'Học liệu tương tác 2D/3D',
     sub: '14 mô hình trực quan Toán 10–12',
     icon: Box,
-    color: '#60a5fa',
+    color: 'var(--lp-accent-text)',
     bg: 'var(--lp-blue-soft)',
     badge: 'Hết "mơ hồ" hình không gian & tích phân',
     bullets: [
@@ -59,8 +59,8 @@ const APP_FEATURES = [
     title: 'Kho Tài liệu PDF & BTVN',
     sub: 'Đồng bộ đầy đủ theo từng lớp',
     icon: FolderOpen,
-    color: '#38bdf8',
-    bg: 'rgba(56, 189, 248, 0.14)',
+    color: 'var(--lp-accent-text)',
+    bg: 'var(--lp-blue-soft)',
     badge: 'Ngăn nắp — Gọn gàng — Dễ ôn tập',
     bullets: [
       'Tài liệu phân theo từng chương & chuyên đề lớp thầy',
