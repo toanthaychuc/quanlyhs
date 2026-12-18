@@ -17,7 +17,7 @@
           var theme = localStorage.getItem('theme') || 'light';
           document.documentElement.setAttribute('data-theme', theme);
           var metaTheme = document.getElementById('meta-theme-color');
-          if (metaTheme) metaTheme.setAttribute('content', theme === 'dark' ? '#2B193D' : '#FFF8F7');
+          if (metaTheme) metaTheme.setAttribute('content', theme === 'dark' ? '#0a192f' : '#FFF8F7');
           var fontScale = localStorage.getItem('app_font_scale') || '100';
           var scaleNum = Math.min(130, Math.max(70, Number(fontScale) || 100));
           document.documentElement.style.setProperty('--app-font-scale', scaleNum + '%');
@@ -81,20 +81,20 @@
       html[data-theme='dark'],
       html[data-theme='dark'] body,
       html[data-theme='dark'] #initial-loading-splash {
-        background-color: #2B193D;
+        background-color: #0a192f;
       }
       html[data-theme='dark'] .init-splash-emblem {
-        background-color: #EDAE49;
-        border-color: rgba(237, 174, 73, 0.5);
+        background-color: rgba(100, 255, 218, 0.1);
+        border-color: #64ffda;
       }
       html[data-theme='dark'] .init-splash-lc {
-        color: #2B193D;
+        color: #64ffda;
       }
       html[data-theme='dark'] .init-splash-title {
-        color: #F7E8D0;
+        color: #ccd6f6;
       }
       html[data-theme='dark'] .init-splash-sub {
-        color: #DFCBB4;
+        color: #8892b0;
       }
     </style>
   </head>

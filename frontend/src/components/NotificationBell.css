@@ -286,7 +286,7 @@
 }
 
 [data-theme='dark'] .notification-item.unread {
-  background-color: rgba(109, 46, 70, 0.42);
+  background-color: rgba(100, 255, 218, 0.08);
 }
 
 [data-theme='dark'] .notification-footer {
@@ -325,7 +325,7 @@
   }
 
   [data-theme='dark'] .notification-backdrop {
-    background: rgba(25, 13, 38, 0.72);
+    background: rgba(2, 12, 27, 0.72);
   }
 
   [data-theme='dark'] .notification-dropdown {

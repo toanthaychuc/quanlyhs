@@ -38,31 +38,31 @@
 }
 
 [data-theme='dark'] {
-  --primary-color: #edae49; /* ColorMe Dark Mode Honey Amber */
-  --primary-hover: #f5c46e;
-  --accent-mint: #d1495b; /* ColorMe Dark Mode Crimson Rose Accent */
-  --accent-soft: rgba(109, 46, 70, 0.55); /* ColorMe Burgundy Wash */
-  --btn-primary-bg: #edae49;
-  --btn-primary-hover: #f5c46e;
-  --btn-primary-text: #2b193d;
+  --primary-color: #64ffda; /* Brittany Chiang Mint Accent */
+  --primary-hover: #8effe5;
+  --accent-mint: #64ffda;
+  --accent-soft: rgba(100, 255, 218, 0.1); /* Green Tint */
+  --btn-primary-bg: #64ffda;
+  --btn-primary-hover: #8effe5;
+  --btn-primary-text: #0a192f;
   --secondary-color: #4ade80;
-  --warning-color: #edae49;
-  --bg-color: #2b193d; /* ColorMe Dark Midnight Plum */
-  --surface-color: #37214d; /* Elevated Plum Surface */
-  --surface-raised: #452a5e; /* Raised Plum Surface */
-  --text-primary: #f7e8d0; /* ColorMe Warm Cream Parchment */
-  --text-secondary: #dfcBb4;
-  --text-muted: #c7b19d;
-  --border-color: rgba(247, 232, 208, 0.12);
-  --border-strong: rgba(237, 174, 73, 0.3);
-  --danger-color: #fb7185;
-  --bg-color-alt: rgba(109, 46, 70, 0.28);
-  --sub-heading-bg: rgba(109, 46, 70, 0.52);
-  --sub-heading-color: #f7e8d0;
+  --warning-color: #fbbf24;
+  --bg-color: #0a192f; /* Brittany Chiang Navy */
+  --surface-color: #112240; /* Light Navy */
+  --surface-raised: #233554; /* Lightest Navy */
+  --text-primary: #ccd6f6; /* Lightest Slate */
+  --text-secondary: #a8b2d1; /* Light Slate */
+  --text-muted: #8892b0; /* Slate */
+  --border-color: rgba(204, 214, 246, 0.1);
+  --border-strong: rgba(100, 255, 218, 0.28);
+  --danger-color: #f87171;
+  --bg-color-alt: rgba(100, 255, 218, 0.06);
+  --sub-heading-bg: rgba(100, 255, 218, 0.1);
+  --sub-heading-color: #64ffda;
   
-  --shadow-sm: 0 1px 2px 0 rgba(18, 9, 28, 0.45);
-  --shadow-md: 0 4px 12px -2px rgba(18, 9, 28, 0.5);
-  --shadow-lg: 0 12px 28px -4px rgba(18, 9, 28, 0.6);
+  --shadow-sm: 0 2px 6px rgba(2, 12, 27, 0.45);
+  --shadow-md: 0 10px 24px -8px rgba(2, 12, 27, 0.6);
+  --shadow-lg: 0 16px 36px -10px rgba(2, 12, 27, 0.72);
 }
 
 :root {
@@ -370,13 +370,13 @@ math-field {
 
 [data-theme='dark'] math-field {
   color-scheme: dark;
-  --caret-color: #edae49;
-  --selection-color: #2b193d;
-  --selection-background-color: #edae49;
-  --contains-highlight-color: #edae49;
-  --contains-highlight-background-color: rgba(109, 46, 70, 0.45);
-  --highlight-text: rgba(237, 174, 73, 0.22);
-  --text-highlight-background-color: rgba(237, 174, 73, 0.22);
+  --caret-color: #64ffda;
+  --selection-color: #0a192f;
+  --selection-background-color: #64ffda;
+  --contains-highlight-color: #64ffda;
+  --contains-highlight-background-color: rgba(100, 255, 218, 0.14);
+  --highlight-text: rgba(100, 255, 218, 0.2);
+  --text-highlight-background-color: rgba(100, 255, 218, 0.2);
 }
 
 /* Hide MathLive internal buttons */
