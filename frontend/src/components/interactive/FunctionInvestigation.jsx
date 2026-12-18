@@ -3,8 +3,11 @@ import { ChevronLeft, ChevronRight } from 'lucide-react';
 import './FunctionInvestigation.css';
 import { findRootsNumeric, solveQuadratic, formatNum } from './mathHelpers';
 import { useSvgSize } from './useSvgSize';
+import { useDarkTheme, getInteractivePalette } from '../../hooks/useDarkTheme';
 
 const FunctionInvestigation = () => {
+  const isDark = useDarkTheme();
+  const palette = getInteractivePalette(isDark);
   const [funcType, setFuncType] = useState('cubic'); // 'cubic' | 'rational11' | 'rational21'
   
   // Cubic: y = ax^3 + bx^2 + cx + d
@@ -356,7 +359,7 @@ const FunctionInvestigation = () => {
     const H = 140;
 
     return (
-      <svg width="100%" viewBox={`0 0 ${W} ${H}`} style={{ background: 'white', border: '1px solid #e2e8f0', borderRadius: '8px', marginTop: '8px', display: 'block', maxHeight: '160px' }}>
+      <svg width="100%" viewBox={`0 0 ${W} ${H}`} style={{ background: palette.surfaceAlt, border: `1px solid ${palette.border}`, borderRadius: '8px', marginTop: '8px', display: 'block', maxHeight: '160px' }}>
         <defs>
           <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
             <path d="M 0 0 L 10 5 L 0 10 z" fill="#3b82f6" />
@@ -364,14 +367,14 @@ const FunctionInvestigation = () => {
         </defs>
         
         {/* Rows lines */}
-        <line x1={0} y1={30} x2={W} y2={30} stroke="#cbd5e1" strokeWidth="1" />
-        <line x1={0} y1={60} x2={W} y2={60} stroke="#cbd5e1" strokeWidth="1" />
-        <line x1={30} y1={0} x2={30} y2={H} stroke="#cbd5e1" strokeWidth="1" />
+        <line x1={0} y1={30} x2={W} y2={30} stroke={palette.gridMajor} strokeWidth="1" />
+        <line x1={0} y1={60} x2={W} y2={60} stroke={palette.gridMajor} strokeWidth="1" />
+        <line x1={30} y1={0} x2={30} y2={H} stroke={palette.gridMajor} strokeWidth="1" />
         
         {/* Headers */}
-        <text x={15} y={20} textAnchor="middle" fontSize="14" fill="#1e293b" fontWeight="bold">x</text>
-        <text x={15} y={48} textAnchor="middle" fontSize="14" fill="#1e293b" fontWeight="bold">y'</text>
-        <text x={15} y={105} textAnchor="middle" fontSize="14" fill="#1e293b" fontWeight="bold">y</text>
+        <text x={15} y={20} textAnchor="middle" fontSize="14" fill={palette.textPrimary} fontWeight="bold">x</text>
+        <text x={15} y={48} textAnchor="middle" fontSize="14" fill={palette.textPrimary} fontWeight="bold">y'</text>
+        <text x={15} y={105} textAnchor="middle" fontSize="14" fill={palette.textPrimary} fontWeight="bold">y</text>
         
         {/* Items */}
         {items.map((it, idx) => {
@@ -381,19 +384,19 @@ const FunctionInvestigation = () => {
            if (it.asymptote) {
              return (
                <g key={idx}>
-                 <text x={it.cx} y={20} textAnchor="middle" fontSize="13" fill="#1e293b">{it.xStr}</text>
-                 <line x1={it.cx - 2} y1={30} x2={it.cx - 2} y2={H} stroke="#94a3b8" strokeWidth="1" />
-                 <line x1={it.cx + 2} y1={30} x2={it.cx + 2} y2={H} stroke="#94a3b8" strokeWidth="1" />
-                 <text x={it.cx - 6} y={it.yLeftPos === 'top' ? 80 : 130} textAnchor="end" fontSize="13" fill="#3b82f6">{it.yLeft}</text>
-                 <text x={it.cx + 6} y={it.yRightPos === 'top' ? 80 : 130} textAnchor="start" fontSize="13" fill="#3b82f6">{it.yRight}</text>
+                 <text x={it.cx} y={20} textAnchor="middle" fontSize="13" fill={palette.textPrimary}>{it.xStr}</text>
+                 <line x1={it.cx - 2} y1={30} x2={it.cx - 2} y2={H} stroke={palette.textMuted} strokeWidth="1" />
+                 <line x1={it.cx + 2} y1={30} x2={it.cx + 2} y2={H} stroke={palette.textMuted} strokeWidth="1" />
+                 <text x={it.cx - 6} y={it.yLeftPos === 'top' ? 80 : 130} textAnchor="end" fontSize="13" fill="#60a5fa">{it.yLeft}</text>
+                 <text x={it.cx + 6} y={it.yRightPos === 'top' ? 80 : 130} textAnchor="start" fontSize="13" fill="#60a5fa">{it.yRight}</text>
                </g>
              );
            }
            return (
              <g key={idx}>
-               <text x={it.cx} y={20} textAnchor="middle" fontSize="13" fill="#1e293b">{it.xStr}</text>
-               <text x={it.cx} y={48} textAnchor="middle" fontSize="13" fill="#1e293b">{it.yPrime}</text>
-               <text x={it.cx} y={it.yPos === 'top' ? 80 : (it.yPos === 'bottom' ? 130 : 105)} textAnchor="middle" fontSize="13" fill="#3b82f6" fontWeight="bold">{it.yStr}</text>
+               <text x={it.cx} y={20} textAnchor="middle" fontSize="13" fill={palette.textPrimary}>{it.xStr}</text>
+               <text x={it.cx} y={48} textAnchor="middle" fontSize="13" fill={palette.textPrimary}>{it.yPrime}</text>
+               <text x={it.cx} y={it.yPos === 'top' ? 80 : (it.yPos === 'bottom' ? 130 : 105)} textAnchor="middle" fontSize="13" fill="#60a5fa" fontWeight="bold">{it.yStr}</text>
              </g>
            );
         })}
@@ -455,7 +458,7 @@ const FunctionInvestigation = () => {
 
     return (
       <g key={`pt-${x}-${y}-${label}`}>
-        <circle cx={px} cy={py} r={isInflection ? 5 : 7} fill={color} stroke="#fff" strokeWidth="2" />
+        <circle cx={px} cy={py} r={isInflection ? 5 : 7} fill={color} stroke={palette.pointStroke} strokeWidth="2" />
         {labelNode}
       </g>
     );
@@ -690,8 +693,8 @@ const FunctionInvestigation = () => {
               const xPos = cx + val * scale;
               return (
                 <g key={`vx-${i}`}>
-                  <line x1={xPos} y1={0} x2={xPos} y2={svgSize.height} stroke="#e2e8f0" strokeWidth="1" />
-                  {val !== 0 && <text x={xPos} y={cy + 15} fill="#94a3b8" fontSize="12" textAnchor="middle">{val}</text>}
+                  <line x1={xPos} y1={0} x2={xPos} y2={svgSize.height} stroke={palette.gridMinor} strokeWidth="1" />
+                  {val !== 0 && <text x={xPos} y={cy + 15} fill={palette.textMuted} fontSize="12" textAnchor="middle">{val}</text>}
                 </g>
               );
             })}
@@ -700,17 +703,17 @@ const FunctionInvestigation = () => {
               const yPos = cy - val * scale;
               return (
                 <g key={`hy-${i}`}>
-                  <line x1={0} y1={yPos} x2={svgSize.width} y2={yPos} stroke="#e2e8f0" strokeWidth="1" />
-                  {val !== 0 && <text x={cx - 8} y={yPos + 4} fill="#94a3b8" fontSize="12" textAnchor="end">{val}</text>}
+                  <line x1={0} y1={yPos} x2={svgSize.width} y2={yPos} stroke={palette.gridMinor} strokeWidth="1" />
+                  {val !== 0 && <text x={cx - 8} y={yPos + 4} fill={palette.textMuted} fontSize="12" textAnchor="end">{val}</text>}
                 </g>
               );
             })}
           </g>
 
           {/* Axes */}
-          <line x1={0} y1={cy} x2={svgSize.width} y2={cy} stroke="#475569" strokeWidth="2" />
-          <line x1={cx} y1={0} x2={cx} y2={svgSize.height} stroke="#475569" strokeWidth="2" />
-          <text x={cx - 15} y={cy + 15} fill="#475569" fontSize="14" fontWeight="bold">O</text>
+          <line x1={0} y1={cy} x2={svgSize.width} y2={cy} stroke={palette.axis} strokeWidth="2" />
+          <line x1={cx} y1={0} x2={cx} y2={svgSize.height} stroke={palette.axis} strokeWidth="2" />
+          <text x={cx - 15} y={cy + 15} fill={palette.axisLabel} fontSize="14" fontWeight="bold">O</text>
           
           {/* Asymptotes */}
           {analysis.asymptotes.vertical !== undefined && (

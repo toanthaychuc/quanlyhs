@@ -80,7 +80,7 @@ export const CanvasInstructionBar = ({
         <div className="instruction-content">
           <div className="instruction-lead">
             <span className="inst-text">
-              <strong style={{ color: '#b45309' }}>{objName}</strong>
+              <strong style={{ color: '#d97706' }}>{objName}</strong>
               {isReadonlyBase ? (
                 <> — Thuộc mô hình gốc (chỉ xóa được đối tượng dựng thêm).</>
               ) : (
@@ -94,7 +94,7 @@ export const CanvasInstructionBar = ({
             <button
               type="button"
               className="slot-pill clear"
-              style={{ background: '#fee2e2', color: '#b91c1c', borderColor: '#fca5a5', fontWeight: 700 }}
+              style={{ background: 'rgba(239, 68, 68, 0.14)', color: 'var(--danger-color, #dc2626)', borderColor: 'rgba(239, 68, 68, 0.35)', fontWeight: 700 }}
               onClick={onDeleteSelected}
             >
               Xóa

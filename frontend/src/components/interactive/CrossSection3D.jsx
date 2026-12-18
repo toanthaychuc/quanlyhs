@@ -4,6 +4,7 @@ import { OrbitControls, Html } from '@react-three/drei';
 import * as THREE from 'three';
 import { CanvasResizeSync } from './CanvasResizeSync';
 import './CrossSection3D.css';
+import { useDarkTheme } from '../../hooks/useDarkTheme';
 
 const SHAPES = {
   tetrahedron: {
@@ -62,6 +63,9 @@ const EdgeCylinder = ({ start, end, radius, color, planes }) => {
 };
 
 const CrossSection3D = () => {
+  const isDark = useDarkTheme();
+  const edgeColor = isDark ? '#93c5fd' : '#1e3a8a';
+  const vertexColor = isDark ? '#f1f5f9' : '#111827';
   const [activeShape, setActiveShape] = useState('rectPyramid');
   const [t1, setT1] = useState(0.5);
   const [t2, setT2] = useState(0.5);
@@ -244,14 +248,14 @@ const CrossSection3D = () => {
                 ))}
                 
                 {shape.edges.map((e, idx) => (
-                  <EdgeCylinder key={`e-top-${idx}`} start={shape.vertices[e[0]]} end={shape.vertices[e[1]]} radius={0.01} color="#1e3a8a" planes={[clipPlaneTop]} />
+                  <EdgeCylinder key={`e-top-${idx}`} start={shape.vertices[e[0]]} end={shape.vertices[e[1]]} radius={0.01} color={edgeColor} planes={[clipPlaneTop]} />
                 ))}
 
                 {shape.vertices.map((v, i) => localPlane.distanceToPoint(v) > -0.0001 && (
                   <mesh key={`v-top-${i}`} position={v}>
                     <sphereGeometry args={[0.04, 16, 16]} />
-                    <meshBasicMaterial color="#111827" />
-                    <Html distanceFactor={10} zIndexRange={[100, 0]} style={{ pointerEvents: 'none', fontWeight: 'bold', fontSize: '18px', color: '#111827', transform: 'translate3d(10px, -10px, 0)' }}>
+                    <meshBasicMaterial color={vertexColor} />
+                    <Html distanceFactor={10} zIndexRange={[100, 0]} style={{ pointerEvents: 'none', fontWeight: 'bold', fontSize: '18px', color: vertexColor, transform: 'translate3d(10px, -10px, 0)' }}>
                       {shape.vertexLabels[i]}
                     </Html>
                   </mesh>
@@ -299,14 +303,14 @@ const CrossSection3D = () => {
                 ))}
                 
                 {shape.edges.map((e, idx) => (
-                  <EdgeCylinder key={`e-bot-${idx}`} start={shape.vertices[e[0]]} end={shape.vertices[e[1]]} radius={0.01} color="#1e3a8a" planes={[clipPlaneBottom]} />
+                  <EdgeCylinder key={`e-bot-${idx}`} start={shape.vertices[e[0]]} end={shape.vertices[e[1]]} radius={0.01} color={edgeColor} planes={[clipPlaneBottom]} />
                 ))}
 
                 {shape.vertices.map((v, i) => localPlane.distanceToPoint(v) <= -0.0001 && (
                   <mesh key={`v-bot-${i}`} position={v}>
                     <sphereGeometry args={[0.04, 16, 16]} />
-                    <meshBasicMaterial color="#111827" />
-                    <Html distanceFactor={10} zIndexRange={[100, 0]} style={{ pointerEvents: 'none', fontWeight: 'bold', fontSize: '18px', color: '#111827', transform: 'translate3d(10px, -10px, 0)' }}>
+                    <meshBasicMaterial color={vertexColor} />
+                    <Html distanceFactor={10} zIndexRange={[100, 0]} style={{ pointerEvents: 'none', fontWeight: 'bold', fontSize: '18px', color: vertexColor, transform: 'translate3d(10px, -10px, 0)' }}>
                       {shape.vertexLabels[i]}
                     </Html>
                   </mesh>

@@ -13,21 +13,21 @@
 
 .trig-title {
   margin: 0 0 5px 0;
-  color: #1e293b;
+  color: var(--text-primary);
 }
 
 .trig-desc {
   margin: 0 0 15px 0;
-  color: #64748b;
+  color: var(--text-secondary);
   font-size: 14px;
 }
 
 .trig-controls {
-  background: white;
+  background: var(--surface-color);
   padding: 15px;
   border-radius: 8px;
   border: 1px solid var(--border-color);
-  box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+  box-shadow: var(--shadow-sm);
   margin-bottom: 20px;
   display: flex;
   flex-direction: column;
@@ -42,7 +42,7 @@
 
 .control-group label {
   font-weight: 500;
-  color: #334155;
+  color: var(--text-primary);
 }
 
 .slider-header {
@@ -50,7 +50,7 @@
   justify-content: space-between;
   align-items: center;
   font-weight: 500;
-  color: #334155;
+  color: var(--text-primary);
 }
 
 .stepper-controls {
@@ -59,26 +59,27 @@
 }
 
 .stepper-controls button {
-  background: #f1f5f9;
-  border: 1px solid #cbd5e1;
+  background: var(--surface-raised);
+  border: 1px solid var(--border-color);
   border-radius: 4px;
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 2px 4px;
-  color: #475569;
+  color: var(--text-secondary);
   transition: all 0.2s;
 }
 
 .stepper-controls button:hover {
-  background: #e2e8f0;
-  color: #0f172a;
+  background: var(--accent-soft);
+  color: var(--text-primary);
+  border-color: var(--primary-color);
 }
 
 .control-group input[type="range"] {
   width: 100%;
-  accent-color: #3b82f6;
+  accent-color: var(--primary-color);
   cursor: pointer;
 }
 
@@ -91,21 +92,22 @@
 }
 
 .trig-info {
-  background: white;
+  background: var(--surface-color);
   padding: 15px;
   border-radius: 8px;
   border: 1px solid var(--border-color);
-  box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+  box-shadow: var(--shadow-sm);
 }
 
 .trig-table {
   font-size: 16px;
   border: none;
+  color: var(--text-primary);
 }
 .trig-table th, .trig-table td {
   padding: 12px 8px;
   border: none;
-  border-bottom: 1px solid #f1f5f9;
+  border-bottom: 1px solid var(--border-color);
 }
 .trig-table tr:last-child th,
 .trig-table tr:last-child td {
@@ -116,7 +118,7 @@
   border-right: none;
   text-align: left;
   width: 80px;
-  color: #475569;
+  color: var(--text-secondary);
 }
 .trig-table td {
   text-align: right;
@@ -127,12 +129,17 @@
   flex: 1;
   border: 1px solid var(--border-color);
   border-radius: 8px;
-  background: white;
+  background: var(--surface-color);
   overflow: hidden;
   position: relative;
   min-width: 0;
   user-select: none;
   -webkit-user-select: none;
+}
+
+[data-theme='dark'] .trig-canvas,
+[data-theme='dark'] .trig-graph-canvas {
+  background: #0f1f3a !important;
 }
 
 .math-text-normal {
@@ -159,10 +166,10 @@
     height: 48vh !important;
     min-height: 320px !important;
     flex: none !important;
-    background: #fff;
+    background: var(--surface-color);
     border-radius: 8px;
     border: 1px solid var(--border-color);
     margin-bottom: 24px;
-    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    box-shadow: var(--shadow-sm);
   }
 }

@@ -393,7 +393,8 @@ const Assignments = () => {
           duration: Number(formData.duration) || 45,
           questionsCount: Number(formData.questionsCount) || (formData.type === 'online_latex' ? 10 : 5),
           latexCode: formData.type === 'online_latex' ? formData.latexCode : '',
-          assignedAt: new Date().toISOString().slice(0, 10),
+          createdAt: new Date().toISOString(),
+          assignedAt: new Date().toISOString(),
           isHidden: false,
           submissions: {}
         };

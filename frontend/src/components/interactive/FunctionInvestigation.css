@@ -20,6 +20,13 @@
   position: relative;
   overflow: hidden;
   cursor: grab;
+  border-radius: 10px;
+  border: 1px solid var(--border-color);
+  background: var(--surface-color);
+}
+
+[data-theme='dark'] .func-invest-main {
+  background: #0f1f3a !important;
 }
 
 .func-invest-main:active {
@@ -28,7 +35,7 @@
 
 .func-invest-title {
   margin: 0 0 5px 0;
-  color: #1e293b;
+  color: var(--text-primary);
 }
 
 .type-selector-col {
@@ -37,7 +44,8 @@
   gap: 12px;
   margin-bottom: 24px;
   padding: 16px;
-  background: #f1f5f9;
+  background: var(--surface-color);
+  border: 1px solid var(--border-color);
   border-radius: 8px;
 }
 
@@ -47,7 +55,7 @@
   gap: 10px;
   cursor: pointer;
   font-weight: 500;
-  color: #334155;
+  color: var(--text-primary);
   font-size: 15px;
 }
 
@@ -73,25 +81,25 @@
 .coef-stepper {
   display: flex;
   align-items: center;
-  background: #f8fafc;
-  border: 1px solid #e2e8f0;
+  background: var(--surface-color);
+  border: 1px solid var(--border-color);
   border-radius: 6px;
   overflow: hidden;
 }
 
 .coef-label {
   padding: 6px 10px;
-  background: #e2e8f0;
+  background: var(--surface-raised);
   font-weight: bold;
-  color: #475569;
+  color: var(--text-secondary);
 }
 
 .coef-stepper button {
-  background: white;
+  background: var(--surface-color);
   border: none;
   padding: 6px;
   cursor: pointer;
-  color: #64748b;
+  color: var(--text-secondary);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -99,8 +107,8 @@
 }
 
 .coef-stepper button:hover {
-  background: #f1f5f9;
-  color: #1e293b;
+  background: var(--surface-raised);
+  color: var(--text-primary);
 }
 
 .coef-stepper input {
@@ -110,9 +118,9 @@
   text-align: center;
   font-size: 14px;
   font-weight: 600;
-  color: #0f172a;
+  color: var(--text-primary);
   outline: none;
-  background: white;
+  background: var(--surface-color);
   padding: 6px 0;
   -moz-appearance: textfield;
 }
@@ -124,8 +132,8 @@
 }
 
 .func-analysis {
-  background: #f8fafc;
-  border: 1px solid #e2e8f0;
+  background: var(--surface-color);
+  border: 1px solid var(--border-color);
   border-radius: 8px;
   padding: 16px;
   display: flex;
@@ -135,31 +143,32 @@
 
 .func-analysis h4 {
   margin: 0 0 8px 0;
-  color: #334155;
+  color: var(--text-primary);
   font-size: 16px;
-  border-bottom: 2px solid #e2e8f0;
+  border-bottom: 2px solid var(--border-color);
   padding-bottom: 8px;
 }
 
 .analysis-item {
   font-size: 14px;
-  color: #1e293b;
+  color: var(--text-primary);
   line-height: 1.5;
   padding: 4px 8px;
-  background: white;
+  background: var(--surface-raised);
   border-radius: 4px;
-  border: 1px solid #e2e8f0;
+  border: 1px solid var(--border-color);
 }
 
 .analysis-item strong {
-  color: #3b82f6;
+  color: var(--primary-color);
   margin-right: 4px;
 }
 
 .bbt-simple {
   margin-top: 8px;
   font-family: monospace;
-  background: #f1f5f9;
+  background: var(--surface-raised);
+  color: var(--text-primary);
   padding: 8px;
   border-radius: 4px;
   font-size: 13px;
@@ -171,8 +180,8 @@
 .func-options-card {
   display: flex;
   align-items: center;
-  background: #f8fafc;
-  border: 1px solid #e2e8f0;
+  background: var(--surface-color);
+  border: 1px solid var(--border-color);
   border-radius: 8px;
   padding: 10px 14px;
   margin-bottom: 20px;
@@ -180,8 +189,8 @@
 }
 
 .func-options-card:hover {
-  background: #f1f5f9;
-  border-color: #cbd5e1;
+  background: var(--surface-raised);
+  border-color: var(--border-strong);
 }
 
 .func-checkbox-label {
@@ -192,7 +201,7 @@
   user-select: none;
   font-size: 14px;
   font-weight: 600;
-  color: #1e293b;
+  color: var(--text-primary);
   width: 100%;
 }
 
@@ -220,6 +229,12 @@
   border-radius: 12px;
 }
 
+[data-theme='dark'] .derivative-badge {
+  color: #fdba74;
+  background: rgba(234, 88, 12, 0.16);
+  border-color: rgba(251, 146, 60, 0.45);
+}
+
 .graph-derivative-legend {
   position: absolute;
   bottom: 16px;
@@ -239,6 +254,12 @@
   pointer-events: none;
   z-index: 10;
   animation: fadeIn 0.2s ease;
+}
+
+[data-theme='dark'] .graph-derivative-legend {
+  background: rgba(17, 34, 64, 0.94);
+  border-color: rgba(251, 146, 60, 0.45);
+  color: #fdba74;
 }
 
 @keyframes fadeIn {
@@ -266,10 +287,10 @@
     height: 48vh !important;
     min-height: 320px !important;
     flex: none !important;
-    background: #fff;
+    background: var(--surface-color);
     border-radius: 8px;
     border: 1px solid var(--border-color);
     margin-bottom: 24px;
-    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    box-shadow: var(--shadow-sm);
   }
 }

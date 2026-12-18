@@ -30,8 +30,11 @@
   background: transparent;
 }
 .space-angles-sidebar::-webkit-scrollbar-thumb {
-  background: var(--border-color, #cbd5e1);
-  border-radius: 4px;
+  background: var(--border-strong, rgba(157, 92, 99, 0.24));
+  border-radius: 999px;
+}
+.space-angles-sidebar::-webkit-scrollbar-thumb:hover {
+  background: var(--primary-color, #9d5c63);
 }
 
 /* Topic Selector Tabs */
@@ -233,7 +236,7 @@
 }
 
 .step-btn:hover:not(.primary) {
-  background: #f1f5f9;
+  background: var(--surface-raised, #f1f5f9);
 }
 
 /* Interactive Sliders */

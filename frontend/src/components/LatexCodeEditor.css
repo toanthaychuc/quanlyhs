@@ -126,12 +126,13 @@
   background: transparent;
   color: var(--lce-text);
   user-select: none;
+  scrollbar-color: transparent transparent;
 }
 
 /* Reserve exact scrollbar gutter width as textarea, keep track invisible */
 .lce-backdrop::-webkit-scrollbar,
 .lce-textarea::-webkit-scrollbar {
-  width: 8px;
+  width: 6px;
 }
 
 .lce-backdrop::-webkit-scrollbar-track,
@@ -144,12 +145,12 @@
 }
 
 .lce-textarea::-webkit-scrollbar-thumb {
-  background: rgba(148, 163, 184, 0.45);
-  border-radius: 4px;
+  background: var(--border-strong, rgba(157, 92, 99, 0.24));
+  border-radius: 999px;
 }
 
-[data-theme='dark'] .lce-textarea::-webkit-scrollbar-thumb {
-  background: rgba(148, 163, 184, 0.3);
+.lce-textarea::-webkit-scrollbar-thumb:hover {
+  background: var(--primary-color, #9d5c63);
 }
 
 .lce-textarea {

@@ -1,8 +1,8 @@
-import React, { useState, useEffect, useRef, startTransition } from 'react';
+import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { HeaderMascotTrack } from '../components/HeaderMascotTrack';
 import { createPortal } from 'react-dom';
 import { useOutlet, NavLink, useLocation, useNavigate } from 'react-router-dom';
-import { motion, AnimatePresence, LayoutGroup } from 'framer-motion';
+import { motion, AnimatePresence } from 'framer-motion';
 import confetti from 'canvas-confetti';
 import {
   LayoutDashboard,
@@ -69,38 +69,27 @@ export const getGuestAllowedPaths = () => {
   return DEFAULT_GUEST_ALLOWED_PATHS;
 };
 
-const NavItemRenderer = ({ item, onClick, isLocked }) => {
+const NavItemRenderer = React.memo(({ item, isActive, onClick, isLocked }) => {
   const IconComp = item.icon;
   return (
     <NavLink
       to={item.path}
-      className={({ isActive }) => `nav-item ${isActive && !isLocked ? 'active' : ''} ${isLocked ? 'guest-locked' : ''}`}
+      className={() => `nav-item ${isActive ? 'active' : ''} ${isLocked ? 'guest-locked' : ''}`}
       onClick={(e) => onClick(e, item.path, isLocked)}
       title={isLocked ? `${item.label} (Đã bị ẩn mờ/khóa ở chế độ Khách)` : item.label}
     >
-      {({ isActive }) => (
-        <>
-          {isActive && !isLocked && (
-            <motion.div
-              layoutId="sidebar-active-bg"
-              className="nav-active-pill"
-              transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-            />
-          )}
-          <span className="nav-item-icon-wrap">
-            <IconComp size={18} strokeWidth={1.6} />
-          </span>
-          <span className="nav-item-label">{item.label}</span>
-          {isLocked && (
-            <span className="guest-lock-indicator" title="Mục này đã bị khóa ở chế độ khách">
-              <Lock size={12} />
-            </span>
-          )}
-        </>
+      <span className="nav-item-icon-wrap">
+        <IconComp size={18} strokeWidth={1.6} />
+      </span>
+      <span className="nav-item-label">{item.label}</span>
+      {isLocked && (
+        <span className="guest-lock-indicator" title="Mục này đã bị khóa ở chế độ khách">
+          <Lock size={12} />
+        </span>
       )}
     </NavLink>
   );
-};
+});
 
 const RANK_ACCENTS = {
   rank1: { light: '#475569', dark: '#94a3b8', glow: 'rgba(100, 116, 139, 0.4)' },
@@ -137,7 +126,15 @@ const BOTTOM_TAB_ORDER = {
   '/formulas': 4,
 };
 
-const RouteSlideItem = ({ direction, navSource, skipInitial, children }) => {
+const MOBILE_BOTTOM_ITEMS = [
+  { path: '/', label: 'Trang chủ', icon: LayoutDashboard },
+  { path: '/classes', label: 'Lớp học', icon: Users },
+  { path: '/assignments', label: 'Bài tập', icon: BookOpen },
+  { path: '/exams', label: 'Thi thử', icon: GraduationCap },
+  { path: '/formulas', label: 'Công thức', icon: SquareSigma },
+];
+
+const RouteSlideItem = React.memo(({ direction, navSource, skipInitial, children }) => {
   const animClass = skipInitial
     ? ''
     : navSource === 'drawer'
@@ -156,52 +153,36 @@ const RouteSlideItem = ({ direction, navSource, skipInitial, children }) => {
       {children}
     </div>
   );
-};
+});
 
 const MainLayout = () => {
   const location = useLocation();
   const navigate = useNavigate();
   const currentOutlet = useOutlet();
   const pageContainerRef = useRef(null);
-  const [prevPath, setPrevPath] = useState(location.pathname);
+  const navRafRef = useRef(null);
+  const navTimerRef = useRef(null);
   const [tabDirection, setTabDirection] = useState(0);
   const [navSource, setNavSource] = useState('auto');
   const [hasNavigated, setHasNavigated] = useState(false);
-  const [optimisticPath, setOptimisticPath] = useState(null);
-
-  if (location.pathname !== prevPath) {
-    const prevIdx = BOTTOM_TAB_ORDER[prevPath];
-    const nextIdx = BOTTOM_TAB_ORDER[location.pathname];
-    setPrevPath(location.pathname);
-    setHasNavigated(true);
-    setOptimisticPath(null);
-    if (prevIdx !== undefined && nextIdx !== undefined && prevIdx !== nextIdx) {
-      setTabDirection(nextIdx > prevIdx ? 1 : -1);
-    } else {
-      setTabDirection(0);
-    }
-  }
+  const [pendingNav, setPendingNav] = useState(null);
 
   useEffect(() => {
-    pageContainerRef.current?.scrollTo({ top: 0 });
+    if (pageContainerRef.current && pageContainerRef.current.scrollTop > 0) {
+      pageContainerRef.current.scrollTop = 0;
+    }
+    const clearTimer = setTimeout(() => {
+      setPendingNav(null);
+    }, 280);
+    return () => clearTimeout(clearTimer);
   }, [location.pathname]);
 
-  const effectiveBottomPath = optimisticPath || location.pathname;
-
-  const handleBottomNavPress = (e, path, isLocked) => {
-    e.preventDefault();
-    setIsMobileMenuOpen(false);
-    if (isActualGuest && isLocked) {
-      alert('Mục này đã được giáo viên tạm khóa đối với chế độ Khách.\nHãy vào mục "Hỏi đáp" để liên hệ Thầy nhé.');
-      return;
-    }
-    if (path === location.pathname) return;
-    setNavSource('bottom');
-    setOptimisticPath(path);
-    startTransition(() => {
-      navigate(path);
-    });
-  };
+  useEffect(() => {
+    return () => {
+      if (navRafRef.current) cancelAnimationFrame(navRafRef.current);
+      if (navTimerRef.current) clearTimeout(navTimerRef.current);
+    };
+  }, []);
   const {
     role,
     setRole,
@@ -216,6 +197,11 @@ const MainLayout = () => {
     currentStudentId,
     isStudentPreviewTab
   } = useRole();
+
+  const handleLogout = () => {
+    navigate('/', { replace: true });
+    logout();
+  };
 
   // Quản lý quyền truy cập cho chế độ Khách (đọc cấu hình giáo viên hoặc mặc định)
   const [guestAllowedPaths, setGuestAllowedPaths] = useState(getGuestAllowedPaths);
@@ -253,24 +239,10 @@ const MainLayout = () => {
   // Khách = Bất kỳ ai không phải giáo viên và không phải học sinh chính thức đã đăng nhập
   const isActualGuest = !isTeacher && !isEnrolledStudent;
 
-  // Xử lý chặn các mục menu đối với chế độ "Học mà không cần đăng nhập" (Guest Mode)
-  const handleNavClick = (e, path, isLocked) => {
-    e.preventDefault();
-    const wasDrawerOpen = isMobileMenuOpen;
-    setIsMobileMenuOpen(false);
-    if (isActualGuest && isLocked) {
-      alert('Mục này đã được giáo viên tạm khóa đối với chế độ Khách.\nHãy vào mục "Hỏi đáp" để liên hệ Thầy nhé.');
-      return;
-    }
-    if (path === location.pathname) return;
-    setNavSource(wasDrawerOpen ? 'drawer' : 'sidebar');
-    startTransition(() => {
-      navigate(path);
-    });
-  };
-
-  // Bảo vệ routing: Nếu học sinh ở chế độ khách vào đường dẫn bị khóa (qua URL), tự động chuyển về mục hợp lệ
+  // Bảo vệ routing: Chỉ kiểm tra đường dẫn khách sau khi đã vào ứng dụng (không redirect khi đang ở trang chủ Landing)
   useEffect(() => {
+    const isRoomUrl = typeof window !== 'undefined' && window.location.href.includes('room=');
+    if (!hasEnteredApp && !isRoomUrl) return;
     if (isActualGuest) {
       const currentPath = location.pathname;
       const allowed = Array.isArray(guestAllowedPaths) ? guestAllowedPaths : DEFAULT_GUEST_ALLOWED_PATHS;
@@ -279,11 +251,12 @@ const MainLayout = () => {
         navigate(fallback, { replace: true });
       }
     }
-  }, [isActualGuest, location.pathname, guestAllowedPaths, navigate]);
+  }, [hasEnteredApp, isActualGuest, location.pathname, guestAllowedPaths, navigate]);
 
   // State modal đăng nhập email
   const [showLoginModal, setShowLoginModal] = useState(false);
   const [showSettingsModal, setShowSettingsModal] = useState(false);
+  const [landingInitialSlide, setLandingInitialSlide] = useState(0);
   const [studentXP, setStudentXP] = useState(0);
 
   useEffect(() => {
@@ -306,11 +279,67 @@ const MainLayout = () => {
 
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
+  const effectiveNavPath = (pendingNav && location.key === pendingNav.fromKey)
+    ? pendingNav.target
+    : location.pathname;
+
+  const scheduleRouteNavigate = useCallback((path) => {
+    const prevIdx = BOTTOM_TAB_ORDER[location.pathname];
+    const nextIdx = BOTTOM_TAB_ORDER[path];
+    if (prevIdx !== undefined && nextIdx !== undefined && prevIdx !== nextIdx) {
+      setTabDirection(nextIdx > prevIdx ? 1 : -1);
+    } else {
+      setTabDirection(0);
+    }
+    setHasNavigated(true);
+    setPendingNav({ target: path, fromKey: location.key });
+
+    if (navRafRef.current) cancelAnimationFrame(navRafRef.current);
+    if (navTimerRef.current) clearTimeout(navTimerRef.current);
+    navRafRef.current = requestAnimationFrame(() => {
+      navRafRef.current = null;
+      navTimerRef.current = setTimeout(() => {
+        navTimerRef.current = null;
+        navigate(path);
+      }, 0);
+    });
+  }, [location.key, location.pathname, navigate]);
+
+  const handleBottomNavPress = useCallback((e, path, isLocked) => {
+    e.preventDefault();
+    setIsMobileMenuOpen(false);
+    if (isActualGuest && isLocked) {
+      alert('Mục này đã được giáo viên tạm khóa đối với chế độ Khách.\nHãy vào mục "Hỏi đáp" để liên hệ Thầy nhé.');
+      return;
+    }
+    if (path === location.pathname && !(pendingNav && location.key === pendingNav.fromKey)) return;
+    setNavSource('bottom');
+    scheduleRouteNavigate(path);
+  }, [isActualGuest, location.key, location.pathname, pendingNav, scheduleRouteNavigate]);
+
+  // Xử lý chặn các mục menu đối với chế độ "Học mà không cần đăng nhập" (Guest Mode)
+  const handleNavClick = useCallback((e, path, isLocked) => {
+    e.preventDefault();
+    const wasDrawerOpen = isMobileMenuOpen;
+    setIsMobileMenuOpen(false);
+    if (isActualGuest && isLocked) {
+      alert('Mục này đã được giáo viên tạm khóa đối với chế độ Khách.\nHãy vào mục "Hỏi đáp" để liên hệ Thầy nhé.');
+      return;
+    }
+    if (path === location.pathname && !(pendingNav && location.key === pendingNav.fromKey)) return;
+    setNavSource(wasDrawerOpen ? 'drawer' : 'sidebar');
+    scheduleRouteNavigate(path);
+  }, [isActualGuest, isMobileMenuOpen, location.key, location.pathname, pendingNav, scheduleRouteNavigate]);
+
   const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(false);
 
-  // Theme State
+  // Theme State (mặc định Light Mode cho người mới)
   const [theme, setTheme] = useState(() => {
-    return localStorage.getItem('theme') || 'light';
+    try {
+      return localStorage.getItem('theme') === 'dark' ? 'dark' : 'light';
+    } catch {
+      return 'light';
+    }
   });
 
   useEffect(() => {
@@ -533,6 +562,18 @@ const MainLayout = () => {
   };
   const rankColor = theme === 'dark' ? currentRankAccent.dark : currentRankAccent.light;
 
+  const allowedGuestPaths = Array.isArray(guestAllowedPaths) ? guestAllowedPaths : DEFAULT_GUEST_ALLOWED_PATHS;
+  const effectiveSidebarPath = effectiveNavPath;
+  const activeNavIndex = navItems.findIndex((item) => {
+    const isLocked = isActualGuest && !allowedGuestPaths.includes(item.path);
+    return !isLocked && item.path === effectiveSidebarPath;
+  });
+  const bottomRouteIndex = MOBILE_BOTTOM_ITEMS.findIndex((item) => {
+    const isLocked = isActualGuest && !allowedGuestPaths.includes(item.path);
+    return !isLocked && item.path === effectiveNavPath;
+  });
+  const activeBottomIndex = isMobileMenuOpen ? MOBILE_BOTTOM_ITEMS.length : bottomRouteIndex;
+
   return (
     <div className="layout-container">
       <motion.div
@@ -590,20 +631,27 @@ const MainLayout = () => {
           </div>
 
           <nav className="sidebar-nav">
-            <LayoutGroup id="sidebar-nav-group">
-              {navItems.map((item) => {
-                const allowed = Array.isArray(guestAllowedPaths) ? guestAllowedPaths : DEFAULT_GUEST_ALLOWED_PATHS;
-                const isLocked = isActualGuest && !allowed.includes(item.path);
-                return (
-                  <NavItemRenderer
-                    key={item.path}
-                    item={item}
-                    isLocked={isLocked}
-                    onClick={handleNavClick}
-                  />
-                );
-              })}
-            </LayoutGroup>
+            <div
+              className="sidebar-active-pill"
+              aria-hidden="true"
+              style={{
+                opacity: activeNavIndex >= 0 ? 1 : 0,
+                transform: `translate3d(0, ${Math.max(0, activeNavIndex) * 40}px, 0)`,
+              }}
+            />
+            {navItems.map((item) => {
+              const isLocked = isActualGuest && !allowedGuestPaths.includes(item.path);
+              const isItemActive = !isLocked && effectiveSidebarPath === item.path;
+              return (
+                <NavItemRenderer
+                  key={item.path}
+                  item={item}
+                  isActive={isItemActive}
+                  isLocked={isLocked}
+                  onClick={handleNavClick}
+                />
+              );
+            })}
           </nav>
 
           <div className="sidebar-footer">
@@ -643,7 +691,7 @@ const MainLayout = () => {
               <button
                 className="btn-icon sidebar-logout-btn"
                 style={{ width: '32px', height: '32px', color: 'var(--danger-color)', flexShrink: 0, padding: 0, background: 'rgba(220, 38, 38, 0.08)', borderRadius: '8px', border: '1px solid rgba(220, 38, 38, 0.16)' }}
-                onClick={logout}
+                onClick={handleLogout}
                 title="Đăng xuất"
                 aria-label="Đăng xuất"
               >
@@ -872,7 +920,7 @@ const MainLayout = () => {
                   border: '1px solid rgba(220, 38, 38, 0.2)',
                   color: 'var(--danger-color)',
                 }}
-                onClick={logout}
+                onClick={handleLogout}
                 title="Đăng xuất"
                 aria-label="Đăng xuất"
               >
@@ -896,67 +944,46 @@ const MainLayout = () => {
         </main>
 
         {/* Mobile Bottom Navigation (Cố định 6 mục: Trang chủ, Lớp học, Bài tập, Thi thử, Công thức, Menu) */}
-        <LayoutGroup id="mobile-bottom-nav-group">
-          <nav className="mobile-bottom-nav" aria-label="Điều hướng di động">
-            {[
-              { path: '/', label: 'Trang chủ', icon: LayoutDashboard },
-              { path: '/classes', label: 'Lớp học', icon: Users },
-              { path: '/assignments', label: 'Bài tập', icon: BookOpen },
-              { path: '/exams', label: 'Thi thử', icon: GraduationCap },
-              { path: '/formulas', label: 'Công thức', icon: SquareSigma },
-            ].map((item) => {
-              const allowed = Array.isArray(guestAllowedPaths) ? guestAllowedPaths : DEFAULT_GUEST_ALLOWED_PATHS;
-              const isLocked = isActualGuest && !allowed.includes(item.path);
-              const IconComp = item.icon;
-              const activeNow = effectiveBottomPath === item.path && !isLocked && !isMobileMenuOpen;
-              return (
-                <a
-                  key={item.path}
-                  href={`#${item.path}`}
-                  className={`bottom-nav-item ${activeNow ? 'active' : ''} ${isLocked ? 'guest-locked' : ''}`}
-                  onClick={(e) => handleBottomNavPress(e, item.path, isLocked)}
-                >
-                  {activeNow && (
-                    <motion.div
-                      layoutId="mobile-bottom-active-pill"
-                      className="bottom-nav-active-pill"
-                      transition={{ type: 'spring', stiffness: 460, damping: 32, mass: 0.78 }}
-                    />
-                  )}
-                  <motion.span
-                    className="bottom-nav-icon-wrap"
-                    animate={{ scale: activeNow ? 1.06 : 1 }}
-                    transition={{ type: 'spring', stiffness: 450, damping: 28 }}
-                  >
-                    <IconComp size={19} />
-                  </motion.span>
-                  <span className="bottom-nav-label">{item.label}</span>
-                </a>
-              );
-            })}
-            <button
-              type="button"
-              className={`bottom-nav-item ${isMobileMenuOpen ? 'active' : ''}`}
-              onClick={() => setIsMobileMenuOpen(true)}
-            >
-              {isMobileMenuOpen && (
-                <motion.div
-                  layoutId="mobile-bottom-active-pill"
-                  className="bottom-nav-active-pill"
-                  transition={{ type: 'spring', stiffness: 460, damping: 32, mass: 0.78 }}
-                />
-              )}
-              <motion.span
-                className="bottom-nav-icon-wrap"
-                animate={{ scale: isMobileMenuOpen ? 1.06 : 1 }}
-                transition={{ type: 'spring', stiffness: 450, damping: 28 }}
+        <nav className="mobile-bottom-nav" aria-label="Điều hướng di động">
+          <div
+            className="bottom-nav-pill-track"
+            aria-hidden="true"
+            style={{
+              opacity: activeBottomIndex >= 0 ? 1 : 0,
+              transform: `translate3d(${Math.max(0, activeBottomIndex) * 100}%, 0, 0)`,
+            }}
+          >
+            <div className="bottom-nav-active-pill" />
+          </div>
+          {MOBILE_BOTTOM_ITEMS.map((item) => {
+            const isLocked = isActualGuest && !allowedGuestPaths.includes(item.path);
+            const IconComp = item.icon;
+            const activeNow = effectiveNavPath === item.path && !isLocked && !isMobileMenuOpen;
+            return (
+              <a
+                key={item.path}
+                href={`#${item.path}`}
+                className={`bottom-nav-item ${activeNow ? 'active' : ''} ${isLocked ? 'guest-locked' : ''}`}
+                onClick={(e) => handleBottomNavPress(e, item.path, isLocked)}
               >
-                <Menu size={19} />
-              </motion.span>
-              <span className="bottom-nav-label">Menu</span>
-            </button>
-          </nav>
-        </LayoutGroup>
+                <span className="bottom-nav-icon-wrap">
+                  <IconComp size={19} />
+                </span>
+                <span className="bottom-nav-label">{item.label}</span>
+              </a>
+            );
+          })}
+          <button
+            type="button"
+            className={`bottom-nav-item ${isMobileMenuOpen ? 'active' : ''}`}
+            onClick={() => setIsMobileMenuOpen(true)}
+          >
+            <span className="bottom-nav-icon-wrap">
+              <Menu size={19} />
+            </span>
+            <span className="bottom-nav-label">Menu</span>
+          </button>
+        </nav>
       </motion.div>
 
       {/* Modal Đăng nhập Email */}
@@ -1025,8 +1052,13 @@ const MainLayout = () => {
       {/* Slide Chào mừng Đầu tiên & Trang chủ Morph Deck */}
       <WelcomeLandingModal
         isOpen={!hasEnteredApp && !(typeof window !== 'undefined' && window.location.href.includes('room='))}
-        onClose={() => setHasEnteredApp(true)}
+        onClose={() => {
+          setLandingInitialSlide(0);
+          setHasEnteredApp(true);
+        }}
         classesData={classesData}
+        initialSlide={landingInitialSlide}
+        isRevisitMode={isTeacher || isEnrolledStudent}
       />
 
       {/* Popup chúc mừng thăng hạng */}
@@ -1077,6 +1109,11 @@ const MainLayout = () => {
       <SettingsModal
         isOpen={showSettingsModal}
         onClose={() => setShowSettingsModal(false)}
+        onOpenLandingSchedule={() => {
+          setShowSettingsModal(false);
+          setLandingInitialSlide(5);
+          setHasEnteredApp(false);
+        }}
       />
 
       {/* Modal Xem trước Di động (Chỉ Giáo viên) */}

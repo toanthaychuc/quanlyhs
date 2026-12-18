@@ -889,10 +889,14 @@
     display: flex !important;
     flex-direction: column !important;
     position: relative;
-    background: #fff;
+    background: var(--surface-color);
     border-radius: 8px;
     border: 1px solid var(--border-color);
     overflow: hidden;
+  }
+
+  [data-theme='dark'] .interactive-material-stage .derivative-container > .derivative-main {
+    background: #0f1f3a !important;
   }
 
   .interactive-material-stage .geogebra-canvas-floating-bar {

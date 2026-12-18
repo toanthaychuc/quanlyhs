@@ -2,6 +2,7 @@ import React, { useState, useRef, useEffect } from 'react';
 import 'mathlive';
 import './RiemannSum.css';
 import { useSvgSize } from './useSvgSize';
+import { useDarkTheme, getInteractivePalette } from '../../hooks/useDarkTheme';
 
 const formatNum = (num, decimals = 3) => {
   return num.toFixed(decimals).replace('.', ',');
@@ -240,6 +241,8 @@ const PRESETS = [
 ];
 
 const RiemannSum = () => {
+  const isDark = useDarkTheme();
+  const palette = getInteractivePalette(isDark);
   const [selectedPresetId, setSelectedPresetId] = useState('p12_sgk_sqrt');
   const [customExpr, setCustomExpr] = useState('sqrt(x)'); // For evaluating
   const [customLatex, setCustomLatex] = useState('\\sqrt{x}'); // For MathLive
@@ -459,27 +462,27 @@ const RiemannSum = () => {
     for (let x = minX; x <= maxX; x++) {
       const px = cx + x * scale;
       lines.push(
-        <line key={`vx-${x}`} x1={px} y1={0} x2={px} y2={svgSize.height} stroke="#e2e8f0" strokeWidth={x === 0 ? 0 : 1} />
+        <line key={`vx-${x}`} x1={px} y1={0} x2={px} y2={svgSize.height} stroke={palette.gridMinor} strokeWidth={x === 0 ? 0 : 1} />
       );
       if (x !== 0) {
-        lines.push(<text key={`tx-${x}`} x={px} y={cy + 15} fill="#94a3b8" fontSize="12" textAnchor="middle">{x}</text>);
+        lines.push(<text key={`tx-${x}`} x={px} y={cy + 15} fill={palette.textMuted} fontSize="12" textAnchor="middle">{x}</text>);
       }
     }
     for (let y = minY; y <= maxY; y++) {
       const py = cy - y * scale;
       lines.push(
-        <line key={`vy-${y}`} x1={0} y1={py} x2={svgSize.width} y2={py} stroke="#e2e8f0" strokeWidth={y === 0 ? 0 : 1} />
+        <line key={`vy-${y}`} x1={0} y1={py} x2={svgSize.width} y2={py} stroke={palette.gridMinor} strokeWidth={y === 0 ? 0 : 1} />
       );
       if (y !== 0) {
-        lines.push(<text key={`ty-${y}`} x={cx - 10} y={py + 4} fill="#94a3b8" fontSize="12" textAnchor="end">{y}</text>);
+        lines.push(<text key={`ty-${y}`} x={cx - 10} y={py + 4} fill={palette.textMuted} fontSize="12" textAnchor="end">{y}</text>);
       }
     }
     
     // Axes
-    lines.push(<line key="axis-x" x1={0} y1={cy} x2={svgSize.width} y2={cy} stroke="#475569" strokeWidth="2" />);
-    lines.push(<line key="axis-y" x1={cx} y1={0} x2={cx} y2={svgSize.height} stroke="#475569" strokeWidth="2" />);
+    lines.push(<line key="axis-x" x1={0} y1={cy} x2={svgSize.width} y2={cy} stroke={palette.axis} strokeWidth="2" />);
+    lines.push(<line key="axis-y" x1={cx} y1={0} x2={cx} y2={svgSize.height} stroke={palette.axis} strokeWidth="2" />);
     
-    lines.push(<text key="label-o" x={cx - 15} y={cy + 15} fill="#475569" fontWeight="bold">O</text>);
+    lines.push(<text key="label-o" x={cx - 15} y={cy + 15} fill={palette.axisLabel} fontWeight="bold">O</text>);
     
     return lines;
   };
@@ -827,10 +830,10 @@ const RiemannSum = () => {
 
             {/* Function Curve */}
             {currentFunc.isImplicit ? (
-              <path d={getImplicitPath()} fill="none" stroke="#0f172a" strokeWidth="2.5" />
+              <path d={getImplicitPath()} fill="none" stroke={isDark ? '#f1f5f9' : '#0f172a'} strokeWidth="2.5" />
             ) : (
               <>
-                <path d={getFunctionPath(currentFunc.f)} fill="none" stroke="#0f172a" strokeWidth="2.5" />
+                <path d={getFunctionPath(currentFunc.f)} fill="none" stroke={isDark ? '#f1f5f9' : '#0f172a'} strokeWidth="2.5" />
                 {useTwoFuncs && (
                   <path d={getFunctionPath(gFunc)} fill="none" stroke="#f59e0b" strokeWidth="2.5" />
                 )}

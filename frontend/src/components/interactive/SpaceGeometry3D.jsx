@@ -7,6 +7,7 @@ import { CanvasResizeSync } from './CanvasResizeSync';
 import { useRole } from '../../context/RoleContext';
 import { getSetting, saveSetting } from '../../services/settingService';
 import './SpaceGeometry3D.css';
+import { useDarkTheme, getInteractivePalette } from '../../hooks/useDarkTheme';
 import { InteractiveEdge } from './InteractiveEdge';
 import {
   EdgePointModal,
@@ -186,6 +187,8 @@ const compactSelectionsList = (sels) => {
 };
 
 const SpaceGeometry3D = ({ defaultTab = 'parallel' }) => {
+  const isDark = useDarkTheme();
+  const palette = getInteractivePalette(isDark);
   const [mounted, setMounted] = useState(false);
   const controlsRef = useRef(null);
 
@@ -2425,7 +2428,7 @@ const SpaceGeometry3D = ({ defaultTab = 'parallel' }) => {
         {/* Shape Selector & Edit Point */}
         <div key={activeTab} className="control-group subtab-panel-smooth">
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '6px' }}>
-            <label style={{ margin: 0, fontWeight: 600, color: '#334155' }}>Chọn mô hình</label>
+            <label style={{ margin: 0, fontWeight: 600, color: 'var(--text-primary)' }}>Chọn mô hình</label>
             <button
               type="button"
               onClick={() => updateTabState({ swapVertices: !swapVertices })}
@@ -2439,9 +2442,9 @@ const SpaceGeometry3D = ({ defaultTab = 'parallel' }) => {
                 cursor: 'pointer',
                 borderRadius: '999px',
                 transition: 'all 0.2s',
-                border: `1px solid ${swapVertices ? '#2563eb' : '#cbd5e1'}`,
-                background: swapVertices ? '#dbeafe' : 'white',
-                color: swapVertices ? '#1d4ed8' : '#475569',
+                border: `1px solid ${swapVertices ? 'var(--primary-color)' : 'var(--border-color)'}`,
+                background: swapVertices ? 'var(--accent-soft)' : 'var(--surface-raised)',
+                color: swapVertices ? 'var(--primary-color)' : 'var(--text-secondary)',
               }}
             >
               Đổi{' '}
@@ -2465,8 +2468,8 @@ const SpaceGeometry3D = ({ defaultTab = 'parallel' }) => {
               marginTop: '8px',
               padding: '8px 10px',
               borderRadius: '8px',
-              background: isEditingPoints ? '#eff6ff' : '#f8fafc',
-              border: `1.5px solid ${isEditingPoints ? '#60a5fa' : '#e2e8f0'}`,
+              background: isEditingPoints ? (isDark ? 'rgba(59, 130, 246, 0.14)' : '#eff6ff') : 'var(--surface-raised)',
+              border: `1.5px solid ${isEditingPoints ? (isDark ? 'rgba(96, 165, 250, 0.5)' : '#60a5fa') : 'var(--border-color)'}`,
               transition: 'all 0.2s',
             }}
           >
@@ -2480,7 +2483,7 @@ const SpaceGeometry3D = ({ defaultTab = 'parallel' }) => {
                   margin: 0,
                   fontWeight: 600,
                   fontSize: '13px',
-                  color: isEditingPoints ? '#1d4ed8' : '#334155',
+                  color: isEditingPoints ? (isDark ? '#93c5fd' : '#1d4ed8') : 'var(--text-primary)',
                   userSelect: 'none',
                 }}
               >
@@ -2488,7 +2491,7 @@ const SpaceGeometry3D = ({ defaultTab = 'parallel' }) => {
                   type="checkbox"
                   checked={isEditingPoints}
                   onChange={(e) => setIsEditingPoints(e.target.checked)}
-                  style={{ width: '16px', height: '16px', cursor: 'pointer', accentColor: '#2563eb' }}
+                  style={{ width: '16px', height: '16px', cursor: 'pointer', accentColor: 'var(--primary-color)' }}
                 />
                 <span>Sửa điểm</span>
               </label>
@@ -2499,9 +2502,9 @@ const SpaceGeometry3D = ({ defaultTab = 'parallel' }) => {
                   onClick={() => updateTabState({ customVerticesMap: {} })}
                   title="Khôi phục tọa độ gốc ban đầu"
                   style={{
-                    border: '1px solid #fecaca',
-                    background: '#fef2f2',
-                    color: '#ef4444',
+                    border: isDark ? '1px solid rgba(248, 113, 113, 0.45)' : '1px solid #fecaca',
+                    background: isDark ? 'rgba(239, 68, 68, 0.16)' : '#fef2f2',
+                    color: isDark ? '#fca5a5' : '#ef4444',
                     width: '26px',
                     height: '26px',
                     borderRadius: '6px',
@@ -2519,7 +2522,7 @@ const SpaceGeometry3D = ({ defaultTab = 'parallel' }) => {
             </div>
 
             {isEditingPoints && (
-              <div style={{ marginTop: '10px', paddingTop: '8px', borderTop: '1px solid #bfdbfe', display: 'flex', flexDirection: 'column', gap: '8px' }}>
+              <div style={{ marginTop: '10px', paddingTop: '8px', borderTop: `1px solid ${isDark ? 'rgba(96, 165, 250, 0.35)' : '#bfdbfe'}`, display: 'flex', flexDirection: 'column', gap: '8px' }}>
                 <div style={{ display: 'flex', gap: '4px', flexWrap: 'wrap' }}>
                   {shape.labels.map((lbl) => (
                     <button
@@ -2532,9 +2535,9 @@ const SpaceGeometry3D = ({ defaultTab = 'parallel' }) => {
                         fontWeight: 700,
                         borderRadius: '6px',
                         cursor: 'pointer',
-                        border: selectedEditPoint === lbl ? '1.5px solid #2563eb' : '1px solid #cbd5e1',
-                        background: selectedEditPoint === lbl ? '#2563eb' : '#ffffff',
-                        color: selectedEditPoint === lbl ? '#ffffff' : '#334155',
+                        border: selectedEditPoint === lbl ? '1.5px solid #2563eb' : '1px solid var(--border-color)',
+                        background: selectedEditPoint === lbl ? '#2563eb' : 'var(--surface-color)',
+                        color: selectedEditPoint === lbl ? '#ffffff' : 'var(--text-primary)',
                       }}
                     >
                       {lbl}
@@ -2550,9 +2553,9 @@ const SpaceGeometry3D = ({ defaultTab = 'parallel' }) => {
                     const mathY = pt.z;
                     const mathZ = pt.y + 1;
                     return (
-                      <div style={{ background: '#ffffff', padding: '8px 10px', borderRadius: '6px', border: '1px solid #e2e8f0', display: 'flex', flexDirection: 'column', gap: '6px' }}>
+                      <div style={{ background: 'var(--surface-color)', padding: '8px 10px', borderRadius: '6px', border: '1px solid var(--border-color)', display: 'flex', flexDirection: 'column', gap: '6px' }}>
                         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px' }}>
-                          <span style={{ fontSize: '12.5px', fontWeight: 700, color: '#1e293b' }}>
+                          <span style={{ fontSize: '12.5px', fontWeight: 700, color: 'var(--text-primary)' }}>
                             Tọa độ {selectedEditPoint}:
                           </span>
                           {isTeacher ? (
@@ -2561,7 +2564,7 @@ const SpaceGeometry3D = ({ defaultTab = 'parallel' }) => {
                                 <button
                                   type="button"
                                   onClick={handleResetToSystemDefault}
-                                  style={{ border: 'none', background: 'transparent', color: '#94a3b8', fontSize: '11px', cursor: 'pointer', textDecoration: 'underline' }}
+                                  style={{ border: 'none', background: 'transparent', color: 'var(--text-muted)', fontSize: '11px', cursor: 'pointer', textDecoration: 'underline' }}
                                 >
                                   Khôi phục gốc
                                 </button>
@@ -2572,8 +2575,8 @@ const SpaceGeometry3D = ({ defaultTab = 'parallel' }) => {
                                 disabled={isSavingDefault}
                                 style={{
                                   border: 'none',
-                                  background: isSavedSuccess ? '#dcfce7' : 'transparent',
-                                  color: isSavedSuccess ? '#15803d' : '#2563eb',
+                                  background: isSavedSuccess ? (isDark ? 'rgba(16, 185, 129, 0.2)' : '#dcfce7') : 'transparent',
+                                  color: isSavedSuccess ? (isDark ? '#6ee7b7' : '#15803d') : (isDark ? '#60a5fa' : '#2563eb'),
                                   fontSize: '11.5px',
                                   fontWeight: 600,
                                   cursor: isSavingDefault ? 'wait' : 'pointer',
@@ -2589,7 +2592,7 @@ const SpaceGeometry3D = ({ defaultTab = 'parallel' }) => {
                             <button
                               type="button"
                               onClick={handleResetCurrentPoint}
-                              style={{ border: 'none', background: 'transparent', color: '#64748b', fontSize: '11px', cursor: 'pointer', textDecoration: 'underline' }}
+                              style={{ border: 'none', background: 'transparent', color: 'var(--text-secondary)', fontSize: '11px', cursor: 'pointer', textDecoration: 'underline' }}
                             >
                               Đặt lại điểm này
                             </button>
@@ -2612,7 +2615,7 @@ const SpaceGeometry3D = ({ defaultTab = 'parallel' }) => {
                               onChange={(e) => s.onChange(parseFloat(e.target.value))}
                               style={{ flex: 1, cursor: 'pointer' }}
                             />
-                            <span style={{ width: '42px', textAlign: 'right', fontWeight: 600, color: '#334155' }}>
+                            <span style={{ width: '42px', textAlign: 'right', fontWeight: 600, color: 'var(--text-primary)' }}>
                               {s.val.toFixed(1)}
                             </span>
                           </div>
@@ -2735,24 +2738,24 @@ const SpaceGeometry3D = ({ defaultTab = 'parallel' }) => {
           )}
 
           {(activeTool === 'point-on-line' || activeTool === 'point-on-object' || activeTool === 'midpoint') && (
-            <div className="feature-card" style={{ background: '#fff', borderRadius: '12px', padding: '14px', border: '1px solid #e2e8f0' }}>
-              <label style={{ color: '#5b121b', fontWeight: 'bold', display: 'block', marginBottom: '10px', fontSize: '13px' }}>
+            <div className="feature-card" style={{ background: 'var(--surface-color)', borderRadius: '12px', padding: '14px', border: '1px solid var(--border-color)' }}>
+              <label style={{ color: 'var(--primary-color)', fontWeight: 'bold', display: 'block', marginBottom: '10px', fontSize: '13px' }}>
                 + Nhập nhanh điểm trên cạnh
               </label>
               <div style={{ display: 'flex', alignItems: 'center', gap: '6px', marginBottom: '10px' }}>
                 <input
                   type="text"
                   className="geom-select"
-                  style={{ width: '42px', padding: '0.35rem', textAlign: 'center', borderRadius: '8px', border: '1px solid #e2e8f0' }}
+                  style={{ width: '42px', padding: '0.35rem', textAlign: 'center', borderRadius: '8px', border: '1px solid var(--border-color)' }}
                   value={newPointLabel}
                   onChange={(e) => setNewPointLabel(e.target.value.toUpperCase())}
                   maxLength={2}
                   placeholder={suggestedEdgeLabel}
                 />
-                <span style={{ fontWeight: 'bold', color: '#64748b' }}>∈</span>
+                <span style={{ fontWeight: 'bold', color: 'var(--text-secondary)' }}>∈</span>
                 <select
                   className="geom-select"
-                  style={{ flex: 1, padding: '0.35rem 0.5rem', borderRadius: '8px', border: '1px solid #e2e8f0', fontSize: '13px' }}
+                  style={{ flex: 1, padding: '0.35rem 0.5rem', borderRadius: '8px', border: '1px solid var(--border-color)', fontSize: '13px' }}
                   value={newPointEdge}
                   onChange={(e) => setNewPointEdge(e.target.value)}
                 >
@@ -2788,7 +2791,7 @@ const SpaceGeometry3D = ({ defaultTab = 'parallel' }) => {
                   </button>
                 ))}
               </div>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '12.5px', fontWeight: 600, color: '#475569' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '12.5px', fontWeight: 600, color: 'var(--text-secondary)' }}>
                 <span>Tỉ lệ:</span>
                 <input type="number" min="1" className="geom-select" value={ratioNum} onChange={(e) => setRatioNum(parseInt(e.target.value, 10) || 1)} style={{ width: '44px', padding: '0.25rem', textAlign: 'center', borderRadius: '6px' }} />
                 <span>/</span>
@@ -2799,8 +2802,8 @@ const SpaceGeometry3D = ({ defaultTab = 'parallel' }) => {
           )}
 
           {(activeTool === 'segment-2pt' || activeTool === 'line-2pt' || activeTool === 'ray-2pt' || activeTool === 'vector-2pt') && (
-            <div className="feature-card" style={{ background: '#fff', borderRadius: '12px', padding: '14px', border: '1px solid #e2e8f0' }}>
-              <label style={{ color: '#5b121b', fontWeight: 'bold', display: 'block', marginBottom: '10px', fontSize: '13px' }}>
+            <div className="feature-card" style={{ background: 'var(--surface-color)', borderRadius: '12px', padding: '14px', border: '1px solid var(--border-color)' }}>
+              <label style={{ color: 'var(--primary-color)', fontWeight: 'bold', display: 'block', marginBottom: '10px', fontSize: '13px' }}>
                 + Nối nhanh hai điểm
               </label>
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
@@ -2832,8 +2835,8 @@ const SpaceGeometry3D = ({ defaultTab = 'parallel' }) => {
           )}
 
           {activeTool === 'parallel-line' && (
-            <div className="feature-card" style={{ background: '#fff', borderRadius: '12px', padding: '14px', border: '1px solid #e2e8f0' }}>
-              <label style={{ color: '#5b121b', fontWeight: 'bold', display: 'block', marginBottom: '10px', fontSize: '13px' }}>
+            <div className="feature-card" style={{ background: 'var(--surface-color)', borderRadius: '12px', padding: '14px', border: '1px solid var(--border-color)' }}>
+              <label style={{ color: 'var(--primary-color)', fontWeight: 'bold', display: 'block', marginBottom: '10px', fontSize: '13px' }}>
                 + Kẻ đường song song
               </label>
               <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
@@ -2841,7 +2844,7 @@ const SpaceGeometry3D = ({ defaultTab = 'parallel' }) => {
                   <option value="">Qua</option>
                   {pointLabels.map((v) => <option key={`pp1-${v}`} value={v}>{v}</option>)}
                 </select>
-                <span style={{ fontWeight: 'bold', color: '#64748b' }}>//</span>
+                <span style={{ fontWeight: 'bold', color: 'var(--text-secondary)' }}>//</span>
                 <input type="text" className="geom-select" style={{ width: '50px', padding: '0.35rem', textAlign: 'center', borderRadius: '8px', fontSize: '13px' }} value={parallelLine} onChange={(e) => setParallelLine(e.target.value)} maxLength={2} placeholder="AB" />
                 <input type="text" className="geom-select" style={{ width: '50px', padding: '0.35rem', textAlign: 'center', borderRadius: '8px', fontSize: '13px' }} value={parallelLabel} onChange={(e) => setParallelLabel(e.target.value)} maxLength={2} placeholder="d1" />
                 <button type="button" className="mode-btn" style={{ padding: '0.35rem 0.75rem', borderRadius: '8px', fontSize: '12.5px' }} onClick={handleAddParallelPoint}>Kẻ</button>
@@ -2850,8 +2853,8 @@ const SpaceGeometry3D = ({ defaultTab = 'parallel' }) => {
           )}
 
           {(activeTool === 'perp-line' || activeTool === 'perp-segment' || activeTool === 'projection') && (
-            <div className="feature-card" style={{ background: '#fff', borderRadius: '12px', padding: '14px', border: '1px solid #e2e8f0' }}>
-              <label style={{ color: '#5b121b', fontWeight: 'bold', display: 'block', marginBottom: '10px', fontSize: '13px' }}>
+            <div className="feature-card" style={{ background: 'var(--surface-color)', borderRadius: '12px', padding: '14px', border: '1px solid var(--border-color)' }}>
+              <label style={{ color: 'var(--primary-color)', fontWeight: 'bold', display: 'block', marginBottom: '10px', fontSize: '13px' }}>
                 + Hạ đường vuông góc
               </label>
               <div style={{ display: 'flex', gap: '6px', alignItems: 'center' }}>
@@ -2868,7 +2871,7 @@ const SpaceGeometry3D = ({ defaultTab = 'parallel' }) => {
                     setPerpLineP2(val[1] || '');
                   }}
                 />
-                <span style={{ fontWeight: 'bold', color: '#64748b' }}>⊥</span>
+                <span style={{ fontWeight: 'bold', color: 'var(--text-secondary)' }}>⊥</span>
                 <input type="text" placeholder="BC" maxLength={2} className="geom-select" style={{ width: '48px', padding: '0.35rem', textAlign: 'center', borderRadius: '8px', textTransform: 'uppercase', fontSize: '13px' }} value={perpTargetLine} onChange={(e) => setPerpTargetLine(e.target.value.toUpperCase())} />
                 <span style={{ fontSize: '12.5px' }}>tại</span>
                 <input type="text" placeholder="H" maxLength={1} className="geom-select" style={{ width: '38px', padding: '0.35rem', textAlign: 'center', borderRadius: '8px', textTransform: 'uppercase', fontSize: '13px' }} value={perpPoint} onChange={(e) => setPerpPoint(e.target.value.toUpperCase())} />
@@ -2880,15 +2883,15 @@ const SpaceGeometry3D = ({ defaultTab = 'parallel' }) => {
           )}
 
           {activeTool === 'intersection' && (
-            <div className="feature-card" style={{ background: '#fff', borderRadius: '12px', padding: '14px', border: '1px solid #e2e8f0' }}>
-              <label style={{ color: '#5b121b', fontWeight: 'bold', display: 'block', marginBottom: '10px', fontSize: '13px' }}>
+            <div className="feature-card" style={{ background: 'var(--surface-color)', borderRadius: '12px', padding: '14px', border: '1px solid var(--border-color)' }}>
+              <label style={{ color: 'var(--primary-color)', fontWeight: 'bold', display: 'block', marginBottom: '10px', fontSize: '13px' }}>
                 + Giao điểm 2 đường
               </label>
               <div style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
                 <input type="text" className="geom-select" style={{ width: '44px', padding: '0.35rem', textAlign: 'center', borderRadius: '8px', fontSize: '13px' }} value={interLine1} onChange={(e) => setInterLine1(e.target.value)} maxLength={2} placeholder="AC" />
-                <span style={{ fontWeight: 'bold', color: '#64748b' }}>∩</span>
+                <span style={{ fontWeight: 'bold', color: 'var(--text-secondary)' }}>∩</span>
                 <input type="text" className="geom-select" style={{ width: '44px', padding: '0.35rem', textAlign: 'center', borderRadius: '8px', fontSize: '13px' }} value={interLine2} onChange={(e) => setInterLine2(e.target.value)} maxLength={2} placeholder="BD" />
-                <span style={{ fontWeight: 'bold', color: '#64748b' }}>=</span>
+                <span style={{ fontWeight: 'bold', color: 'var(--text-secondary)' }}>=</span>
                 <input type="text" className="geom-select" style={{ width: '38px', padding: '0.35rem', textAlign: 'center', borderRadius: '8px', fontSize: '13px' }} value={newInterLabel} onChange={(e) => setNewInterLabel(e.target.value)} maxLength={2} placeholder={suggestedInterLabel} />
                 <button type="button" className="mode-btn" style={{ padding: '0.35rem 0.7rem', borderRadius: '8px', fontSize: '12.5px', marginLeft: 'auto' }} onClick={handleAddIntersection}>Tạo</button>
               </div>
@@ -2896,9 +2899,9 @@ const SpaceGeometry3D = ({ defaultTab = 'parallel' }) => {
           )}
 
           {/* Constructed Objects Summary */}
-          <div className="feature-card" style={{ background: '#fff', borderRadius: '12px', padding: '14px', border: '1px solid #e2e8f0' }}>
+          <div className="feature-card" style={{ background: 'var(--surface-color)', borderRadius: '12px', padding: '14px', border: '1px solid var(--border-color)' }}>
             {activeTool === 'move-point' && (
-              <div style={{ fontSize: '12.5px', color: '#475569', lineHeight: 1.55, marginBottom: '10px', paddingBottom: '10px', borderBottom: '1px solid #f1f5f9' }}>
+              <div style={{ fontSize: '12.5px', color: 'var(--text-secondary)', lineHeight: 1.55, marginBottom: '10px', paddingBottom: '10px', borderBottom: '1px solid var(--border-color)' }}>
                 💡 <b>Thao tác trên hình 3D:</b>
                 <br />• <b>Kéo chuột trái:</b> Xoay đa chiều mô hình.
                 <br />• <b>Chuột phải / Lăn chuột:</b> Di chuyển / Phóng to thu nhỏ.
@@ -2908,7 +2911,7 @@ const SpaceGeometry3D = ({ defaultTab = 'parallel' }) => {
             )}
 
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
-              <div style={{ fontSize: '11.5px', fontWeight: 'bold', color: '#64748b', textTransform: 'uppercase' }}>
+              <div style={{ fontSize: '11.5px', fontWeight: 'bold', color: 'var(--text-secondary)', textTransform: 'uppercase' }}>
                 Đối tượng đã tạo ({totalConstructedCount}):
               </div>
               {totalConstructedCount > 0 && (
@@ -2934,7 +2937,7 @@ const SpaceGeometry3D = ({ defaultTab = 'parallel' }) => {
             </div>
 
             {totalConstructedCount === 0 ? (
-              <div style={{ fontSize: '12px', color: '#94a3b8', fontStyle: 'italic' }}>
+              <div style={{ fontSize: '12px', color: 'var(--text-muted)', fontStyle: 'italic' }}>
                 Chưa có đối tượng dựng thêm. Chọn công cụ trên thanh dọc bên trái khung 3D để bắt đầu.
               </div>
             ) : (
@@ -2942,9 +2945,9 @@ const SpaceGeometry3D = ({ defaultTab = 'parallel' }) => {
                 {customPoints
                   .filter((p) => !p.type)
                   .map((p) => (
-                    <span key={`p-${p.label}`} style={{ fontSize: '12px', background: '#f0fdf4', color: '#166534', padding: '3px 8px', borderRadius: '6px', border: '1px solid #bbf7d0', display: 'flex', alignItems: 'center', gap: '5px' }}>
+                    <span key={`p-${p.label}`} style={{ fontSize: '12px', background: isDark ? 'rgba(16, 185, 129, 0.14)' : '#f0fdf4', color: isDark ? '#6ee7b7' : '#166534', padding: '3px 8px', borderRadius: '6px', border: isDark ? '1px solid rgba(52, 211, 153, 0.35)' : '1px solid #bbf7d0', display: 'flex', alignItems: 'center', gap: '5px' }}>
                       <span style={{ fontWeight: 600 }}>{`${p.label} ∈ ${p.edge.join('')}`}</span>
-                      <span style={{ fontSize: '11px', background: '#dcfce7', padding: '1px 5px', borderRadius: '4px', color: '#15803d', fontWeight: 700 }}>
+                      <span style={{ fontSize: '11px', background: isDark ? 'rgba(16, 185, 129, 0.25)' : '#dcfce7', padding: '1px 5px', borderRadius: '4px', color: isDark ? '#a7f3d0' : '#15803d', fontWeight: 700 }}>
                         {formatRatioBadge(p.ratio, p.edge?.[0], p.edge?.[1])}
                       </span>
                       <button type="button" onClick={() => removeCustomPoint(p.label)} style={{ border: 'none', background: 'transparent', color: '#ef4444', cursor: 'pointer', padding: '0 2px', fontWeight: 'bold' }}>×</button>
@@ -2954,14 +2957,14 @@ const SpaceGeometry3D = ({ defaultTab = 'parallel' }) => {
                 {customPoints
                   .filter((p) => p.type && !p.type.startsWith('parallel'))
                   .map((p) => (
-                    <span key={`cp-${p.label}`} style={{ fontSize: '12px', background: '#fef2f2', color: '#991b1b', padding: '3px 8px', borderRadius: '6px', border: '1px solid #fecaca', display: 'flex', alignItems: 'center', gap: '4px' }}>
+                    <span key={`cp-${p.label}`} style={{ fontSize: '12px', background: isDark ? 'rgba(239, 68, 68, 0.14)' : '#fef2f2', color: isDark ? '#fca5a5' : '#991b1b', padding: '3px 8px', borderRadius: '6px', border: isDark ? '1px solid rgba(248, 113, 113, 0.35)' : '1px solid #fecaca', display: 'flex', alignItems: 'center', gap: '4px' }}>
                       {p.desc || (p.line1 && p.line2 ? `${p.label} (${lineName(p.line1)} ∩ ${lineName(p.line2)})` : p.label)}
                       <button type="button" onClick={() => removeCustomPoint(p.label)} style={{ border: 'none', background: 'transparent', color: '#ef4444', cursor: 'pointer', padding: '0 2px', fontWeight: 'bold' }}>×</button>
                     </span>
                   ))}
 
                 {parallelLines.map((l) => (
-                  <span key={`pconn-${l.label}`} style={{ fontSize: '12px', background: '#eff6ff', color: '#1e40af', padding: '3px 8px', borderRadius: '6px', border: '1px solid #bfdbfe', display: 'flex', alignItems: 'center', gap: '4px' }}>
+                  <span key={`pconn-${l.label}`} style={{ fontSize: '12px', background: isDark ? 'rgba(59, 130, 246, 0.14)' : '#eff6ff', color: isDark ? '#93c5fd' : '#1e40af', padding: '3px 8px', borderRadius: '6px', border: isDark ? '1px solid rgba(96, 165, 250, 0.35)' : '1px solid #bfdbfe', display: 'flex', alignItems: 'center', gap: '4px' }}>
                     {l.label}
                     <button type="button" onClick={() => removeCustomPoint(l.label)} style={{ border: 'none', background: 'transparent', color: '#ef4444', cursor: 'pointer', fontWeight: 'bold' }}>×</button>
                   </span>
@@ -2972,7 +2975,7 @@ const SpaceGeometry3D = ({ defaultTab = 'parallel' }) => {
                   const { from, to, mode, dashed } = normalizeConn(c);
                   if (dashed) return null; // transform dashed links are tied to their transformed points
                   return (
-                    <span key={`conn-${i}`} style={{ fontSize: '12px', background: '#f8fafc', color: '#334155', padding: '3px 8px', borderRadius: '6px', border: '1px solid #e2e8f0', display: 'flex', alignItems: 'center', gap: '4px' }}>
+                    <span key={`conn-${i}`} style={{ fontSize: '12px', background: 'var(--surface-raised)', color: 'var(--text-primary)', padding: '3px 8px', borderRadius: '6px', border: '1px solid var(--border-color)', display: 'flex', alignItems: 'center', gap: '4px' }}>
                       {mode === 'line' ? `đt ${from}${to}` : mode === 'ray' ? `tia ${from}${to}` : mode === 'vector' ? `vec(${from}${to})` : `${from}${to}`}
                       <button type="button" onClick={() => updateTabState((prev) => ({ ...prev, connections: prev.connections.filter((_, idx) => idx !== i) }))} style={{ border: 'none', background: 'transparent', color: '#ef4444', cursor: 'pointer', fontWeight: 'bold' }}>×</button>
                     </span>
@@ -2980,28 +2983,28 @@ const SpaceGeometry3D = ({ defaultTab = 'parallel' }) => {
                 })}
 
                 {customPolygons.map((poly) => (
-                  <span key={poly.id} style={{ fontSize: '12px', background: '#fff7ed', color: '#9a3412', padding: '3px 8px', borderRadius: '6px', border: '1px solid #fed7aa', display: 'flex', alignItems: 'center', gap: '4px' }}>
+                  <span key={poly.id} style={{ fontSize: '12px', background: isDark ? 'rgba(249, 115, 22, 0.14)' : '#fff7ed', color: isDark ? '#fdba74' : '#9a3412', padding: '3px 8px', borderRadius: '6px', border: isDark ? '1px solid rgba(251, 146, 60, 0.35)' : '1px solid #fed7aa', display: 'flex', alignItems: 'center', gap: '4px' }}>
                     Đa giác ({poly.pts.join('')})
                     <button type="button" onClick={() => updateTabState((prev) => ({ ...prev, customPolygons: prev.customPolygons.filter((x) => x.id !== poly.id) }))} style={{ border: 'none', background: 'transparent', color: '#ef4444', cursor: 'pointer', fontWeight: 'bold' }}>×</button>
                   </span>
                 ))}
 
                 {customCircles.map((cr) => (
-                  <span key={cr.id} style={{ fontSize: '12px', background: '#ecfeff', color: '#0e7490', padding: '3px 8px', borderRadius: '6px', border: '1px solid #a5f3fc', display: 'flex', alignItems: 'center', gap: '4px' }}>
+                  <span key={cr.id} style={{ fontSize: '12px', background: isDark ? 'rgba(6, 182, 212, 0.14)' : '#ecfeff', color: isDark ? '#67e8f9' : '#0e7490', padding: '3px 8px', borderRadius: '6px', border: isDark ? '1px solid rgba(34, 211, 238, 0.35)' : '1px solid #a5f3fc', display: 'flex', alignItems: 'center', gap: '4px' }}>
                     {cr.type === 'circumcircle' ? `(${cr.pts.join('')})` : `(${cr.center}; ${cr.center}${cr.edgePt})`}
                     <button type="button" onClick={() => updateTabState((prev) => ({ ...prev, customCircles: prev.customCircles.filter((x) => x.id !== cr.id) }))} style={{ border: 'none', background: 'transparent', color: '#ef4444', cursor: 'pointer', fontWeight: 'bold' }}>×</button>
                   </span>
                 ))}
 
                 {customAngles.map((ang) => (
-                  <span key={ang.id} style={{ fontSize: '12px', background: '#fff1f2', color: '#9f1239', padding: '3px 8px', borderRadius: '6px', border: '1px solid #fecdd3', display: 'flex', alignItems: 'center', gap: '4px' }}>
+                  <span key={ang.id} style={{ fontSize: '12px', background: isDark ? 'rgba(244, 63, 94, 0.14)' : '#fff1f2', color: isDark ? '#fda4af' : '#9f1239', padding: '3px 8px', borderRadius: '6px', border: isDark ? '1px solid rgba(251, 113, 133, 0.35)' : '1px solid #fecdd3', display: 'flex', alignItems: 'center', gap: '4px' }}>
                     ∠{ang.p1}{ang.vertex}{ang.p3}
                     <button type="button" onClick={() => updateTabState((prev) => ({ ...prev, customAngles: prev.customAngles.filter((x) => x.id !== ang.id) }))} style={{ border: 'none', background: 'transparent', color: '#ef4444', cursor: 'pointer', fontWeight: 'bold' }}>×</button>
                   </span>
                 ))}
 
                 {customTexts.map((txt) => (
-                  <span key={txt.id} style={{ fontSize: '12px', background: '#fffbeb', color: '#92400e', padding: '3px 8px', borderRadius: '6px', border: '1px solid #fde68a', display: 'flex', alignItems: 'center', gap: '4px' }}>
+                  <span key={txt.id} style={{ fontSize: '12px', background: isDark ? 'rgba(245, 158, 11, 0.14)' : '#fffbeb', color: isDark ? '#fcd34d' : '#92400e', padding: '3px 8px', borderRadius: '6px', border: isDark ? '1px solid rgba(251, 191, 36, 0.35)' : '1px solid #fde68a', display: 'flex', alignItems: 'center', gap: '4px' }}>
                     &ldquo;{txt.text}&rdquo;
                     <button type="button" onClick={() => updateTabState((prev) => ({ ...prev, customTexts: prev.customTexts.filter((x) => x.id !== txt.id) }))} style={{ border: 'none', background: 'transparent', color: '#ef4444', cursor: 'pointer', fontWeight: 'bold' }}>×</button>
                   </span>
@@ -3044,6 +3047,7 @@ const SpaceGeometry3D = ({ defaultTab = 'parallel' }) => {
             onClick={resetView}
             title="Về vị trí ban đầu"
             aria-label="Về vị trí ban đầu"
+            className="sg-reset-view-btn"
             style={{
               position: 'absolute',
               top: '12px',
@@ -3056,9 +3060,9 @@ const SpaceGeometry3D = ({ defaultTab = 'parallel' }) => {
               height: '36px',
               padding: 0,
               cursor: 'pointer',
-              color: '#334155',
-              background: 'rgba(255,255,255,0.95)',
-              border: '1px solid #e2e8f0',
+              color: 'var(--text-primary)',
+              background: isDark ? 'rgba(17, 34, 64, 0.92)' : 'rgba(255,255,255,0.95)',
+              border: '1px solid var(--border-color)',
               borderRadius: '10px',
               boxShadow: '0 2px 8px rgba(0,0,0,0.08)',
             }}
@@ -3083,15 +3087,18 @@ const SpaceGeometry3D = ({ defaultTab = 'parallel' }) => {
           <Canvas
             camera={{ position: [0, 4.5, 10.5], fov: 45 }}
             gl={{ preserveDrawingBuffer: true, antialias: true }}
+            style={{ width: '100%', height: '100%', background: palette.threeBg }}
             onPointerMissed={() => {
               if (activeTool === 'move-point') setSelectedObject(null);
             }}
-            onCreated={({ camera }) => {
+            onCreated={({ camera, scene, gl }) => {
+              scene.background = new THREE.Color(palette.threeBg);
+              gl.setClearColor(palette.threeBg, 1);
               camera.lookAt(0, 0.5, 0);
               setTimeout(() => setMounted(true), 100);
             }}
           >
-            <color attach="background" args={['#f8fafc']} />
+            <color key={palette.threeBg} attach="background" args={[palette.threeBg]} />
             <ambientLight intensity={0.6} />
             <pointLight position={[10, 10, 10]} intensity={0.8} />
             <pointLight position={[-10, -10, -10]} intensity={0.3} />
@@ -3438,7 +3445,7 @@ const SpaceGeometry3D = ({ defaultTab = 'parallel' }) => {
             {crossSectionPlane && showCrossSection && (
               <CrossSectionMesh vertices={activeVertices} shapeEdges={shape.edges} selectedPts={crossSectionPlane} />
             )}
-            <CanvasResizeSync />
+            <CanvasResizeSync backgroundColor={palette.threeBg} />
           </Canvas>
 
           {/* Modals */}

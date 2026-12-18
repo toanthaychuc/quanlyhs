@@ -2,8 +2,11 @@ import React, { useState, useEffect, useRef } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import './DerivativeMeaning.css';
 import { useSvgSize } from './useSvgSize';
+import { useDarkTheme, getInteractivePalette } from '../../hooks/useDarkTheme';
 
 const DerivativeMeaning = () => {
+  const isDark = useDarkTheme();
+  const palette = getInteractivePalette(isDark);
   const [x0, setX0] = useState(1);
   const [dx, setDx] = useState(2);
   const [showTangent, setShowTangent] = useState(false);
@@ -266,9 +269,9 @@ const DerivativeMeaning = () => {
               const xPos = cx + val * scale;
               return (
                 <g key={`vx-${i}`}>
-                  <line x1={xPos} y1={0} x2={xPos} y2={svgSize.height} stroke="#e2e8f0" strokeWidth="1" />
+                  <line x1={xPos} y1={0} x2={xPos} y2={svgSize.height} stroke={palette.gridMinor} strokeWidth="1" />
                   {val !== 0 && (
-                    <text x={xPos} y={cy + 15} fill="#64748b" fontSize="12" textAnchor="middle" className="math-text-normal">
+                    <text x={xPos} y={cy + 15} fill={palette.textMuted} fontSize="12" textAnchor="middle" className="math-text-normal">
                       {val}
                     </text>
                   )}
@@ -280,9 +283,9 @@ const DerivativeMeaning = () => {
               const yPos = cy - val * scale;
               return (
                 <g key={`hy-${i}`}>
-                  <line x1={0} y1={yPos} x2={svgSize.width} y2={yPos} stroke="#e2e8f0" strokeWidth="1" />
+                  <line x1={0} y1={yPos} x2={svgSize.width} y2={yPos} stroke={palette.gridMinor} strokeWidth="1" />
                   {val !== 0 && (
-                    <text x={cx - 8} y={yPos + 4} fill="#64748b" fontSize="12" textAnchor="end" className="math-text-normal">
+                    <text x={cx - 8} y={yPos + 4} fill={palette.textMuted} fontSize="12" textAnchor="end" className="math-text-normal">
                       {val}
                     </text>
                   )}
@@ -290,23 +293,23 @@ const DerivativeMeaning = () => {
               );
             })}
             {/* Origin O */}
-            <text x={cx - 10} y={cy + 15} fill="#64748b" fontSize="14" textAnchor="end" fontWeight="bold" className="math-text-normal">O</text>
+            <text x={cx - 10} y={cy + 15} fill={palette.textMuted} fontSize="14" textAnchor="end" fontWeight="bold" className="math-text-normal">O</text>
           </g>
 
           {/* Axes */}
-          <line x1={0} y1={cy} x2={svgSize.width} y2={cy} stroke="#475569" strokeWidth="2" />
-          <line x1={cx} y1={0} x2={cx} y2={svgSize.height} stroke="#475569" strokeWidth="2" />
+          <line x1={0} y1={cy} x2={svgSize.width} y2={cy} stroke={palette.axis} strokeWidth="2" />
+          <line x1={cx} y1={0} x2={cx} y2={svgSize.height} stroke={palette.axis} strokeWidth="2" />
 
           {/* Curve */}
-          <path d={getCurvePath()} fill="none" stroke="#64748b" strokeWidth="3" />
+          <path d={getCurvePath()} fill="none" stroke={isDark ? '#cbd5e1' : '#64748b'} strokeWidth="3" />
 
           {/* Delta x, Delta y triangle */}
           {dx !== 0 && (
             <>
-              <line x1={p0.px} y1={p0.py} x2={pM.px} y2={p0.py} stroke="#94a3b8" strokeWidth="2" strokeDasharray="4,4" />
-              <line x1={pM.px} y1={p0.py} x2={pM.px} y2={pM.py} stroke="#94a3b8" strokeWidth="2" strokeDasharray="4,4" />
-              <text x={(p0.px + pM.px) / 2} y={p0.py + (dx > 0 ? 20 : -10)} fill="#475569" fontSize="14" textAnchor="middle" className="math-text-normal">Δx</text>
-              <text x={pM.px + (dy > 0 ? 15 : -25)} y={(p0.py + pM.py) / 2} fill="#475569" fontSize="14" alignmentBaseline="middle" className="math-text-normal">Δy</text>
+              <line x1={p0.px} y1={p0.py} x2={pM.px} y2={p0.py} stroke={palette.textMuted} strokeWidth="2" strokeDasharray="4,4" />
+              <line x1={pM.px} y1={p0.py} x2={pM.px} y2={pM.py} stroke={palette.textMuted} strokeWidth="2" strokeDasharray="4,4" />
+              <text x={(p0.px + pM.px) / 2} y={p0.py + (dx > 0 ? 20 : -10)} fill={palette.axisLabel} fontSize="14" textAnchor="middle" className="math-text-normal">Δx</text>
+              <text x={pM.px + (dy > 0 ? 15 : -25)} y={(p0.py + pM.py) / 2} fill={palette.axisLabel} fontSize="14" alignmentBaseline="middle" className="math-text-normal">Δy</text>
             </>
           )}
 
@@ -334,7 +337,7 @@ const DerivativeMeaning = () => {
             onPointerDown={(e) => handlePointerDown(e, 'x0')}
             style={{ cursor: 'grab' }}
           >
-            <circle cx={p0.px} cy={p0.py} r="8" fill="#ef4444" stroke="#ffffff" strokeWidth="3" />
+            <circle cx={p0.px} cy={p0.py} r="8" fill="#ef4444" stroke={palette.pointStroke} strokeWidth="3" />
             <text x={p0.px - 15} y={p0.py - 15} fill="#ef4444" fontWeight="bold" className="math-text-normal">M₀</text>
           </g>
 
@@ -344,7 +347,7 @@ const DerivativeMeaning = () => {
               onPointerDown={(e) => handlePointerDown(e, 'M')}
               style={{ cursor: 'grab' }}
             >
-              <circle cx={pM.px} cy={pM.py} r="8" fill="#3b82f6" stroke="#ffffff" strokeWidth="3" />
+              <circle cx={pM.px} cy={pM.py} r="8" fill="#3b82f6" stroke={palette.pointStroke} strokeWidth="3" />
               <text x={pM.px + 15} y={pM.py - 15} fill="#3b82f6" fontWeight="bold" className="math-text-normal">M</text>
             </g>
           )}

@@ -16,7 +16,8 @@ import {
   Image as ImageIcon,
   Zap,
   Trash2,
-  Eye
+  Eye,
+  CalendarDays
 } from 'lucide-react';
 import { useRole } from '../context/RoleContext';
 import AnimatedPopup from './AnimatedPopup';
@@ -36,6 +37,7 @@ import { getTikzCdnStats, pruneUnusedTikzAssets } from '../services/tikzAssetSer
 import MathView from './MathView';
 import LatexCodeEditor from './LatexCodeEditor';
 import { DEFAULT_MASCOT_BREED, MASCOT_BREEDS, MascotPreviewIcon } from './HeaderMascotSprites';
+import { TeachingSchedulePanel } from './landing/ScheduleEditorModal';
 
 export const GUEST_MENU_OPTIONS = [
   { path: '/exams', label: 'Thi thử' },
@@ -63,10 +65,10 @@ export const DEFAULT_LATEX_PREAMBLE = `\\usepackage{amsmath,amssymb,mathrsfs}
 \\usepackage{ex_tkz-euclide}
 \\usetikzlibrary{calc,intersections,angles,quotes,patterns,positioning,arrows,arrows.meta,decorations.pathreplacing,decorations.markings,decorations.pathmorphing,decorations.text,shapes,shapes.geometric,shapes.misc,shadows,fadings,shadings,through,math,matrix,chains}`;
 
-const SettingsModal = ({ isOpen, onClose }) => {
+const SettingsModal = ({ isOpen, onClose, initialTab = 'general', onOpenLandingSchedule }) => {
   const { isTeacher } = useRole();
 
-  const [activeTab, setActiveTab] = useState('general'); // 'general' | 'cloud' | 'latex'
+  const [activeTab, setActiveTab] = useState(initialTab); // 'general' | 'schedule' | 'cloud' | 'latex'
   const [fontScale, setFontScale] = useState(100);
   const [mascotBreed, setMascotBreed] = useState(DEFAULT_MASCOT_BREED);
   const [latexPreamble, setLatexPreamble] = useState(DEFAULT_LATEX_PREAMBLE);
@@ -122,9 +124,11 @@ const SettingsModal = ({ isOpen, onClose }) => {
       setSaveSuccess(false);
       if (!isTeacher) {
         setActiveTab('general');
+      } else {
+        setActiveTab(initialTab || 'general');
       }
     }
-  }, [isOpen, isTeacher]);
+  }, [isOpen, isTeacher, initialTab]);
 
   useEffect(() => {
     if (isOpen && isTeacher && activeTab === 'cloud') {
@@ -381,6 +385,7 @@ const SettingsModal = ({ isOpen, onClose }) => {
             <div style={{ display: 'flex', gap: '0.5rem', padding: '0.85rem 1.5rem 0', background: 'var(--bg-color)', borderBottom: '1px solid var(--border-color)', overflowX: 'auto', flexShrink: 0 }}>
               {[
                 { id: 'general', label: 'Cài đặt', icon: <Settings size={16} strokeWidth={1.6} /> },
+                { id: 'schedule', label: 'Thời khóa biểu', icon: <CalendarDays size={16} strokeWidth={1.6} /> },
                 { id: 'cloud', label: 'Đồng bộ', icon: <Cloud size={16} strokeWidth={1.6} /> },
                 { id: 'latex', label: 'Preamer', icon: <FileCode size={16} strokeWidth={1.6} /> },
               ].map((tab) => {
@@ -801,6 +806,13 @@ const SettingsModal = ({ isOpen, onClose }) => {
             </div>
           )}
 
+          {isTeacher && activeTab === 'schedule' && (
+            <TeachingSchedulePanel
+              compact
+              onOpenLandingSchedule={onOpenLandingSchedule}
+            />
+          )}
+
           {isTeacher && activeTab === 'latex' && (
             <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem', height: '100%', minHeight: 0 }}>
               <div style={{ backgroundColor: 'rgba(21, 128, 61, 0.08)', border: '1px solid rgba(21, 128, 61, 0.25)', borderRadius: '8px', padding: '0.75rem 1rem', flexShrink: 0 }}>
@@ -852,9 +864,11 @@ const SettingsModal = ({ isOpen, onClose }) => {
             <button type="button" className="btn btn-secondary" onClick={handleClose}>
               Đóng
             </button>
-            <button type="button" className="btn btn-primary flex items-center gap-1.5" onClick={handleSave}>
-              <Save size={16} /> Lưu Cấu Hình
-            </button>
+            {activeTab !== 'schedule' && (
+              <button type="button" className="btn btn-primary flex items-center gap-1.5" onClick={handleSave}>
+                <Save size={16} /> Lưu Cấu Hình
+              </button>
+            )}
           </div>
         </div>
     </AnimatedPopup>

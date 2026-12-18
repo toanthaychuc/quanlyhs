@@ -2,6 +2,7 @@ import React, { useState, useRef, useEffect } from 'react';
 import { Link as LinkIcon } from 'lucide-react';
 import MathView from '../MathView';
 import './RelativePositionsOxyz.css';
+import { useDarkTheme } from '../../hooks/useDarkTheme';
 
 const RELATIVE_POSITIONS = {
   line_line: {
@@ -58,6 +59,7 @@ const RELATIVE_POSITIONS = {
 };
 
 const RelativePositionsOxyz = () => {
+  const isDark = useDarkTheme();
   const [selectedObj1, setSelectedObj1] = useState('line');
   const [selectedObj2, setSelectedObj2] = useState('sphere');
   const [activeStateId, setActiveStateId] = useState('disjoint');
@@ -204,6 +206,10 @@ const RelativePositionsOxyz = () => {
       ? activeCategory 
       : `${activeCategory}_${activeStateId}`;
 
+    const planeFillBlue = isDark ? 'rgba(99, 102, 241, 0.25)' : '#e0e7ff';
+    const planeFillPink = isDark ? 'rgba(236, 72, 153, 0.24)' : '#fce7f3';
+    const neutralInk = isDark ? '#e2e8f0' : '#111827';
+
     const addPlane = (cy, color, edgeColor, size = 150) => {
       elements.push({
         type: 'plane',
@@ -219,7 +225,7 @@ const RelativePositionsOxyz = () => {
       elements.push({ type: 'line', p1, p2, color, dashed, width: 4 });
     };
 
-    const addPoint = (p, label, color = '#111827') => {
+    const addPoint = (p, label, color = neutralInk) => {
       elements.push({ type: 'point', p, label, color });
     };
 
@@ -239,7 +245,7 @@ const RelativePositionsOxyz = () => {
         addLine({x: -150, y: 40, z: 0}, {x: 150, y: 40, z: 0}, '#3b82f6');
         break;
       case 'line_line_skew':
-        addPlane(40, '#e0e7ff', '#4f46e5', 120);
+        addPlane(40, planeFillBlue, '#4f46e5', 120);
         addLine({x: -100, y: 40, z: -80}, {x: 100, y: 40, z: 80}, '#3b82f6'); // in plane
         addLine({x: -50, y: -100, z: 0}, {x: -50, y: 40, z: 0}, '#ef4444'); // top part
         addLine({x: -50, y: 40, z: 0}, {x: -50, y: 150, z: 0}, '#ef4444', true); // bottom part (dashed)
@@ -252,38 +258,38 @@ const RelativePositionsOxyz = () => {
 
       /* ====== LINE & PLANE ====== */
       case 'line_plane_cut':
-        addPlane(0, '#e0e7ff', '#4f46e5');
+        addPlane(0, planeFillBlue, '#4f46e5');
         addLine({x: 50, y: -150, z: -50}, {x: 0, y: 0, z: 0}, '#ef4444');
         addLine({x: 0, y: 0, z: 0}, {x: -50, y: 150, z: 50}, '#ef4444', true); // back/bottom part dashed
         addPoint({x: 0, y: 0, z: 0}, 'M');
         break;
       case 'line_plane_parallel':
-        addPlane(50, '#e0e7ff', '#4f46e5');
+        addPlane(50, planeFillBlue, '#4f46e5');
         addLine({x: -150, y: -50, z: 0}, {x: 150, y: -50, z: 0}, '#ef4444');
         break;
       case 'line_plane_inside':
-        addPlane(0, '#e0e7ff', '#4f46e5');
+        addPlane(0, planeFillBlue, '#4f46e5');
         addLine({x: -120, y: 0, z: -80}, {x: 120, y: 0, z: 80}, '#ef4444');
         break;
 
       /* ====== PLANE & PLANE ====== */
       case 'plane_plane_cut':
         // Plane 1 (Horizontal)
-        addPlane(0, '#e0e7ff', '#4f46e5', 120);
+        addPlane(0, planeFillBlue, '#4f46e5', 120);
         // Plane 2 (Vertical rotated)
         elements.push({
           type: 'plane',
           points: [{x: 0, y: -120, z: -120}, {x: 0, y: -120, z: 120}, {x: 0, y: 120, z: 120}, {x: 0, y: 120, z: -120}],
-          color: '#fce7f3', edgeColor: '#db2777'
+          color: planeFillPink, edgeColor: '#db2777'
         });
-        addLine({x: 0, y: 0, z: -120}, {x: 0, y: 0, z: 120}, '#111827'); // intersection
+        addLine({x: 0, y: 0, z: -120}, {x: 0, y: 0, z: 120}, neutralInk); // intersection
         break;
       case 'plane_plane_parallel':
-        addPlane(-60, '#e0e7ff', '#4f46e5');
-        addPlane(60, '#fce7f3', '#db2777');
+        addPlane(-60, planeFillBlue, '#4f46e5');
+        addPlane(60, planeFillPink, '#db2777');
         break;
       case 'plane_plane_coincident':
-        addPlane(0, '#e0e7ff', '#4f46e5');
+        addPlane(0, planeFillBlue, '#4f46e5');
         // Overlay dashed plane
         elements.push({
           type: 'plane',
@@ -301,8 +307,8 @@ const RelativePositionsOxyz = () => {
           addLine({x: -150, y: -distance, z: 0}, {x: 150, y: -distance, z: 0}, '#ef4444');
         } else if (distance === 80) { // tangent
           addLine({x: -150, y: -distance, z: 0}, {x: 150, y: -distance, z: 0}, '#ef4444');
-          addPoint({x: 0, y: -distance, z: 0}, 'M', '#111827');
-          addLine({x: 0, y: 0, z: 0}, {x: 0, y: -distance, z: 0}, '#fff', true);
+          addPoint({x: 0, y: -distance, z: 0}, 'M', neutralInk);
+          addLine({x: 0, y: 0, z: 0}, {x: 0, y: -distance, z: 0}, neutralInk, true);
           elements[elements.length - 1].width = 2;
         } else { // intersect
           const halfCord = Math.sqrt(80*80 - distance*distance);
@@ -318,24 +324,24 @@ const RelativePositionsOxyz = () => {
       case 'plane_sphere':
         if (distance > 80) { // disjoint
           addSphere({x: 0, y: 0, z: 0}, 80, 'url(#sphereGrad)');
-          addPlane(-distance, '#e0e7ff', '#4f46e5');
+          addPlane(-distance, planeFillBlue, '#4f46e5');
           addPoint({x: 0, y: 0, z: 0}, 'I', '#fff');
         } else if (distance === 80) { // tangent
           addSphere({x: 0, y: 0, z: 0}, 80, 'url(#sphereGrad)');
-          addPlane(-distance, '#e0e7ff', '#4f46e5');
+          addPlane(-distance, planeFillBlue, '#4f46e5');
           addPoint({x: 0, y: 0, z: 0}, 'I', '#fff');
           addPoint({x: 0, y: -distance, z: 0}, 'H');
           addLine({x: 0, y: 0, z: 0}, {x: 0, y: -distance, z: 0}, '#fff', true);
           elements[elements.length - 1].width = 2;
         } else { // intersect
-          addPlane(-distance, '#e0e7ff', '#4f46e5');
+          addPlane(-distance, planeFillBlue, '#4f46e5');
           addSphere({x: 0, y: 0, z: 0}, 80, 'url(#sphereGrad)');
           const r = Math.sqrt(80*80 - distance*distance);
           elements.push({
             type: 'circle3d',
             center: {x: 0, y: -distance, z: 0},
             r: r,
-            color: '#a5b4fc', edgeColor: '#4f46e5'
+            color: isDark ? 'rgba(129, 140, 248, 0.35)' : '#a5b4fc', edgeColor: '#6366f1'
           });
           addPoint({x: 0, y: 0, z: 0}, 'I', '#fff');
           addPoint({x: 0, y: -distance, z: 0}, 'H');
@@ -369,7 +375,7 @@ const RelativePositionsOxyz = () => {
             type: 'circle3d_yz',
             center: {x: cx1 + d1, y: 0, z: 0},
             r: intersectR,
-            color: 'transparent', edgeColor: '#111827'
+            color: 'transparent', edgeColor: neutralInk
           });
         } else if (distance === r1 - r2) { // int tangent
           addPoint({x: cx1 + r1, y: 0, z: 0}, 'M');

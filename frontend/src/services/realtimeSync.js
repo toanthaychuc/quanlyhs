@@ -33,7 +33,7 @@ function ensureGlobalChannel() {
     });
   };
 
-  ['exams_changed', 'assignments_changed', 'exam_rooms_changed'].forEach((evt) => {
+  ['exams_changed', 'assignments_changed', 'exam_rooms_changed', 'notices_changed', 'documents_changed'].forEach((evt) => {
     ch.on('broadcast', { event: evt }, (msg) => dispatchToLocal(evt, msg?.payload));
   });
 

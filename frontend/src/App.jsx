@@ -157,10 +157,12 @@ function App() {
     return true;
   });
   const [isRadiating, setIsRadiating] = useState(false);
+  const [isReplaySplash, setIsReplaySplash] = useState(false);
 
   useEffect(() => {
     const handleReplayIntro = () => {
       setIsRadiating(false);
+      setIsReplaySplash(true);
       setShowSplash(true);
     };
     window.addEventListener('play_logo_intro', handleReplayIntro);
@@ -170,12 +172,14 @@ function App() {
   return (
     <ErrorBoundary>
       {showSplash && (
-        <LogoIntroSplash 
+        <LogoIntroSplash
+          isReplay={isReplaySplash}
           onRadiate={() => setIsRadiating(true)}
           onFinish={() => {
             setShowSplash(false);
             setIsRadiating(false);
-          }} 
+            setIsReplaySplash(false);
+          }}
         />
       )}
       <div 

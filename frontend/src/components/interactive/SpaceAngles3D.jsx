@@ -15,6 +15,7 @@ import {
 import katex from 'katex';
 import 'katex/dist/katex.min.css';
 import './SpaceAngles3D.css';
+import { useDarkTheme, getInteractivePalette } from '../../hooks/useDarkTheme';
 
 // LaTeX math formula renderer using KaTeX
 const MathLatex = ({ math, display = false }) => {
@@ -232,6 +233,9 @@ const PlaneSurface = ({ corners, color = '#3b82f6', opacity = 0.18, border = tru
 // ==========================================
 
 const SpaceAngles3D = () => {
+  const isDark = useDarkTheme();
+  const palette = getInteractivePalette(isDark);
+  const neutralVertexColor = isDark ? '#e2e8f0' : '#1e293b';
   // Active Topic: 'lines' | 'line_plane' | 'planes' | 'dihedral'
   const [activeTopic, setActiveTopic] = useState('lines');
   // Sub-mode: 'concept' (Dynamic 3D model) | 'problem' (Polyhedron textbook example)
@@ -1198,9 +1202,9 @@ const SpaceAngles3D = () => {
         <Canvas
           camera={{ position: [5.5, 4.5, 6.5], fov: 45 }}
           gl={{ preserveDrawingBuffer: true, antialias: true }}
-          style={{ width: '100%', height: '100%' }}
+          style={{ width: '100%', height: '100%', background: palette.threeBg }}
         >
-          <color attach="background" args={['#f8fafc']} />
+          <color key={palette.threeBg} attach="background" args={[palette.threeBg]} />
           <ambientLight intensity={0.7} />
           <directionalLight position={[10, 15, 10]} intensity={0.9} />
           <directionalLight position={[-10, -5, -10]} intensity={0.3} />
@@ -1216,7 +1220,7 @@ const SpaceAngles3D = () => {
           />
 
           {/* Subtle Base Grid */}
-          <gridHelper args={[12, 12, '#cbd5e1', '#e2e8f0']} position={[0, -0.8, 0]} />
+          <gridHelper args={[12, 12, isDark ? '#334155' : '#cbd5e1', isDark ? '#1e293b' : '#e2e8f0']} position={[0, -0.8, 0]} />
 
           {/* ======================================================== */}
           {/* TOPIC 1 SCENE: TWO LINES                                  */}
@@ -1230,7 +1234,7 @@ const SpaceAngles3D = () => {
                 lineWidth={3.5}
               />
               <VertexNode pos={lineConceptData.ptA2} label="a" color="#2563eb" />
-              <VertexNode pos={lineConceptData.O} label="O" color="#1e293b" />
+              <VertexNode pos={lineConceptData.O} label="O" color={neutralVertexColor} />
 
               {/* Original Line b (faint dashed if translating) */}
               <Line
@@ -1344,7 +1348,7 @@ const SpaceAngles3D = () => {
               {/* Line d */}
               <Line points={[linePlaneConceptData.dStart, linePlaneConceptData.dEnd]} color="#2563eb" lineWidth={3.5} />
               <VertexNode pos={linePlaneConceptData.dEnd} label="d" color="#2563eb" />
-              <VertexNode pos={linePlaneConceptData.O} label="O" color="#1e293b" />
+              <VertexNode pos={linePlaneConceptData.O} label="O" color={neutralVertexColor} />
 
               {/* Point M on line d */}
               <VertexNode pos={linePlaneConceptData.M} label="M" color="#f59e0b" radius={0.09} />
@@ -1442,7 +1446,7 @@ const SpaceAngles3D = () => {
 
               <VertexNode pos={linePlaneProblemData.A} label="A" color="#ef4444" />
               <VertexNode pos={linePlaneProblemData.B} label="B" />
-              <VertexNode pos={linePlaneProblemData.C} label="C" color="#1e293b" />
+              <VertexNode pos={linePlaneProblemData.C} label="C" color={neutralVertexColor} />
               <VertexNode pos={linePlaneProblemData.D} label="D" />
               <VertexNode pos={linePlaneProblemData.S} label="S" color="#2563eb" />
 
@@ -1480,7 +1484,7 @@ const SpaceAngles3D = () => {
               {/* Common intersection line c */}
               <Line points={[planesConceptData.edgeStart, planesConceptData.edgeEnd]} color="#dc2626" lineWidth={4.5} />
               <VertexNode pos={planesConceptData.edgeEnd} label="c" color="#dc2626" />
-              <VertexNode pos={planesConceptData.I} label="I" color="#1e293b" />
+              <VertexNode pos={planesConceptData.I} label="I" color={neutralVertexColor} />
 
               {/* Plane (P) */}
               {showPlane && (
@@ -1590,7 +1594,7 @@ const SpaceAngles3D = () => {
               {/* Common edge c */}
               <Line points={[dihedralConceptData.edgeStart, dihedralConceptData.edgeEnd]} color="#dc2626" lineWidth={4.5} />
               <VertexNode pos={dihedralConceptData.edgeEnd} label="c" color="#dc2626" />
-              <VertexNode pos={dihedralConceptData.I} label="I" color="#1e293b" />
+              <VertexNode pos={dihedralConceptData.I} label="I" color={neutralVertexColor} />
 
               {/* Base half-plane (alpha) */}
               {showPlane && (
@@ -1636,7 +1640,7 @@ const SpaceAngles3D = () => {
               )}
             </group>
           )}
-          <CanvasResizeSync />
+          <CanvasResizeSync backgroundColor={palette.threeBg} />
         </Canvas>
       </div>
     </div>

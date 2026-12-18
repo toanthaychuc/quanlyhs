@@ -18,7 +18,7 @@ const readStoredMascotBreed = () => {
  * Grounded directly onto its SVG contact shadow (`y = 52`) with 5 switchable breeds
  * and fluid cel-style 3/4 turnaround (never paper-thin `scaleX` squishing).
  */
-export function HeaderMascotTrack() {
+export const HeaderMascotTrack = React.memo(function HeaderMascotTrack() {
   const [breed, setBreed] = useState(readStoredMascotBreed);
 
   const trackRef = useRef(null);
@@ -568,6 +568,6 @@ export function HeaderMascotTrack() {
       </div>
     </div>
   );
-}
+});
 
 export default HeaderMascotTrack;

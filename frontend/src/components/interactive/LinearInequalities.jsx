@@ -2,8 +2,11 @@ import React, { useState, useRef, useEffect } from 'react';
 import { Plus, X } from 'lucide-react';
 import './LinearInequalities.css';
 import { useSvgSize } from './useSvgSize';
+import { useDarkTheme, getInteractivePalette } from '../../hooks/useDarkTheme';
 
 const LinearInequalities = () => {
+  const isDark = useDarkTheme();
+  const palette = getInteractivePalette(isDark);
   const [inequalities, setInequalities] = useState([
     { id: 1, a: 1, b: 1, op: '<=', c: 4 },
     { id: 2, a: 1, b: 0, op: '>=', c: 0 },
@@ -338,8 +341,8 @@ const LinearInequalities = () => {
           <Plus size={16} /> Thêm bất phương trình
         </button>
 
-        <div className="ineq-options" style={{ marginTop: '1rem', paddingTop: '1rem', borderTop: '1px solid #e2e8f0' }}>
-          <label style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', cursor: 'pointer', color: '#475569', fontSize: '0.9rem' }}>
+        <div className="ineq-options" style={{ marginTop: '1rem', paddingTop: '1rem', borderTop: '1px solid var(--border-color)' }}>
+          <label style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', cursor: 'pointer', color: 'var(--text-secondary)', fontSize: '0.9rem' }}>
             <input 
               type="checkbox" 
               checked={showVertices} 
@@ -362,11 +365,11 @@ const LinearInequalities = () => {
         >
           <defs>
             <pattern id="diagonalHatch" width="8" height="8" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
-              <line x1="0" y1="0" x2="0" y2="8" stroke="#94a3b8" strokeWidth="1.5" />
+              <line x1="0" y1="0" x2="0" y2="8" stroke={isDark ? 'rgba(148, 163, 184, 0.35)' : '#94a3b8'} strokeWidth="1.5" />
             </pattern>
             
             <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-              <path d="M 0 0 L 10 5 L 0 10 z" fill="#475569" />
+              <path d="M 0 0 L 10 5 L 0 10 z" fill={palette.axis} />
             </marker>
           </defs>
 
@@ -398,8 +401,8 @@ const LinearInequalities = () => {
                 const x = cx + val * scale;
                 lines.push(
                   <React.Fragment key={`vx${val}`}>
-                    <line x1={x} y1="0" x2={x} y2="100%" stroke="#f1f5f9" strokeWidth="1" />
-                    <text x={x} y={cy + 16} fill="#94a3b8" fontSize="12" textAnchor="middle" fontFamily='"Latin Modern Math", "Cambria Math", serif'>{val}</text>
+                    <line x1={x} y1="0" x2={x} y2="100%" stroke={palette.gridMinor} strokeWidth="1" />
+                    <text x={x} y={cy + 16} fill={palette.textMuted} fontSize="12" textAnchor="middle" fontFamily='"Latin Modern Math", "Cambria Math", serif'>{val}</text>
                   </React.Fragment>
                 );
               }
@@ -411,8 +414,8 @@ const LinearInequalities = () => {
                 const mathY = -val;
                 lines.push(
                   <React.Fragment key={`hy${val}`}>
-                    <line x1="0" y1={y} x2="100%" y2={y} stroke="#f1f5f9" strokeWidth="1" />
-                    <text x={cx - 8} y={y + 4} fill="#94a3b8" fontSize="12" textAnchor="end" fontFamily='"Latin Modern Math", "Cambria Math", serif'>{mathY}</text>
+                    <line x1="0" y1={y} x2="100%" y2={y} stroke={palette.gridMinor} strokeWidth="1" />
+                    <text x={cx - 8} y={y + 4} fill={palette.textMuted} fontSize="12" textAnchor="end" fontFamily='"Latin Modern Math", "Cambria Math", serif'>{mathY}</text>
                   </React.Fragment>
                 );
               }
@@ -422,13 +425,13 @@ const LinearInequalities = () => {
           </g>
 
           {/* Axes */}
-          <line x1="0" y1={cy} x2="100%" y2={cy} stroke="#475569" strokeWidth="2" markerEnd="url(#arrow)" />
-          <line x1={cx} y1="100%" x2={cx} y2="0" stroke="#475569" strokeWidth="2" markerEnd="url(#arrow)" />
+          <line x1="0" y1={cy} x2="100%" y2={cy} stroke={palette.axis} strokeWidth="2" markerEnd="url(#arrow)" />
+          <line x1={cx} y1="100%" x2={cx} y2="0" stroke={palette.axis} strokeWidth="2" markerEnd="url(#arrow)" />
           
           {/* Axis labels */}
-          <text x={svgSize.width - 20} y={cy + 20} fill="#475569" fontWeight="bold" className="math-text"><span>x</span></text>
-          <text x={cx + 10} y={20} fill="#475569" fontWeight="bold" className="math-text"><span>y</span></text>
-          <text x={cx - 15} y={cy + 15} fill="#475569" fontWeight="bold" className="math-text"><span>O</span></text>
+          <text x={svgSize.width - 20} y={cy + 20} fill={palette.axisLabel} fontWeight="bold" className="math-text"><span>x</span></text>
+          <text x={cx + 10} y={20} fill={palette.axisLabel} fontWeight="bold" className="math-text"><span>y</span></text>
+          <text x={cx - 15} y={cy + 15} fill={palette.axisLabel} fontWeight="bold" className="math-text"><span>O</span></text>
 
           {showVertices && validVertices.map((v, idx) => {
             const vx = toSvgX(v.x);
@@ -445,12 +448,12 @@ const LinearInequalities = () => {
                   cx={vx} 
                   cy={vy} 
                   r="5" 
-                  fill={v.isStrict ? "#ffffff" : "#0f172a"} 
-                  stroke="#0f172a" 
+                  fill={v.isStrict ? palette.canvasBg : palette.textPrimary} 
+                  stroke={palette.textPrimary} 
                   strokeWidth={v.isStrict ? "2" : "1"} 
                 />
-                <rect x={vx + 8} y={vy - 24} width={textWidth} height="22" fill="white" rx="4" fillOpacity="0.85" stroke="#cbd5e1" strokeWidth="1" />
-                <text x={vx + 13} y={vy - 8} fill="#0f172a" fontSize="13" fontWeight="bold" fontFamily='"Latin Modern Math", "Cambria Math", serif'>
+                <rect x={vx + 8} y={vy - 24} width={textWidth} height="22" fill={palette.labelBg} rx="4" stroke={palette.borderStrong} strokeWidth="1" />
+                <text x={vx + 13} y={vy - 8} fill={palette.textPrimary} fontSize="13" fontWeight="bold" fontFamily='"Latin Modern Math", "Cambria Math", serif'>
                   {textStr}
                 </text>
               </g>

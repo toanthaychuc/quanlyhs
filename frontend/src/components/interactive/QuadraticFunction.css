@@ -13,12 +13,12 @@
 
 .quad-title {
   margin: 0 0 5px 0;
-  color: #1e293b;
+  color: var(--text-primary);
 }
 
 .quad-desc {
   margin: 0 0 15px 0;
-  color: #64748b;
+  color: var(--text-secondary);
   font-size: 14px;
 }
 
@@ -26,19 +26,22 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: white;
+  background: var(--surface-color);
   padding: 12px 8px;
   border-radius: 8px;
   border: 1px solid var(--border-color);
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
+  box-shadow: var(--shadow-sm);
   margin-bottom: 20px;
+  color: var(--text-primary);
 }
 
 .coeff-input {
   width: 50px;
   padding: 4px;
-  border: 1px solid #cbd5e1;
+  border: 1px solid var(--border-strong, #cbd5e1);
   border-radius: 4px;
+  background: var(--bg-color);
+  color: var(--text-primary);
   text-align: center;
   font-family: inherit;
   margin: 0 4px;
@@ -63,11 +66,11 @@
   display: flex;
   flex-direction: column;
   gap: 15px;
-  background: white;
+  background: var(--surface-color);
   padding: 15px;
   border-radius: 8px;
   border: 1px solid var(--border-color);
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
+  box-shadow: var(--shadow-sm);
   margin-bottom: 20px;
 }
 
@@ -82,7 +85,7 @@
   justify-content: space-between;
   align-items: center;
   font-weight: 500;
-  color: #334155;
+  color: var(--text-primary);
 }
 
 .stepper-controls {
@@ -91,38 +94,39 @@
 }
 
 .stepper-controls button {
-  background: #f1f5f9;
-  border: 1px solid #cbd5e1;
+  background: var(--surface-raised, #f1f5f9);
+  border: 1px solid var(--border-color, #cbd5e1);
   border-radius: 4px;
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 2px 4px;
-  color: #475569;
+  color: var(--text-secondary);
   transition: all 0.2s;
 }
 
 .stepper-controls button:hover {
-  background: #e2e8f0;
-  color: #0f172a;
+  background: var(--accent-soft, #e2e8f0);
+  color: var(--text-primary);
 }
 
 .slider-group input[type="range"] {
   width: 100%;
-  accent-color: #3b82f6;
+  accent-color: var(--primary-color, #3b82f6);
   cursor: pointer;
 }
 
 .quad-info {
-  background: white;
+  background: var(--surface-color);
   padding: 12px 14px;
   border-radius: 8px;
   border: 1px solid var(--border-color);
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
+  box-shadow: var(--shadow-sm);
   display: flex;
   flex-direction: column;
   gap: 10px;
+  color: var(--text-primary);
 }
 
 .info-item {
@@ -134,7 +138,7 @@
 }
 
 .info-item strong {
-  color: #64748b;
+  color: var(--text-secondary);
   font-size: 13px;
   text-transform: uppercase;
   letter-spacing: 0.5px;
@@ -154,11 +158,15 @@
   flex: 1;
   border: 1px solid var(--border-color);
   border-radius: 8px;
-  background: white;
+  background: var(--surface-color);
   overflow: hidden;
   position: relative;
   user-select: none;
   -webkit-user-select: none;
+}
+
+[data-theme='dark'] .quad-canvas {
+  background: #0f1f3a;
 }
 
 .quad-tables {
@@ -172,19 +180,20 @@
 
 .quad-table-box {
   flex: 1;
-  background: white;
+  background: var(--surface-color);
   border: 1px solid var(--border-color);
   border-radius: 8px;
   padding: 12px;
   display: flex;
   flex-direction: column;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
+  box-shadow: var(--shadow-sm);
+  color: var(--text-primary);
 }
 
 .quad-table-box h4 {
   margin: 0 0 10px 0;
   font-size: 14px;
-  color: #475569;
+  color: var(--text-secondary);
   text-align: center;
   text-transform: uppercase;
   letter-spacing: 0.5px;
@@ -194,7 +203,7 @@
   width: 100%;
   border-collapse: collapse;
   font-size: 15px;
-  border: 1px solid #cbd5e1;
+  border: 1px solid var(--border-strong, #cbd5e1);
 }
 
 .math-table th,
@@ -204,7 +213,7 @@
 }
 
 .math-table tr {
-  border-bottom: 1px solid #cbd5e1;
+  border-bottom: 1px solid var(--border-color, #cbd5e1);
 }
 
 .math-table tr:last-child {
@@ -212,8 +221,8 @@
 }
 
 .math-table th.label {
-  border-right: 1px solid #cbd5e1;
-  background: #f8fafc;
+  border-right: 1px solid var(--border-color, #cbd5e1);
+  background: var(--surface-raised, #f8fafc);
   width: 50px;
   font-weight: bold;
 }
@@ -244,7 +253,7 @@
     height: 48vh !important;
     min-height: 320px !important;
     flex: none !important;
-    background: #fff;
+    background: var(--surface-color, #fff);
     border-radius: 8px;
     border: 1px solid var(--border-color);
     box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);

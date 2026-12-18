@@ -2,8 +2,11 @@ import React, { useState, useRef, useEffect } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import './QuadraticFunction.css';
 import { useSvgSize } from './useSvgSize';
+import { useDarkTheme, getInteractivePalette } from '../../hooks/useDarkTheme';
 
 const QuadraticFunction = () => {
+  const isDark = useDarkTheme();
+  const palette = getInteractivePalette(isDark);
   const [coeffs, setCoeffs] = useState({ a: 1, b: -2, c: -3 });
   
   const svgRef = useRef(null);
@@ -170,8 +173,8 @@ const QuadraticFunction = () => {
       const x = cx + val * scale;
       lines.push(
         <React.Fragment key={`vx${val}`}>
-          <line x1={x} y1="0" x2={x} y2="100%" stroke="#f1f5f9" strokeWidth="1" />
-          <text x={x} y={cy + 16} fill="#94a3b8" fontSize="12" textAnchor="middle" className="math-text-normal">{val}</text>
+          <line x1={x} y1="0" x2={x} y2="100%" stroke={palette.gridMinor} strokeWidth="1" />
+          <text x={x} y={cy + 16} fill={palette.textMuted} fontSize="12" textAnchor="middle" className="math-text-normal">{val}</text>
         </React.Fragment>
       );
     }
@@ -183,8 +186,8 @@ const QuadraticFunction = () => {
       const mathY = -val;
       lines.push(
         <React.Fragment key={`hy${val}`}>
-          <line x1="0" y1={y} x2="100%" y2={y} stroke="#f1f5f9" strokeWidth="1" />
-          <text x={cx - 8} y={y + 4} fill="#94a3b8" fontSize="12" textAnchor="end" className="math-text-normal">{mathY}</text>
+          <line x1="0" y1={y} x2="100%" y2={y} stroke={palette.gridMinor} strokeWidth="1" />
+          <text x={cx - 8} y={y + 4} fill={palette.textMuted} fontSize="12" textAnchor="end" className="math-text-normal">{mathY}</text>
         </React.Fragment>
       );
     }
@@ -270,7 +273,7 @@ const QuadraticFunction = () => {
         <div className="quad-info">
           <div className="info-item">
             <strong>Phương trình:</strong>
-            <div className="math-text-normal" style={{ fontSize: '1.12em', color: '#2563eb', fontWeight: 600 }}>
+            <div className="math-text-normal" style={{ fontSize: '1.12em', color: isDark ? '#60a5fa' : '#2563eb', fontWeight: 600 }}>
               <span>y</span> = {formatNumber(a)}<span>x</span><sup>2</sup> {b >= 0 ? '+' : '-'} {Math.abs(formatNumber(b))}<span>x</span> {c >= 0 ? '+' : '-'} {Math.abs(formatNumber(c))}
             </div>
           </div>
@@ -324,11 +327,11 @@ const QuadraticFunction = () => {
                           <svg style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%' }}>
                              <defs>
                                <marker id="arrow-head-1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                                 <path d="M 0 0 L 10 5 L 0 10 z" fill="#475569" />
+                                 <path d="M 0 0 L 10 5 L 0 10 z" fill={palette.axis} />
                                </marker>
                              </defs>
-                             <line x1="15%" y1="20%" x2="45%" y2="80%" stroke="#475569" strokeWidth="1.5" markerEnd="url(#arrow-head-1)" />
-                             <line x1="55%" y1="80%" x2="85%" y2="20%" stroke="#475569" strokeWidth="1.5" markerEnd="url(#arrow-head-1)" />
+                             <line x1="15%" y1="20%" x2="45%" y2="80%" stroke={palette.axis} strokeWidth="1.5" markerEnd="url(#arrow-head-1)" />
+                             <line x1="55%" y1="80%" x2="85%" y2="20%" stroke={palette.axis} strokeWidth="1.5" markerEnd="url(#arrow-head-1)" />
                           </svg>
                         </>
                       ) : (
@@ -339,11 +342,11 @@ const QuadraticFunction = () => {
                           <svg style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%' }}>
                              <defs>
                                <marker id="arrow-head-2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                                 <path d="M 0 0 L 10 5 L 0 10 z" fill="#475569" />
+                                 <path d="M 0 0 L 10 5 L 0 10 z" fill={palette.axis} />
                                </marker>
                              </defs>
-                             <line x1="15%" y1="80%" x2="45%" y2="20%" stroke="#475569" strokeWidth="1.5" markerEnd="url(#arrow-head-2)" />
-                             <line x1="55%" y1="20%" x2="85%" y2="80%" stroke="#475569" strokeWidth="1.5" markerEnd="url(#arrow-head-2)" />
+                             <line x1="15%" y1="80%" x2="45%" y2="20%" stroke={palette.axis} strokeWidth="1.5" markerEnd="url(#arrow-head-2)" />
+                             <line x1="55%" y1="20%" x2="85%" y2="80%" stroke={palette.axis} strokeWidth="1.5" markerEnd="url(#arrow-head-2)" />
                           </svg>
                         </>
                       )}
@@ -442,19 +445,19 @@ const QuadraticFunction = () => {
           >
             <defs>
               <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                <path d="M 0 0 L 10 5 L 0 10 z" fill="#475569" />
+                <path d="M 0 0 L 10 5 L 0 10 z" fill={palette.axis} />
               </marker>
             </defs>
 
             {renderGrid()}
 
             {/* Axes */}
-            <line x1="0" y1={cy} x2="100%" y2={cy} stroke="#475569" strokeWidth="2" markerEnd="url(#arrow)" />
-            <line x1={cx} y1="100%" x2={cx} y2="0" stroke="#475569" strokeWidth="2" markerEnd="url(#arrow)" />
+            <line x1="0" y1={cy} x2="100%" y2={cy} stroke={palette.axis} strokeWidth="2" markerEnd="url(#arrow)" />
+            <line x1={cx} y1="100%" x2={cx} y2="0" stroke={palette.axis} strokeWidth="2" markerEnd="url(#arrow)" />
             
-            <text x={svgSize.width - 20} y={cy + 20} fill="#475569" fontWeight="bold" className="math-text-normal"><span>x</span></text>
-            <text x={cx + 10} y={20} fill="#475569" fontWeight="bold" className="math-text-normal"><span>y</span></text>
-            <text x={cx - 15} y={cy + 15} fill="#475569" fontWeight="bold" className="math-text-normal"><span>O</span></text>
+            <text x={svgSize.width - 20} y={cy + 20} fill={palette.axisLabel} fontWeight="bold" className="math-text-normal"><span>x</span></text>
+            <text x={cx + 10} y={20} fill={palette.axisLabel} fontWeight="bold" className="math-text-normal"><span>y</span></text>
+            <text x={cx - 15} y={cy + 15} fill={palette.axisLabel} fontWeight="bold" className="math-text-normal"><span>O</span></text>
 
             {/* Axis of Symmetry */}
             {isValidParabola && (
@@ -462,13 +465,13 @@ const QuadraticFunction = () => {
                 <line 
                   x1={toSvgX(vertexX)} y1="0" 
                   x2={toSvgX(vertexX)} y2="100%" 
-                  stroke="#9ca3af" strokeWidth="2" strokeDasharray="5,5" 
+                  stroke={palette.textMuted} strokeWidth="2" strokeDasharray="5,5" 
                 />
                 <g transform={`translate(${toSvgX(vertexX) + 10}, 30)`} className="math-text-normal">
-                  <text fill="#6b7280" fontWeight="bold" fontSize="14" x="0" y="5">x = -</text>
-                  <text fill="#6b7280" fontWeight="bold" fontSize="13" x="35" y="-2">b</text>
-                  <line x1="32" y1="3" x2="50" y2="3" stroke="#6b7280" strokeWidth="1.5" />
-                  <text fill="#6b7280" fontWeight="bold" fontSize="13" x="33" y="15">2a</text>
+                  <text fill={palette.textSecondary} fontWeight="bold" fontSize="14" x="0" y="5">x = -</text>
+                  <text fill={palette.textSecondary} fontWeight="bold" fontSize="13" x="35" y="-2">b</text>
+                  <line x1="32" y1="3" x2="50" y2="3" stroke={palette.textSecondary} strokeWidth="1.5" />
+                  <text fill={palette.textSecondary} fontWeight="bold" fontSize="13" x="33" y="15">2a</text>
                 </g>
               </g>
             )}
@@ -477,7 +480,7 @@ const QuadraticFunction = () => {
             <path 
               d={getParabolaPath()} 
               fill="none" 
-              stroke="#2563eb" 
+              stroke={isDark ? '#60a5fa' : '#2563eb'} 
               strokeWidth="3" 
             />
 

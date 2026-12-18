@@ -24,6 +24,10 @@
   box-shadow: inset 0 2px 4px rgba(0,0,0,0.02);
 }
 
+[data-theme='dark'] .cross-section-visualizer {
+  background: linear-gradient(135deg, #0a192f 0%, #112240 100%);
+}
+
 .interaction-hint {
   position: absolute;
   top: 1rem;
@@ -36,6 +40,11 @@
   box-shadow: 0 2px 10px rgba(0,0,0,0.05);
   z-index: 10;
   pointer-events: none;
+}
+
+[data-theme='dark'] .interaction-hint {
+  background: rgba(17, 34, 64, 0.9);
+  border: 1px solid var(--border-color);
 }
 
 .cross-section-sidebar {
@@ -61,11 +70,11 @@
 }
 
 .control-group {
-  background: white;
+  background: var(--surface-color);
   padding: 1.25rem;
   border-radius: 12px;
   border: 1px solid var(--border-color);
-  box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+  box-shadow: var(--shadow-sm);
 }
 
 .control-group label {
@@ -79,17 +88,18 @@
 .cs-select, .cs-slider {
   width: 100%;
   padding: 0.5rem;
-  border: 1px solid #cbd5e1;
+  border: 1px solid var(--border-color);
   border-radius: 8px;
   outline: none;
   font-family: inherit;
   color: var(--text-primary);
+  background: var(--surface-raised);
 }
 
 .cs-slider {
   padding: 0;
   margin-top: 0.5rem;
-  accent-color: #4f46e5;
+  accent-color: var(--primary-color);
 }
 
 .checkbox-grid {
@@ -109,11 +119,11 @@
 }
 
 .math-panel {
-  background: white;
+  background: var(--surface-color);
   padding: 1.25rem;
   border-radius: 12px;
   border: 1px solid var(--border-color);
-  box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+  box-shadow: var(--shadow-sm);
 }
 
 .math-panel h4 {
@@ -129,6 +139,11 @@
   border-radius: 0 8px 8px 0;
   color: #1e3a8a;
   line-height: 1.5;
+}
+
+[data-theme='dark'] .cs-info-box {
+  background: rgba(59, 130, 246, 0.14);
+  color: #93c5fd;
 }
 
 @media (max-width: 900px) {
@@ -169,10 +184,10 @@
     height: 48vh !important;
     min-height: 320px !important;
     flex: none !important;
-    background: #fff;
+    background: var(--surface-color);
     border-radius: 8px;
     border: 1px solid var(--border-color);
     margin-bottom: 24px;
-    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    box-shadow: var(--shadow-sm);
   }
 }

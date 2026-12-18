@@ -1,8 +1,8 @@
 import React from 'react';
 
-const BLUE = '#1d4ed8';
-const RED = '#dc2626';
-const INK = '#111827';
+const BLUE = 'var(--cf-icon-blue, #1d4ed8)';
+const RED = 'var(--cf-icon-red, #dc2626)';
+const INK = 'var(--cf-icon-ink, #111827)';
 
 const Dot = ({ cx, cy, fill = BLUE, r = 2.6 }) => (
   <circle cx={cx} cy={cy} r={r} fill={fill} stroke={INK} strokeWidth={1.2} />
@@ -18,7 +18,7 @@ export const ConstructionMiniIcon = ({ id }) => {
         return (
           <path
             d="M 8 5 L 8 21.5 L 12.6 17.4 L 15.8 23.2 L 18.2 21.9 L 15 16.2 L 20.6 15.6 Z"
-            fill="#ffffff"
+            fill="var(--cf-icon-surface, #ffffff)"
             stroke={INK}
             strokeWidth={1.5}
             strokeLinejoin="round"
@@ -170,7 +170,7 @@ export const ConstructionMiniIcon = ({ id }) => {
           <>
             <polygon
               points="7.5,14.5 24,14.5 20.5,22 4,22"
-              fill="#f1f5f9"
+              fill="var(--cf-icon-muted, #f1f5f9)"
               stroke={INK}
               strokeWidth={1.45}
               strokeLinejoin="round"
@@ -361,8 +361,8 @@ export const ConstructionMiniIcon = ({ id }) => {
       case 'rotate-pt':
         return (
           <>
-            <path d="M 8 21 L 11 11.5 A 10 10 0 0 1 18 19 Z" fill="#e2e8f0" stroke={INK} strokeWidth={1.1} />
-            <text x={13.2} y={17.6} textAnchor="middle" fontFamily="serif" fontSize={8.5} fontWeight={700} fill="#475569">
+            <path d="M 8 21 L 11 11.5 A 10 10 0 0 1 18 19 Z" fill="var(--cf-icon-soft, #e2e8f0)" stroke={INK} strokeWidth={1.1} />
+            <text x={13.2} y={17.6} textAnchor="middle" fontFamily="serif" fontSize={8.5} fontWeight={700} fill="var(--cf-icon-sub, #475569)">
               α
             </text>
             <Dot cx={8} cy={21} r={2.4} />
@@ -374,8 +374,8 @@ export const ConstructionMiniIcon = ({ id }) => {
       case 'translate-vec':
         return (
           <>
-            <line x1={6.5} y1={16.5} x2={18.5} y2={7.5} stroke="#64748b" strokeWidth={1.4} />
-            <polygon points="20.5,6 15,7.2 17.8,10.8" fill="#64748b" />
+            <line x1={6.5} y1={16.5} x2={18.5} y2={7.5} stroke="var(--cf-icon-sub, #64748b)" strokeWidth={1.4} />
+            <polygon points="20.5,6 15,7.2 17.8,10.8" fill="var(--cf-icon-sub, #64748b)" />
             <line x1={11} y1={22.5} x2={22.5} y2={13.5} stroke={INK} strokeWidth={1.7} />
             <polygon points="24.8,11.8 18.8,13.4 21.8,17.1" fill={INK} />
             <Dot cx={6.5} cy={16.5} r={2.3} />
@@ -386,8 +386,8 @@ export const ConstructionMiniIcon = ({ id }) => {
       case 'homothety-pt':
         return (
           <>
-            <line x1={6.5} y1={21.5} x2={21.5} y2={6.5} stroke="#64748b" strokeWidth={1.25} strokeDasharray="1.8 1.6" />
-            <text x={12} y={12} textAnchor="middle" fontFamily="sans-serif" fontSize={8.5} fontWeight={700} fill="#64748b">
+            <line x1={6.5} y1={21.5} x2={21.5} y2={6.5} stroke="var(--cf-icon-sub, #64748b)" strokeWidth={1.25} strokeDasharray="1.8 1.6" />
+            <text x={12} y={12} textAnchor="middle" fontFamily="sans-serif" fontSize={8.5} fontWeight={700} fill="var(--cf-icon-sub, #64748b)">
               k
             </text>
             <Dot cx={6.5} cy={21.5} r={2.3} />
@@ -405,7 +405,7 @@ export const ConstructionMiniIcon = ({ id }) => {
               width={21}
               height={18}
               rx={3}
-              fill="#ffffff"
+              fill="var(--cf-icon-surface, #ffffff)"
               stroke={INK}
               strokeWidth={1.3}
               strokeDasharray="2.4 1.6"

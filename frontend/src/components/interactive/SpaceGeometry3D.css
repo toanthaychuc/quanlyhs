@@ -67,7 +67,7 @@
 
 .mode-btn {
   padding: 0.75rem;
-  background-color: var(--background-color);
+  background-color: var(--bg-color);
   border: 1px solid var(--border-color);
   border-radius: var(--radius-md);
   color: var(--text-secondary);
@@ -99,7 +99,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background-color: var(--background-color);
+  background-color: var(--bg-color);
   border: 1px solid var(--border-color);
   border-radius: 8px;
   color: var(--text-secondary);
@@ -137,7 +137,7 @@
 }
 
 .selection-panel {
-  background: var(--background-color);
+  background: var(--bg-color);
   padding: 0.75rem;
   border-radius: var(--radius-md);
   border: 1px solid var(--border-color);
@@ -240,18 +240,18 @@
     height: 48vh !important;
     min-height: 320px !important;
     flex: none !important;
-    background: #fff;
+    background: var(--surface-color);
     border-radius: 8px;
     border: 1px solid var(--border-color);
     margin-bottom: 24px;
-    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    box-shadow: var(--shadow-sm);
   }
 }
 
 /* Mobile Accordion Styles */
 @media (max-width: 768px) {
   .mobile-accordion {
-    background: white;
+    background: var(--surface-color);
     border-radius: 12px;
     border: 1px solid var(--border-color);
     margin-bottom: 8px;
@@ -894,6 +894,197 @@
   15% { opacity: 1; transform: translate(-50%, 0); }
   85% { opacity: 1; transform: translate(-50%, 0); }
   100% { opacity: 0; transform: translate(-50%, -10px); }
+}
+
+/* Dark Mode Overrides */
+[data-theme='dark'] .space-geom-main,
+[data-theme='dark'] .space-geom-main > .canvas-container {
+  background: #0f1f3a !important;
+}
+
+[data-theme='dark'] .space-geom-sidebar .feature-card {
+  background: var(--surface-color) !important;
+  border-color: var(--border-color) !important;
+  color: var(--text-primary) !important;
+}
+
+[data-theme='dark'] .sg-reset-view-btn {
+  background: rgba(17, 34, 64, 0.92) !important;
+  border-color: var(--border-color) !important;
+  color: var(--text-primary) !important;
+}
+
+[data-theme='dark'] .control-group,
+[data-theme='dark'] .mobile-accordion,
+[data-theme='dark'] .geogebra-toolbar,
+[data-theme='dark'] .geogebra-tool-flyout,
+[data-theme='dark'] .geom-modal-card,
+[data-theme='dark'] .shape-select-btn {
+  background: var(--surface-color) !important;
+  border-color: var(--border-color) !important;
+  color: var(--text-primary) !important;
+}
+
+[data-theme='dark'] .shape-select-btn:hover,
+[data-theme='dark'] .shape-cat-row:hover {
+  background: var(--surface-raised) !important;
+}
+
+[data-theme='dark'] .shape-cat-row.active {
+  background: var(--accent-soft) !important;
+  color: var(--primary-color) !important;
+}
+
+[data-theme='dark'] .geogebra-tool-tile {
+  background: var(--surface-raised);
+  border-color: var(--border-color);
+  color: var(--text-primary);
+}
+
+[data-theme='dark'] .geogebra-tool-tile:hover {
+  background: var(--bg-color);
+  border-color: var(--border-strong);
+}
+
+[data-theme='dark'] .geogebra-tool-tile.active {
+  background: var(--primary-color);
+  border-color: var(--primary-color);
+  color: #0a192f;
+}
+
+[data-theme='dark'] .geogebra-tool-banner {
+  background: linear-gradient(135deg, rgba(62, 198, 168, 0.14) 0%, var(--surface-color) 100%) !important;
+  border-color: var(--border-strong) !important;
+  border-left-color: var(--primary-color) !important;
+}
+
+[data-theme='dark'] .geogebra-tool-banner-title {
+  color: var(--primary-color) !important;
+}
+
+[data-theme='dark'] .geogebra-tool-banner-desc,
+[data-theme='dark'] .instruction-text,
+[data-theme='dark'] .geom-modal-sub,
+[data-theme='dark'] .geom-label-tag {
+  color: var(--text-secondary) !important;
+}
+
+[data-theme='dark'] .geom-instruction-bar {
+  background: var(--surface-color);
+  border-color: var(--border-color);
+}
+
+[data-theme='dark'] .geom-inst-text {
+  color: var(--text-primary);
+}
+
+[data-theme='dark'] .geom-modal-header {
+  background: var(--surface-raised);
+  border-bottom-color: var(--border-color);
+}
+
+[data-theme='dark'] .geom-modal-title,
+[data-theme='dark'] .geom-modal-field label,
+[data-theme='dark'] .geom-input {
+  color: var(--text-primary);
+}
+
+[data-theme='dark'] .geom-input,
+[data-theme='dark'] .geom-select {
+  background: var(--surface-raised);
+  border-color: var(--border-color);
+  color: var(--text-primary);
+}
+
+[data-theme='dark'] .geom-chip-btn,
+[data-theme='dark'] .geom-placement-tab {
+  background: var(--surface-raised);
+  border-color: var(--border-color);
+  color: var(--text-secondary);
+}
+
+[data-theme='dark'] .geom-chip-btn:hover,
+[data-theme='dark'] .geom-placement-tab:hover {
+  background: var(--bg-color);
+  color: var(--text-primary);
+}
+
+[data-theme='dark'] .geom-chip-btn.active,
+[data-theme='dark'] .geom-placement-tab.active {
+  background: var(--accent-soft);
+  color: var(--primary-color);
+  border-color: var(--primary-color);
+}
+
+[data-theme='dark'] .geom-ratio-explainer {
+  background: var(--surface-raised);
+  border-color: var(--border-color);
+  color: var(--text-primary);
+}
+
+[data-theme='dark'] .geom-ratio-explainer.highlight {
+  background: rgba(59, 130, 246, 0.14);
+  border-color: rgba(96, 165, 250, 0.4);
+  color: #93c5fd;
+}
+
+[data-theme='dark'] .geom-ratio-explainer.success {
+  background: rgba(16, 185, 129, 0.14);
+  border-color: rgba(52, 211, 153, 0.4);
+  color: #6ee7b7;
+}
+
+[data-theme='dark'] .geom-inst-btn {
+  background: var(--surface-raised);
+  border-color: var(--border-color);
+  color: var(--text-secondary);
+}
+
+[data-theme='dark'] .geom-inst-btn:hover {
+  background: var(--bg-color);
+  color: var(--text-primary);
+}
+
+[data-theme='dark'] .geom-inst-btn.danger {
+  background: rgba(239, 68, 68, 0.14);
+  border-color: rgba(248, 113, 113, 0.4);
+  color: #fca5a5;
+}
+
+[data-theme='dark'] .geom-modal-btn.cancel {
+  background: var(--surface-raised);
+  border-color: var(--border-color);
+  color: var(--text-secondary);
+}
+
+[data-theme='dark'] .geom-modal-btn.cancel:hover {
+  background: var(--bg-color);
+  color: var(--text-primary);
+}
+
+[data-theme='dark'] .hint-overlay {
+  background: rgba(17, 34, 64, 0.9);
+  border: 1px solid var(--border-color);
+  color: var(--text-secondary);
+}
+
+[data-theme='dark'] .geom-point-chip {
+  background: var(--surface-raised);
+  color: var(--text-primary);
+}
+
+[data-theme='dark'] .geom-chip-toggle,
+[data-theme='dark'] .geom-flyout-subitem {
+  background: var(--surface-raised);
+  border-color: var(--border-color);
+  color: var(--text-secondary);
+}
+
+[data-theme='dark'] .geom-chip-toggle.active,
+[data-theme='dark'] .geom-flyout-subitem.active {
+  background: var(--accent-soft);
+  color: var(--primary-color);
+  border-color: var(--primary-color);
 }
 
 

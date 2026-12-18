@@ -1,6 +1,7 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import './TrigonometricCircle.css';
+import { useDarkTheme, getInteractivePalette } from '../../hooks/useDarkTheme';
 
 const SNAP_ANGLES = [
   0, Math.PI/6, Math.PI/4, Math.PI/3, Math.PI/2,
@@ -69,6 +70,8 @@ const getExactValueString = (val) => {
 };
 
 const TrigonometricCircle = () => {
+  const isDark = useDarkTheme();
+  const palette = getInteractivePalette(isDark);
   const [alpha, setAlpha] = useState(Math.PI / 3);
   const [showTanCot, setShowTanCot] = useState(true);
   
@@ -356,7 +359,7 @@ const TrigonometricCircle = () => {
           >
             <defs>
               <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                <path d="M 0 0 L 10 5 L 0 10 z" fill="#475569" />
+                <path d="M 0 0 L 10 5 L 0 10 z" fill={palette.axis} />
               </marker>
             <marker id="arrow-alpha" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
               <path d="M 0 0 L 10 5 L 0 10 z" fill="#10b981" />
@@ -364,21 +367,21 @@ const TrigonometricCircle = () => {
           </defs>
 
           {/* Unit Circle */}
-          <circle cx={cx} cy={cy} r={R} fill="#f8fafc" stroke="#94a3b8" strokeWidth="2" />
+          <circle cx={cx} cy={cy} r={R} fill={isDark ? 'rgba(30, 58, 138, 0.14)' : '#f8fafc'} stroke={palette.textMuted} strokeWidth="2" />
           
           {/* Main Axes */}
-          <line x1="20" y1={cy} x2={svgSize.width - 20} y2={cy} stroke="#475569" strokeWidth="2" markerEnd="url(#arrow)" />
-          <line x1={cx} y1={svgSize.height - 20} x2={cx} y2="20" stroke="#475569" strokeWidth="2" markerEnd="url(#arrow)" />
+          <line x1="20" y1={cy} x2={svgSize.width - 20} y2={cy} stroke={palette.axis} strokeWidth="2" markerEnd="url(#arrow)" />
+          <line x1={cx} y1={svgSize.height - 20} x2={cx} y2="20" stroke={palette.axis} strokeWidth="2" markerEnd="url(#arrow)" />
           
-          <text x={svgSize.width - 20} y={cy + 25} fill="#475569" fontWeight="bold" fontSize="20" textAnchor="end" className="math-text-normal">cos</text>
-          <text x={cx + 15} y={20} fill="#475569" fontWeight="bold" fontSize="20" className="math-text-normal">sin</text>
-          <text x={cx - 15} y={cy + 20} fill="#475569" fontWeight="bold" fontSize="16" textAnchor="end" className="math-text-normal">O</text>
+          <text x={svgSize.width - 20} y={cy + 25} fill={palette.axisLabel} fontWeight="bold" fontSize="20" textAnchor="end" className="math-text-normal">cos</text>
+          <text x={cx + 15} y={20} fill={palette.axisLabel} fontWeight="bold" fontSize="20" className="math-text-normal">sin</text>
+          <text x={cx - 15} y={cy + 20} fill={palette.axisLabel} fontWeight="bold" fontSize="16" textAnchor="end" className="math-text-normal">O</text>
 
           {/* Values on axes (1, -1) */}
-          <text x={cx + R + 8} y={cy + 22} fill="#475569" fontWeight="bold" fontSize="16" className="math-text-normal">1</text>
-          <text x={cx - R - 22} y={cy + 22} fill="#475569" fontWeight="bold" fontSize="16" className="math-text-normal">-1</text>
-          <text x={cx - 15} y={cy - R - 8} fill="#475569" fontWeight="bold" fontSize="16" textAnchor="end" className="math-text-normal">1</text>
-          <text x={cx - 15} y={cy + R + 20} fill="#475569" fontWeight="bold" fontSize="16" textAnchor="end" className="math-text-normal">-1</text>
+          <text x={cx + R + 8} y={cy + 22} fill={palette.axisLabel} fontWeight="bold" fontSize="16" className="math-text-normal">1</text>
+          <text x={cx - R - 22} y={cy + 22} fill={palette.axisLabel} fontWeight="bold" fontSize="16" className="math-text-normal">-1</text>
+          <text x={cx - 15} y={cy - R - 8} fill={palette.axisLabel} fontWeight="bold" fontSize="16" textAnchor="end" className="math-text-normal">1</text>
+          <text x={cx - 15} y={cy + R + 20} fill={palette.axisLabel} fontWeight="bold" fontSize="16" textAnchor="end" className="math-text-normal">-1</text>
 
           {/* Tangent and Cotangent Axes */}
           {showTanCot && (
@@ -444,13 +447,13 @@ const TrigonometricCircle = () => {
           )}
 
           {/* Point M and vector OM */}
-          <line x1={cx} y1={cy} x2={px} y2={py} stroke="#0f172a" strokeWidth="2" />
-          <circle cx={px} cy={py} r="8" fill="#0f172a" />
-          <circle cx={px} cy={py} r="16" fill="transparent" stroke="#0f172a" strokeWidth="2" opacity="0.2" />
+          <line x1={cx} y1={cy} x2={px} y2={py} stroke={palette.textPrimary} strokeWidth="2" />
+          <circle cx={px} cy={py} r="8" fill={palette.textPrimary} />
+          <circle cx={px} cy={py} r="16" fill="transparent" stroke={palette.textPrimary} strokeWidth="2" opacity="0.2" />
           <text 
             x={px + (cosA >= 0 ? 15 : -15)} 
             y={py + (sinA >= 0 ? -15 : 15)} 
-            fill="#0f172a" fontWeight="bold" fontSize="16"
+            fill={palette.textPrimary} fontWeight="bold" fontSize="16"
             textAnchor={cosA >= 0 ? "start" : "end"}
             className="math-text-normal"
           >
@@ -460,30 +463,30 @@ const TrigonometricCircle = () => {
         </div>
 
         {anyGraphShow && (
-          <div className="trig-graph-canvas" style={{ height: '250px', flexShrink: 0, border: '1px solid var(--border-color)', borderRadius: '8px', background: 'white', overflow: 'hidden', position: 'relative', minWidth: 0 }}>
+          <div className="trig-graph-canvas" style={{ height: '250px', flexShrink: 0, border: '1px solid var(--border-color)', borderRadius: '8px', background: palette.canvasBg, overflow: 'hidden', position: 'relative', minWidth: 0 }}>
             <svg width="100%" height="100%">
               <defs>
                 <marker id="arrow-graph" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                  <path d="M 0 0 L 10 5 L 0 10 z" fill="#475569" />
+                  <path d="M 0 0 L 10 5 L 0 10 z" fill={palette.axis} />
                 </marker>
               </defs>
               
               {/* X axis */}
-              <line x1="20" y1={graphCy} x2={svgSize.width - 20} y2={graphCy} stroke="#475569" strokeWidth="2" markerEnd="url(#arrow-graph)" />
-              <text x={svgSize.width - 20} y={graphCy - 10} fill="#475569" fontWeight="bold" fontSize="16" textAnchor="end" className="math-text-normal">x (rad)</text>
+              <line x1="20" y1={graphCy} x2={svgSize.width - 20} y2={graphCy} stroke={palette.axis} strokeWidth="2" markerEnd="url(#arrow-graph)" />
+              <text x={svgSize.width - 20} y={graphCy - 10} fill={palette.axisLabel} fontWeight="bold" fontSize="16" textAnchor="end" className="math-text-normal">x (rad)</text>
 
               {/* Y axis */}
-              <line x1={graphCx} y1="230" x2={graphCx} y2="20" stroke="#475569" strokeWidth="2" markerEnd="url(#arrow-graph)" />
-              <text x={graphCx + 15} y={20} fill="#475569" fontWeight="bold" fontSize="16" className="math-text-normal">y</text>
+              <line x1={graphCx} y1="230" x2={graphCx} y2="20" stroke={palette.axis} strokeWidth="2" markerEnd="url(#arrow-graph)" />
+              <text x={graphCx + 15} y={20} fill={palette.axisLabel} fontWeight="bold" fontSize="16" className="math-text-normal">y</text>
               
               {/* Origin */}
-              <text x={graphCx - 15} y={graphCy + 20} fill="#475569" fontWeight="bold" fontSize="14" textAnchor="end" className="math-text-normal">0</text>
+              <text x={graphCx - 15} y={graphCy + 20} fill={palette.axisLabel} fontWeight="bold" fontSize="14" textAnchor="end" className="math-text-normal">0</text>
               
               {/* Y-axis labels 1, -1 */}
-              <line x1={graphCx - 5} y1={graphCy - graphScaleY} x2={graphCx + 5} y2={graphCy - graphScaleY} stroke="#475569" strokeWidth="2" />
-              <text x={graphCx - 10} y={graphCy - graphScaleY + 5} fill="#475569" fontWeight="bold" fontSize="14" textAnchor="end" className="math-text-normal">1</text>
-              <line x1={graphCx - 5} y1={graphCy + graphScaleY} x2={graphCx + 5} y2={graphCy + graphScaleY} stroke="#475569" strokeWidth="2" />
-              <text x={graphCx - 10} y={graphCy + graphScaleY + 5} fill="#475569" fontWeight="bold" fontSize="14" textAnchor="end" className="math-text-normal">-1</text>
+              <line x1={graphCx - 5} y1={graphCy - graphScaleY} x2={graphCx + 5} y2={graphCy - graphScaleY} stroke={palette.axis} strokeWidth="2" />
+              <text x={graphCx - 10} y={graphCy - graphScaleY + 5} fill={palette.axisLabel} fontWeight="bold" fontSize="14" textAnchor="end" className="math-text-normal">1</text>
+              <line x1={graphCx - 5} y1={graphCy + graphScaleY} x2={graphCx + 5} y2={graphCy + graphScaleY} stroke={palette.axis} strokeWidth="2" />
+              <text x={graphCx - 10} y={graphCy + graphScaleY + 5} fill={palette.axisLabel} fontWeight="bold" fontSize="14" textAnchor="end" className="math-text-normal">-1</text>
 
               {/* X-axis ticks */}
               {[-2*Math.PI, -3*Math.PI/2, -Math.PI, -Math.PI/2, Math.PI/2, Math.PI, 3*Math.PI/2, 2*Math.PI].map((tick, i) => (
@@ -491,11 +494,11 @@ const TrigonometricCircle = () => {
                   <line 
                     x1={graphCx + tick * safeGraphScaleX} y1={graphCy - 5} 
                     x2={graphCx + tick * safeGraphScaleX} y2={graphCy + 5} 
-                    stroke="#475569" strokeWidth="2" 
+                    stroke={palette.axis} strokeWidth="2" 
                   />
                   <text 
                     x={graphCx + tick * safeGraphScaleX} y={graphCy + 25} 
-                    fill="#475569" fontSize="14" textAnchor="middle" className="math-text-normal"
+                    fill={palette.axisLabel} fontSize="14" textAnchor="middle" className="math-text-normal"
                   >
                     {['-2π', '-3π/2', '-π', '-π/2', 'π/2', 'π', '3π/2', '2π'][i]}
                   </text>
@@ -508,7 +511,7 @@ const TrigonometricCircle = () => {
                   <line 
                     x1={graphCx + alpha * safeGraphScaleX} y1={20} 
                     x2={graphCx + alpha * safeGraphScaleX} y2={230} 
-                    stroke="#94a3b8" strokeWidth="1" strokeDasharray="4,4" 
+                    stroke={palette.textMuted} strokeWidth="1" strokeDasharray="4,4" 
                   />
                   <text 
                     x={graphCx + alpha * safeGraphScaleX + 5} y={35} 

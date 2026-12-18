@@ -35,7 +35,7 @@ import { GRADE_10_CURRICULUM } from '../data/grade10Curriculum';
 import { GRADE_11_CURRICULUM } from '../data/grade11Curriculum';
 import { GRADE_12_CURRICULUM } from '../data/grade12Curriculum';
 import DailyReview from '../components/DailyReview';
-import { getClasses, subscribeToClasses } from '../services/classService';
+import { getClasses, subscribeToClasses, getDisplayStudentCode } from '../services/classService';
 import { getExams, getStudentHistory, getGamification, subscribeToExams } from '../services/examService';
 import { getNotices, saveNotice, deleteNotice, subscribeToNotices } from '../services/noticeService';
 import { getAssignments, subscribeToAssignments } from '../services/assignmentService';
@@ -62,13 +62,88 @@ const CURRICULUM_MAP = {
   '12': GRADE_12_CURRICULUM,
 };
 
+function findStudentInfoInClasses(classes, studentId) {
+  if (!studentId || !Array.isArray(classes)) return null;
+  const normalizedTarget = String(studentId).trim().toLowerCase();
+  for (const cls of classes) {
+    const found = (cls.students || []).find((s) => {
+      if (!s) return false;
+      if (String(s.id || '').trim().toLowerCase() === normalizedTarget) return true;
+      const code = getDisplayStudentCode(s, cls.id);
+      if (code && code.trim().toLowerCase() === normalizedTarget) return true;
+      if (s.phone && String(s.phone).trim().toLowerCase() === normalizedTarget) return true;
+      return false;
+    });
+    if (found) {
+      return {
+        grade: String(cls.grade || '12'),
+        className: cls.name || '',
+        school: cls.school || '',
+        classId: cls.id || '',
+        name: found.name || '',
+      };
+    }
+  }
+  return null;
+}
+
+function getNoticeTimestampMs(notice) {
+  const candidates = [notice?.editedAt, notice?.createdAt, notice?.updatedAt];
+  for (const raw of candidates) {
+    if (!raw) continue;
+    const ms = new Date(raw).getTime();
+    if (Number.isFinite(ms) && ms > 0) return ms;
+  }
+  return 0;
+}
+
+function formatRealtimeNoticeDate(notice, nowMs) {
+  const ts = getNoticeTimestampMs(notice);
+  if (!ts) return notice?.date || '';
+  const d = new Date(ts);
+  const now = new Date(nowMs || Date.now());
+  const yesterday = new Date(now);
+  yesterday.setDate(yesterday.getDate() - 1);
+
+  const hh = String(d.getHours()).padStart(2, '0');
+  const mm = String(d.getMinutes()).padStart(2, '0');
+
+  let timeStr;
+  if (d.toDateString() === now.toDateString()) {
+    timeStr = `Hôm nay lúc ${hh}:${mm}`;
+  } else if (d.toDateString() === yesterday.toDateString()) {
+    timeStr = `Hôm qua lúc ${hh}:${mm}`;
+  } else {
+    const dd = String(d.getDate()).padStart(2, '0');
+    const mo = String(d.getMonth() + 1).padStart(2, '0');
+    const yyyy = d.getFullYear();
+    timeStr = `${dd}/${mo}/${yyyy} lúc ${hh}:${mm}`;
+  }
+
+  const createdMs = notice?.createdAt ? new Date(notice.createdAt).getTime() : 0;
+  const editedMs = notice?.editedAt ? new Date(notice.editedAt).getTime() : 0;
+  if (Number.isFinite(editedMs) && Number.isFinite(createdMs) && editedMs > createdMs + 5000) {
+    return `Cập nhật • ${timeStr}`;
+  }
+  return timeStr;
+}
+
 const Dashboard = () => {
   const navigate = useNavigate();
   const { role, isTeacher, isStudent, currentStudentId } = useRole();
   const [isSavingNotice, setIsSavingNotice] = useState(false);
 
   // Xác định thông tin lớp và khối của học sinh
-  const [studentInfo, setStudentInfo] = useState({ grade: '12', className: 'Lớp 12T6', classId: '' });
+  const [studentInfo, setStudentInfo] = useState(() => {
+    try {
+      const raw = localStorage.getItem('edumanager_classes_data_v2');
+      const cachedClasses = raw ? JSON.parse(raw) : [];
+      const matched = findStudentInfoInClasses(cachedClasses, currentStudentId);
+      if (matched) return matched;
+    } catch {}
+    return { grade: '', className: '', classId: '' };
+  });
+  const [nowTick, setNowTick] = useState(() => Date.now());
   const [completedExamsMap, setCompletedExamsMap] = useState({});
   const [allExamsList, setAllExamsList] = useState([]);
   const [allAssignmentsList, setAllAssignmentsList] = useState(() => {
@@ -164,20 +239,31 @@ const Dashboard = () => {
     const unsubNotices = subscribeToNotices(syncNoticesFromCloud);
     const handleNoticesUpdated = () => syncNoticesFromCloud();
     const handleVisible = () => {
-      if (document.visibilityState === 'visible') syncNoticesFromCloud();
+      if (document.visibilityState === 'visible') {
+        setNowTick(Date.now());
+        syncNoticesFromCloud();
+      }
+    };
+    const handleStorage = (e) => {
+      if (e.key === 'edumanager_notices') syncNoticesFromCloud();
     };
 
     window.addEventListener('notices_updated', handleNoticesUpdated);
+    window.addEventListener('storage', handleStorage);
     window.addEventListener('focus', handleVisible);
     document.addEventListener('visibilitychange', handleVisible);
     const pollId = setInterval(() => {
-      if (!document.hidden) syncNoticesFromCloud();
+      if (!document.hidden) {
+        setNowTick(Date.now());
+        syncNoticesFromCloud();
+      }
     }, 15000);
 
     return () => {
       active = false;
       unsubNotices();
       window.removeEventListener('notices_updated', handleNoticesUpdated);
+      window.removeEventListener('storage', handleStorage);
       window.removeEventListener('focus', handleVisible);
       document.removeEventListener('visibilitychange', handleVisible);
       clearInterval(pollId);
@@ -214,12 +300,9 @@ const Dashboard = () => {
         setAllExamsList(exams || []);
         setAllAssignmentsList(Array.isArray(assignments) ? assignments : []);
 
-        for (const cls of (classes || [])) {
-          const found = cls.students?.find(s => s.id === currentStudentId);
-          if (found) {
-            setStudentInfo({ grade: cls.grade || '12', className: cls.name, school: cls.school, classId: cls.id, name: found.name });
-            break;
-          }
+        const matchedStudent = findStudentInfoInClasses(classes || [], currentStudentId);
+        if (matchedStudent) {
+          setStudentInfo(matchedStudent);
         }
 
         if (isStudent && currentStudentId) {
@@ -307,6 +390,7 @@ const Dashboard = () => {
     if (!noticeForm.title.trim() || !noticeForm.content.trim()) return;
 
     const now = new Date();
+    const nowIso = now.toISOString();
     const formattedDate = `Hôm nay lúc ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
     const noticeId = editingNotice ? editingNotice.id : crypto.randomUUID();
 
@@ -316,6 +400,9 @@ const Dashboard = () => {
       content: noticeForm.content.trim(),
       author: editingNotice?.author || 'Thầy Lê Công Chức',
       date: formattedDate,
+      createdAt: editingNotice?.createdAt || nowIso,
+      updatedAt: nowIso,
+      editedAt: editingNotice ? nowIso : null,
       isPinned: Boolean(noticeForm.isPinned),
       targetClass: noticeForm.targetClass || 'ALL',
     };
@@ -353,7 +440,7 @@ const Dashboard = () => {
     }
   };
 
-  const studentGrade = isStudent ? studentInfo.grade : '12';
+  const studentGrade = isStudent ? (studentInfo.grade || '12') : '12';
   const currentCurriculum = CURRICULUM_MAP[studentGrade] || GRADE_12_CURRICULUM;
 
   // Trạng thái Avatar và Khung viền (đồng bộ với Sidebar góc trái dưới & đa thiết bị)
@@ -664,17 +751,27 @@ const Dashboard = () => {
     };
   });
 
-  // Lọc thông báo hiển thị cho học sinh và giáo viên
-  const displayedNotices = isTeacher
+  // Lọc và sắp xếp thông báo hiển thị cho học sinh và giáo viên
+  const displayedNotices = (isTeacher
     ? notices
     : notices.filter(n => {
         const target = (n.targetClass || 'ALL').trim();
-        if (!target || target === 'ALL') return true;
-        if (target.toLowerCase().startsWith('khoi ') || target.toLowerCase().startsWith('khối ')) {
-          return target.split(/\s+/)[1] === String(studentInfo.grade);
+        if (!target || target.toUpperCase() === 'ALL') return true;
+        const gradeMatch = target.match(/^(?:kh[oôố]i|grade)[-\s]*(\d{2})$/i);
+        if (gradeMatch) {
+          return Boolean(studentInfo.grade) && gradeMatch[1] === String(studentInfo.grade);
         }
-        return target === studentInfo.classId || target === studentInfo.className;
-      });
+        if (studentInfo.classId && target === String(studentInfo.classId)) return true;
+        if (studentInfo.className && target.toLowerCase() === String(studentInfo.className).trim().toLowerCase()) {
+          return true;
+        }
+        return false;
+      })
+  ).slice().sort((a, b) => {
+    const pinDiff = (b.isPinned ? 1 : 0) - (a.isPinned ? 1 : 0);
+    if (pinDiff !== 0) return pinDiff;
+    return getNoticeTimestampMs(b) - getNoticeTimestampMs(a);
+  });
 
   // --- TEACHER SPECIFIC DATA ---
   const teacherStats = {
@@ -1218,7 +1315,7 @@ const Dashboard = () => {
                       )}
                     </div>
                     <div className="flex items-center gap-2" style={{ marginLeft: 'auto', flexShrink: 0 }}>
-                      <span className="notice-time">{n.date}</span>
+                      <span className="notice-time">{formatRealtimeNoticeDate(n, nowTick)}</span>
                       {isTeacher && (
                         <div className="flex items-center gap-1.5" style={{ marginLeft: '4px' }}>
                           <button 
@@ -1507,7 +1604,7 @@ const Dashboard = () => {
                           )}
                         </div>
                         <div className="flex items-center gap-2" style={{ marginLeft: 'auto', flexShrink: 0 }}>
-                          <span className="notice-time">{n.date}</span>
+                          <span className="notice-time">{formatRealtimeNoticeDate(n, nowTick)}</span>
                           <div className="flex items-center gap-1.5" style={{ marginLeft: '4px' }}>
                             <button 
                               onClick={() => handleOpenNoticeModal(n)}
@@ -1658,9 +1755,16 @@ const Dashboard = () => {
                   onChange={(e) => setNoticeForm({ ...noticeForm, targetClass: e.target.value })}
                 >
                   <option value="ALL">Tất cả các lớp (Công khai)</option>
-                  {classList.map(cls => (
-                    <option key={cls.id} value={cls.name}>{cls.name}</option>
-                  ))}
+                  <optgroup label="Theo khối">
+                    <option value="Khối 10">Khối 10</option>
+                    <option value="Khối 11">Khối 11</option>
+                    <option value="Khối 12">Khối 12</option>
+                  </optgroup>
+                  <optgroup label="Theo lớp">
+                    {classList.map(cls => (
+                      <option key={cls.id} value={cls.name}>{cls.name}</option>
+                    ))}
+                  </optgroup>
                 </select>
               </div>
 

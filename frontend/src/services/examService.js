@@ -907,6 +907,9 @@ function examToRow(exam) {
     latex_bulk_code: exam.latexBulkCode || null,
     updated_at: new Date().toISOString(),
   };
+  if (exam.createdAt) {
+    row.created_at = exam.createdAt;
+  }
   return row;
 }
 
@@ -1280,6 +1283,13 @@ export function subscribeToExamRooms(onChange) {
         if (k.startsWith('exam_room_') && onChange) {
           onChange(payload?.new?.value || { id: k.replace('exam_room_', '') });
         }
+      }
+    )
+    .on(
+      'postgres_changes',
+      { event: '*', schema: 'public', table: 'exam_rooms' },
+      (payload) => {
+        if (onChange) onChange(payload?.new || payload?.old || {});
       }
     )
     .subscribe();

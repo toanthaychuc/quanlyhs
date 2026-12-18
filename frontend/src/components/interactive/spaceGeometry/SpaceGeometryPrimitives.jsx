@@ -3,6 +3,7 @@ import { useFrame, useThree } from '@react-three/fiber';
 import { Html, Line } from '@react-three/drei';
 import * as THREE from 'three';
 import { renderFullscreenPortal } from '../GeometryModals';
+import { useDarkTheme, getInteractivePalette } from '../../../hooks/useDarkTheme';
 import {
   isSegmentOnFace,
   buildShapeTriangles,
@@ -148,14 +149,14 @@ export const ShapeHierarchySelect = ({ value, onChange, categories = [], shapes 
         }}
       >
         <div style={{ display: 'flex', flexDirection: 'column', overflow: 'hidden' }}>
-          <span style={{ fontSize: '11px', color: '#64748b', fontWeight: 600 }}>
+          <span style={{ fontSize: '11px', color: 'var(--text-secondary, #64748b)', fontWeight: 600 }}>
             {currentShape?.categoryName || 'Mô hình'}
           </span>
           <span
             style={{
               fontSize: '13.5px',
               fontWeight: 600,
-              color: '#1e293b',
+              color: 'var(--text-primary, #1e293b)',
               whiteSpace: 'nowrap',
               textOverflow: 'ellipsis',
               overflow: 'hidden',
@@ -167,7 +168,7 @@ export const ShapeHierarchySelect = ({ value, onChange, categories = [], shapes 
         <span
           style={{
             fontSize: '13px',
-            color: '#64748b',
+            color: 'var(--text-secondary, #64748b)',
             transform: isOpen ? 'rotate(180deg)' : 'none',
             transition: 'transform 0.2s',
           }}
@@ -196,10 +197,10 @@ export const ShapeHierarchySelect = ({ value, onChange, categories = [], shapes 
               className="custom-scrollbar"
               style={{
                 width: Math.max(250, pos.width),
-                background: '#ffffff',
+                background: 'var(--surface-color, #ffffff)',
                 borderRadius: '10px',
-                border: '1px solid #e2e8f0',
-                boxShadow: '0 10px 25px -5px rgba(0,0,0,0.15)',
+                border: '1px solid var(--border-color, #e2e8f0)',
+                boxShadow: '0 10px 25px -5px rgba(0,0,0,0.22)',
                 padding: '8px',
                 display: 'flex',
                 flexDirection: 'column',
@@ -225,10 +226,10 @@ export const ShapeHierarchySelect = ({ value, onChange, categories = [], shapes 
                       display: 'flex',
                       alignItems: 'center',
                       justifyContent: 'space-between',
-                      background: isActive ? '#f8fafc' : 'transparent',
+                      background: isActive ? 'var(--surface-raised, #f8fafc)' : 'transparent',
                       fontWeight: isActive ? 600 : 500,
                       fontSize: '14px',
-                      color: isActive ? '#0f172a' : '#334155',
+                      color: isActive ? 'var(--text-primary, #0f172a)' : 'var(--text-secondary, #334155)',
                       transition: 'all 0.15s',
                     }}
                   >
@@ -236,7 +237,7 @@ export const ShapeHierarchySelect = ({ value, onChange, categories = [], shapes 
                       <span style={{ fontSize: '16px' }}>{category.icon}</span>
                       <span>{category.name}</span>
                     </div>
-                    <span style={{ fontSize: '12px', color: isActive ? '#2563eb' : '#94a3b8' }}>▶</span>
+                    <span style={{ fontSize: '12px', color: isActive ? 'var(--primary-color, #2563eb)' : 'var(--text-muted, #94a3b8)' }}>▶</span>
                   </div>
                 );
               })}
@@ -248,10 +249,10 @@ export const ShapeHierarchySelect = ({ value, onChange, categories = [], shapes 
                 className="custom-scrollbar"
                 style={{
                   width: 268,
-                  background: '#ffffff',
+                  background: 'var(--surface-color, #ffffff)',
                   borderRadius: '10px',
-                  border: '1px solid #e2e8f0',
-                  boxShadow: '0 10px 25px -5px rgba(0,0,0,0.15)',
+                  border: '1px solid var(--border-color, #e2e8f0)',
+                  boxShadow: '0 10px 25px -5px rgba(0,0,0,0.22)',
                   padding: '8px',
                   display: 'flex',
                   flexDirection: 'column',
@@ -277,21 +278,21 @@ export const ShapeHierarchySelect = ({ value, onChange, categories = [], shapes 
                           display: 'flex',
                           alignItems: 'center',
                           justifyContent: 'space-between',
-                          background: isActive ? '#f8fafc' : 'transparent',
+                          background: isActive ? 'var(--surface-raised, #f8fafc)' : 'transparent',
                           fontWeight: isActive ? 600 : 500,
                           fontSize: '13.5px',
-                          color: isActive ? '#0f172a' : '#334155',
+                          color: isActive ? 'var(--text-primary, #0f172a)' : 'var(--text-secondary, #334155)',
                           transition: 'all 0.15s',
                         }}
                       >
                         <span>{sg.name}</span>
-                        <span style={{ fontSize: '12px', color: isActive ? '#2563eb' : '#94a3b8' }}>▶</span>
+                        <span style={{ fontSize: '12px', color: isActive ? 'var(--primary-color, #2563eb)' : 'var(--text-muted, #94a3b8)' }}>▶</span>
                       </div>
                     );
                   })}
 
                 {activeCat.items && activeCat.items.length > 0 && activeCat.subgroups && (
-                  <div style={{ height: '1px', background: '#e2e8f0', margin: '4px 0' }} />
+                  <div style={{ height: '1px', background: 'var(--border-color, #e2e8f0)', margin: '4px 0' }} />
                 )}
 
                 {activeCat.items &&
@@ -314,10 +315,10 @@ export const ShapeHierarchySelect = ({ value, onChange, categories = [], shapes 
                             display: 'flex',
                             alignItems: 'center',
                             justifyContent: 'space-between',
-                            background: isActive ? '#f8fafc' : isCurrentInSub ? '#eff6ff' : 'transparent',
+                            background: isActive ? 'var(--surface-raised, #f8fafc)' : isCurrentInSub ? 'var(--accent-soft, #eff6ff)' : 'transparent',
                             fontWeight: isActive || isCurrentInSub ? 600 : 500,
                             fontSize: '13.5px',
-                            color: isCurrentInSub ? '#1d4ed8' : isActive ? '#0f172a' : '#334155',
+                            color: isCurrentInSub ? 'var(--primary-color, #1d4ed8)' : isActive ? 'var(--text-primary, #0f172a)' : 'var(--text-secondary, #334155)',
                             transition: 'all 0.15s',
                           }}
                         >
@@ -325,7 +326,7 @@ export const ShapeHierarchySelect = ({ value, onChange, categories = [], shapes 
                           <span
                             style={{
                               fontSize: '12px',
-                              color: isActive || isCurrentInSub ? '#2563eb' : '#94a3b8',
+                              color: isActive || isCurrentInSub ? 'var(--primary-color, #2563eb)' : 'var(--text-muted, #94a3b8)',
                             }}
                           >
                             ▶
@@ -351,8 +352,8 @@ export const ShapeHierarchySelect = ({ value, onChange, categories = [], shapes 
                           borderRadius: '8px',
                           cursor: 'pointer',
                           fontSize: '13.5px',
-                          background: isSelected ? '#dbeafe' : 'transparent',
-                          color: isSelected ? '#1d4ed8' : '#334155',
+                          background: isSelected ? 'var(--accent-soft, #dbeafe)' : 'transparent',
+                          color: isSelected ? 'var(--primary-color, #1d4ed8)' : 'var(--text-secondary, #334155)',
                           fontWeight: isSelected ? 600 : 500,
                           transition: 'all 0.15s',
                         }}
@@ -370,10 +371,10 @@ export const ShapeHierarchySelect = ({ value, onChange, categories = [], shapes 
                 className="custom-scrollbar"
                 style={{
                   width: 225,
-                  background: '#ffffff',
+                  background: 'var(--surface-color, #ffffff)',
                   borderRadius: '10px',
-                  border: '1px solid #e2e8f0',
-                  boxShadow: '0 10px 25px -5px rgba(0,0,0,0.15)',
+                  border: '1px solid var(--border-color, #e2e8f0)',
+                  boxShadow: '0 10px 25px -5px rgba(0,0,0,0.22)',
                   padding: '8px',
                   display: 'flex',
                   flexDirection: 'column',
@@ -398,10 +399,10 @@ export const ShapeHierarchySelect = ({ value, onChange, categories = [], shapes 
                           display: 'flex',
                           alignItems: 'center',
                           justifyContent: 'space-between',
-                          background: isActive ? '#f8fafc' : isCurrentInSub ? '#eff6ff' : 'transparent',
+                          background: isActive ? 'var(--surface-raised, #f8fafc)' : isCurrentInSub ? 'var(--accent-soft, #eff6ff)' : 'transparent',
                           fontWeight: isActive || isCurrentInSub ? 600 : 500,
                           fontSize: '13.5px',
-                          color: isCurrentInSub ? '#1d4ed8' : isActive ? '#0f172a' : '#334155',
+                          color: isCurrentInSub ? 'var(--primary-color, #1d4ed8)' : isActive ? 'var(--text-primary, #0f172a)' : 'var(--text-secondary, #334155)',
                           transition: 'all 0.15s',
                         }}
                       >
@@ -409,7 +410,7 @@ export const ShapeHierarchySelect = ({ value, onChange, categories = [], shapes 
                         <span
                           style={{
                             fontSize: '12px',
-                            color: isActive || isCurrentInSub ? '#2563eb' : '#94a3b8',
+                            color: isActive || isCurrentInSub ? 'var(--primary-color, #2563eb)' : 'var(--text-muted, #94a3b8)',
                           }}
                         >
                           ▶
@@ -432,8 +433,8 @@ export const ShapeHierarchySelect = ({ value, onChange, categories = [], shapes 
                         borderRadius: '8px',
                         cursor: 'pointer',
                         fontSize: '13.5px',
-                        background: isSelected ? '#dbeafe' : 'transparent',
-                        color: isSelected ? '#1d4ed8' : '#334155',
+                        background: isSelected ? 'var(--accent-soft, #dbeafe)' : 'transparent',
+                        color: isSelected ? 'var(--primary-color, #1d4ed8)' : 'var(--text-secondary, #334155)',
                         fontWeight: isSelected ? 600 : 500,
                         transition: 'all 0.15s',
                       }}
@@ -451,10 +452,10 @@ export const ShapeHierarchySelect = ({ value, onChange, categories = [], shapes 
                 className="custom-scrollbar"
                 style={{
                   width: 175,
-                  background: '#ffffff',
+                  background: 'var(--surface-color, #ffffff)',
                   borderRadius: '10px',
-                  border: '1px solid #e2e8f0',
-                  boxShadow: '0 10px 25px -5px rgba(0,0,0,0.15)',
+                  border: '1px solid var(--border-color, #e2e8f0)',
+                  boxShadow: '0 10px 25px -5px rgba(0,0,0,0.22)',
                   padding: '8px',
                   display: 'flex',
                   flexDirection: 'column',
@@ -477,8 +478,8 @@ export const ShapeHierarchySelect = ({ value, onChange, categories = [], shapes 
                         borderRadius: '8px',
                         cursor: 'pointer',
                         fontSize: '13.5px',
-                        background: isSelected ? '#dbeafe' : 'transparent',
-                        color: isSelected ? '#1d4ed8' : '#334155',
+                        background: isSelected ? 'var(--accent-soft, #dbeafe)' : 'transparent',
+                        color: isSelected ? 'var(--primary-color, #1d4ed8)' : 'var(--text-secondary, #334155)',
                         fontWeight: isSelected ? 600 : 500,
                         transition: 'all 0.15s',
                       }}
@@ -545,6 +546,7 @@ const PlaneEdgeLine = ({
   lineWidth = 2.5,
   renderOrder = 9,
 }) => {
+  const isDark = useDarkTheme();
   const solidRef = useRef();
   const dashedRef = useRef();
 
@@ -624,6 +626,7 @@ export const PlaneMesh = ({
   isSelectedByCursor = false,
   onSelect,
 }) => {
+  const isDark = useDarkTheme();
   const [hovered, setHovered] = useState(false);
   const downPosRef = useRef({ x: 0, y: 0 });
 
@@ -933,19 +936,20 @@ export const Circle3DMesh = ({ center, edgePt, refPt }) => {
 };
 
 export const TextNote3D = ({ pos, text, mounted }) => {
+  const isDark = useDarkTheme();
   if (!pos || !text || !mounted) return null;
   return (
     <Html position={[pos.x, pos.y + 0.25, pos.z]} center distanceFactor={12} style={{ pointerEvents: 'none' }}>
       <div
         style={{
-          background: 'rgba(255, 255, 255, 0.94)',
-          border: '1px solid #cbd5e1',
+          background: isDark ? 'rgba(17, 34, 64, 0.94)' : 'rgba(255, 255, 255, 0.94)',
+          border: isDark ? '1px solid #334155' : '1px solid #cbd5e1',
           borderRadius: '8px',
           padding: '2px 8px',
           fontSize: '12.5px',
           fontWeight: 700,
-          color: '#1e293b',
-          boxShadow: '0 2px 6px rgba(15, 23, 42, 0.14)',
+          color: isDark ? '#e2e8f0' : '#1e293b',
+          boxShadow: '0 2px 6px rgba(15, 23, 42, 0.22)',
           whiteSpace: 'nowrap',
           userSelect: 'none',
         }}
@@ -1017,6 +1021,7 @@ export const ShapeEdge = ({
   isSelected = false,
   onSelect,
 }) => {
+  const isDark = useDarkTheme();
   const solidRef = useRef();
   const dashedRef = useRef();
   const [hovered, setHovered] = useState(false);
@@ -1138,11 +1143,11 @@ export const ShapeEdge = ({
           renderOrder={13}
         />
       )}
-      <Line ref={solidRef} points={pts} color={isSelected ? '#f59e0b' : isHover ? '#0284c7' : '#475569'} lineWidth={isHighlighted ? 3 : 2} />
+      <Line ref={solidRef} points={pts} color={isSelected ? '#f59e0b' : isHover ? '#0284c7' : isDark ? '#cbd5e1' : '#475569'} lineWidth={isHighlighted ? 3 : 2} />
       <Line
         ref={dashedRef}
         points={pts}
-        color={isSelected ? '#f59e0b' : isHover ? '#0284c7' : '#64748b'}
+        color={isSelected ? '#f59e0b' : isHover ? '#0284c7' : isDark ? '#94a3b8' : '#64748b'}
         lineWidth={isHighlighted ? 3 : 2}
         dashed
         dashSize={0.2}
@@ -1369,6 +1374,7 @@ export const DraggableVertex = ({
   onDragEnd,
   mounted,
 }) => {
+  const isDark = useDarkTheme();
   const [hovered, setHovered] = useState(false);
   const [isDragging, setIsDragging] = useState(false);
   const isDraggingRef = useRef(false);
@@ -1556,7 +1562,9 @@ export const DraggableVertex = ({
         : '#2563eb'
       : isCustom
         ? '#10b981'
-        : '#334155';
+        : isDark
+          ? '#cbd5e1'
+          : '#334155';
 
   const shouldRenderDot = !hideDot && (showVertexDots || isSelected || hovered || isEditing || isCustom);
 
@@ -1681,13 +1689,15 @@ export const DraggableVertex = ({
                     : isCustom
                       ? '#059669'
                       : isEditing
-                        ? '#1d4ed8'
-                        : '#0f172a',
+                        ? isDark ? '#60a5fa' : '#1d4ed8'
+                        : isDark ? '#f1f5f9' : '#0f172a',
               fontWeight: 'bold',
               fontSize: isEditing ? '20px' : isCustom ? '16px' : '18px',
               fontFamily: 'serif',
               transform: 'translate(14px, 0px)',
-              textShadow: '1px 1px 0 #fff, -1px -1px 0 #fff, 1px -1px 0 #fff, -1px 1px 0 #fff',
+              textShadow: isDark
+                ? '1px 1px 0 #0f1f3a, -1px -1px 0 #0f1f3a, 1px -1px 0 #0f1f3a, -1px 1px 0 #0f1f3a'
+                : '1px 1px 0 #fff, -1px -1px 0 #fff, 1px -1px 0 #fff, -1px 1px 0 #fff',
               userSelect: 'none',
               whiteSpace: 'nowrap',
             }}
@@ -1815,8 +1825,8 @@ const SvgDraggableLabel = ({ label, x, y, svgRef }) => {
         fontSize="18"
         fontWeight="bold"
         fontFamily="serif"
-        fill="#1e293b"
-        stroke="white"
+        fill="var(--text-primary, #1e293b)"
+        stroke="var(--surface-color, white)"
         strokeWidth="4"
         paintOrder="stroke"
       >
@@ -1834,6 +1844,8 @@ export const Plane2DViewer = ({
   customPoints = [],
   onClose,
 }) => {
+  const isDark = useDarkTheme();
+  const palette = getInteractivePalette(isDark);
   const [rotationZ, setRotationZ] = useState(0);
   const [zoom, setZoom] = useState(1);
   const [pan, setPan] = useState({ x: 0, y: 0 });
@@ -1994,9 +2006,10 @@ export const Plane2DViewer = ({
     >
       <div
         style={{
-          backgroundColor: 'white',
+          backgroundColor: 'var(--surface-color, white)',
+          border: '1px solid var(--border-color, #e2e8f0)',
           borderRadius: '16px',
-          boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.25)',
+          boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.35)',
           width: '100%',
           maxWidth: '896px',
           height: '80vh',
@@ -2008,8 +2021,8 @@ export const Plane2DViewer = ({
       >
         <div
           style={{
-            backgroundColor: '#f8fafc',
-            borderBottom: '1px solid #e2e8f0',
+            backgroundColor: 'var(--surface-raised, #f8fafc)',
+            borderBottom: '1px solid var(--border-color, #e2e8f0)',
             padding: '16px',
             display: 'flex',
             justifyContent: 'space-between',
@@ -2017,7 +2030,7 @@ export const Plane2DViewer = ({
             zIndex: 10,
           }}
         >
-          <h3 style={{ margin: 0, fontWeight: 'bold', color: '#1e293b', fontSize: '18px' }}>
+          <h3 style={{ margin: 0, fontWeight: 'bold', color: 'var(--text-primary, #1e293b)', fontSize: '18px' }}>
             Mặt phẳng ({planeLabels.join(', ')})
           </h3>
           <button
@@ -2028,7 +2041,7 @@ export const Plane2DViewer = ({
               border: 'none',
               borderRadius: '50%',
               cursor: 'pointer',
-              color: '#64748b',
+              color: 'var(--text-secondary, #64748b)',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
@@ -2043,7 +2056,7 @@ export const Plane2DViewer = ({
           style={{
             flex: 1,
             position: 'relative',
-            background: 'linear-gradient(to bottom right, #f8fafc, #f1f5f9)',
+            background: isDark ? palette.canvasBg : 'linear-gradient(to bottom right, #f8fafc, #f1f5f9)',
           }}
         >
           <svg
@@ -2089,7 +2102,7 @@ export const Plane2DViewer = ({
                 x2={line.p2.sx}
                 y2={line.p2.sy}
                 stroke={
-                  line.style === 'connection' ? '#0284c7' : line.style === 'shapeEdge' ? '#475569' : '#3b82f6'
+                  line.style === 'connection' ? '#38bdf8' : line.style === 'shapeEdge' ? (isDark ? '#94a3b8' : '#475569') : '#3b82f6'
                 }
                 strokeWidth={line.style === 'connection' ? 2.5 : 2}
                 strokeDasharray={line.style === 'connection' ? '6 4' : undefined}
@@ -2100,7 +2113,7 @@ export const Plane2DViewer = ({
             {centeredPoints.map((p) => {
               const sp = screenPosMap[p.label];
               if (!sp) return null;
-              return <circle key={`dot-${p.label}`} cx={sp.sx} cy={sp.sy} r="6" fill="#1e293b" />;
+              return <circle key={`dot-${p.label}`} cx={sp.sx} cy={sp.sy} r="6" fill={isDark ? '#e2e8f0' : '#1e293b'} />;
             })}
 
             {centeredPoints.map((p) => {
@@ -2125,17 +2138,17 @@ export const Plane2DViewer = ({
             <div
               style={{
                 pointerEvents: 'auto',
-                background: 'rgba(255, 255, 255, 0.95)',
+                background: isDark ? 'rgba(17, 34, 64, 0.95)' : 'rgba(255, 255, 255, 0.95)',
                 padding: '12px 24px',
                 borderRadius: '16px',
-                boxShadow: '0 4px 15px rgba(0,0,0,0.1)',
+                boxShadow: '0 4px 15px rgba(0,0,0,0.2)',
                 display: 'flex',
                 alignItems: 'center',
                 gap: '12px',
-                border: '1px solid #e2e8f0',
+                border: '1px solid var(--border-color, #e2e8f0)',
               }}
             >
-              <label style={{ fontSize: '14px', fontWeight: 'bold', color: '#334155' }}>Góc xoay:</label>
+              <label style={{ fontSize: '14px', fontWeight: 'bold', color: 'var(--text-primary, #334155)' }}>Góc xoay:</label>
               <input
                 type="range"
                 min="-180"
@@ -2144,7 +2157,7 @@ export const Plane2DViewer = ({
                 onChange={(e) => setRotationZ(Number(e.target.value))}
                 style={{ cursor: 'pointer' }}
               />
-              <span style={{ fontSize: '14px', color: '#64748b', minWidth: '40px', textAlign: 'right' }}>
+              <span style={{ fontSize: '14px', color: 'var(--text-secondary, #64748b)', minWidth: '40px', textAlign: 'right' }}>
                 {rotationZ}°
               </span>
             </div>

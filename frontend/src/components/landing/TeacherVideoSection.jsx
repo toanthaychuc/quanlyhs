@@ -94,7 +94,7 @@ const TeacherVideoSection = ({
           className={mobileView === 'video' ? 'active' : ''}
           onClick={() => setMobileView('video')}
         >
-          Video Quảng cáo (9:16)
+          Video giới thiệu
         </button>
       </div>
 

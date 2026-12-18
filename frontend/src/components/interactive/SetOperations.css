@@ -7,11 +7,11 @@
 
 .set-ops-controls h3 {
   margin: 0 0 15px 0;
-  color: #1e293b;
+  color: var(--text-primary);
 }
 
 .custom-expr-area {
-  background: var(--bg-tertiary, #f1f5f9);
+  background: var(--surface-color);
   padding: 16px;
   border-radius: 8px;
   margin-bottom: 15px;
@@ -21,7 +21,7 @@
 .expr-label {
   display: block;
   margin-bottom: 8px;
-  color: #475569;
+  color: var(--text-secondary);
   font-weight: 500;
   font-size: 14px;
 }
@@ -31,23 +31,25 @@
 }
 
 .expr-input-wrapper.invalid input {
-  border-color: #ef4444;
-  background-color: #fef2f2;
+  border-color: var(--danger-color, #ef4444);
+  background-color: rgba(239, 68, 68, 0.12);
 }
 
 .expr-input {
   width: 100%;
   padding: 10px 12px;
-  border: 1px solid #cbd5e1;
+  border: 1px solid var(--border-strong, #cbd5e1);
   border-radius: 6px;
+  background: var(--bg-color);
+  color: var(--text-primary);
   font-size: 18px;
   outline: none;
   transition: all 0.2s;
 }
 
 .expr-input:focus {
-  border-color: #3b82f6;
-  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+  border-color: var(--primary-color, #3b82f6);
+  box-shadow: 0 0 0 3px var(--accent-soft, rgba(59, 130, 246, 0.12));
 }
 
 .expr-keyboard {
@@ -58,37 +60,37 @@
 
 .expr-keyboard button {
   padding: 6px 12px;
-  background: white;
-  border: 1px solid #cbd5e1;
+  background: var(--surface-raised, #ffffff);
+  border: 1px solid var(--border-color, #cbd5e1);
   border-radius: 4px;
   cursor: pointer;
   font-weight: 500;
-  color: #334155;
+  color: var(--text-primary);
   transition: all 0.1s;
 }
 
 .expr-keyboard button:hover {
-  background: #f8fafc;
-  border-color: #94a3b8;
+  background: var(--bg-color-alt, #f8fafc);
+  border-color: var(--border-strong, #94a3b8);
 }
 
 .expr-keyboard button:active {
-  background: #e2e8f0;
+  background: var(--accent-soft, #e2e8f0);
 }
 
 .expr-keyboard .kbd-divider {
   width: 1px;
-  background: #cbd5e1;
+  background: var(--border-color, #cbd5e1);
   margin: 0 4px;
 }
 
 .expr-keyboard .clear-btn {
-  color: #ef4444;
+  color: var(--danger-color, #ef4444);
 }
 
 .expr-keyboard .clear-btn:hover {
-  background: #fef2f2;
-  border-color: #fca5a5;
+  background: rgba(239, 68, 68, 0.12);
+  border-color: rgba(239, 68, 68, 0.35);
 }
 
 .math-text {
@@ -107,7 +109,7 @@
 
 .set-ops-svg {
   display: block;
-  background: white;
+  background: var(--surface-color, white);
 }
 
 @media (max-width: 768px) {
@@ -131,7 +133,7 @@
     height: 48vh !important;
     min-height: 320px !important;
     flex: none !important;
-    background: #fff;
+    background: var(--surface-color, #fff);
     border-radius: 8px;
     border: 1px solid var(--border-color);
     margin-bottom: 24px;
@@ -153,9 +155,9 @@
   max-width: calc(100% - 90px);
   padding: 4px 12px;
   border-radius: 999px;
-  background: rgba(239, 246, 255, 0.94);
-  border: 1px solid rgba(59, 130, 246, 0.38);
-  color: #1d4ed8;
+  background: var(--accent-soft, rgba(239, 246, 255, 0.94));
+  border: 1px solid var(--border-strong, rgba(59, 130, 246, 0.38));
+  color: var(--primary-color, #1d4ed8);
   font-size: 0.92rem;
   font-weight: 700;
   box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);

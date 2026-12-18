@@ -297,6 +297,7 @@ export default function OnlineExamModal({ isOpen, onClose, exam, initialRoom = n
         exam_data: {
           id: exam.id,
           title: exam.title,
+          grade: exam.grade || null,
           duration: Number(duration),
           questions: exam.questions || [],
           pointsConfig: exam.pointsConfig || null,

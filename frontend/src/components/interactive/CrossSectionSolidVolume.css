@@ -30,8 +30,12 @@
 }
 
 .csv-sidebar::-webkit-scrollbar-thumb {
-  background: var(--border-color, #cbd5e1);
-  border-radius: 4px;
+  background: var(--border-strong, rgba(157, 92, 99, 0.24));
+  border-radius: 999px;
+}
+
+.csv-sidebar::-webkit-scrollbar-thumb:hover {
+  background: var(--primary-color, #9d5c63);
 }
 
 .csv-title-box {
@@ -504,5 +508,33 @@
     width: 185px;
     padding: 7px 9px;
   }
+}
+
+[data-theme='dark'] .csv-roots-btn {
+  background: rgba(14, 165, 233, 0.16);
+  border-color: rgba(56, 189, 248, 0.4);
+  color: #7dd3fc;
+}
+
+[data-theme='dark'] .csv-roots-btn:hover {
+  background: rgba(14, 165, 233, 0.26);
+}
+
+[data-theme='dark'] .csv-slider-badge {
+  background: rgba(245, 158, 11, 0.18);
+  border-color: rgba(251, 191, 36, 0.4);
+  color: #fcd34d;
+}
+
+[data-theme='dark'] .csv-play-slice-btn {
+  background: rgba(245, 158, 11, 0.16);
+  border-color: rgba(251, 191, 36, 0.45);
+  color: #fbbf24;
+}
+
+[data-theme='dark'] .csv-play-slice-btn:hover,
+[data-theme='dark'] .csv-play-slice-btn.active {
+  background: #f59e0b;
+  color: #ffffff;
 }
 

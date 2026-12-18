@@ -3,11 +3,19 @@
  * CRUD + realtime sync for teacher documents via Supabase with localStorage cache.
  */
 import supabase from '../lib/supabase';
+import { broadcastGlobalEvent, subscribeGlobalEvent } from './realtimeSync';
 
 const LOCAL_KEY = 'edumanager_teacher_documents';
 
 const isSupabaseReady = () =>
   Boolean(import.meta.env.VITE_SUPABASE_URL && import.meta.env.VITE_SUPABASE_ANON_KEY);
+
+function notifyDocumentsUpdated(payload = {}) {
+  if (typeof window !== 'undefined') {
+    window.dispatchEvent(new Event('documents_updated'));
+  }
+  broadcastGlobalEvent('documents_changed', payload);
+}
 
 function rowToDoc(row) {
   return {
@@ -89,7 +97,7 @@ export async function saveDocument(doc) {
 
   if (!isSupabaseReady()) {
     saveLocalDocument(fullDoc);
-    window.dispatchEvent(new Event('documents_updated'));
+    notifyDocumentsUpdated({ id: fullDoc.id });
     return { success: true, document: fullDoc };
   }
 
@@ -104,7 +112,7 @@ export async function saveDocument(doc) {
     if (error) throw error;
     const savedDoc = rowToDoc(data);
     saveLocalDocument(savedDoc);
-    window.dispatchEvent(new Event('documents_updated'));
+    notifyDocumentsUpdated({ id: savedDoc.id });
     return { success: true, document: savedDoc };
   } catch (err) {
     console.error('[documentService] saveDocument error:', err);
@@ -115,7 +123,7 @@ export async function saveDocument(doc) {
 export async function saveAllDocuments(docs) {
   setLocalDocuments(docs);
   if (!isSupabaseReady()) {
-    window.dispatchEvent(new Event('documents_updated'));
+    notifyDocumentsUpdated();
     return { success: true };
   }
   if (!Array.isArray(docs) || docs.length === 0) {
@@ -126,7 +134,7 @@ export async function saveAllDocuments(docs) {
     const rows = docs.map(docToRow);
     const { error } = await supabase.from('documents').upsert(rows, { onConflict: 'id' });
     if (error) throw error;
-    window.dispatchEvent(new Event('documents_updated'));
+    notifyDocumentsUpdated();
     return { success: true };
   } catch (err) {
     console.error('[documentService] saveAllDocuments error:', err);
@@ -137,7 +145,7 @@ export async function saveAllDocuments(docs) {
 export async function deleteDocument(id) {
   if (!isSupabaseReady()) {
     deleteLocalDocument(id);
-    window.dispatchEvent(new Event('documents_updated'));
+    notifyDocumentsUpdated({ id, deleted: true });
     return { success: true };
   }
 
@@ -145,7 +153,7 @@ export async function deleteDocument(id) {
     const { error } = await supabase.from('documents').delete().eq('id', String(id));
     if (error) throw error;
     deleteLocalDocument(id);
-    window.dispatchEvent(new Event('documents_updated'));
+    notifyDocumentsUpdated({ id, deleted: true });
     return { success: true };
   } catch (err) {
     console.error('[documentService] deleteDocument error:', err);
@@ -169,8 +177,13 @@ export function subscribeToDocuments(onChange) {
     )
     .subscribe();
 
+  const unsubBroadcast = subscribeGlobalEvent('documents_changed', (payload) => {
+    onChange(payload);
+  });
+
   return () => {
     try {
+      unsubBroadcast();
       supabase.removeChannel(channel);
     } catch {
       try {

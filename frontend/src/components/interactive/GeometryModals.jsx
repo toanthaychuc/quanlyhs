@@ -223,7 +223,7 @@ export const EdgePointModal = ({
 
           {/* Các tỉ lệ / quan hệ điểm nhanh */}
           <div className="geom-modal-row" style={{ flexDirection: 'column', alignItems: 'flex-start', gap: '8px' }}>
-            <label style={{ fontSize: '12px', color: '#475569' }}>
+            <label style={{ fontSize: '12px', color: 'var(--text-secondary)' }}>
               {placement === 'inside' && `Tỉ lệ trong đoạn (${u}${label || 'M'} / ${u}${v}):`}
               {placement === 'extended_A' && `Quan hệ điểm trên tia đối của tia ${u}${v} (phía ${u}):`}
               {placement === 'extended_B' && `Quan hệ điểm trên tia đối của tia ${v}${u} (phía ${v}):`}
@@ -323,11 +323,11 @@ export const EdgePointModal = ({
                 min={1}
                 max={99}
               />
-              <span style={{ fontSize: '13px', fontWeight: 'bold', color: '#475569' }}>{u}{v}</span>
+              <span style={{ fontSize: '13px', fontWeight: 'bold', color: 'var(--text-secondary)' }}>{u}{v}</span>
 
-              <span style={{ color: '#94a3b8', margin: '0 4px' }}>|</span>
+              <span style={{ color: 'var(--text-muted)', margin: '0 4px' }}>|</span>
 
-              <span style={{ fontSize: '12px', color: '#64748b' }}>Hệ số k:</span>
+              <span style={{ fontSize: '12px', color: 'var(--text-secondary)' }}>Hệ số k:</span>
               <input
                 type="number"
                 step="0.05"
@@ -450,7 +450,7 @@ export const IntersectionModal = ({
             <span className="geom-modal-subtext">= {l1Str} ∩ {l2Str}</span>
           </div>
 
-          <p style={{ margin: 0, fontSize: '12px', color: '#64748b', lineHeight: 1.5 }}>
+          <p style={{ margin: 0, fontSize: '12px', color: 'var(--text-secondary)', lineHeight: 1.5 }}>
             Hệ thống đã xác định hai đường thẳng đồng phẳng và có giao điểm trong không gian.
           </p>
 
@@ -669,7 +669,7 @@ export const PerpendicularBisectorModal = ({
         </div>
 
         <form onSubmit={handleSubmit} className="geom-modal-body">
-          <div style={{ fontSize: '13px', color: '#475569', lineHeight: '1.5' }}>
+          <div style={{ fontSize: '13px', color: 'var(--text-secondary)', lineHeight: '1.5' }}>
             Trong không gian, đường trung trực của đoạn thẳng <strong>{targetStr}</strong> phụ thuộc vào mặt phẳng chứa nó. Vui lòng chọn mặt phẳng vẽ đường trung trực:
           </div>
 
@@ -686,8 +686,8 @@ export const PerpendicularBisectorModal = ({
                     gap: '12px',
                     padding: '10px 14px',
                     borderRadius: '10px',
-                    border: isSelected ? '2px solid #3b82f6' : '1px solid #e2e8f0',
-                    background: isSelected ? '#eff6ff' : '#f8fafc',
+                    border: isSelected ? '2px solid var(--primary-color, #3b82f6)' : '1px solid var(--border-color, #e2e8f0)',
+                    background: isSelected ? 'var(--accent-soft, #eff6ff)' : 'var(--surface-raised, #f8fafc)',
                     cursor: 'pointer',
                     transition: 'all 0.15s ease'
                   }}
@@ -697,14 +697,14 @@ export const PerpendicularBisectorModal = ({
                     name="bisector-plane"
                     checked={isSelected}
                     onChange={() => setSelectedPlaneId(p.id)}
-                    style={{ cursor: 'pointer', accentColor: '#2563eb' }}
+                    style={{ cursor: 'pointer', accentColor: 'var(--primary-color, #2563eb)' }}
                   />
                   <div style={{ flex: 1 }}>
-                    <div style={{ fontWeight: 600, color: isSelected ? '#1d4ed8' : '#1e293b', fontSize: '14px' }}>
+                    <div style={{ fontWeight: 600, color: isSelected ? 'var(--primary-color, #1d4ed8)' : 'var(--text-primary, #1e293b)', fontSize: '14px' }}>
                       {p.label}
                     </div>
                     {p.description && (
-                      <div style={{ fontSize: '12px', color: '#64748b', marginTop: '2px' }}>
+                      <div style={{ fontSize: '12px', color: 'var(--text-secondary, #64748b)', marginTop: '2px' }}>
                         {p.description}
                       </div>
                     )}
@@ -845,7 +845,7 @@ export const PointNameModal = ({
 
         <form onSubmit={handleSubmit} className="geom-modal-body">
           {subtitle && (
-            <div style={{ fontSize: '13px', color: '#475569', marginBottom: '10px' }}>
+            <div style={{ fontSize: '13px', color: 'var(--text-secondary)', marginBottom: '10px' }}>
               {subtitle}
             </div>
           )}

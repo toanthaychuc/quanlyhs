@@ -1,6 +1,7 @@
 import React, { useState, useRef, useEffect } from 'react';
 import './SetOperations.css';
 import { useSvgSize } from './useSvgSize';
+import { useDarkTheme, getInteractivePalette } from '../../hooks/useDarkTheme';
 
 const compileExpression = (expr) => {
   if (!expr || expr.trim() === '') return () => false;
@@ -196,6 +197,8 @@ const regionsToMask = (reg) =>
   REGION_KEYS.reduce((acc, k, idx) => (reg[k] ? acc | (1 << idx) : acc), 0);
 
 const SetOperations = () => {
+  const isDark = useDarkTheme();
+  const palette = getInteractivePalette(isDark);
   // Normalized offsets relative to SVG center in units of `radius`
   const [relPos, setRelPos] = useState({
     A: { rx: -0.68, ry: -0.45 },
@@ -477,8 +480,8 @@ const SetOperations = () => {
           </defs>
 
           {/* Universe Background fills 100% of frame */}
-          <rect x="0" y="0" width={svgSize.width} height={svgSize.height} fill="#f8fafc" rx="8" />
-          <text x="18" y="30" fill="#64748b" fontWeight="bold" fontSize="20">E</text>
+          <rect x="0" y="0" width={svgSize.width} height={svgSize.height} fill={palette.canvasBg} rx="8" />
+          <text x="18" y="30" fill={palette.axisLabel} fontWeight="bold" fontSize="20">E</text>
 
           {/* Render the 8 mutually exclusive regions based on logic evaluation */}
           {regions.R1 && <circle cx={posA.x} cy={posA.y} r={radius} fill={fillColor} mask="url(#mask_notB_notC)" />}
@@ -494,9 +497,9 @@ const SetOperations = () => {
           {regions.R8 && <rect x="0" y="0" width={svgSize.width} height={svgSize.height} fill={fillColor} mask="url(#mask_notA_notB_notC)" />}
 
           {/* Base outlines (dashed) */}
-          <circle cx={posA.x} cy={posA.y} r={radius} fill="none" stroke="#cbd5e1" strokeWidth="2" strokeDasharray="4" />
-          <circle cx={posB.x} cy={posB.y} r={radius} fill="none" stroke="#cbd5e1" strokeWidth="2" strokeDasharray="4" />
-          <circle cx={posC.x} cy={posC.y} r={radius} fill="none" stroke="#cbd5e1" strokeWidth="2" strokeDasharray="4" />
+          <circle cx={posA.x} cy={posA.y} r={radius} fill="none" stroke={palette.gridMajor} strokeWidth="2" strokeDasharray="4" />
+          <circle cx={posB.x} cy={posB.y} r={radius} fill="none" stroke={palette.gridMajor} strokeWidth="2" strokeDasharray="4" />
+          <circle cx={posC.x} cy={posC.y} r={radius} fill="none" stroke={palette.gridMajor} strokeWidth="2" strokeDasharray="4" />
 
           {/* Interactive Overlays */}
           <g
@@ -504,7 +507,7 @@ const SetOperations = () => {
             style={{ cursor: 'pointer' }}
           >
             <circle cx={posA.x} cy={posA.y} r={radius} fill="transparent" stroke="#3b82f6" strokeWidth="3" />
-            <text x={posA.x - radius - 22} y={posA.y - radius + 10} fill="#1e40af" fontWeight="bold" fontSize="24">A</text>
+            <text x={posA.x - radius - 22} y={posA.y - radius + 10} fill={isDark ? '#60a5fa' : '#1e40af'} fontWeight="bold" fontSize="24">A</text>
           </g>
 
           <g
@@ -512,7 +515,7 @@ const SetOperations = () => {
             style={{ cursor: 'pointer' }}
           >
             <circle cx={posB.x} cy={posB.y} r={radius} fill="transparent" stroke="#ef4444" strokeWidth="3" />
-            <text x={posB.x + radius + 10} y={posB.y - radius + 10} fill="#991b1b" fontWeight="bold" fontSize="24">B</text>
+            <text x={posB.x + radius + 10} y={posB.y - radius + 10} fill={isDark ? '#f87171' : '#991b1b'} fontWeight="bold" fontSize="24">B</text>
           </g>
 
           <g
@@ -520,7 +523,7 @@ const SetOperations = () => {
             style={{ cursor: 'pointer' }}
           >
             <circle cx={posC.x} cy={posC.y} r={radius} fill="transparent" stroke="#22c55e" strokeWidth="3" />
-            <text x={posC.x - 9} y={posC.y + radius + 30} fill="#166534" fontWeight="bold" fontSize="24">C</text>
+            <text x={posC.x - 9} y={posC.y + radius + 30} fill={isDark ? '#4ade80' : '#166534'} fontWeight="bold" fontSize="24">C</text>
           </g>
         </svg>
       </div>

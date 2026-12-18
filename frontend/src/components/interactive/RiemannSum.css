@@ -231,10 +231,15 @@ input[type="range"] {
     height: 48vh !important;
     min-height: 320px !important;
     flex: none !important;
-    background: #fff;
+    background: var(--surface-color);
     border-radius: 8px;
     border: 1px solid var(--border-color);
     margin-bottom: 24px;
-    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    box-shadow: var(--shadow-sm);
   }
+}
+
+[data-theme='dark'] .riemann-main,
+[data-theme='dark'] .riemann-canvas-container {
+  background: #0f1f3a !important;
 }

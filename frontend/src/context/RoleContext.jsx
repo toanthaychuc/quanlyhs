@@ -6,6 +6,20 @@ const RoleContext = createContext();
 export const TEACHER_EMAIL = 'lecongchuc02@gmail.com';
 const TAB_PREVIEW_STORAGE_KEY = 'edumanager_tab_student_preview';
 
+function safeSetStorage(key, value) {
+  try {
+    localStorage.setItem(key, value);
+  } catch (err) {
+    console.warn(`[RoleContext] localStorage quota warning for ${key}:`, err?.message);
+  }
+}
+
+function safeRemoveStorage(key) {
+  try {
+    localStorage.removeItem(key);
+  } catch {}
+}
+
 function getInitialTabPreviewStudentId() {
   if (typeof window === 'undefined') return '';
   try {
@@ -126,30 +140,30 @@ export const RoleProvider = ({ children }) => {
   useEffect(() => {
     if (isStudentPreviewTab) return;
     if (currentUserEmail) {
-      localStorage.setItem('edumanager_user_email', currentUserEmail);
+      safeSetStorage('edumanager_user_email', currentUserEmail);
     }
     const safeEmail = (currentUserEmail || '').trim().toLowerCase();
     if (safeEmail !== TEACHER_EMAIL.toLowerCase()) {
       // Nếu không phải email giáo viên, ép buộc chuyển về học sinh
       setRole('student');
-      localStorage.setItem('edumanager_user_role', 'student');
+      safeSetStorage('edumanager_user_role', 'student');
     }
   }, [currentUserEmail, isStudentPreviewTab]);
 
   useEffect(() => {
     if (isStudentPreviewTab) return;
-    localStorage.setItem('edumanager_user_role', role);
+    safeSetStorage('edumanager_user_role', role);
   }, [role, isStudentPreviewTab]);
 
   useEffect(() => {
     if (isStudentPreviewTab) return;
-    localStorage.setItem('edumanager_current_student_id', currentStudentId);
+    safeSetStorage('edumanager_current_student_id', currentStudentId);
     
     // Nếu có mã học sinh chính thức -> Chắc chắn không phải là khách
     const hasRealId = currentStudentId && currentStudentId !== 'khach_tudolamde@gmail.com' && String(currentStudentId).trim() !== '';
     if (hasRealId) {
       setIsGuestMode(false);
-      localStorage.setItem('edumanager_is_guest', 'false');
+      safeSetStorage('edumanager_is_guest', 'false');
     }
 
     // Xử lý Streak (chuỗi đăng nhập) khi học sinh đăng nhập
@@ -181,7 +195,7 @@ export const RoleProvider = ({ children }) => {
       const hasRealStudent = savedStudentId && savedStudentId !== 'khach_tudolamde@gmail.com' && String(savedStudentId).trim() !== '';
       if (hasRealStudent) {
         setIsGuestMode(false);
-        localStorage.setItem('edumanager_is_guest', 'false');
+        safeSetStorage('edumanager_is_guest', 'false');
       } else if (!localStorage.getItem('edumanager_user_email')) {
         setRole('student');
         setIsGuestMode(true);
@@ -191,12 +205,12 @@ export const RoleProvider = ({ children }) => {
 
   useEffect(() => {
     if (isStudentPreviewTab) return;
-    localStorage.setItem('edumanager_has_entered', hasEnteredApp ? 'true' : 'false');
+    safeSetStorage('edumanager_has_entered', hasEnteredApp ? 'true' : 'false');
   }, [hasEnteredApp, isStudentPreviewTab]);
 
   useEffect(() => {
     if (isStudentPreviewTab) return;
-    localStorage.setItem('edumanager_is_guest', isGuestMode ? 'true' : 'false');
+    safeSetStorage('edumanager_is_guest', isGuestMode ? 'true' : 'false');
   }, [isGuestMode, isStudentPreviewTab]);
 
   // Hàm vào học dạng khách không cần đăng nhập
@@ -206,10 +220,10 @@ export const RoleProvider = ({ children }) => {
     setCurrentUserEmail('khach_tudolamde@gmail.com');
     setRole('student');
     setHasEnteredApp(true);
-    localStorage.setItem('edumanager_is_guest', 'true');
-    localStorage.setItem('edumanager_current_student_id', 'khach_tudolamde@gmail.com');
-    localStorage.setItem('edumanager_user_email', 'khach_tudolamde@gmail.com');
-    localStorage.setItem('edumanager_user_role', 'student');
+    safeSetStorage('edumanager_is_guest', 'true');
+    safeSetStorage('edumanager_current_student_id', 'khach_tudolamde@gmail.com');
+    safeSetStorage('edumanager_user_email', 'khach_tudolamde@gmail.com');
+    safeSetStorage('edumanager_user_role', 'student');
   };
 
   // Hàm học sinh chọn danh tính từ danh sách lớp
@@ -220,10 +234,10 @@ export const RoleProvider = ({ children }) => {
     setCurrentUserEmail(email);
     setRole('student');
     setHasEnteredApp(true);
-    localStorage.setItem('edumanager_is_guest', 'false');
-    localStorage.setItem('edumanager_current_student_id', studentId);
-    localStorage.setItem('edumanager_user_email', email);
-    localStorage.setItem('edumanager_user_role', 'student');
+    safeSetStorage('edumanager_is_guest', 'false');
+    safeSetStorage('edumanager_current_student_id', studentId);
+    safeSetStorage('edumanager_user_email', email);
+    safeSetStorage('edumanager_user_role', 'student');
   };
 
   // Hàm mở lại slide chào mừng
@@ -241,7 +255,7 @@ export const RoleProvider = ({ children }) => {
   // Tạo mới hoặc đổi mật khẩu
   const setTeacherPassword = (newPass) => {
     setTeacherPasswordState(newPass);
-    localStorage.setItem('edumanager_teacher_password', newPass);
+    safeSetStorage('edumanager_teacher_password', newPass);
   };
 
   // Đổi mật khẩu (cần mật khẩu cũ nếu đã có)
@@ -259,7 +273,7 @@ export const RoleProvider = ({ children }) => {
       return { success: false, message: 'Mật khẩu xác nhận không chính xác!' };
     }
     setTeacherPasswordState('');
-    localStorage.removeItem('edumanager_teacher_password');
+    safeRemoveStorage('edumanager_teacher_password');
     return { success: true, message: 'Đã xóa mật khẩu bảo vệ thành công!' };
   };
 
@@ -287,12 +301,21 @@ export const RoleProvider = ({ children }) => {
 
   // Hàm đăng xuất
   const logout = () => {
+    const resetUrlToRoot = () => {
+      if (typeof window === 'undefined') return;
+      try {
+        if (window.location.hash && window.location.hash !== '#/' && window.location.hash !== '#') {
+          window.location.hash = '#/';
+        }
+        if (window.location.hash || window.location.search) {
+          window.history.replaceState(null, '', window.location.pathname || '/');
+        }
+      } catch {}
+    };
+
     if (isStudentPreviewTab) {
       try {
         sessionStorage.removeItem(TAB_PREVIEW_STORAGE_KEY);
-        if (typeof window !== 'undefined' && window.location.search.includes('studentView=')) {
-          window.history.replaceState(null, '', window.location.pathname + window.location.hash);
-        }
       } catch {}
       setTabPreviewStudentId('');
       setCurrentUserEmail('');
@@ -300,6 +323,7 @@ export const RoleProvider = ({ children }) => {
       setRole('student');
       setHasEnteredApp(false);
       setIsGuestMode(true);
+      resetUrlToRoot();
       return;
     }
     setCurrentUserEmail('');
@@ -307,11 +331,12 @@ export const RoleProvider = ({ children }) => {
     setRole('student');
     setHasEnteredApp(false);
     setIsGuestMode(true);
-    localStorage.removeItem('edumanager_has_entered');
-    localStorage.removeItem('edumanager_user_email');
-    localStorage.removeItem('edumanager_user_role');
-    localStorage.removeItem('edumanager_current_student_id');
-    localStorage.setItem('edumanager_is_guest', 'true');
+    safeRemoveStorage('edumanager_has_entered');
+    safeRemoveStorage('edumanager_user_email');
+    safeRemoveStorage('edumanager_user_role');
+    safeRemoveStorage('edumanager_current_student_id');
+    safeSetStorage('edumanager_is_guest', 'true');
+    resetUrlToRoot();
   };
 
   const safeEmail = (currentUserEmail || '').trim().toLowerCase();

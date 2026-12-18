@@ -23,6 +23,7 @@ import { useSlideNavigation } from '../hooks/useSlideNavigation';
 import {
   DEFAULT_TEACHER_PROFILE,
   DEFAULT_TEACHING_SCHEDULE,
+  TEACHING_SCHEDULE_SETTING_KEY,
   getTeacherProfile,
   getTeachingSchedule,
   subscribeToTeacherProfile,
@@ -77,7 +78,13 @@ const reducedVariants = {
   exit: { opacity: 0 },
 };
 
-const WelcomeLandingModal = ({ isOpen, onClose, classesData = [], isRevisitMode = false }) => {
+const WelcomeLandingModal = ({
+  isOpen,
+  onClose,
+  classesData = [],
+  isRevisitMode = false,
+  initialSlide = 0,
+}) => {
   const navigate = useNavigate();
   const shouldReduceMotion = useReducedMotion();
   const {
@@ -106,10 +113,11 @@ const WelcomeLandingModal = ({ isOpen, onClose, classesData = [], isRevisitMode 
   const [studentCodeInput, setStudentCodeInput] = useState('');
   const [studentError, setStudentError] = useState('');
 
-  // Landing showcase state — mặc định Light Mode tươi sáng
+  // Landing showcase state — mặc định Light Mode cho người mới, lưu lựa chọn khi tải lại
   const [landingTheme, setLandingTheme] = useState(() => {
     try {
-      return localStorage.getItem('edumanager_landing_theme') || 'light';
+      const saved = localStorage.getItem('edumanager_landing_theme');
+      return saved === 'dark' ? 'dark' : 'light';
     } catch {
       return 'light';
     }
@@ -130,6 +138,12 @@ const WelcomeLandingModal = ({ isOpen, onClose, classesData = [], isRevisitMode 
       isEnabled: isOpen && !isRoomEntry,
       isLocked: isNavLocked,
     });
+
+  useEffect(() => {
+    if (isOpen && Number.isInteger(initialSlide) && initialSlide >= 0) {
+      goToSlide(initialSlide);
+    }
+  }, [isOpen, initialSlide, goToSlide]);
 
   useEffect(() => {
     if (!isOpen) {
@@ -177,11 +191,29 @@ const WelcomeLandingModal = ({ isOpen, onClose, classesData = [], isRevisitMode 
     const unsubSchedule = subscribeToTeachingSchedule(() => loadAll(true));
     const unsubSocial = subscribeToSetting('social_links', () => loadAll(true));
 
+    const handleSettingUpdated = (e) => {
+      if (e?.detail?.key === TEACHING_SCHEDULE_SETTING_KEY && Array.isArray(e.detail.value)) {
+        setScheduleList(e.detail.value);
+      }
+    };
+    const handleStorageSync = (e) => {
+      if (e?.key === `edumanager_setting_${TEACHING_SCHEDULE_SETTING_KEY}` && e.newValue) {
+        try {
+          const parsed = JSON.parse(e.newValue);
+          if (Array.isArray(parsed)) setScheduleList(parsed);
+        } catch {}
+      }
+    };
+    window.addEventListener('setting_updated', handleSettingUpdated);
+    window.addEventListener('storage', handleStorageSync);
+
     return () => {
       active = false;
       unsubProfile();
       unsubSchedule();
       unsubSocial();
+      window.removeEventListener('setting_updated', handleSettingUpdated);
+      window.removeEventListener('storage', handleStorageSync);
     };
   }, [isOpen]);
 

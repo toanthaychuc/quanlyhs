@@ -384,3 +384,131 @@
     height: 22px;
   }
 }
+
+/* Dark Mode Overrides */
+[data-theme='dark'] {
+  --cf-icon-ink: #e2e8f0;
+  --cf-icon-blue: #60a5fa;
+  --cf-icon-red: #f87171;
+  --cf-icon-surface: #1e293b;
+  --cf-icon-muted: #233554;
+  --cf-icon-soft: rgba(148, 163, 184, 0.28);
+  --cf-icon-sub: #94a3b8;
+}
+
+[data-theme='dark'] .cf-dock-pill,
+[data-theme='dark'] .cf-flyout-panel,
+[data-theme='dark'] .cf-mini-icon-box {
+  background: var(--surface-color);
+  border-color: var(--border-color);
+  color: var(--text-primary);
+}
+
+[data-theme='dark'] .cf-dock-btn,
+[data-theme='dark'] .cf-flyout-item {
+  color: var(--text-primary);
+}
+
+[data-theme='dark'] .cf-dock-btn:hover,
+[data-theme='dark'] .cf-flyout-item:hover,
+[data-theme='dark'] .cf-flyout-opt-item:hover,
+[data-theme='dark'] .cf-dock-util-btn:hover {
+  background: var(--surface-raised);
+  border-color: var(--border-strong);
+}
+
+[data-theme='dark'] .cf-dock-btn.active,
+[data-theme='dark'] .cf-flyout-item.selected,
+[data-theme='dark'] .cf-flyout-opt-item.checked,
+[data-theme='dark'] .cf-dock-util-btn.active {
+  background: var(--accent-soft);
+  color: var(--primary-color);
+  border-color: var(--primary-color);
+  box-shadow: inset 0 0 0 1px rgba(62, 198, 168, 0.35);
+}
+
+[data-theme='dark'] .cf-dock-btn.open {
+  background: var(--surface-raised);
+  color: var(--text-primary);
+}
+
+[data-theme='dark'] .cf-dock-sub-arrow {
+  border-bottom-color: var(--text-muted);
+}
+
+[data-theme='dark'] .cf-dock-btn.active .cf-dock-sub-arrow,
+[data-theme='dark'] .cf-dock-btn.open .cf-dock-sub-arrow {
+  border-bottom-color: var(--primary-color);
+}
+
+[data-theme='dark'] .cf-dock-divider {
+  background: var(--border-color);
+}
+
+[data-theme='dark'] .cf-dock-util-btn {
+  color: var(--text-secondary);
+}
+
+[data-theme='dark'] .cf-dock-util-btn.toggle-on,
+[data-theme='dark'] .cf-dock-util-btn.magnet-on {
+  background: rgba(16, 185, 129, 0.18);
+  border-color: rgba(52, 211, 153, 0.5);
+  color: #6ee7b7;
+}
+
+[data-theme='dark'] .cf-dock-util-btn.options-open {
+  background: var(--accent-soft);
+  border-color: var(--primary-color);
+  color: var(--primary-color);
+}
+
+[data-theme='dark'] .cf-dock-util-btn.danger:hover:not(:disabled) {
+  background: rgba(239, 68, 68, 0.16);
+  color: #fca5a5;
+}
+
+[data-theme='dark'] .cf-flyout-header {
+  border-bottom-color: var(--border-color);
+}
+
+[data-theme='dark'] .cf-flyout-title {
+  color: var(--primary-color);
+}
+
+[data-theme='dark'] .cf-flyout-count {
+  color: var(--text-muted);
+}
+
+[data-theme='dark'] .cf-flyout-opt-item {
+  color: var(--text-secondary);
+}
+
+[data-theme='dark'] .cf-reopen-btn {
+  background: rgba(17, 34, 64, 0.94);
+  border-color: var(--border-color);
+  color: var(--primary-color);
+}
+
+[data-theme='dark'] .cf-reopen-btn:hover {
+  background: var(--surface-raised);
+  border-color: var(--primary-color);
+}
+
+[data-theme='dark'] .sg-mode-tabs {
+  background: var(--surface-raised);
+  border-color: var(--border-color);
+}
+
+[data-theme='dark'] .sg-mode-tab {
+  color: var(--text-secondary);
+}
+
+[data-theme='dark'] .sg-mode-tab:hover {
+  color: var(--text-primary);
+}
+
+[data-theme='dark'] .sg-mode-tab.active {
+  background: var(--surface-color);
+  color: var(--primary-color);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+}

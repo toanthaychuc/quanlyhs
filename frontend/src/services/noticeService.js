@@ -3,6 +3,7 @@
  * CRUD + realtime for teacher notices (thông báo trên Dashboard).
  */
 import supabase from '../lib/supabase';
+import { broadcastGlobalEvent, subscribeGlobalEvent } from './realtimeSync';
 
 const LOCAL_KEY = 'edumanager_notices';
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -22,6 +23,7 @@ function rowToNotice(r) {
     type: r.type,
     createdAt: r.created_at,
     updatedAt: r.updated_at || r.created_at,
+    editedAt: extra.editedAt || null,
     isPinned: Boolean(extra.isPinned),
     targetClass: extra.targetClass || 'ALL',
     author: extra.author || 'Thầy Lê Công Chức',
@@ -49,10 +51,11 @@ function saveNoticesListToLocal(notices) {
   }
 }
 
-function notifyNoticesUpdated() {
+function notifyNoticesUpdated(payload = {}) {
   if (typeof window !== 'undefined') {
     window.dispatchEvent(new Event('notices_updated'));
   }
+  broadcastGlobalEvent('notices_changed', payload);
 }
 
 export async function getNotices(forceSync = false) {
@@ -93,8 +96,13 @@ export function subscribeToNotices(onChange) {
     )
     .subscribe();
 
+  const unsubBroadcast = subscribeGlobalEvent('notices_changed', () => {
+    if (onChange) onChange();
+  });
+
   return () => {
     try {
+      unsubBroadcast();
       supabase.removeChannel(channel);
     } catch {}
   };
@@ -103,11 +111,12 @@ export function subscribeToNotices(onChange) {
 export async function saveNotice(notice) {
   if (!isSupabaseReady()) {
     const res = saveNoticeToLocal(notice);
-    if (res.success) notifyNoticesUpdated();
+    if (res.success) notifyNoticesUpdated({ id: res.notice?.id });
     return res;
   }
 
   try {
+    const nowIso = new Date().toISOString();
     const row = {
       title: notice.title,
       content: notice.content,
@@ -116,10 +125,14 @@ export async function saveNotice(notice) {
         targetClass: notice.targetClass || 'ALL',
         author: notice.author || 'Thầy Lê Công Chức',
         date: notice.date || 'Gần đây',
+        editedAt: notice.editedAt || null,
       }),
       created_by: notice.createdBy || null,
-      updated_at: new Date().toISOString(),
+      updated_at: notice.updatedAt || nowIso,
     };
+    if (notice.createdAt) {
+      row.created_at = notice.createdAt;
+    }
     let queryResult;
     if (notice.id && UUID_RE.test(String(notice.id))) {
       row.id = String(notice.id);
@@ -136,7 +149,7 @@ export async function saveNotice(notice) {
 
     const saved = rowToNotice(data);
     saveNoticeToLocal(saved);
-    notifyNoticesUpdated();
+    notifyNoticesUpdated({ id: saved.id });
     return { success: true, notice: saved };
   } catch (err) {
     console.error('[noticeService] saveNotice error:', err);
@@ -164,9 +177,10 @@ export async function saveAllNotices(notices) {
           targetClass: n.targetClass || 'ALL',
           author: n.author || 'Thầy Lê Công Chức',
           date: n.date || 'Gần đây',
+          editedAt: n.editedAt || null,
         }),
         created_by: n.createdBy || null,
-        updated_at: new Date().toISOString(),
+        updated_at: n.updatedAt || n.createdAt || new Date().toISOString(),
       }));
 
     if (rows.length > 0) {

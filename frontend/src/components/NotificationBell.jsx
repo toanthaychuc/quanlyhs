@@ -1,39 +1,85 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { BookOpen, MessageSquare, X, Trash2, CheckSquare, FileText, Target } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { useRole } from '../context/RoleContext';
-import { getClasses, subscribeToClasses } from '../services/classService';
+import { getClasses, subscribeToClasses, getDisplayStudentCode } from '../services/classService';
 import { getNotices, subscribeToNotices } from '../services/noticeService';
 import { getExams, getStudentHistory, subscribeToExams, getAllExamRooms, subscribeToExamRooms } from '../services/examService';
 import { getAssignments, subscribeToAssignments } from '../services/assignmentService';
 import { getDocuments, subscribeToDocuments } from '../services/documentService';
+import { getSetting } from '../services/settingService';
 import './NotificationBell.css';
 
 import { Bell as I_Bell, BellRing as I_BellRing } from 'lucide';
 import AnimatedIcon from './AnimatedIcon';
 
-const formatNotifTime = (timestamp) => {
+const SEVEN_DAYS_MS = 7 * 24 * 60 * 60 * 1000;
+const MIN_VALID_EPOCH_MS = 1577836800000; // 2020-01-01T00:00:00Z
+const MAX_READ_CACHE = 400;
+
+const parseValidTimestamp = (...candidates) => {
+  const maxAllowed = Date.now() + 5 * 60 * 1000;
+  for (const raw of candidates) {
+    if (raw === null || raw === undefined || raw === '') continue;
+    if (typeof raw === 'number') {
+      if (Number.isFinite(raw) && raw >= MIN_VALID_EPOCH_MS && raw <= maxAllowed) return raw;
+      continue;
+    }
+    const str = String(raw).trim();
+    if (!str) continue;
+
+    // Extract 13-digit epoch embedded inside IDs such as asg-1700..., exam_1700..., doc_1700..., room_1700...
+    const idEpochMatch = str.match(/^(?:asg|exam|doc|room)[_-](\d{13})(?:[_-]|$)/i);
+    if (idEpochMatch) {
+      const ts = Number(idEpochMatch[1]);
+      if (Number.isFinite(ts) && ts >= MIN_VALID_EPOCH_MS && ts <= maxAllowed) return ts;
+      continue;
+    }
+
+    if (/^\d{4}-\d{2}-\d{2}$/.test(str)) {
+      const [y, m, d] = str.split('-').map(Number);
+      const localDate = new Date(y, m - 1, d, 0, 0, 0, 0).getTime();
+      if (Number.isFinite(localDate) && localDate >= MIN_VALID_EPOCH_MS && localDate <= maxAllowed) {
+        return localDate;
+      }
+      continue;
+    }
+
+    const parsed = new Date(str).getTime();
+    if (Number.isFinite(parsed) && parsed >= MIN_VALID_EPOCH_MS && parsed <= maxAllowed) {
+      return parsed;
+    }
+  }
+  return 0;
+};
+
+const normalizeViText = (value) =>
+  String(value || '')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/đ/g, 'd')
+    .replace(/Đ/g, 'D')
+    .trim()
+    .toLowerCase();
+
+const formatNotifTime = (timestamp, nowMs = Date.now()) => {
   if (!timestamp) return '';
   const date = new Date(timestamp);
-  if (isNaN(date.getTime())) return '';
+  if (Number.isNaN(date.getTime())) return '';
 
-  const now = new Date();
+  const now = new Date(nowMs);
   const isToday = date.toDateString() === now.toDateString();
 
-  const yesterday = new Date();
+  const yesterday = new Date(now);
   yesterday.setDate(yesterday.getDate() - 1);
   const isYesterday = date.toDateString() === yesterday.toDateString();
 
   const hours = String(date.getHours()).padStart(2, '0');
   const minutes = String(date.getMinutes()).padStart(2, '0');
 
-  if (isToday) {
-    return `Hôm nay, ${hours}:${minutes}`;
-  }
-  if (isYesterday) {
-    return `Hôm qua, ${hours}:${minutes}`;
-  }
+  if (isToday) return `Hôm nay, ${hours}:${minutes}`;
+  if (isYesterday) return `Hôm qua, ${hours}:${minutes}`;
 
   const day = String(date.getDate()).padStart(2, '0');
   const month = String(date.getMonth() + 1).padStart(2, '0');
@@ -42,14 +88,14 @@ const formatNotifTime = (timestamp) => {
 
 const formatDeadline = (deadlineStr) => {
   if (!deadlineStr) return null;
-  const parts = deadlineStr.split('/');
+  const parts = String(deadlineStr).split('/');
   let d = null;
   if (parts.length === 3) {
     d = new Date(`${parts[2]}-${parts[1]}-${parts[0]}T23:59:59`);
   } else {
     d = new Date(deadlineStr);
   }
-  if (isNaN(d.getTime())) return `Hạn: ${deadlineStr}`;
+  if (Number.isNaN(d.getTime())) return `Hạn: ${deadlineStr}`;
   const hours = String(d.getHours()).padStart(2, '0');
   const minutes = String(d.getMinutes()).padStart(2, '0');
   const day = String(d.getDate()).padStart(2, '0');
@@ -58,53 +104,235 @@ const formatDeadline = (deadlineStr) => {
   return `Hạn nộp: ${hours}:${minutes} ngày ${day}/${month}/${year}`;
 };
 
+const resolveStudentProfile = (classes, currentStudentId) => {
+  const identifiers = new Set();
+  if (currentStudentId) {
+    const raw = String(currentStudentId).trim();
+    identifiers.add(raw);
+    identifiers.add(raw.toLowerCase());
+  }
+
+  for (const cls of classes || []) {
+    for (const s of cls.students || []) {
+      if (!s) continue;
+      const sid = String(s.id || '').trim();
+      const displayCode = getDisplayStudentCode(s, cls.id);
+      const phone = String(s.phone || '').trim();
+      const candidates = [sid, displayCode, phone].filter(Boolean);
+      const matched = candidates.some((c) => identifiers.has(c) || identifiers.has(c.toLowerCase()));
+      if (matched) {
+        candidates.forEach((c) => {
+          identifiers.add(c);
+          identifiers.add(c.toLowerCase());
+        });
+        return {
+          classId: cls.id ? String(cls.id) : null,
+          className: cls.name ? String(cls.name).trim() : null,
+          grade: cls.grade ? String(cls.grade).trim() : '12',
+          identifiers,
+        };
+      }
+    }
+  }
+
+  const rawId = String(currentStudentId || '');
+  const gMatch = rawId.match(/^(\d{2})/);
+  const cMatch = rawId.match(/^([A-Za-z0-9]+)-/);
+  return {
+    classId: null,
+    className: cMatch ? cMatch[1] : null,
+    grade: gMatch ? gMatch[1] : '',
+    identifiers,
+  };
+};
+
+const hasIdentifierMatch = (mapObj, identifiers) => {
+  if (!mapObj || typeof mapObj !== 'object') return false;
+  for (const id of identifiers) {
+    if (mapObj[id]) return true;
+  }
+  return false;
+};
+
+const doesNoticeMatchStudent = (notice, profile) => {
+  const target = String(notice?.targetClass || 'ALL').trim();
+  if (!target || target.toUpperCase() === 'ALL') return true;
+  const gradeMatch = target.match(/^(?:kh[oôố]i|grade)[-\s]*(\d{2})$/i);
+  if (gradeMatch) {
+    return Boolean(profile.grade) && gradeMatch[1] === profile.grade;
+  }
+  if (profile.classId && target === profile.classId) return true;
+  if (profile.className && target.toLowerCase() === profile.className.toLowerCase()) return true;
+  return false;
+};
+
+const doesAssignmentMatchStudent = (asg, profile) => {
+  if (asg.classId) {
+    if (profile.classId) return String(asg.classId) === profile.classId;
+    if (profile.className && asg.className) {
+      return String(asg.className).trim().toLowerCase() === profile.className.toLowerCase();
+    }
+    return false;
+  }
+  if (asg.className && profile.className) {
+    return String(asg.className).trim().toLowerCase() === profile.className.toLowerCase();
+  }
+  return false;
+};
+
+const doesExamMatchStudent = (exam, profile) => {
+  if (exam.classId) {
+    if (!profile.classId || String(exam.classId) !== profile.classId) return false;
+  }
+  const examGrade = normalizeViText(exam.grade);
+  if (!examGrade) return true;
+
+  let targetGrade = '';
+  if (
+    examGrade.includes('vact') ||
+    examGrade.includes('dgnl') ||
+    examGrade.includes('thptqg') ||
+    examGrade.includes('12')
+  ) {
+    targetGrade = '12';
+  } else if (examGrade.includes('11')) {
+    targetGrade = '11';
+  } else if (examGrade.includes('10')) {
+    targetGrade = '10';
+  }
+
+  if (!targetGrade) return true;
+  return Boolean(profile.grade) && profile.grade === targetGrade;
+};
+
+const doesRoomMatchStudent = (room, profile) => {
+  const allowedIds = Array.isArray(room?.target_class_ids)
+    ? room.target_class_ids.filter(Boolean).map(String)
+    : Array.isArray(room?.exam_data?.target_class_ids)
+      ? room.exam_data.target_class_ids.filter(Boolean).map(String)
+      : [];
+  const allowedNames = Array.isArray(room?.target_class_names)
+    ? room.target_class_names.filter(Boolean).map((n) => String(n).trim().toLowerCase())
+    : Array.isArray(room?.exam_data?.target_class_names)
+      ? room.exam_data.target_class_names.filter(Boolean).map((n) => String(n).trim().toLowerCase())
+      : [];
+
+  if (allowedIds.length === 0 && allowedNames.length === 0) {
+    return true; // "Tất cả các lớp" -> thông báo cả 3 khối
+  }
+  if (profile.classId && allowedIds.includes(profile.classId)) return true;
+  if (profile.className && allowedNames.includes(profile.className.toLowerCase())) return true;
+  return false;
+};
+
+const doesDocMatchStudent = (doc, profile, customCatMap) => {
+  const cat = String(doc?.category || '').trim();
+  if (!cat || cat === 'handbook') return true; // Sổ tay -> cả 3 khối
+  if (cat === 'grade-10') return profile.grade === '10';
+  if (cat === 'grade-11') return profile.grade === '11';
+  if (cat === 'grade-12') return profile.grade === '12';
+
+  const label = normalizeViText(customCatMap.get(cat) || cat);
+  if (/dgnl|vact|thptqg|lop\s*12|khoi\s*12|\b12\b/.test(label)) {
+    return profile.grade === '12';
+  }
+  if (/lop\s*11|khoi\s*11|\b11\b/.test(label)) {
+    return profile.grade === '11';
+  }
+  if (/lop\s*10|khoi\s*10|\b10\b/.test(label)) {
+    return profile.grade === '10';
+  }
+  return true;
+};
+
 const NotificationBell = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [isHovered, setIsHovered] = useState(false);
   const [notifications, setNotifications] = useState([]);
   const [unreadCount, setUnreadCount] = useState(0);
+  const [sessionUnreadIds, setSessionUnreadIds] = useState(() => new Set());
+  const [nowTick, setNowTick] = useState(() => Date.now());
   const dropdownRef = useRef(null);
+  const fetchSeqRef = useRef(0);
+  const debounceTimerRef = useRef(null);
   const navigate = useNavigate();
-  
-  const { currentStudentId, isStudent, isTeacher, currentUserEmail } = useRole();
 
-  // Lấy danh sách ID thông báo đã xóa
-  const getDeletedNotifIds = () => {
-    const key = `edumanager_deleted_notifs_${isTeacher ? currentUserEmail : currentStudentId}`;
+  const { currentStudentId, isStudent, isTeacher, currentUserEmail } = useRole();
+  const userScope = isTeacher ? currentUserEmail : (currentStudentId || 'guest');
+
+  const getDeletedKey = useCallback(() => `edumanager_deleted_notifs_${userScope}`, [userScope]);
+  const getReadIdsKey = useCallback(() => `edumanager_read_notifs_${userScope}`, [userScope]);
+  const getLegacyReadIdsKey = useCallback(() => `edumanager_last_read_notif_${userScope}_ids`, [userScope]);
+
+  const readStoredIdList = useCallback((key) => {
     try {
-      return JSON.parse(localStorage.getItem(key) || '[]');
+      const parsed = JSON.parse(localStorage.getItem(key) || '[]');
+      return Array.isArray(parsed) ? parsed : [];
     } catch {
       return [];
     }
-  };
+  }, []);
+
+  const getReadIdSet = useCallback(() => {
+    const current = readStoredIdList(getReadIdsKey());
+    const legacy = readStoredIdList(getLegacyReadIdsKey());
+    return new Set([...legacy, ...current]);
+  }, [getLegacyReadIdsKey, getReadIdsKey, readStoredIdList]);
+
+  const persistReadIds = useCallback((idsToMark) => {
+    if (!Array.isArray(idsToMark) || idsToMark.length === 0) return;
+    const merged = Array.from(new Set([...getReadIdSet(), ...idsToMark])).slice(-MAX_READ_CACHE);
+    try {
+      localStorage.setItem(getReadIdsKey(), JSON.stringify(merged));
+    } catch {}
+  }, [getReadIdSet, getReadIdsKey]);
 
   const addDeletedNotifId = (id) => {
-    const key = `edumanager_deleted_notifs_${isTeacher ? currentUserEmail : currentStudentId}`;
-    const deleted = getDeletedNotifIds();
+    const key = getDeletedKey();
+    const deleted = readStoredIdList(key);
     if (!deleted.includes(id)) {
       deleted.push(id);
-      localStorage.setItem(key, JSON.stringify(deleted));
+      try {
+        localStorage.setItem(key, JSON.stringify(deleted.slice(-MAX_READ_CACHE)));
+      } catch {}
     }
-    setNotifications(prev => prev.filter(n => n.id !== id));
+    setNotifications((prev) => {
+      const next = prev.filter((n) => n.id !== id);
+      const readSet = getReadIdSet();
+      setUnreadCount(next.filter((n) => !n.isPinned && !readSet.has(n.id)).length);
+      return next;
+    });
   };
 
   const handleClearAllNotifications = (e) => {
     e.stopPropagation();
-    if (notifications.length === 0) return;
-    const key = `edumanager_deleted_notifs_${isTeacher ? currentUserEmail : currentStudentId}`;
-    const allIds = notifications.map(n => n.id);
-    const prevDeleted = getDeletedNotifIds();
-    const newDeleted = Array.from(new Set([...prevDeleted, ...allIds]));
-    localStorage.setItem(key, JSON.stringify(newDeleted));
-    setNotifications([]);
+    const deletable = notifications.filter((n) => !n.isPinned);
+    if (deletable.length === 0) return;
+    const key = getDeletedKey();
+    const allIds = deletable.map((n) => n.id);
+    const prevDeleted = readStoredIdList(key);
+    const newDeleted = Array.from(new Set([...prevDeleted, ...allIds])).slice(-MAX_READ_CACHE);
+    try {
+      localStorage.setItem(key, JSON.stringify(newDeleted));
+    } catch {}
+    setNotifications((prev) => prev.filter((n) => n.isPinned));
+    setSessionUnreadIds(new Set());
     setUnreadCount(0);
   };
 
-  // Đóng dropdown khi click bên ngoài
+  const handleMarkAllAsRead = (e) => {
+    if (e) e.stopPropagation();
+    const allIds = notifications.map((n) => n.id);
+    persistReadIds(allIds);
+    setSessionUnreadIds(new Set());
+    setUnreadCount(0);
+  };
+
   useEffect(() => {
     const handleClickOutside = (event) => {
       if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
         setIsOpen(false);
+        setSessionUnreadIds(new Set());
       }
     };
     document.addEventListener('mousedown', handleClickOutside);
@@ -115,319 +343,286 @@ const NotificationBell = () => {
     };
   }, []);
 
-  // Fetch dữ liệu thông báo
-  useEffect(() => {
-    const fetchNotifications = async () => {
-      try {
-        const classes = await getClasses(true) || [];
-        let studentClassId = null;
-        let studentClassName = null;
-        let studentGrade = null;
+  const fetchNotifications = useCallback(async () => {
+    const seq = ++fetchSeqRef.current;
+    try {
+      const classes = (await getClasses(true)) || [];
+      if (seq !== fetchSeqRef.current) return;
 
-        if (isStudent && currentStudentId) {
-          const myClass = classes.find(c => (c.students || []).some(s => s.id === currentStudentId));
-          if (myClass) {
-            studentClassId = myClass.id;
-            studentClassName = myClass.name;
-            studentGrade = String(myClass.grade || '12');
-          } else {
-            const gMatch = currentStudentId.match(/^(\d{2})/);
-            studentGrade = gMatch ? gMatch[1] : '12';
-            const cMatch = currentStudentId.match(/^([A-Za-z0-9]+)-/);
-            studentClassName = cMatch ? cMatch[1] : null;
-          }
-        }
+      const studentProfile = isStudent && currentStudentId
+        ? resolveStudentProfile(classes, currentStudentId)
+        : { classId: null, className: null, grade: '', identifiers: new Set() };
 
-        const deletedIds = getDeletedNotifIds();
-        const notices = await getNotices(true) || [];
-        const allNotices = Array.isArray(notices) ? notices : [];
+      const deletedSet = new Set(readStoredIdList(getDeletedKey()));
+      const notices = (await getNotices(true)) || [];
+      if (seq !== fetchSeqRef.current) return;
 
-        const SEVEN_DAYS = 7 * 24 * 60 * 60 * 1000;
-        const nowMs = Date.now();
+      const nowMs = Date.now();
+      let notifs = [];
 
-        let notifs = [];
+      // 1. BẢNG TIN (NOTICES)
+      (Array.isArray(notices) ? notices : []).forEach((notice) => {
+        if (!notice || !notice.id) return;
+        const shouldAdd = isTeacher ? true : doesNoticeMatchStudent(notice, studentProfile);
+        if (!shouldAdd) return;
 
-        // 1. BẢNG TIN (NOTICES)
-        allNotices.forEach(notice => {
-          let shouldAdd = isTeacher;
-          if (isStudent) {
-            const target = notice.targetClass || 'ALL';
-            if (target === 'ALL') {
-              shouldAdd = true;
-            } else if (target.toLowerCase().startsWith('khoi ') || target.toLowerCase().startsWith('khối ')) {
-              const targetGrade = target.split(/\s+/)[1];
-              if (targetGrade === studentGrade) shouldAdd = true;
-            } else if (target === studentClassId || target === studentClassName) {
-              shouldAdd = true;
-            }
-          }
+        const createdTs = parseValidTimestamp(notice.createdAt);
+        const editedTs = parseValidTimestamp(notice.editedAt);
+        const isEdited = editedTs > 0 && (createdTs === 0 || editedTs > createdTs + 5000);
+        const noticeTime = isEdited ? editedTs : createdTs;
 
-          if (shouldAdd) {
-            const createdTs = notice.createdAt ? new Date(notice.createdAt).getTime() : 0;
-            const updatedTs = notice.updatedAt ? new Date(notice.updatedAt).getTime() : 0;
-            const parsedDate = notice.date ? new Date(notice.date).getTime() : NaN;
-            const validCreated = Number.isFinite(createdTs) && createdTs > 0 ? createdTs : 0;
-            const validUpdated = Number.isFinite(updatedTs) && updatedTs > 0 ? updatedTs : 0;
-            const noticeTime = Math.max(validCreated, validUpdated) || (!Number.isNaN(parsedDate) ? parsedDate : Date.now());
-            const isUpdated = validUpdated > validCreated + 60000;
-
-            if (nowMs - noticeTime <= SEVEN_DAYS) {
-              notifs.push({
-                id: `notice_${notice.id}_${isUpdated ? Math.floor(validUpdated / 60000) : 'new'}`,
-                type: 'notice',
-                title: `${isUpdated ? 'Bản tin cập nhật' : 'Bản tin'}: ${notice.title}`,
-                desc: notice.content ? (notice.content.substring(0, 65) + '...') : 'Giáo viên vừa đăng thông báo mới.',
-                deadlineText: null,
-                createdAt: noticeTime,
-                link: '/',
-                isNotice: true
-              });
-            }
-          }
-        });
-
-        // 2. VỚI HỌC SINH: BÀI TẬP, ĐỀ THI, TÀI LIỆU
-        if (isStudent && currentStudentId) {
-          const [exams, assignments, documents, history] = await Promise.all([
-            getExams(true).then((d) => d || []),
-            getAssignments(true).then((d) => d || []),
-            getDocuments(true).then((d) => d || []),
-            getStudentHistory(currentStudentId).then((d) => d || {}),
-          ]);
-          const submittedExamIds = new Set(Object.keys(history));
-
-          // A. BÀI TẬP (ASSIGNMENTS) - PHÂN BIỆT RÕ RÀNG VỚI ĐỀ THI
-          assignments.forEach(asg => {
-            // Lọc theo lớp: học sinh lớp nào chỉ thấy bài tập của lớp đó
-            if (studentClassId && asg.classId && asg.classId !== studentClassId) {
-              return;
-            }
-            // Ẩn với học sinh
-            if (asg.isHidden) return;
-
-            // Bỏ qua nếu học sinh đã nộp bài này
-            if (asg.submissions) {
-              const mySub = asg.submissions[currentStudentId] || 
-                            asg.submissions[currentStudentId.replace('10T8-', 'HS')] || 
-                            asg.submissions[currentStudentId.replace('HS', '10T8-')];
-              if (mySub) return;
-            }
-
-            let asgTime = Date.now();
-            if (asg.createdAt) asgTime = new Date(asg.createdAt).getTime();
-            else if (asg.assignedAt) asgTime = new Date(asg.assignedAt).getTime();
-            else if (asg.id && asg.id.startsWith('asg-')) {
-              const ts = parseInt(asg.id.replace('asg-', ''), 10);
-              if (!isNaN(ts)) asgTime = ts;
-            }
-
-            const deadlineText = asg.deadline ? formatDeadline(asg.deadline) : null;
-
-            if (nowMs - asgTime <= SEVEN_DAYS) {
-              notifs.push({
-                id: `asg_${asg.id}`,
-                type: 'assignment',
-                title: `Bài tập mới: ${asg.title}`,
-                desc: `Lớp ${asg.className || studentClassName || ''} • Giáo viên vừa giao bài tập.`,
-                deadlineText,
-                createdAt: asgTime,
-                link: '/assignments',
-                targetState: { targetAssignmentId: asg.id, targetClassId: asg.classId }
-              });
-            }
-          });
-
-          // B. ĐỀ THI THỬ (EXAMS) - PHÂN BIỆT RÕ VỚI BÀI TẬP
-          exams.forEach(exam => {
-            const examGrade = exam.grade ? String(exam.grade).toLowerCase() : '';
-            if (examGrade) {
-              if (studentGrade === '12') {
-                const is12 = examGrade.includes('12') || examGrade.includes('thptqg');
-                const isVact = examGrade.includes('vact');
-                if (!is12 || isVact) return;
-              } else if (studentGrade === '11') {
-                if (!examGrade.includes('11')) return;
-              } else if (studentGrade === '10') {
-                if (!examGrade.includes('10')) return;
-              }
-            }
-
-            // Nếu đề thi chỉ gán cho 1 lớp cụ thể
-            if (exam.classId && studentClassId && exam.classId !== studentClassId) {
-              return;
-            }
-
-            // Đề chưa công khai hoặc bị ẩn
-            if (exam.isPublished === false || exam.isHidden) return;
-
-            // Đã làm đề này rồi
-            if (submittedExamIds.has(exam.id)) return;
-
-            const createdTs = exam.createdAt ? new Date(exam.createdAt).getTime() : 0;
-            const updatedTs = exam.updatedAt ? new Date(exam.updatedAt).getTime() : 0;
-            const examTime = Math.max(createdTs, updatedTs) || Date.now();
-            const isUpdated = updatedTs > createdTs + 60000;
-
-            const deadlineText = exam.deadline ? formatDeadline(exam.deadline) : null;
-
-            if (nowMs - examTime <= SEVEN_DAYS) {
-              notifs.push({
-                id: `exam_${exam.id}_${isUpdated ? Math.floor(updatedTs / 60000) : 'new'}`,
-                type: 'exam',
-                title: `${isUpdated ? 'Đề thi cập nhật' : 'Đề thi mới'}: ${exam.title}`,
-                desc: `Khối ${exam.grade ? exam.grade.replace('grade-', '').toUpperCase() : studentGrade || ''} • Thời gian làm bài: ${exam.duration || 45} phút.`,
-                deadlineText,
-                createdAt: examTime,
-                link: '/exams',
-                targetState: { targetExamId: exam.id }
-              });
-            }
-          });
-
-          // B2. PHÒNG THI TRỰC TUYẾN ĐANG MỞ (LIVE ROOMS)
-          try {
-            const activeRooms = await getAllExamRooms();
-            (activeRooms || []).forEach((rm) => {
-              if (!rm || rm.status !== 'active') return;
-              if (rm.students_attempted && currentStudentId && rm.students_attempted[currentStudentId]) return;
-              const rmTime = rm.created_at ? new Date(rm.created_at).getTime() : Date.now();
-              if (nowMs - rmTime <= SEVEN_DAYS) {
-                notifs.push({
-                  id: `live_room_${rm.id}`,
-                  type: 'exam',
-                  title: `🟢 Phòng thi đang mở: ${rm.exam_title}`,
-                  desc: `Thời gian làm bài: ${rm.duration || 45} phút • Bấm để vào thi ngay!`,
-                  deadlineText: null,
-                  createdAt: rmTime,
-                  link: `/exams?room=${rm.id}`,
-                });
-              }
-            });
-          } catch {}
-
-          // C. TÀI LIỆU (DOCUMENTS)
-          documents.forEach(doc => {
-            const cat = doc.category || '';
-            if (cat === 'grade-12' && studentGrade !== '12') return;
-            if (cat === 'grade-11' && studentGrade !== '11') return;
-            if (cat === 'grade-10' && studentGrade !== '10') return;
-
-            const createdTs = doc.createdAt ? new Date(doc.createdAt).getTime() : 0;
-            const updatedTs = doc.updatedAt ? new Date(doc.updatedAt).getTime() : 0;
-            const docTime = Math.max(createdTs, updatedTs) || Date.now();
-            const isUpdated = updatedTs > createdTs + 60000;
-
-            if (nowMs - docTime <= SEVEN_DAYS) {
-              notifs.push({
-                id: isUpdated ? `doc_${doc.id}_${updatedTs}` : `doc_${doc.id}`,
-                type: 'document',
-                title: isUpdated ? `Cập nhật tài liệu: ${doc.title}` : `Tài liệu mới: ${doc.title}`,
-                desc: doc.subject ? `Chuyên đề: ${doc.subject}` : (isUpdated ? 'Giáo viên vừa cập nhật tài liệu.' : 'Giáo viên vừa thêm tài liệu mới.'),
-                deadlineText: null,
-                createdAt: docTime,
-                link: '/documents',
-                isDoc: true,
-                driveLink: doc.driveLink
-              });
-            }
-          });
-        }
-
-        // Lọc bỏ thông báo đã xóa
-        notifs = notifs.filter(n => !deletedIds.includes(n.id));
-
-        // Deduplication chống lặp thông báo
-        const uniqueNotifs = new Map();
-        notifs.forEach(item => {
-          if (!uniqueNotifs.has(item.id)) {
-            uniqueNotifs.set(item.id, item);
-          }
-        });
-        const finalNotifs = Array.from(uniqueNotifs.values());
-
-        // Sắp xếp mới nhất lên đầu theo thời gian tạo
-        finalNotifs.sort((a, b) => b.createdAt - a.createdAt);
-
-        if (isStudent && currentStudentId) {
-          finalNotifs.unshift({
-            id: 'daily_review_pinned',
-            type: 'daily_review',
-            title: '📌 Ôn tập mỗi ngày',
-            desc: 'Nhấn vào đây để làm các câu hỏi ôn tập chuyên đề hôm nay nhé!',
+        if (noticeTime > 0 && nowMs - noticeTime <= SEVEN_DAYS_MS) {
+          const contentPreview = notice.content
+            ? (notice.content.length > 75 ? `${notice.content.substring(0, 75)}...` : notice.content)
+            : 'Giáo viên vừa đăng thông báo mới.';
+          notifs.push({
+            id: isEdited ? `notice_${notice.id}_edit_${Math.floor(editedTs / 1000)}` : `notice_${notice.id}`,
+            type: 'notice',
+            title: `${isEdited ? 'Bản tin cập nhật' : 'Bản tin'}: ${notice.title}`,
+            desc: contentPreview,
             deadlineText: null,
-            createdAt: Date.now(),
+            createdAt: noticeTime,
             link: '/',
-            targetState: { action: 'startDailyReview' },
-            isPinned: true
+            isNotice: true,
+          });
+        }
+      });
+
+      // 2. VỚI HỌC SINH: BÀI TẬP, ĐỀ THI, PHÒNG THI TRỰC TUYẾN, TÀI LIỆU
+      if (isStudent && currentStudentId) {
+        const [exams, assignments, documents, activeRooms, history, customDocCats] = await Promise.all([
+          getExams(true).then((d) => d || []),
+          getAssignments(true).then((d) => d || []),
+          getDocuments(true).then((d) => d || []),
+          getAllExamRooms().catch(() => []),
+          getStudentHistory(currentStudentId).then((d) => d || {}),
+          getSetting('custom_doc_categories').catch(() => null),
+        ]);
+        if (seq !== fetchSeqRef.current) return;
+
+        const submittedExamIds = new Set(Object.keys(history || {}));
+        const customCatMap = new Map();
+        try {
+          const cachedCats = JSON.parse(localStorage.getItem('edumanager_custom_doc_categories') || '[]');
+          (Array.isArray(cachedCats) ? cachedCats : []).forEach((c) => {
+            if (c?.id && c?.label) customCatMap.set(String(c.id), String(c.label));
+          });
+        } catch {}
+        if (Array.isArray(customDocCats)) {
+          customDocCats.forEach((c) => {
+            if (c?.id && c?.label) customCatMap.set(String(c.id), String(c.label));
           });
         }
 
-        setNotifications(finalNotifs);
+        // A. BÀI TẬP (ASSIGNMENTS) — CHỈ ĐÚNG LỚP ĐƯỢC GIAO
+        assignments.forEach((asg) => {
+          if (!asg || asg.isHidden) return;
+          if (!doesAssignmentMatchStudent(asg, studentProfile)) return;
+          if (hasIdentifierMatch(asg.submissions, studentProfile.identifiers)) return;
 
-        // Lấy thời gian đọc cuối cùng
-        const storageKey = `edumanager_last_read_notif_${isTeacher ? currentUserEmail : currentStudentId}`;
-        const readIds = JSON.parse(localStorage.getItem(`${storageKey}_ids`) || '[]');
-        const unread = finalNotifs.filter(n => !readIds.includes(n.id)).length;
-        setUnreadCount(unread);
+          const asgTime = parseValidTimestamp(asg.createdAt, asg.assignedAt, asg.id);
+          if (asgTime > 0 && nowMs - asgTime <= SEVEN_DAYS_MS) {
+            notifs.push({
+              id: `asg_${asg.id}`,
+              type: 'assignment',
+              title: `Bài tập mới: ${asg.title}`,
+              desc: `Lớp ${asg.className || studentProfile.className || ''} • Giáo viên vừa giao bài tập.`,
+              deadlineText: asg.deadline ? formatDeadline(asg.deadline) : null,
+              createdAt: asgTime,
+              link: '/assignments',
+              targetState: { targetAssignmentId: asg.id, targetClassId: asg.classId },
+            });
+          }
+        });
 
-      } catch (err) {
-        console.error('Error fetching notifications:', err);
+        // B. ĐỀ THI THỬ (EXAMS) — THEO KHỐI (ĐGNL/VACT & THPTQG -> KHỐI 12)
+        exams.forEach((exam) => {
+          if (!exam || exam.isPublished === false || exam.isHidden) return;
+          if (!doesExamMatchStudent(exam, studentProfile)) return;
+          if (submittedExamIds.has(exam.id)) return;
+
+          const examTime = parseValidTimestamp(exam.createdAt, exam.id);
+          if (examTime > 0 && nowMs - examTime <= SEVEN_DAYS_MS) {
+            const gradeTag = exam.grade ? String(exam.grade).replace('grade-', '').toUpperCase() : (studentProfile.grade || '');
+            notifs.push({
+              id: `exam_${exam.id}`,
+              type: 'exam',
+              title: `Đề thi mới: ${exam.title}`,
+              desc: `${gradeTag ? `${gradeTag} • ` : ''}Thời gian làm bài: ${exam.duration || 45} phút.`,
+              deadlineText: exam.deadline ? formatDeadline(exam.deadline) : null,
+              createdAt: examTime,
+              link: '/exams',
+              targetState: { targetExamId: exam.id },
+            });
+          }
+        });
+
+        // B2. PHÒNG THI TRỰC TUYẾN ĐANG MỞ (LIVE ROOMS) — ĐÚNG LỚP HOẶC TẤT CẢ
+        (activeRooms || []).forEach((rm) => {
+          if (!rm || rm.status !== 'active') return;
+          if (!doesRoomMatchStudent(rm, studentProfile)) return;
+          if (hasIdentifierMatch(rm.students_attempted, studentProfile.identifiers)) return;
+
+          const rmTime = parseValidTimestamp(rm.created_at, rm.id);
+          if (rmTime > 0 && nowMs - rmTime <= SEVEN_DAYS_MS) {
+            notifs.push({
+              id: `live_room_${rm.id}`,
+              type: 'exam',
+              title: `🟢 Phòng thi đang mở: ${rm.exam_title}`,
+              desc: `Thời gian làm bài: ${rm.duration || 45} phút • Bấm để vào thi ngay!`,
+              deadlineText: null,
+              createdAt: rmTime,
+              link: `/exams?room=${rm.id}`,
+            });
+          }
+        });
+
+        // C. TÀI LIỆU (DOCUMENTS) — THEO KHỐI, SỔ TAY CHO CẢ 3 KHỐI, ĐGNL CHO KHỐI 12
+        documents.forEach((doc) => {
+          if (!doc || !doesDocMatchStudent(doc, studentProfile, customCatMap)) return;
+
+          const docTime = parseValidTimestamp(doc.createdAt, doc.id);
+          if (docTime > 0 && nowMs - docTime <= SEVEN_DAYS_MS) {
+            notifs.push({
+              id: `doc_${doc.id}`,
+              type: 'document',
+              title: `Tài liệu mới: ${doc.title}`,
+              desc: doc.subject ? `Chuyên đề: ${doc.subject}` : 'Giáo viên vừa thêm tài liệu mới.',
+              deadlineText: null,
+              createdAt: docTime,
+              link: '/documents',
+              isDoc: true,
+              driveLink: doc.driveLink,
+            });
+          }
+        });
       }
+
+      // Lọc bỏ thông báo đã xóa & chống lặp
+      const uniqueNotifs = new Map();
+      notifs.forEach((item) => {
+        if (!deletedSet.has(item.id) && !uniqueNotifs.has(item.id)) {
+          uniqueNotifs.set(item.id, item);
+        }
+      });
+
+      const finalNotifs = Array.from(uniqueNotifs.values()).sort((a, b) => b.createdAt - a.createdAt);
+
+      if (isStudent && currentStudentId) {
+        const todayStart = new Date(nowMs).setHours(0, 0, 0, 0);
+        finalNotifs.unshift({
+          id: 'daily_review_pinned',
+          type: 'daily_review',
+          title: '📌 Ôn tập mỗi ngày',
+          desc: 'Nhấn vào đây để làm các câu hỏi ôn tập chuyên đề hôm nay nhé!',
+          deadlineText: null,
+          createdAt: todayStart,
+          link: '/',
+          targetState: { action: 'startDailyReview' },
+          isPinned: true,
+        });
+      }
+
+      setNowTick(nowMs);
+      setNotifications(finalNotifs);
+
+      const readSet = getReadIdSet();
+      const unread = finalNotifs.filter((n) => !n.isPinned && !readSet.has(n.id)).length;
+      setUnreadCount(unread);
+    } catch (err) {
+      console.error('Error fetching notifications:', err);
+    }
+  }, [currentStudentId, getDeletedKey, getReadIdSet, isStudent, isTeacher, readStoredIdList]);
+
+  useEffect(() => {
+    const scheduleFetch = () => {
+      if (debounceTimerRef.current) clearTimeout(debounceTimerRef.current);
+      debounceTimerRef.current = setTimeout(() => {
+        fetchNotifications();
+      }, 100);
     };
 
     fetchNotifications();
     const interval = setInterval(fetchNotifications, 20000);
-    const unsubDocs = subscribeToDocuments(() => fetchNotifications());
-    const unsubExams = subscribeToExams(() => fetchNotifications());
-    const unsubExamRooms = subscribeToExamRooms(() => fetchNotifications());
-    const unsubNotices = subscribeToNotices(() => fetchNotifications());
-    const unsubAssignments = subscribeToAssignments(() => fetchNotifications());
-    const unsubClasses = subscribeToClasses(() => fetchNotifications());
-    const handleSyncEvent = () => fetchNotifications();
+    const timeTick = setInterval(() => setNowTick(Date.now()), 60000);
+
+    const unsubDocs = subscribeToDocuments(scheduleFetch);
+    const unsubExams = subscribeToExams(scheduleFetch);
+    const unsubExamRooms = subscribeToExamRooms(scheduleFetch);
+    const unsubNotices = subscribeToNotices(scheduleFetch);
+    const unsubAssignments = subscribeToAssignments(scheduleFetch);
+    const unsubClasses = subscribeToClasses(scheduleFetch);
+
     const handleVisible = () => {
-      if (document.visibilityState === 'visible') fetchNotifications();
+      if (document.visibilityState === 'visible') {
+        setNowTick(Date.now());
+        scheduleFetch();
+      }
     };
-    window.addEventListener('documents_updated', handleSyncEvent);
-    window.addEventListener('exams_updated', handleSyncEvent);
-    window.addEventListener('exam_rooms_updated', handleSyncEvent);
-    window.addEventListener('notices_updated', handleSyncEvent);
-    window.addEventListener('assignments_updated', handleSyncEvent);
-    window.addEventListener('classes_updated', handleSyncEvent);
+    const handleStorage = (e) => {
+      if (
+        e.key === 'edumanager_notices' ||
+        e.key === 'edumanager_exams_data_v8' ||
+        e.key === 'edumanager_class_assignments_v2' ||
+        e.key === 'edumanager_teacher_documents' ||
+        e.key === 'edumanager_online_exam_rooms'
+      ) {
+        scheduleFetch();
+      }
+    };
+
+    window.addEventListener('documents_updated', scheduleFetch);
+    window.addEventListener('exams_updated', scheduleFetch);
+    window.addEventListener('exam_rooms_updated', scheduleFetch);
+    window.addEventListener('notices_updated', scheduleFetch);
+    window.addEventListener('assignments_updated', scheduleFetch);
+    window.addEventListener('classes_updated', scheduleFetch);
+    window.addEventListener('storage', handleStorage);
     window.addEventListener('focus', handleVisible);
     document.addEventListener('visibilitychange', handleVisible);
+
     return () => {
+      if (debounceTimerRef.current) clearTimeout(debounceTimerRef.current);
       clearInterval(interval);
+      clearInterval(timeTick);
       unsubDocs();
       unsubExams();
       unsubExamRooms();
       unsubNotices();
       unsubAssignments();
       unsubClasses();
-      window.removeEventListener('documents_updated', handleSyncEvent);
-      window.removeEventListener('exams_updated', handleSyncEvent);
-      window.removeEventListener('exam_rooms_updated', handleSyncEvent);
-      window.removeEventListener('notices_updated', handleSyncEvent);
-      window.removeEventListener('assignments_updated', handleSyncEvent);
-      window.removeEventListener('classes_updated', handleSyncEvent);
+      window.removeEventListener('documents_updated', scheduleFetch);
+      window.removeEventListener('exams_updated', scheduleFetch);
+      window.removeEventListener('exam_rooms_updated', scheduleFetch);
+      window.removeEventListener('notices_updated', scheduleFetch);
+      window.removeEventListener('assignments_updated', scheduleFetch);
+      window.removeEventListener('classes_updated', scheduleFetch);
+      window.removeEventListener('storage', handleStorage);
       window.removeEventListener('focus', handleVisible);
       document.removeEventListener('visibilitychange', handleVisible);
     };
-  }, [isStudent, isTeacher, currentStudentId, currentUserEmail]);
+  }, [fetchNotifications]);
 
   const handleOpenDropdown = () => {
-    setIsOpen(!isOpen);
-    if (!isOpen) {
+    const nextOpen = !isOpen;
+    setIsOpen(nextOpen);
+    if (nextOpen) {
+      const readSet = getReadIdSet();
+      const newlyRead = new Set(
+        notifications.filter((n) => !n.isPinned && !readSet.has(n.id)).map((n) => n.id)
+      );
+      setSessionUnreadIds(newlyRead);
+      persistReadIds(notifications.map((n) => n.id));
       setUnreadCount(0);
-      const storageKey = `edumanager_last_read_notif_${isTeacher ? currentUserEmail : currentStudentId}`;
-      localStorage.setItem(storageKey, Date.now().toString());
-      
-      const allIds = notifications.map(n => n.id);
-      localStorage.setItem(`${storageKey}_ids`, JSON.stringify(allIds));
+    } else {
+      setSessionUnreadIds(new Set());
     }
   };
 
   const handleNotificationClick = (notif) => {
+    persistReadIds([notif.id]);
     setIsOpen(false);
+    setSessionUnreadIds(new Set());
     if (notif.isDoc && notif.driveLink) {
       window.open(notif.driveLink, '_blank');
     } else if (notif.link) {
@@ -440,10 +635,12 @@ const NotificationBell = () => {
     addDeletedNotifId(id);
   };
 
+  const hasDeletableNotifs = notifications.some((n) => !n.isPinned);
+
   return (
     <div className="notification-container" ref={dropdownRef}>
-      <button 
-        className="bell-btn group" 
+      <button
+        className="bell-btn group"
         onClick={handleOpenDropdown}
         onMouseEnter={() => setIsHovered(true)}
         onMouseLeave={() => setIsHovered(false)}
@@ -466,7 +663,10 @@ const NotificationBell = () => {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               transition={{ duration: 0.16 }}
-              onClick={() => setIsOpen(false)}
+              onClick={() => {
+                setIsOpen(false);
+                setSessionUnreadIds(new Set());
+              }}
             />
             <motion.div
               className="notification-dropdown"
@@ -475,61 +675,61 @@ const NotificationBell = () => {
               exit={{ opacity: 0, y: -8, scale: 0.97 }}
               transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
             >
-          <div className="notification-header">
-            <h3>Thông báo</h3>
-            <button onClick={() => setUnreadCount(0)}>Đánh dấu đã đọc</button>
-          </div>
-          
-          {notifications.length === 0 ? (
-            <div className="notification-empty">
-              Bạn không có thông báo nào.
-            </div>
-          ) : (
-            <ul className="notification-list">
-              {notifications.map((notif) => (
-                <li 
-                  key={notif.id} 
-                  className="notification-item"
-                  onClick={() => handleNotificationClick(notif)}
-                >
-                  <div className={`notification-icon ${notif.type}`}>
-                    {notif.type === 'notice' ? <MessageSquare size={16} /> : 
-                     notif.type === 'assignment' ? <CheckSquare size={16} /> : 
-                     notif.type === 'exam' ? <FileText size={16} /> : 
-                     notif.type === 'daily_review' ? <Target size={16} /> :
-                     <BookOpen size={16} />}
-                  </div>
-                  <div className="notification-content">
-                    <div className="notification-top">
-                      <h4 className="notification-title" title={notif.title}>{notif.title}</h4>
-                      <span className="notification-created-time">{formatNotifTime(notif.createdAt)}</span>
-                    </div>
-                    <p className="notification-desc">{notif.desc}</p>
-                    {notif.deadlineText && (
-                      <span className="notification-deadline">{notif.deadlineText}</span>
-                    )}
-                  </div>
-                  {!notif.isPinned && (
-                    <button 
-                      className="delete-notif-btn" 
-                      onClick={(e) => handleDeleteNotification(e, notif.id)}
-                      title="Xóa thông báo này"
-                    >
-                      <X size={14} />
-                    </button>
-                  )}
-                </li>
-              ))}
-            </ul>
-          )}
+              <div className="notification-header">
+                <h3>Thông báo</h3>
+                <button onClick={handleMarkAllAsRead}>Đánh dấu đã đọc</button>
+              </div>
 
-          {notifications.length > 0 && (
-            <div className="notification-footer">
-              <button className="clear-all-notifs-btn" onClick={handleClearAllNotifications}>
-                <Trash2 size={13} /> Xóa tất cả thông báo
-              </button>
-            </div>
-          )}
+              {notifications.length === 0 ? (
+                <div className="notification-empty">
+                  Bạn không có thông báo nào.
+                </div>
+              ) : (
+                <ul className="notification-list">
+                  {notifications.map((notif) => (
+                    <li
+                      key={notif.id}
+                      className={`notification-item ${sessionUnreadIds.has(notif.id) ? 'unread' : ''}`}
+                      onClick={() => handleNotificationClick(notif)}
+                    >
+                      <div className={`notification-icon ${notif.type}`}>
+                        {notif.type === 'notice' ? <MessageSquare size={16} /> :
+                         notif.type === 'assignment' ? <CheckSquare size={16} /> :
+                         notif.type === 'exam' ? <FileText size={16} /> :
+                         notif.type === 'daily_review' ? <Target size={16} /> :
+                         <BookOpen size={16} />}
+                      </div>
+                      <div className="notification-content">
+                        <div className="notification-top">
+                          <h4 className="notification-title" title={notif.title}>{notif.title}</h4>
+                          <span className="notification-created-time">{formatNotifTime(notif.createdAt, nowTick)}</span>
+                        </div>
+                        <p className="notification-desc">{notif.desc}</p>
+                        {notif.deadlineText && (
+                          <span className="notification-deadline">{notif.deadlineText}</span>
+                        )}
+                      </div>
+                      {!notif.isPinned && (
+                        <button
+                          className="delete-notif-btn"
+                          onClick={(e) => handleDeleteNotification(e, notif.id)}
+                          title="Xóa thông báo này"
+                        >
+                          <X size={14} />
+                        </button>
+                      )}
+                    </li>
+                  ))}
+                </ul>
+              )}
+
+              {hasDeletableNotifs && (
+                <div className="notification-footer">
+                  <button className="clear-all-notifs-btn" onClick={handleClearAllNotifications}>
+                    <Trash2 size={13} /> Xóa tất cả thông báo
+                  </button>
+                </div>
+              )}
             </motion.div>
           </>
         )}
@@ -538,4 +738,4 @@ const NotificationBell = () => {
   );
 };
 
-export default NotificationBell;
+export default React.memo(NotificationBell);

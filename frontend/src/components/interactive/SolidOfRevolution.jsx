@@ -18,6 +18,7 @@ import {
   MathLatex
 } from './calculusUtils';
 import './SolidOfRevolution.css';
+import { useDarkTheme } from '../../hooks/useDarkTheme';
 
 // 3D projection: yaw around Y-axis, pitch around X-axis
 const project = (x, y, z, pitch, yaw) => {
@@ -351,6 +352,7 @@ const PRESETS = [
 ];
 
 const SolidOfRevolution = () => {
+  const isDark = useDarkTheme();
   // Mode: 'single' (1 interval) or 'piecewise' (multiple pieces)
   const [formulaMode, setFormulaMode] = useState('single');
   // Second function toggle: f(x) and g(x)
@@ -1224,9 +1226,9 @@ const SolidOfRevolution = () => {
           ) : (
             <div style={{ 
               fontSize: '0.8rem', 
-              color: '#0e7490', 
-              background: '#ecfeff', 
-              border: '1px solid #bae6fd', 
+              color: isDark ? '#67e8f9' : '#0e7490', 
+              background: isDark ? 'rgba(6, 182, 212, 0.14)' : '#ecfeff', 
+              border: isDark ? '1px solid rgba(34, 211, 238, 0.35)' : '1px solid #bae6fd', 
               padding: '8px 12px', 
               borderRadius: '8px',
               display: 'flex',
@@ -1454,7 +1456,7 @@ const SolidOfRevolution = () => {
               <MathLatex
                 math={`${getCombinedVolumeFormulaLatex(pieces, hasSecondFunc)} \\approx ${totalVolume.toFixed(4).replace('.', ',')}`}
                 display={false}
-                style={{ fontSize: '1.02rem', color: '#0f172a' }}
+                style={{ fontSize: '1.02rem', color: 'var(--text-primary)' }}
               />
             </div>
 

@@ -14,7 +14,8 @@ const GRADE_FILTERS = [
   { id: '10', label: 'Lớp 10' },
   { id: '11', label: 'Lớp 11' },
   { id: '12', label: 'Lớp 12' },
-  { id: 'VACT', label: 'THPTQG & VACT' },
+  { id: 'THPTQG', label: 'THPTQG' },
+  { id: 'VACT', label: 'VACT' },
 ];
 
 const STATUS_LABELS = {
@@ -95,7 +96,7 @@ const ScheduleSection = ({
               <article key={item.id} className="lp-card lp-tkb-card">
                 <div className="lp-tkb-top">
                   <span className="lp-grade-badge">
-                    {item.grade === 'VACT' ? 'THPTQG & VACT' : `Toán ${item.grade}`}
+                    {item.grade === 'THPTQG' || item.grade === 'VACT' ? item.grade : `Toán ${item.grade}`}
                   </span>
                   <span className={`lp-status-badge ${item.status || 'open'}`}>
                     {STATUS_LABELS[item.status] || STATUS_LABELS.open}

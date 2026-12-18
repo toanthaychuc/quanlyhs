@@ -1,8 +1,11 @@
 import React, { useState, useEffect, useRef } from 'react';
 import 'mathlive';
 import './ConicSections.css';
+import { useDarkTheme, getInteractivePalette } from '../../hooks/useDarkTheme';
 
 const ConicSections = () => {
+  const isDark = useDarkTheme();
+  const palette = getInteractivePalette(isDark);
   const [activeTab, setActiveTab] = useState('ellipse');
   
   // Ellipse state
@@ -175,6 +178,9 @@ const ConicSections = () => {
         x={toSvgX(px) + offset.dx}
         y={toSvgY(py) + offset.dy}
         fill={fill}
+        stroke={palette.canvasBg}
+        strokeWidth="3"
+        paintOrder="stroke"
         fontSize={fontSize}
         fontWeight="600"
         textAnchor={textAnchor}
@@ -212,7 +218,7 @@ const ConicSections = () => {
       xLines.push(<line key={`gx-${v}`} x1={sx} y1={0} x2={sx} y2={svgSize.height} />);
       if (v !== 0 && Math.abs(v % labelStep) < gridStep * 0.1) {
         labels.push(
-          <text key={`lx-${v}`} x={sx} y={cy + 14} fill="#94a3b8" fontSize="11" textAnchor="middle">
+          <text key={`lx-${v}`} x={sx} y={cy + 14} fill={palette.textMuted} fontSize="11" textAnchor="middle">
             {v.toString().replace('.', ',')}
           </text>
         );
@@ -226,7 +232,7 @@ const ConicSections = () => {
       yLines.push(<line key={`gy-${v}`} x1={0} y1={sy} x2={svgSize.width} y2={sy} />);
       if (v !== 0 && Math.abs(v % labelStep) < gridStep * 0.1) {
         labels.push(
-          <text key={`ly-${v}`} x={cx - 8} y={sy + 4} fill="#94a3b8" fontSize="11" textAnchor="end">
+          <text key={`ly-${v}`} x={cx - 8} y={sy + 4} fill={palette.textMuted} fontSize="11" textAnchor="end">
             {v.toString().replace('.', ',')}
           </text>
         );
@@ -235,18 +241,18 @@ const ConicSections = () => {
     
     return (
       <>
-        <g className="grid" stroke="#e2e8f0" strokeWidth="1">
+        <g className="grid" stroke={palette.gridMinor} strokeWidth="1">
           {xLines}
           {yLines}
         </g>
-        <line x1={0} y1={cy} x2={svgSize.width} y2={cy} stroke="#94a3b8" strokeWidth="1.75" />
-        <line x1={cx} y1={0} x2={cx} y2={svgSize.height} stroke="#94a3b8" strokeWidth="1.75" />
+        <line x1={0} y1={cy} x2={svgSize.width} y2={cy} stroke={palette.axis} strokeWidth="1.75" />
+        <line x1={cx} y1={0} x2={cx} y2={svgSize.height} stroke={palette.axis} strokeWidth="1.75" />
         <g className="axis-labels">
           {labels}
         </g>
-        <text x={svgSize.width - 14} y={cy - 8} fill="#64748b" fontSize="13" fontWeight="bold">x</text>
-        <text x={cx + 8} y={16} fill="#64748b" fontSize="13" fontWeight="bold">y</text>
-        <text x={cx - 14} y={cy + 15} fill="#64748b" fontSize="12" fontWeight="bold">O</text>
+        <text x={svgSize.width - 14} y={cy - 8} fill={palette.axisLabel} fontSize="13" fontWeight="bold">x</text>
+        <text x={cx + 8} y={16} fill={palette.axisLabel} fontSize="13" fontWeight="bold">y</text>
+        <text x={cx - 14} y={cy + 15} fill={palette.axisLabel} fontSize="12" fontWeight="bold">O</text>
       </>
     );
   };
@@ -276,10 +282,10 @@ const ConicSections = () => {
           {showBaseRect && (
             <>
               <rect x={toSvgX(-a_el)} y={toSvgY(b_el)} width={(2*a_el)*scale} height={(2*b_el)*scale} fill="none" stroke="#94a3b8" strokeWidth="2" strokeDasharray="4,4" />
-              {renderLabel('el_P', -a_el, b_el, -10, -10, '#64748b', 'P', 'end', '14')}
-              {renderLabel('el_Q', -a_el, -b_el, -10, 20, '#64748b', 'Q', 'end', '14')}
-              {renderLabel('el_R', a_el, -b_el, 10, 20, '#64748b', 'R', 'start', '14')}
-              {renderLabel('el_S', a_el, b_el, 10, -10, '#64748b', 'S', 'start', '14')}
+              {renderLabel('el_P', -a_el, b_el, -10, -10, palette.textSecondary, 'P', 'end', '14')}
+              {renderLabel('el_Q', -a_el, -b_el, -10, 20, palette.textSecondary, 'Q', 'end', '14')}
+              {renderLabel('el_R', a_el, -b_el, 10, 20, palette.textSecondary, 'R', 'start', '14')}
+              {renderLabel('el_S', a_el, b_el, 10, -10, palette.textSecondary, 'S', 'start', '14')}
             </>
           )}
 
@@ -287,17 +293,17 @@ const ConicSections = () => {
             <>
               {isHorizontal ? (
                 <>
-                  <line x1={toSvgX(-dirVal)} y1={0} x2={toSvgX(-dirVal)} y2={svgSize.height} stroke="#2563eb" strokeWidth="1.8" strokeDasharray="5,5" />
-                  <line x1={toSvgX(dirVal)} y1={0} x2={toSvgX(dirVal)} y2={svgSize.height} stroke="#2563eb" strokeWidth="1.8" strokeDasharray="5,5" />
-                  {renderLabel('el_D1', -dirVal, yHalfUnits * 0.78, -8, 0, '#2563eb', `Δ₁: x=${fmt(-dirVal)}`, 'end', '12')}
-                  {renderLabel('el_D2', dirVal, yHalfUnits * 0.78, 8, 0, '#2563eb', `Δ₂: x=${fmt(dirVal)}`, 'start', '12')}
+                  <line x1={toSvgX(-dirVal)} y1={0} x2={toSvgX(-dirVal)} y2={svgSize.height} stroke={isDark ? '#60a5fa' : '#2563eb'} strokeWidth="1.8" strokeDasharray="5,5" />
+                  <line x1={toSvgX(dirVal)} y1={0} x2={toSvgX(dirVal)} y2={svgSize.height} stroke={isDark ? '#60a5fa' : '#2563eb'} strokeWidth="1.8" strokeDasharray="5,5" />
+                  {renderLabel('el_D1', -dirVal, yHalfUnits * 0.78, -8, 0, isDark ? '#60a5fa' : '#2563eb', `Δ₁: x=${fmt(-dirVal)}`, 'end', '12')}
+                  {renderLabel('el_D2', dirVal, yHalfUnits * 0.78, 8, 0, isDark ? '#60a5fa' : '#2563eb', `Δ₂: x=${fmt(dirVal)}`, 'start', '12')}
                 </>
               ) : (
                 <>
-                  <line x1={0} y1={toSvgY(-dirVal)} x2={svgSize.width} y2={toSvgY(-dirVal)} stroke="#2563eb" strokeWidth="1.8" strokeDasharray="5,5" />
-                  <line x1={0} y1={toSvgY(dirVal)} x2={svgSize.width} y2={toSvgY(dirVal)} stroke="#2563eb" strokeWidth="1.8" strokeDasharray="5,5" />
-                  {renderLabel('el_D1_v', -xHalfUnits * 0.78, -dirVal, 0, -8, '#2563eb', `Δ₁: y=${fmt(-dirVal)}`, 'start', '12')}
-                  {renderLabel('el_D2_v', xHalfUnits * 0.78, dirVal, 0, 16, '#2563eb', `Δ₂: y=${fmt(dirVal)}`, 'end', '12')}
+                  <line x1={0} y1={toSvgY(-dirVal)} x2={svgSize.width} y2={toSvgY(-dirVal)} stroke={isDark ? '#60a5fa' : '#2563eb'} strokeWidth="1.8" strokeDasharray="5,5" />
+                  <line x1={0} y1={toSvgY(dirVal)} x2={svgSize.width} y2={toSvgY(dirVal)} stroke={isDark ? '#60a5fa' : '#2563eb'} strokeWidth="1.8" strokeDasharray="5,5" />
+                  {renderLabel('el_D1_v', -xHalfUnits * 0.78, -dirVal, 0, -8, isDark ? '#60a5fa' : '#2563eb', `Δ₁: y=${fmt(-dirVal)}`, 'start', '12')}
+                  {renderLabel('el_D2_v', xHalfUnits * 0.78, dirVal, 0, 16, isDark ? '#60a5fa' : '#2563eb', `Δ₂: y=${fmt(dirVal)}`, 'end', '12')}
                 </>
               )}
             </>
@@ -328,9 +334,9 @@ const ConicSections = () => {
 
           <g onMouseDown={handleMouseDownM} style={mCursorStyle}>
             <circle cx={toSvgX(M.x)} cy={toSvgY(M.y)} r="12" fill="transparent" />
-            <circle cx={toSvgX(M.x)} cy={toSvgY(M.y)} r="5.5" fill="#111827" />
+            <circle cx={toSvgX(M.x)} cy={toSvgY(M.y)} r="5.5" fill={palette.textPrimary} />
           </g>
-          {renderLabel('el_M', M.x, M.y, 9, -9, '#111827', `M(${fmt(M.x)}; ${fmt(M.y)})`, 'start', '13')}
+          {renderLabel('el_M', M.x, M.y, 9, -9, palette.textPrimary, `M(${fmt(M.x)}; ${fmt(M.y)})`, 'start', '13')}
         </>
       ),
       sidebar: (
@@ -463,24 +469,24 @@ const ConicSections = () => {
           {showBaseRect && (
             <>
               <rect x={toSvgX(-a_hyp)} y={toSvgY(b_hyp)} width={(2*a_hyp)*scale} height={(2*b_hyp)*scale} fill="none" stroke="#94a3b8" strokeWidth="2" strokeDasharray="4,4" />
-              {renderLabel('hyp_P', -a_hyp, b_hyp, -10, -10, '#64748b', 'P', 'end', '14')}
-              {renderLabel('hyp_Q', -a_hyp, -b_hyp, -10, 20, '#64748b', 'Q', 'end', '14')}
-              {renderLabel('hyp_R', a_hyp, -b_hyp, 10, 20, '#64748b', 'R', 'start', '14')}
-              {renderLabel('hyp_S', a_hyp, b_hyp, 10, -10, '#64748b', 'S', 'start', '14')}
+              {renderLabel('hyp_P', -a_hyp, b_hyp, -10, -10, palette.textSecondary, 'P', 'end', '14')}
+              {renderLabel('hyp_Q', -a_hyp, -b_hyp, -10, 20, palette.textSecondary, 'Q', 'end', '14')}
+              {renderLabel('hyp_R', a_hyp, -b_hyp, 10, 20, palette.textSecondary, 'R', 'start', '14')}
+              {renderLabel('hyp_S', a_hyp, b_hyp, 10, -10, palette.textSecondary, 'S', 'start', '14')}
             </>
           )}
 
           {showDirectrix && (
             <>
-              <line x1={toSvgX(-dirVal)} y1={0} x2={toSvgX(-dirVal)} y2={svgSize.height} stroke="#2563eb" strokeWidth="1.8" strokeDasharray="5,5" />
-              <line x1={toSvgX(dirVal)} y1={0} x2={toSvgX(dirVal)} y2={svgSize.height} stroke="#2563eb" strokeWidth="1.8" strokeDasharray="5,5" />
-              {renderLabel('hyp_D1', -dirVal, yHalfUnits * 0.78, -8, 0, '#2563eb', `Δ₁: x=${fmt(-dirVal)}`, 'end', '12')}
-              {renderLabel('hyp_D2', dirVal, yHalfUnits * 0.78, 8, 0, '#2563eb', `Δ₂: x=${fmt(dirVal)}`, 'start', '12')}
+              <line x1={toSvgX(-dirVal)} y1={0} x2={toSvgX(-dirVal)} y2={svgSize.height} stroke={isDark ? '#60a5fa' : '#2563eb'} strokeWidth="1.8" strokeDasharray="5,5" />
+              <line x1={toSvgX(dirVal)} y1={0} x2={toSvgX(dirVal)} y2={svgSize.height} stroke={isDark ? '#60a5fa' : '#2563eb'} strokeWidth="1.8" strokeDasharray="5,5" />
+              {renderLabel('hyp_D1', -dirVal, yHalfUnits * 0.78, -8, 0, isDark ? '#60a5fa' : '#2563eb', `Δ₁: x=${fmt(-dirVal)}`, 'end', '12')}
+              {renderLabel('hyp_D2', dirVal, yHalfUnits * 0.78, 8, 0, isDark ? '#60a5fa' : '#2563eb', `Δ₂: x=${fmt(dirVal)}`, 'start', '12')}
             </>
           )}
 
-          <line x1={toSvgX(-xHalfUnits * 1.1)} y1={toSvgY(-xHalfUnits * 1.1 * b_hyp / a_hyp)} x2={toSvgX(xHalfUnits * 1.1)} y2={toSvgY(xHalfUnits * 1.1 * b_hyp / a_hyp)} stroke="#cbd5e1" strokeWidth="1.8" strokeDasharray="5,5" />
-          <line x1={toSvgX(-xHalfUnits * 1.1)} y1={toSvgY(xHalfUnits * 1.1 * b_hyp / a_hyp)} x2={toSvgX(xHalfUnits * 1.1)} y2={toSvgY(-xHalfUnits * 1.1 * b_hyp / a_hyp)} stroke="#cbd5e1" strokeWidth="1.8" strokeDasharray="5,5" />
+          <line x1={toSvgX(-xHalfUnits * 1.1)} y1={toSvgY(-xHalfUnits * 1.1 * b_hyp / a_hyp)} x2={toSvgX(xHalfUnits * 1.1)} y2={toSvgY(xHalfUnits * 1.1 * b_hyp / a_hyp)} stroke={isDark ? 'rgba(148, 163, 184, 0.55)' : '#cbd5e1'} strokeWidth="1.8" strokeDasharray="5,5" />
+          <line x1={toSvgX(-xHalfUnits * 1.1)} y1={toSvgY(xHalfUnits * 1.1 * b_hyp / a_hyp)} x2={toSvgX(xHalfUnits * 1.1)} y2={toSvgY(-xHalfUnits * 1.1 * b_hyp / a_hyp)} stroke={isDark ? 'rgba(148, 163, 184, 0.55)' : '#cbd5e1'} strokeWidth="1.8" strokeDasharray="5,5" />
 
           <polyline points={pts1.join(' ')} fill="none" stroke="#4f46e5" strokeWidth="2.5" />
           <polyline points={pts2.join(' ')} fill="none" stroke="#4f46e5" strokeWidth="2.5" />
@@ -504,9 +510,9 @@ const ConicSections = () => {
 
           <g onMouseDown={handleMouseDownM} style={mCursorStyle}>
             <circle cx={toSvgX(M.x)} cy={toSvgY(M.y)} r="12" fill="transparent" />
-            <circle cx={toSvgX(M.x)} cy={toSvgY(M.y)} r="5.5" fill="#111827" />
+            <circle cx={toSvgX(M.x)} cy={toSvgY(M.y)} r="5.5" fill={palette.textPrimary} />
           </g>
-          {renderLabel('hyp_M', M.x, M.y, 9, -9, '#111827', `M(${fmt(M.x)}; ${fmt(M.y)})`, 'start', '13')}
+          {renderLabel('hyp_M', M.x, M.y, 9, -9, palette.textPrimary, `M(${fmt(M.x)}; ${fmt(M.y)})`, 'start', '13')}
         </>
       ),
       sidebar: (
@@ -630,8 +636,8 @@ const ConicSections = () => {
         <>
           {showDirectrix && (
             <>
-              <line x1={toSvgX(directrixX)} y1={0} x2={toSvgX(directrixX)} y2={svgSize.height} stroke="#2563eb" strokeWidth="1.8" strokeDasharray="5,5" />
-              {renderLabel('par_D', directrixX, yHalfUnits * 0.78, -8, 0, '#2563eb', `Δ: x=${fmt(directrixX)}`, 'end', '12')}
+              <line x1={toSvgX(directrixX)} y1={0} x2={toSvgX(directrixX)} y2={svgSize.height} stroke={isDark ? '#60a5fa' : '#2563eb'} strokeWidth="1.8" strokeDasharray="5,5" />
+              {renderLabel('par_D', directrixX, yHalfUnits * 0.78, -8, 0, isDark ? '#60a5fa' : '#2563eb', `Δ: x=${fmt(directrixX)}`, 'end', '12')}
             </>
           )}
 
@@ -654,9 +660,9 @@ const ConicSections = () => {
 
           <g onMouseDown={handleMouseDownM} style={mCursorStyle}>
             <circle cx={toSvgX(M.x)} cy={toSvgY(M.y)} r="12" fill="transparent" />
-            <circle cx={toSvgX(M.x)} cy={toSvgY(M.y)} r="5.5" fill="#111827" />
+            <circle cx={toSvgX(M.x)} cy={toSvgY(M.y)} r="5.5" fill={palette.textPrimary} />
           </g>
-          {renderLabel('par_M', M.x, M.y, 9, -9, '#111827', `M(${fmt(M.x)}; ${fmt(M.y)})`, 'start', '13')}
+          {renderLabel('par_M', M.x, M.y, 9, -9, palette.textPrimary, `M(${fmt(M.x)}; ${fmt(M.y)})`, 'start', '13')}
         </>
       ),
       sidebar: (
@@ -791,7 +797,7 @@ const ConicSections = () => {
             ref={svgRef}
             width="100%" 
             height="100%" 
-            style={{ background: '#f8fafc', display: 'block' }}
+            style={{ background: palette.canvasBg, display: 'block' }}
             onMouseMove={handleMouseMove}
             onMouseUp={handleMouseUp}
             onMouseLeave={handleMouseUp}

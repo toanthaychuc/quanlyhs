@@ -1971,6 +1971,7 @@ const Exams = () => {
       pointsConfig: examFormData.pointsConfig,
       isPublished: existingExam?.isPublished !== undefined ? existingExam.isPublished : true,
       isHidden: existingExam?.isHidden === true,
+      createdAt: existingExam?.createdAt || new Date().toISOString(),
     };
 
     setIsSavingExam(true);

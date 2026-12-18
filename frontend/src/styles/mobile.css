@@ -15,7 +15,7 @@
 
 @media (max-width: 768px) {
   :root {
-    --m-header-h: 3.25rem;
+    --m-header-h: calc(3.75rem + 18px + env(safe-area-inset-top, 0px));
     --m-bottom-nav-h: calc(3.9rem + 18px);
     --m-page-pad-x: 0.75rem;
     --m-page-pad-y: 0.625rem;
@@ -48,7 +48,7 @@
   .top-header {
     height: var(--m-header-h) !important;
     min-height: var(--m-header-h) !important;
-    padding: 0 12px !important;
+    padding: calc(18px + env(safe-area-inset-top, 0px)) 12px 4px !important;
     gap: 8px !important;
     border-bottom: 1px solid var(--border-color) !important;
     background: var(--surface-color) !important;
@@ -152,6 +152,7 @@
 
   .bottom-nav-item {
     position: relative;
+    z-index: 1;
     isolation: isolate;
     gap: 0.16rem !important;
     padding: 0.2rem 0.15rem !important;
@@ -166,14 +167,37 @@
     z-index: 1;
   }
 
-  .bottom-nav-active-pill {
+  .bottom-nav-icon-wrap {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .bottom-nav-item.active .bottom-nav-icon-wrap {
+    transform: scale(1.06);
+  }
+
+  .bottom-nav-pill-track {
     position: absolute;
-    inset: 0.14rem 0.25rem;
+    top: 4px;
+    bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+    left: 4px;
+    width: calc((100% - 8px) / 6);
+    padding: 0.14rem 0.25rem;
+    z-index: 0;
+    pointer-events: none;
+    will-change: transform;
+    transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), opacity 150ms ease;
+  }
+
+  .bottom-nav-active-pill {
+    width: 100%;
+    height: 100%;
     border-radius: 0.625rem;
     background: var(--accent-soft, #f3dadf);
     border: 1px solid rgba(157, 92, 99, 0.28);
-    z-index: 0;
-    pointer-events: none;
+    transition: background-color 150ms ease, border-color 150ms ease;
   }
 
   [data-theme='dark'] .bottom-nav-active-pill {
