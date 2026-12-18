@@ -1043,7 +1043,7 @@ const Dashboard = () => {
               <div className="in-progress-exam-box">
                 <div>
                   <div className="flex items-center gap-2" style={{ marginBottom: '4px' }}>
-                    <span style={{ fontSize: '11px', fontWeight: 500, backgroundColor: '#9d5c63', color: '#ffffff', padding: '2px 8px', borderRadius: '6px' }}>
+                    <span style={{ fontSize: '11px', fontWeight: 600, backgroundColor: 'var(--btn-primary-bg, #9d5c63)', color: 'var(--btn-primary-text, #ffffff)', padding: '2px 8px', borderRadius: '6px' }}>
                       Đang làm dở
                     </span>
                     <span style={{ fontSize: '14px', fontWeight: 600, color: 'var(--text-primary)' }}>

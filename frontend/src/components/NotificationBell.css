@@ -286,7 +286,7 @@
 }
 
 [data-theme='dark'] .notification-item.unread {
-  background-color: rgba(216, 167, 167, 0.14);
+  background-color: rgba(163, 230, 53, 0.12);
 }
 
 [data-theme='dark'] .notification-footer {
@@ -322,6 +322,10 @@
     border-radius: var(--radius-lg, 12px);
     box-shadow: var(--shadow-lg), 0 0 0 1px var(--border-strong);
     animation: notifSlideInCenter 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  [data-theme='dark'] .notification-backdrop {
+    background: rgba(10, 10, 10, 0.72);
   }
 
   [data-theme='dark'] .notification-dropdown {

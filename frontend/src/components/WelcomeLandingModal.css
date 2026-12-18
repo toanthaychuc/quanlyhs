@@ -1,32 +1,34 @@
 /* ==========================================================================
    LANDING HOME PAGE — TOÁN THẦY CÔNG CHỨC
-   ColorMe Palette: #3F2A2B · #9D5C63 · #D8A7A7 · #F3DADF · #FFF8F7
+   Light: Dusty Rose (#3F2A2B · #9D5C63 · #D8A7A7 · #F3DADF · #FFF8F7)
+   Dark:  Obsidian Lime (#0A0A0A · #171717 · #262626 · #A3E635 · #FAFAFA)
    ========================================================================== */
 
 .welcome-overlay {
-  --lp-bg: #322021;
-  --lp-bg-elevated: #3f2a2b;
-  --lp-surface: #3f2a2b;
-  --lp-surface-strong: #4b3335;
-  --lp-surface-soft: #563c3e;
-  --lp-border: rgba(243, 218, 223, 0.14);
-  --lp-border-strong: rgba(216, 167, 167, 0.3);
-  --lp-text: #fff8f7;
-  --lp-text-muted: #e7bec3;
-  --lp-text-subtle: #c4969a;
-  --lp-accent: #9d5c63;
-  --lp-accent-hover: #874950;
-  --lp-accent-text: #d8a7a7;
+  --lp-bg: #0a0a0a;
+  --lp-bg-elevated: #0a0a0a;
+  --lp-surface: #171717;
+  --lp-surface-strong: #202020;
+  --lp-surface-soft: #262626;
+  --lp-border: rgba(250, 250, 250, 0.1);
+  --lp-border-strong: rgba(250, 250, 250, 0.2);
+  --lp-text: #fafafa;
+  --lp-text-muted: #a3a3a3;
+  --lp-text-subtle: #8e8e8e;
+  --lp-accent: #a3e635;
+  --lp-accent-hover: #bef264;
+  --lp-accent-text: #a3e635;
+  --lp-accent-contrast: #0a0a0a;
   --lp-emerald: #4ade80;
   --lp-emerald-soft: rgba(74, 222, 128, 0.14);
-  --lp-blue-soft: rgba(216, 167, 167, 0.18);
+  --lp-blue-soft: rgba(163, 230, 53, 0.14);
   --lp-amber: #fbbf24;
   --lp-amber-soft: rgba(251, 191, 36, 0.14);
-  --lp-nav-bg: #3f2a2b;
+  --lp-nav-bg: #171717;
   --lp-card-shadow: none;
-  --lp-btn-primary-bg: #9d5c63;
-  --lp-btn-primary-text: #ffffff;
-  --lp-input-bg: #4b3335;
+  --lp-btn-primary-bg: #a3e635;
+  --lp-btn-primary-text: #0a0a0a;
+  --lp-input-bg: #262626;
   --lp-ease: cubic-bezier(0.22, 1, 0.36, 1);
 
   position: fixed;
@@ -74,6 +76,7 @@
   --lp-accent: #9d5c63;
   --lp-accent-hover: #874950;
   --lp-accent-text: #874950;
+  --lp-accent-contrast: #ffffff;
   --lp-emerald: #15803d;
   --lp-emerald-soft: rgba(21, 128, 61, 0.1);
   --lp-blue-soft: #f3dadf;
@@ -147,7 +150,7 @@
   height: 32px;
   border-radius: 8px;
   background-color: var(--lp-accent);
-  color: #ffffff;
+  color: var(--lp-accent-contrast);
   font-weight: 600;
   font-size: 13px;
   letter-spacing: -0.02em;
@@ -210,7 +213,7 @@
   inset: 0;
   border-radius: 8px;
   background-color: var(--lp-blue-soft);
-  border: 1px solid rgba(216, 167, 167, 0.45);
+  border: 1px solid var(--lp-border-strong);
   z-index: -1;
 }
 
@@ -271,7 +274,7 @@
 
 .lp-nav-cta.is-return {
   background-color: var(--lp-accent);
-  color: #ffffff;
+  color: var(--lp-accent-contrast);
 }
 
 .lp-mobile-strip {
@@ -680,7 +683,7 @@
   border-radius: 8px;
   border: none;
   background-color: var(--lp-accent);
-  color: #ffffff;
+  color: var(--lp-accent-contrast);
   font-size: 13px;
   font-weight: 500;
   cursor: pointer;
@@ -852,7 +855,7 @@
   height: 100%;
   border-radius: 14px;
   overflow: hidden;
-  background-color: #3f2a2b;
+  background-color: #0a0a0a;
 }
 
 .lp-phone-video {
@@ -865,7 +868,7 @@
 .lp-video-play-overlay {
   position: absolute;
   inset: 0;
-  background: rgba(63, 42, 43, 0.44);
+  background: rgba(10, 10, 10, 0.45);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -878,7 +881,7 @@
 }
 
 .lp-video-play-overlay:hover {
-  background: rgba(63, 42, 43, 0.28);
+  background: rgba(10, 10, 10, 0.28);
 }
 
 .lp-video-play-circle {
@@ -886,6 +889,7 @@
   height: 56px;
   border-radius: 50%;
   background-color: var(--lp-accent);
+  color: var(--lp-accent-contrast);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -931,7 +935,7 @@
 
 .lp-diagram-node.is-final {
   background-color: var(--lp-blue-soft);
-  border-color: rgba(216, 167, 167, 0.55);
+  border-color: var(--lp-border-strong);
 }
 
 .lp-diagram-node-top {
@@ -1116,7 +1120,7 @@
   padding: 6px 10px;
   border-radius: 8px;
   background-color: var(--lp-accent);
-  color: #ffffff;
+  color: var(--lp-accent-contrast);
 }
 
 .lp-eco-tutor-pills {
@@ -1372,7 +1376,7 @@
 .lp-filter-pill.active {
   background-color: var(--lp-accent);
   border-color: var(--lp-accent);
-  color: #ffffff;
+  color: var(--lp-accent-contrast);
 }
 
 .lp-schedule-grid {
@@ -1492,12 +1496,16 @@
   position: fixed;
   inset: 0;
   z-index: 10050;
-  background-color: rgba(63, 42, 43, 0.58);
+  background-color: rgba(10, 10, 10, 0.7);
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 16px;
   overflow-y: auto;
+}
+
+.welcome-overlay[data-landing-theme='light'] .lp-modal-backdrop {
+  background-color: rgba(63, 42, 43, 0.58);
 }
 
 .welcome-step-card {
@@ -1506,7 +1514,7 @@
   border-radius: 16px;
   width: 100%;
   max-width: 448px;
-  box-shadow: 0 16px 40px rgba(50, 32, 33, 0.45);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55);
   overflow: hidden;
   color: var(--lp-text);
 }
@@ -1602,7 +1610,7 @@
 
 .welcome-overlay .btn-primary {
   background-color: var(--lp-accent);
-  color: #ffffff;
+  color: var(--lp-accent-contrast);
 }
 
 .welcome-overlay .btn-primary:hover {
@@ -1707,7 +1715,7 @@
   .lp-mobile-strip-pill.active {
     background-color: var(--lp-accent);
     border-color: var(--lp-accent);
-    color: #ffffff;
+    color: var(--lp-accent-contrast);
   }
   .lp-slide-frame {
     padding: 16px 20px 24px;
@@ -1757,7 +1765,7 @@
   .lp-pill-switcher button.active {
     background-color: var(--lp-accent);
     border-color: var(--lp-accent);
-    color: #ffffff;
+    color: var(--lp-accent-contrast);
   }
   .lp-mobile-hidden {
     display: none !important;

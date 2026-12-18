@@ -61,7 +61,7 @@
 }
 
 .logo-container:hover .logo-icon {
-  background-color: var(--primary-hover);
+  background-color: var(--btn-primary-hover, var(--primary-hover));
 }
 
 .logo-container:hover .logo-text-main {
@@ -69,8 +69,8 @@
 }
 
 .logo-icon {
-  background-color: var(--primary-color);
-  color: #ffffff;
+  background-color: var(--btn-primary-bg, var(--primary-color));
+  color: var(--btn-primary-text, #ffffff);
   width: 34px;
   height: 34px;
   border-radius: 8px;
@@ -185,8 +185,8 @@
 }
 
 [data-theme='dark'] .nav-active-pill {
-  background-color: rgba(216, 167, 167, 0.16);
-  border-color: rgba(216, 167, 167, 0.28);
+  background-color: rgba(163, 230, 53, 0.14);
+  border-color: rgba(163, 230, 53, 0.3);
 }
 
 .nav-item-icon-wrap,
@@ -557,6 +557,10 @@
     z-index: 1000;
   }
 
+  [data-theme='dark'] .sidebar-overlay {
+    background-color: rgba(10, 10, 10, 0.72);
+  }
+
   .mobile-menu-btn {
     display: flex;
     /* Hiển thị lại nút mobile menu */
@@ -707,6 +711,10 @@
   padding: 16px;
 }
 
+[data-theme='dark'] .mobile-simulator-overlay {
+  background-color: rgba(10, 10, 10, 0.78);
+}
+
 .mobile-simulator-container {
   width: 375px;
   height: 812px;
@@ -719,6 +727,10 @@
   flex-direction: column;
   border: 12px solid #3f2a2b;
   position: relative;
+}
+
+[data-theme='dark'] .mobile-simulator-container {
+  border-color: #262626;
 }
 
 /* Simulate the iPhone notch */
@@ -734,6 +746,10 @@
   border-bottom-left-radius: 16px;
   border-bottom-right-radius: 16px;
   z-index: 10;
+}
+
+[data-theme='dark'] .mobile-simulator-container::before {
+  background: #262626;
 }
 
 .mobile-simulator-header {

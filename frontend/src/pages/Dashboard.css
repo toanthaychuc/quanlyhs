@@ -147,6 +147,10 @@
   flex-shrink: 0;
 }
 
+[data-theme='dark'] .dashboard-icon-box {
+  border-color: rgba(163, 230, 53, 0.26);
+}
+
 .dashboard-stat-label {
   font-size: 12px;
   color: var(--text-secondary);
@@ -382,6 +386,10 @@
   justify-content: space-between;
   gap: 12px;
   flex-wrap: wrap;
+}
+
+[data-theme='dark'] .in-progress-exam-box {
+  border-color: rgba(163, 230, 53, 0.28);
 }
 
 .upcoming-exam-item {

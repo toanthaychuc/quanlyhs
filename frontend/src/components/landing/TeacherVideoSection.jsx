@@ -192,7 +192,7 @@ const TeacherVideoSection = ({
                   aria-label="Phát video giới thiệu Toán thầy Công Chức"
                 >
                   <span className="lp-video-play-circle">
-                    <Play size={26} fill="#ffffff" style={{ marginLeft: '3px' }} />
+                    <Play size={26} fill="currentColor" style={{ marginLeft: '3px' }} />
                   </span>
                   <span style={{ fontSize: '0.84rem', fontWeight: 700, textShadow: '0 2px 8px rgba(0,0,0,0.6)' }}>
                     Xem Video Giới Thiệu (1:18)
