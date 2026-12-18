@@ -3,7 +3,7 @@ import { createPortal } from 'react-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { 
   X, QrCode, Link2, Copy, Check, 
-  Settings, Users, Clock, ShieldAlert, Sparkles, Trash2, 
+  Settings, Users, Clock, ShieldAlert, FileCode2, Trash2, 
   ExternalLink, CheckCircle, RefreshCw, FileSpreadsheet, Eye, AlertTriangle
 } from 'lucide-react';
 import * as XLSX from 'xlsx';
@@ -426,8 +426,8 @@ export default function OnlineExamModal({ isOpen, onClose, exam, initialRoom = n
           {/* Đang nạp TikZ */}
           {isCompilingTikz && (
             <div className="oem-progress-box">
-              <div style={{ fontWeight: 600, color: 'var(--primary-color, #4f46e5)', fontSize: '0.9rem' }}>
-                <Sparkles size={16} style={{ display: 'inline', verticalAlign: 'text-bottom', marginRight: 4 }} />
+              <div style={{ fontWeight: 600, color: 'var(--primary-color)', fontSize: '0.9rem' }}>
+                <FileCode2 size={16} style={{ display: 'inline', verticalAlign: 'text-bottom', marginRight: 4 }} />
                 Đang tiền biên dịch hình vẽ TikZ: {compileProgress.done} / {compileProgress.total} hình...
               </div>
               <div className="oem-progress-bar-bg">
@@ -498,7 +498,7 @@ export default function OnlineExamModal({ isOpen, onClose, exam, initialRoom = n
                       <span style={{ background: 'var(--bg-color-alt)', padding: '0.2rem 0.45rem', borderRadius: '6px' }}>
                         🛡️ Cảnh báo: <b>Tối đa {activeRoom.max_violations} lần</b>
                       </span>
-                      <span style={{ background: 'rgba(79, 70, 229, 0.1)', color: 'var(--primary-color, #4f46e5)', padding: '0.2rem 0.45rem', borderRadius: '6px', fontWeight: 600 }}>
+                      <span style={{ background: 'var(--sub-heading-bg)', color: 'var(--sub-heading-color)', padding: '0.2rem 0.45rem', borderRadius: '6px', fontWeight: 600 }}>
                         👥 Lớp: {(activeRoom.target_class_names?.length > 0 ? activeRoom.target_class_names : activeRoom.exam_data?.target_class_names)?.join(', ') || 'Tất cả các lớp'}
                       </span>
                       {activeRoom.cached_svgs && Object.keys(activeRoom.cached_svgs).length > 0 && (
@@ -660,9 +660,9 @@ export default function OnlineExamModal({ isOpen, onClose, exam, initialRoom = n
                                     }}
                                     title="Bấm để xem chi tiết bài làm của học sinh này"
                                     style={{
-                                      background: 'rgba(99, 102, 241, 0.1)',
-                                      border: '1px solid rgba(99, 102, 241, 0.2)',
-                                      color: '#4f46e5',
+                                      background: 'var(--sub-heading-bg)',
+                                      border: '1px solid var(--border-color)',
+                                      color: 'var(--sub-heading-color)',
                                       borderRadius: '6px',
                                       padding: '4px 8px',
                                       cursor: 'pointer',

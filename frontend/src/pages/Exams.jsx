@@ -5,7 +5,7 @@ import { useDebouncedValue } from '../hooks/useDebouncedValue';
 import {
   Clock, HelpCircle, CheckCircle, X,
   Award, Play, RotateCcw, ArrowLeft, Plus,
-  Trash2, Edit, Save, FileText, Check, AlertTriangle, Sparkles,
+  Trash2, Edit, Save, FileText, Check, AlertTriangle,
   BookOpen, Flag, ChevronDown, ChevronRight, Search, Calendar, Upload, FileCode, Eye, EyeOff, CheckSquare,
   QrCode, ShieldAlert, UserCheck, AlertCircle
 } from 'lucide-react';
@@ -2931,7 +2931,7 @@ const Exams = () => {
                         {q.explanation && (
                           <div className="review-explanation-box">
                             <div className="explanation-title">
-                              <Sparkles size={16} /> Lời giải chi tiết:
+                              <FileText size={16} /> Lời giải chi tiết:
                             </div>
                             <div className="explanation-text">
                               <MathView text={q.explanation} cachedSvgs={currentExam?.cached_svgs || null} />
@@ -3040,7 +3040,7 @@ const Exams = () => {
             {/* Banner Trạng thái tải phòng thi */}
             {isLoadingUrlRoom && (
               <div className="card glass" style={{ marginBottom: '1.5rem', textAlign: 'center', padding: '2.5rem 1.5rem', borderRadius: '1rem', border: '1px solid var(--border-color)' }}>
-                <div style={{ display: 'inline-block', width: 36, height: 36, border: '3px solid rgba(79, 70, 229, 0.2)', borderTopColor: 'var(--primary-color, #4f46e5)', borderRadius: '50%', animation: 'spin 0.8s linear infinite', marginBottom: '1rem' }} />
+                <div style={{ display: 'inline-block', width: 36, height: 36, border: '3px solid var(--border-color)', borderTopColor: 'var(--primary-color)', borderRadius: '50%', animation: 'spin 0.8s linear infinite', marginBottom: '1rem' }} />
                 <h4 style={{ margin: '0 0 0.5rem 0', color: 'var(--text-primary)' }}>Đang kết nối phòng thi trực tuyến...</h4>
                 <p style={{ margin: 0, color: 'var(--text-secondary)', fontSize: '0.85rem' }}>Đang nạp đề thi và cấu hình từ máy chủ...</p>
               </div>
@@ -3066,7 +3066,7 @@ const Exams = () => {
               const liveRooms = activeRoomsList.filter(r => canStudentAccessRoom(r, enrolled));
               if (liveRooms.length === 0) return null;
               return (
-                <div className="card glass" style={{ marginBottom: '1.25rem', border: '1.5px solid rgba(16, 185, 129, 0.45)', background: 'linear-gradient(135deg, rgba(16, 185, 129, 0.06), rgba(79, 70, 229, 0.04))', padding: '0.95rem 1.15rem', borderRadius: '0.95rem' }}>
+                <div className="card glass" style={{ marginBottom: '1.25rem', border: '1.5px solid rgba(16, 185, 129, 0.45)', background: 'var(--surface-raised, var(--surface-color))', padding: '0.95rem 1.15rem', borderRadius: '0.95rem' }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontWeight: 700, color: '#059669', fontSize: '0.92rem', marginBottom: '0.6rem' }}>
                     <span style={{ width: 9, height: 9, borderRadius: '50%', background: '#10b981', display: 'inline-block' }} />
                     Phòng thi trực tuyến giáo viên đang mở ({liveRooms.length})
@@ -3080,7 +3080,7 @@ const Exams = () => {
                             <span style={{ fontWeight: 600, color: 'var(--text-primary)', fontSize: '0.9rem' }}>{rm.exam_title}</span>
                             <span style={{ fontSize: '0.78rem', color: 'var(--text-secondary)' }}>⏳ {rm.duration} phút</span>
                             {targetNames.length > 0 && (
-                              <span style={{ fontSize: '0.74rem', fontWeight: 600, color: '#4f46e5', background: 'rgba(79, 70, 229, 0.08)', padding: '0.15rem 0.45rem', borderRadius: '6px' }}>
+                              <span style={{ fontSize: '0.74rem', fontWeight: 600, color: 'var(--sub-heading-color)', background: 'var(--sub-heading-bg)', padding: '0.15rem 0.45rem', borderRadius: '6px' }}>
                                 Lớp {targetNames.join(', ')}
                               </span>
                             )}
@@ -3108,7 +3108,7 @@ const Exams = () => {
               const isBlockedByClass = isStudent && allowedIds.length > 0 && Boolean(enrolledStudent) && !canStudentAccessRoom(urlRoomData, enrolledStudent);
 
               return (
-              <div className="card glass" style={{ marginBottom: '1.5rem', border: '2px solid var(--primary-color)', background: 'linear-gradient(135deg, rgba(79, 70, 229, 0.05), rgba(16, 185, 129, 0.05))', borderRadius: '1rem', padding: '1.5rem' }}>
+              <div className="card glass" style={{ marginBottom: '1.5rem', border: '2px solid var(--primary-color)', background: 'var(--surface-color)', borderRadius: '1rem', padding: '1.5rem' }}>
                 {isBlockedByClass ? (
                   <div style={{ textAlign: 'center', padding: '1.25rem 1rem', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center' }}>
                     <ShieldAlert size={48} style={{ color: '#ef4444', margin: '0 auto 0.75rem', display: 'block' }} />
@@ -3135,7 +3135,7 @@ const Exams = () => {
                   <div>
                     <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.75rem', marginBottom: '1rem' }}>
                       <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-                        <div style={{ width: 44, height: 44, borderRadius: 10, background: 'linear-gradient(135deg, #4f46e5, #7c3aed)', color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                        <div style={{ width: 44, height: 44, borderRadius: 10, background: 'var(--btn-primary-bg, var(--primary-color))', color: 'var(--btn-primary-text, #ffffff)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                           <QrCode size={24} />
                         </div>
                         <div>
@@ -3156,7 +3156,7 @@ const Exams = () => {
                           🛡️ Cảnh báo tab: <b>Tối đa {urlRoomData.max_violations} lần</b>
                         </span>
                         {allowedNames.length > 0 && (
-                          <span style={{ background: 'rgba(79, 70, 229, 0.1)', color: '#4f46e5', padding: '0.3rem 0.6rem', borderRadius: 6 }}>
+                          <span style={{ background: 'var(--sub-heading-bg)', color: 'var(--sub-heading-color)', padding: '0.3rem 0.6rem', borderRadius: 6, fontWeight: 600 }}>
                             👥 Lớp: <b>{allowedNames.join(', ')}</b>
                           </span>
                         )}
@@ -3172,12 +3172,12 @@ const Exams = () => {
                       if (enrolledStudent) {
                         return (
                           <div style={{
-                            background: 'linear-gradient(135deg, rgba(99, 102, 241, 0.08) 0%, rgba(16, 185, 129, 0.08) 100%)',
-                            border: '1.5px solid rgba(99, 102, 241, 0.3)',
+                            background: 'var(--surface-raised, var(--bg-color))',
+                            border: '1.5px solid var(--primary-color)',
                             borderRadius: '12px',
                             padding: '1.25rem 1.5rem',
                             marginBottom: '1.25rem',
-                            boxShadow: '0 4px 12px rgba(99, 102, 241, 0.06)'
+                            boxShadow: 'var(--shadow-sm)'
                           }}>
                             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.75rem', marginBottom: '0.85rem' }}>
                               <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
@@ -3200,8 +3200,8 @@ const Exams = () => {
                               </div>
                               <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
                                 <span style={{
-                                  background: 'rgba(99, 102, 241, 0.12)',
-                                  color: '#4f46e5',
+                                  background: 'var(--sub-heading-bg)',
+                                  color: 'var(--sub-heading-color)',
                                   fontWeight: 700,
                                   padding: '0.35rem 0.75rem',
                                   borderRadius: 8,
@@ -3238,7 +3238,7 @@ const Exams = () => {
                           boxShadow: '0 2px 8px rgba(0, 0, 0, 0.04)'
                         }}>
                           <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '0.85rem', color: 'var(--text-primary)', fontWeight: 700, fontSize: '0.95rem' }}>
-                            <UserCheck size={18} style={{ color: 'var(--primary-color, #4f46e5)' }} />
+                            <UserCheck size={18} style={{ color: 'var(--primary-color)' }} />
                             <span>Xác nhận thông tin thí sinh</span>
                             <span style={{ fontSize: '0.78rem', fontWeight: 400, color: 'var(--text-secondary)' }}>(Điền đầy đủ để tiếp tục vào làm bài thi)</span>
                           </div>
@@ -3521,11 +3521,11 @@ const Exams = () => {
                                                       padding: '0.35rem 0.65rem',
                                                       fontSize: '0.8rem',
                                                       fontWeight: 600,
-                                                      background: activeRoomsMap[ex.id] ? 'rgba(16, 185, 129, 0.12)' : 'rgba(79, 70, 229, 0.08)',
-                                                      color: activeRoomsMap[ex.id] ? '#10b981' : '#4f46e5',
-                                                      border: `1px solid ${activeRoomsMap[ex.id] ? 'rgba(16, 185, 129, 0.3)' : 'rgba(79, 70, 229, 0.25)'}`,
+                                                      background: activeRoomsMap[ex.id] ? 'rgba(16, 185, 129, 0.12)' : 'var(--sub-heading-bg)',
+                                                      color: activeRoomsMap[ex.id] ? '#10b981' : 'var(--sub-heading-color)',
+                                                      border: `1px solid ${activeRoomsMap[ex.id] ? 'rgba(16, 185, 129, 0.3)' : 'var(--border-color)'}`,
                                                       cursor: 'pointer',
-                                                      transition: 'all 0.2s ease',
+                                                      transition: 'background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease',
                                                       whiteSpace: 'nowrap'
                                                     }}
                                                   >
@@ -3733,11 +3733,11 @@ const Exams = () => {
                                   padding: '0.45rem 0.8rem',
                                   fontSize: '0.85rem',
                                   fontWeight: 600,
-                                  background: activeRoomsMap[exam.id] ? 'rgba(16, 185, 129, 0.12)' : 'rgba(79, 70, 229, 0.08)',
-                                  color: activeRoomsMap[exam.id] ? '#10b981' : '#4f46e5',
-                                  border: `1px solid ${activeRoomsMap[exam.id] ? 'rgba(16, 185, 129, 0.3)' : 'rgba(79, 70, 229, 0.25)'}`,
+                                  background: activeRoomsMap[exam.id] ? 'rgba(16, 185, 129, 0.12)' : 'var(--sub-heading-bg)',
+                                  color: activeRoomsMap[exam.id] ? '#10b981' : 'var(--sub-heading-color)',
+                                  border: `1px solid ${activeRoomsMap[exam.id] ? 'rgba(16, 185, 129, 0.3)' : 'var(--border-color)'}`,
                                   cursor: 'pointer',
-                                  transition: 'all 0.2s ease',
+                                  transition: 'background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease',
                                   whiteSpace: 'nowrap'
                                 }}
                               >
@@ -4113,15 +4113,15 @@ const Exams = () => {
                     className="btn btn-primary btn-xs"
                     onClick={handleParseLatexInput}
                   >
-                    <Sparkles size={13} /> Biên dịch lại
+                    <FileText size={13} /> Biên dịch lại
                   </button>
                 </div>
               </div>
 
               {isTexSearchOpen && (
-                <div className="tex-search-bar" style={{ padding: '8px', background: 'var(--bg-secondary, #1e293b)', borderBottom: '1px solid var(--border-color, #334155)', display: 'flex', gap: '8px' }}>
+                <div className="tex-search-bar" style={{ padding: '8px', background: 'var(--surface-raised)', borderBottom: '1px solid var(--border-color)', display: 'flex', gap: '8px' }}>
                   <div className="search-input-wrapper" style={{ margin: 0, padding: 0, position: 'relative', flex: 1 }}>
-                    <Search size={13} className="search-icon" style={{ left: '8px', top: '50%', transform: 'translateY(-50%)', position: 'absolute', color: '#94a3b8' }} />
+                    <Search size={13} className="search-icon" style={{ left: '8px', top: '50%', transform: 'translateY(-50%)', position: 'absolute', color: 'var(--text-muted)' }} />
                     <input
                       type="text"
                       ref={texSearchInputRef}
@@ -4130,7 +4130,7 @@ const Exams = () => {
                       defaultValue=""
                       onKeyDown={handleTexSearchKeyDown}
                       autoFocus
-                      style={{ paddingLeft: '28px', height: '28px', fontSize: '12px', width: '100%', borderRadius: '4px', border: '1px solid var(--border-color, #334155)', background: 'var(--bg-primary, #0f172a)', color: '#fff' }}
+                      style={{ paddingLeft: '28px', height: '28px', fontSize: '12px', width: '100%', borderRadius: '4px', border: '1px solid var(--border-color)', background: 'var(--bg-color)', color: 'var(--text-primary)' }}
                     />
                   </div>
                   <button

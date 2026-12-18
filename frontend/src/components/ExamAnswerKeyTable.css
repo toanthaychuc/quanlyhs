@@ -1,14 +1,14 @@
 .ak-wrapper {
-  --ak-accent: var(--primary-color, #4f46e5);
-  --ak-accent-soft: rgba(79, 70, 229, 0.08);
-  --ak-border: rgba(79, 70, 229, 0.45);
-  --ak-num-color: #2563eb;
+  --ak-accent: var(--primary-color);
+  --ak-accent-soft: var(--accent-soft, rgba(157, 92, 99, 0.1));
+  --ak-border: var(--border-color);
+  --ak-num-color: var(--primary-color);
   --ak-ans-color: #059669;
-  --ak-bg: var(--surface-color, #ffffff);
-  --ak-card-bg: #ffffff;
-  --ak-circle-bg: #eef2ff;
-  --ak-circle-border: rgba(79, 70, 229, 0.45);
-  --ak-circle-text: #4338ca;
+  --ak-bg: var(--surface-color);
+  --ak-card-bg: var(--bg-color);
+  --ak-circle-bg: var(--sub-heading-bg);
+  --ak-circle-border: var(--primary-color);
+  --ak-circle-text: var(--sub-heading-color);
   --ak-true-text: #059669;
   --ak-false-text: #e11d48;
 
@@ -16,29 +16,30 @@
   margin-top: 1.5rem;
   padding: 1.15rem 1.15rem;
   border-radius: 12px;
-  border: 1px solid var(--border-color, #e2e8f0);
+  border: 1px solid var(--border-color);
   background: var(--ak-bg);
-  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+  box-shadow: var(--shadow-sm);
   display: flex;
   flex-direction: column;
   gap: 1.15rem;
+  font-variant-numeric: tabular-nums;
 }
 
 [data-theme='dark'] .ak-wrapper {
-  --ak-accent: #818cf8;
-  --ak-accent-soft: rgba(129, 140, 248, 0.14);
-  --ak-border: rgba(129, 140, 248, 0.5);
-  --ak-num-color: #60a5fa;
+  --ak-accent: var(--primary-color);
+  --ak-accent-soft: var(--accent-soft);
+  --ak-border: var(--border-color);
+  --ak-num-color: var(--primary-color);
   --ak-ans-color: #34d399;
-  --ak-bg: var(--surface-color, #111827);
-  --ak-card-bg: #1e293b;
-  --ak-circle-bg: rgba(129, 140, 248, 0.2);
-  --ak-circle-border: rgba(129, 140, 248, 0.55);
-  --ak-circle-text: #c7d2fe;
+  --ak-bg: var(--surface-color);
+  --ak-card-bg: var(--surface-raised);
+  --ak-circle-bg: var(--sub-heading-bg);
+  --ak-circle-border: var(--primary-color);
+  --ak-circle-text: var(--sub-heading-color);
   --ak-true-text: #34d399;
   --ak-false-text: #fb7185;
 
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+  box-shadow: var(--shadow-md);
 }
 
 .ak-title-row {
@@ -53,7 +54,7 @@
   background: var(--ak-accent-soft);
   border-radius: 4px;
   font-size: 1.05rem;
-  font-weight: 800;
+  font-weight: 700;
   letter-spacing: 0.04em;
   color: var(--ak-accent);
   text-transform: uppercase;
@@ -90,7 +91,7 @@
 
 .ak-mc-ans {
   color: var(--ak-ans-color);
-  font-weight: 800;
+  font-weight: 700;
   white-space: nowrap;
 }
 
@@ -154,7 +155,7 @@
 .ak-tf-val {
   font-family: inherit;
   font-size: 0.88rem;
-  font-weight: 800;
+  font-weight: 700;
   min-width: 14px;
   text-align: center;
 }
