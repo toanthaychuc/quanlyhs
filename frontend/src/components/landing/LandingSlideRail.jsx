@@ -12,10 +12,10 @@ const LandingSlideRail = ({ slides, activeIndex, onSelectSlide, onPrev, onNext }
         className="lp-rail-arrow"
         onClick={onPrev}
         disabled={activeIndex <= 0}
-        title="Mục trước (↑)"
+        title="Mục trước"
         aria-label="Mục trước"
       >
-        <ChevronUp size={15} />
+        <ChevronUp size={15} strokeWidth={1.6} />
       </button>
 
       {slides.map((slide, idx) => {
@@ -33,7 +33,7 @@ const LandingSlideRail = ({ slides, activeIndex, onSelectSlide, onPrev, onNext }
               <motion.span
                 layoutId="landing-rail-pill"
                 className="lp-rail-active-pill"
-                transition={{ type: 'spring', stiffness: 400, damping: 32 }}
+                transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
               />
             ) : (
               <span className="lp-rail-dot" />
@@ -47,10 +47,10 @@ const LandingSlideRail = ({ slides, activeIndex, onSelectSlide, onPrev, onNext }
         className="lp-rail-arrow"
         onClick={onNext}
         disabled={isLast}
-        title="Mục tiếp theo (↓)"
+        title="Mục tiếp theo"
         aria-label="Mục tiếp theo"
       >
-        <ChevronDown size={15} />
+        <ChevronDown size={15} strokeWidth={1.6} />
       </button>
     </aside>
   );

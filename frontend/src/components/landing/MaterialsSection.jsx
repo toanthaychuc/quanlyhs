@@ -152,25 +152,25 @@ const MaterialsSection = ({ onOpenInfographic }) => {
       </div>
 
       <div className="lp-mat-footer-bar lp-mobile-hidden">
-        <div className="lp-step-pill" style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
-          <BookOpen size={18} style={{ color: '#60a5fa', flexShrink: 0 }} />
+        <div className="lp-step-pill" style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+          <BookOpen size={17} strokeWidth={1.5} style={{ color: 'var(--lp-text-muted)', flexShrink: 0 }} />
           <div>
-            <strong>Rõ ràng &amp; Sắc nét</strong>
-            <span>Bố cục khoa học, hình vẽ chuẩn xác, dễ hiểu ngay</span>
+            <strong>Rõ ràng và sắc nét</strong>
+            <span>Bố cục khoa học, hình vẽ chuẩn xác, dễ theo dõi</span>
           </div>
         </div>
-        <div className="lp-step-pill" style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
-          <Layers size={18} style={{ color: 'var(--lp-emerald)', flexShrink: 0 }} />
+        <div className="lp-step-pill" style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+          <Layers size={17} strokeWidth={1.5} style={{ color: 'var(--lp-text-muted)', flexShrink: 0 }} />
           <div>
-            <strong>Số lượng đồ sộ</strong>
+            <strong>Hệ thống đầy đủ</strong>
             <span>Đủ Sách, Sổ tay, Chuyên đề và Bộ đề theo từng buổi</span>
           </div>
         </div>
-        <div className="lp-step-pill" style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
-          <Award size={18} style={{ color: 'var(--lp-amber)', flexShrink: 0 }} />
+        <div className="lp-step-pill" style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+          <Award size={17} strokeWidth={1.5} style={{ color: 'var(--lp-text-muted)', flexShrink: 0 }} />
           <div>
-            <strong>Từ Trung bình → Giỏi</strong>
-            <span>Phân tầng từ cơ bản lấy gốc đến chinh phục 9+</span>
+            <strong>Phân tầng năng lực</strong>
+            <span>Từ nền tảng lấy gốc đến các chuyên đề 9+</span>
           </div>
         </div>
       </div>

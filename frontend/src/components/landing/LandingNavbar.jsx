@@ -42,7 +42,7 @@ const LandingNavbar = ({
                   <motion.span
                     layoutId="landing-nav-pill"
                     className="lp-nav-pill"
-                    transition={{ type: 'spring', stiffness: 380, damping: 32 }}
+                    transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
                   />
                 )}
                 {slide.shortLabel}
@@ -59,24 +59,24 @@ const LandingNavbar = ({
             title={landingTheme === 'dark' ? 'Chuyển sang giao diện Sáng' : 'Chuyển sang giao diện Tối'}
             aria-label="Chuyển đổi giao diện Sáng / Tối"
           >
-            {landingTheme === 'dark' ? <Sun size={16} /> : <Moon size={16} />}
+            {landingTheme === 'dark' ? <Sun size={16} strokeWidth={1.6} /> : <Moon size={16} strokeWidth={1.6} />}
           </button>
 
           {isRevisitMode ? (
             <button type="button" className="lp-nav-cta is-return" onClick={onReturnToApp}>
-              <ArrowLeft size={15} />
+              <ArrowLeft size={15} strokeWidth={1.75} />
               <span>Quay lại lớp</span>
             </button>
           ) : (
             <button type="button" className="lp-nav-cta" onClick={onOpenLogin}>
-              <LogIn size={15} />
+              <LogIn size={15} strokeWidth={1.75} />
               <span>Vào lớp</span>
             </button>
           )}
         </div>
       </div>
 
-      {/* Thanh pill cuộn ngang trên Mobile / Tablet */}
+      {/* Thanh chuyển mục cuộn ngang trên Mobile / Tablet */}
       <div className="lp-mobile-strip" data-horizontal-scroll="true">
         {slides.map((slide, idx) => (
           <button

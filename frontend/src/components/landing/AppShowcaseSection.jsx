@@ -127,37 +127,27 @@ const AppShowcaseSection = ({ onOpenInfographic, onTryGuest }) => {
               className={`lp-card lp-app-card ${mobileIdx !== idx ? 'lp-mobile-hidden' : ''}`}
             >
               <div className="lp-app-card-head">
-                <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem' }}>
-                  <span className="lp-app-icon" style={{ background: feat.bg, color: feat.color }}>
-                    <IconComp size={19} />
+                <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+                  <span className="lp-app-icon">
+                    <IconComp size={18} strokeWidth={1.6} />
                   </span>
                   <div>
-                    <h3 style={{ margin: 0, fontSize: '0.98rem', fontWeight: 700 }}>{feat.title}</h3>
-                    <span style={{ fontSize: '0.76rem', color: 'var(--lp-text-muted)' }}>{feat.sub}</span>
+                    <h3 style={{ margin: 0, fontSize: '15px', fontWeight: 600 }}>{feat.title}</h3>
+                    <span style={{ fontSize: '13px', color: 'var(--lp-text-muted)' }}>{feat.sub}</span>
                   </div>
                 </div>
               </div>
 
-              <ul className="lp-strengths-list" style={{ gap: '0.32rem' }}>
+              <ul className="lp-strengths-list" style={{ gap: '6px' }}>
                 {feat.bullets.map((b, bIdx) => (
                   <li key={bIdx}>
-                    <CheckCircle2 size={14} />
+                    <CheckCircle2 size={15} strokeWidth={1.6} />
                     <span>{b}</span>
                   </li>
                 ))}
               </ul>
 
-              <div
-                style={{
-                  marginTop: 'auto',
-                  padding: '0.42rem 0.7rem',
-                  borderRadius: '10px',
-                  background: feat.bg,
-                  color: feat.color,
-                  fontSize: '0.76rem',
-                  fontWeight: 700,
-                }}
-              >
+              <div className="lp-app-card-foot">
                 {feat.badge}
               </div>
             </article>
@@ -167,13 +157,13 @@ const AppShowcaseSection = ({ onOpenInfographic, onTryGuest }) => {
 
       {/* Động lực tự học: Rank Cú, Streak & Hỏi đáp */}
       <div className="lp-card lp-app-rank-bar">
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '0.22rem', flex: '1 1 280px' }}>
-          <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem', fontSize: '0.82rem', fontWeight: 700, color: 'var(--lp-amber)' }}>
-            <Flame size={15} />
-            <span>ĐỘNG LỰC TỰ HỌC — HỆ THỐNG RANK CÚ &amp; CHUỖI STREAK</span>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '4px', flex: '1 1 280px' }}>
+          <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', fontSize: '13px', fontWeight: 600, color: 'var(--lp-text)' }}>
+            <Flame size={15} strokeWidth={1.6} style={{ color: 'var(--lp-amber)' }} />
+            <span>Hệ thống Rank Cú và chuỗi ngày học</span>
           </div>
-          <span style={{ fontSize: '0.8rem', color: 'var(--lp-text-muted)' }}>
-            Cày XP lên Rank từ Trứng Cú Nhỏ đến Cú Thủ Khoa • Tích điểm thi đua cùng lớp • Hỏi đáp trực tiếp trên App.
+          <span style={{ fontSize: '13px', color: 'var(--lp-text-muted)' }}>
+            Tích lũy XP nâng hạng từ Trứng Cú Nhỏ đến Cú Thủ Khoa, theo dõi thi đua cùng lớp và hỏi đáp trực tiếp trên ứng dụng.
           </span>
         </div>
 

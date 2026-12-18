@@ -66,20 +66,20 @@ const ContactSection = ({
           <div className="lp-contact-channels">
             <div className="lp-card lp-channel-card">
               <div>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '0.55rem', marginBottom: '0.4rem' }}>
-                  <span className="lp-app-icon" style={{ background: 'var(--lp-blue-soft)', color: '#60a5fa', width: '34px', height: '34px' }}>
-                    <MessageSquare size={17} />
+                <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '8px' }}>
+                  <span className="lp-app-icon lp-app-icon-sm">
+                    <MessageSquare size={16} strokeWidth={1.6} />
                   </span>
                   <div>
-                    <strong style={{ display: 'block', fontSize: '0.94rem' }}>Zalo Trực Tiếp</strong>
-                    <span style={{ fontSize: '0.76rem', color: 'var(--lp-text-muted)' }}>SĐT: {displayPhone}</span>
+                    <strong style={{ display: 'block', fontSize: '15px', fontWeight: 600 }}>Zalo trực tiếp</strong>
+                    <span style={{ fontSize: '13px', color: 'var(--lp-text-muted)', fontVariantNumeric: 'tabular-nums' }}>SĐT: {displayPhone}</span>
                   </div>
                 </div>
-                <p style={{ margin: 0, fontSize: '0.8rem', color: 'var(--lp-text-muted)', lineHeight: 1.45 }}>
+                <p style={{ margin: 0, fontSize: '13px', color: 'var(--lp-text-muted)', lineHeight: 1.5 }}>
                   Gửi tin nhắn tư vấn xếp lớp, hỏi bài tập vướng hoặc xin lịch học thử nhanh nhất.
                 </p>
               </div>
-              <div style={{ display: 'flex', gap: '0.45rem', flexWrap: 'wrap' }}>
+              <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
                 <a
                   href={socialLinks?.zalo || 'https://zalo.me/0859679132'}
                   target="_blank"
@@ -88,7 +88,7 @@ const ContactSection = ({
                   style={{ textDecoration: 'none', flex: 1, justifyContent: 'center' }}
                 >
                   <span>Nhắn Zalo thầy</span>
-                  <ExternalLink size={14} />
+                  <ExternalLink size={14} strokeWidth={1.6} />
                 </a>
                 <button
                   type="button"
@@ -96,23 +96,23 @@ const ContactSection = ({
                   onClick={handleCopyPhone}
                   title="Sao chép số điện thoại Zalo"
                 >
-                  {copiedPhone ? <Check size={15} style={{ color: 'var(--lp-emerald)' }} /> : <Copy size={15} />}
+                  {copiedPhone ? <Check size={15} style={{ color: 'var(--lp-emerald)' }} /> : <Copy size={15} strokeWidth={1.6} />}
                 </button>
               </div>
             </div>
 
             <div className="lp-card lp-channel-card">
               <div>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '0.55rem', marginBottom: '0.4rem' }}>
-                  <span className="lp-app-icon" style={{ background: 'var(--lp-blue-soft)', color: '#38bdf8', width: '34px', height: '34px' }}>
-                    <Globe size={17} />
+                <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '8px' }}>
+                  <span className="lp-app-icon lp-app-icon-sm">
+                    <Globe size={16} strokeWidth={1.6} />
                   </span>
                   <div>
-                    <strong style={{ display: 'block', fontSize: '0.94rem' }}>Facebook Cá Nhân</strong>
-                    <span style={{ fontSize: '0.76rem', color: 'var(--lp-text-muted)' }}>Cập nhật thông báo &amp; tài liệu</span>
+                    <strong style={{ display: 'block', fontSize: '15px', fontWeight: 600 }}>Facebook cá nhân</strong>
+                    <span style={{ fontSize: '13px', color: 'var(--lp-text-muted)' }}>Cập nhật thông báo và tài liệu</span>
                   </div>
                 </div>
-                <p style={{ margin: 0, fontSize: '0.8rem', color: 'var(--lp-text-muted)', lineHeight: 1.45 }}>
+                <p style={{ margin: 0, fontSize: '13px', color: 'var(--lp-text-muted)', lineHeight: 1.5 }}>
                   Theo dõi lịch khai giảng, chia sẻ kinh nghiệm học Toán và kết nối phụ huynh.
                 </p>
               </div>
@@ -124,22 +124,22 @@ const ContactSection = ({
                 style={{ textDecoration: 'none', justifyContent: 'center' }}
               >
                 <span>Mở Facebook</span>
-                <ExternalLink size={14} />
+                <ExternalLink size={14} strokeWidth={1.6} />
               </a>
             </div>
 
             <div className="lp-card lp-channel-card">
               <div>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '0.55rem', marginBottom: '0.4rem' }}>
-                  <span className="lp-app-icon" style={{ background: 'rgba(239, 68, 68, 0.14)', color: '#f87171', width: '34px', height: '34px' }}>
-                    <MonitorPlay size={17} />
+                <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '8px' }}>
+                  <span className="lp-app-icon lp-app-icon-sm">
+                    <MonitorPlay size={16} strokeWidth={1.6} />
                   </span>
                   <div>
-                    <strong style={{ display: 'block', fontSize: '0.94rem' }}>Kênh YouTube Bài Giảng</strong>
-                    <span style={{ fontSize: '0.76rem', color: 'var(--lp-text-muted)' }}>@toanthaychuc</span>
+                    <strong style={{ display: 'block', fontSize: '15px', fontWeight: 600 }}>Kênh YouTube bài giảng</strong>
+                    <span style={{ fontSize: '13px', color: 'var(--lp-text-muted)' }}>@toanthaychuc</span>
                   </div>
                 </div>
-                <p style={{ margin: 0, fontSize: '0.8rem', color: 'var(--lp-text-muted)', lineHeight: 1.45 }}>
+                <p style={{ margin: 0, fontSize: '13px', color: 'var(--lp-text-muted)', lineHeight: 1.5 }}>
                   Xem thử phong cách giảng dạy, video ôn tập chuyên đề và hướng dẫn giải đề.
                 </p>
               </div>
@@ -151,38 +151,38 @@ const ContactSection = ({
                 style={{ textDecoration: 'none', justifyContent: 'center' }}
               >
                 <span>Xem kênh YouTube</span>
-                <ExternalLink size={14} />
+                <ExternalLink size={14} strokeWidth={1.6} />
               </a>
             </div>
 
             <div className="lp-card lp-channel-card">
               <div>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '0.55rem', marginBottom: '0.4rem' }}>
-                  <span className="lp-app-icon" style={{ background: 'var(--lp-emerald-soft)', color: 'var(--lp-emerald)', width: '34px', height: '34px' }}>
-                    <MapPin size={17} />
+                <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '8px' }}>
+                  <span className="lp-app-icon lp-app-icon-sm">
+                    <MapPin size={16} strokeWidth={1.6} />
                   </span>
                   <div>
-                    <strong style={{ display: 'block', fontSize: '0.94rem' }}>Đơn Vị Giảng Dạy</strong>
-                    <span style={{ fontSize: '0.76rem', color: 'var(--lp-text-muted)' }}>TP. Hồ Chí Minh</span>
+                    <strong style={{ display: 'block', fontSize: '15px', fontWeight: 600 }}>Đơn vị giảng dạy</strong>
+                    <span style={{ fontSize: '13px', color: 'var(--lp-text-muted)' }}>TP. Hồ Chí Minh</span>
                   </div>
                 </div>
-                <div style={{ display: 'flex', flexDirection: 'column', gap: '0.35rem', fontSize: '0.78rem', color: 'var(--lp-text-muted)' }}>
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '4px', fontSize: '13px', color: 'var(--lp-text-muted)' }}>
                   <span>• Trường THTH — ĐH Sư phạm TP.HCM</span>
                   <span>• Trung tâm Tri thức NP</span>
                 </div>
               </div>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                 <img
                   src={`${base}logos/logo_thth.jpg`}
                   alt="Logo THTH"
-                  style={{ width: '30px', height: '30px', borderRadius: '50%', objectFit: 'cover' }}
+                  style={{ width: '28px', height: '28px', borderRadius: '50%', objectFit: 'cover' }}
                 />
                 <img
                   src={`${base}logos/logo_np_v2.jpg`}
                   alt="Logo NP"
-                  style={{ width: '30px', height: '30px', borderRadius: '50%', objectFit: 'cover', background: '#fff' }}
+                  style={{ width: '28px', height: '28px', borderRadius: '50%', objectFit: 'cover', background: '#fff' }}
                 />
-                <span style={{ fontSize: '0.74rem', color: 'var(--lp-text-muted)' }}>
+                <span style={{ fontSize: '12px', color: 'var(--lp-text-muted)' }}>
                   Học kỹ · Hiểu sâu · Tiến bộ mỗi ngày
                 </span>
               </div>

@@ -32,7 +32,7 @@ const InfographicLightboxInner = ({ infographic, onClose }) => {
             >
               <ZoomOut size={16} />
             </button>
-            <span style={{ fontSize: '0.78rem', fontWeight: 700, minWidth: '44px', textAlign: 'center' }}>
+            <span style={{ fontSize: '12px', fontWeight: 600, minWidth: '44px', textAlign: 'center', fontVariantNumeric: 'tabular-nums' }}>
               {zoomPercent}%
             </span>
             <button

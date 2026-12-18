@@ -1,177 +1,63 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { motion } from 'framer-motion';
 import './LogoIntroSplash.css';
 
-const MATH_SYMBOLS = [
-  { symbol: 'π', top: '18%', left: '15%', size: '1.8rem', delay: 0 },
-  { symbol: '∑', top: '22%', right: '18%', size: '2rem', delay: 0.2 },
-  { symbol: '∫', bottom: '25%', left: '20%', size: '2.2rem', delay: 0.4 },
-  { symbol: '∞', bottom: '20%', right: '22%', size: '1.7rem', delay: 0.1 },
-  { symbol: 'f(x)', top: '35%', left: '10%', size: '1.3rem', delay: 0.3 },
-  { symbol: 'lim', bottom: '38%', right: '12%', size: '1.2rem', delay: 0.5 },
-  { symbol: '∆', top: '15%', right: '35%', size: '1.4rem', delay: 0.25 },
-  { symbol: '√x', bottom: '15%', left: '38%', size: '1.5rem', delay: 0.35 }
-];
+const EASE_OUT = [0.22, 1, 0.36, 1];
 
 const LogoIntroSplash = ({ onRadiate, onFinish }) => {
-  const [isRadiating, setIsRadiating] = useState(false);
+  const [isLeaving, setIsLeaving] = useState(false);
+  const doneRef = useRef(false);
 
-  // Kích hoạt hiệu ứng "tỏa ra" để chuyển cảnh vào trang web (GPU transform + opacity mượt 60-120fps)
-  const triggerRadiate = () => {
-    if (isRadiating) return;
-    setIsRadiating(true);
+  const triggerDismiss = useCallback(() => {
+    if (doneRef.current) return;
+    doneRef.current = true;
+    setIsLeaving(true);
     if (onRadiate) onRadiate();
 
     setTimeout(() => {
       if (onFinish) onFinish();
-    }, 680);
-  };
+    }, 340);
+  }, [onRadiate, onFinish]);
 
   useEffect(() => {
-    // Tự động kích hoạt hiệu ứng tỏa ra sau 1.6s nếu người dùng chưa bấm
     const timer = setTimeout(() => {
-      triggerRadiate();
-    }, 1600);
+      triggerDismiss();
+    }, 950);
 
     return () => clearTimeout(timer);
-  }, []);
+  }, [triggerDismiss]);
 
   return (
-    <motion.div 
-      className={`logo-intro-overlay ${isRadiating ? 'is-radiating' : ''}`}
-      onClick={triggerRadiate}
+    <motion.div
+      className="logo-intro-overlay"
+      onClick={triggerDismiss}
       initial={false}
-      animate={{ opacity: isRadiating ? 0 : 1 }}
-      transition={{ duration: 0.62, ease: [0.22, 1, 0.36, 1] }}
+      animate={{ opacity: isLeaving ? 0 : 1 }}
+      transition={{ duration: 0.32, ease: EASE_OUT }}
     >
-        {/* Nền hạt ký hiệu toán học bay lơ lửng */}
-        <div className="math-ambient-grid">
-          {MATH_SYMBOLS.map((item, index) => (
-            <motion.span
-              key={index}
-              className="math-symbol-floating"
-              style={{
-                top: item.top,
-                bottom: item.bottom,
-                left: item.left,
-                right: item.right,
-                fontSize: item.size
-              }}
-              initial={{ opacity: 0, y: 8 }}
-              animate={isRadiating ? {
-                opacity: 0,
-                scale: 1.15
-              } : { 
-                opacity: [0.1, 0.22, 0.1],
-                y: [0, -10, 0]
-              }}
-              transition={isRadiating ? {
-                duration: 0.35,
-                ease: 'easeOut'
-              } : {
-                duration: 4.5,
-                repeat: Infinity,
-                delay: item.delay,
-                ease: "easeInOut"
-              }}
-            >
-              {item.symbol}
-            </motion.span>
-          ))}
+      <div className="intro-grid-backdrop" aria-hidden="true" />
+
+      <motion.div
+        className="intro-center-stage"
+        initial={{ opacity: 1, y: 0 }}
+        animate={
+          isLeaving
+            ? { opacity: 0, y: -8, transition: { duration: 0.28, ease: EASE_OUT } }
+            : { opacity: 1, y: 0 }
+        }
+      >
+        <div className="intro-emblem">
+          <span className="emblem-text">LC</span>
         </div>
 
-        {/* Quầng sáng ambient ở trung tâm */}
-        <div className="ambient-center-glow"></div>
+        <div className="intro-brand-wrapper">
+          <h1 className="intro-brand-title">Toán thầy Chức</h1>
+          <p className="intro-brand-sub">Kỷ luật mỗi ngày · Làm chủ phòng thi</p>
+        </div>
 
-        {/* Khối hiệu ứng sóng tỏa ra (GPU-bounded layers để tránh rớt FPS khi scale lớn) */}
-        {isRadiating && (
-          <div className="shockwave-container">
-            <motion.div 
-              className="shockwave-ring ring-1"
-              initial={{ scale: 0.6, opacity: 0.9 }}
-              animate={{ scale: 5.5, opacity: 0 }}
-              transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-            />
-            <motion.div 
-              className="shockwave-ring ring-2"
-              initial={{ scale: 0.5, opacity: 0.8 }}
-              animate={{ scale: 7.2, opacity: 0 }}
-              transition={{ duration: 0.72, delay: 0.06, ease: [0.22, 1, 0.36, 1] }}
-            />
-            <motion.div 
-              className="shockwave-flash"
-              initial={{ scale: 0.6, opacity: 0 }}
-              animate={{ scale: [0.6, 3.6], opacity: [0, 0.85, 0] }}
-              transition={{ duration: 0.56, ease: [0.22, 1, 0.36, 1] }}
-            />
-          </div>
-        )}
-
-        {/* Vòng hào quang gợn sóng tuần hoàn trước khi tỏa (Breathing Ripple Rings) */}
-        {!isRadiating && (
-          <div className="breathing-rings-wrapper">
-            <div className="breath-ring ring-a"></div>
-            <div className="breath-ring ring-b"></div>
-          </div>
-        )}
-
-        {/* Cụm trung tâm: Logo LC + Tên thương hiệu */}
-        <motion.div 
-          className="intro-center-stage"
-          initial={{ scale: 0.84, opacity: 0, y: 20 }}
-          animate={isRadiating ? {
-            scale: 1.9,
-            opacity: 0,
-            transition: { duration: 0.52, ease: [0.22, 1, 0.36, 1] }
-          } : {
-            scale: 1,
-            opacity: 1,
-            y: 0,
-            transition: { 
-              type: "spring", 
-              damping: 22, 
-              stiffness: 180
-            }
-          }}
-        >
-          {/* Logo LC Emblem */}
-          <div className="intro-emblem-wrapper">
-            <div className="intro-emblem">
-              <span className="emblem-text">LC</span>
-              <div className="emblem-shine"></div>
-            </div>
-            <div className="emblem-glow-behind"></div>
-          </div>
-
-          {/* Dòng chữ: Toán thầy Công Chức */}
-          <motion.div 
-            className="intro-brand-wrapper"
-            initial={{ opacity: 0, y: 15 }}
-            animate={isRadiating ? {
-              opacity: 0,
-              y: -10,
-              transition: { duration: 0.3 }
-            } : {
-              opacity: 1,
-              y: 0,
-              transition: { delay: 0.25, duration: 0.6 }
-            }}
-          >
-            <h1 className="intro-brand-title">Toán thầy Chức</h1>
-            <p className="intro-brand-sub">Kỷ luật mỗi ngày · Làm chủ phòng thi</p>
-          </motion.div>
-
-          {/* Gợi ý chạm để vào ngay */}
-          <motion.div 
-            className="intro-tap-hint"
-            initial={{ opacity: 0 }}
-            animate={isRadiating ? { opacity: 0 } : { opacity: [0, 0.75, 0.4] }}
-            transition={{ delay: 0.5, duration: 1.5, repeat: Infinity, repeatType: "reverse" }}
-          >
-            <span>✦ Chạm để vào ngay ✦</span>
-          </motion.div>
-        </motion.div>
+        <span className="intro-tap-hint">Chạm để vào ngay</span>
       </motion.div>
+    </motion.div>
   );
 };
 

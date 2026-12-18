@@ -93,14 +93,14 @@ const EcosystemSection = ({ onOpenInfographic }) => {
       <div className="lp-eco-layout">
         {/* Khối 1: Bảng Theo Dõi & Video Ghi Hình Từng Buổi */}
         <div className={`lp-card lp-eco-top-card ${mobileTab !== 'sheet' ? 'lp-mobile-hidden' : ''}`}>
-          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '0.5rem', flexWrap: 'wrap' }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '0.55rem' }}>
-              <span className="lp-app-icon" style={{ background: 'var(--lp-blue-soft)', color: '#60a5fa', width: '32px', height: '32px' }}>
-                <Video size={17} />
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px', flexWrap: 'wrap' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+              <span className="lp-app-icon lp-app-icon-sm">
+                <Video size={16} strokeWidth={1.6} />
               </span>
               <div>
-                <strong style={{ fontSize: '0.94rem', display: 'block' }}>Bảng Theo Dõi &amp; Video Ghi Hình Từng Buổi</strong>
-                <span style={{ fontSize: '0.76rem', color: 'var(--lp-text-muted)' }}>
+                <strong style={{ fontSize: '15px', fontWeight: 600, display: 'block' }}>Bảng theo dõi &amp; video ghi hình từng buổi</strong>
+                <span style={{ fontSize: '13px', color: 'var(--lp-text-muted)' }}>
                   Cập nhật đầy đủ lên Google Sheet riêng của từng lớp ngay sau giờ học
                 </span>
               </div>
@@ -122,15 +122,17 @@ const EcosystemSection = ({ onOpenInfographic }) => {
               <tbody>
                 {SAMPLE_SHEET_ROWS.map((row) => (
                   <tr key={row.session}>
-                    <td style={{ fontWeight: 700, color: 'var(--lp-text)' }}>{row.session}</td>
-                    <td style={{ fontWeight: 600, color: 'var(--lp-text)' }}>{row.topic}</td>
+                    <td style={{ fontWeight: 500, color: 'var(--lp-text)' }}>{row.session}</td>
+                    <td style={{ fontWeight: 500, color: 'var(--lp-text)' }}>{row.topic}</td>
                     <td>{row.homework}</td>
                     <td>
-                      <span className="lp-tag-red">▶ {row.video}</span>
+                      <span className="lp-tag-red">
+                        <FileText size={12} strokeWidth={1.6} /> {row.video}
+                      </span>
                     </td>
                     <td>
                       <span className="lp-tag-blue">
-                        <FileText size={12} /> {row.pdf}
+                        <FileText size={12} strokeWidth={1.6} /> {row.pdf}
                       </span>
                     </td>
                   </tr>
@@ -139,15 +141,15 @@ const EcosystemSection = ({ onOpenInfographic }) => {
             </table>
           </div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '0.6rem', fontSize: '0.78rem' }}>
-            <div style={{ padding: '0.5rem 0.75rem', borderRadius: '10px', background: 'var(--lp-emerald-soft)' }}>
-              <strong style={{ color: 'var(--lp-emerald)' }}>Lợi ích cho Học sinh: </strong>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '12px', fontSize: '13px' }}>
+            <div className="lp-eco-note-box">
+              <strong style={{ color: 'var(--lp-emerald)', fontWeight: 600 }}>Lợi ích cho Học sinh: </strong>
               <span style={{ color: 'var(--lp-text-muted)' }}>
-                Vắng học hoặc chưa kịp hiểu trên lớp → mở video + PDF tự học lại trọn vẹn mọi lúc.
+                Vắng học hoặc chưa kịp hiểu trên lớp có thể mở video và PDF để tự học lại trọn vẹn.
               </span>
             </div>
-            <div style={{ padding: '0.5rem 0.75rem', borderRadius: '10px', background: 'var(--lp-blue-soft)' }}>
-              <strong style={{ color: '#60a5fa' }}>An tâm cho Phụ huynh: </strong>
+            <div className="lp-eco-note-box">
+              <strong style={{ color: 'var(--lp-accent-text)', fontWeight: 600 }}>An tâm cho Phụ huynh: </strong>
               <span style={{ color: 'var(--lp-text-muted)' }}>
                 Dễ dàng kiểm tra lịch học, nội dung từng buổi và BTVN của con qua link Sheet lớp.
               </span>
@@ -158,59 +160,59 @@ const EcosystemSection = ({ onOpenInfographic }) => {
         {/* Khối 2: Hỗ trợ Zalo + Phụ đạo cuối tuần */}
         <div className={`lp-eco-dual ${mobileTab !== 'support' ? 'lp-mobile-hidden' : ''}`}>
           <div className="lp-card lp-eco-subcard">
-            <div style={{ display: 'flex', alignItems: 'center', gap: '0.55rem' }}>
-              <span className="lp-app-icon" style={{ background: 'var(--lp-blue-soft)', color: '#60a5fa', width: '32px', height: '32px' }}>
-                <MessageCircle size={17} />
+            <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+              <span className="lp-app-icon lp-app-icon-sm">
+                <MessageCircle size={16} strokeWidth={1.6} />
               </span>
               <div>
-                <strong style={{ fontSize: '0.92rem', display: 'block' }}>Hỗ Trợ Nhanh Qua Zalo</strong>
-                <span style={{ fontSize: '0.75rem', color: 'var(--lp-text-muted)' }}>Xem video vẫn vướng? Nhắn ngay cho thầy!</span>
+                <strong style={{ fontSize: '15px', fontWeight: 600, display: 'block' }}>Hỗ trợ nhanh qua Zalo</strong>
+                <span style={{ fontSize: '13px', color: 'var(--lp-text-muted)' }}>Xem video vẫn vướng, nhắn trực tiếp cho thầy</span>
               </div>
             </div>
 
             <div className="lp-zalo-mock">
-              <div className="lp-zalo-msg-hs">Thầy ơi, câu 14 trong video em chưa hiểu ạ!</div>
-              <div className="lp-zalo-msg-gv">Thầy xem rồi nhé! Chỗ này em đặt ẩn phụ t = ...</div>
+              <div className="lp-zalo-msg-hs">Thầy ơi, câu 14 trong video em chưa hiểu ạ</div>
+              <div className="lp-zalo-msg-gv">Thầy xem rồi nhé, chỗ này em đặt ẩn phụ t = ...</div>
             </div>
 
-            <ul className="lp-strengths-list" style={{ gap: '0.28rem' }}>
-              <li><CheckCircle2 size={14} /><span>Gửi ảnh bài tập vướng qua tin nhắn Zalo</span></li>
-              <li><CheckCircle2 size={14} /><span>Thầy phản hồi &amp; gợi ý hướng giải nhanh nhất</span></li>
-              <li><CheckCircle2 size={14} /><span>Không để bài khó tồn đọng qua buổi sau</span></li>
+            <ul className="lp-strengths-list" style={{ gap: '6px' }}>
+              <li><CheckCircle2 size={15} strokeWidth={1.6} /><span>Gửi ảnh bài tập vướng qua tin nhắn Zalo</span></li>
+              <li><CheckCircle2 size={15} strokeWidth={1.6} /><span>Thầy phản hồi và gợi ý hướng giải kịp thời</span></li>
+              <li><CheckCircle2 size={15} strokeWidth={1.6} /><span>Không để bài khó tồn đọng qua buổi sau</span></li>
             </ul>
           </div>
 
           <div className="lp-card lp-eco-subcard">
-            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '0.5rem' }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.55rem' }}>
-                <span className="lp-app-icon" style={{ background: 'var(--lp-amber-soft)', color: 'var(--lp-amber)', width: '32px', height: '32px' }}>
-                  <Users size={17} />
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+                <span className="lp-app-icon lp-app-icon-sm">
+                  <Users size={16} strokeWidth={1.6} />
                 </span>
                 <div>
-                  <strong style={{ fontSize: '0.92rem', display: 'block' }}>Phụ Đạo Cuối Tuần</strong>
-                  <span style={{ fontSize: '0.75rem', color: 'var(--lp-text-muted)' }}>Chính thầy trực tiếp giảng &amp; kèm sát</span>
+                  <strong style={{ fontSize: '15px', fontWeight: 600, display: 'block' }}>Phụ đạo cuối tuần</strong>
+                  <span style={{ fontSize: '13px', color: 'var(--lp-text-muted)' }}>Chính thầy trực tiếp giảng và kèm sát</span>
                 </div>
               </div>
-              <span className="lp-status-badge upcoming" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.25rem' }}>
-                <ShieldCheck size={12} /> Thầy trực tiếp dạy
+              <span className="lp-status-badge upcoming" style={{ display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
+                <ShieldCheck size={12} strokeWidth={1.6} /> Thầy trực tiếp dạy
               </span>
             </div>
 
-            <ul className="lp-strengths-list" style={{ gap: '0.4rem', marginTop: '0.25rem' }}>
-              <li><CheckCircle2 size={14} /><span>Trực tiếp chính giáo viên đứng lớp giảng lại phần yếu</span></li>
-              <li><CheckCircle2 size={14} /><span>Lấp lỗ hổng kiến thức kịp thời mỗi tuần, sửa bài tận tay</span></li>
-              <li><CheckCircle2 size={14} /><span>Kèm sát học sinh mất gốc hoặc nhóm cần bứt tốc 8–9+</span></li>
+            <ul className="lp-strengths-list" style={{ gap: '8px', marginTop: '4px' }}>
+              <li><CheckCircle2 size={15} strokeWidth={1.6} /><span>Trực tiếp giáo viên đứng lớp giảng lại phần yếu</span></li>
+              <li><CheckCircle2 size={15} strokeWidth={1.6} /><span>Lấp lỗ hổng kiến thức kịp thời mỗi tuần, sửa bài tận tay</span></li>
+              <li><CheckCircle2 size={15} strokeWidth={1.6} /><span>Kèm sát học sinh mất gốc hoặc nhóm mục tiêu 8–9+</span></li>
             </ul>
           </div>
         </div>
 
-        {/* Khối 3: Quy trình học tập khép kín 4 bước (Đồng bộ Infographic 2) */}
+        {/* Khối 3: Quy trình học tập khép kín 4 bước */}
         <div className={`lp-card lp-process-box ${mobileTab !== 'steps' ? 'lp-mobile-hidden' : ''}`}>
           <div className="lp-process-title">
             <span className="lp-process-icon">
-              <RefreshCw size={13} />
+              <RefreshCw size={13} strokeWidth={1.6} />
             </span>
-            <span>QUY TRÌNH HỌC TẬP KHÉP KÍN — KHÔNG AI BỊ BỎ LẠI PHÍA SAU</span>
+            <span>Quy trình học tập khép kín 4 bước</span>
           </div>
 
           <div className="lp-process-flow">
@@ -218,17 +220,17 @@ const EcosystemSection = ({ onOpenInfographic }) => {
               <strong>1. Học trên lớp</strong>
               <span>Nắm vững kiến thức trọng tâm</span>
             </div>
-            <ArrowRight size={17} className="lp-process-arrow" />
+            <ArrowRight size={16} strokeWidth={1.5} className="lp-process-arrow" />
             <div className="lp-step-pill">
               <strong>2. Video &amp; PDF</strong>
-              <span>Tự xem lại trên Sheet nếu vắng / chưa rõ</span>
+              <span>Tự xem lại trên Sheet nếu vắng hoặc chưa rõ</span>
             </div>
-            <ArrowRight size={17} className="lp-process-arrow" />
+            <ArrowRight size={16} strokeWidth={1.5} className="lp-process-arrow" />
             <div className="lp-step-pill">
               <strong>3. Nhắn Zalo thầy</strong>
               <span>Vướng đâu hỏi ngay, giải đáp nhanh</span>
             </div>
-            <ArrowRight size={17} className="lp-process-arrow" />
+            <ArrowRight size={16} strokeWidth={1.5} className="lp-process-arrow" />
             <div className="lp-step-pill is-final">
               <strong>4. Phụ đạo cuối tuần</strong>
               <span>Thầy trực tiếp kèm sát từng bạn</span>

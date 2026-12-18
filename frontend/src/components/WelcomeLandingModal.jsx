@@ -5,7 +5,6 @@ import {
   ShieldCheck,
   GraduationCap,
   LogIn,
-  Sparkles,
   X,
   AlertCircle,
   CheckCircle2,
@@ -16,7 +15,8 @@ import {
   Trash2,
   CalendarDays,
   PhoneCall,
-  PlayCircle,
+  Play,
+  ArrowRight,
 } from 'lucide-react';
 import { useRole, TEACHER_EMAIL } from '../context/RoleContext';
 import { useSlideNavigation } from '../hooks/useSlideNavigation';
@@ -56,35 +56,18 @@ const SLIDES = [
   { id: 'contact', shortLabel: 'Liên hệ' },
 ];
 
-// Tọa độ nội suy cho 2 khối ánh sáng Aura morph theo từng tab
-const AURA_STATES = [
-  { cobalt: { x: '22%', y: '-18%', scale: 1.05 }, emerald: { x: '62%', y: '56%', scale: 0.9 } },
-  { cobalt: { x: '58%', y: '10%', scale: 1.0 }, emerald: { x: '8%', y: '52%', scale: 1.05 } },
-  { cobalt: { x: '10%', y: '8%', scale: 0.95 }, emerald: { x: '60%', y: '16%', scale: 1.15 } },
-  { cobalt: { x: '56%', y: '-8%', scale: 1.1 }, emerald: { x: '14%', y: '58%', scale: 1.0 } },
-  { cobalt: { x: '26%', y: '12%', scale: 1.12 }, emerald: { x: '66%', y: '48%', scale: 1.05 } },
-  { cobalt: { x: '64%', y: '18%', scale: 0.98 }, emerald: { x: '12%', y: '22%', scale: 1.1 } },
-  { cobalt: { x: '18%', y: '34%', scale: 1.05 }, emerald: { x: '60%', y: '14%', scale: 1.12 } },
-];
-
 const slideVariants = {
   enter: (dir) => ({
     opacity: 0,
-    y: dir >= 0 ? '6vh' : '-6vh',
-    scale: 1.035,
-    filter: 'blur(8px)',
+    y: dir >= 0 ? 12 : -12,
   }),
   center: {
     opacity: 1,
-    y: '0vh',
-    scale: 1,
-    filter: 'blur(0px)',
+    y: 0,
   },
   exit: (dir) => ({
     opacity: 0,
-    y: dir >= 0 ? '-5vh' : '5vh',
-    scale: 0.94,
-    filter: 'blur(8px)',
+    y: dir >= 0 ? -10 : 10,
   }),
 };
 
@@ -218,13 +201,13 @@ const WelcomeLandingModal = ({ isOpen, onClose, classesData = [], isRevisitMode 
     setTeacherSuccess('');
     const email = teacherEmailInput.trim().toLowerCase();
     if (email !== TEACHER_EMAIL.toLowerCase()) {
-      setTeacherError('⛔ Email không chính xác hoặc không có quyền quản trị Giáo viên!');
+      setTeacherError('Email không chính xác hoặc không có quyền quản trị giáo viên.');
       return;
     }
 
     if (!hasTeacherPassword && newPasswordInput.trim()) {
       if (newPasswordInput !== confirmPasswordInput) {
-        setTeacherError('Mật khẩu xác nhận không khớp!');
+        setTeacherError('Mật khẩu xác nhận không khớp.');
         return;
       }
       setTeacherPassword(newPasswordInput.trim());
@@ -232,10 +215,10 @@ const WelcomeLandingModal = ({ isOpen, onClose, classesData = [], isRevisitMode 
 
     const res = loginWithEmail(TEACHER_EMAIL, teacherPasswordInput.trim() || newPasswordInput.trim());
     if (res.success) {
-      alert('🎉 Chào mừng Thầy Lê Công Chức đã đăng nhập vào hệ thống!');
+      alert('Chào mừng Thầy Lê Công Chức đã đăng nhập vào hệ thống.');
       onClose();
     } else {
-      setTeacherError(res.message || 'Mật khẩu giáo viên không chính xác!');
+      setTeacherError(res.message || 'Mật khẩu giáo viên không chính xác.');
     }
   };
 
@@ -245,12 +228,12 @@ const WelcomeLandingModal = ({ isOpen, onClose, classesData = [], isRevisitMode 
     setTeacherError('');
     setTeacherSuccess('');
     if (newPasswordInput !== confirmPasswordInput) {
-      setTeacherError('Mật khẩu mới xác nhận không khớp!');
+      setTeacherError('Mật khẩu mới xác nhận không khớp.');
       return;
     }
     const res = changeTeacherPassword(oldPasswordInput.trim(), newPasswordInput.trim());
     if (res.success) {
-      setTeacherSuccess('🎉 Đổi mật khẩu thành công!');
+      setTeacherSuccess('Đổi mật khẩu thành công.');
       setOldPasswordInput('');
       setNewPasswordInput('');
       setConfirmPasswordInput('');
@@ -267,7 +250,7 @@ const WelcomeLandingModal = ({ isOpen, onClose, classesData = [], isRevisitMode 
     setTeacherSuccess('');
     const res = removeTeacherPassword(oldPasswordInput.trim());
     if (res.success) {
-      setTeacherSuccess('🎉 Đã xóa mật khẩu bảo vệ thành công!');
+      setTeacherSuccess('Đã xóa mật khẩu bảo vệ thành công.');
       setOldPasswordInput('');
       setTimeout(() => setModalStep('google_teacher'), 1200);
     } else {
@@ -279,11 +262,11 @@ const WelcomeLandingModal = ({ isOpen, onClose, classesData = [], isRevisitMode 
   const handleStudentSelectConfirm = (e) => {
     e.preventDefault();
     if (!selectedClassId) {
-      setStudentError('Vui lòng chọn Lớp Học của bạn trước!');
+      setStudentError('Vui lòng chọn lớp học của bạn trước.');
       return;
     }
     if (!selectedStudentId) {
-      setStudentError('Vui lòng chọn tên học sinh của bạn trong danh sách lớp!');
+      setStudentError('Vui lòng chọn họ tên của bạn trong danh sách lớp.');
       return;
     }
 
@@ -308,114 +291,173 @@ const WelcomeLandingModal = ({ isOpen, onClose, classesData = [], isRevisitMode 
 
     if (!isCodeMatch) {
       setStudentError(
-        '❌ Mã học sinh / Số điện thoại không chính xác!\nVui lòng nhập đúng Số điện thoại (Mã học sinh) đã đăng ký với Thầy Lê Công Chức.'
+        'Mã học sinh hoặc số điện thoại chưa chính xác.\nVui lòng nhập đúng thông tin đã đăng ký với Thầy Lê Công Chức.'
       );
       return;
     }
 
     selectEnrolledStudent(selectedStudentId, selectedClassId);
-    alert(`🎉 Xác thực thành công! Chào mừng ${targetStudent.name} (${currentClassObj.name}) vào học.`);
+    alert(`Xác thực thành công. Chào mừng ${targetStudent.name} (${currentClassObj.name}) vào học.`);
     onClose();
   };
 
   const currentClassObj = classesData.find((c) => c.id === selectedClassId) || classesData[0];
   const classStudents = currentClassObj?.students || [];
-  const currentAura = AURA_STATES[activeIndex] || AURA_STATES[0];
 
   const renderSlideBody = () => {
     switch (SLIDES[activeIndex]?.id) {
       case 'hero':
         return (
-          <div className="welcome-slide-content">
-            <div className="welcome-logos-pill">
-              <div className="welcome-logo-badge">
-                <span>LC</span>
+          <div className="lp-hero-split">
+            <div className="lp-hero-copy">
+              <div className="welcome-eyebrow">Toán thầy Chức · Lớp 10, 11, 12 &amp; VACT</div>
+
+              <h1 className="welcome-main-title">
+                Kỷ luật mỗi ngày, <br />
+                làm chủ phòng thi
+              </h1>
+
+              <p className="welcome-subtext">
+                Hệ thống luyện đề cấu trúc 2025+, học liệu 2D/3D trực quan và theo dõi tiến độ từng buổi học cùng Thầy Lê Công Chức.
+              </p>
+
+              <div className="welcome-actions-group">
+                <button
+                  type="button"
+                  className="welcome-btn-primary"
+                  onClick={() => setModalStep('student_select')}
+                >
+                  <GraduationCap size={17} strokeWidth={1.75} />
+                  <span>Đăng nhập học sinh</span>
+                </button>
+
+                <button
+                  type="button"
+                  className="welcome-btn-secondary"
+                  onClick={() => {
+                    setTeacherError('');
+                    setModalStep('google_teacher');
+                  }}
+                >
+                  <ShieldCheck size={17} strokeWidth={1.6} />
+                  <span>Giáo viên</span>
+                </button>
               </div>
-              <div className="welcome-logos-divider" />
-              <div className="welcome-school-logos">
+
+              <div className="welcome-guest-link">
+                <button type="button" onClick={handleGuestEntry}>
+                  <span>Học thử không cần tài khoản</span>
+                  <ArrowRight size={14} strokeWidth={1.75} />
+                </button>
+              </div>
+
+              <div className="lp-hero-schools">
                 <div
-                  className="school-logo-item logo-red-wrapper"
+                  className="lp-school-item"
                   title="Trường Trung học Thực hành - ĐH Sư phạm TP.HCM (THTH)"
                 >
                   <img
                     src={`${import.meta.env.BASE_URL}logos/logo_thth.jpg`}
                     alt="Logo Trường THTH"
-                    className="school-logo-img"
                   />
+                  <span>THTH — ĐH Sư phạm TP.HCM</span>
                 </div>
-                <div className="school-logo-item logo-blue-wrapper" title="Trung tâm Tri thức NP">
+                <div className="lp-school-item" title="Trung tâm Tri thức NP">
                   <img
                     src={`${import.meta.env.BASE_URL}logos/logo_np_v2.jpg`}
                     alt="Logo Trung tâm NP"
-                    className="school-logo-img"
                   />
+                  <span>Trung tâm Tri thức NP</span>
                 </div>
               </div>
             </div>
 
-            <div className="welcome-eyebrow">
-              <Sparkles size={16} />
-              <span>Toán thầy Chức</span>
-            </div>
+            <div className="lp-hero-preview" aria-label="Xem trước giao diện học tập">
+              <div className="lp-preview-window">
+                <div className="lp-preview-topbar">
+                  <div className="lp-preview-title">
+                    <span className="lp-preview-dot" />
+                    <span>Phòng luyện đề 2025+ · Toán 12</span>
+                  </div>
+                  <span className="lp-preview-meta">45 phút · 22 câu</span>
+                </div>
 
-            <h1 className="welcome-main-title">
-              Kỷ luật mỗi ngày <br />
-              Làm chủ phòng thi
-            </h1>
+                <div className="lp-preview-question">
+                  <div className="lp-preview-q-head">
+                    <span>Câu 14 · Khảo sát hàm số</span>
+                    <span>Mức độ: Vận dụng</span>
+                  </div>
+                  <p className="lp-preview-q-text">
+                    Tìm giá trị thực của tham số m để hàm số y = x³ − 3mx + 2 đạt cực đại tại x = 1.
+                  </p>
+                  <div className="lp-preview-choices">
+                    <div className="lp-preview-choice is-selected">
+                      <span className="lp-choice-key">A</span>
+                      <span>m = 1</span>
+                    </div>
+                    <div className="lp-preview-choice">
+                      <span className="lp-choice-key">B</span>
+                      <span>m = −1</span>
+                    </div>
+                    <div className="lp-preview-choice">
+                      <span className="lp-choice-key">C</span>
+                      <span>m = 0</span>
+                    </div>
+                    <div className="lp-preview-choice">
+                      <span className="lp-choice-key">D</span>
+                      <span>m = 2</span>
+                    </div>
+                  </div>
+                </div>
 
-            <p className="welcome-subtext">
-              Nền tảng rèn luyện kỷ luật và nâng cao kỹ năng giải toán dành cho học sinh lớp 10 · 11 · 12 &amp; luyện thi Đánh giá năng lực.
-            </p>
-
-            <div className="welcome-actions-group">
-              <button
-                type="button"
-                className="welcome-btn-primary"
-                onClick={() => setModalStep('student_select')}
-              >
-                <span className="google-icon-wrapper-small">
-                  <svg width="18" height="18" viewBox="0 0 24 24">
-                    <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" />
-                    <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" />
-                    <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z" />
-                    <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z" />
+                <div className="lp-preview-chart-block">
+                  <div className="lp-preview-chart-head">
+                    <span>Biến thiên điểm thi thử</span>
+                    <span className="lp-preview-score">
+                      <strong>8.8</strong>
+                      <span className="lp-preview-delta">+1.6 so với đề đầu</span>
+                    </span>
+                  </div>
+                  <svg viewBox="0 0 280 68" className="lp-preview-svg" aria-hidden="true">
+                    <line x1="0" y1="16" x2="280" y2="16" className="lp-svg-grid" />
+                    <line x1="0" y1="36" x2="280" y2="36" className="lp-svg-grid" />
+                    <line x1="0" y1="56" x2="280" y2="56" className="lp-svg-grid" />
+                    <path
+                      d="M 12 52 C 56 48, 72 42, 102 38 C 136 34, 158 26, 192 22 C 224 18, 246 14, 268 12"
+                      fill="none"
+                      className="lp-svg-line"
+                    />
+                    <circle cx="12" cy="52" r="3" className="lp-svg-point-muted" />
+                    <circle cx="102" cy="38" r="3" className="lp-svg-point-muted" />
+                    <circle cx="192" cy="22" r="3" className="lp-svg-point-muted" />
+                    <circle cx="268" cy="12" r="4" className="lp-svg-point-active" />
                   </svg>
-                </span>
-                <span>Đăng nhập Học sinh</span>
-              </button>
+                </div>
 
-              <button
-                type="button"
-                className="welcome-btn-secondary"
-                onClick={() => {
-                  setTeacherError('');
-                  setModalStep('google_teacher');
-                }}
-              >
-                <ShieldCheck size={18} />
-                <span>Giáo viên</span>
-              </button>
-            </div>
-
-            <div className="welcome-guest-link">
-              <button type="button" onClick={handleGuestEntry}>
-                Học thử không cần tài khoản <span>&rarr;</span>
-              </button>
-            </div>
-
-            <div className="lp-hero-quick-links">
-              <button type="button" className="lp-chip-btn" onClick={() => goToSlide(1)}>
-                <PlayCircle size={14} style={{ color: '#f59e0b' }} />
-                <span>Xem video giới thiệu</span>
-              </button>
-              <button type="button" className="lp-chip-btn" onClick={() => goToSlide(5)}>
-                <CalendarDays size={14} style={{ color: 'var(--lp-emerald)' }} />
-                <span>Thời khóa biểu giảng dạy</span>
-              </button>
-              <button type="button" className="lp-chip-btn" onClick={() => goToSlide(6)}>
-                <PhoneCall size={14} style={{ color: '#60a5fa' }} />
-                <span>Liên hệ Giáo viên</span>
-              </button>
+                <div className="lp-preview-links">
+                  <button type="button" className="lp-preview-row" onClick={() => goToSlide(1)}>
+                    <span className="lp-preview-row-left">
+                      <Play size={14} strokeWidth={1.6} />
+                      <span>Video giới thiệu lớp học</span>
+                    </span>
+                    <span className="lp-preview-row-meta">1:18</span>
+                  </button>
+                  <button type="button" className="lp-preview-row" onClick={() => goToSlide(5)}>
+                    <span className="lp-preview-row-left">
+                      <CalendarDays size={14} strokeWidth={1.6} />
+                      <span>Thời khóa biểu giảng dạy</span>
+                    </span>
+                    <span className="lp-preview-row-meta">Lớp 10–12</span>
+                  </button>
+                  <button type="button" className="lp-preview-row" onClick={() => goToSlide(6)}>
+                    <span className="lp-preview-row-left">
+                      <PhoneCall size={14} strokeWidth={1.6} />
+                      <span>Liên hệ tư vấn xếp lớp</span>
+                    </span>
+                    <span className="lp-preview-row-meta">Zalo</span>
+                  </button>
+                </div>
+              </div>
             </div>
           </div>
         );
@@ -486,28 +528,10 @@ const WelcomeLandingModal = ({ isOpen, onClose, classesData = [], isRevisitMode 
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+          transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
         >
-          {/* Lớp 1: Nền ánh sáng Aura biến hình mượt giữa các tab */}
+          {/* Nền lưới kẻ vở toán học tinh tế, tĩnh */}
           <div className="lp-ambient-layer" aria-hidden="true">
-            <motion.div
-              className="lp-aura-orb lp-aura-cobalt"
-              animate={{
-                left: currentAura.cobalt.x,
-                top: currentAura.cobalt.y,
-                scale: currentAura.cobalt.scale,
-              }}
-              transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
-            />
-            <motion.div
-              className="lp-aura-orb lp-aura-emerald"
-              animate={{
-                left: currentAura.emerald.x,
-                top: currentAura.emerald.y,
-                scale: currentAura.emerald.scale,
-              }}
-              transition={{ duration: 0.95, ease: [0.22, 1, 0.36, 1] }}
-            />
             <div className="lp-grid-pattern" />
           </div>
 
@@ -523,7 +547,7 @@ const WelcomeLandingModal = ({ isOpen, onClose, classesData = [], isRevisitMode 
             onReturnToApp={onClose}
           />
 
-          {/* Lớp 2 & 3: Khung Morph Slide 100dvh */}
+          {/* Khung slide 100dvh */}
           <div className="lp-stage-viewport">
             <AnimatePresence mode="sync" custom={direction} initial={false}>
               <motion.section
@@ -535,7 +559,7 @@ const WelcomeLandingModal = ({ isOpen, onClose, classesData = [], isRevisitMode 
                 animate="center"
                 exit="exit"
                 transition={{
-                  duration: shouldReduceMotion ? 0.2 : 0.54,
+                  duration: shouldReduceMotion ? 0.16 : 0.32,
                   ease: [0.22, 1, 0.36, 1],
                 }}
                 aria-label={SLIDES[activeIndex].shortLabel}
@@ -635,7 +659,7 @@ const WelcomeLandingModal = ({ isOpen, onClose, classesData = [], isRevisitMode 
                         setStudentCodeInput(e.target.value);
                         setStudentError('');
                       }}
-                      placeholder="Nhập số điện thoại của bạn..."
+                      placeholder="Số điện thoại hoặc mã học sinh"
                       required
                     />
                   </div>
@@ -647,12 +671,12 @@ const WelcomeLandingModal = ({ isOpen, onClose, classesData = [], isRevisitMode 
                     </div>
                   )}
 
-                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginTop: '1.25rem', gap: '0.75rem' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginTop: '20px', gap: '12px' }}>
                     <button type="button" className="btn btn-secondary" onClick={() => setModalStep('landing')}>
-                      Quay Lại
+                      Quay lại
                     </button>
                     <button type="submit" className="btn btn-primary" style={{ flex: 1 }}>
-                      <CheckCircle2 size={16} /> Xác Thực &amp; Vào Học
+                      <CheckCircle2 size={16} /> Xác thực &amp; vào học
                     </button>
                   </div>
                 </form>
@@ -664,9 +688,9 @@ const WelcomeLandingModal = ({ isOpen, onClose, classesData = [], isRevisitMode 
             <div className="lp-modal-backdrop" onClick={() => setModalStep('landing')}>
               <div className="welcome-step-card" onClick={(e) => e.stopPropagation()}>
                 <div className="step-header">
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                    <ShieldCheck size={21} />
-                    <h3>Đăng Nhập Google Giáo Viên</h3>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                    <ShieldCheck size={18} strokeWidth={1.6} />
+                    <h3>Đăng nhập giáo viên</h3>
                   </div>
                   <button type="button" className="btn-icon" onClick={() => setModalStep('landing')}>
                     <X size={18} />
@@ -675,7 +699,7 @@ const WelcomeLandingModal = ({ isOpen, onClose, classesData = [], isRevisitMode 
 
                 <form onSubmit={handleTeacherGoogleLogin} className="step-body">
                   <div className="form-group">
-                    <label>Địa Chỉ Email Google Giáo Viên *</label>
+                    <label>Email Google giáo viên *</label>
                     <input
                       type="email"
                       className="input"
@@ -684,7 +708,7 @@ const WelcomeLandingModal = ({ isOpen, onClose, classesData = [], isRevisitMode 
                         setTeacherEmailInput(e.target.value);
                         setTeacherError('');
                       }}
-                      placeholder="Nhập email Google của giáo viên..."
+                      placeholder="Email giáo viên"
                       required
                       autoFocus
                     />
@@ -692,11 +716,11 @@ const WelcomeLandingModal = ({ isOpen, onClose, classesData = [], isRevisitMode 
 
                   {hasTeacherPassword ? (
                     <div className="form-group">
-                      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '0.4rem' }}>
-                        <label style={{ margin: 0 }}>Mật Khẩu Giáo Viên *</label>
+                      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '6px' }}>
+                        <label style={{ margin: 0 }}>Mật khẩu giáo viên *</label>
                         <button
                           type="button"
-                          style={{ fontSize: '0.75rem', color: 'var(--lp-text-muted)', padding: 0, textDecoration: 'underline', cursor: 'pointer', border: 'none', background: 'none' }}
+                          style={{ fontSize: '12px', color: 'var(--lp-text-muted)', padding: 0, textDecoration: 'underline', cursor: 'pointer', border: 'none', background: 'none' }}
                           onClick={() => {
                             setTeacherError('');
                             setTeacherSuccess('');
@@ -718,13 +742,13 @@ const WelcomeLandingModal = ({ isOpen, onClose, classesData = [], isRevisitMode 
                             setTeacherPasswordInput(e.target.value);
                             setTeacherError('');
                           }}
-                          placeholder="Nhập mật khẩu của thầy..."
+                          placeholder="Mật khẩu"
                           required
                         />
                         <button
                           type="button"
                           className="btn-icon"
-                          style={{ position: 'absolute', right: '0.45rem', top: '50%', transform: 'translateY(-50%)', padding: '0.25rem' }}
+                          style={{ position: 'absolute', right: '8px', top: '50%', transform: 'translateY(-50%)', padding: '4px' }}
                           onClick={() => setShowPassword(!showPassword)}
                         >
                           {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
@@ -732,12 +756,12 @@ const WelcomeLandingModal = ({ isOpen, onClose, classesData = [], isRevisitMode 
                       </div>
                     </div>
                   ) : (
-                    <div className="form-group" style={{ background: 'var(--lp-surface-soft)', padding: '0.85rem', borderRadius: '12px', border: '1px solid var(--lp-border)' }}>
-                      <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', marginBottom: '0.5rem', fontWeight: 600, fontSize: '0.825rem' }}>
+                    <div className="form-group" style={{ background: 'var(--lp-surface-soft)', padding: '12px', borderRadius: '10px', border: '1px solid var(--lp-border)' }}>
+                      <div style={{ display: 'flex', alignItems: 'center', gap: '6px', marginBottom: '8px', fontWeight: 500, fontSize: '13px' }}>
                         <KeyRound size={15} />
-                        <span>Tạo Mật Khẩu Bảo Vệ (Lần đầu - Tùy chọn)</span>
+                        <span>Tạo mật khẩu bảo vệ (lần đầu, tùy chọn)</span>
                       </div>
-                      <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
+                      <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
                         <input
                           type="password"
                           className="input"
@@ -746,7 +770,7 @@ const WelcomeLandingModal = ({ isOpen, onClose, classesData = [], isRevisitMode 
                             setNewPasswordInput(e.target.value);
                             setTeacherError('');
                           }}
-                          placeholder="Đặt mật khẩu mới (nếu muốn)..."
+                          placeholder="Mật khẩu mới (nếu muốn)"
                         />
                         {newPasswordInput && (
                           <input
@@ -757,7 +781,7 @@ const WelcomeLandingModal = ({ isOpen, onClose, classesData = [], isRevisitMode 
                               setConfirmPasswordInput(e.target.value);
                               setTeacherError('');
                             }}
-                            placeholder="Nhập lại mật khẩu để xác nhận..."
+                            placeholder="Nhập lại mật khẩu"
                             required
                           />
                         )}
@@ -772,12 +796,12 @@ const WelcomeLandingModal = ({ isOpen, onClose, classesData = [], isRevisitMode 
                     </div>
                   )}
 
-                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginTop: '1.25rem', gap: '0.75rem' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginTop: '20px', gap: '12px' }}>
                     <button type="button" className="btn btn-secondary" onClick={() => setModalStep('landing')}>
-                      Quay Lại
+                      Quay lại
                     </button>
                     <button type="submit" className="btn btn-primary" style={{ flex: 1 }}>
-                      <LogIn size={16} /> Tiếp Tục Với Google
+                      <LogIn size={16} /> Tiếp tục
                     </button>
                   </div>
                 </form>

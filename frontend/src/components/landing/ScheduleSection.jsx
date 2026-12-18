@@ -86,8 +86,8 @@ const ScheduleSection = ({
 
       <div className="lp-slide-scroll-area" data-slide-scroll="true">
         {filteredList.length === 0 ? (
-          <div className="lp-card" style={{ padding: '2rem', textAlign: 'center', color: 'var(--lp-text-muted)' }}>
-            Chưa có lịch lớp nào ở nhóm này. Vui lòng chọn khối khác hoặc liên hệ trực tiếp với Thầy nhé!
+          <div className="lp-card" style={{ padding: '32px', textAlign: 'center', color: 'var(--lp-text-muted)' }}>
+            Chưa có lịch lớp nào ở nhóm này. Vui lòng chọn khối khác hoặc liên hệ trực tiếp với thầy.
           </div>
         ) : (
           <div className="lp-schedule-grid">
@@ -102,25 +102,25 @@ const ScheduleSection = ({
                   </span>
                 </div>
 
-                <h3 style={{ margin: 0, fontSize: '0.98rem', fontWeight: 700, color: 'var(--lp-text)' }}>
+                <h3 style={{ margin: 0, fontSize: '15px', fontWeight: 600, color: 'var(--lp-text)' }}>
                   {item.className}
                 </h3>
 
                 <div className="lp-tkb-meta">
                   <span className="lp-tkb-meta-item">
-                    <Calendar size={14} style={{ color: '#60a5fa', flexShrink: 0 }} />
+                    <Calendar size={15} strokeWidth={1.5} style={{ color: 'var(--lp-text-muted)', flexShrink: 0 }} />
                     <strong>{item.days}</strong>
                   </span>
                   <span className="lp-tkb-meta-item">
-                    <Clock size={14} style={{ color: 'var(--lp-emerald)', flexShrink: 0 }} />
-                    <strong>{item.time}</strong>
+                    <Clock size={15} strokeWidth={1.5} style={{ color: 'var(--lp-text-muted)', flexShrink: 0 }} />
+                    <strong style={{ fontVariantNumeric: 'tabular-nums' }}>{item.time}</strong>
                   </span>
                   <span className="lp-tkb-meta-item">
-                    <MapPin size={14} style={{ color: 'var(--lp-amber)', flexShrink: 0 }} />
+                    <MapPin size={15} strokeWidth={1.5} style={{ color: 'var(--lp-text-muted)', flexShrink: 0 }} />
                     <span>{item.location}</span>
                   </span>
                   <span className="lp-tkb-meta-item">
-                    <Laptop size={14} style={{ color: 'var(--lp-text-muted)', flexShrink: 0 }} />
+                    <Laptop size={15} strokeWidth={1.5} style={{ color: 'var(--lp-text-muted)', flexShrink: 0 }} />
                     <span>{item.mode}</span>
                   </span>
                 </div>
