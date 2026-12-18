@@ -21,25 +21,18 @@ import {
   SquareSigma,
   Search,
   ExternalLink,
-  UserCheck
+  UserCheck,
+  FileText,
+  Folder,
+  MonitorPlay,
+  Languages,
+  ClipboardList,
+  MessageSquare,
+  Star,
+  Shield,
+  Smartphone,
+  Calendar,
 } from 'lucide-react';
-import {
-  LayoutDashboard as I_LayoutDashboard, LayoutGrid as I_LayoutGrid,
-  UserRound as I_UserRound, UserRoundCheck as I_UserRoundCheck,
-  BookOpen as I_BookOpen, BookOpenCheck as I_BookOpenCheck,
-  FileText as I_FileText, FileCheck2 as I_FileCheck2,
-  Folder as I_Folder, FolderCheck as I_FolderCheck,
-  ClipboardList as I_ClipboardList, ClipboardCheck as I_ClipboardCheck,
-  MessageSquare as I_MessageSquare, MessageSquareCheck as I_MessageSquareCheck,
-  Star as I_Star, StarCheck as I_StarCheck,
-  Shield as I_Shield, ShieldCheck as I_ShieldCheck,
-  Smartphone as I_Smartphone, Tablet as I_Tablet,
-  GraduationCap as I_GraduationCap, UserCheck as I_UserCheck,
-  Menu as I_Menu, X as I_X,
-  SquareSigma as I_SquareSigma, SquareCheck as I_SquareCheck,
-  MonitorPlay as I_MonitorPlay, PlayCircle as I_PlayCircle,
-  Languages as I_Languages, SpellCheck as I_SpellCheck
-} from 'lucide';
 import { useRole, TEACHER_EMAIL } from '../context/RoleContext';
 import WelcomeLandingModal from '../components/WelcomeLandingModal';
 import SettingsModal from '../components/SettingsModal';
@@ -47,7 +40,6 @@ import MobileReviewModal from '../components/MobileReviewModal';
 import NotificationBell from '../components/NotificationBell';
 import AnimatedPopup from '../components/AnimatedPopup';
 import { ThemeToggleIcon } from '../components/ThemeToggleIcon';
-import AnimatedIcon from '../components/AnimatedIcon';
 import { getClasses, getDisplayStudentCode } from '../services/classService';
 import { getGamification } from '../services/examService';
 import { getSetting } from '../services/settingService';
@@ -78,14 +70,12 @@ export const getGuestAllowedPaths = () => {
 };
 
 const NavItemRenderer = ({ item, onClick, isLocked }) => {
-  const [isHovered, setIsHovered] = useState(false);
+  const IconComp = item.icon;
   return (
     <NavLink
       to={item.path}
       className={({ isActive }) => `nav-item ${isActive && !isLocked ? 'active' : ''} ${isLocked ? 'guest-locked' : ''}`}
       onClick={(e) => onClick(e, item.path, isLocked)}
-      onMouseEnter={() => setIsHovered(true)}
-      onMouseLeave={() => setIsHovered(false)}
       title={isLocked ? `${item.label} (Đã bị ẩn mờ/khóa ở chế độ Khách)` : item.label}
     >
       {({ isActive }) => (
@@ -94,16 +84,11 @@ const NavItemRenderer = ({ item, onClick, isLocked }) => {
             <motion.div
               layoutId="sidebar-active-bg"
               className="nav-active-pill"
-              transition={{ type: 'spring', stiffness: 460, damping: 35, mass: 0.75 }}
+              transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
             />
           )}
           <span className="nav-item-icon-wrap">
-            <AnimatedIcon
-              defaultIcon={item.iconDefault}
-              hoverIcon={item.iconHover}
-              size={20}
-              isHoveredExternal={isHovered}
-            />
+            <IconComp size={18} strokeWidth={1.6} />
           </span>
           <span className="nav-item-label">{item.label}</span>
           {isLocked && (
@@ -207,7 +192,7 @@ const MainLayout = () => {
     e.preventDefault();
     setIsMobileMenuOpen(false);
     if (isActualGuest && isLocked) {
-      alert('🔒 Mục này đã được giáo viên tạm khóa đối với chế độ Khách.\nHãy vào mục "Hỏi đáp" để liên hệ Thầy nhé!');
+      alert('Mục này đã được giáo viên tạm khóa đối với chế độ Khách.\nHãy vào mục "Hỏi đáp" để liên hệ Thầy nhé.');
       return;
     }
     if (path === location.pathname) return;
@@ -240,7 +225,7 @@ const MainLayout = () => {
     getSetting('teacher_guest_allowed_paths', null, true).then(remotePaths => {
       if (Array.isArray(remotePaths) && remotePaths.length > 0) {
         setGuestAllowedPaths(remotePaths);
-        localStorage.setItem('app_teacher_guest_allowed_paths', JSON.stringify(remotePaths));
+        try { localStorage.setItem('app_teacher_guest_allowed_paths', JSON.stringify(remotePaths)); } catch {}
       }
     }).catch(err => console.warn('Lỗi đồng bộ quyền khách từ Cloud:', err));
 
@@ -274,7 +259,7 @@ const MainLayout = () => {
     const wasDrawerOpen = isMobileMenuOpen;
     setIsMobileMenuOpen(false);
     if (isActualGuest && isLocked) {
-      alert('🔒 Mục này đã được giáo viên tạm khóa đối với chế độ Khách.\nHãy vào mục "Hỏi đáp" để liên hệ Thầy nhé!');
+      alert('Mục này đã được giáo viên tạm khóa đối với chế độ Khách.\nHãy vào mục "Hỏi đáp" để liên hệ Thầy nhé.');
       return;
     }
     if (path === location.pathname) return;
@@ -330,7 +315,7 @@ const MainLayout = () => {
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
-    localStorage.setItem('theme', theme);
+    try { localStorage.setItem('theme', theme); } catch {}
   }, [theme]);
 
   const toggleTheme = () => {
@@ -522,18 +507,18 @@ const MainLayout = () => {
   }, [isTeacher, resolvedStudentId]);
 
   const navItems = [
-    { path: '/', iconDefault: I_LayoutDashboard, iconHover: I_LayoutGrid, label: 'Dashboard' },
-    { path: '/classes', iconDefault: I_UserRound, iconHover: I_UserRoundCheck, label: 'Lớp học' },
-    { path: '/assignments', iconDefault: I_BookOpen, iconHover: I_BookOpenCheck, label: 'Bài tập' },
-    { path: '/exams', iconDefault: I_FileText, iconHover: I_FileCheck2, label: 'Thi thử' },
-    { path: '/documents', iconDefault: I_Folder, iconHover: I_FolderCheck, label: 'Tài liệu' },
-    { path: '/interactive', iconDefault: I_MonitorPlay, iconHover: I_PlayCircle, label: 'Học liệu tương tác' },
-    { path: '/formulas', iconDefault: I_SquareSigma, iconHover: I_SquareCheck, label: 'Tra công thức' },
-    { path: '/math-eng', iconDefault: I_Languages, iconHover: I_SpellCheck, label: 'Toán - Eng' },
-    { path: '/forms', iconDefault: I_ClipboardList, iconHover: I_ClipboardCheck, label: 'Biểu mẫu' },
-    { path: '/forum', iconDefault: I_MessageSquare, iconHover: I_MessageSquareCheck, label: 'Hỏi đáp' },
-    { path: '/leaderboard', iconDefault: I_Star, iconHover: I_StarCheck, label: 'Xếp hạng' },
-    ...(!isTeacher ? [{ path: '/my-rank', iconDefault: I_Shield, iconHover: I_ShieldCheck, label: 'Huy hiệu' }] : []),
+    { path: '/', icon: LayoutDashboard, label: 'Trang chủ' },
+    { path: '/classes', icon: Users, label: 'Lớp học' },
+    { path: '/assignments', icon: BookOpen, label: 'Bài tập' },
+    { path: '/exams', icon: FileText, label: 'Thi thử' },
+    { path: '/documents', icon: Folder, label: 'Tài liệu' },
+    { path: '/interactive', icon: MonitorPlay, label: 'Học liệu tương tác' },
+    { path: '/formulas', icon: SquareSigma, label: 'Tra công thức' },
+    { path: '/math-eng', icon: Languages, label: 'Toán - Eng' },
+    { path: '/forms', icon: ClipboardList, label: 'Biểu mẫu' },
+    { path: '/forum', icon: MessageSquare, label: 'Hỏi đáp' },
+    { path: '/leaderboard', icon: Star, label: 'Xếp hạng' },
+    ...(!isTeacher ? [{ path: '/my-rank', icon: Shield, label: 'Huy hiệu' }] : []),
   ];
 
   const studentRank = calculateRank(studentXP);
@@ -553,7 +538,7 @@ const MainLayout = () => {
           scale: hasEnteredApp ? 1 : 0.97,
           opacity: hasEnteredApp ? 1 : 0
         }}
-        transition={{ duration: 0.38, ease: [0.22, 1, 0.36, 1] }}
+        transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
         style={{ width: '100%', height: '100%', display: 'flex', willChange: hasEnteredApp ? 'auto' : 'transform, opacity' }}
       >
         {/* Overlay cho Mobile Menu */}
@@ -565,7 +550,7 @@ const MainLayout = () => {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+              transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
               onClick={() => setIsMobileMenuOpen(false)}
             />
           )}
@@ -581,7 +566,7 @@ const MainLayout = () => {
             >
               <div className="logo-icon">LC</div>
               <div className="logo-text-wrapper">
-                <span className="logo-text-top">TOÁN THẦY</span>
+                <span className="logo-text-top">Toán thầy</span>
                 <span className="logo-text-main">Công Chức</span>
               </div>
             </div>
@@ -593,11 +578,11 @@ const MainLayout = () => {
               onClick={() => setIsSidebarCollapsed(!isSidebarCollapsed)}
               title={isSidebarCollapsed ? 'Mở rộng menu' : 'Thu gọn menu'}
             >
-              {isSidebarCollapsed ? <ChevronRight size={18} /> : <ChevronLeft size={18} />}
+              {isSidebarCollapsed ? <ChevronRight size={17} /> : <ChevronLeft size={17} />}
               <span className="collapse-text">Thu gọn</span>
             </button>
 
-            <div className="sidebar-menu-label">MENU</div>
+            <div className="sidebar-menu-label">Danh mục</div>
           </div>
 
           <nav className="sidebar-nav">
@@ -632,8 +617,8 @@ const MainLayout = () => {
                     alt="Profile"
                     className="avatar"
                     style={{
-                      width: '40px',
-                      height: '40px',
+                      width: '36px',
+                      height: '36px',
                       objectFit: 'cover',
                       backgroundColor: 'white',
                       ...(FRAME_OPTIONS.find(f => f.id === userFrame)?.style || {}),
@@ -642,10 +627,10 @@ const MainLayout = () => {
                 </div>
 
                 <div className="sidebar-user-info" style={{ display: 'flex', flexDirection: 'column', whiteSpace: 'nowrap', overflow: 'hidden' }}>
-                  <span style={{ fontSize: '0.9rem', fontWeight: 700, color: 'var(--text-primary)', textOverflow: 'ellipsis', overflow: 'hidden' }}>
+                  <span style={{ fontSize: '14px', fontWeight: 600, color: 'var(--text-primary)', textOverflow: 'ellipsis', overflow: 'hidden' }}>
                     {isTeacher ? 'Thầy Công Chức' : (currentStudent?.name || 'Học sinh')}
                   </span>
-                  <span style={{ fontSize: '0.75rem', color: 'var(--text-secondary)', textOverflow: 'ellipsis', overflow: 'hidden' }}>
+                  <span style={{ fontSize: '12px', color: 'var(--text-secondary)', textOverflow: 'ellipsis', overflow: 'hidden' }}>
                     {isTeacher ? 'Quản trị viên' : studentRank.currentRank.name}
                   </span>
                 </div>
@@ -653,11 +638,11 @@ const MainLayout = () => {
 
               <button
                 className="btn-icon sidebar-logout-btn"
-                style={{ color: '#ef4444', flexShrink: 0, padding: '0.4rem', background: 'rgba(239, 68, 68, 0.1)', borderRadius: 'var(--radius-md)' }}
+                style={{ width: '32px', height: '32px', color: 'var(--danger-color)', flexShrink: 0, padding: 0, background: 'rgba(220, 38, 38, 0.08)', borderRadius: '8px', border: '1px solid rgba(220, 38, 38, 0.16)' }}
                 onClick={logout}
                 title="Đăng xuất"
               >
-                <LogOut size={18} />
+                <LogOut size={16} />
               </button>
 
             </div>
@@ -666,13 +651,13 @@ const MainLayout = () => {
 
         {/* Main Content */}
         <main className="main-content">
-          <header className="top-header glass">
+          <header className="top-header">
             <div className="header-left">
               <button
-                className="mobile-menu-btn group"
+                className="mobile-menu-btn"
                 onClick={() => setIsMobileMenuOpen(true)}
               >
-                <AnimatedIcon defaultIcon={I_Menu} hoverIcon={I_X} size={24} />
+                <Menu size={22} />
               </button>
 
               {/* Mobile Header Logo (Hidden on Desktop) */}
@@ -682,7 +667,7 @@ const MainLayout = () => {
                 title="Bấm để phát lại hiệu ứng chào mừng Toán thầy Công Chức"
                 style={{ cursor: 'pointer' }}
               >
-                <div className="logo-icon" style={{ width: '30px', height: '30px', fontSize: '0.82rem', borderRadius: '8px', flexShrink: 0 }}>LC</div>
+                <div className="logo-icon" style={{ width: '30px', height: '30px', fontSize: '12px', borderRadius: '8px', flexShrink: 0 }}>LC</div>
                 <div className="mobile-header-brand">
                   <span className="mobile-header-eyebrow">Toán thầy Công Chức</span>
                   <span className="mobile-header-page-title">
@@ -691,16 +676,11 @@ const MainLayout = () => {
                 </div>
               </div>
 
-              <div className="header-status-group flex items-center" style={{ animation: 'fadeIn 0.3s ease' }}>
+              <div className="header-status-group flex items-center">
                 {isTeacher ? (
-                  <div style={{ fontSize: '0.88rem', fontWeight: 700, letterSpacing: '0.01em', display: 'flex', alignItems: 'center', gap: '6px' }}>
-                    <span style={{ fontSize: '1.05rem' }}>⛅</span>
-                    <span style={{
-                      background: 'linear-gradient(90deg, #4f46e5, #06b6d4)',
-                      WebkitBackgroundClip: 'text',
-                      WebkitTextFillColor: 'transparent',
-                      textShadow: '0px 2px 4px rgba(79, 70, 229, 0.1)'
-                    }}>
+                  <div style={{ fontSize: '14px', fontWeight: 500, color: 'var(--text-primary)', display: 'flex', alignItems: 'center', gap: '8px', fontVariantNumeric: 'tabular-nums' }}>
+                    <Calendar size={15} strokeWidth={1.6} style={{ color: 'var(--text-secondary)', flexShrink: 0 }} />
+                    <span>
                       {(() => {
                         const now = new Date();
                         const gmt7Time = new Date(now.toLocaleString('en-US', { timeZone: 'Asia/Ho_Chi_Minh' }));
@@ -716,11 +696,11 @@ const MainLayout = () => {
                 ) : (
                   <div className="flex items-center">
                     <div
-                      className="flex items-center cursor-pointer group"
+                      className="flex items-center cursor-pointer"
                       onClick={() => {
                         const allowed = Array.isArray(guestAllowedPaths) ? guestAllowedPaths : DEFAULT_GUEST_ALLOWED_PATHS;
                         if (isActualGuest && !allowed.includes('/my-rank')) {
-                          alert('🔒 Mục này đã được giáo viên tạm khóa đối với chế độ Khách.\nHãy vào mục "Hỏi đáp" để liên hệ Thầy nhé!');
+                          alert('Mục này đã được giáo viên tạm khóa đối với chế độ Khách.\nHãy vào mục "Hỏi đáp" để liên hệ Thầy nhé.');
                           return;
                         }
                         navigate('/my-rank');
@@ -731,37 +711,31 @@ const MainLayout = () => {
                         background: 'transparent',
                         border: 'none',
                         padding: '2px 4px',
-                        transition: 'all 0.2s ease'
                       }}
-                      onMouseEnter={e => Object.assign(e.currentTarget.style, { transform: 'scale(1.03)' })}
-                      onMouseLeave={e => Object.assign(e.currentTarget.style, { transform: 'scale(1)' })}
                     >
                       <img
                         src={studentRank.currentRank.image}
                         alt="Rank"
                         style={{
-                          width: 26,
-                          height: 26,
+                          width: 24,
+                          height: 24,
                           borderRadius: '50%',
                           objectFit: 'cover',
-                          boxShadow: `0 2px 8px ${currentRankAccent.glow}`,
                           border: `1.5px solid ${rankColor}`,
                           flexShrink: 0
                         }}
                       />
-                      <div className="flex items-baseline" style={{ gap: '6px' }}>
+                      <div className="flex items-baseline" style={{ gap: '8px', fontVariantNumeric: 'tabular-nums' }}>
                         <span style={{
-                          fontSize: '0.88rem',
-                          fontWeight: 800,
+                          fontSize: '14px',
+                          fontWeight: 600,
                           color: rankColor,
-                          letterSpacing: '-0.2px',
-                          textShadow: theme === 'dark' ? `0 0 10px ${currentRankAccent.glow}` : 'none'
                         }}>
                           {studentRank.currentRank.name}
                         </span>
-                        <span style={{ fontSize: '0.78rem', fontWeight: 600 }}>
-                          <strong style={{ color: 'var(--text-primary)', fontWeight: 700 }}>{studentXP}</strong>
-                          <span style={{ color: 'var(--text-secondary)', opacity: 0.85 }}>
+                        <span style={{ fontSize: '13px', fontWeight: 500 }}>
+                          <strong style={{ color: 'var(--text-primary)', fontWeight: 600 }}>{studentXP}</strong>
+                          <span style={{ color: 'var(--text-secondary)' }}>
                             {studentRank.nextRank ? `/${studentRank.nextRank.minXP} XP` : ' XP'}
                           </span>
                         </span>
@@ -771,17 +745,17 @@ const MainLayout = () => {
                       <span
                         style={{
                           marginLeft: '10px',
-                          padding: '3px 10px',
-                          borderRadius: '9999px',
-                          fontSize: '0.75rem',
-                          fontWeight: 700,
-                          backgroundColor: 'rgba(16, 185, 129, 0.14)',
-                          color: '#059669',
-                          border: '1px solid rgba(16, 185, 129, 0.35)',
+                          padding: '2px 8px',
+                          borderRadius: '6px',
+                          fontSize: '12px',
+                          fontWeight: 500,
+                          backgroundColor: 'rgba(22, 163, 74, 0.12)',
+                          color: 'var(--secondary-color)',
+                          border: '1px solid rgba(22, 163, 74, 0.28)',
                           whiteSpace: 'nowrap'
                         }}
                       >
-                        👁️ Đang kiểm tra tài khoản HS: {currentStudent?.name || currentStudentId}
+                        Đang xem HS: {currentStudent?.name || currentStudentId}
                       </span>
                     )}
                   </div>
@@ -792,37 +766,34 @@ const MainLayout = () => {
             <HeaderMascotTrack />
 
             <div className="header-right">
-              <div className="header-tools" style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginRight: '0.5rem' }}>
+              <div className="header-tools" style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                 {/* Nút Chuyển Chế độ Học sinh (Mở danh sách lớp & chọn học sinh để đăng nhập xem thử trên tab mới) */}
                 {isTeacherAccount && (
                   <button
-                    className="btn btn-outline flex items-center justify-center group"
+                    className="btn btn-outline flex items-center justify-center"
                     style={{
-                      width: '38px', height: '38px', padding: 0,
-                      borderRadius: 'var(--radius-full)',
-                      backgroundColor: isStudent ? 'rgba(16, 185, 129, 0.12)' : 'rgba(99, 102, 241, 0.08)',
-                      borderColor: isStudent ? 'rgba(16, 185, 129, 0.5)' : 'rgba(99, 102, 241, 0.3)',
-                      color: isStudent ? '#10b981' : 'var(--primary-color)',
+                      width: '36px', height: '36px', padding: 0,
+                      borderRadius: '8px',
+                      backgroundColor: isStudent ? 'rgba(22, 163, 74, 0.12)' : 'var(--bg-color)',
+                      border: `1px solid ${isStudent ? 'rgba(22, 163, 74, 0.45)' : 'var(--border-color)'}`,
+                      color: isStudent ? 'var(--secondary-color)' : 'var(--text-secondary)',
                       position: 'relative',
-                      boxShadow: isStudent ? '0 0 10px rgba(16, 185, 129, 0.25)' : 'none',
-                      transition: 'all 0.2s ease'
                     }}
                     onClick={() => (isStudent ? setRole('teacher') : handleOpenStudentViewPicker())}
                     title={isStudent ? "Đang ở Chế độ Học sinh (Bấm để quay lại Chế độ Giáo viên)" : "Chế độ học sinh (Chọn lớp & học sinh để mở tab đăng nhập kiểm tra)"}
                   >
-                    <AnimatedIcon defaultIcon={I_GraduationCap} hoverIcon={I_UserCheck} size={20} />
+                    <GraduationCap size={18} strokeWidth={1.6} />
                     {isStudent && (
                       <span
                         style={{
                           position: 'absolute',
-                          top: '1px',
-                          right: '1px',
-                          width: '8px',
-                          height: '8px',
+                          top: '2px',
+                          right: '2px',
+                          width: '7px',
+                          height: '7px',
                           borderRadius: '50%',
-                          backgroundColor: '#10b981',
+                          backgroundColor: 'var(--secondary-color)',
                           border: '1.5px solid var(--surface-color)',
-                          boxShadow: '0 0 4px #10b981'
                         }}
                       />
                     )}
@@ -832,72 +803,69 @@ const MainLayout = () => {
                 {/* Nút Mobile Review (Dành riêng cho Giáo viên ở giao diện Giáo viên và không ở trong iframe) */}
                 {isTeacher && !isIframe && (
                   <button
-                    className="btn btn-outline flex items-center justify-center group hide-on-mobile"
+                    className="btn btn-outline flex items-center justify-center hide-on-mobile"
                     style={{
-                      width: '38px', height: '38px', padding: 0,
-                      borderRadius: 'var(--radius-full)',
-                      backgroundColor: 'rgba(99, 102, 241, 0.08)',
-                      borderColor: 'rgba(99, 102, 241, 0.3)',
-                      color: 'var(--primary-color)'
+                      width: '36px', height: '36px', padding: 0,
+                      borderRadius: '8px',
+                      backgroundColor: 'var(--bg-color)',
+                      border: '1px solid var(--border-color)',
+                      color: 'var(--text-secondary)'
                     }}
                     onClick={() => setIsMobileReviewOpen(true)}
                     title="Xem trước giao diện điện thoại (Mobile Review)"
                   >
-                    <AnimatedIcon defaultIcon={I_Smartphone} hoverIcon={I_Tablet} size={20} />
+                    <Smartphone size={17} strokeWidth={1.6} />
                   </button>
                 )}
 
-                {/* Nút Cài đặt Hệ thống / Giao diện (Hiển thị cho cả Giáo viên và Học sinh) */}
+                {/* Nút Cài đặt Hệ thống / Giao diện */}
                 <button
-                  className="btn btn-outline flex items-center justify-center group"
+                  className="btn btn-outline flex items-center justify-center"
                   style={{
-                    width: '38px', height: '38px', padding: 0,
-                    borderRadius: 'var(--radius-full)',
-                    backgroundColor: 'rgba(99, 102, 241, 0.08)',
-                    borderColor: 'rgba(99, 102, 241, 0.3)',
-                    color: 'var(--primary-color)'
+                    width: '36px', height: '36px', padding: 0,
+                    borderRadius: '8px',
+                    backgroundColor: 'var(--bg-color)',
+                    border: '1px solid var(--border-color)',
+                    color: 'var(--text-secondary)'
                   }}
                   onClick={() => setShowSettingsModal(true)}
                   title={isTeacher ? "Cài đặt hệ thống" : "Cài đặt cỡ chữ giao diện"}
                 >
-                  <Settings size={20} className="transition-transform duration-500 group-hover:rotate-90" />
+                  <Settings size={17} strokeWidth={1.6} />
                 </button>
-
-
 
                 {/* Nút Đổi Theme (Giao diện Sáng/Tối) */}
                 <button
                   className="btn btn-outline flex items-center justify-center"
                   style={{
-                    width: '38px', height: '38px', padding: 0,
-                    borderRadius: 'var(--radius-full)',
+                    width: '36px', height: '36px', padding: 0,
+                    borderRadius: '8px',
                     backgroundColor: 'var(--bg-color)',
-                    borderColor: 'var(--border-color)',
+                    border: '1px solid var(--border-color)',
                     color: 'var(--text-secondary)'
                   }}
                   onClick={toggleTheme}
                   title={theme === 'light' ? 'Chuyển sang giao diện Tối' : 'Chuyển sang giao diện Sáng'}
                 >
-                  <ThemeToggleIcon size={20} isDark={theme === 'light'} />
+                  <ThemeToggleIcon size={17} isDark={theme === 'light'} />
                 </button>
               </div>
 
               <NotificationBell />
 
               <button
-                className="btn btn-outline flex items-center justify-center group hide-on-mobile"
+                className="btn btn-outline flex items-center justify-center hide-on-mobile"
                 style={{
-                  width: '38px', height: '38px', padding: 0,
-                  borderRadius: 'var(--radius-full)',
-                  backgroundColor: 'rgba(239, 68, 68, 0.08)',
-                  borderColor: 'rgba(239, 68, 68, 0.2)',
-                  color: '#ef4444',
-                  marginLeft: '0.25rem'
+                  width: '36px', height: '36px', padding: 0,
+                  borderRadius: '8px',
+                  backgroundColor: 'rgba(220, 38, 38, 0.08)',
+                  border: '1px solid rgba(220, 38, 38, 0.2)',
+                  color: 'var(--danger-color)',
                 }}
                 onClick={logout}
                 title="Đăng xuất"
               >
-                <LogOut size={18} />
+                <LogOut size={17} strokeWidth={1.6} />
               </button>
             </div>
           </header>
@@ -988,8 +956,8 @@ const MainLayout = () => {
       >
         <div className="modal-header">
           <div className="flex items-center gap-2">
-            <div className="logo-icon" style={{ width: '32px', height: '32px', fontSize: '0.85rem' }}>LC</div>
-            <h3 style={{ margin: 0 }}>Đăng Nhập Tài Khoản Email</h3>
+            <div className="logo-icon" style={{ width: '32px', height: '32px', fontSize: '13px' }}>LC</div>
+            <h3 style={{ margin: 0, fontSize: '16px', fontWeight: 600 }}>Đăng nhập tài khoản Email</h3>
           </div>
           <button className="btn-icon" onClick={() => setShowLoginModal(false)}>
             <X size={18} />
@@ -998,34 +966,34 @@ const MainLayout = () => {
 
         <form onSubmit={handleDoLogin}>
           <div className="modal-body">
-            <div style={{ background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: 'var(--radius-md)', padding: '0.75rem 1rem', marginBottom: '1.25rem' }}>
-              <div style={{ fontSize: '0.8rem', color: '#475569', lineHeight: 1.5 }}>
-                🔑 <strong>Quy định phân quyền:</strong><br />
-                • Chỉ email <strong>{TEACHER_EMAIL}</strong> mới được cấp quyền truy cập vào <strong>Chế độ Giáo viên</strong>.<br />
-                • Mọi email khác đăng nhập sẽ ở <strong>Chế độ Học sinh</strong>.
+            <div style={{ background: 'var(--bg-color)', border: '1px solid var(--border-color)', borderRadius: '8px', padding: '12px 16px', marginBottom: '16px' }}>
+              <div style={{ fontSize: '13px', color: 'var(--text-secondary)', lineHeight: 1.55 }}>
+                <strong style={{ color: 'var(--text-primary)' }}>Quy định phân quyền:</strong><br />
+                • Chỉ email <strong style={{ color: 'var(--text-primary)' }}>{TEACHER_EMAIL}</strong> mới được cấp quyền vào Chế độ Giáo viên.<br />
+                • Mọi email khác đăng nhập sẽ ở Chế độ Học sinh.
               </div>
             </div>
 
             <div className="form-group">
-              <label>Địa Chỉ Email Của Bạn *</label>
+              <label>Địa chỉ Email của bạn *</label>
               <div style={{ position: 'relative' }}>
                 <input
                   type="email"
                   className="input"
-                  style={{ paddingLeft: '2.5rem' }}
+                  style={{ paddingLeft: '38px' }}
                   value={emailInput}
                   onChange={(e) => {
                     setEmailInput(e.target.value);
                     setLoginError('');
                   }}
-                  placeholder="Nhập địa chỉ email của bạn..."
+                  placeholder="Email của bạn"
                   required
                   autoFocus
                 />
-                <Mail size={17} style={{ position: 'absolute', left: '0.85rem', top: '50%', transform: 'translateY(-50%)', color: '#94a3b8' }} />
+                <Mail size={16} style={{ position: 'absolute', left: '12px', top: '50%', transform: 'translateY(-50%)', color: 'var(--text-secondary)' }} />
               </div>
               {loginError && (
-                <span style={{ fontSize: '0.75rem', color: '#dc2626', marginTop: '0.35rem', display: 'block' }}>
+                <span style={{ fontSize: '12px', color: 'var(--danger-color)', marginTop: '6px', display: 'block' }}>
                   {loginError}
                 </span>
               )}
@@ -1034,16 +1002,16 @@ const MainLayout = () => {
 
           <div className="modal-footer">
             <button type="button" className="btn btn-secondary" onClick={() => setShowLoginModal(false)}>
-              Hủy Bỏ
+              Hủy bỏ
             </button>
             <button type="submit" className="btn btn-primary">
-              <LogIn size={16} /> Xác Nhận Đăng Nhập
+              <LogIn size={16} /> Xác nhận đăng nhập
             </button>
           </div>
         </form>
       </AnimatedPopup>
 
-      {/* Slide Chào mừng Đầu tiên (Landing Modal khi người dùng vào web) */}
+      {/* Slide Chào mừng Đầu tiên & Trang chủ Morph Deck */}
       <WelcomeLandingModal
         isOpen={!hasEnteredApp && !(typeof window !== 'undefined' && window.location.href.includes('room='))}
         onClose={() => setHasEnteredApp(true)}
@@ -1054,40 +1022,41 @@ const MainLayout = () => {
       <AnimatePresence>
         {levelUpData && (
           <motion.div
-            initial={{ opacity: 0, y: 50, scale: 0.8 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, scale: 0.8 }}
+            initial={{ opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: 16 }}
+            transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
             style={{
               position: 'fixed',
-              bottom: '40px',
+              bottom: '32px',
               left: '50%',
               transform: 'translateX(-50%)',
               zIndex: 9999,
-              background: 'white',
-              padding: '20px 40px',
-              borderRadius: '24px',
-              boxShadow: '0 20px 40px rgba(0,0,0,0.2)',
+              background: 'var(--surface-color)',
+              padding: '16px 24px',
+              borderRadius: '12px',
+              boxShadow: 'var(--shadow-lg)',
               display: 'flex',
               alignItems: 'center',
-              gap: '20px',
-              border: `4px solid ${levelUpData.color}`
+              gap: '16px',
+              border: '1px solid var(--border-strong)'
             }}
           >
-            <div style={{ fontSize: '48px', lineHeight: 1, position: 'relative' }}>
+            <div style={{ fontSize: '36px', lineHeight: 1, position: 'relative' }}>
               {levelUpData.baseEmoji}
               {levelUpData.accessoryEmoji && <span style={{ fontSize: '0.5em', position: 'absolute', bottom: 0, right: 0 }}>{levelUpData.accessoryEmoji}</span>}
             </div>
             <div>
-              <h2 style={{ margin: 0, color: 'var(--primary-color)', fontSize: '1.2rem' }}>Chúc Mừng Thăng Hạng! 🎉</h2>
-              <p style={{ margin: 0, color: 'var(--text-secondary)' }}>Bạn đã đạt cấp <strong>{levelUpData.name}</strong></p>
+              <h2 style={{ margin: '0 0 2px 0', color: 'var(--text-primary)', fontSize: '15px', fontWeight: 600 }}>Chúc mừng thăng hạng</h2>
+              <p style={{ margin: 0, color: 'var(--text-secondary)', fontSize: '13px' }}>Bạn đã đạt cấp <strong style={{ color: 'var(--primary-color)' }}>{levelUpData.name}</strong></p>
             </div>
             <button
               onClick={() => setLevelUpData(null)}
               style={{
-                background: 'none', border: 'none', cursor: 'pointer', color: 'var(--text-secondary)', padding: '8px'
+                background: 'none', border: 'none', cursor: 'pointer', color: 'var(--text-secondary)', padding: '6px'
               }}
             >
-              <X size={20} />
+              <X size={18} />
             </button>
           </motion.div>
         )}
@@ -1121,25 +1090,26 @@ const MainLayout = () => {
         }}
       >
         <div className="modal-header">
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
             <div
               style={{
                 width: '36px',
                 height: '36px',
-                borderRadius: '50%',
-                backgroundColor: 'rgba(99, 102, 241, 0.12)',
+                borderRadius: '8px',
+                backgroundColor: 'var(--bg-color)',
+                border: '1px solid var(--border-color)',
                 color: 'var(--primary-color)',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center'
               }}
             >
-              <UserCheck size={19} />
+              <UserCheck size={18} />
             </div>
             <div>
-              <h3 style={{ margin: 0, fontSize: '1.08rem' }}>Kiểm Tra Giao Diện Học Sinh</h3>
-              <span style={{ fontSize: '0.78rem', color: 'var(--text-secondary)' }}>
-                Chọn lớp và học sinh để mở tab mới đăng nhập trực tiếp vào tài khoản đó
+              <h3 style={{ margin: 0, fontSize: '16px', fontWeight: 600 }}>Kiểm tra giao diện học sinh</h3>
+              <span style={{ fontSize: '13px', color: 'var(--text-secondary)' }}>
+                Chọn lớp và học sinh để mở tab mới đăng nhập vào tài khoản đó
               </span>
             </div>
           </div>
@@ -1168,11 +1138,11 @@ const MainLayout = () => {
           return (
             <div className="modal-body" style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem', padding: '1rem 1.25rem', maxHeight: 'none', flex: 1, minHeight: 0, overflow: 'hidden' }}>
               {/* Thanh chọn lớp */}
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '0.4rem', flexShrink: 0 }}>
-                <span style={{ fontSize: '0.78rem', fontWeight: 700, color: 'var(--text-secondary)', textTransform: 'uppercase' }}>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', flexShrink: 0 }}>
+                <span style={{ fontSize: '12px', fontWeight: 500, color: 'var(--text-secondary)', fontVariantNumeric: 'tabular-nums' }}>
                   Danh sách lớp ({safeClassesData.length})
                 </span>
-                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.45rem' }}>
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
                   {safeClassesData.map(cls => {
                     const isSelected = selectedClass?.id === cls.id;
                     return (
@@ -1181,15 +1151,16 @@ const MainLayout = () => {
                         type="button"
                         onClick={() => setPickerClassId(cls.id)}
                         style={{
-                          padding: '0.4rem 0.85rem',
-                          borderRadius: '9999px',
-                          fontSize: '0.84rem',
-                          fontWeight: 600,
+                          padding: '6px 12px',
+                          borderRadius: '8px',
+                          fontSize: '13px',
+                          fontWeight: 500,
+                          fontVariantNumeric: 'tabular-nums',
                           cursor: 'pointer',
-                          border: `1.5px solid ${isSelected ? 'var(--primary-color)' : 'var(--border-color)'}`,
+                          border: `1px solid ${isSelected ? 'var(--primary-color)' : 'var(--border-color)'}`,
                           backgroundColor: isSelected ? 'var(--primary-color)' : 'var(--bg-color)',
                           color: isSelected ? '#ffffff' : 'var(--text-primary)',
-                          transition: 'all 0.15s ease'
+                          transition: 'background-color 150ms cubic-bezier(0.22, 1, 0.36, 1), border-color 150ms cubic-bezier(0.22, 1, 0.36, 1)'
                         }}
                       >
                         {cls.name} ({cls.students?.length || 0})
@@ -1201,12 +1172,12 @@ const MainLayout = () => {
 
               {/* Thanh tìm học sinh */}
               <div style={{ position: 'relative', flexShrink: 0 }}>
-                <Search size={16} style={{ position: 'absolute', left: '0.85rem', top: '50%', transform: 'translateY(-50%)', color: 'var(--text-secondary)' }} />
+                <Search size={16} style={{ position: 'absolute', left: '12px', top: '50%', transform: 'translateY(-50%)', color: 'var(--text-secondary)' }} />
                 <input
                   type="text"
                   className="input"
-                  style={{ paddingLeft: '2.4rem' }}
-                  placeholder={`Tìm học sinh trong lớp ${selectedClass?.name || ''} (theo tên, mã HS, SĐT)...`}
+                  style={{ paddingLeft: '36px' }}
+                  placeholder={`Tìm trong ${selectedClass?.name || 'lớp'} (tên, mã HS, SĐT)`}
                   value={pickerSearch}
                   onChange={(e) => setPickerSearch(e.target.value)}
                   autoFocus
@@ -1214,9 +1185,9 @@ const MainLayout = () => {
               </div>
 
               {/* Danh sách học sinh */}
-              <div style={{ flex: 1, minHeight: 0, overflowY: 'auto', display: 'flex', flexDirection: 'column', gap: '0.45rem', paddingRight: '4px' }}>
+              <div style={{ flex: 1, minHeight: 0, overflowY: 'auto', display: 'flex', flexDirection: 'column', gap: '8px', paddingRight: '4px' }}>
                 {filteredStudents.length === 0 ? (
-                  <div style={{ textAlign: 'center', padding: '2.5rem 1rem', color: 'var(--text-secondary)', fontSize: '0.9rem' }}>
+                  <div style={{ textAlign: 'center', padding: '40px 16px', color: 'var(--text-secondary)', fontSize: '14px' }}>
                     {safeClassesData.length === 0
                       ? 'Chưa có lớp học nào trong hệ thống.'
                       : 'Không tìm thấy học sinh phù hợp.'}
@@ -1236,26 +1207,24 @@ const MainLayout = () => {
                           display: 'flex',
                           alignItems: 'center',
                           justifyContent: 'space-between',
-                          gap: '0.75rem',
-                          padding: '0.65rem 0.9rem',
-                          borderRadius: 'var(--radius-md)',
+                          gap: '12px',
+                          padding: '10px 14px',
+                          borderRadius: '8px',
                           border: '1px solid var(--border-color)',
                           backgroundColor: 'var(--bg-color)',
                           color: 'var(--text-primary)',
                           cursor: 'pointer',
                           textAlign: 'left',
-                          transition: 'all 0.15s ease'
+                          transition: 'border-color 150ms cubic-bezier(0.22, 1, 0.36, 1)'
                         }}
                         onMouseEnter={(e) => {
                           e.currentTarget.style.borderColor = 'var(--primary-color)';
-                          e.currentTarget.style.backgroundColor = 'rgba(99, 102, 241, 0.06)';
                         }}
                         onMouseLeave={(e) => {
                           e.currentTarget.style.borderColor = 'var(--border-color)';
-                          e.currentTarget.style.backgroundColor = 'var(--bg-color)';
                         }}
                       >
-                        <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', minWidth: 0 }}>
+                        <div style={{ display: 'flex', alignItems: 'center', gap: '12px', minWidth: 0 }}>
                           <img
                             src={stuAvatar}
                             alt={stu.name}
@@ -1270,10 +1239,10 @@ const MainLayout = () => {
                             }}
                           />
                           <div style={{ display: 'flex', flexDirection: 'column', minWidth: 0 }}>
-                            <span style={{ fontWeight: 700, fontSize: '0.92rem', color: 'var(--text-primary)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                            <span style={{ fontWeight: 600, fontSize: '14px', color: 'var(--text-primary)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                               {stu.name}
                             </span>
-                            <span style={{ fontSize: '0.78rem', color: 'var(--text-secondary)' }}>
+                            <span style={{ fontSize: '12px', color: 'var(--text-secondary)', fontVariantNumeric: 'tabular-nums' }}>
                               Mã HS: <strong>{displayCode}</strong>{stu.phone && stu.phone !== displayCode ? ` • SĐT: ${stu.phone}` : ''}
                             </span>
                           </div>
@@ -1283,13 +1252,13 @@ const MainLayout = () => {
                           style={{
                             display: 'inline-flex',
                             alignItems: 'center',
-                            gap: '0.35rem',
-                            fontSize: '0.78rem',
-                            fontWeight: 600,
+                            gap: '4px',
+                            fontSize: '12px',
+                            fontWeight: 500,
                             color: 'var(--primary-color)',
-                            backgroundColor: 'rgba(99, 102, 241, 0.1)',
-                            padding: '0.3rem 0.7rem',
-                            borderRadius: '9999px',
+                            backgroundColor: 'var(--sub-heading-bg)',
+                            padding: '4px 10px',
+                            borderRadius: '6px',
                             flexShrink: 0
                           }}
                         >
