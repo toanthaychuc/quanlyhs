@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Target, X, Check, ArrowRight, Play, BookOpen, AlertCircle } from 'lucide-react';
+import { Target, X, Check, ArrowRight, Play, BookOpen, AlertCircle, Tag } from 'lucide-react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { generateDailyReviewQuestions, submitDailyReviewAnswer } from '../services/dailyReviewService';
 import { getGamification, updateGamification } from '../services/examService';
@@ -170,7 +170,7 @@ const DailyReview = ({ studentId, studentGrade }) => {
                 <div className={`dr-xp-badge ${showXpAnimation ? (isCorrect ? 'animate-gain' : 'animate-loss') : ''}`}>
                   <span className="xp-text">{showXpAnimation && isCorrect ? '+100 XP' : '100 XP'}</span>
                 </div>
-                <button className="close-btn" onClick={handleClose}><X size={20}/></button>
+                <button className="close-btn" onClick={handleClose} aria-label="Đóng"><X size={20}/></button>
               </div>
             </div>
             
@@ -195,8 +195,9 @@ const DailyReview = ({ studentId, studentGrade }) => {
 
               {decodedTag && decodedTag.subjectCode !== 'OTHER' && (
                 <div className="dr-question-tags-info">
-                  <span className="dr-tag-pill">
-                    🏷️ {decodedTag.subjectName} • {decodedTag.chapter} • {decodedTag.lesson} {decodedTag.format ? `• ${decodedTag.format}` : ''}
+                  <span className="dr-tag-pill" style={{ display: 'inline-flex', alignItems: 'center', gap: '5px' }}>
+                    <Tag size={13} strokeWidth={1.6} />
+                    <span>{decodedTag.subjectName} • {decodedTag.chapter} • {decodedTag.lesson} {decodedTag.format ? `• ${decodedTag.format}` : ''}</span>
                   </span>
                   {decodedTag.level && <span className="dr-level-pill">{decodedTag.level}</span>}
                 </div>

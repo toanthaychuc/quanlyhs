@@ -11,7 +11,12 @@ import {
   Minus,
   Plus,
   ShieldCheck,
-  Lock
+  Lock,
+  Cloud,
+  Image as ImageIcon,
+  Zap,
+  Trash2,
+  Eye
 } from 'lucide-react';
 import { useRole } from '../context/RoleContext';
 import AnimatedPopup from './AnimatedPopup';
@@ -348,24 +353,24 @@ const SettingsModal = ({ isOpen, onClose }) => {
                 width: '36px', 
                 height: '36px', 
                 borderRadius: '10px', 
-                background: 'linear-gradient(135deg, var(--primary-color), #06b6d4)', 
+                background: 'var(--sub-heading-bg)', 
+                border: '1px solid var(--border-strong)',
                 display: 'flex', 
                 alignItems: 'center', 
                 justifyContent: 'center', 
-                color: '#ffffff', 
-                boxShadow: '0 4px 10px rgba(79, 70, 229, 0.25)',
+                color: 'var(--primary-color)', 
                 flexShrink: 0
               }}
             >
-              <Settings size={19} />
+              <Settings size={19} strokeWidth={1.6} />
             </div>
             <div>
-              <h3 style={{ margin: 0, fontSize: '1.15rem', color: 'var(--text-primary)' }}>
+              <h3 style={{ margin: 0, fontSize: '1.15rem', fontWeight: 600, color: 'var(--text-primary)' }}>
                 {isTeacher ? 'Cấu Hình Hệ Thống & Đồng Bộ' : 'Cài Đặt Cỡ Chữ & Giao Diện'}
               </h3>
             </div>
           </div>
-          <button className="btn-icon" onClick={handleClose} title="Đóng">
+          <button className="btn-icon" onClick={handleClose} title="Đóng" aria-label="Đóng">
             <X size={18} />
           </button>
         </div>
@@ -375,9 +380,9 @@ const SettingsModal = ({ isOpen, onClose }) => {
           <LayoutGroup id="settings-modal-tabs">
             <div style={{ display: 'flex', gap: '0.5rem', padding: '0.85rem 1.5rem 0', background: 'var(--bg-color)', borderBottom: '1px solid var(--border-color)', overflowX: 'auto', flexShrink: 0 }}>
               {[
-                { id: 'general', label: 'Cài đặt', icon: <Settings size={16} /> },
-                { id: 'cloud', label: '☁️ Đồng bộ', icon: null },
-                { id: 'latex', label: 'Preamer', icon: <FileCode size={16} /> },
+                { id: 'general', label: 'Cài đặt', icon: <Settings size={16} strokeWidth={1.6} /> },
+                { id: 'cloud', label: 'Đồng bộ', icon: <Cloud size={16} strokeWidth={1.6} /> },
+                { id: 'latex', label: 'Preamer', icon: <FileCode size={16} strokeWidth={1.6} /> },
               ].map((tab) => {
                 const isTabActive = activeTab === tab.id;
                 return (
@@ -444,12 +449,13 @@ const SettingsModal = ({ isOpen, onClose }) => {
                   <label style={{ fontWeight: 600, fontSize: '0.9rem', color: 'var(--text-primary)', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
                     <span>Tỉ lệ cỡ chữ:</span>
                     <span style={{
-                      background: 'rgba(79, 70, 229, 0.1)',
-                      color: 'var(--primary-color)',
+                      backgroundColor: 'var(--sub-heading-bg)',
+                      color: 'var(--sub-heading-color)',
                       padding: '2px 10px',
                       borderRadius: '12px',
-                      fontWeight: 700,
-                      fontSize: '0.95rem'
+                      fontWeight: 600,
+                      fontVariantNumeric: 'tabular-nums',
+                      fontSize: '0.92rem'
                     }}>
                       {fontScale}% {fontScale === 100 ? '(Tiêu chuẩn)' : ''}
                     </span>
@@ -565,11 +571,11 @@ const SettingsModal = ({ isOpen, onClose }) => {
                           gap: '0.35rem',
                           padding: '0.65rem 0.45rem 0.55rem',
                           borderRadius: '12px',
-                          background: isSelected ? 'rgba(59, 130, 246, 0.08)' : 'var(--bg-color)',
+                          backgroundColor: isSelected ? 'var(--accent-soft)' : 'var(--bg-color)',
                           border: isSelected ? '2px solid var(--primary-color)' : '1px solid var(--border-color)',
-                          boxShadow: isSelected ? '0 0 0 3px rgba(59, 130, 246, 0.12)' : 'none',
+                          boxShadow: 'none',
                           cursor: 'pointer',
-                          transition: 'border-color 0.16s ease, background 0.16s ease, transform 0.14s ease',
+                          transition: 'border-color 150ms var(--ease-out), background-color 150ms var(--ease-out)',
                         }}
                       >
                         <MascotPreviewIcon breed={item.id} size={70} />
@@ -598,8 +604,9 @@ const SettingsModal = ({ isOpen, onClose }) => {
                 flexDirection: 'column',
                 gap: '0.5rem'
               }}>
-                <div style={{ fontSize: '0.78rem', fontWeight: 600, color: 'var(--text-secondary)', textTransform: 'uppercase', letterSpacing: '0.5px' }}>
-                  👁️ Xem trước:
+                <div style={{ fontSize: '0.78rem', fontWeight: 600, color: 'var(--text-secondary)', display: 'inline-flex', alignItems: 'center', gap: '0.4rem' }}>
+                  <Eye size={14} strokeWidth={1.6} />
+                  <span>Xem trước:</span>
                 </div>
                 <div style={{
                   background: 'var(--surface-color)',
@@ -669,12 +676,12 @@ const SettingsModal = ({ isOpen, onClose }) => {
                             padding: '0.55rem 0.75rem',
                             borderRadius: '8px',
                             border: isChecked ? '1.5px solid var(--primary-color)' : '1px solid var(--border-color)',
-                            background: isChecked ? 'rgba(79, 70, 229, 0.08)' : 'var(--bg-color)',
+                            backgroundColor: isChecked ? 'var(--accent-soft)' : 'var(--bg-color)',
                             cursor: 'pointer',
                             fontSize: '0.82rem',
                             fontWeight: isChecked ? 600 : 500,
                             color: isChecked ? 'var(--primary-color)' : 'var(--text-secondary)',
-                            transition: 'all 0.15s ease'
+                            transition: 'border-color 150ms var(--ease-out), background-color 150ms var(--ease-out), color 150ms var(--ease-out)'
                           }}
                         >
                           <input 
@@ -704,7 +711,7 @@ const SettingsModal = ({ isOpen, onClose }) => {
             <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
               <div style={{ background: 'var(--bg-color)', border: '1px solid var(--border-color)', borderRadius: '10px', padding: '1rem' }}>
                 <h4 style={{ margin: '0 0 0.4rem 0', color: 'var(--primary-color)', fontSize: '0.95rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                  <span>☁️</span> Trung Tâm Đồng Bộ Đám Mây (Supabase)
+                  <Cloud size={16} strokeWidth={1.6} /> Trung Tâm Đồng Bộ Đám Mây (Supabase)
                 </h4>
                 <p style={{ margin: 0, fontSize: '0.825rem', color: 'var(--text-secondary)', lineHeight: 1.5 }}>
                   Mọi dữ liệu (Danh sách lớp, Học sinh, Điểm số, Đề thi thử, Bài tập, Tài liệu, Thông báo) đều được lưu trữ trực tiếp trên đám mây để học sinh và thầy luôn thấy thông tin mới nhất.
@@ -719,7 +726,7 @@ const SettingsModal = ({ isOpen, onClose }) => {
                   onClick={handlePushAllToCloud}
                   disabled={isSyncing}
                 >
-                  <span>☁️</span> {isSyncing ? 'Đang đồng bộ...' : 'Sao Lưu & Đẩy Toàn Bộ Dữ Liệu Lên Đám Mây (1 Chạm)'}
+                  <Cloud size={16} strokeWidth={1.6} /> {isSyncing ? 'Đang đồng bộ...' : 'Sao Lưu & Đẩy Toàn Bộ Dữ Liệu Lên Đám Mây (1 Chạm)'}
                 </button>
 
                 <button
@@ -751,11 +758,11 @@ const SettingsModal = ({ isOpen, onClose }) => {
               {/* Quản lý Bộ nhớ đệm Hình TikZ trên Supabase Storage CDN */}
               <div style={{ background: 'var(--bg-color)', border: '1px solid var(--border-color)', borderRadius: '10px', padding: '1rem', display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
-                  <h4 style={{ margin: 0, color: 'var(--primary-color)', fontSize: '0.92rem' }}>
-                    🖼️ Kho Hình TikZ CDN (Tiết kiệm &amp; Tức thì)
+                  <h4 style={{ margin: 0, color: 'var(--primary-color)', fontSize: '0.92rem', display: 'flex', alignItems: 'center', gap: '0.45rem' }}>
+                    <ImageIcon size={16} strokeWidth={1.6} /> Kho Hình TikZ CDN (Tiết kiệm &amp; Tức thì)
                   </h4>
                   {tikzCdnStats && (
-                    <span style={{ fontSize: '0.78rem', fontWeight: 600, color: 'var(--text-secondary)', background: 'var(--surface-color)', padding: '2px 10px', borderRadius: '999px', border: '1px solid var(--border-color)' }}>
+                    <span style={{ fontSize: '0.78rem', fontWeight: 600, color: 'var(--text-secondary)', background: 'var(--surface-color)', padding: '2px 10px', borderRadius: '999px', border: '1px solid var(--border-color)', fontVariantNumeric: 'tabular-nums' }}>
                       {tikzCdnStats.totalCount} hình ({tikzCdnStats.svgCount} SVG, {tikzCdnStats.pngCount} PNG @2x) • {(tikzCdnStats.totalBytes / (1024 * 1024)).toFixed(2)} MB
                     </span>
                   )}
@@ -771,7 +778,8 @@ const SettingsModal = ({ isOpen, onClose }) => {
                     onClick={handleSyncAllTikzToCdn}
                     disabled={isTikzBusy}
                   >
-                    {isTikzBusy ? 'Đang xử lý...' : '⚡ Đồng Bộ Toàn Bộ Hình TikZ Lên CDN'}
+                    <Zap size={15} strokeWidth={1.6} />
+                    <span>{isTikzBusy ? 'Đang xử lý...' : 'Đồng Bộ Toàn Bộ Hình TikZ Lên CDN'}</span>
                   </button>
                   <button
                     type="button"
@@ -780,11 +788,12 @@ const SettingsModal = ({ isOpen, onClose }) => {
                     onClick={handlePruneUnusedTikz}
                     disabled={isTikzBusy}
                   >
-                    🧹 Dọn Hình Dư Thừa
+                    <Trash2 size={15} strokeWidth={1.6} />
+                    <span>Dọn Hình Dư Thừa</span>
                   </button>
                 </div>
                 {tikzProgressMsg && (
-                  <div style={{ fontSize: '0.8rem', color: tikzProgressMsg.startsWith('❌') || tikzProgressMsg.startsWith('⚠️') ? '#b91c1c' : '#15803d', background: tikzProgressMsg.startsWith('❌') || tikzProgressMsg.startsWith('⚠️') ? '#fef2f2' : '#f0fdf4', padding: '0.55rem 0.75rem', borderRadius: '6px', border: '1px solid var(--border-color)' }}>
+                  <div style={{ fontSize: '0.8rem', color: tikzProgressMsg.startsWith('❌') || tikzProgressMsg.startsWith('⚠️') ? 'var(--danger-color)' : 'var(--secondary-color)', backgroundColor: tikzProgressMsg.startsWith('❌') || tikzProgressMsg.startsWith('⚠️') ? 'rgba(220, 38, 38, 0.08)' : 'rgba(21, 128, 61, 0.08)', padding: '0.55rem 0.75rem', borderRadius: '8px', border: '1px solid var(--border-color)' }}>
                     {tikzProgressMsg}
                   </div>
                 )}
@@ -794,8 +803,8 @@ const SettingsModal = ({ isOpen, onClose }) => {
 
           {isTeacher && activeTab === 'latex' && (
             <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem', height: '100%', minHeight: 0 }}>
-              <div style={{ background: '#f0fdf4', border: '1px solid #bbf7d0', borderRadius: '8px', padding: '0.75rem 1rem', flexShrink: 0 }}>
-                <div style={{ fontSize: '0.8rem', color: '#166534', lineHeight: 1.5, display: 'flex', gap: '0.5rem' }}>
+              <div style={{ backgroundColor: 'rgba(21, 128, 61, 0.08)', border: '1px solid rgba(21, 128, 61, 0.25)', borderRadius: '8px', padding: '0.75rem 1rem', flexShrink: 0 }}>
+                <div style={{ fontSize: '0.8rem', color: 'var(--secondary-color)', lineHeight: 1.5, display: 'flex', gap: '0.5rem' }}>
                   <AlertCircle size={17} style={{ flexShrink: 0, marginTop: '2px' }} />
                   <div>
                     <strong>Preamble cho pdflatex:</strong> Các gói lệnh <code>\usepackage{'{{...}}'}</code>, <code>\usetikzlibrary{'{{...}}'}</code> hoặc <code>\input{'{{...}}'}</code> đặt tại đây sẽ được tự động chèn vào trước <code>{`\\begin{document}`}</code> khi biên dịch TikZ và Bảng biến thiên (tkz-tab).
@@ -805,7 +814,7 @@ const SettingsModal = ({ isOpen, onClose }) => {
 
               <div className="form-group" style={{ margin: 0, display: 'flex', flexDirection: 'column', flex: 1, minHeight: 0 }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.4rem', flexShrink: 0 }}>
-                  <label style={{ fontWeight: 600, fontSize: '0.85rem', color: '#334155' }}>
+                  <label style={{ fontWeight: 600, fontSize: '0.85rem', color: 'var(--text-primary)' }}>
                     Nội dung Preamble (LaTeX Header)
                   </label>
                   <button 

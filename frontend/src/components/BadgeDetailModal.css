@@ -5,8 +5,8 @@
   left: 0;
   right: 0;
   bottom: 0;
-  background: rgba(0, 0, 0, 0.65);
-  backdrop-filter: blur(6px);
+  background: rgba(10, 25, 47, 0.6);
+  backdrop-filter: none;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -15,14 +15,14 @@
 }
 
 .badge-modal-content {
-  background: var(--surface-color, #1e293b);
-  border: 1px solid var(--border-color, rgba(255, 255, 255, 0.12));
+  background: var(--surface-color);
+  border: 1px solid var(--border-strong, var(--border-color));
   width: 90%;
   max-width: 400px;
-  border-radius: 18px;
+  border-radius: 16px;
   padding: 26px 24px;
   position: relative;
-  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.5);
+  box-shadow: var(--shadow-lg);
   animation: badgeSlideUp 0.28s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -33,18 +33,18 @@
   background: none;
   border: none;
   cursor: pointer;
-  color: var(--text-secondary, #94a3b8);
+  color: var(--text-secondary);
   padding: 6px;
-  border-radius: 50%;
-  transition: all 0.2s ease;
+  border-radius: 8px;
+  transition: background-color 150ms var(--ease-out), color 150ms var(--ease-out);
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
 .badge-modal-close:hover {
-  background: rgba(255, 255, 255, 0.08);
-  color: var(--text-primary, #ffffff);
+  background: var(--bg-color-alt);
+  color: var(--text-primary);
 }
 
 .badge-modal-header {
@@ -86,25 +86,25 @@
   display: flex;
   align-items: flex-start;
   gap: 12px;
-  background: rgba(0, 0, 0, 0.22);
+  background: var(--bg-color);
   padding: 14px 16px;
   border-radius: 12px;
-  border: 1px solid var(--border-color, rgba(255, 255, 255, 0.08));
+  border: 1px solid var(--border-color);
 }
 
 .badge-modal-desc-box p {
   margin: 0;
   font-size: 0.92rem;
-  color: var(--text-secondary, #cbd5e1);
+  color: var(--text-secondary);
   line-height: 1.55;
 }
 
 .badge-modal-progress {
   margin-top: 16px;
-  background: rgba(0, 0, 0, 0.18);
+  background: var(--bg-color);
   padding: 14px 16px;
   border-radius: 12px;
-  border: 1px solid var(--border-color, rgba(255, 255, 255, 0.06));
+  border: 1px solid var(--border-color);
 }
 
 .badge-modal-progress-header {
@@ -113,12 +113,13 @@
   margin-bottom: 8px;
   font-size: 0.85rem;
   font-weight: 500;
-  color: var(--text-secondary, #94a3b8);
+  font-variant-numeric: tabular-nums;
+  color: var(--text-secondary);
 }
 
 .badge-modal-progress-bar {
   height: 8px;
-  background: rgba(255, 255, 255, 0.1);
+  background: var(--surface-raised, var(--border-color));
   border-radius: 4px;
   overflow: hidden;
 }
