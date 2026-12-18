@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-    <meta name="theme-color" content="#F7FAF9" id="meta-theme-color" />
+    <meta name="theme-color" content="#FFF8F7" id="meta-theme-color" />
     <meta name="description" content="Hệ thống Quản lý Học tập Toán Thầy Chức" />
     <meta name="application-name" content="Toán thầy Chức" />
     <meta name="apple-mobile-web-app-title" content="Toán thầy Chức" />
@@ -17,7 +17,7 @@
           var theme = localStorage.getItem('theme') || 'light';
           document.documentElement.setAttribute('data-theme', theme);
           var metaTheme = document.getElementById('meta-theme-color');
-          if (metaTheme) metaTheme.setAttribute('content', theme === 'dark' ? '#0B2A24' : '#F7FAF9');
+          if (metaTheme) metaTheme.setAttribute('content', theme === 'dark' ? '#3F2A2B' : '#FFF8F7');
           var fontScale = localStorage.getItem('app_font_scale') || '100';
           var scaleNum = Math.min(130, Math.max(70, Number(fontScale) || 100));
           document.documentElement.style.setProperty('--app-font-scale', scaleNum + '%');
@@ -32,7 +32,7 @@
       html, body {
         margin: 0;
         padding: 0;
-        background-color: #F7FAF9;
+        background-color: #FFF8F7;
       }
       #initial-loading-splash {
         position: fixed;
@@ -42,15 +42,15 @@
         flex-direction: column;
         align-items: center;
         justify-content: center;
-        background-color: #F7FAF9;
+        background-color: #FFF8F7;
         user-select: none;
       }
       .init-splash-emblem {
         width: 64px;
         height: 64px;
         border-radius: 12px;
-        background-color: #0F766E;
-        border: 1px solid rgba(11, 42, 36, 0.14);
+        background-color: #9D5C63;
+        border: 1px solid rgba(63, 42, 43, 0.16);
         display: flex;
         align-items: center;
         justify-content: center;
@@ -68,7 +68,7 @@
         font-family: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
         font-size: 22px;
         font-weight: 600;
-        color: #0B2A24;
+        color: #3F2A2B;
         letter-spacing: -0.015em;
       }
       .init-splash-sub {
@@ -76,21 +76,21 @@
         font-family: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
         font-size: 14px;
         font-weight: 400;
-        color: #435F59;
+        color: #6D5253;
       }
       html[data-theme='dark'],
       html[data-theme='dark'] body,
       html[data-theme='dark'] #initial-loading-splash {
-        background-color: #0B2A24;
+        background-color: #3F2A2B;
       }
       html[data-theme='dark'] .init-splash-emblem {
-        border-color: rgba(20, 184, 166, 0.35);
+        border-color: rgba(216, 167, 167, 0.4);
       }
       html[data-theme='dark'] .init-splash-title {
-        color: #F0FDFA;
+        color: #FFF8F7;
       }
       html[data-theme='dark'] .init-splash-sub {
-        color: #A7D7CE;
+        color: #F3DADF;
       }
     </style>
   </head>

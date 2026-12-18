@@ -106,7 +106,7 @@ const Dashboard = () => {
             icon: '🏅',
             description: 'Huy hiệu thành tích',
             maxProgress: 1,
-            color: '#0f766e'
+            color: '#9d5c63'
           };
           list.push({
             ...config,
@@ -1043,7 +1043,7 @@ const Dashboard = () => {
               <div className="in-progress-exam-box">
                 <div>
                   <div className="flex items-center gap-2" style={{ marginBottom: '4px' }}>
-                    <span style={{ fontSize: '11px', fontWeight: 500, backgroundColor: '#0f766e', color: '#ffffff', padding: '2px 8px', borderRadius: '6px' }}>
+                    <span style={{ fontSize: '11px', fontWeight: 500, backgroundColor: '#9d5c63', color: '#ffffff', padding: '2px 8px', borderRadius: '6px' }}>
                       Đang làm dở
                     </span>
                     <span style={{ fontSize: '14px', fontWeight: 600, color: 'var(--text-primary)' }}>
@@ -1460,7 +1460,7 @@ const Dashboard = () => {
                         </span>
                       </div>
                       <div style={{ height: '6px', backgroundColor: 'var(--border-color)', borderRadius: '4px', overflow: 'hidden' }}>
-                        <div style={{ height: '100%', width: `${asg.percent}%`, backgroundColor: asg.percent >= 80 ? 'var(--accent-mint, #14b8a6)' : asg.percent >= 50 ? 'var(--warning-color, #b45309)' : 'var(--danger-color)', borderRadius: '4px', transition: 'width 0.4s cubic-bezier(0.22, 1, 0.36, 1)' }}></div>
+                        <div style={{ height: '100%', width: `${asg.percent}%`, backgroundColor: asg.percent >= 80 ? 'var(--secondary-color)' : asg.percent >= 50 ? 'var(--warning-color, #b45309)' : 'var(--danger-color)', borderRadius: '4px', transition: 'width 0.4s cubic-bezier(0.22, 1, 0.36, 1)' }}></div>
                       </div>
                     </div>
                   ))

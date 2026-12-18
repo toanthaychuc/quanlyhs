@@ -2,31 +2,31 @@
 @import url('https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css');
 
 :root {
-  --primary-color: #0f766e; /* ColorMe Pine-Teal Primary */
-  --primary-hover: #0b5c55;
-  --accent-mint: #14b8a6; /* ColorMe Fresh Mint Highlight */
-  --accent-soft: #ccfbf1; /* ColorMe Soft Mint Wash */
-  --btn-primary-bg: #0f766e;
-  --btn-primary-hover: #0b5c55;
+  --primary-color: #9d5c63; /* ColorMe Dusty Rose Primary */
+  --primary-hover: #874950;
+  --accent-mint: #d8a7a7; /* ColorMe Soft Pink Highlight */
+  --accent-soft: #f3dadf; /* ColorMe Soft Blush Wash */
+  --btn-primary-bg: #9d5c63;
+  --btn-primary-hover: #874950;
   --btn-primary-text: #ffffff;
   --secondary-color: #15803d;
   --warning-color: #b45309;
-  --bg-color: #f7faf9; /* ColorMe Airy Mint-White Canvas */
+  --bg-color: #fff8f7; /* ColorMe Warm Ivory Blush Canvas */
   --surface-color: #ffffff;
-  --surface-raised: #ebf5f2;
-  --text-primary: #0b2a24; /* ColorMe Deep Pine Ink */
-  --text-secondary: #435f59;
-  --text-muted: #5b756f;
-  --border-color: rgba(11, 42, 36, 0.09);
-  --border-strong: rgba(11, 42, 36, 0.18);
+  --surface-raised: #f9eced;
+  --text-primary: #3f2a2b; /* ColorMe Deep Cocoa Ink */
+  --text-secondary: #6d5253;
+  --text-muted: #85686a;
+  --border-color: rgba(63, 42, 43, 0.09);
+  --border-strong: rgba(157, 92, 99, 0.24);
   --danger-color: #dc2626;
-  --bg-color-alt: rgba(15, 118, 110, 0.05);
-  --sub-heading-bg: #ccfbf1;
-  --sub-heading-color: #0b2a24;
+  --bg-color-alt: rgba(157, 92, 99, 0.06);
+  --sub-heading-bg: #f3dadf;
+  --sub-heading-color: #3f2a2b;
   
-  --shadow-sm: 0 1px 2px 0 rgba(11, 42, 36, 0.05);
-  --shadow-md: 0 4px 12px -2px rgba(11, 42, 36, 0.07);
-  --shadow-lg: 0 10px 24px -4px rgba(11, 42, 36, 0.1);
+  --shadow-sm: 0 1px 2px 0 rgba(63, 42, 43, 0.05);
+  --shadow-md: 0 4px 12px -2px rgba(63, 42, 43, 0.07);
+  --shadow-lg: 0 10px 24px -4px rgba(63, 42, 43, 0.1);
   
   --radius-md: 8px;
   --radius-lg: 12px;
@@ -38,27 +38,27 @@
 }
 
 [data-theme='dark'] {
-  --primary-color: #14b8a6; /* Fresh Mint Teal on Dark Pine */
-  --primary-hover: #2dd4bf;
-  --accent-mint: #2dd4bf;
-  --accent-soft: rgba(20, 184, 166, 0.18);
-  --btn-primary-bg: #0f766e;
-  --btn-primary-hover: #0d9488;
+  --primary-color: #d8a7a7; /* Soft Dusty Pink on Cocoa Dark */
+  --primary-hover: #f3dadf;
+  --accent-mint: #d8a7a7;
+  --accent-soft: rgba(216, 167, 167, 0.18);
+  --btn-primary-bg: #9d5c63;
+  --btn-primary-hover: #874950;
   --btn-primary-text: #ffffff;
-  --secondary-color: #34d399;
-  --warning-color: #f59e0b;
-  --bg-color: #08201b;
-  --surface-color: #0b2a24; /* ColorMe Deep Pine Surface */
-  --surface-raised: #10342d;
-  --text-primary: #f0fdfa;
-  --text-secondary: #a7d7ce;
-  --text-muted: #7ab3a8;
-  --border-color: rgba(204, 251, 241, 0.1);
-  --border-strong: rgba(204, 251, 241, 0.2);
+  --secondary-color: #4ade80;
+  --warning-color: #fbbf24;
+  --bg-color: #322021;
+  --surface-color: #3f2a2b; /* ColorMe Deep Cocoa Surface */
+  --surface-raised: #4b3335;
+  --text-primary: #fff8f7;
+  --text-secondary: #e7bec3;
+  --text-muted: #c4969a;
+  --border-color: rgba(243, 218, 223, 0.12);
+  --border-strong: rgba(216, 167, 167, 0.28);
   --danger-color: #f87171;
-  --bg-color-alt: rgba(204, 251, 241, 0.05);
-  --sub-heading-bg: rgba(20, 184, 166, 0.18);
-  --sub-heading-color: #ccfbf1;
+  --bg-color-alt: rgba(243, 218, 223, 0.06);
+  --sub-heading-bg: rgba(216, 167, 167, 0.18);
+  --sub-heading-color: #f3dadf;
   
   --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.35);
   --shadow-md: 0 4px 12px -2px rgba(0, 0, 0, 0.4);
@@ -231,7 +231,7 @@ a:hover {
 
 .input:focus {
   border-color: var(--primary-color);
-  box-shadow: 0 0 0 2px rgba(20, 184, 166, 0.22);
+  box-shadow: 0 0 0 2px rgba(157, 92, 99, 0.2);
 }
 
 textarea.input,
@@ -358,25 +358,25 @@ html {
 /* MathLive theme-aware selection & highlight colors (prevents OS dark-mode dark highlight in Light Mode) */
 math-field {
   color-scheme: light;
-  --hue: 173;
-  --caret-color: #0f766e;
-  --selection-color: #0b2a24;
-  --selection-background-color: #ccfbf1;
-  --contains-highlight-color: #0f766e;
-  --contains-highlight-background-color: #f7faf9;
-  --highlight-text: rgba(20, 184, 166, 0.18);
-  --text-highlight-background-color: rgba(20, 184, 166, 0.18);
+  --hue: 353;
+  --caret-color: #9d5c63;
+  --selection-color: #3f2a2b;
+  --selection-background-color: #f3dadf;
+  --contains-highlight-color: #9d5c63;
+  --contains-highlight-background-color: #fff8f7;
+  --highlight-text: rgba(157, 92, 99, 0.16);
+  --text-highlight-background-color: rgba(157, 92, 99, 0.16);
 }
 
 [data-theme='dark'] math-field {
   color-scheme: dark;
-  --caret-color: #14b8a6;
-  --selection-color: #f0fdfa;
-  --selection-background-color: #0f766e;
-  --contains-highlight-color: #2dd4bf;
-  --contains-highlight-background-color: rgba(20, 184, 166, 0.18);
-  --highlight-text: rgba(20, 184, 166, 0.25);
-  --text-highlight-background-color: rgba(20, 184, 166, 0.25);
+  --caret-color: #d8a7a7;
+  --selection-color: #fff8f7;
+  --selection-background-color: #9d5c63;
+  --contains-highlight-color: #f3dadf;
+  --contains-highlight-background-color: rgba(216, 167, 167, 0.18);
+  --highlight-text: rgba(216, 167, 167, 0.25);
+  --text-highlight-background-color: rgba(216, 167, 167, 0.25);
 }
 
 /* Hide MathLive internal buttons */
@@ -447,7 +447,7 @@ math-field::part(menu-toggle) {
 .palette-section-label {
   font-size: 0.76rem;
   font-weight: 600;
-  color: var(--primary-color, #0f766e);
+  color: var(--primary-color, #9d5c63);
   text-transform: none;
   padding-bottom: 0.2rem;
   border-bottom: 1px dashed var(--border-color);
@@ -464,7 +464,7 @@ math-field::part(menu-toggle) {
   display: flex !important;
   align-items: center !important;
   justify-content: center !important;
-  background: rgba(11, 42, 36, 0.56) !important;
+  background: rgba(63, 42, 43, 0.56) !important;
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
   animation: none !important;

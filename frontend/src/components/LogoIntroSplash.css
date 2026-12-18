@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Logo Intro Splash — Fresh Pine & Jade Mist entrance (Light & Dark aware)
+   Logo Intro Splash — Warm Dusty Rose & Blush entrance (Light & Dark aware)
    ========================================================================== */
 
 .logo-intro-overlay {
@@ -9,7 +9,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background-color: var(--bg-color, #f7faf9);
+  background-color: var(--bg-color, #fff8f7);
   overflow: hidden;
   cursor: pointer;
   user-select: none;
@@ -21,8 +21,8 @@
   position: absolute;
   inset: 0;
   background-image:
-    linear-gradient(to right, rgba(15, 118, 110, 0.055) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(15, 118, 110, 0.055) 1px, transparent 1px);
+    linear-gradient(to right, rgba(157, 92, 99, 0.065) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(157, 92, 99, 0.065) 1px, transparent 1px);
   background-size: 32px 32px;
   mask-image: radial-gradient(ellipse at 50% 50%, #000 20%, transparent 72%);
   pointer-events: none;
@@ -30,8 +30,8 @@
 
 [data-theme='dark'] .intro-grid-backdrop {
   background-image:
-    linear-gradient(to right, rgba(204, 251, 241, 0.05) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(204, 251, 241, 0.05) 1px, transparent 1px);
+    linear-gradient(to right, rgba(243, 218, 223, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(243, 218, 223, 0.06) 1px, transparent 1px);
 }
 
 .intro-center-stage {
@@ -48,8 +48,8 @@
   width: 64px;
   height: 64px;
   border-radius: 12px;
-  background-color: #0f766e;
-  border: 1px solid rgba(20, 184, 166, 0.35);
+  background-color: #9d5c63;
+  border: 1px solid rgba(216, 167, 167, 0.4);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -76,7 +76,7 @@
   font-family: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
   font-size: 22px;
   font-weight: 600;
-  color: var(--text-primary, #0b2a24);
+  color: var(--text-primary, #3f2a2b);
   letter-spacing: -0.015em;
   line-height: 1.2;
 }
@@ -86,7 +86,7 @@
   font-family: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
   font-size: 14px;
   font-weight: 400;
-  color: var(--text-secondary, #435f59);
+  color: var(--text-secondary, #6d5253);
   line-height: 1.4;
 }
 
@@ -95,7 +95,7 @@
   font-family: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
   font-size: 12px;
   font-weight: 500;
-  color: var(--text-muted, #5b756f);
+  color: var(--text-muted, #85686a);
 }
 
 @media (max-width: 640px) {

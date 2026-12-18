@@ -138,8 +138,8 @@
   width: 40px;
   height: 40px;
   border-radius: 8px;
-  background-color: var(--sub-heading-bg, #ccfbf1);
-  border: 1px solid rgba(20, 184, 166, 0.25);
+  background-color: var(--sub-heading-bg, #f3dadf);
+  border: 1px solid rgba(157, 92, 99, 0.24);
   color: var(--primary-color);
   display: flex;
   align-items: center;
@@ -255,7 +255,7 @@
 .progress-fill {
   height: 100%;
   border-radius: 4px;
-  background-color: var(--accent-mint, #14b8a6);
+  background-color: var(--primary-color, #9d5c63);
   transition: width 0.5s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -372,8 +372,8 @@
 
 /* Exams & In-Progress List */
 .in-progress-exam-box {
-  background-color: var(--sub-heading-bg, #ccfbf1);
-  border: 1px solid rgba(20, 184, 166, 0.35);
+  background-color: var(--sub-heading-bg, #f3dadf);
+  border: 1px solid rgba(157, 92, 99, 0.28);
   border-radius: 8px;
   padding: 14px 16px;
   margin-bottom: 12px;

@@ -178,15 +178,15 @@
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  background-color: var(--accent-soft, #ccfbf1);
-  border: 1px solid rgba(20, 184, 166, 0.35);
+  background-color: var(--accent-soft, #f3dadf);
+  border: 1px solid rgba(157, 92, 99, 0.28);
   z-index: 0;
   pointer-events: none;
 }
 
 [data-theme='dark'] .nav-active-pill {
-  background-color: rgba(20, 184, 166, 0.16);
-  border-color: rgba(45, 212, 191, 0.28);
+  background-color: rgba(216, 167, 167, 0.16);
+  border-color: rgba(216, 167, 167, 0.28);
 }
 
 .nav-item-icon-wrap,
@@ -553,7 +553,7 @@
   .sidebar-overlay {
     position: fixed;
     inset: 0;
-    background-color: rgba(11, 42, 36, 0.56);
+    background-color: rgba(63, 42, 43, 0.56);
     z-index: 1000;
   }
 
@@ -699,7 +699,7 @@
 .mobile-simulator-overlay {
   position: fixed;
   inset: 0;
-  background-color: rgba(11, 42, 36, 0.68);
+  background-color: rgba(63, 42, 43, 0.68);
   z-index: 9999;
   display: flex;
   align-items: center;
@@ -714,10 +714,10 @@
   background: var(--surface-color);
   border-radius: 40px;
   overflow: hidden;
-  box-shadow: 0 25px 50px -12px rgba(11, 42, 36, 0.45);
+  box-shadow: 0 25px 50px -12px rgba(63, 42, 43, 0.45);
   display: flex;
   flex-direction: column;
-  border: 12px solid #0b2a24;
+  border: 12px solid #3f2a2b;
   position: relative;
 }
 
@@ -730,7 +730,7 @@
   transform: translateX(-50%);
   width: 120px;
   height: 25px;
-  background: #0b2a24;
+  background: #3f2a2b;
   border-bottom-left-radius: 16px;
   border-bottom-right-radius: 16px;
   z-index: 10;

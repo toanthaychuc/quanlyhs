@@ -1,32 +1,32 @@
 /* ==========================================================================
    LANDING HOME PAGE — TOÁN THẦY CÔNG CHỨC
-   ColorMe Palette: #0B2A24 · #0F766E · #14B8A6 · #CCFBF1 · #F7FAF9
+   ColorMe Palette: #3F2A2B · #9D5C63 · #D8A7A7 · #F3DADF · #FFF8F7
    ========================================================================== */
 
 .welcome-overlay {
-  --lp-bg: #08201b;
-  --lp-bg-elevated: #0b2a24;
-  --lp-surface: #0b2a24;
-  --lp-surface-strong: #10342d;
-  --lp-surface-soft: #164239;
-  --lp-border: rgba(204, 251, 241, 0.12);
-  --lp-border-strong: rgba(204, 251, 241, 0.24);
-  --lp-text: #f0fdfa;
-  --lp-text-muted: #a7d7ce;
-  --lp-text-subtle: #7ab3a8;
-  --lp-accent: #0f766e;
-  --lp-accent-hover: #0d9488;
-  --lp-accent-text: #2dd4bf;
-  --lp-emerald: #34d399;
-  --lp-emerald-soft: rgba(52, 211, 153, 0.14);
-  --lp-blue-soft: rgba(20, 184, 166, 0.16);
+  --lp-bg: #322021;
+  --lp-bg-elevated: #3f2a2b;
+  --lp-surface: #3f2a2b;
+  --lp-surface-strong: #4b3335;
+  --lp-surface-soft: #563c3e;
+  --lp-border: rgba(243, 218, 223, 0.14);
+  --lp-border-strong: rgba(216, 167, 167, 0.3);
+  --lp-text: #fff8f7;
+  --lp-text-muted: #e7bec3;
+  --lp-text-subtle: #c4969a;
+  --lp-accent: #9d5c63;
+  --lp-accent-hover: #874950;
+  --lp-accent-text: #d8a7a7;
+  --lp-emerald: #4ade80;
+  --lp-emerald-soft: rgba(74, 222, 128, 0.14);
+  --lp-blue-soft: rgba(216, 167, 167, 0.18);
   --lp-amber: #fbbf24;
   --lp-amber-soft: rgba(251, 191, 36, 0.14);
-  --lp-nav-bg: #0b2a24;
+  --lp-nav-bg: #3f2a2b;
   --lp-card-shadow: none;
-  --lp-btn-primary-bg: #0f766e;
+  --lp-btn-primary-bg: #9d5c63;
   --lp-btn-primary-text: #ffffff;
-  --lp-input-bg: #10342d;
+  --lp-input-bg: #4b3335;
   --lp-ease: cubic-bezier(0.22, 1, 0.36, 1);
 
   position: fixed;
@@ -61,29 +61,29 @@
 }
 
 .welcome-overlay[data-landing-theme='light'] {
-  --lp-bg: #f7faf9;
+  --lp-bg: #fff8f7;
   --lp-bg-elevated: #ffffff;
   --lp-surface: #ffffff;
   --lp-surface-strong: #ffffff;
-  --lp-surface-soft: #ebf5f2;
-  --lp-border: rgba(11, 42, 36, 0.09);
-  --lp-border-strong: rgba(15, 118, 110, 0.24);
-  --lp-text: #0b2a24;
-  --lp-text-muted: #435f59;
-  --lp-text-subtle: #5b756f;
-  --lp-accent: #0f766e;
-  --lp-accent-hover: #0b5c55;
-  --lp-accent-text: #0f766e;
+  --lp-surface-soft: #f9eced;
+  --lp-border: rgba(63, 42, 43, 0.09);
+  --lp-border-strong: rgba(157, 92, 99, 0.26);
+  --lp-text: #3f2a2b;
+  --lp-text-muted: #6d5253;
+  --lp-text-subtle: #85686a;
+  --lp-accent: #9d5c63;
+  --lp-accent-hover: #874950;
+  --lp-accent-text: #874950;
   --lp-emerald: #15803d;
   --lp-emerald-soft: rgba(21, 128, 61, 0.1);
-  --lp-blue-soft: #ccfbf1;
+  --lp-blue-soft: #f3dadf;
   --lp-amber: #b45309;
   --lp-amber-soft: rgba(180, 83, 9, 0.1);
   --lp-nav-bg: #ffffff;
-  --lp-card-shadow: 0 1px 3px rgba(11, 42, 36, 0.06);
-  --lp-btn-primary-bg: #0f766e;
+  --lp-card-shadow: 0 1px 3px rgba(63, 42, 43, 0.06);
+  --lp-btn-primary-bg: #9d5c63;
   --lp-btn-primary-text: #ffffff;
-  --lp-input-bg: #ebf5f2;
+  --lp-input-bg: #f9eced;
 }
 
 /* Subtle Math Notebook Hairline Grid (Static) */
@@ -210,7 +210,7 @@
   inset: 0;
   border-radius: 8px;
   background-color: var(--lp-blue-soft);
-  border: 1px solid rgba(20, 184, 166, 0.35);
+  border: 1px solid rgba(216, 167, 167, 0.45);
   z-index: -1;
 }
 
@@ -398,7 +398,7 @@
   width: 4px;
   height: 16px;
   border-radius: 4px;
-  background-color: #14b8a6;
+  background-color: var(--lp-accent);
 }
 
 .lp-rail-tooltip {
@@ -852,7 +852,7 @@
   height: 100%;
   border-radius: 14px;
   overflow: hidden;
-  background-color: #0b2a24;
+  background-color: #3f2a2b;
 }
 
 .lp-phone-video {
@@ -865,7 +865,7 @@
 .lp-video-play-overlay {
   position: absolute;
   inset: 0;
-  background: rgba(11, 42, 36, 0.44);
+  background: rgba(63, 42, 43, 0.44);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -878,7 +878,7 @@
 }
 
 .lp-video-play-overlay:hover {
-  background: rgba(11, 42, 36, 0.28);
+  background: rgba(63, 42, 43, 0.28);
 }
 
 .lp-video-play-circle {
@@ -931,7 +931,7 @@
 
 .lp-diagram-node.is-final {
   background-color: var(--lp-blue-soft);
-  border-color: rgba(20, 184, 166, 0.42);
+  border-color: rgba(216, 167, 167, 0.55);
 }
 
 .lp-diagram-node-top {
@@ -1492,7 +1492,7 @@
   position: fixed;
   inset: 0;
   z-index: 10050;
-  background-color: rgba(11, 42, 36, 0.58);
+  background-color: rgba(63, 42, 43, 0.58);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1506,13 +1506,13 @@
   border-radius: 16px;
   width: 100%;
   max-width: 448px;
-  box-shadow: 0 16px 40px rgba(8, 32, 27, 0.45);
+  box-shadow: 0 16px 40px rgba(50, 32, 33, 0.45);
   overflow: hidden;
   color: var(--lp-text);
 }
 
 .welcome-overlay[data-landing-theme='light'] .welcome-step-card {
-  box-shadow: 0 10px 28px rgba(11, 42, 36, 0.14);
+  box-shadow: 0 10px 28px rgba(63, 42, 43, 0.14);
 }
 
 .step-header {
