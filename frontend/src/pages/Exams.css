@@ -275,7 +275,7 @@
 }
 
 .term-exams-chapter .chapter-num-badge {
-  background: var(--warning-color, #d97706);
+  background: #d97706;
   color: #ffffff;
 }
 

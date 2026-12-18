@@ -936,7 +936,7 @@ const Classes = () => {
                         height: '20px',
                         borderRadius: '50%',
                         objectFit: 'cover',
-                        backgroundColor: 'white',
+                        background: 'white',
                         ...getFrameStyle(appearancesMap.teacher?.frame),
                       }}
                     />
