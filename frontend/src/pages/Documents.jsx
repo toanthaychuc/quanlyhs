@@ -405,12 +405,12 @@ const Documents = () => {
       return `url("${doc.coverUrl}")`;
     }
     if (doc.category === 'handbook') {
-      return 'linear-gradient(135deg, #ec4899 0%, #8b5cf6 100%)';
+      return 'linear-gradient(135deg, #0f766e 0%, #115e59 100%)';
     }
     if (doc.subCategory === 'topic') {
-      return 'linear-gradient(135deg, #0ea5e9 0%, #3b82f6 100%)';
+      return 'linear-gradient(135deg, #0369a1 0%, #1e40af 100%)';
     }
-    return 'linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%)';
+    return 'linear-gradient(135deg, #3f2a2b 0%, #9d5c63 100%)';
   };
 
   return (

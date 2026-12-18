@@ -74,15 +74,16 @@
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  background: var(--card-bg, #ffffff);
-  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08), 0 1px 3px rgba(79, 70, 229, 0.12);
+  background: var(--surface-color);
+  box-shadow: var(--shadow-sm);
   z-index: 0;
   pointer-events: none;
 }
 
 [data-theme='dark'] .matheng-mode-active-pill {
-  background: rgba(99, 102, 241, 0.22);
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+  background: var(--accent-soft);
+  border: 1px solid rgba(62, 198, 168, 0.28);
+  box-shadow: none;
 }
 
 .matheng-header-tabs .school-tab-btn > :not(.matheng-mode-active-pill),
@@ -93,16 +94,17 @@
 
 .matheng-tab-badge {
   font-size: 0.72rem;
-  font-weight: 700;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
   padding: 0.1rem 0.45rem;
   border-radius: 999px;
-  background: rgba(79, 70, 229, 0.12);
-  color: var(--primary-color, #4f46e5);
+  background: var(--accent-soft);
+  color: var(--primary-color);
 }
 
 .school-tab-btn.active .matheng-tab-badge {
-  background: var(--primary-color, #4f46e5);
-  color: #ffffff;
+  background: var(--btn-primary-bg, var(--primary-color));
+  color: var(--btn-primary-text, #ffffff);
 }
 
 /* ==================== Body 2-Column Layout ==================== */
@@ -118,12 +120,12 @@
 .matheng-sidebar {
   width: 300px;
   flex-shrink: 0;
-  border-radius: var(--radius-lg, 16px);
+  border-radius: var(--radius-lg, 12px);
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  background: var(--card-bg, #ffffff);
-  border: 1px solid var(--border-color, #e2e8f0);
+  background: var(--surface-color);
+  border: 1px solid var(--border-color);
   transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1), 
               margin-right 0.3s cubic-bezier(0.4, 0, 0.2, 1), 
               opacity 0.2s ease,
@@ -168,8 +170,8 @@
 }
 
 .formula-item.active .matheng-cat-count-badge {
-  background: rgba(79, 70, 229, 0.2);
-  color: var(--primary-color, #4f46e5);
+  background: var(--accent-soft);
+  color: var(--primary-color);
 }
 
 .matheng-cat-count-badge.saved {
@@ -209,43 +211,44 @@
 .matheng-flashcard-stat-card {
   padding: 0.85rem;
   border-radius: 10px;
-  background: var(--bg-secondary, #f8fafc);
-  border: 1px solid var(--border-color, #e2e8f0);
+  background: var(--bg-color);
+  border: 1px solid var(--border-color);
 }
 
 .matheng-stat-label {
   font-size: 0.75rem;
-  color: var(--text-secondary, #64748b);
+  color: var(--text-secondary);
   font-weight: 600;
   margin-bottom: 0.25rem;
 }
 
 .matheng-stat-value {
   font-size: 1.15rem;
-  font-weight: 800;
-  color: var(--primary-color, #4f46e5);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--primary-color);
   margin-bottom: 0.5rem;
 }
 
 .stat-unit {
   font-size: 0.8rem;
   font-weight: 500;
-  color: var(--text-secondary, #64748b);
+  color: var(--text-secondary);
 }
 
 .matheng-progress-track {
   width: 100%;
   height: 6px;
-  background: var(--border-color, #e2e8f0);
+  background: var(--border-color);
   border-radius: 999px;
   overflow: hidden;
 }
 
 .matheng-progress-fill {
   height: 100%;
-  background: linear-gradient(90deg, #4f46e5, #06b6d4);
+  background-color: var(--primary-color);
   border-radius: 999px;
-  transition: width 0.3s ease;
+  transition: width 0.3s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .matheng-sidebar-actions-list {
@@ -262,18 +265,18 @@
   font-size: 0.82rem;
   font-weight: 600;
   border-radius: 8px;
-  background: var(--card-bg, #ffffff);
-  border: 1px solid var(--border-color, #e2e8f0);
-  color: var(--text-primary, #0f172a);
+  background: var(--surface-color);
+  border: 1px solid var(--border-color);
+  color: var(--text-primary);
   cursor: pointer;
-  transition: all 0.15s ease;
+  transition: border-color var(--transition-fast), color var(--transition-fast), background-color var(--transition-fast);
   text-align: left;
 }
 
 .matheng-sidebar-action-btn:hover {
-  border-color: var(--primary-color, #4f46e5);
-  color: var(--primary-color, #4f46e5);
-  background: rgba(79, 70, 229, 0.04);
+  border-color: var(--primary-color);
+  color: var(--primary-color);
+  background: var(--accent-soft);
 }
 
 .matheng-flashcard-cat-filter-title {
@@ -291,9 +294,9 @@
   flex: 1;
   min-width: 0;
   min-height: 0;
-  border-radius: var(--radius-lg, 16px);
-  background: var(--card-bg, #ffffff);
-  border: 1px solid var(--border-color, #e2e8f0);
+  border-radius: var(--radius-lg, 12px);
+  background: var(--surface-color);
+  border: 1px solid var(--border-color);
   display: flex;
   flex-direction: column;
   overflow: hidden;
@@ -305,16 +308,16 @@
   justify-content: space-between;
   padding: 0.75rem 1.25rem;
   font-size: 0.86rem;
-  color: var(--text-secondary, #64748b);
-  border-bottom: 1px solid var(--border-color, #e2e8f0);
-  background: rgba(0, 0, 0, 0.015);
+  color: var(--text-secondary);
+  border-bottom: 1px solid var(--border-color);
+  background: var(--bg-color);
   flex-shrink: 0;
 }
 
 .matheng-reset-filter-btn {
   font-size: 0.8rem;
   font-weight: 600;
-  color: var(--primary-color, #4f46e5);
+  color: var(--primary-color);
   background: transparent;
   border: none;
   cursor: pointer;
@@ -324,8 +327,8 @@
 .matheng-reset-filter-btn.primary {
   margin-top: 1rem;
   padding: 0.6rem 1.25rem;
-  background: var(--primary-color, #4f46e5);
-  color: #ffffff;
+  background: var(--btn-primary-bg, var(--primary-color));
+  color: var(--btn-primary-text, #ffffff);
   border-radius: 8px;
   text-decoration: none;
   font-weight: 600;
@@ -395,11 +398,11 @@
 .matheng-term-card {
   display: flex;
   flex-direction: column;
-  background: var(--card-bg, #ffffff);
-  border: 1px solid var(--border-color, #e2e8f0);
-  border-radius: var(--radius-lg, 14px);
+  background: var(--surface-color);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg, 12px);
   padding: 1.15rem;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+  box-shadow: var(--shadow-sm);
   transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
   content-visibility: auto;
   contain-intrinsic-size: auto 220px;
@@ -407,8 +410,8 @@
 
 .matheng-term-card:hover {
   transform: translateY(-2px);
-  box-shadow: 0 8px 24px -4px rgba(0, 0, 0, 0.08);
-  border-color: rgba(79, 70, 229, 0.35);
+  box-shadow: var(--shadow-md);
+  border-color: var(--border-strong);
 }
 
 .matheng-term-card-header {
@@ -436,44 +439,44 @@
 }
 
 .matheng-term-cat-badge.cat-algebra {
-  background: rgba(139, 92, 246, 0.12);
-  color: #7c3aed;
+  background: rgba(180, 83, 9, 0.12);
+  color: var(--warning-color, #b45309);
 }
 
 .matheng-term-cat-badge.cat-calculus {
-  background: rgba(16, 185, 129, 0.12);
-  color: #059669;
+  background: rgba(21, 128, 61, 0.12);
+  color: var(--secondary-color, #15803d);
 }
 
 .matheng-term-cat-badge.cat-statistics {
-  background: rgba(245, 158, 11, 0.12);
-  color: #d97706;
+  background: rgba(180, 83, 9, 0.12);
+  color: var(--warning-color, #b45309);
 }
 
 .matheng-term-cat-badge.cat-arithmetic {
-  background: rgba(236, 72, 153, 0.12);
-  color: #db2777;
+  background: rgba(220, 38, 38, 0.1);
+  color: var(--danger-color, #dc2626);
 }
 
 .matheng-term-cat-badge.cat-general,
 .matheng-term-cat-badge.cat-sets_logic {
-  background: rgba(99, 102, 241, 0.12);
-  color: #4f46e5;
+  background: var(--accent-soft);
+  color: var(--primary-color);
 }
 
 .matheng-term-cat-badge.cat-exponents {
-  background: rgba(245, 158, 11, 0.14);
-  color: #b45309;
+  background: rgba(180, 83, 9, 0.14);
+  color: var(--warning-color, #b45309);
 }
 
 .matheng-term-cat-badge.cat-relations {
-  background: rgba(20, 184, 166, 0.14);
-  color: #0d9488;
+  background: rgba(15, 118, 110, 0.12);
+  color: var(--secondary-color, #0f766e);
 }
 
 .matheng-term-cat-badge.cat-algebra_comb {
-  background: rgba(139, 92, 246, 0.12);
-  color: #7c3aed;
+  background: var(--sub-heading-bg);
+  color: var(--sub-heading-color);
 }
 
 .matheng-term-actions {
@@ -489,23 +492,23 @@
   width: 30px;
   height: 30px;
   border-radius: 8px;
-  border: 1px solid var(--border-color, #e2e8f0);
-  background: var(--bg-secondary, #f8fafc);
-  color: var(--text-secondary, #64748b);
+  border: 1px solid var(--border-color);
+  background: var(--bg-color);
+  color: var(--text-secondary);
   cursor: pointer;
-  transition: all 0.15s ease;
+  transition: background-color var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast);
 }
 
 .matheng-icon-action-btn:hover {
-  background: rgba(79, 70, 229, 0.08);
-  color: var(--primary-color, #4f46e5);
-  border-color: rgba(79, 70, 229, 0.3);
+  background: var(--accent-soft);
+  color: var(--primary-color);
+  border-color: var(--border-strong);
 }
 
 .matheng-icon-action-btn.active {
-  background: var(--primary-color, #4f46e5);
-  color: #ffffff;
-  border-color: var(--primary-color, #4f46e5);
+  background: var(--btn-primary-bg, var(--primary-color));
+  color: var(--btn-primary-text, #ffffff);
+  border-color: var(--btn-primary-bg, var(--primary-color));
 }
 
 .matheng-icon-action-btn.saved {
@@ -529,12 +532,12 @@
 .matheng-term-en {
   font-size: 1.15rem;
   font-weight: 700;
-  color: var(--text-primary, #0f172a);
+  color: var(--text-primary);
   line-height: 1.3;
 }
 
 .matheng-term-divider {
-  color: var(--text-secondary, #94a3b8);
+  color: var(--text-secondary);
   font-weight: 600;
   font-size: 1.1rem;
 }
@@ -542,7 +545,7 @@
 .matheng-term-vi {
   font-size: 1.05rem;
   font-weight: 600;
-  color: #0d9488;
+  color: var(--secondary-color);
   line-height: 1.35;
 }
 
@@ -554,26 +557,26 @@
   display: inline-block;
   font-size: 0.82rem;
   font-family: 'Consolas', monospace;
-  color: #6366f1;
-  background: rgba(99, 102, 241, 0.08);
+  color: var(--primary-color);
+  background: var(--accent-soft);
   padding: 0.15rem 0.55rem;
   border-radius: 6px;
-  border: 1px solid rgba(99, 102, 241, 0.15);
+  border: 1px solid var(--border-strong);
 }
 
 .matheng-subterms-box {
   margin-top: 0.65rem;
   padding: 0.65rem 0.8rem;
   border-radius: 8px;
-  background: var(--bg-secondary, #f8fafc);
-  border: 1px dashed var(--border-color, #e2e8f0);
+  background: var(--bg-color);
+  border: 1px dashed var(--border-color);
 }
 
 .matheng-subterms-title {
   font-size: 0.72rem;
   font-weight: 700;
   text-transform: uppercase;
-  color: var(--text-secondary, #94a3b8);
+  color: var(--text-secondary);
   margin-bottom: 0.45rem;
   letter-spacing: 0.5px;
 }
@@ -597,28 +600,28 @@
 
 .matheng-subterm-en {
   font-weight: 600;
-  color: var(--text-primary, #1e293b);
+  color: var(--text-primary);
 }
 
 .matheng-subterm-vi {
-  color: var(--text-secondary, #64748b);
+  color: var(--text-secondary);
   margin-right: auto;
 }
 
 .matheng-subterm-speak-btn {
   background: none;
   border: none;
-  color: var(--text-secondary, #94a3b8);
+  color: var(--text-secondary);
   cursor: pointer;
   padding: 2px;
   border-radius: 4px;
   display: flex;
   align-items: center;
-  transition: all 0.15s ease;
+  transition: color var(--transition-fast);
 }
 
 .matheng-subterm-speak-btn:hover {
-  color: var(--primary-color, #4f46e5);
+  color: var(--primary-color);
 }
 
 .matheng-example-box {
@@ -665,20 +668,20 @@
   align-items: center;
   gap: 0.5rem;
   padding: 0.65rem 1.5rem;
-  background: var(--card-bg, #ffffff);
-  border: 1.5px solid rgba(79, 70, 229, 0.3);
+  background: var(--surface-color);
+  border: 1.5px solid var(--border-strong);
   border-radius: 999px;
-  color: var(--primary-color, #4f46e5);
+  color: var(--primary-color);
   font-size: 0.88rem;
   font-weight: 600;
   cursor: pointer;
-  box-shadow: 0 4px 14px rgba(79, 70, 229, 0.08);
-  transition: all 0.2s ease;
+  box-shadow: var(--shadow-sm);
+  transition: background-color var(--transition-fast), border-color var(--transition-fast), transform var(--transition-fast);
 }
 
 .matheng-load-more-btn:hover {
-  background: #eef2ff;
-  border-color: var(--primary-color, #4f46e5);
+  background: var(--accent-soft);
+  border-color: var(--primary-color);
   transform: translateY(-1px);
 }
 
@@ -692,11 +695,11 @@
 .matheng-symbol-card {
   display: flex;
   flex-direction: column;
-  background: var(--card-bg, #ffffff);
-  border: 1px solid var(--border-color, #e2e8f0);
-  border-radius: var(--radius-lg, 14px);
+  background: var(--surface-color);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg, 12px);
   padding: 1.15rem;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+  box-shadow: var(--shadow-sm);
   transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
   content-visibility: auto;
   contain-intrinsic-size: auto 260px;
@@ -704,8 +707,8 @@
 
 .matheng-symbol-card:hover {
   transform: translateY(-2px);
-  box-shadow: 0 8px 24px -4px rgba(0, 0, 0, 0.08);
-  border-color: rgba(79, 70, 229, 0.35);
+  box-shadow: var(--shadow-md);
+  border-color: var(--border-strong);
 }
 
 .matheng-symbol-hero {
@@ -715,13 +718,13 @@
   padding: 0.75rem 0.9rem;
   margin-bottom: 0.75rem;
   border-radius: 10px;
-  background: linear-gradient(135deg, rgba(79, 70, 229, 0.06) 0%, rgba(14, 165, 233, 0.05) 100%);
-  border: 1px solid rgba(79, 70, 229, 0.16);
+  background: var(--bg-color);
+  border: 1px solid var(--border-color);
 }
 
 .matheng-symbol-formula-badge {
   font-size: 1.35rem;
-  color: var(--text-primary, #0f172a);
+  color: var(--text-primary);
   overflow-x: auto;
   padding-bottom: 0.15rem;
 }
@@ -729,7 +732,7 @@
 .matheng-symbol-vi-title {
   font-size: 0.95rem;
   font-weight: 700;
-  color: #0d9488;
+  color: var(--primary-color);
   line-height: 1.35;
 }
 
@@ -745,7 +748,7 @@
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.4px;
-  color: var(--text-secondary, #64748b);
+  color: var(--text-secondary);
 }
 
 .matheng-readings-list {
@@ -763,14 +766,14 @@
   gap: 0.2rem;
   padding: 0.5rem 0.65rem;
   border-radius: 8px;
-  background: var(--bg-secondary, #f8fafc);
-  border: 1px solid var(--border-color, #e2e8f0);
-  transition: border-color 0.15s ease, background 0.15s ease;
+  background: var(--bg-color);
+  border: 1px solid var(--border-color);
+  transition: border-color 0.15s ease, background-color 0.15s ease;
 }
 
 .matheng-reading-item:hover {
-  border-color: rgba(79, 70, 229, 0.3);
-  background: rgba(79, 70, 229, 0.03);
+  border-color: var(--border-strong);
+  background: var(--bg-color-alt);
 }
 
 .matheng-reading-main {
@@ -782,8 +785,9 @@
 .matheng-reading-index {
   font-size: 0.68rem;
   font-weight: 700;
-  color: var(--primary-color, #4f46e5);
-  background: rgba(79, 70, 229, 0.1);
+  font-variant-numeric: tabular-nums;
+  color: var(--primary-color);
+  background: var(--accent-soft);
   padding: 0.1rem 0.35rem;
   border-radius: 4px;
   flex-shrink: 0;
@@ -792,7 +796,7 @@
 .matheng-reading-en {
   font-size: 0.9rem;
   font-weight: 700;
-  color: var(--text-primary, #0f172a);
+  color: var(--text-primary);
   line-height: 1.35;
   flex: 1;
 }
@@ -804,18 +808,18 @@
   width: 24px;
   height: 24px;
   border-radius: 6px;
-  border: 1px solid rgba(79, 70, 229, 0.2);
-  background: var(--card-bg, #ffffff);
-  color: var(--primary-color, #4f46e5);
+  border: 1px solid var(--border-strong);
+  background: var(--surface-color);
+  color: var(--primary-color);
   cursor: pointer;
   flex-shrink: 0;
-  transition: all 0.15s ease;
+  transition: background-color var(--transition-fast), color var(--transition-fast);
 }
 
 .matheng-reading-speak-btn:hover,
 .matheng-reading-speak-btn.active {
-  background: var(--primary-color, #4f46e5);
-  color: #ffffff;
+  background: var(--btn-primary-bg, var(--primary-color));
+  color: var(--btn-primary-text, #ffffff);
 }
 
 .matheng-reading-note {
@@ -870,11 +874,11 @@
 .matheng-phrase-card {
   display: flex;
   flex-direction: column;
-  background: var(--card-bg, #ffffff);
-  border: 1px solid var(--border-color, #e2e8f0);
-  border-radius: var(--radius-lg, 14px);
+  background: var(--surface-color);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg, 12px);
   padding: 1.15rem;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+  box-shadow: var(--shadow-sm);
   transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
   content-visibility: auto;
   contain-intrinsic-size: auto 200px;
@@ -882,8 +886,8 @@
 
 .matheng-phrase-card:hover {
   transform: translateY(-2px);
-  box-shadow: 0 8px 20px -4px rgba(0, 0, 0, 0.08);
-  border-color: rgba(79, 70, 229, 0.3);
+  box-shadow: var(--shadow-md);
+  border-color: var(--border-strong);
 }
 
 .matheng-phrase-card-header {
@@ -908,20 +912,20 @@
 }
 
 .matheng-role-badge.teacher {
-  background: rgba(59, 130, 246, 0.12);
-  color: #2563eb;
+  background: var(--accent-soft);
+  color: var(--primary-color);
 }
 
 .matheng-role-badge.student {
-  background: rgba(16, 185, 129, 0.12);
-  color: #059669;
+  background: rgba(21, 128, 61, 0.12);
+  color: var(--secondary-color);
 }
 
 .matheng-phrase-cat-badge {
   font-size: 0.72rem;
   font-weight: 600;
-  color: var(--text-secondary, #64748b);
-  background: var(--bg-secondary, #f1f5f9);
+  color: var(--text-secondary);
+  background: var(--bg-color);
   padding: 0.2rem 0.5rem;
   border-radius: 6px;
 }
@@ -933,14 +937,14 @@
 .matheng-phrase-en {
   font-size: 1.05rem;
   font-weight: 700;
-  color: var(--text-primary, #0f172a);
+  color: var(--text-primary);
   line-height: 1.4;
   margin-bottom: 0.35rem;
 }
 
 .matheng-phrase-vi {
   font-size: 0.9rem;
-  color: #4338ca;
+  color: var(--primary-color);
   font-weight: 500;
   line-height: 1.4;
 }
@@ -948,7 +952,7 @@
 .matheng-phrase-footer {
   margin-top: auto;
   padding-top: 0.65rem;
-  border-top: 1px dashed var(--border-color, #e2e8f0);
+  border-top: 1px dashed var(--border-color);
   display: flex;
   flex-direction: column;
   gap: 0.35rem;
@@ -956,11 +960,11 @@
 
 .matheng-phrase-context {
   font-size: 0.76rem;
-  color: var(--text-secondary, #64748b);
+  color: var(--text-secondary);
 }
 
 .matheng-phrase-context strong {
-  color: var(--text-primary, #334155);
+  color: var(--text-primary);
 }
 
 .matheng-phrase-tip {
@@ -968,8 +972,8 @@
   align-items: flex-start;
   gap: 0.35rem;
   font-size: 0.76rem;
-  color: #b45309;
-  background: rgba(245, 158, 11, 0.08);
+  color: var(--warning-color, #b45309);
+  background: rgba(180, 83, 9, 0.1);
   padding: 0.35rem 0.5rem;
   border-radius: 6px;
   line-height: 1.35;
@@ -1000,10 +1004,10 @@
   left: 0;
   width: 100%;
   height: 100%;
-  border-radius: 18px;
-  background: var(--card-bg, #ffffff);
-  border: 2px solid var(--border-color, #cbd5e1);
-  box-shadow: 0 10px 28px -6px rgba(0, 0, 0, 0.08);
+  border-radius: 16px;
+  background: var(--surface-color);
+  border: 1.5px solid var(--border-strong);
+  box-shadow: var(--shadow-md);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -1019,8 +1023,8 @@
 
 .matheng-card-back {
   transform: rotateY(180deg);
-  background: linear-gradient(135deg, var(--card-bg, #ffffff) 0%, rgba(79, 70, 229, 0.03) 100%);
-  border-color: rgba(79, 70, 229, 0.4);
+  background: var(--surface-color);
+  border-color: var(--border-strong);
 }
 
 .matheng-flashcard-wrapper.flipped .matheng-card-front {
@@ -1039,16 +1043,16 @@
 
 .matheng-flashcard-cat-badge {
   font-size: 0.75rem;
-  font-weight: 700;
+  font-weight: 600;
   padding: 0.2rem 0.65rem;
-  background: rgba(79, 70, 229, 0.1);
-  color: var(--primary-color, #4f46e5);
+  background: var(--accent-soft);
+  color: var(--primary-color);
   border-radius: 999px;
 }
 
 .matheng-flashcard-hint {
   font-size: 0.78rem;
-  color: var(--text-secondary, #94a3b8);
+  color: var(--text-secondary);
 }
 
 .matheng-flashcard-main {
@@ -1062,39 +1066,39 @@
 
 .matheng-card-title {
   font-size: 1.75rem;
-  font-weight: 800;
-  color: var(--text-primary, #0f172a);
+  font-weight: 700;
+  color: var(--text-primary);
   margin: 0 0 0.5rem 0;
 }
 
 .matheng-card-title.vi {
-  color: #0d9488;
+  color: var(--secondary-color);
 }
 
 .matheng-card-ipa {
   font-family: 'Consolas', monospace;
   font-size: 0.95rem;
-  color: #6366f1;
+  color: var(--primary-color);
   margin-bottom: 0.85rem;
 }
 
 .matheng-card-subtitle {
   font-size: 0.9rem;
-  color: var(--text-secondary, #64748b);
+  color: var(--text-secondary);
   margin-top: 0.4rem;
 }
 
 .matheng-card-en-echo {
   font-size: 1.05rem;
   font-weight: 700;
-  color: var(--text-primary, #0f172a);
+  color: var(--text-primary);
   margin-bottom: 0.65rem;
 }
 
 .matheng-card-vi-echo {
   font-size: 1.1rem;
   font-weight: 700;
-  color: #0d9488;
+  color: var(--secondary-color);
   margin-bottom: 0.85rem;
 }
 
@@ -1102,8 +1106,8 @@
   max-width: 480px;
   font-size: 0.85rem;
   font-style: italic;
-  color: var(--text-secondary, #64748b);
-  background: rgba(0, 0, 0, 0.03);
+  color: var(--text-secondary);
+  background: var(--bg-color);
   padding: 0.65rem 0.85rem;
   border-radius: 8px;
   line-height: 1.45;
@@ -1117,16 +1121,16 @@
   font-size: 0.85rem;
   font-weight: 600;
   border-radius: 999px;
-  background: rgba(79, 70, 229, 0.1);
-  color: var(--primary-color, #4f46e5);
-  border: 1px solid rgba(79, 70, 229, 0.25);
+  background: var(--accent-soft);
+  color: var(--primary-color);
+  border: 1px solid var(--border-strong);
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: background-color var(--transition-fast), color var(--transition-fast);
 }
 
 .matheng-card-speak-btn:hover {
-  background: var(--primary-color, #4f46e5);
-  color: #ffffff;
+  background: var(--btn-primary-bg, var(--primary-color));
+  color: var(--btn-primary-text, #ffffff);
 }
 
 .matheng-flashcard-footer {
@@ -1134,8 +1138,8 @@
   align-items: center;
   justify-content: center;
   font-size: 0.78rem;
-  color: var(--text-secondary, #94a3b8);
-  border-top: 1px dashed var(--border-color, #e2e8f0);
+  color: var(--text-secondary);
+  border-top: 1px dashed var(--border-color);
   padding-top: 0.65rem;
 }
 
@@ -1155,16 +1159,16 @@
   font-size: 0.85rem;
   font-weight: 600;
   border-radius: 10px;
-  background: var(--card-bg, #ffffff);
-  border: 1px solid var(--border-color, #e2e8f0);
-  color: var(--text-primary, #0f172a);
+  background: var(--surface-color);
+  border: 1px solid var(--border-color);
+  color: var(--text-primary);
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: border-color var(--transition-fast), color var(--transition-fast), transform var(--transition-fast);
 }
 
 .matheng-nav-arrow-btn:hover {
-  border-color: var(--primary-color, #4f46e5);
-  color: var(--primary-color, #4f46e5);
+  border-color: var(--primary-color);
+  color: var(--primary-color);
   transform: translateY(-1px);
 }
 
@@ -1174,18 +1178,18 @@
   gap: 0.45rem;
   padding: 0.65rem 1.4rem;
   font-size: 0.88rem;
-  font-weight: 700;
+  font-weight: 600;
   border-radius: 10px;
-  background: var(--primary-color, #4f46e5);
-  color: #ffffff;
+  background: var(--btn-primary-bg, var(--primary-color));
+  color: var(--btn-primary-text, #ffffff);
   border: none;
   cursor: pointer;
-  box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3);
-  transition: all 0.2s ease;
+  box-shadow: var(--shadow-sm);
+  transition: background-color var(--transition-fast), transform var(--transition-fast);
 }
 
 .matheng-nav-flip-btn:hover {
-  opacity: 0.95;
+  background: var(--btn-primary-hover, var(--primary-hover));
   transform: translateY(-1px);
 }
 
@@ -1197,16 +1201,16 @@
   font-size: 0.82rem;
   font-weight: 600;
   border-radius: 10px;
-  background: var(--card-bg, #ffffff);
-  border: 1px solid var(--border-color, #e2e8f0);
-  color: var(--text-secondary, #475569);
+  background: var(--surface-color);
+  border: 1px solid var(--border-color);
+  color: var(--text-secondary);
   cursor: pointer;
-  transition: all 0.15s ease;
+  transition: border-color var(--transition-fast), color var(--transition-fast);
 }
 
 .matheng-tool-btn:hover {
-  border-color: var(--primary-color, #4f46e5);
-  color: var(--primary-color, #4f46e5);
+  border-color: var(--primary-color);
+  color: var(--primary-color);
 }
 
 .matheng-tool-btn.mastered {
@@ -1372,9 +1376,9 @@
     left: 0;
     right: 0;
     bottom: 0;
-    background: rgba(15, 23, 42, 0.45);
-    backdrop-filter: blur(2px);
-    -webkit-backdrop-filter: blur(2px);
+    background: rgba(10, 25, 47, 0.56);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
     z-index: 990;
     animation: fadeInBackdrop 0.2s ease;
   }
@@ -1389,11 +1393,11 @@
     height: 100% !important;
     max-height: none !important;
     z-index: 1000 !important;
-    background: #ffffff !important;
+    background: var(--surface-color) !important;
     margin: 0 !important;
     transform: translateX(0);
     border-radius: 0 var(--radius-lg) var(--radius-lg) 0 !important;
-    box-shadow: 4px 0 25px rgba(0, 0, 0, 0.25) !important;
+    box-shadow: var(--shadow-lg) !important;
     overflow-y: auto !important;
     opacity: 1 !important;
     pointer-events: auto !important;
@@ -1402,9 +1406,9 @@
   }
 
   [data-theme="dark"] .matheng-sidebar {
-    background: #1e293b !important;
-    border-right: 1px solid rgba(255, 255, 255, 0.12) !important;
-    box-shadow: 4px 0 25px rgba(0, 0, 0, 0.6) !important;
+    background: var(--surface-color) !important;
+    border-right: 1px solid var(--border-color) !important;
+    box-shadow: var(--shadow-lg) !important;
   }
 
   .matheng-sidebar.collapsed {

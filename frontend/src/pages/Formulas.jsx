@@ -878,9 +878,9 @@ const Formulas = () => {
                     style={{ flex: 1, height: '100%' }}
                   />
                   {isDragging && (
-                    <div className="drag-overlay" style={{ position: 'absolute', inset: 0, background: 'rgba(var(--bg-color-rgb, 255, 255, 255), 0.9)', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', zIndex: 10, pointerEvents: 'none', borderRadius: '8px', backdropFilter: 'blur(2px)' }}>
+                    <div className="drag-overlay" style={{ position: 'absolute', inset: 0, backgroundColor: 'var(--surface-color)', opacity: 0.96, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', zIndex: 10, pointerEvents: 'none', borderRadius: '8px', border: '2px dashed var(--primary-color)' }}>
                       <Upload size={48} className="text-primary" style={{ marginBottom: '1rem' }} />
-                      <p style={{ fontSize: '1.2rem', fontWeight: 500, color: 'var(--text-color)' }}>Thả file .tex vào đây để nhập</p>
+                      <p style={{ fontSize: '1.2rem', fontWeight: 500, color: 'var(--text-primary)' }}>Thả file .tex vào đây để nhập</p>
                     </div>
                   )}
                 </div>

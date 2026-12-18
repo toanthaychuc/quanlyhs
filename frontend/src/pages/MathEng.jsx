@@ -9,7 +9,6 @@ import {
   Check, 
   Bookmark, 
   BookmarkCheck, 
-  Sparkles, 
   Users, 
   Clock, 
   PenTool, 
@@ -30,7 +29,9 @@ import {
   Lightbulb,
   Sigma,
   PanelLeftClose,
-  PanelLeftOpen
+  PanelLeftOpen,
+  Compass,
+  Hash
 } from 'lucide-react';
 import katex from 'katex';
 import 'katex/dist/katex.min.css';
@@ -85,8 +86,8 @@ const CATEGORY_ICON_MAP = {
   calculus: TrendingUp,
   statistics: BarChart3,
   arithmetic: Binary,
-  general: Sparkles,
-  exponents: Sparkles,
+  general: Compass,
+  exponents: Hash,
   relations: ArrowRightLeft,
   sets_logic: BookOpen,
   algebra_comb: Variable,
@@ -94,7 +95,7 @@ const CATEGORY_ICON_MAP = {
   time: Clock,
   board: PenTool,
   instructions: BookOpen,
-  feedback: Sparkles,
+  feedback: MessageCircle,
   student: MessageCircle
 };
 
@@ -608,7 +609,7 @@ const MathEng = () => {
               { id: 'vocab', label: 'Thuật ngữ', icon: BookOpen, count: MATH_VOCABULARY.length },
               { id: 'symbols', label: 'Kí hiệu', icon: Sigma, count: MATH_SYMBOLS.length },
               { id: 'classroom', label: 'Giao tiếp', icon: Users, count: CLASSROOM_PHRASES.length },
-              { id: 'flashcard', label: 'Thẻ nhớ', icon: Sparkles, count: MATH_FLASHCARDS.length },
+              { id: 'flashcard', label: 'Thẻ nhớ', icon: Layers, count: MATH_FLASHCARDS.length },
             ].map((tab) => {
               const TabIcon = tab.icon;
               const effectiveModeTab = optimisticTab || activeTab;
@@ -1407,7 +1408,7 @@ const MathEng = () => {
                         <div className="matheng-phrase-card-header">
                           <div className="matheng-phrase-badges">
                             <span className={`matheng-role-badge ${isTeacher ? 'teacher' : 'student'}`}>
-                              {isTeacher ? '👨‍🏫 Giáo viên' : '🎒 Học sinh'}
+                              {isTeacher ? 'Giáo viên' : 'Học sinh'}
                             </span>
                             {catMeta && (
                               <span className="matheng-phrase-cat-badge">

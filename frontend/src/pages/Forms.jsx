@@ -176,7 +176,7 @@ const Forms = () => {
                 ) : (
                   <a href={form.url} target="_blank" rel="noopener noreferrer" className="form-view-card">
                     <div className="form-icon-wrapper">
-                      <FileText size={24} color="#6366f1" />
+                      <FileText size={24} color="var(--primary-color)" />
                     </div>
                     <div className="form-info">
                       <h3 className="form-name">{form.name}</h3>
