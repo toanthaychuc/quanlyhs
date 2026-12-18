@@ -38,13 +38,13 @@
 }
 
 [data-theme='dark'] {
-  --primary-color: #64ffda; /* Brittany Chiang Mint Accent */
-  --primary-hover: #8effe5;
-  --accent-mint: #64ffda;
-  --accent-soft: rgba(100, 255, 218, 0.1); /* Green Tint */
-  --btn-primary-bg: #64ffda;
-  --btn-primary-hover: #8effe5;
-  --btn-primary-text: #0a192f;
+  --primary-color: #5eead4; /* Soft Brittany Mint Text/Icon Accent */
+  --primary-hover: #99f6e4;
+  --accent-mint: #5eead4;
+  --accent-soft: rgba(100, 255, 218, 0.11); /* Green Tint */
+  --btn-primary-bg: #0f766e; /* Deep Jade Fill — zero glare in dark mode */
+  --btn-primary-hover: #0d9488;
+  --btn-primary-text: #ffffff;
   --secondary-color: #4ade80;
   --warning-color: #fbbf24;
   --bg-color: #0a192f; /* Brittany Chiang Navy */
@@ -426,6 +426,28 @@ math-field::part(menu-toggle) {
   background-color: var(--surface-color);
   border-color: var(--border-color);
   border-left-color: var(--primary-color);
+}
+
+[data-theme='dark'] .filter-pill-active-bg,
+[data-theme='dark'] .category-tab-active-bg {
+  background-color: rgba(100, 255, 218, 0.12) !important;
+  border: 1px solid rgba(100, 255, 218, 0.34) !important;
+  box-shadow: none !important;
+}
+
+[data-theme='dark'] .filter-pill.active,
+[data-theme='dark'] .category-tab.active {
+  color: #64ffda !important;
+}
+
+[data-theme='dark'] .category-tab.active .count-badge {
+  background-color: rgba(100, 255, 218, 0.18) !important;
+  color: #64ffda !important;
+}
+
+[data-theme='dark'] .school-tab-btn.active .matheng-tab-badge {
+  background-color: #0f766e !important;
+  color: #ffffff !important;
 }
 
 [data-theme='dark'] .exam-section-banner-title {

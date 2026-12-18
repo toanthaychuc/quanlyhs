@@ -107,7 +107,7 @@ const RANK_ACCENTS = {
   rank2: { light: '#e11d48', dark: '#fb7185', glow: 'rgba(225, 29, 72, 0.4)' },
   rank3: { light: '#059669', dark: '#34d399', glow: 'rgba(5, 150, 105, 0.4)' },
   rank4: { light: '#d97706', dark: '#fbbf24', glow: 'rgba(217, 119, 6, 0.4)' },
-  rank5: { light: '#9d5c63', dark: '#64ffda', glow: 'rgba(100, 255, 218, 0.35)' },
+  rank5: { light: '#9d5c63', dark: '#5eead4', glow: 'rgba(94, 234, 212, 0.35)' },
   rank6: { light: '#7c3aed', dark: '#a78bfa', glow: 'rgba(124, 58, 237, 0.4)' },
   rank7: { light: '#db2777', dark: '#f472b6', glow: 'rgba(219, 39, 119, 0.4)' },
   rank8: { light: '#0d9488', dark: '#2dd4bf', glow: 'rgba(13, 148, 136, 0.4)' },
