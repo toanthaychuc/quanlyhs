@@ -898,7 +898,7 @@
 }
 
 /* ==========================================================================
-   TAB 3: ECOSYSTEM
+   TAB 3: ECOSYSTEM (DIAGRAM + COMPACT CARDS)
    ========================================================================== */
 .lp-eco-layout {
   display: flex;
@@ -906,67 +906,82 @@
   gap: 12px;
 }
 
-.lp-eco-top-card {
-  padding: 16px 20px;
+.lp-diagram-card {
+  padding: 16px;
 }
 
-.lp-sheet-table-wrap {
-  width: 100%;
-  overflow-x: auto;
+.lp-diagram-flow {
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+}
+
+.lp-diagram-node {
+  flex: 1 1 0;
+  min-width: 0;
+  padding: 12px 14px;
   border-radius: 10px;
-  border: 1px solid var(--lp-border);
-  margin: 12px 0;
-}
-
-.lp-sheet-table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 13px;
-  text-align: left;
-}
-
-.lp-sheet-table th {
   background-color: var(--lp-surface-soft);
-  color: var(--lp-text);
-  font-weight: 500;
-  padding: 8px 12px;
-  white-space: nowrap;
+  border: 1px solid var(--lp-border);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
 }
 
-.lp-sheet-table td {
-  padding: 8px 12px;
-  border-top: 1px solid var(--lp-border);
-  color: var(--lp-text-muted);
+.lp-diagram-node.is-final {
+  background-color: var(--lp-emerald-soft);
+  border-color: var(--lp-border-strong);
 }
 
-.lp-tag-red,
-.lp-tag-blue {
-  display: inline-flex;
+.lp-diagram-node-top {
+  display: flex;
   align-items: center;
-  gap: 6px;
-  padding: 2px 8px;
-  border-radius: 6px;
-  font-weight: 500;
-  font-size: 12px;
-  white-space: nowrap;
+  justify-content: space-between;
+  margin-bottom: 4px;
 }
 
-.lp-tag-red {
-  background-color: var(--lp-surface-soft);
-  color: var(--lp-text);
-  border: 1px solid var(--lp-border);
-}
-
-.lp-tag-blue {
-  background-color: var(--lp-blue-soft);
+.lp-diagram-step {
+  font-size: 11px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
   color: var(--lp-accent-text);
 }
 
-.lp-eco-note-box {
-  padding: 10px 12px;
-  border-radius: 8px;
-  background-color: var(--lp-surface-soft);
+.lp-diagram-node.is-final .lp-diagram-step {
+  color: var(--lp-emerald);
+}
+
+.lp-diagram-icon {
+  width: 26px;
+  height: 26px;
+  border-radius: 6px;
+  background-color: var(--lp-surface);
   border: 1px solid var(--lp-border);
+  color: var(--lp-text-muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.lp-diagram-node.is-final .lp-diagram-icon {
+  color: var(--lp-emerald);
+}
+
+.lp-diagram-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--lp-text);
+}
+
+.lp-diagram-desc {
+  font-size: 12px;
+  color: var(--lp-text-muted);
+}
+
+.lp-diagram-arrow {
+  align-self: center;
+  color: var(--lp-text-subtle);
+  flex-shrink: 0;
 }
 
 .lp-eco-dual {
@@ -979,18 +994,111 @@
   padding: 16px 20px;
   display: flex;
   flex-direction: column;
+  gap: 12px;
+}
+
+.lp-eco-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.lp-sheet-mini-list {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--lp-border);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.lp-sheet-mini-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 12px;
+  background-color: var(--lp-surface-soft);
+  font-size: 13px;
+}
+
+.lp-sheet-mini-row + .lp-sheet-mini-row {
+  border-top: 1px solid var(--lp-border);
+}
+
+.lp-sheet-mini-left {
+  display: flex;
+  align-items: center;
   gap: 10px;
+  min-width: 0;
+}
+
+.lp-sheet-session {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--lp-text-subtle);
+  font-variant-numeric: tabular-nums;
+  flex-shrink: 0;
+}
+
+.lp-sheet-topic {
+  color: var(--lp-text);
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.lp-sheet-mini-tags {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.lp-tag-red,
+.lp-tag-blue {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-weight: 500;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.lp-tag-red {
+  background-color: var(--lp-surface);
+  color: var(--lp-text);
+  border: 1px solid var(--lp-border);
+}
+
+.lp-tag-blue {
+  background-color: var(--lp-blue-soft);
+  color: var(--lp-accent-text);
+}
+
+.lp-eco-mini-foot {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 12px;
+  color: var(--lp-text-subtle);
 }
 
 .lp-zalo-mock {
-  padding: 10px 12px;
+  padding: 12px;
   border-radius: 10px;
   background-color: var(--lp-surface-soft);
   border: 1px solid var(--lp-border);
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  font-size: 12px;
+  gap: 8px;
+  font-size: 13px;
 }
 
 .lp-zalo-msg-hs {
@@ -1010,51 +1118,21 @@
   color: #ffffff;
 }
 
-.lp-process-box {
-  padding: 14px 20px;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.lp-process-title {
-  display: flex;
-  align-items: center;
+.lp-eco-tutor-pills {
+  margin-top: auto;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 8px;
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--lp-text);
 }
 
-.lp-process-icon {
-  width: 24px;
-  height: 24px;
-  border-radius: 6px;
+.lp-tutor-pill {
+  padding: 8px 10px;
+  border-radius: 8px;
   background-color: var(--lp-surface-soft);
   border: 1px solid var(--lp-border);
+  font-size: 12px;
   color: var(--lp-text-muted);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-}
-
-.lp-process-flow {
-  display: flex;
-  align-items: stretch;
-  gap: 8px;
-}
-
-.lp-process-arrow {
-  align-self: center;
-  color: var(--lp-text-subtle);
-  flex-shrink: 0;
-}
-
-.lp-steps-bar {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 10px;
+  text-align: center;
 }
 
 .lp-step-pill {
@@ -1066,28 +1144,12 @@
   font-size: 12px;
 }
 
-.lp-process-flow .lp-step-pill {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  text-align: left;
-}
-
-.lp-step-pill.is-final {
-  border-color: var(--lp-border-strong);
-  background-color: var(--lp-emerald-soft);
-}
-
 .lp-step-pill strong {
   display: block;
   color: var(--lp-text);
   margin-bottom: 2px;
   font-size: 13px;
   font-weight: 600;
-}
-
-.lp-step-pill.is-final strong {
-  color: var(--lp-emerald);
 }
 
 .lp-step-pill span {
@@ -1710,12 +1772,15 @@
   .lp-steps-bar {
     grid-template-columns: 1fr;
   }
-  .lp-process-flow {
+  .lp-diagram-flow {
     flex-direction: column;
-    gap: 6px;
+    gap: 8px;
   }
-  .lp-process-arrow {
+  .lp-diagram-arrow {
     transform: rotate(90deg);
+  }
+  .lp-eco-tutor-pills {
+    grid-template-columns: 1fr;
   }
   .lp-metrics-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
