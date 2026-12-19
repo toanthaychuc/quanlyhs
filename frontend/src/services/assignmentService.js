@@ -4,6 +4,7 @@
  */
 import supabase from '../lib/supabase';
 import { broadcastGlobalEvent, subscribeGlobalEvent } from './realtimeSync';
+import { runDedupedSync, invalidateSyncCache } from '../utils/syncThrottle';
 
 const LOCAL_KEY = 'edumanager_class_assignments_v2';
 
@@ -88,23 +89,25 @@ export async function getAssignments(forceSync = false) {
     return getLocalAssignments();
   }
 
-  try {
-    const { data, error } = await supabase
-      .from('assignments')
-      .select('*')
-      .order('created_at', { ascending: false });
+  return runDedupedSync('assignments:full', async () => {
+    try {
+      const { data, error } = await supabase
+        .from('assignments')
+        .select('*')
+        .order('created_at', { ascending: false });
 
-    if (error) throw error;
-    if (Array.isArray(data)) {
-      const formatted = data.map(rowToAssignment);
-      saveLocalAssignmentsList(formatted);
-      return formatted;
+      if (error) throw error;
+      if (Array.isArray(data)) {
+        const formatted = data.map(rowToAssignment);
+        saveLocalAssignmentsList(formatted);
+        return formatted;
+      }
+      return getLocalAssignments();
+    } catch (err) {
+      console.error('[assignmentService] getAssignments error:', err);
+      return getLocalAssignments();
     }
-    return getLocalAssignments();
-  } catch (err) {
-    console.error('[assignmentService] getAssignments error:', err);
-    return getLocalAssignments();
-  }
+  });
 }
 
 export function subscribeToAssignments(onChange) {
@@ -116,6 +119,7 @@ export function subscribeToAssignments(onChange) {
       'postgres_changes',
       { event: '*', schema: 'public', table: 'assignments' },
       () => {
+        invalidateSyncCache('assignments:');
         if (onChange) onChange();
       }
     )
@@ -169,6 +173,7 @@ export async function saveAssignment(asg) {
       .single();
 
     if (error) throw error;
+    invalidateSyncCache('assignments:');
     const saved = rowToAssignment(data);
     updateLocalAssignment(saved);
     notifyAssignmentsUpdated();
@@ -232,6 +237,7 @@ export async function saveAssignmentSubmission(asgId, studentId, submissionOrNul
       .single();
 
     if (error) throw error;
+    invalidateSyncCache('assignments:');
     const saved = rowToAssignment(data);
     updateLocalAssignment(saved);
     notifyAssignmentsUpdated();
@@ -255,6 +261,7 @@ export async function saveAllAssignments(assignments) {
       const rows = safeList.map(assignmentToRow);
       const { error } = await supabase.from('assignments').upsert(rows, { onConflict: 'id' });
       if (error) throw error;
+      invalidateSyncCache('assignments:');
     }
     notifyAssignmentsUpdated();
     return { success: true };
@@ -274,6 +281,7 @@ export async function deleteAssignment(id) {
   try {
     const { error } = await supabase.from('assignments').delete().eq('id', String(id));
     if (error) throw error;
+    invalidateSyncCache('assignments:');
     deleteLocalAssignment(id);
     notifyAssignmentsUpdated();
     return { success: true };

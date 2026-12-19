@@ -30,6 +30,7 @@ import AnimatedPopup from '../components/AnimatedPopup';
 import { exportStudentsToExcel, downloadTemplateExcel, parseStudentExcelFile } from '../utils/excelUtils';
 import { getClasses, saveAllClasses, deleteClass, subscribeToClasses } from '../services/classService';
 import { getSetting, saveSetting } from '../services/settingService';
+import { createFocusVisibilityHandler } from '../utils/syncThrottle';
 import {
   DEFAULT_AVATAR,
   getAllAppearances,
@@ -169,16 +170,11 @@ const Classes = () => {
       applyCloudClasses();
     });
     const handleClassesEvent = () => applyCloudClasses();
-    const handleVisible = () => {
-      if (document.visibilityState === 'visible') applyCloudClasses();
-    };
+    const handleVisible = createFocusVisibilityHandler(() => applyCloudClasses(), 30000);
 
     window.addEventListener('classes_updated', handleClassesEvent);
     window.addEventListener('focus', handleVisible);
     document.addEventListener('visibilitychange', handleVisible);
-    const pollId = setInterval(() => {
-      if (!document.hidden) applyCloudClasses();
-    }, 15000);
 
     return () => {
       active = false;
@@ -186,7 +182,6 @@ const Classes = () => {
       window.removeEventListener('classes_updated', handleClassesEvent);
       window.removeEventListener('focus', handleVisible);
       document.removeEventListener('visibilitychange', handleVisible);
-      clearInterval(pollId);
     };
   }, []);
 
@@ -232,16 +227,11 @@ const Classes = () => {
       setAppearancesMap(getCachedAppearances());
       syncAppearances();
     };
-    const handleFocus = () => {
-      if (document.visibilityState === 'visible') syncAppearances();
-    };
+    const handleFocus = createFocusVisibilityHandler(() => syncAppearances(), 30000);
 
     window.addEventListener('avatar_updated', handleLocalUpdate);
     window.addEventListener('focus', handleFocus);
     document.addEventListener('visibilitychange', handleFocus);
-    const pollId = setInterval(() => {
-      if (!document.hidden) syncAppearances();
-    }, 15000);
 
     return () => {
       active = false;
@@ -249,7 +239,6 @@ const Classes = () => {
       window.removeEventListener('avatar_updated', handleLocalUpdate);
       window.removeEventListener('focus', handleFocus);
       document.removeEventListener('visibilitychange', handleFocus);
-      clearInterval(pollId);
     };
   }, []);
 

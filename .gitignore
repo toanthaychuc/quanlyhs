@@ -51,3 +51,6 @@ replace_shapes.js
 swap_xy.js
 update_parallel_line.js
 check_supabase.js
+
+# Local video editing workspace (keep local only, never push to GitHub)
+Videos/

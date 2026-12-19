@@ -20,6 +20,7 @@ import { getClasses, getDisplayStudentCode } from '../services/classService';
 import { getAllExamSessions, getAllGamification } from '../services/examService';
 import { calculateRank } from '../utils/rankUtils';
 import { BADGES_CONFIG, parseUserBadges } from '../utils/badgeUtils';
+import { createFocusVisibilityHandler } from '../utils/syncThrottle';
 import {
   getAllAppearances,
   getCachedAppearances,
@@ -210,16 +211,11 @@ const Leaderboard = () => {
       setAppearancesMap(getCachedAppearances());
       refreshAppearances();
     };
-    const handleFocus = () => {
-      if (document.visibilityState === 'visible') refreshAppearances();
-    };
+    const handleFocus = createFocusVisibilityHandler(() => refreshAppearances(), 30000);
 
     window.addEventListener('avatar_updated', handleLocalAvatar);
     window.addEventListener('focus', handleFocus);
     document.addEventListener('visibilitychange', handleFocus);
-    const pollId = setInterval(() => {
-      if (!document.hidden) refreshAppearances();
-    }, 15000);
 
     return () => {
       active = false;
@@ -227,7 +223,6 @@ const Leaderboard = () => {
       window.removeEventListener('avatar_updated', handleLocalAvatar);
       window.removeEventListener('focus', handleFocus);
       document.removeEventListener('visibilitychange', handleFocus);
-      clearInterval(pollId);
     };
   }, [syncLeaderboardData]);
 

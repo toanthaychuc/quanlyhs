@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { MessageSquare, Globe, MonitorPlay, Mail, Edit2, Save, X, ExternalLink } from 'lucide-react';
 import { useRole } from '../context/RoleContext';
 import { getSetting, saveSetting, subscribeToSetting } from '../services/settingService';
+import { createFocusVisibilityHandler } from '../utils/syncThrottle';
 import './Forum.css';
 
 const DEFAULT_LINKS = {
@@ -50,21 +51,17 @@ const Forum = () => {
     const unsub = subscribeToSetting('social_links', () => {
       if (!isEditingRef.current) syncLinks();
     });
-    const handleVisible = () => {
-      if (document.visibilityState === 'visible' && !isEditingRef.current) syncLinks();
-    };
+    const handleVisible = createFocusVisibilityHandler(() => {
+      if (!isEditingRef.current) syncLinks();
+    }, 30000);
     window.addEventListener('focus', handleVisible);
     document.addEventListener('visibilitychange', handleVisible);
-    const pollId = setInterval(() => {
-      if (!document.hidden && !isEditingRef.current) syncLinks();
-    }, 15000);
 
     return () => {
       active = false;
       unsub();
       window.removeEventListener('focus', handleVisible);
       document.removeEventListener('visibilitychange', handleVisible);
-      clearInterval(pollId);
     };
   }, []);
 

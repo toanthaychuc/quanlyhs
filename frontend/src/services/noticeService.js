@@ -4,6 +4,7 @@
  */
 import supabase from '../lib/supabase';
 import { broadcastGlobalEvent, subscribeGlobalEvent } from './realtimeSync';
+import { runDedupedSync, invalidateSyncCache } from '../utils/syncThrottle';
 
 const LOCAL_KEY = 'edumanager_notices';
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -67,19 +68,21 @@ export async function getNotices(forceSync = false) {
     return getNoticesFromLocal();
   }
 
-  try {
-    const { data, error } = await supabase
-      .from('notices')
-      .select('*')
-      .order('created_at', { ascending: false });
-    if (error) throw error;
-    const notices = (data || []).map(rowToNotice);
-    saveNoticesListToLocal(notices);
-    return notices;
-  } catch (err) {
-    console.error('[noticeService] getNotices error:', err);
-    return getNoticesFromLocal();
-  }
+  return runDedupedSync('notices:full', async () => {
+    try {
+      const { data, error } = await supabase
+        .from('notices')
+        .select('*')
+        .order('created_at', { ascending: false });
+      if (error) throw error;
+      const notices = (data || []).map(rowToNotice);
+      saveNoticesListToLocal(notices);
+      return notices;
+    } catch (err) {
+      console.error('[noticeService] getNotices error:', err);
+      return getNoticesFromLocal();
+    }
+  });
 }
 
 export function subscribeToNotices(onChange) {
@@ -91,6 +94,7 @@ export function subscribeToNotices(onChange) {
       'postgres_changes',
       { event: '*', schema: 'public', table: 'notices' },
       () => {
+        invalidateSyncCache('notices:');
         if (onChange) onChange();
       }
     )
@@ -147,6 +151,7 @@ export async function saveNotice(notice) {
       throw error;
     }
 
+    invalidateSyncCache('notices:');
     const saved = rowToNotice(data);
     saveNoticeToLocal(saved);
     notifyNoticesUpdated({ id: saved.id });
@@ -186,6 +191,7 @@ export async function saveAllNotices(notices) {
     if (rows.length > 0) {
       const { error: upsertErr } = await supabase.from('notices').upsert(rows, { onConflict: 'id' });
       if (upsertErr) throw upsertErr;
+      invalidateSyncCache('notices:');
     }
 
     notifyNoticesUpdated();
@@ -207,6 +213,7 @@ export async function deleteNotice(noticeId) {
     if (noticeId && UUID_RE.test(String(noticeId))) {
       const { error } = await supabase.from('notices').delete().eq('id', String(noticeId));
       if (error) throw error;
+      invalidateSyncCache('notices:');
     }
     deleteNoticeFromLocal(noticeId);
     notifyNoticesUpdated();

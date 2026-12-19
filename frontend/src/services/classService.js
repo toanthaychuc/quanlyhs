@@ -4,6 +4,7 @@
  * Falls back gracefully if Supabase is not configured.
  */
 import supabase from '../lib/supabase';
+import { runDedupedSync, invalidateSyncCache } from '../utils/syncThrottle';
 const LOCAL_KEY = 'edumanager_classes_data_v2';
 
 // ─── Helpers ──────────────────────────────────────────────────────────────────
@@ -82,46 +83,48 @@ export async function getClasses(forceSync = false) {
     return getClassesFromLocal();
   }
 
-  try {
-    const [classRes, studentRes] = await Promise.all([
-      supabase.from('classes').select('*').order('created_at'),
-      supabase.from('students').select('*').order('created_at', { ascending: true }).order('id', { ascending: true }),
-    ]);
+  return runDedupedSync('classes:full', async () => {
+    try {
+      const [classRes, studentRes] = await Promise.all([
+        supabase.from('classes').select('*').order('created_at'),
+        supabase.from('students').select('*').order('created_at', { ascending: true }).order('id', { ascending: true }),
+      ]);
 
-    if (classRes.error) throw classRes.error;
-    if (studentRes.error) throw studentRes.error;
+      if (classRes.error) throw classRes.error;
+      if (studentRes.error) throw studentRes.error;
 
-    const dbClasses = classRes.data || [];
-    const dbStudents = studentRes.data || [];
+      const dbClasses = classRes.data || [];
+      const dbStudents = studentRes.data || [];
 
-    // Map students by class_id from DB
-    const studentsByClass = {};
-    for (const s of dbStudents) {
-      if (!studentsByClass[s.class_id]) studentsByClass[s.class_id] = [];
-      studentsByClass[s.class_id].push(rowToStudent(s));
-    }
+      // Map students by class_id from DB
+      const studentsByClass = {};
+      for (const s of dbStudents) {
+        if (!studentsByClass[s.class_id]) studentsByClass[s.class_id] = [];
+        studentsByClass[s.class_id].push(rowToStudent(s));
+      }
 
-    // Base result from DB
-    const mergedClasses = dbClasses.map(row => {
-      const classStudents = studentsByClass[row.id] || [];
-      // Sort students by the explicitly saved order index to perfectly preserve Excel order
-      classStudents.sort((a, b) => {
-         const orderA = a.scores?._order !== undefined ? Number(a.scores._order) : 999999;
-         const orderB = b.scores?._order !== undefined ? Number(b.scores._order) : 999999;
-         return orderA - orderB;
+      // Base result from DB
+      const mergedClasses = dbClasses.map(row => {
+        const classStudents = studentsByClass[row.id] || [];
+        // Sort students by the explicitly saved order index to perfectly preserve Excel order
+        classStudents.sort((a, b) => {
+           const orderA = a.scores?._order !== undefined ? Number(a.scores._order) : 999999;
+           const orderB = b.scores?._order !== undefined ? Number(b.scores._order) : 999999;
+           return orderA - orderB;
+        });
+        return {
+          ...rowToClass(row),
+          students: classStudents,
+        };
       });
-      return {
-        ...rowToClass(row),
-        students: classStudents,
-      };
-    });
 
-    saveClassesToLocalList(mergedClasses);
-    return mergedClasses;
-  } catch (err) {
-    console.error('[classService] getClasses error, using localStorage fallback:', err);
-    return getClassesFromLocal();
-  }
+      saveClassesToLocalList(mergedClasses);
+      return mergedClasses;
+    } catch (err) {
+      console.error('[classService] getClasses error, using localStorage fallback:', err);
+      return getClassesFromLocal();
+    }
+  });
 }
 
 export function subscribeToClasses(onChange) {
@@ -132,12 +135,18 @@ export function subscribeToClasses(onChange) {
     .on(
       'postgres_changes',
       { event: '*', schema: 'public', table: 'classes' },
-      () => { if (onChange) onChange(); }
+      () => {
+        invalidateSyncCache('classes:');
+        if (onChange) onChange();
+      }
     )
     .on(
       'postgres_changes',
       { event: '*', schema: 'public', table: 'students' },
-      () => { if (onChange) onChange(); }
+      () => {
+        invalidateSyncCache('classes:');
+        if (onChange) onChange();
+      }
     )
     .subscribe();
 
@@ -166,6 +175,7 @@ function getClassesFromLocal() {
  */
 export async function saveClass(cls) {
   if (!isSupabaseReady()) {
+    invalidateSyncCache('classes:');
     saveClassToLocal(cls);
     notifyClassesUpdated();
     return { success: true };
@@ -229,6 +239,7 @@ export async function saveClass(cls) {
       if (clearErr) throw clearErr;
     }
 
+    invalidateSyncCache('classes:');
     saveClassToLocal(cls);
     notifyClassesUpdated();
     return { success: true };
@@ -277,6 +288,7 @@ export async function deleteClass(classId) {
   try {
     const { error } = await supabase.from('classes').delete().eq('id', classId);
     if (error) throw error;
+    invalidateSyncCache('classes:');
     deleteClassFromLocal(classId);
     notifyClassesUpdated();
     return { success: true };

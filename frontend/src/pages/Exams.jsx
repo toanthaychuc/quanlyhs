@@ -12,6 +12,7 @@ import {
 import { Download as I_Download, ArrowDownToLine as I_ArrowDownToLine } from 'lucide';
 import AnimatedIcon from '../components/AnimatedIcon';
 import { useRole } from '../context/RoleContext';
+import { createFocusVisibilityHandler } from '../utils/syncThrottle';
 import { useLocation, useNavigate } from 'react-router-dom';
 import MathView from '../components/MathView';
 import LatexCodeEditor from '../components/LatexCodeEditor';
@@ -330,22 +331,14 @@ const Exams = () => {
         syncExamsFromCloud();
       }
     };
-    const handleVisibilityOrFocus = () => {
-      if (document.visibilityState === 'visible') {
-        syncExamsFromCloud();
-      }
-    };
+    const handleVisibilityOrFocus = createFocusVisibilityHandler(() => {
+      syncExamsFromCloud();
+    }, 30000);
 
     window.addEventListener('exams_updated', handleExamsUpdated);
     window.addEventListener('storage', handleStorageUpdated);
     window.addEventListener('focus', handleVisibilityOrFocus);
     document.addEventListener('visibilitychange', handleVisibilityOrFocus);
-
-    const pollInterval = setInterval(() => {
-      if (!document.hidden) {
-        syncExamsFromCloud();
-      }
-    }, 15000);
 
     return () => {
       active = false;
@@ -354,7 +347,6 @@ const Exams = () => {
       window.removeEventListener('storage', handleStorageUpdated);
       window.removeEventListener('focus', handleVisibilityOrFocus);
       document.removeEventListener('visibilitychange', handleVisibilityOrFocus);
-      clearInterval(pollInterval);
     };
   }, []);
 

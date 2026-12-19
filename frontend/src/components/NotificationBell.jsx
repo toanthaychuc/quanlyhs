@@ -5,10 +5,11 @@ import { useNavigate } from 'react-router-dom';
 import { useRole } from '../context/RoleContext';
 import { getClasses, subscribeToClasses, getDisplayStudentCode } from '../services/classService';
 import { getNotices, subscribeToNotices } from '../services/noticeService';
-import { getExams, getStudentHistory, subscribeToExams, getAllExamRooms, subscribeToExamRooms } from '../services/examService';
+import { getExamsMetadata, getStudentSubmittedExamIds, subscribeToExams, getActiveExamRooms, subscribeToExamRooms } from '../services/examService';
 import { getAssignments, subscribeToAssignments } from '../services/assignmentService';
-import { getDocuments, subscribeToDocuments } from '../services/documentService';
+import { getDocumentsMetadata, subscribeToDocuments } from '../services/documentService';
 import { getSetting } from '../services/settingService';
+import { createFocusVisibilityHandler } from '../utils/syncThrottle';
 import './NotificationBell.css';
 
 import { Bell as I_Bell, BellRing as I_BellRing } from 'lucide';
@@ -390,17 +391,17 @@ const NotificationBell = () => {
 
       // 2. VỚI HỌC SINH: BÀI TẬP, ĐỀ THI, PHÒNG THI TRỰC TUYẾN, TÀI LIỆU
       if (isStudent && currentStudentId) {
-        const [exams, assignments, documents, activeRooms, history, customDocCats] = await Promise.all([
-          getExams(true).then((d) => d || []),
+        const [exams, assignments, documents, activeRooms, submittedExamIdList, customDocCats] = await Promise.all([
+          getExamsMetadata().then((d) => d || []),
           getAssignments(true).then((d) => d || []),
-          getDocuments(true).then((d) => d || []),
-          getAllExamRooms().catch(() => []),
-          getStudentHistory(currentStudentId).then((d) => d || {}),
+          getDocumentsMetadata().then((d) => d || []),
+          getActiveExamRooms().catch(() => []),
+          getStudentSubmittedExamIds(currentStudentId).then((d) => d || []),
           getSetting('custom_doc_categories').catch(() => null),
         ]);
         if (seq !== fetchSeqRef.current) return;
 
-        const submittedExamIds = new Set(Object.keys(history || {}));
+        const submittedExamIds = new Set(submittedExamIdList);
         const customCatMap = new Map();
         try {
           const cachedCats = JSON.parse(localStorage.getItem('edumanager_custom_doc_categories') || '[]');
@@ -543,7 +544,6 @@ const NotificationBell = () => {
     };
 
     fetchNotifications();
-    const interval = setInterval(fetchNotifications, 20000);
     const timeTick = setInterval(() => setNowTick(Date.now()), 60000);
 
     const unsubDocs = subscribeToDocuments(scheduleFetch);
@@ -553,12 +553,10 @@ const NotificationBell = () => {
     const unsubAssignments = subscribeToAssignments(scheduleFetch);
     const unsubClasses = subscribeToClasses(scheduleFetch);
 
-    const handleVisible = () => {
-      if (document.visibilityState === 'visible') {
-        setNowTick(Date.now());
-        scheduleFetch();
-      }
-    };
+    const handleVisible = createFocusVisibilityHandler(() => {
+      setNowTick(Date.now());
+      scheduleFetch();
+    }, 60000);
     const handleStorage = (e) => {
       if (
         e.key === 'edumanager_notices' ||
@@ -583,7 +581,6 @@ const NotificationBell = () => {
 
     return () => {
       if (debounceTimerRef.current) clearTimeout(debounceTimerRef.current);
-      clearInterval(interval);
       clearInterval(timeTick);
       unsubDocs();
       unsubExams();

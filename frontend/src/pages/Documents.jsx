@@ -28,6 +28,7 @@ import {
 } from '../services/documentService';
 import { getSetting, saveSetting } from '../services/settingService';
 import { getClasses } from '../services/classService';
+import { createFocusVisibilityHandler } from '../utils/syncThrottle';
 import AnimatedPopup from '../components/AnimatedPopup';
 import './Documents.css';
 
@@ -182,20 +183,13 @@ const Documents = () => {
     const handleLocalDocEvent = () => {
       if (active) setDocuments(getLocalDocuments());
     };
-    const handleVisibilityOrFocus = () => {
-      if (document.visibilityState === 'visible') {
-        syncFromCloud(() => active);
-      }
-    };
+    const handleVisibilityOrFocus = createFocusVisibilityHandler(() => {
+      syncFromCloud(() => active);
+    }, 30000);
 
     window.addEventListener('documents_updated', handleLocalDocEvent);
     window.addEventListener('focus', handleVisibilityOrFocus);
     document.addEventListener('visibilitychange', handleVisibilityOrFocus);
-    const interval = setInterval(() => {
-      if (document.visibilityState === 'visible') {
-        syncFromCloud(() => active);
-      }
-    }, 15000);
 
     return () => {
       active = false;
@@ -203,7 +197,6 @@ const Documents = () => {
       window.removeEventListener('documents_updated', handleLocalDocEvent);
       window.removeEventListener('focus', handleVisibilityOrFocus);
       document.removeEventListener('visibilitychange', handleVisibilityOrFocus);
-      clearInterval(interval);
     };
   }, [syncFromCloud]);
 

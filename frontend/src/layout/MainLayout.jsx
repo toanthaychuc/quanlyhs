@@ -52,6 +52,7 @@ import {
   syncProfileAppearance,
   subscribeToAppearances,
 } from '../utils/avatarUtils';
+import { createFocusVisibilityHandler } from '../utils/syncThrottle';
 import './MainLayout.css';
 
 export const DEFAULT_GUEST_ALLOWED_PATHS = ['/exams', '/documents', '/forum', '/math-eng'];
@@ -522,9 +523,7 @@ const MainLayout = () => {
     syncFromCloud();
 
     const unsubAppearances = subscribeToAppearances(syncFromCloud);
-    const handleFocus = () => {
-      if (document.visibilityState === 'visible') syncFromCloud();
-    };
+    const handleFocus = createFocusVisibilityHandler(() => syncFromCloud(), 30000);
 
     window.addEventListener('avatar_updated', syncAppearance);
     window.addEventListener('storage', syncAppearance);

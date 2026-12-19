@@ -4,6 +4,7 @@ import { useDebouncedValue } from '../hooks/useDebouncedValue';
 import { Plus, X, Edit, Trash2, Upload, FileText, ChevronRight, Save, Sigma, Search, SquareSigma, BookOpen, Download, PanelLeftClose, PanelLeftOpen } from 'lucide-react';
 import { useRole } from '../context/RoleContext';
 import { getFormulas, getLocalFormulas, getFormulaCachedSvgs, addFormula, updateFormula, deleteFormula, updateFormulaOrders, subscribeToFormulas } from '../services/formulaService';
+import { createFocusVisibilityHandler } from '../utils/syncThrottle';
 import MathView from '../components/MathView';
 import LatexCodeEditor from '../components/LatexCodeEditor';
 import AnimatedPopup from '../components/AnimatedPopup';
@@ -287,9 +288,7 @@ const Formulas = () => {
   useEffect(() => {
     fetchFormulas();
     const unsub = subscribeToFormulas(() => fetchFormulas());
-    const handleVisible = () => {
-      if (document.visibilityState === 'visible') fetchFormulas();
-    };
+    const handleVisible = createFocusVisibilityHandler(() => fetchFormulas(), 30000);
     window.addEventListener('focus', handleVisible);
     document.addEventListener('visibilitychange', handleVisible);
     return () => {

@@ -4,6 +4,7 @@
  */
 import supabase from '../lib/supabase';
 import { broadcastGlobalEvent, subscribeGlobalEvent } from './realtimeSync';
+import { runDedupedSync, invalidateSyncCache } from '../utils/syncThrottle';
 
 const LOCAL_KEY = 'edumanager_teacher_documents';
 
@@ -66,23 +67,52 @@ export async function getDocuments(forceSync = false) {
     return getLocalDocuments();
   }
 
-  try {
-    const { data, error } = await supabase
-      .from('documents')
-      .select('*')
-      .order('created_at', { ascending: false });
+  return runDedupedSync('documents:full', async () => {
+    try {
+      const { data, error } = await supabase
+        .from('documents')
+        .select('*')
+        .order('created_at', { ascending: false });
 
-    if (error) throw error;
-    if (Array.isArray(data)) {
-      const formatted = data.map(rowToDoc);
-      setLocalDocuments(formatted);
-      return formatted;
+      if (error) throw error;
+      if (Array.isArray(data)) {
+        const formatted = data.map(rowToDoc);
+        setLocalDocuments(formatted);
+        return formatted;
+      }
+      return getLocalDocuments();
+    } catch (err) {
+      console.error('[documentService] getDocuments error:', err);
+      return getLocalDocuments();
     }
-    return getLocalDocuments();
-  } catch (err) {
-    console.error('[documentService] getDocuments error:', err);
+  });
+}
+
+/**
+ * Lightweight metadata-only fetch (excludes base64 cover_url) for notifications/checks.
+ */
+export async function getDocumentsMetadata() {
+  if (!isSupabaseReady()) {
     return getLocalDocuments();
   }
+
+  return runDedupedSync('documents:meta', async () => {
+    try {
+      const { data, error } = await supabase
+        .from('documents')
+        .select('id, title, category, sub_category, subject, drive_link, created_at, updated_at')
+        .order('created_at', { ascending: false });
+
+      if (error) throw error;
+      if (Array.isArray(data)) {
+        return data.map(rowToDoc);
+      }
+      return getLocalDocuments();
+    } catch (err) {
+      console.error('[documentService] getDocumentsMetadata error:', err);
+      return getLocalDocuments();
+    }
+  });
 }
 
 export async function saveDocument(doc) {
@@ -110,6 +140,7 @@ export async function saveDocument(doc) {
       .single();
 
     if (error) throw error;
+    invalidateSyncCache('documents:');
     const savedDoc = rowToDoc(data);
     saveLocalDocument(savedDoc);
     notifyDocumentsUpdated({ id: savedDoc.id });
@@ -134,6 +165,7 @@ export async function saveAllDocuments(docs) {
     const rows = docs.map(docToRow);
     const { error } = await supabase.from('documents').upsert(rows, { onConflict: 'id' });
     if (error) throw error;
+    invalidateSyncCache('documents:');
     notifyDocumentsUpdated();
     return { success: true };
   } catch (err) {
@@ -152,6 +184,7 @@ export async function deleteDocument(id) {
   try {
     const { error } = await supabase.from('documents').delete().eq('id', String(id));
     if (error) throw error;
+    invalidateSyncCache('documents:');
     deleteLocalDocument(id);
     notifyDocumentsUpdated({ id, deleted: true });
     return { success: true };
@@ -173,7 +206,10 @@ export function subscribeToDocuments(onChange) {
     .on(
       'postgres_changes',
       { event: '*', schema: 'public', table: 'documents' },
-      (payload) => onChange(payload)
+      (payload) => {
+        invalidateSyncCache('documents:');
+        onChange(payload);
+      }
     )
     .subscribe();
 

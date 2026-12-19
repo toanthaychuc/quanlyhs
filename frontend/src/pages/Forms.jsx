@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { FileText, Plus, Trash2, ExternalLink, Save, X, Edit2, ClipboardList } from 'lucide-react';
 import { useRole } from '../context/RoleContext';
 import { getSetting, saveSetting, subscribeToSetting } from '../services/settingService';
+import { createFocusVisibilityHandler } from '../utils/syncThrottle';
 import './Forms.css';
 
 const Forms = () => {
@@ -42,21 +43,17 @@ const Forms = () => {
     const unsub = subscribeToSetting('school_forms', () => {
       if (!isEditingRef.current) syncForms();
     });
-    const handleVisible = () => {
-      if (document.visibilityState === 'visible' && !isEditingRef.current) syncForms();
-    };
+    const handleVisible = createFocusVisibilityHandler(() => {
+      if (!isEditingRef.current) syncForms();
+    }, 30000);
     window.addEventListener('focus', handleVisible);
     document.addEventListener('visibilitychange', handleVisible);
-    const pollId = setInterval(() => {
-      if (!document.hidden && !isEditingRef.current) syncForms();
-    }, 15000);
 
     return () => {
       active = false;
       unsub();
       window.removeEventListener('focus', handleVisible);
       document.removeEventListener('visibilitychange', handleVisible);
-      clearInterval(pollId);
     };
   }, []);
 

@@ -30,6 +30,7 @@ import {
 import { useLocation } from 'react-router-dom';
 import { useRole } from '../context/RoleContext';
 import { getClasses, subscribeToClasses } from '../services/classService';
+import { createFocusVisibilityHandler } from '../utils/syncThrottle';
 import {
   getAssignments,
   saveAssignment,
@@ -155,16 +156,11 @@ const Assignments = () => {
 
     const unsubAsg = subscribeToAssignments(syncAssignmentsFromCloud);
     const handleAsgUpdated = () => syncAssignmentsFromCloud();
-    const handleVisible = () => {
-      if (document.visibilityState === 'visible') syncAssignmentsFromCloud();
-    };
+    const handleVisible = createFocusVisibilityHandler(() => syncAssignmentsFromCloud(), 30000);
 
     window.addEventListener('assignments_updated', handleAsgUpdated);
     window.addEventListener('focus', handleVisible);
     document.addEventListener('visibilitychange', handleVisible);
-    const pollId = setInterval(() => {
-      if (!document.hidden) syncAssignmentsFromCloud();
-    }, 15000);
 
     return () => {
       active = false;
@@ -172,7 +168,6 @@ const Assignments = () => {
       window.removeEventListener('assignments_updated', handleAsgUpdated);
       window.removeEventListener('focus', handleVisible);
       document.removeEventListener('visibilitychange', handleVisible);
-      clearInterval(pollId);
     };
   }, []);
 

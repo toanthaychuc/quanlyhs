@@ -54,6 +54,7 @@ import {
   subscribeToAppearances,
 } from '../utils/avatarUtils';
 import BadgeDetailModal from '../components/BadgeDetailModal';
+import { createFocusVisibilityHandler } from '../utils/syncThrottle';
 import './Dashboard.css';
 
 const CURRICULUM_MAP = {
@@ -238,12 +239,10 @@ const Dashboard = () => {
 
     const unsubNotices = subscribeToNotices(syncNoticesFromCloud);
     const handleNoticesUpdated = () => syncNoticesFromCloud();
-    const handleVisible = () => {
-      if (document.visibilityState === 'visible') {
-        setNowTick(Date.now());
-        syncNoticesFromCloud();
-      }
-    };
+    const handleVisible = createFocusVisibilityHandler(() => {
+      setNowTick(Date.now());
+      syncNoticesFromCloud();
+    }, 30000);
     const handleStorage = (e) => {
       if (e.key === 'edumanager_notices') syncNoticesFromCloud();
     };
@@ -252,12 +251,6 @@ const Dashboard = () => {
     window.addEventListener('storage', handleStorage);
     window.addEventListener('focus', handleVisible);
     document.addEventListener('visibilitychange', handleVisible);
-    const pollId = setInterval(() => {
-      if (!document.hidden) {
-        setNowTick(Date.now());
-        syncNoticesFromCloud();
-      }
-    }, 15000);
 
     return () => {
       active = false;
@@ -266,7 +259,6 @@ const Dashboard = () => {
       window.removeEventListener('storage', handleStorage);
       window.removeEventListener('focus', handleVisible);
       document.removeEventListener('visibilitychange', handleVisible);
-      clearInterval(pollId);
     };
   }, []);
 
@@ -328,9 +320,7 @@ const Dashboard = () => {
     const unsubClasses = subscribeToClasses(loadData);
     const unsubExams = subscribeToExams(loadData);
     const unsubAssignments = subscribeToAssignments(loadData);
-    const handleVisible = () => {
-      if (document.visibilityState === 'visible') loadData();
-    };
+    const handleVisible = createFocusVisibilityHandler(() => loadData(), 30000);
 
     window.addEventListener('classes_updated', loadData);
     window.addEventListener('exams_updated', loadData);
@@ -481,9 +471,7 @@ const Dashboard = () => {
     syncFromCloud();
 
     const unsubAppearances = subscribeToAppearances(syncFromCloud);
-    const handleFocus = () => {
-      if (document.visibilityState === 'visible') syncFromCloud();
-    };
+    const handleFocus = createFocusVisibilityHandler(() => syncFromCloud(), 30000);
 
     window.addEventListener('avatar_updated', syncFromStorage);
     window.addEventListener('storage', syncFromStorage);

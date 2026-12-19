@@ -1,5 +1,6 @@
 import supabase from '../lib/supabase';
 import { getSetting, saveSetting } from '../services/settingService';
+import { runDedupedSync, invalidateSyncCache } from '../utils/syncThrottle';
 
 export const AVATAR_OPTIONS = [
   '/avatars/dino-green.jpg',
@@ -145,6 +146,7 @@ export async function saveProfileAppearance({ avatar, frame, isTeacher, studentI
   if (isTeacher) {
     await saveSetting(TEACHER_APPEARANCE_SETTING_KEY, payload);
   }
+  invalidateSyncCache('appearances:');
 }
 
 export async function syncTeacherProfileAppearance() {
@@ -199,45 +201,47 @@ export async function getAllAppearances(forceSync = true) {
     return getCachedAppearances();
   }
 
-  try {
-    const { data, error } = await supabase
-      .from('system_settings')
-      .select('key, value')
-      .or(`key.like.${APPEARANCE_KEY_PREFIX}%,key.eq.${TEACHER_APPEARANCE_SETTING_KEY}`);
-
-    if (error) throw error;
-
-    const map = {};
-    let legacyTeacher = null;
-
-    for (const row of data || []) {
-      const val = row?.value;
-      if (!val || typeof val !== 'object' || !val.avatar) continue;
-      const entry = {
-        avatar: normalizeAvatarUrl(val.avatar),
-        frame: val.frame || 'default',
-      };
-      if (row.key === TEACHER_APPEARANCE_SETTING_KEY) {
-        legacyTeacher = entry;
-      } else if (row.key?.startsWith(APPEARANCE_KEY_PREFIX)) {
-        const id = row.key.slice(APPEARANCE_KEY_PREFIX.length);
-        if (id) map[id] = entry;
-      }
-    }
-
-    if (!map.teacher && legacyTeacher) {
-      map.teacher = legacyTeacher;
-    }
-
+  return runDedupedSync('appearances:all', async () => {
     try {
-      localStorage.setItem(ALL_APPEARANCES_CACHE_KEY, JSON.stringify(map));
-    } catch {}
+      const { data, error } = await supabase
+        .from('system_settings')
+        .select('key, value')
+        .or(`key.like.${APPEARANCE_KEY_PREFIX}%,key.eq.${TEACHER_APPEARANCE_SETTING_KEY}`);
 
-    return map;
-  } catch (err) {
-    console.error('[avatarUtils] getAllAppearances error:', err);
-    return getCachedAppearances();
-  }
+      if (error) throw error;
+
+      const map = {};
+      let legacyTeacher = null;
+
+      for (const row of data || []) {
+        const val = row?.value;
+        if (!val || typeof val !== 'object' || !val.avatar) continue;
+        const entry = {
+          avatar: normalizeAvatarUrl(val.avatar),
+          frame: val.frame || 'default',
+        };
+        if (row.key === TEACHER_APPEARANCE_SETTING_KEY) {
+          legacyTeacher = entry;
+        } else if (row.key?.startsWith(APPEARANCE_KEY_PREFIX)) {
+          const id = row.key.slice(APPEARANCE_KEY_PREFIX.length);
+          if (id) map[id] = entry;
+        }
+      }
+
+      if (!map.teacher && legacyTeacher) {
+        map.teacher = legacyTeacher;
+      }
+
+      try {
+        localStorage.setItem(ALL_APPEARANCES_CACHE_KEY, JSON.stringify(map));
+      } catch {}
+
+      return map;
+    } catch (err) {
+      console.error('[avatarUtils] getAllAppearances error:', err);
+      return getCachedAppearances();
+    }
+  }, 10000);
 }
 
 /**
@@ -254,6 +258,7 @@ export function subscribeToAppearances(onChange) {
       (payload) => {
         const key = payload?.new?.key || payload?.old?.key || '';
         if (key.startsWith(APPEARANCE_KEY_PREFIX) || key === TEACHER_APPEARANCE_SETTING_KEY) {
+          invalidateSyncCache('appearances:');
           if (onChange) onChange(payload);
         }
       }
