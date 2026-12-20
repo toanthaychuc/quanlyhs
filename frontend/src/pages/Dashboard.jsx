@@ -36,7 +36,7 @@ import { GRADE_11_CURRICULUM } from '../data/grade11Curriculum';
 import { GRADE_12_CURRICULUM } from '../data/grade12Curriculum';
 import DailyReview from '../components/DailyReview';
 import { getClasses, subscribeToClasses, getDisplayStudentCode } from '../services/classService';
-import { getExams, getStudentHistory, getGamification, subscribeToExams } from '../services/examService';
+import { getExamsMetadata, getExamsByIds, getStudentHistory, getGamification, subscribeToExams } from '../services/examService';
 import { getNotices, saveNotice, deleteNotice, subscribeToNotices } from '../services/noticeService';
 import { getAssignments, subscribeToAssignments } from '../services/assignmentService';
 import { calculateRank } from '../utils/rankUtils';
@@ -281,15 +281,15 @@ const Dashboard = () => {
     let active = true;
     const loadData = async () => {
       try {
-        const [classes, exams, assignments] = await Promise.all([
+        const [classes, examsMeta, assignments] = await Promise.all([
           getClasses(true),
-          getExams(true),
+          getExamsMetadata(),
           getAssignments(true),
         ]);
         if (!active) return;
 
         setClassList(classes || []);
-        setAllExamsList(exams || []);
+        setAllExamsList(examsMeta || []);
         setAllAssignmentsList(Array.isArray(assignments) ? assignments : []);
 
         const matchedStudent = findStudentInfoInClasses(classes || [], currentStudentId);
@@ -305,7 +305,13 @@ const Dashboard = () => {
           if (!active) return;
 
           setCompletedExamsMap(history || {});
-          const stats = computeStudentAnalytics(history || {}, exams || []);
+          const completedIds = Object.keys(history || {});
+          const analyticsExams = completedIds.length > 0
+            ? await getExamsByIds(completedIds)
+            : [];
+          if (!active) return;
+
+          const stats = computeStudentAnalytics(history || {}, analyticsExams);
           setAnalyticsStats(stats);
           setWeakTopics(getWeakTopics(stats, 3));
           setGamificationData(myGami);
@@ -765,7 +771,7 @@ const Dashboard = () => {
   const teacherStats = {
     totalClasses: classList.length,
     totalStudents: classList.reduce((sum, cls) => sum + (cls.students?.length || 0), 0),
-    totalExams: (allExamsList || []).filter(e => Array.isArray(e.questions) && e.questions.length > 0).length,
+    totalExams: (allExamsList || []).filter(e => !e.isHidden).length,
     recentAssignments: [],
     needsAttention: [],
     classAverages: []

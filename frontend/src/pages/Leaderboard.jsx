@@ -17,7 +17,7 @@ import { useRole } from '../context/RoleContext';
 import StudentName from '../components/StudentName';
 import EmojiRankIcon from '../components/EmojiRankIcon';
 import { getClasses, getDisplayStudentCode } from '../services/classService';
-import { getAllExamSessions, getAllGamification } from '../services/examService';
+import { getExamSessionsSummary, getAllGamification } from '../services/examService';
 import { calculateRank } from '../utils/rankUtils';
 import { BADGES_CONFIG, parseUserBadges } from '../utils/badgeUtils';
 import { createFocusVisibilityHandler } from '../utils/syncThrottle';
@@ -164,7 +164,7 @@ const Leaderboard = () => {
         const [freshClasses, gamiAll, sessionsByExam, freshAppearances] = await Promise.all([
           getClasses(forceSync),
           getAllGamification(),
-          getAllExamSessions(),
+          getExamSessionsSummary(),
           getAllAppearances(forceSync),
         ]);
         if (!isActive()) return;

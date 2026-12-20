@@ -1,4 +1,5 @@
 import supabase from '../lib/supabase';
+import { runDedupedSync, invalidateSyncCache } from '../utils/syncThrottle';
 
 export const updateFormulaOrders = async (formulas) => {
   const updates = formulas.map((f, index) => {
@@ -14,6 +15,7 @@ export const updateFormulaOrders = async (formulas) => {
     console.error('Error updating formula orders:', errors);
     throw new Error('Failed to update formula orders');
   }
+  invalidateSyncCache('formulas:list');
   return true;
 };
 
@@ -40,22 +42,24 @@ export const saveLocalFormulas = (list) => {
 
 export const getFormulaCachedSvgs = async (id) => {
   if (!id) return {};
-  try {
-    const { data, error } = await supabase
-      .from('formulas')
-      .select('cached_svgs')
-      .eq('id', id)
-      .single();
+  return runDedupedSync(`formulas:svgs:${id}`, async () => {
+    try {
+      const { data, error } = await supabase
+        .from('formulas')
+        .select('cached_svgs')
+        .eq('id', id)
+        .single();
 
-    if (error) {
-      console.warn('[formulaService] Error fetching cached_svgs for formula:', id, error);
+      if (error) {
+        console.warn('[formulaService] Error fetching cached_svgs for formula:', id, error);
+        return {};
+      }
+      return data?.cached_svgs || {};
+    } catch (err) {
+      console.warn('[formulaService] Error fetching cached_svgs:', err);
       return {};
     }
-    return data?.cached_svgs || {};
-  } catch (err) {
-    console.warn('[formulaService] Error fetching cached_svgs:', err);
-    return {};
-  }
+  }, 60000);
 };
 
 export const subscribeToFormulas = (onChange) => {
@@ -64,7 +68,11 @@ export const subscribeToFormulas = (onChange) => {
     .on(
       'postgres_changes',
       { event: '*', schema: 'public', table: 'formulas' },
-      () => {
+      (payload) => {
+        const changedId = payload?.new?.id || payload?.old?.id;
+        invalidateSyncCache('formulas:list');
+        if (changedId) invalidateSyncCache(`formulas:svgs:${changedId}`);
+        else invalidateSyncCache('formulas:svgs:');
         if (onChange) onChange();
       }
     )
@@ -78,30 +86,32 @@ export const subscribeToFormulas = (onChange) => {
 };
 
 export const getFormulas = async () => {
-  try {
-    // Tải danh sách công thức nhẹ (không kèm 8MB ảnh SVG thô) để giao diện mở tức thì
-    const { data, error } = await supabase
-      .from('formulas')
-      .select('id, title, content, order_index, class_level, created_at, updated_at')
-      .order('order_index', { ascending: true });
+  return runDedupedSync('formulas:list', async () => {
+    try {
+      // Tải danh sách công thức nhẹ (không kèm 8MB ảnh SVG thô) để giao diện mở tức thì
+      const { data, error } = await supabase
+        .from('formulas')
+        .select('id, title, content, order_index, class_level, created_at, updated_at')
+        .order('order_index', { ascending: true });
 
-    if (error) {
-      console.error('[formulaService] Error fetching formulas from Supabase:', error);
-      const local = getLocalFormulas();
-      if (local && local.length > 0) return local;
-      throw error;
+      if (error) {
+        console.error('[formulaService] Error fetching formulas from Supabase:', error);
+        const local = getLocalFormulas();
+        if (local && local.length > 0) return local;
+        throw error;
+      }
+
+      if (Array.isArray(data)) {
+        saveLocalFormulas(data);
+        return data;
+      }
+
+      return getLocalFormulas();
+    } catch (err) {
+      console.warn('[formulaService] Network failed, using local formulas:', err);
+      return getLocalFormulas();
     }
-
-    if (Array.isArray(data)) {
-      saveLocalFormulas(data);
-      return data;
-    }
-
-    return getLocalFormulas();
-  } catch (err) {
-    console.warn('[formulaService] Network failed, using local formulas:', err);
-    return getLocalFormulas();
-  }
+  }, 5000);
 };
 
 export const addFormula = async (formula) => {
@@ -119,10 +129,12 @@ export const addFormula = async (formula) => {
           .insert([rest])
           .select();
         if (fallbackRes.error) throw fallbackRes.error;
+        invalidateSyncCache('formulas:');
         return fallbackRes.data[0];
       }
       throw error;
     }
+    invalidateSyncCache('formulas:');
     return data[0];
   } catch (err) {
     console.error('Error adding formula:', err);
@@ -147,10 +159,14 @@ export const updateFormula = async (id, updates) => {
           .eq('id', id)
           .select();
         if (fallbackRes.error) throw fallbackRes.error;
+        invalidateSyncCache('formulas:list');
+        invalidateSyncCache(`formulas:svgs:${id}`);
         return fallbackRes.data[0];
       }
       throw error;
     }
+    invalidateSyncCache('formulas:list');
+    invalidateSyncCache(`formulas:svgs:${id}`);
     return data[0];
   } catch (err) {
     console.error('Error updating formula:', err);
@@ -168,5 +184,7 @@ export const deleteFormula = async (id) => {
     console.error('Error deleting formula:', error);
     throw error;
   }
+  invalidateSyncCache('formulas:list');
+  invalidateSyncCache(`formulas:svgs:${id}`);
   return true;
 };

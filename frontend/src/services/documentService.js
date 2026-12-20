@@ -7,6 +7,8 @@ import { broadcastGlobalEvent, subscribeGlobalEvent } from './realtimeSync';
 import { runDedupedSync, invalidateSyncCache } from '../utils/syncThrottle';
 
 const LOCAL_KEY = 'edumanager_teacher_documents';
+const COVER_BUCKET = 'tikz-assets';
+const COVER_FOLDER = 'doc-covers';
 
 const isSupabaseReady = () =>
   Boolean(import.meta.env.VITE_SUPABASE_URL && import.meta.env.VITE_SUPABASE_ANON_KEY);
@@ -249,4 +251,53 @@ function saveLocalDocument(doc) {
 function deleteLocalDocument(id) {
   const list = getLocalDocuments().filter((d) => String(d.id) !== String(id));
   setLocalDocuments(list);
+}
+
+/**
+ * Upload a compressed document cover (WebP/PNG data URL) to Supabase Storage CDN
+ * under `tikz-assets/doc-covers/` so it uses Cached Egress instead of DB Egress.
+ * Falls back to returning the original dataUrl if upload fails or MIME is unsupported.
+ */
+export async function uploadDocumentCoverToCdn(dataUrl, docId = 'cover') {
+  if (!dataUrl || typeof dataUrl !== 'string' || !isSupabaseReady()) {
+    return dataUrl;
+  }
+
+  const match = dataUrl.match(/^data:(image\/(?:webp|png));base64,(.+)$/i);
+  if (!match) {
+    return dataUrl;
+  }
+
+  const contentType = match[1].toLowerCase();
+  const ext = contentType === 'image/png' ? 'png' : 'webp';
+  const safeId = String(docId || 'cover').replace(/[^a-zA-Z0-9_-]/g, '');
+  const filePath = `${COVER_FOLDER}/${safeId}_${Date.now()}.${ext}`;
+
+  try {
+    const binary = atob(match[2]);
+    const bytes = new Uint8Array(binary.length);
+    for (let i = 0; i < binary.length; i++) {
+      bytes[i] = binary.charCodeAt(i);
+    }
+    const blob = new Blob([bytes], { type: contentType });
+
+    const { error } = await supabase.storage
+      .from(COVER_BUCKET)
+      .upload(filePath, blob, {
+        contentType,
+        cacheControl: '31536000',
+        upsert: true,
+      });
+
+    if (error) {
+      console.warn('[documentService] Cover CDN upload failed, falling back to inline data URL:', error.message);
+      return dataUrl;
+    }
+
+    const { data } = supabase.storage.from(COVER_BUCKET).getPublicUrl(filePath);
+    return data?.publicUrl || dataUrl;
+  } catch (err) {
+    console.warn('[documentService] Cover CDN upload error, falling back to inline data URL:', err?.message);
+    return dataUrl;
+  }
 }

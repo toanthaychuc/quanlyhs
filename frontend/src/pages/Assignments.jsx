@@ -459,6 +459,9 @@ const Assignments = () => {
     setIsCompressing(true);
     const newFiles = [];
     
+    const MAX_NON_IMAGE_FILE_SIZE_BYTES = 5 * 1024 * 1024; // 5 MB limit for PDF/non-image uploads
+    const skippedOversized = [];
+
     for (let i = 0; i < files.length; i++) {
       const file = files[i];
       let finalFile = file;
@@ -474,6 +477,9 @@ const Assignments = () => {
         } catch (error) {
           console.error('Lỗi khi nén ảnh:', error);
         }
+      } else if (file.size > MAX_NON_IMAGE_FILE_SIZE_BYTES) {
+        skippedOversized.push(`${file.name} (${(file.size / (1024 * 1024)).toFixed(2)} MB)`);
+        continue;
       }
 
       newFiles.push({
@@ -481,6 +487,12 @@ const Assignments = () => {
         name: finalFile.name,
         size: (finalFile.size / (1024 * 1024)).toFixed(2) + ' MB'
       });
+    }
+
+    if (skippedOversized.length > 0) {
+      alert(
+        `Các file sau vượt quá giới hạn tối đa 5 MB và không được thêm:\n- ${skippedOversized.join('\n- ')}\nVui lòng nén nhỏ file hoặc chụp ảnh bài làm.`
+      );
     }
 
     setUploadedFiles(prev => [...prev, ...newFiles]);

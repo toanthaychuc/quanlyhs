@@ -69,7 +69,7 @@ export async function getExamsMetadata() {
     try {
       const { data, error } = await supabase
         .from('exams')
-        .select('id, title, class_id, duration, grade, is_published, is_hidden, created_at, updated_at')
+        .select('id, title, class_id, duration, grade, curriculum_id, chapter_id, topic_id, is_published, is_hidden, created_at, updated_at')
         .order('created_at', { ascending: false });
 
       if (error) throw error;
@@ -79,6 +79,38 @@ export async function getExamsMetadata() {
       return getExamsFromLocal();
     }
   });
+}
+
+/**
+ * Fetch full exam rows (including questions) only for the specified IDs.
+ * Used by Dashboard analytics so students only download exams they completed.
+ */
+export async function getExamsByIds(examIds) {
+  const uniqueIds = Array.from(new Set((examIds || []).filter(Boolean).map(String))).sort();
+  if (uniqueIds.length === 0) return [];
+
+  const localMatches = getExamsFromLocal().filter(
+    (e) => uniqueIds.includes(String(e.id)) && Array.isArray(e.questions) && e.questions.length > 0
+  );
+  if (!isSupabaseReady()) {
+    return localMatches;
+  }
+
+  const cacheKey = `exams:byIds:${uniqueIds.join(',')}`;
+  return runDedupedSync(cacheKey, async () => {
+    try {
+      const { data, error } = await supabase
+        .from('exams')
+        .select('*')
+        .in('id', uniqueIds);
+
+      if (error) throw error;
+      return (data || []).map(rowToExam);
+    } catch (err) {
+      console.error('[examService] getExamsByIds error, fallback to local:', err);
+      return localMatches;
+    }
+  }, 60000);
 }
 
 /**
@@ -220,6 +252,7 @@ export async function submitExamSession({
     const { error } = await supabase.from('exam_sessions').insert(sessionData);
     if (error) throw error;
     invalidateSyncCache(`exam_sessions:submitted:${studentId}`);
+    invalidateSyncCache('exam_sessions:summary');
     return { success: true };
   } catch (err) {
     console.error('[examService] submitExamSession error:', err);
@@ -263,6 +296,45 @@ export async function getAllExamSessions() {
     console.error('[examService] getAllExamSessions error:', err);
     return getAllExamSessionsFromLocal();
   }
+}
+
+/**
+ * Lightweight exam sessions summary (omits heavy answers & flagged JSONB)
+ * for Leaderboard stats without pulling full student answers.
+ */
+export async function getExamSessionsSummary() {
+  if (!isSupabaseReady()) return getAllExamSessionsFromLocal();
+
+  return runDedupedSync('exam_sessions:summary', async () => {
+    try {
+      const { data, error } = await supabase
+        .from('exam_sessions')
+        .select('id, exam_id, student_id, score, correct_count, total_questions, submitted_at, time_spent')
+        .not('submitted_at', 'is', null)
+        .order('submitted_at', { ascending: false });
+
+      if (error) throw error;
+
+      const history = {};
+      for (const s of (data || [])) {
+        if (!history[s.exam_id]) history[s.exam_id] = [];
+        history[s.exam_id].push({
+          id: s.id,
+          studentId: s.student_id,
+          examId: s.exam_id,
+          score: s.score,
+          correctCount: s.correct_count,
+          totalQuestions: s.total_questions,
+          completedAt: s.submitted_at,
+          timeSpent: s.time_spent,
+        });
+      }
+      return history;
+    } catch (err) {
+      console.error('[examService] getExamSessionsSummary error:', err);
+      return getAllExamSessionsFromLocal();
+    }
+  }, 15000);
 }
 
 export async function getExamSessions(examId) {
@@ -1370,7 +1442,7 @@ export function subscribeToExamRooms(onChange) {
 }
 
 export async function getActiveRoomsByExamId(examId) {
-  const rooms = await getAllExamRooms();
+  const rooms = await getActiveExamRooms();
   return rooms.filter(r => (String(r.exam_id) === String(examId) || String(r.examId) === String(examId)) && r.status === 'active');
 }
 
@@ -1656,6 +1728,7 @@ export async function submitRoomExamSession({
         submitted_at: sessionItem.submittedAt
       });
       invalidateSyncCache(`exam_sessions:submitted:${studentId}`);
+      invalidateSyncCache('exam_sessions:summary');
     } catch (err) {
       console.warn('[examService] Supabase submit room session error:', err.message);
     }

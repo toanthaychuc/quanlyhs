@@ -25,6 +25,7 @@ import {
   deleteDocument,
   saveDocument,
   subscribeToDocuments,
+  uploadDocumentCoverToCdn,
 } from '../services/documentService';
 import { getSetting, saveSetting } from '../services/settingService';
 import { getClasses } from '../services/classService';
@@ -220,13 +221,19 @@ const Documents = () => {
 
     const existingDoc = editId ? documents.find((d) => String(d.id) === String(editId)) : null;
     const nowIso = new Date().toISOString();
+    const docId = editId ? String(editId) : `doc_${Date.now()}`;
+    let finalCoverUrl = newDoc.coverUrl || '';
+    if (/^data:image\/(?:webp|png);base64,/i.test(finalCoverUrl)) {
+      finalCoverUrl = await uploadDocumentCoverToCdn(finalCoverUrl, docId);
+    }
+
     const docToSave = {
       ...newDoc,
       title: newDoc.title.trim(),
       subject: (newDoc.subject || '').trim(),
       driveLink: newDoc.driveLink.trim(),
-      coverUrl: newDoc.coverUrl || '',
-      id: editId ? String(editId) : `doc_${Date.now()}`,
+      coverUrl: finalCoverUrl,
+      id: docId,
       createdAt: existingDoc?.createdAt || nowIso,
       updatedAt: nowIso,
     };
@@ -334,7 +341,10 @@ const Documents = () => {
         const ctx = canvas.getContext('2d');
         ctx.drawImage(img, 0, 0, width, height);
 
-        const dataUrl = canvas.toDataURL('image/jpeg', 0.7);
+        const webpUrl = canvas.toDataURL('image/webp', 0.78);
+        const dataUrl = webpUrl.startsWith('data:image/webp')
+          ? webpUrl
+          : canvas.toDataURL('image/jpeg', 0.7);
         callback(dataUrl);
       };
       img.src = event.target.result;

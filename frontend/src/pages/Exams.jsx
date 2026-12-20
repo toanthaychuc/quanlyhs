@@ -42,7 +42,7 @@ import {
   getStudentAnswerForQuestion, calculateExamScore, regradeExamSessions,
   updateGamification, getGamification,
   saveUnfinishedExam, getUnfinishedExam, clearUnfinishedExam,
-  getExamRoom, getAllExamRooms, submitRoomExamSession,
+  getExamRoom, getActiveExamRooms, submitRoomExamSession,
   hasStudentSubmittedRoom, reportRoomViolation,
   subscribeToExamRooms, subscribeToRoomRealtime
 } from '../services/examService';
@@ -576,7 +576,7 @@ const Exams = () => {
 
     const syncRooms = async () => {
       try {
-        const rooms = await getAllExamRooms();
+        const rooms = await getActiveExamRooms();
         if (active && Array.isArray(rooms)) {
           const live = rooms.filter(r => r && r.status === 'active');
           const map = {};
