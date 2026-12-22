@@ -54,3 +54,6 @@ check_supabase.js
 
 # Local video editing workspace (keep local only, never push to GitHub)
 Videos/
+
+# Local reference textbooks & exam bank (keep local only, never push to GitHub)
+/data/
