@@ -1,0 +1,4011 @@
+[
+  {
+    "id": "v2_g11_b21_s1_1",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g11-b21",
+    "stage": 1,
+    "metadata": {
+      "id6": "1D6N4-1",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Bài 21",
+      "error_tags": [
+        "bay_ly_thuyet"
+      ]
+    },
+    "prompt": {
+      "text": "Với $0 < a \\ne 1$, hoàn thiện nghiệm của phương trình mũ cơ bản **$a^x = b$** khi $b > 0$ và phương trình lôgarit **$\\log_a x = b$**:",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "a^x = b \\; (b > 0) \\iff x = \\placeholder[s1]{} \\quad ; \\quad \\log_a x = b \\iff x = \\placeholder[s2]{}",
+      "word_bank": [
+        "\\log_a b",
+        "a^b",
+        "\\log_b a",
+        "b^a"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "accepted_answers": [
+            "\\log_a b"
+          ]
+        },
+        {
+          "slot_id": "s2",
+          "accepted_answers": [
+            "a^b"
+          ]
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Phương trình mũ $a^x = b$ ($b > 0$) có nghiệm duy nhất $x = \\log_a b$.",
+      "Phương trình lôgarit $\\log_a x = b$ luôn có nghiệm duy nhất $x = a^b > 0$ với **mọi** $b \\in \\mathbb{R}$.",
+      "Kiểm tra thứ tự: $a^x = b \\to \\log_a b$; $\\log_a x = b \\to a^b$."
+    ],
+    "solution": {
+      "text": "$a^x = b\\;(b > 0) \\iff x = \\log_a b$; $\\log_a x = b \\iff x = a^b$ ($\\forall b \\in \\mathbb{R}$).",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! Nắm chắc 2 công thức gốc.",
+      "diagnostic_explanation": "Tránh nhầm $\\log_a x = b$ cần $b > 0$ (thực ra $b$ có thể âm!)."
+    }
+  },
+  {
+    "id": "v2_g11_b21_s1_2",
+    "type": "mcq",
+    "status": "published",
+    "topic_id": "g11-b21",
+    "stage": 1,
+    "metadata": {
+      "id6": "1D6N4-1",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Bài 21",
+      "error_tags": [
+        "bay_ly_thuyet"
+      ]
+    },
+    "prompt": {
+      "text": "Phương trình mũ **$a^x = b$** (với $0 < a \\ne 1$) **có nghiệm** khi và chỉ khi:",
+      "assets": []
+    },
+    "interaction_data": {
+      "layout": "list",
+      "options": [
+        {
+          "id": "A",
+          "text": "$b > 0$",
+          "is_true": true
+        },
+        {
+          "id": "B",
+          "text": "$b \\ge 0$",
+          "is_true": false
+        },
+        {
+          "id": "C",
+          "text": "$b \\in \\mathbb{R}$",
+          "is_true": false
+        },
+        {
+          "id": "D",
+          "text": "$b > 1$",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Tập giá trị của hàm số mũ $y = a^x$ là $(0; +\\infty)$.",
+      "Do đó $a^x$ không bao giờ bằng $0$ hay âm.",
+      "Điều kiện có nghiệm: $b > 0$."
+    ],
+    "solution": {
+      "text": "Vì $a^x > 0$ với mọi $x \\in \\mathbb{R}$ nên $a^x = b$ có nghiệm $\\iff b > 0$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn rồi! $b \\le 0$ là vô nghiệm ngay.",
+      "diagnostic_explanation": "Đừng lấy nhầm $b \\ge 0$ (ví dụ $2^x = 0$ vô nghiệm!)."
+    }
+  },
+  {
+    "id": "v2_g11_b21_s1_3",
+    "type": "mcq",
+    "status": "published",
+    "topic_id": "g11-b21",
+    "stage": 1,
+    "metadata": {
+      "id6": "1D6N4-1",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Bài 21",
+      "error_tags": [
+        "bay_ly_thuyet"
+      ]
+    },
+    "prompt": {
+      "text": "Phương trình lôgarit **$\\log_2 x = -3$** có bao nhiêu nghiệm thực?",
+      "assets": []
+    },
+    "interaction_data": {
+      "layout": "list",
+      "options": [
+        {
+          "id": "A",
+          "text": "$1$ nghiệm ($x = \\dfrac{1}{8}$)",
+          "is_true": true
+        },
+        {
+          "id": "B",
+          "text": "Vô nghiệm (vì $-3 < 0$)",
+          "is_true": false
+        },
+        {
+          "id": "C",
+          "text": "$1$ nghiệm ($x = -8$)",
+          "is_true": false
+        },
+        {
+          "id": "D",
+          "text": "$2$ nghiệm ($x = \\pm \\dfrac{1}{8}$)",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Vế phải $b = -3$ hoàn toàn được phép âm vì TGT của $\\log_2 x$ là $\\mathbb{R}$!",
+      "Giải bằng định nghĩa: $x = 2^{-3} = \\dfrac{1}{8} > 0$.",
+      "Có đúng $1$ nghiệm dương duy nhất."
+    ],
+    "solution": {
+      "text": "$\\log_2 x = -3 \\iff x = 2^{-3} = \\dfrac{1}{8}$ (thỏa ĐKXĐ $x > 0$).",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Rất tỉnh táo! Né gọn bẫy \"vế phải âm thì vô nghiệm\".",
+      "diagnostic_explanation": "Chỉ có $2^x = -3$ mới vô nghiệm; $\\log_2 x = -3$ luôn có nghiệm dương $x = 2^{-3}$."
+    }
+  },
+  {
+    "id": "v2_g11_b21_s1_4",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g11-b21",
+    "stage": 1,
+    "metadata": {
+      "id6": "1D6N4-3",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Bài 21",
+      "error_tags": [
+        "sai_chieu_bpt"
+      ]
+    },
+    "prompt": {
+      "text": "Hoàn thiện quy tắc **bỏ cơ số** trong bất phương trình $a^u > a^v$ ($0 < a \\ne 1$):",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "\\text{Nếu } a > 1: u \\; \\placeholder[s1]{} \\; v \\quad ; \\quad \\text{Nếu } 0 < a < 1: u \\; \\placeholder[s2]{} \\; v",
+      "word_bank": [
+        ">",
+        "<",
+        "\\ge",
+        "="
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "accepted_answers": [
+            ">"
+          ]
+        },
+        {
+          "slot_id": "s2",
+          "accepted_answers": [
+            "<"
+          ]
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Cơ số $a > 1$: hàm đồng biến ⇒ giữ nguyên chiều.",
+      "Cơ số $0 < a < 1$: hàm nghịch biến ⇒ đảo chiều.",
+      "Tương tự cho $\\log_a u > \\log_a v$ (kèm ĐKXĐ $u > 0, v > 0$)."
+    ],
+    "solution": {
+      "text": "$a > 1 \\implies u > v$; $0 < a < 1 \\implies u < v$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác!",
+      "diagnostic_explanation": "Cơ số thuộc $(0; 1)$ bắt buộc đảo chiều bất phương trình."
+    }
+  },
+  {
+    "id": "v2_g11_b21_s1_5",
+    "type": "swipe_true_false",
+    "status": "published",
+    "topic_id": "g11-b21",
+    "stage": 1,
+    "metadata": {
+      "id6": "1D6N4-2",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Bài 21",
+      "error_tags": [
+        "bay_ly_thuyet",
+        "quen_dkxd"
+      ]
+    },
+    "prompt": {
+      "text": "Quẹt Đúng hoặc Sai cho 4 khẳng định lý thuyết về phương trình và bất phương trình:",
+      "assets": []
+    },
+    "interaction_data": {
+      "statements": [
+        {
+          "stmt_id": "t1",
+          "text": "Phương trình $3^x = -1$ vô nghiệm.",
+          "is_true": true
+        },
+        {
+          "stmt_id": "t2",
+          "text": "Phương trình $\\log_3 x = -1$ vô nghiệm.",
+          "is_true": false
+        },
+        {
+          "stmt_id": "t3",
+          "text": "Với mọi $x > 0$, $\\log_2 x > 0 \\iff x > 1$.",
+          "is_true": true
+        },
+        {
+          "stmt_id": "t4",
+          "text": "Khi giải BPT $\\log_a u < \\log_a v$, ta luôn phải đặt điều kiện $u > 0$ và $v > 0$.",
+          "is_true": true
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Kiểm tra t2: $\\log_3 x = -1 \\iff x = 3^{-1} = \\dfrac{1}{3}$ (có nghiệm!).",
+      "$\\log_2 x > \\log_2 1 = 0 \\iff x > 1$ (cơ số $2 > 1$).",
+      "Luôn đặt ĐKXĐ trước khi bỏ dấu $\\log$."
+    ],
+    "solution": {
+      "text": "t1 Đúng; t2 Sai ($x = 1/3$); t3 Đúng; t4 Đúng.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Xuất sắc! Bốn quy tắc cốt lõi rất vững.",
+      "diagnostic_explanation": "Ghi nhớ: PT mũ cần $b > 0$, PT lôgarit không cần $b > 0$."
+    }
+  },
+  {
+    "id": "v2_g11_b21_s1_6",
+    "type": "bucket_sorting",
+    "status": "published",
+    "topic_id": "g11-b21",
+    "stage": 1,
+    "metadata": {
+      "id6": "1D6N4-1",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Bài 21",
+      "error_tags": [
+        "bay_ly_thuyet"
+      ]
+    },
+    "prompt": {
+      "text": "Phân loại 4 phương trình sau vào giỏ **Có nghiệm** hoặc **Vô nghiệm** trên $\\mathbb{R}$:",
+      "assets": []
+    },
+    "interaction_data": {
+      "buckets": [
+        {
+          "id": "has",
+          "label": "Có nghiệm thực"
+        },
+        {
+          "id": "none",
+          "label": "Vô nghiệm"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "content": "$2^x = 0$",
+          "correct_bucket_id": "none"
+        },
+        {
+          "id": "i2",
+          "content": "$\\log_2 x = 0$",
+          "correct_bucket_id": "has"
+        },
+        {
+          "id": "i3",
+          "content": "$\\mathrm{e}^x = -2$",
+          "correct_bucket_id": "none"
+        },
+        {
+          "id": "i4",
+          "content": "$\\ln x = -5$",
+          "correct_bucket_id": "has"
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Hàm mũ ($2^x, \\mathrm{e}^x$) luôn dương nghiêm ngặt, không thể bằng $0$ hay âm.",
+      "Hàm lôgarit ($\\log_2 x, \\ln x$) nhận mọi giá trị thực ($\\log_2 1 = 0$; $\\ln(\\mathrm{e}^{-5}) = -5$).",
+      "Xếp chuẩn 2–2."
+    ],
+    "solution": {
+      "text": "Có nghiệm: $\\log_2 x = 0$ ($x=1$), $\\ln x = -5$ ($x=\\mathrm{e}^{-5}$). Vô nghiệm: $2^x = 0$, $\\mathrm{e}^x = -2$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Phân loại chuẩn 100%!",
+      "diagnostic_explanation": "Mũ không bao giờ $\\le 0$, còn lôgarit thì bằng gì cũng có nghiệm dương."
+    }
+  },
+  {
+    "id": "v2_g11_b21_s1_7",
+    "type": "mcq",
+    "status": "published",
+    "topic_id": "g11-b21",
+    "stage": 1,
+    "metadata": {
+      "id6": "1D6N4-3",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Bài 21",
+      "error_tags": [
+        "sai_chieu_bpt",
+        "quen_dkxd"
+      ]
+    },
+    "prompt": {
+      "text": "Tập nghiệm của bất phương trình **$\\log_2 x < 1$** là:",
+      "assets": []
+    },
+    "interaction_data": {
+      "layout": "list",
+      "options": [
+        {
+          "id": "A",
+          "text": "$(0; 2)$",
+          "is_true": true
+        },
+        {
+          "id": "B",
+          "text": "$(-\\infty; 2)$",
+          "is_true": false
+        },
+        {
+          "id": "C",
+          "text": "$(2; +\\infty)$",
+          "is_true": false
+        },
+        {
+          "id": "D",
+          "text": "$[0; 2)$",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Đổi $1 = \\log_2 2$, suy ra $x < 2$.",
+      "Đừng quên điều kiện xác định của $\\log_2 x$ là $x > 0$!",
+      "Giao lại được $(0; 2)$."
+    ],
+    "solution": {
+      "text": "ĐKXĐ $x > 0$ kết hợp $x < 2$ cho tập nghiệm $(0; 2)$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn rồi! Né gọn bẫy $(-\\infty; 2)$.",
+      "diagnostic_explanation": "Bất phương trình $\\log$ luôn phải chặn theo ĐKXĐ."
+    }
+  },
+  {
+    "id": "v2_g11_b21_drill_1",
+    "type": "speed_match",
+    "status": "published",
+    "topic_id": "g11-b21",
+    "stage": 1,
+    "metadata": {
+      "id6": "1D6N4-2",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 12,
+      "source": "SGK KNTT 2026 - Bài 21",
+      "error_tags": [
+        "loi_tinh_toan"
+      ],
+      "node_role": "drill"
+    },
+    "prompt": {
+      "text": "Ghép nhanh 4 phương trình cơ bản với nghiệm đúng của nó:",
+      "assets": []
+    },
+    "interaction_data": {
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "$2^x = 16$",
+          "right": "$x = 4$"
+        },
+        {
+          "id": "p2",
+          "left": "$3^x = \\dfrac{1}{9}$",
+          "right": "$x = -2$"
+        },
+        {
+          "id": "p3",
+          "left": "$\\log_2 x = 3$",
+          "right": "$x = 8$"
+        },
+        {
+          "id": "p4",
+          "left": "$\\log_3 x = -1$",
+          "right": "$x = \\dfrac{1}{3}$"
+        }
+      ]
+    },
+    "socratic_hints": [
+      "$2^4 = 16$, $3^{-2} = \\dfrac{1}{9}$.",
+      "$\\log_2 x = 3 \\implies x = 2^3 = 8$.",
+      "$\\log_3 x = -1 \\implies x = 3^{-1} = \\dfrac{1}{3}$."
+    ],
+    "solution": {
+      "text": "Các nghiệm: $4$, $-2$, $8$, $\\dfrac{1}{3}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Phản xạ siêu nhanh!",
+      "diagnostic_explanation": "Phân biệt rõ PT mũ ($x$ là số mũ) và PT lôgarit ($x = a^b$)."
+    }
+  },
+  {
+    "id": "v2_g11_b21_drill_2",
+    "type": "elimination_drill",
+    "status": "published",
+    "topic_id": "g11-b21",
+    "stage": 1,
+    "metadata": {
+      "id6": "1D6N4-1",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 12,
+      "source": "SGK KNTT 2026 - Bài 21",
+      "error_tags": [
+        "bay_ly_thuyet"
+      ],
+      "node_role": "drill"
+    },
+    "prompt": {
+      "text": "Hãy **gạch bỏ 2 phương trình VÔ NGHIỆM** trên tập số thực $\\mathbb{R}$:",
+      "assets": []
+    },
+    "interaction_data": {
+      "layout": "text_list",
+      "time_limit_sec": 18,
+      "eliminate_count": 2,
+      "options": [
+        {
+          "id": "A",
+          "text": "$2^x = -4$",
+          "is_obviously_wrong": true
+        },
+        {
+          "id": "B",
+          "text": "$\\log_2 x = -4$",
+          "is_obviously_wrong": false
+        },
+        {
+          "id": "C",
+          "text": "$\\left(\\dfrac{1}{3}\\right)^x = 0$",
+          "is_obviously_wrong": true
+        },
+        {
+          "id": "D",
+          "text": "$\\log_5 x = 0$",
+          "is_obviously_wrong": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Phương trình mũ $a^x = b$ chỉ có nghiệm khi $b > 0$.",
+      "Còn $\\log_2 x = -4$ có nghiệm $x = 1/16$; $\\log_5 x = 0$ có nghiệm $x = 1$.",
+      "Gạch bỏ A và C."
+    ],
+    "solution": {
+      "text": "Hai phương trình vô nghiệm là $2^x = -4$ và $(1/3)^x = 0$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Quá chuẩn!",
+      "diagnostic_explanation": "Không bao giờ có $a^x \\le 0$ với $a > 0$."
+    }
+  },
+  {
+    "id": "v2_g11_b21_drill_3",
+    "type": "bucket_sorting",
+    "status": "published",
+    "topic_id": "g11-b21",
+    "stage": 1,
+    "metadata": {
+      "id6": "1D6N4-3",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 12,
+      "source": "SGK KNTT 2026 - Bài 21",
+      "error_tags": [
+        "sai_chieu_bpt"
+      ],
+      "node_role": "drill"
+    },
+    "prompt": {
+      "text": "Khi bỏ cơ số để giải 4 bất phương trình sau, hãy xếp vào giỏ **Giữ chiều** hoặc **Đảo chiều**:",
+      "assets": []
+    },
+    "interaction_data": {
+      "buckets": [
+        {
+          "id": "keep",
+          "label": "Giữ nguyên chiều"
+        },
+        {
+          "id": "flip",
+          "label": "Đảo chiều BPT"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "content": "$3^{x-1} > 3^2$",
+          "correct_bucket_id": "keep"
+        },
+        {
+          "id": "i2",
+          "content": "$\\left(\\dfrac{1}{2}\\right)^x < \\left(\\dfrac{1}{2}\\right)^3$",
+          "correct_bucket_id": "flip"
+        },
+        {
+          "id": "i3",
+          "content": "$\\log_{0{,}5} x \\ge \\log_{0{,}5} 4$",
+          "correct_bucket_id": "flip"
+        },
+        {
+          "id": "i4",
+          "content": "$\\ln(2x) < \\ln 6$",
+          "correct_bucket_id": "keep"
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Cơ số $3 > 1$ và $\\mathrm{e} \\approx 2{,}72 > 1$: giữ nguyên chiều.",
+      "Cơ số $\\dfrac{1}{2}$ và $0{,}5$ nằm trong $(0; 1)$: đảo chiều!",
+      "Xếp đúng 2–2."
+    ],
+    "solution": {
+      "text": "Giữ chiều: $3^{x-1} > 3^2$, $\\ln(2x) < \\ln 6$. Đảo chiều: $(1/2)^x < (1/2)^3$, $\\log_{0,5} x \\ge \\log_{0,5} 4$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! Không bao giờ quên đổi chiều cơ số $< 1$.",
+      "diagnostic_explanation": "Nhớ $\\ln$ có cơ số $\\mathrm{e} \\approx 2{,}72 > 1$."
+    }
+  },
+  {
+    "id": "v2_g11_b21_drill_4",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g11-b21",
+    "stage": 1,
+    "metadata": {
+      "id6": "1D6N4-3",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 12,
+      "source": "SGK KNTT 2026 - Bài 21",
+      "error_tags": [
+        "sai_chieu_bpt"
+      ],
+      "node_role": "drill"
+    },
+    "prompt": {
+      "text": "Giải nhanh hai bất phương trình cơ bản sau bằng cách chọn dấu đúng:",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "\\left(\\dfrac{1}{2}\\right)^x > \\dfrac{1}{8} \\iff x \\; \\placeholder[s1]{} \\; 3 \\quad ; \\quad 3^x \\ge 9 \\iff x \\; \\placeholder[s2]{} \\; 2",
+      "word_bank": [
+        "<",
+        "\\ge",
+        ">",
+        "\\le"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "accepted_answers": [
+            "<"
+          ]
+        },
+        {
+          "slot_id": "s2",
+          "accepted_answers": [
+            "\\ge"
+          ]
+        }
+      ]
+    },
+    "socratic_hints": [
+      "$\\dfrac{1}{8} = \\left(\\dfrac{1}{2}\\right)^3$, cơ số $\\dfrac{1}{2} < 1$ ⇒ đảo chiều sang $<$.",
+      "$9 = 3^2$, cơ số $3 > 1$ ⇒ giữ chiều $\\ge$.",
+      "Chọn `<` và `≥`."
+    ],
+    "solution": {
+      "text": "$(1/2)^x > (1/2)^3 \\iff x < 3$; $3^x \\ge 3^2 \\iff x \\ge 2$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Nhanh và chuẩn!",
+      "diagnostic_explanation": "Cẩn thận cơ số $\\dfrac{1}{2}$ làm đảo chiều bất phương trình."
+    }
+  },
+  {
+    "id": "v2_g11_b21_drill_5",
+    "type": "speed_match",
+    "status": "published",
+    "topic_id": "g11-b21",
+    "stage": 1,
+    "metadata": {
+      "id6": "1D6N4-2",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 12,
+      "source": "Exambank 1D6N4-2",
+      "error_tags": [
+        "loi_tinh_toan"
+      ],
+      "node_role": "drill"
+    },
+    "prompt": {
+      "text": "Ghép nhanh 4 bất phương trình với tập nghiệm tương ứng:",
+      "assets": []
+    },
+    "interaction_data": {
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "$2^x > 4$",
+          "right": "$(2; +\\infty)$"
+        },
+        {
+          "id": "p2",
+          "left": "$\\log_2 x < 2$",
+          "right": "$(0; 4)$"
+        },
+        {
+          "id": "p3",
+          "left": "$\\left(\\dfrac{1}{2}\\right)^x > 2$",
+          "right": "$(-\\infty; -1)$"
+        },
+        {
+          "id": "p4",
+          "left": "$\\log_{\\tfrac{1}{2}} x > 0$",
+          "right": "$(0; 1)$"
+        }
+      ]
+    },
+    "socratic_hints": [
+      "$2^x > 2^2 \\iff x > 2$.",
+      "$\\log_2 x < 2 \\iff 0 < x < 4$.",
+      "$(1/2)^x > (1/2)^{-1} \\iff x < -1$; $\\log_{1/2} x > \\log_{1/2} 1 \\iff 0 < x < 1$."
+    ],
+    "solution": {
+      "text": "Đáp án: $(2;+\\infty)$, $(0;4)$, $(-\\infty;-1)$, $(0;1)$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Tốc độ giải BPT quá đỉnh!",
+      "diagnostic_explanation": "Luôn chặn dưới $x > 0$ cho bất phương trình lôgarit."
+    }
+  },
+  {
+    "id": "v2_g11_b21_drill_6",
+    "type": "swipe_true_false",
+    "status": "published",
+    "topic_id": "g11-b21",
+    "stage": 1,
+    "metadata": {
+      "id6": "1D6N4-2",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 12,
+      "source": "Exambank 1D6N4-2",
+      "error_tags": [
+        "sai_dau"
+      ],
+      "node_role": "drill"
+    },
+    "prompt": {
+      "text": "Quẹt Đúng hoặc Sai cho 4 phát biểu về nghiệm của PT/BPT:",
+      "assets": []
+    },
+    "interaction_data": {
+      "statements": [
+        {
+          "stmt_id": "t1",
+          "text": "Nghiệm của $2^{x+1} = 1$ là $x = -1$.",
+          "is_true": true
+        },
+        {
+          "stmt_id": "t2",
+          "text": "Nghiệm của $\\log_3(x - 1) = 0$ là $x = 1$.",
+          "is_true": false
+        },
+        {
+          "stmt_id": "t3",
+          "text": "Bất phương trình $5^x > -3$ nghiệm đúng với mọi $x \\in \\mathbb{R}$.",
+          "is_true": true
+        },
+        {
+          "stmt_id": "t4",
+          "text": "Bất phương trình $5^x < -3$ vô nghiệm.",
+          "is_true": true
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Kiểm tra t2: $\\log_3(x-1) = 0 \\iff x - 1 = 3^0 = 1 \\iff x = 2$.",
+      "Vì $5^x > 0$ với mọi $x$ nên luôn lớn hơn $-3$ và không bao giờ nhỏ hơn $-3$.",
+      "Kiểm tra t1: $2^0 = 1 \\implies x + 1 = 0 \\implies x = -1$."
+    ],
+    "solution": {
+      "text": "t1 Đúng; t2 Sai ($x = 2$); t3 Đúng; t4 Đúng.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác cả 4 ý!",
+      "diagnostic_explanation": "Nhớ $\\log_3 u = 0 \\iff u = 1$ (không phải $u = 0$)."
+    }
+  },
+  {
+    "id": "v2_g11_b21_drill_7",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g11-b21",
+    "stage": 1,
+    "metadata": {
+      "id6": "1D6N4-2",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 12,
+      "source": "SGK KNTT 2026 - Bài 21",
+      "error_tags": [
+        "nham_cong_thuc"
+      ],
+      "node_role": "drill"
+    },
+    "prompt": {
+      "text": "Điền điều kiện để **đặt ẩn phụ $t = a^x$** và **đặt ẩn phụ $t = \\log_a x$** ($0 < a \\ne 1$):",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "t = a^x \\implies t \\in \\placeholder[s1]{} \\quad ; \\quad t = \\log_a x \\implies t \\in \\placeholder[s2]{}",
+      "word_bank": [
+        "(0; +\\infty)",
+        "\\mathbb{R}",
+        "[0; +\\infty)",
+        "(1; +\\infty)"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "accepted_answers": [
+            "(0; +\\infty)"
+          ]
+        },
+        {
+          "slot_id": "s2",
+          "accepted_answers": [
+            "\\mathbb{R}"
+          ]
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Đặt $t = a^x$ luôn kèm điều kiện **$t > 0$** (tức $t \\in (0; +\\infty)$).",
+      "Đặt $t = \\log_a x$ (với $x > 0$) thì $t$ nhận mọi số thực $t \\in \\mathbb{R}$.",
+      "Điền đúng hai tập."
+    ],
+    "solution": {
+      "text": "Với $t = a^x$: $t \\in (0; +\\infty)$; với $t = \\log_a x$: $t \\in \\mathbb{R}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! Không bao giờ quên $t > 0$ khi đặt ẩn phụ mũ.",
+      "diagnostic_explanation": "Rất nhiều bạn giải ra $t = -1$ vẫn không loại khi đặt $t = 3^x$."
+    }
+  },
+  {
+    "id": "v2_g11_b21_p1_1",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b21",
+    "stage": 2,
+    "metadata": {
+      "id6": "1D6H4-2",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "Exambank 1D6H4-2",
+      "error_tags": [
+        "loi_tinh_toan"
+      ],
+      "node_role": "practice_1"
+    },
+    "prompt": {
+      "text": "Giải phương trình mũ $3^{x - 1} = 9$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Đưa về cùng cơ số $3$: $3^{x - 1} = 3^k$ với $k = \\placeholder[k]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Cho hai số mũ bằng nhau: $x - 1 = 2 \\iff x = \\placeholder[ans]{}$."
+          }
+        ],
+        "slots": {
+          "k": {
+            "accepted": [
+              "2"
+            ],
+            "bank": [
+              "2",
+              "3",
+              "1",
+              "-2"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "3"
+            ],
+            "bank": [
+              "3",
+              "1",
+              "2",
+              "4"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Viết $9 = 3^2$.",
+      "Giải $x - 1 = 2$.",
+      "Kiểm tra $3^{3-1} = 3^2 = 9$."
+    ],
+    "solution": {
+      "text": "$3^{x-1} = 3^2 \\iff x - 1 = 2 \\iff x = 3$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Nhanh gọn, chính xác!",
+      "diagnostic_explanation": "Cẩn thận chuyển vế $-1$ sang phải thành $+1$."
+    }
+  },
+  {
+    "id": "v2_g11_b21_p1_2",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b21",
+    "stage": 2,
+    "metadata": {
+      "id6": "1D6H4-2",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "Exambank 1D6H4-2",
+      "error_tags": [
+        "sai_dau"
+      ],
+      "node_role": "practice_1"
+    },
+    "prompt": {
+      "text": "Giải phương trình mũ $5^{x - 1} = \\left(\\dfrac{1}{25}\\right)^x$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Đổi cơ số vế phải: $\\left(\\dfrac{1}{25}\\right)^x = (5^{-2})^x = 5^{-2x}$."
+          },
+          {
+            "kind": "math",
+            "text": "Đồng nhất số mũ: $x - 1 = \\placeholder[r]{} \\iff 3x = 1 \\iff x = \\placeholder[ans]{}$."
+          }
+        ],
+        "slots": {
+          "r": {
+            "accepted": [
+              "-2x"
+            ],
+            "bank": [
+              "-2x",
+              "2x",
+              "-x",
+              "5x"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "\\dfrac{1}{3}"
+            ],
+            "bank": [
+              "\\dfrac{1}{3}",
+              "-1",
+              "3",
+              "-\\dfrac{1}{3}"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Viết $\\dfrac{1}{25} = 5^{-2}$.",
+      "Nhân mũ: $(5^{-2})^x = 5^{-2x}$.",
+      "Chuyển $-2x$ sang trái: $x + 2x = 1 \\iff x = \\dfrac{1}{3}$."
+    ],
+    "solution": {
+      "text": "$x - 1 = -2x \\iff 3x = 1 \\iff x = \\dfrac{1}{3}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác! Nghiệm $x = \\dfrac{1}{3}$.",
+      "diagnostic_explanation": "Đừng quên dấu trừ của $5^{-2}$."
+    }
+  },
+  {
+    "id": "v2_g11_b21_p1_3",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b21",
+    "stage": 2,
+    "metadata": {
+      "id6": "1D6N4-4",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "Exambank 1D6N4-4",
+      "error_tags": [
+        "sai_dau"
+      ],
+      "node_role": "practice_1"
+    },
+    "prompt": {
+      "text": "Giải phương trình mũ $\\left(\\dfrac{1}{2}\\right)^{2x - 1} = 2^{3x}$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Đưa vế trái về cơ số $2$: $\\left(\\dfrac{1}{2}\\right)^{2x - 1} = 2^{-(2x - 1)} = 2^{1 - 2x}$."
+          },
+          {
+            "kind": "math",
+            "text": "Đồng nhất số mũ: $1 - 2x = 3x \\iff \\placeholder[c]{} x = 1 \\iff x = \\placeholder[ans]{}$."
+          }
+        ],
+        "slots": {
+          "c": {
+            "accepted": [
+              "5"
+            ],
+            "bank": [
+              "5",
+              "1",
+              "-1",
+              "3"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "\\dfrac{1}{5}"
+            ],
+            "bank": [
+              "\\dfrac{1}{5}",
+              "5",
+              "1",
+              "-\\dfrac{1}{5}"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Chú ý phân phối dấu trừ cho **cả ngoặc**: $-(2x - 1) = 1 - 2x$.",
+      "Chuyển $-2x$ sang phải: $3x + 2x = 5x = 1$.",
+      "Vậy $x = \\dfrac{1}{5}$."
+    ],
+    "solution": {
+      "text": "$1 - 2x = 3x \\iff 5x = 1 \\iff x = \\dfrac{1}{5}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! Không sót dấu trừ trước số $1$.",
+      "diagnostic_explanation": "Lỗi hay gặp là viết nhầm $-(2x - 1) = -2x - 1$."
+    }
+  },
+  {
+    "id": "v2_g11_b21_p1_4",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b21",
+    "stage": 2,
+    "metadata": {
+      "id6": "1D6H4-4",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Bài 21",
+      "error_tags": [
+        "loi_tinh_toan"
+      ],
+      "node_role": "practice_1"
+    },
+    "prompt": {
+      "text": "Tìm **tổng hai nghiệm** của phương trình $3^{x^2 - 2x} = 27$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Đưa về cùng cơ số $3$: $x^2 - 2x = \\placeholder[r]{} \\iff x^2 - 2x - 3 = 0$."
+          },
+          {
+            "kind": "math",
+            "text": "Giải phương trình bậc hai: $x = -1$ hoặc $x = \\placeholder[x2]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Vậy tổng hai nghiệm là $-1 + 3 = \\placeholder[ans]{}$."
+          }
+        ],
+        "slots": {
+          "r": {
+            "accepted": [
+              "3"
+            ],
+            "bank": [
+              "3",
+              "9",
+              "27",
+              "-3"
+            ]
+          },
+          "x2": {
+            "accepted": [
+              "3"
+            ],
+            "bank": [
+              "3",
+              "-3",
+              "1",
+              "2"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "2"
+            ],
+            "bank": [
+              "2",
+              "-2",
+              "4",
+              "-3"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Viết $27 = 3^3$.",
+      "Phân tích $x^2 - 2x - 3 = (x + 1)(x - 3) = 0$.",
+      "Tổng hai nghiệm $-1 + 3 = 2$ (hoặc theo Viète $-b/a = 2$)."
+    ],
+    "solution": {
+      "text": "Hai nghiệm $x = -1$ và $x = 3$, tổng bằng $2$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Gọn gàng và chuẩn xác!",
+      "diagnostic_explanation": "Cẩn thận dấu của hệ số khi tính $x_1 + x_2 = -b/a$."
+    }
+  },
+  {
+    "id": "v2_g11_b21_p1_5",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b21",
+    "stage": 2,
+    "metadata": {
+      "id6": "1D6H4-2",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Bài 21",
+      "error_tags": [
+        "nham_cong_thuc"
+      ],
+      "node_role": "practice_1"
+    },
+    "prompt": {
+      "text": "Giải phương trình mũ $2^{x + 1} + 2^x = 24$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Tách $2^{x + 1} = 2 \\cdot 2^x$ và đặt nhân tử chung: $(2 + 1) \\cdot 2^x = \\placeholder[c]{} \\cdot 2^x = 24$."
+          },
+          {
+            "kind": "math",
+            "text": "Chia cho $3$: $2^x = 8 \\iff x = \\placeholder[ans]{}$."
+          }
+        ],
+        "slots": {
+          "c": {
+            "accepted": [
+              "3"
+            ],
+            "bank": [
+              "3",
+              "2",
+              "4",
+              "1"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "3"
+            ],
+            "bank": [
+              "3",
+              "4",
+              "8",
+              "2"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Dùng quy tắc $2^{x+1} = 2^1 \\cdot 2^x = 2 \\cdot 2^x$.",
+      "Cộng hệ số: $2\\cdot 2^x + 1\\cdot 2^x = 3\\cdot 2^x = 24$.",
+      "Suy ra $2^x = 8 \\iff x = 3$."
+    ],
+    "solution": {
+      "text": "$3 \\cdot 2^x = 24 \\iff 2^x = 8 \\iff x = 3$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Rất mượt! Mẹo đặt nhân tử chung $2^x$ cực gọn.",
+      "diagnostic_explanation": "Đừng cộng số mũ thành $2^{2x+1} = 24$ (phép cộng không gộp số mũ được!)."
+    }
+  },
+  {
+    "id": "v2_g11_b21_p1_6",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b21",
+    "stage": 2,
+    "metadata": {
+      "id6": "1D6H4-4",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Bài 21",
+      "error_tags": [
+        "loi_tinh_toan"
+      ],
+      "node_role": "practice_1"
+    },
+    "prompt": {
+      "text": "Giải phương trình đặt ẩn phụ $4^x - 5 \\cdot 2^x + 4 = 0$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Đặt $t = 2^x$ ($t > 0$). Phương trình trở thành $t^2 - 5t + 4 = 0$."
+          },
+          {
+            "kind": "math",
+            "text": "Giải ra $t = 1$ hoặc $t = \\placeholder[t2]{}$ (cả hai đều dương, nhận)."
+          },
+          {
+            "kind": "math",
+            "text": "Trả lại biến $x$: $2^x = 1 \\implies x = 0$; $2^x = 4 \\implies x = \\placeholder[x2]{}$."
+          }
+        ],
+        "slots": {
+          "t2": {
+            "accepted": [
+              "4"
+            ],
+            "bank": [
+              "4",
+              "-4",
+              "5",
+              "2"
+            ]
+          },
+          "x2": {
+            "accepted": [
+              "2"
+            ],
+            "bank": [
+              "2",
+              "4",
+              "1",
+              "3"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Nhận xét $4^x = (2^2)^x = (2^x)^2 = t^2$.",
+      "Giải $t^2 - 5t + 4 = (t-1)(t-4) = 0 \\implies t \\in \\{1; 4\\}$.",
+      "Đừng quên bước trả biến $x = \\log_2 t$!"
+    ],
+    "solution": {
+      "text": "Nghiệm của phương trình là $x = 0$ và $x = 2$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn không bỏ sót bước trả lại biến $x$!",
+      "diagnostic_explanation": "Lỗi hay gặp nhất là dừng ở $t = 1, t = 4$ và tưởng đó là nghiệm $x$."
+    }
+  },
+  {
+    "id": "v2_g11_b21_p1_7",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b21",
+    "stage": 2,
+    "metadata": {
+      "id6": "1D6H4-4",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Bài 21",
+      "error_tags": [
+        "quen_dkxd"
+      ],
+      "node_role": "practice_1"
+    },
+    "prompt": {
+      "text": "Giải phương trình $9^x - 2 \\cdot 3^x - 3 = 0$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Đặt $t = 3^x$ ($t > 0$): $t^2 - 2t - 3 = 0 \\iff t = -1$ (loại) hoặc $t = \\placeholder[t2]{}$ (nhận)."
+          },
+          {
+            "kind": "math",
+            "text": "Trả biến $x$: $3^x = 3 \\iff x = \\placeholder[ans]{}$."
+          }
+        ],
+        "slots": {
+          "t2": {
+            "accepted": [
+              "3"
+            ],
+            "bank": [
+              "3",
+              "-3",
+              "1",
+              "2"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "1"
+            ],
+            "bank": [
+              "1",
+              "3",
+              "0",
+              "-1"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Phương trình $(t + 1)(t - 3) = 0$ có hai nghiệm $t = -1$ và $t = 3$.",
+      "Vì $t = 3^x > 0$ nên **loại $t = -1$**, chỉ nhận $t = 3$.",
+      "Vậy $x = 1$."
+    ],
+    "solution": {
+      "text": "Phương trình có đúng $1$ nghiệm duy nhất $x = 1$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác! Luôn đối chiếu điều kiện $t > 0$.",
+      "diagnostic_explanation": "Nếu quên loại $t = -1$, bạn sẽ sai số lượng nghiệm."
+    }
+  },
+  {
+    "id": "v2_g11_b21_p2_1",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b21",
+    "stage": 2,
+    "metadata": {
+      "id6": "1D6H4-2",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "Exambank 1D6H4-2",
+      "error_tags": [
+        "quen_dkxd",
+        "loi_tinh_toan"
+      ],
+      "node_role": "practice_2"
+    },
+    "prompt": {
+      "text": "Giải phương trình $\\log_3(x + 6) = \\log_3(x - 1) + 1$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Điều kiện xác định: $x > \\placeholder[dk]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Viết $1 = \\log_3 3$, gộp vế phải: $\\log_3(x + 6) = \\log_3[3(x - 1)]$."
+          },
+          {
+            "kind": "math",
+            "text": "Giải $x + 6 = 3x - 3 \\iff 2x = 9 \\iff x = \\placeholder[ans]{}$ (nhận)."
+          }
+        ],
+        "slots": {
+          "dk": {
+            "accepted": [
+              "1"
+            ],
+            "bank": [
+              "1",
+              "-6",
+              "0",
+              "3"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "\\dfrac{9}{2}"
+            ],
+            "bank": [
+              "\\dfrac{9}{2}",
+              "\\dfrac{7}{2}",
+              "3",
+              "5"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Giao $x + 6 > 0$ và $x - 1 > 0$ được ĐKXĐ $x > 1$.",
+      "Đổi $1 = \\log_3 3$ rồi gộp tổng thành tích: $\\log_3(x-1) + \\log_3 3 = \\log_3(3x - 3)$.",
+      "Giải $2x = 9 \\iff x = \\dfrac{9}{2} > 1$ (nhận)."
+    ],
+    "solution": {
+      "text": "$x = \\dfrac{9}{2}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn bài tự luận SGK!",
+      "diagnostic_explanation": "Cẩn thận đừng quên nhân $3$ với $-1$ trong $3(x - 1)$."
+    }
+  },
+  {
+    "id": "v2_g11_b21_p2_2",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b21",
+    "stage": 2,
+    "metadata": {
+      "id6": "1D6H4-4",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "Exambank 1D6H4-4",
+      "error_tags": [
+        "quen_dkxd",
+        "loi_tinh_toan"
+      ],
+      "node_role": "practice_2"
+    },
+    "prompt": {
+      "text": "Giải phương trình $\\log_2(x^2 - 5x - 6) = 3$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Đưa về phương trình đại số: $x^2 - 5x - 6 = 2^3 = \\placeholder[r]{}$ (tự động $> 0$ nên luôn thỏa ĐKXĐ!)."
+          },
+          {
+            "kind": "math",
+            "text": "Chuyển vế: $x^2 - 5x - 14 = 0 \\iff (x + 2)(x - 7) = 0$."
+          },
+          {
+            "kind": "math",
+            "text": "Vậy hai nghiệm của phương trình là $x = -2$ và $x = \\placeholder[x2]{}$."
+          }
+        ],
+        "slots": {
+          "r": {
+            "accepted": [
+              "8"
+            ],
+            "bank": [
+              "8",
+              "6",
+              "9",
+              "3"
+            ]
+          },
+          "x2": {
+            "accepted": [
+              "7"
+            ],
+            "bank": [
+              "7",
+              "-7",
+              "2",
+              "14"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Vì $x^2 - 5x - 6 = 8 > 0$, nên mọi nghiệm đều tự động thỏa ĐKXĐ!",
+      "Giải $x^2 - 5x - 14 = 0$ được $x = -2$ và $x = 7$.",
+      "Kiểm tra $x = -2$: $(-2)^2 - 5(-2) - 6 = 8$ (đúng!)."
+    ],
+    "solution": {
+      "text": "Phương trình có hai nghiệm trái dấu $x = -2$ và $x = 7$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác! Đừng loại nhầm $x = -2$ nhé.",
+      "diagnostic_explanation": "Điều kiện là $x^2 - 5x - 6 > 0$, **không phải** $x > 0$!"
+    }
+  },
+  {
+    "id": "v2_g11_b21_p2_3",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b21",
+    "stage": 2,
+    "metadata": {
+      "id6": "1D6V4-2",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "Exambank 1D6V4-2",
+      "error_tags": [
+        "loi_tinh_toan"
+      ],
+      "node_role": "practice_2"
+    },
+    "prompt": {
+      "text": "Giải phương trình $\\log_5\\sqrt{x^2 - 3x + 21} = 1$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Đổi từ lôgarit sang mũ: $\\sqrt{x^2 - 3x + 21} = 5^1 = 5$."
+          },
+          {
+            "kind": "math",
+            "text": "Bình phương hai vế: $x^2 - 3x + 21 = \\placeholder[sq]{} \\iff x^2 - 3x - 4 = 0$."
+          },
+          {
+            "kind": "math",
+            "text": "Hai nghiệm của phương trình là $x = -1$ và $x = \\placeholder[x2]{}$."
+          }
+        ],
+        "slots": {
+          "sq": {
+            "accepted": [
+              "25"
+            ],
+            "bank": [
+              "25",
+              "5",
+              "10",
+              "21"
+            ]
+          },
+          "x2": {
+            "accepted": [
+              "4"
+            ],
+            "bank": [
+              "4",
+              "-4",
+              "1",
+              "3"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Dùng $\\log_5 u = 1 \\iff u = 5$.",
+      "Bình phương $\\sqrt{x^2 - 3x + 21} = 5 \\iff x^2 - 3x + 21 = 25$.",
+      "Giải $(x + 1)(x - 4) = 0$ được $x = -1$ và $x = 4$."
+    ],
+    "solution": {
+      "text": "Nghiệm $x = -1$ và $x = 4$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Rất gọn gàng!",
+      "diagnostic_explanation": "Kiểm tra $x = -1$: $\\sqrt{1+3+21} = \\sqrt{25} = 5$, $\\log_5 5 = 1$."
+    }
+  },
+  {
+    "id": "v2_g11_b21_p2_4",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b21",
+    "stage": 2,
+    "metadata": {
+      "id6": "1D6H4-4",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Bài 21",
+      "error_tags": [
+        "quen_dkxd"
+      ],
+      "node_role": "practice_2"
+    },
+    "prompt": {
+      "text": "Giải phương trình $\\log_2(x - 1) + \\log_2(x + 1) = 3$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Điều kiện xác định: $x - 1 > 0$ và $x + 1 > 0 \\iff x > \\placeholder[dk]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Gộp vế trái: $\\log_2(x^2 - 1) = 3 \\iff x^2 - 1 = 8 \\iff x^2 = 9 \\iff x = \\pm 3$."
+          },
+          {
+            "kind": "math",
+            "text": "Đối chiếu điều kiện $x > 1$, nhận nghiệm duy nhất $x = \\placeholder[ans]{}$."
+          }
+        ],
+        "slots": {
+          "dk": {
+            "accepted": [
+              "1"
+            ],
+            "bank": [
+              "1",
+              "-1",
+              "0",
+              "2"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "3"
+            ],
+            "bank": [
+              "3",
+              "\\pm 3",
+              "-3",
+              "9"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Luôn đặt ĐKXĐ **trước** khi gộp hai lôgarit!",
+      "Giải $x^2 - 1 = 2^3 = 8 \\implies x = 3$ hoặc $x = -3$.",
+      "Loại $x = -3$ vì làm $\\log_2(-4)$ vô nghĩa."
+    ],
+    "solution": {
+      "text": "Phương trình có nghiệm duy nhất $x = 3$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn không bỏ sót bước đối chiếu ĐKXĐ!",
+      "diagnostic_explanation": "Nếu gộp trước mà quên ĐKXĐ sẽ nhận nhầm nghiệm ngoại lai $x = -3$."
+    }
+  },
+  {
+    "id": "v2_g11_b21_p2_5",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b21",
+    "stage": 2,
+    "metadata": {
+      "id6": "1D6H4-4",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Bài 21",
+      "error_tags": [
+        "loi_tinh_toan"
+      ],
+      "node_role": "practice_2"
+    },
+    "prompt": {
+      "text": "Giải phương trình $\\log_2^2 x - 3\\log_2 x + 2 = 0$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "ĐKXĐ: $x > 0$. Đặt $t = \\log_2 x$, ta có $t^2 - 3t + 2 = 0 \\iff t = 1$ hoặc $t = \\placeholder[t2]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Trả biến $x = 2^t$: $x = 2^1 = 2$ hoặc $x = 2^2 = \\placeholder[x2]{}$."
+          }
+        ],
+        "slots": {
+          "t2": {
+            "accepted": [
+              "2"
+            ],
+            "bank": [
+              "2",
+              "-2",
+              "3",
+              "-1"
+            ]
+          },
+          "x2": {
+            "accepted": [
+              "4"
+            ],
+            "bank": [
+              "4",
+              "2",
+              "8",
+              "1"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Phương trình $(t - 1)(t - 2) = 0$ có hai nghiệm $t = 1$ và $t = 2$.",
+      "Nhớ trả biến $x = 2^t$ (không phải $x = t$!).",
+      "Được $x = 2$ và $x = 4$."
+    ],
+    "solution": {
+      "text": "Hai nghiệm $x = 2$ và $x = 4$ (đều $> 0$).",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Mượt mà từng bước!",
+      "diagnostic_explanation": "Đừng quên bước đổi $t = \\log_2 x \\implies x = 2^t$."
+    }
+  },
+  {
+    "id": "v2_g11_b21_p2_6",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b21",
+    "stage": 2,
+    "metadata": {
+      "id6": "1D6V4-4",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "Exambank 1D6V4-4",
+      "error_tags": [
+        "sai_dau"
+      ],
+      "node_role": "practice_2"
+    },
+    "prompt": {
+      "text": "Giải phương trình $\\log_2^2 x = 1$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "ĐKXĐ: $x > 0$. Khai căn hai vế: $\\log_2 x = 1$ hoặc $\\log_2 x = \\placeholder[v]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Suy ra hai nghiệm dương là $x = 2$ và $x = \\placeholder[x2]{}$."
+          }
+        ],
+        "slots": {
+          "v": {
+            "accepted": [
+              "-1"
+            ],
+            "bank": [
+              "-1",
+              "1",
+              "0",
+              "2"
+            ]
+          },
+          "x2": {
+            "accepted": [
+              "\\dfrac{1}{2}"
+            ],
+            "bank": [
+              "\\dfrac{1}{2}",
+              "-2",
+              "-1",
+              "1"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Phương trình $u^2 = 1$ có **hai** nghiệm $u = 1$ và $u = -1$!",
+      "Giải $\\log_2 x = -1 \\iff x = 2^{-1} = \\dfrac{1}{2} > 0$ (nhận!).",
+      "Vậy phương trình có $2$ nghiệm $x = 2$ và $x = \\dfrac{1}{2}$."
+    ],
+    "solution": {
+      "text": "Hai nghiệm $x = 2$ và $x = \\dfrac{1}{2}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Né gọn bẫy mất nghiệm $\\log_2 x = -1$!",
+      "diagnostic_explanation": "Rất nhiều bạn nhầm $\\log_2^2 x = 1 \\iff \\log_2 x = 1$ và bỏ mất nghiệm $x = \\dfrac{1}{2}$."
+    }
+  },
+  {
+    "id": "v2_g11_b21_p2_7",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b21",
+    "stage": 2,
+    "metadata": {
+      "id6": "1D6N4-4",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "Exambank 1D6N4-4",
+      "error_tags": [
+        "nham_cong_thuc"
+      ],
+      "node_role": "practice_2"
+    },
+    "prompt": {
+      "text": "Giải phương trình $\\log_2 x + \\log_4 x = 3$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "ĐKXĐ: $x > 0$. Đổi về cơ số $2$: $\\log_4 x = \\log_{2^2} x = \\dfrac{1}{\\placeholder[k]{}} \\log_2 x$."
+          },
+          {
+            "kind": "math",
+            "text": "Gộp lại: $\\left(1 + \\dfrac{1}{2}\\right)\\log_2 x = 3 \\iff \\dfrac{3}{2}\\log_2 x = 3 \\iff \\log_2 x = 2 \\iff x = \\placeholder[ans]{}$."
+          }
+        ],
+        "slots": {
+          "k": {
+            "accepted": [
+              "2"
+            ],
+            "bank": [
+              "2",
+              "4",
+              "1",
+              "-2"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "4"
+            ],
+            "bank": [
+              "4",
+              "2",
+              "8",
+              "\\sqrt{2}"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Đồng nhất về cơ số $2$: $\\log_4 x = \\dfrac{1}{2}\\log_2 x$.",
+      "Cộng hệ số $1 + \\dfrac{1}{2} = \\dfrac{3}{2}$.",
+      "Chia cho $\\dfrac{3}{2}$ được $\\log_2 x = 2 \\iff x = 4$."
+    ],
+    "solution": {
+      "text": "$x = 4$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! Đưa về cùng cơ số $2$ quá gọn.",
+      "diagnostic_explanation": "Tránh nhầm $\\log_4 x = 2\\log_2 x$."
+    }
+  },
+  {
+    "id": "v2_g11_b21_s2_1",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b21",
+    "stage": 2,
+    "metadata": {
+      "id6": "1D6H4-3",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "Exambank 1D6H4-3",
+      "error_tags": [
+        "sai_dau"
+      ]
+    },
+    "prompt": {
+      "text": "Giải bất phương trình mũ $16^x < \\dfrac{1}{4}$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Đưa về cơ số $4$: $(4^2)^x < 4^{-1} \\iff 4^{2x} < \\placeholder[r]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Vì cơ số $4 > 1$: $2x < -1 \\iff x < \\placeholder[ans]{}$."
+          }
+        ],
+        "slots": {
+          "r": {
+            "accepted": [
+              "4^{-1}"
+            ],
+            "bank": [
+              "4^{-1}",
+              "4^1",
+              "4^{-2}",
+              "4^{-4}"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "-\\dfrac{1}{2}"
+            ],
+            "bank": [
+              "-\\dfrac{1}{2}",
+              "\\dfrac{1}{2}",
+              "-2",
+              "-\\dfrac{1}{4}"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Viết $16 = 4^2$ và $\\dfrac{1}{4} = 4^{-1}$.",
+      "Cơ số $4 > 1$ giữ nguyên chiều: $2x < -1$.",
+      "Chia $2$ được $x < -\\dfrac{1}{2}$."
+    ],
+    "solution": {
+      "text": "Tập nghiệm $\\left(-\\infty; -\\dfrac{1}{2}\\right)$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! Nhớ đổi $\\dfrac{1}{4} = 4^{-1}$.",
+      "diagnostic_explanation": "Tránh nhầm $16^x < 1/4 \\iff x < 1/64$."
+    }
+  },
+  {
+    "id": "v2_g11_b21_s2_2",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b21",
+    "stage": 2,
+    "metadata": {
+      "id6": "1D6H4-5",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "Exambank 1D6H4-5",
+      "error_tags": [
+        "sai_chieu_bpt"
+      ]
+    },
+    "prompt": {
+      "text": "Giải bất phương trình $\\left(\\dfrac{1}{3}\\right)^{2x - 1} \\le \\dfrac{1}{27}$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Đưa về cơ số $\\dfrac{1}{3}$: $\\left(\\dfrac{1}{3}\\right)^{2x - 1} \\le \\left(\\dfrac{1}{3}\\right)^k$ với $k = \\placeholder[k]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Vì $0 < \\dfrac{1}{3} < 1$, **đổi chiều**: $2x - 1 \\placeholder[cmp]{} 3 \\iff x \\ge \\placeholder[ans]{}$."
+          }
+        ],
+        "slots": {
+          "k": {
+            "accepted": [
+              "3"
+            ],
+            "bank": [
+              "3",
+              "-3",
+              "9",
+              "2"
+            ]
+          },
+          "cmp": {
+            "accepted": [
+              "\\ge"
+            ],
+            "bank": [
+              "\\ge",
+              "\\le",
+              ">",
+              "<"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "2"
+            ],
+            "bank": [
+              "2",
+              "1",
+              "-2",
+              "4"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Viết $\\dfrac{1}{27} = \\left(\\dfrac{1}{3}\\right)^3$.",
+      "Đổi chiều bất phương trình từ $\\le$ thành $\\ge$: $2x - 1 \\ge 3$.",
+      "Giải ra $x \\ge 2$."
+    ],
+    "solution": {
+      "text": "Tập nghiệm $[2; +\\infty)$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn không bỏ sót đổi chiều!",
+      "diagnostic_explanation": "Cơ số $1/3 < 1$ bắt buộc đổi dấu $\\le$ sang $\\ge$."
+    }
+  },
+  {
+    "id": "v2_g11_b21_s2_3",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b21",
+    "stage": 2,
+    "metadata": {
+      "id6": "1D6H4-3",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "Exambank 1D6H4-3",
+      "error_tags": [
+        "sai_dau"
+      ]
+    },
+    "prompt": {
+      "text": "Giải bất phương trình $5^{x - 1} \\ge \\left(\\dfrac{1}{25}\\right)^x$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Đưa về cơ số $5 > 1$: $5^{x - 1} \\ge 5^{-2x}$."
+          },
+          {
+            "kind": "math",
+            "text": "Giữ nguyên chiều: $x - 1 \\ge -2x \\iff 3x \\ge 1 \\iff x \\ge \\placeholder[ans]{}$."
+          }
+        ],
+        "slots": {
+          "ans": {
+            "accepted": [
+              "\\dfrac{1}{3}"
+            ],
+            "bank": [
+              "\\dfrac{1}{3}",
+              "-\\dfrac{1}{3}",
+              "1",
+              "-1"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Đưa $\\left(\\dfrac{1}{25}\\right)^x = 5^{-2x}$.",
+      "Cơ số $5 > 1$ giữ nguyên chiều.",
+      "Giải $3x \\ge 1 \\iff x \\ge \\dfrac{1}{3}$."
+    ],
+    "solution": {
+      "text": "Tập nghiệm $\\left[\\dfrac{1}{3}; +\\infty\\right)$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Rất gọn gàng!",
+      "diagnostic_explanation": "Chú ý dấu cộng khi chuyển $-2x$ sang vế trái."
+    }
+  },
+  {
+    "id": "v2_g11_b21_s2_4",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b21",
+    "stage": 2,
+    "metadata": {
+      "id6": "1D6N4-5",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Bài 21",
+      "error_tags": [
+        "quen_dkxd"
+      ]
+    },
+    "prompt": {
+      "text": "Giải bất phương trình $\\log_2(x - 1) < 2$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "ĐKXĐ: $x - 1 > 0 \\iff x > \\placeholder[l]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Đưa về mũ ($2 > 1$): $x - 1 < 2^2 = 4 \\iff x < \\placeholder[r]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Giao ĐKXĐ được tập nghiệm $(1; 5)$."
+          }
+        ],
+        "slots": {
+          "l": {
+            "accepted": [
+              "1"
+            ],
+            "bank": [
+              "1",
+              "0",
+              "-1",
+              "2"
+            ]
+          },
+          "r": {
+            "accepted": [
+              "5"
+            ],
+            "bank": [
+              "5",
+              "4",
+              "3",
+              "2"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Đặt ĐKXĐ $x > 1$ trước khi giải.",
+      "Giải $x - 1 < 4 \\iff x < 5$.",
+      "Kết hợp được $1 < x < 5$."
+    ],
+    "solution": {
+      "text": "Tập nghiệm $(1; 5)$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác! Không quên chặn dưới $x > 1$.",
+      "diagnostic_explanation": "Bẫy hay gặp là viết tập nghiệm $(-\\infty; 5)$."
+    }
+  },
+  {
+    "id": "v2_g11_b21_s2_5",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b21",
+    "stage": 2,
+    "metadata": {
+      "id6": "1D6N4-3",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "Exambank 1D6N4-3",
+      "error_tags": [
+        "sai_chieu_bpt",
+        "quen_dkxd"
+      ]
+    },
+    "prompt": {
+      "text": "Giải bất phương trình $\\log_{0{,}5} x > \\log_{0{,}5}(3x + 4)$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "ĐKXĐ: $x > 0$ và $3x + 4 > 0 \\iff x > \\placeholder[dk]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Vì $0 < 0{,}5 < 1$, **đổi chiều**: $x < 3x + 4 \\iff -2x < 4 \\iff x > \\placeholder[r]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Giao với ĐKXĐ $x > 0$ được tập nghiệm $(0; +\\infty)$."
+          }
+        ],
+        "slots": {
+          "dk": {
+            "accepted": [
+              "0"
+            ],
+            "bank": [
+              "0",
+              "-\\dfrac{4}{3}",
+              "-2",
+              "4"
+            ]
+          },
+          "r": {
+            "accepted": [
+              "-2"
+            ],
+            "bank": [
+              "-2",
+              "2",
+              "-4",
+              "0"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Giao $x > 0$ và $x > -\\dfrac{4}{3}$ lấy số **lớn hơn**: $x > 0$.",
+      "Đổi chiều BPT được $x < 3x + 4 \\iff x > -2$.",
+      "Giao $x > 0$ và $x > -2$ được $x > 0$."
+    ],
+    "solution": {
+      "text": "Tập nghiệm $(0; +\\infty)$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Quá chuẩn! Chia số âm $-2$ cũng đổi chiều đúng luôn.",
+      "diagnostic_explanation": "Kiểm tra lại với $x = 1$: $\\log_{0,5} 1 = 0 > \\log_{0,5} 7$ (đúng!)."
+    }
+  },
+  {
+    "id": "v2_g11_b21_s2_6",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b21",
+    "stage": 2,
+    "metadata": {
+      "id6": "1D6N4-5",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "Exambank 1D6N4-5",
+      "error_tags": [
+        "quen_dkxd",
+        "loi_tinh_toan"
+      ]
+    },
+    "prompt": {
+      "text": "Bất phương trình $\\log(x - 21) < 2 - \\log x$ có **bao nhiêu nghiệm nguyên**?",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "ĐKXĐ: $x > 21$. Chuyển vế và gộp: $\\log[x(x - 21)] < 2 \\iff x^2 - 21x < 10^2 = \\placeholder[r]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Giải $x^2 - 21x - 100 < 0 \\iff (x + 4)(x - 25) < 0 \\iff -4 < x < 25$."
+          },
+          {
+            "kind": "math",
+            "text": "Giao ĐKXĐ $x > 21$: $21 < x < 25$, có $\\placeholder[ans]{}$ nghiệm nguyên ($22; 23; 24$)."
+          }
+        ],
+        "slots": {
+          "r": {
+            "accepted": [
+              "100"
+            ],
+            "bank": [
+              "100",
+              "20",
+              "2",
+              "10"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "3"
+            ],
+            "bank": [
+              "3",
+              "4",
+              "5",
+              "2"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Nhớ $\\log$ là cơ số $10$, nên $2 = \\log 100$.",
+      "Phân tích $x^2 - 21x - 100 = (x + 4)(x - 25) < 0$.",
+      "Đếm kỹ số nguyên trong khoảng mở $(21; 25)$: $22, 23, 24$."
+    ],
+    "solution": {
+      "text": "Nghiệm nguyên: $x \\in \\{22; 23; 24\\}$ — có **3** nghiệm.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn bài Exambank! Không sót bước giao ĐKXĐ $x > 21$.",
+      "diagnostic_explanation": "Nhớ dấu $<$ nghiêm ngặt nên không lấy $21$ và $25$."
+    }
+  },
+  {
+    "id": "v2_g11_b21_s2_7",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b21",
+    "stage": 2,
+    "metadata": {
+      "id6": "1D6V4-3",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "Exambank 1D6V4-3",
+      "error_tags": [
+        "sai_chieu_bpt"
+      ]
+    },
+    "prompt": {
+      "text": "Tìm tập nghiệm của bất phương trình $\\log_{\\tfrac{1}{10}}(x^2 - 5x + 7) \\ge 0$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Vì $x^2 - 5x + 7 = (x - 2{,}5)^2 + 0{,}75 > 0$ nên ĐKXĐ là $\\mathbb{R}$."
+          },
+          {
+            "kind": "math",
+            "text": "Đổi chiều (vì $0 < \\dfrac{1}{10} < 1$): $x^2 - 5x + 7 \\le \\placeholder[v]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Rút gọn $x^2 - 5x + 6 \\le 0 \\iff (x - 2)(x - 3) \\le 0 \\iff x \\in [2; 3]$."
+          }
+        ],
+        "slots": {
+          "v": {
+            "accepted": [
+              "1"
+            ],
+            "bank": [
+              "1",
+              "0",
+              "10",
+              "\\dfrac{1}{10}"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Viết $0 = \\log_{1/10} 1$.",
+      "Vì cơ số $\\dfrac{1}{10} < 1$ nên đổi chiều $\\ge$ sang $\\le$.",
+      "Giải $x^2 - 5x + 6 \\le 0$ được đoạn $[2; 3]$."
+    ],
+    "solution": {
+      "text": "Tập nghiệm $S = [2; 3]$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Xuất sắc! Nhớ $\\left(\\tfrac{1}{10}\\right)^0 = 1$.",
+      "diagnostic_explanation": "Đừng nhầm vế phải là $0$ thay vì $1$!"
+    }
+  },
+  {
+    "id": "v2_g11_b21_p3_1",
+    "type": "spot_the_mistake",
+    "status": "published",
+    "topic_id": "g11-b21",
+    "stage": 2,
+    "metadata": {
+      "id6": "1D6H4-4",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Bài 21",
+      "error_tags": [
+        "quen_dkxd"
+      ],
+      "node_role": "practice_3"
+    },
+    "prompt": {
+      "text": "Xét lời giải phương trình $4^x + 2^x - 6 = 0$ dưới đây. **Bài giải này sai từ bước nào?**",
+      "assets": []
+    },
+    "interaction_data": {
+      "solution_lines": [
+        {
+          "id": "L1",
+          "content": "Đặt $t = 2^x$ ($t > 0$), phương trình thành $t^2 + t - 6 = 0$."
+        },
+        {
+          "id": "L2",
+          "content": "Giải ra $t = 2$ hoặc $t = -3$."
+        },
+        {
+          "id": "L3",
+          "content": "Vậy phương trình có hai nghiệm $x = 1$ và $x = \\log_2(-3)$."
+        }
+      ],
+      "mistake_line_id": "L3",
+      "corrected_line": "Phải **loại $t = -3 < 0$**! Phương trình chỉ có nghiệm duy nhất $x = 1$!"
+    },
+    "socratic_hints": [
+      "Kiểm tra xem $t = -3$ có thỏa điều kiện $t > 0$ ở L1 không.",
+      "$\\log_2(-3)$ có tồn tại trong $\\mathbb{R}$ không?",
+      "L3 sai."
+    ],
+    "solution": {
+      "text": "L3 sai vì không loại $t = -3 < 0$. Nghiệm duy nhất là $x = 1$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Bắt chuẩn lỗi quên loại nghiệm âm!",
+      "diagnostic_explanation": "Luôn đối chiếu điều kiện $t > 0$ ngay khi giải ra $t$."
+    }
+  },
+  {
+    "id": "v2_g11_b21_p3_2",
+    "type": "spot_the_mistake",
+    "status": "published",
+    "topic_id": "g11-b21",
+    "stage": 2,
+    "metadata": {
+      "id6": "1D6H4-4",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Bài 21",
+      "error_tags": [
+        "quen_dkxd"
+      ],
+      "node_role": "practice_3"
+    },
+    "prompt": {
+      "text": "Xét lời giải phương trình $\\log_3 x + \\log_3(x - 2) = 1$ dưới đây. **Bài giải này sai từ bước nào?**",
+      "assets": []
+    },
+    "interaction_data": {
+      "solution_lines": [
+        {
+          "id": "L1",
+          "content": "Gộp vế trái: $\\log_3[x(x - 2)] = 1 \\iff x^2 - 2x = 3$."
+        },
+        {
+          "id": "L2",
+          "content": "Giải ra $x^2 - 2x - 3 = 0 \\iff x = 3$ hoặc $x = -1$."
+        },
+        {
+          "id": "L3",
+          "content": "Kết luận phương trình có hai nghiệm $x = 3$ và $x = -1$."
+        }
+      ],
+      "mistake_line_id": "L3",
+      "corrected_line": "Vì ĐKXĐ là **$x > 2$**, phải loại $x = -1$. Chỉ nhận $x = 3$!"
+    },
+    "socratic_hints": [
+      "Thử thay $x = -1$ vào đề bài gốc: $\\log_3(-1)$ có nghĩa không?",
+      "L1 và L2 giải phương trình hệ quả vẫn đúng, nhưng thiếu bước đối chiếu ĐKXĐ ở L3.",
+      "L3 sai."
+    ],
+    "solution": {
+      "text": "L3 sai vì không loại nghiệm ngoại lai $x = -1$ (ĐKXĐ $x > 2$). Đúng: chỉ $x = 3$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Quá tỉnh táo! Không để lọt nghiệm ngoại lai.",
+      "diagnostic_explanation": "Luôn thử lại nghiệm vào phương trình **gốc** ban đầu."
+    }
+  },
+  {
+    "id": "v2_g11_b21_p3_3",
+    "type": "spot_the_mistake",
+    "status": "published",
+    "topic_id": "g11-b21",
+    "stage": 2,
+    "metadata": {
+      "id6": "1D6H4-3",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Bài 21",
+      "error_tags": [
+        "sai_chieu_bpt"
+      ],
+      "node_role": "practice_3"
+    },
+    "prompt": {
+      "text": "Xét lời giải bất phương trình $\\left(\\dfrac{1}{2}\\right)^x > \\dfrac{1}{8}$ dưới đây. **Bài giải này sai từ bước nào?**",
+      "assets": []
+    },
+    "interaction_data": {
+      "solution_lines": [
+        {
+          "id": "L1",
+          "content": "Viết vế phải dưới dạng cơ số $\\dfrac{1}{2}$: $\\dfrac{1}{8} = \\left(\\dfrac{1}{2}\\right)^3$."
+        },
+        {
+          "id": "L2",
+          "content": "Suy ra $\\left(\\dfrac{1}{2}\\right)^x > \\left(\\dfrac{1}{2}\\right)^3$."
+        },
+        {
+          "id": "L3",
+          "content": "Bỏ cơ số thu được $x > 3$."
+        }
+      ],
+      "mistake_line_id": "L3",
+      "corrected_line": "Vì $0 < \\dfrac{1}{2} < 1$ nên phải **đổi chiều**: $x < 3$!"
+    },
+    "socratic_hints": [
+      "Kiểm tra L1: $(1/2)^3 = 1/8$ (đúng).",
+      "Cơ số $\\dfrac{1}{2}$ nhỏ hơn $1$ thì bỏ cơ số giữ hay đổi chiều?",
+      "L3 sai."
+    ],
+    "solution": {
+      "text": "L3 sai vì quên đảo chiều khi bỏ cơ số $\\dfrac{1}{2}$. Đúng: $x < 3$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Bắt gọn lỗi quên đảo chiều!",
+      "diagnostic_explanation": "Cơ số thuộc $(0; 1)$ bắt buộc đảo chiều bất phương trình."
+    }
+  },
+  {
+    "id": "v2_g11_b21_p3_4",
+    "type": "ordering_steps",
+    "status": "published",
+    "topic_id": "g11-b21",
+    "stage": 2,
+    "metadata": {
+      "id6": "1D6H4-2",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Bài 21",
+      "error_tags": [
+        "quen_dkxd"
+      ],
+      "node_role": "practice_3"
+    },
+    "prompt": {
+      "text": "Sắp xếp đúng thứ tự **4 bước giải** phương trình $\\log_a f(x) = \\log_a g(x)$ ($0 < a \\ne 1$):",
+      "assets": []
+    },
+    "interaction_data": {
+      "steps": [
+        {
+          "id": "st3",
+          "content": "Giải phương trình $f(x) = g(x)$."
+        },
+        {
+          "id": "st1",
+          "content": "Tìm điều kiện xác định $f(x) > 0$ và $g(x) > 0$."
+        },
+        {
+          "id": "st4",
+          "content": "Đối chiếu ĐKXĐ, loại nghiệm ngoại lai và kết luận."
+        },
+        {
+          "id": "st2",
+          "content": "Bỏ dấu lôgarit cùng cơ số $a$ để đưa về $f(x) = g(x)$."
+        }
+      ],
+      "correct_order": [
+        "st1",
+        "st2",
+        "st3",
+        "st4"
+      ]
+    },
+    "socratic_hints": [
+      "Bước 1 luôn là đặt điều kiện xác định.",
+      "Kế tiếp bỏ dấu log cùng cơ số, rồi giải phương trình đại số.",
+      "Bước cuối đối chiếu ĐKXĐ và kết luận."
+    ],
+    "solution": {
+      "text": "Thứ tự chuẩn: ĐKXĐ → bỏ log → giải PT → đối chiếu kết luận.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Quy trình giải PT lôgarit chuẩn SGK!",
+      "diagnostic_explanation": "Thiếu bước 1 hoặc bước 4 rất dễ dính nghiệm ngoại lai."
+    }
+  },
+  {
+    "id": "v2_g11_b21_p3_5",
+    "type": "counterexample_hunter",
+    "status": "published",
+    "topic_id": "g11-b21",
+    "stage": 2,
+    "metadata": {
+      "id6": "1D6V4-4",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "Exambank 1D6V4-4",
+      "error_tags": [
+        "bay_ly_thuyet"
+      ],
+      "node_role": "practice_3"
+    },
+    "prompt": {
+      "text": "Chọn **phản ví dụ** chứng tỏ hai phương trình $\\log_2^2 x = 1$ và $\\log_2 x = 1$ **không tương đương**:",
+      "assets": []
+    },
+    "interaction_data": {
+      "false_claim": "Mọi nghiệm của $\\log_2^2 x = 1$ đều là nghiệm của $\\log_2 x = 1$.",
+      "candidates": [
+        {
+          "id": "c1",
+          "content": "$x = \\dfrac{1}{2}$",
+          "is_counterexample": true
+        },
+        {
+          "id": "c2",
+          "content": "$x = 2$",
+          "is_counterexample": false
+        },
+        {
+          "id": "c3",
+          "content": "$x = 1$",
+          "is_counterexample": false
+        },
+        {
+          "id": "c4",
+          "content": "$x = -2$",
+          "is_counterexample": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Thử $x = \\dfrac{1}{2}$: $\\log_2(1/2) = -1$, bình phương $(-1)^2 = 1$ (thỏa PT 1!).",
+      "Nhưng $-1 \\ne 1$ (không thỏa PT 2!).",
+      "Còn $x = 2$ thỏa cả hai PT."
+    ],
+    "solution": {
+      "text": "$x = \\dfrac{1}{2}$ thỏa $\\log_2^2 x = 1$ nhưng không thỏa $\\log_2 x = 1$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Phản ví dụ sắc bén!",
+      "diagnostic_explanation": "Cẩn thận đừng chọn $x = -2$ (vô nghĩa với cả hai phương trình)."
+    }
+  },
+  {
+    "id": "v2_g11_b21_p3_6",
+    "type": "noise_filter_sufficiency",
+    "status": "published",
+    "topic_id": "g11-b21",
+    "stage": 2,
+    "metadata": {
+      "id6": "1D6N4-3",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Bài 21",
+      "error_tags": [
+        "quen_dkxd"
+      ],
+      "node_role": "practice_3"
+    },
+    "prompt": {
+      "text": "Để giải đúng **bất phương trình $\\log_a(x - 1) > 2$**, hãy chọn **CHỈ các dữ kiện thật sự cần thiết**:",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "noise_filter",
+      "segments": [
+        {
+          "id": "d1",
+          "text": "Điều kiện xác định $x - 1 > 0$",
+          "is_essential": true
+        },
+        {
+          "id": "d2",
+          "text": "Biết cơ số $a > 1$ hay $0 < a < 1$",
+          "is_essential": true
+        },
+        {
+          "id": "d3",
+          "text": "Giá trị cụ thể của $\\log_a 10$",
+          "is_essential": false
+        },
+        {
+          "id": "d4",
+          "text": "Số $a$ là số chẵn hay số lẻ",
+          "is_essential": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Cần ĐKXĐ $x - 1 > 0$ và biết cơ số $a$ so với $1$ để giữ/đảo chiều.",
+      "Hai dữ kiện còn lại hoàn toàn không ảnh hưởng.",
+      "Chọn đúng 2 ý."
+    ],
+    "solution": {
+      "text": "Chỉ cần: (1) ĐKXĐ $x - 1 > 0$, (2) Biết $a > 1$ hay $0 < a < 1$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Lọc nhiễu siêu chuẩn!",
+      "diagnostic_explanation": "Không cần đổi sang cơ số $10$ khi chỉ cần giải trực tiếp bằng $a^2$."
+    }
+  },
+  {
+    "id": "v2_g11_b21_p3_7",
+    "type": "elimination_drill",
+    "status": "published",
+    "topic_id": "g11-b21",
+    "stage": 2,
+    "metadata": {
+      "id6": "1D6N4-2",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Bài 21",
+      "error_tags": [
+        "nham_cong_thuc"
+      ],
+      "node_role": "practice_3"
+    },
+    "prompt": {
+      "text": "Hãy **gạch bỏ 2 phép biến đổi SAI** khi giải phương trình/bất phương trình:",
+      "assets": []
+    },
+    "interaction_data": {
+      "layout": "text_list",
+      "time_limit_sec": 18,
+      "eliminate_count": 2,
+      "options": [
+        {
+          "id": "A",
+          "text": "$2^x = 5 \\iff x = \\log_5 2$",
+          "is_obviously_wrong": true
+        },
+        {
+          "id": "B",
+          "text": "$2^x = 5 \\iff x = \\log_2 5$",
+          "is_obviously_wrong": false
+        },
+        {
+          "id": "C",
+          "text": "$\\log_3 x = 2 \\iff x = 6$",
+          "is_obviously_wrong": true
+        },
+        {
+          "id": "D",
+          "text": "$\\log_3 x = 2 \\iff x = 3^2 = 9$",
+          "is_obviously_wrong": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Nhớ cơ số của hàm mũ ($2$) chính là cơ số của $\\log_2$!",
+      "$\\log_3 x = 2$ là tìm $3^2 = 9$, không phải $3 \\cdot 2 = 6$.",
+      "Gạch bỏ A và C."
+    ],
+    "solution": {
+      "text": "A sai (đảo cơ số, đúng là $\\log_2 5$) và C sai (nhầm lũy thừa thành phép nhân).",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Quét sạch 2 lỗi biến đổi kinh điển!",
+      "diagnostic_explanation": "Cứ giữ nguyên cơ số ở vị trí thấp: $2^x = 5 \\to x = \\log_2 5$."
+    }
+  },
+  {
+    "id": "v2_g11_b21_s3_1",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b21",
+    "stage": 3,
+    "metadata": {
+      "id6": "1D6V4-6",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "van_dung",
+      "content_focus": "toan_thuc_te",
+      "xp_reward": 20,
+      "source": "SGK KNTT 2026 - Bài 21",
+      "error_tags": [
+        "nham_cong_thuc"
+      ]
+    },
+    "prompt": {
+      "text": "Gửi tiết kiệm $100$ triệu đồng lãi kép $6\\%$/năm. Muốn tổng số tiền đạt ít nhất **$150$ triệu đồng**, cần tối thiểu bao nhiêu năm (biết $\\log_{1{,}06}(1{,}5) \\approx 6{,}96$)?",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Thiết lập BPT: $100 \\cdot (1{,}06)^n \\ge 150 \\iff (1{,}06)^n \\ge \\placeholder[r]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Lấy $\\log_{1{,}06}$: $n \\ge \\log_{1{,}06}(1{,}5) \\approx 6{,}96 \\implies n_{\\min} = \\placeholder[ans]{}$ (năm)."
+          }
+        ],
+        "slots": {
+          "r": {
+            "accepted": [
+              "1{,}5"
+            ],
+            "bank": [
+              "1{,}5",
+              "150",
+              "0{,}5",
+              "50"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "7"
+            ],
+            "bank": [
+              "7",
+              "6",
+              "8",
+              "9"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Chia cả hai vế cho $100$ được $(1{,}06)^n \\ge 1{,}5$.",
+      "Giải ra $n \\ge 6{,}96$.",
+      "Số năm nguyên tối thiểu phải làm tròn **lên** là $7$ năm."
+    ],
+    "solution": {
+      "text": "Cần tối thiểu $7$ năm.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn thực tế tài chính!",
+      "diagnostic_explanation": "Sau $6$ năm mới được $\\approx 141{,}85$ triệu (chưa đủ $150$ triệu!)."
+    }
+  },
+  {
+    "id": "v2_g11_b21_s3_2",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b21",
+    "stage": 3,
+    "metadata": {
+      "id6": "1D6N4-6",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "van_dung",
+      "content_focus": "toan_thuc_te",
+      "xp_reward": 20,
+      "source": "Exambank 1D6N4-6",
+      "error_tags": [
+        "loi_tinh_toan"
+      ]
+    },
+    "prompt": {
+      "text": "Lượng Cacbon-14 trong một mẫu gỗ cổ phân rã theo $m(t) = m_0 \\cdot \\left(\\dfrac{1}{2}\\right)^{\\tfrac{t}{5730}}$. Nếu lượng còn lại bằng **$25\\%$** ban đầu, mẫu gỗ khoảng bao nhiêu năm tuổi?",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Đổi $25\\% = \\dfrac{1}{4} = \\left(\\dfrac{1}{2}\\right)^k$ với $k = \\placeholder[k]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Suy ra $\\dfrac{t}{5730} = 2 \\iff t = \\placeholder[ans]{}$ (năm)."
+          }
+        ],
+        "slots": {
+          "k": {
+            "accepted": [
+              "2"
+            ],
+            "bank": [
+              "2",
+              "4",
+              "3",
+              "1"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "11460"
+            ],
+            "bank": [
+              "11460",
+              "5730",
+              "22920",
+              "2865"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "$25\\% = \\dfrac{1}{4} = \\left(\\dfrac{1}{2}\\right)^2$ (qua đúng $2$ chu kỳ bán rã).",
+      "Nhân $2 \\cdot 5730 = 11460$ năm.",
+      "Chuẩn khảo cổ học!"
+    ],
+    "solution": {
+      "text": "$t = 2 \\cdot 5730 = 11\\,460$ năm.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác! Cứ giảm 1/2 là 1 chu kỳ $5730$ năm.",
+      "diagnostic_explanation": "Đừng chia $5730$ cho $4$ thay vì nhân $2$."
+    }
+  },
+  {
+    "id": "v2_g11_b21_s3_3",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b21",
+    "stage": 3,
+    "metadata": {
+      "id6": "1D6H4-6",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "van_dung",
+      "content_focus": "toan_thuc_te",
+      "xp_reward": 20,
+      "source": "SGK KNTT 2026 - Bài 21",
+      "error_tags": [
+        "loi_tinh_toan"
+      ]
+    },
+    "prompt": {
+      "text": "Số tế bào trong đĩa nuôi cấy là $N(t) = 50 \\cdot 2^{\\tfrac{t}{2}}$ ($t$ tính bằng giờ). Hỏi sau bao lâu số tế bào **vượt quá $1600$**?",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Thiết lập BPT: $50 \\cdot 2^{\\tfrac{t}{2}} > 1600 \\iff 2^{\\tfrac{t}{2}} > \\placeholder[r]{} = 2^5$."
+          },
+          {
+            "kind": "math",
+            "text": "Vì cơ số $2 > 1$: $\\dfrac{t}{2} > 5 \\iff t > \\placeholder[ans]{}$ (giờ)."
+          }
+        ],
+        "slots": {
+          "r": {
+            "accepted": [
+              "32"
+            ],
+            "bank": [
+              "32",
+              "16",
+              "64",
+              "8"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "10"
+            ],
+            "bank": [
+              "10",
+              "5",
+              "2{,}5",
+              "20"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Chia $1600 : 50 = 32 = 2^5$.",
+      "Suy ra $\\dfrac{t}{2} > 5$.",
+      "Nhân $2$ được $t > 10$ giờ."
+    ],
+    "solution": {
+      "text": "$t > 10$ giờ.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Nhanh gọn và chính xác!",
+      "diagnostic_explanation": "Cẩn thận quên nhân $2$ ở mẫu số $\\dfrac{t}{2}$."
+    }
+  },
+  {
+    "id": "v2_g11_b21_s3_4",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b21",
+    "stage": 3,
+    "metadata": {
+      "id6": "1D6V4-6",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "van_dung",
+      "content_focus": "toan_thuc_te",
+      "xp_reward": 20,
+      "source": "Exambank 1D6V4-6",
+      "error_tags": [
+        "nham_cong_thuc"
+      ]
+    },
+    "prompt": {
+      "text": "Dân số một quốc gia tăng theo $P(t) = 100 \\cdot \\mathrm{e}^{0{,}02t}$ (triệu người). Sau bao nhiêu năm dân số đạt mức **$100\\mathrm{e}$ triệu người**?",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Chia cả hai vế cho $100$: $\\mathrm{e}^{0{,}02t} = \\placeholder[r]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Lấy $\\ln$ hai vế: $0{,}02t = 1 \\iff t = \\placeholder[ans]{}$ (năm)."
+          }
+        ],
+        "slots": {
+          "r": {
+            "accepted": [
+              "\\mathrm{e}"
+            ],
+            "bank": [
+              "\\mathrm{e}",
+              "1",
+              "100",
+              "\\mathrm{e}^2"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "50"
+            ],
+            "bank": [
+              "50",
+              "20",
+              "100",
+              "2"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Rút gọn $100$ được $\\mathrm{e}^{0{,}02t} = \\mathrm{e}^1$.",
+      "Đồng nhất số mũ: $0{,}02t = 1$.",
+      "Tính $t = \\dfrac{1}{0{,}02} = 50$ năm."
+    ],
+    "solution": {
+      "text": "$0{,}02t = 1 \\iff t = 50$ năm.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! Rất gọn gàng.",
+      "diagnostic_explanation": "Đừng nhầm $1 : 0{,}02 = 5$ (đúng là $50$)."
+    }
+  },
+  {
+    "id": "v2_g11_b21_s3_5",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b21",
+    "stage": 3,
+    "metadata": {
+      "id6": "1D6N4-6",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "van_dung",
+      "content_focus": "toan_thuc_te",
+      "xp_reward": 20,
+      "source": "Exambank 1D6N4-6",
+      "error_tags": [
+        "sai_chieu_bpt"
+      ]
+    },
+    "prompt": {
+      "text": "Dung dịch có độ pH tính bởi $\\mathrm{pH} = -\\log[H^+]$. Tìm điều kiện của nồng độ $[H^+]$ để dung dịch có độ axit mạnh (**$\\mathrm{pH} \\le 4$**).",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Từ $-\\log[H^+] \\le 4$, nhân hai vế với $-1$ (đổi chiều): $\\log[H^+] \\placeholder[c]{} -4$."
+          },
+          {
+            "kind": "math",
+            "text": "Vì cơ số $10 > 1$: $[H^+] \\ge \\placeholder[ans]{}$ (mol/lít)."
+          }
+        ],
+        "slots": {
+          "c": {
+            "accepted": [
+              "\\ge"
+            ],
+            "bank": [
+              "\\ge",
+              "\\le",
+              ">",
+              "<"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "10^{-4}"
+            ],
+            "bank": [
+              "10^{-4}",
+              "10^4",
+              "-4",
+              "4"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Nhân với $-1$ phải đổi dấu $\\le$ thành $\\ge$.",
+      "Đổi từ $\\log_{10}$ sang mũ: $[H^+] \\ge 10^{-4}$.",
+      "Đúng thực tế: pH càng nhỏ ⇒ ion $H^+$ càng nhiều!"
+    ],
+    "solution": {
+      "text": "$[H^+] \\ge 10^{-4}$ mol/lít.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác! Hiểu rõ mối liên hệ ngược giữa pH và $[H^+]$.",
+      "diagnostic_explanation": "Tránh quên đảo chiều khi bỏ dấu trừ trước $\\log$."
+    }
+  },
+  {
+    "id": "v2_g11_b21_s3_6",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b21",
+    "stage": 3,
+    "metadata": {
+      "id6": "1D6V4-6",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "van_dung",
+      "content_focus": "toan_thuc_te",
+      "xp_reward": 20,
+      "source": "Exambank 1D6V4-6",
+      "error_tags": [
+        "loi_tinh_toan"
+      ]
+    },
+    "prompt": {
+      "text": "Tỉ lệ người xem quảng cáo biết đến sản phẩm sau $n$ lần phát là $y = \\dfrac{1}{1 + 4 \\cdot 2^{-n}}$. Hỏi cần phát tối thiểu mấy lần để tỉ lệ này đạt **$50\\%$** ($y = \\dfrac{1}{2}$)?",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Cho $\\dfrac{1}{1 + 4 \\cdot 2^{-n}} = \\dfrac{1}{2} \\iff 1 + 4 \\cdot 2^{-n} = 2 \\iff 4 \\cdot 2^{-n} = \\placeholder[v]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Suy ra $2^n = 4 \\iff n = \\placeholder[ans]{}$ (lần)."
+          }
+        ],
+        "slots": {
+          "v": {
+            "accepted": [
+              "1"
+            ],
+            "bank": [
+              "1",
+              "2",
+              "4",
+              "0"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "2"
+            ],
+            "bank": [
+              "2",
+              "4",
+              "1",
+              "3"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Cho hai mẫu số bằng nhau: $1 + 4\\cdot 2^{-n} = 2$.",
+      "Trừ $1$ được $4\\cdot 2^{-n} = 1 \\iff \\dfrac{4}{2^n} = 1 \\iff 2^n = 4$.",
+      "Suy ra $n = 2$ lần."
+    ],
+    "solution": {
+      "text": "$2^n = 4 \\iff n = 2$ lần phát.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn bài thực tế Exambank!",
+      "diagnostic_explanation": "Kiểm tra lại: $n=2 \\implies y = \\dfrac{1}{1 + 4/4} = \\dfrac{1}{2} = 50\\%$."
+    }
+  },
+  {
+    "id": "v2_g11_b21_s3_7",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b21",
+    "stage": 3,
+    "metadata": {
+      "id6": "1D6H4-6",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "van_dung",
+      "content_focus": "toan_thuc_te",
+      "xp_reward": 20,
+      "source": "SGK KNTT 2026 - Bài 21",
+      "error_tags": [
+        "loi_tinh_toan"
+      ]
+    },
+    "prompt": {
+      "text": "Một chiếc ô tô giá $800$ triệu đồng, mất giá $20\\%$/năm theo $V(t) = 800 \\cdot (0{,}8)^t$. Hỏi sau bao nhiêu năm giá trị xe còn đúng **$512$ triệu đồng**?",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Chia hai vế cho $800$: $(0{,}8)^t = \\dfrac{512}{800} = \\placeholder[r]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Vì $(0{,}8)^2 = 0{,}64$ nên $t = \\placeholder[ans]{}$ (năm)."
+          }
+        ],
+        "slots": {
+          "r": {
+            "accepted": [
+              "0{,}64"
+            ],
+            "bank": [
+              "0{,}64",
+              "0{,}8",
+              "0{,}512",
+              "0{,}36"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "2"
+            ],
+            "bank": [
+              "2",
+              "3",
+              "1",
+              "4"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Rút gọn $\\dfrac{512}{800} = \\dfrac{64}{100} = 0{,}64$.",
+      "Nhận ra $0{,}64 = (0{,}8)^2$.",
+      "Vậy $t = 2$ năm."
+    ],
+    "solution": {
+      "text": "$t = 2$ năm.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! Kiểm tra $800 \\cdot 0{,}8 = 640$; $640 \\cdot 0{,}8 = 512$.",
+      "diagnostic_explanation": "Đừng nghĩ $512/800 = 0{,}64$ nghĩa là mất $36\\%$ nên $t = 36/20 = 1{,}8$ năm!"
+    }
+  },
+  {
+    "id": "v2_g11_b21_s4_1",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b21",
+    "stage": 4,
+    "metadata": {
+      "id6": "1D6H4-1",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "van_dung",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 25,
+      "source": "Exambank 1D6H4-1",
+      "error_tags": [
+        "bay_ly_thuyet"
+      ]
+    },
+    "prompt": {
+      "text": "Tìm tất cả giá trị của **tham số $m$** để phương trình $\\left(\\dfrac{1}{3}\\right)^x = m - 1$ có nghiệm thực.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Vì $\\left(\\dfrac{1}{3}\\right)^x > 0$ với mọi $x \\in \\mathbb{R}$, phương trình có nghiệm khi $m - 1 \\placeholder[cmp]{} 0$."
+          },
+          {
+            "kind": "math",
+            "text": "Giải ra được $m > \\placeholder[ans]{}$."
+          }
+        ],
+        "slots": {
+          "cmp": {
+            "accepted": [
+              ">"
+            ],
+            "bank": [
+              ">",
+              "\\ge",
+              "<",
+              "\\ne"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "1"
+            ],
+            "bank": [
+              "1",
+              "0",
+              "-1",
+              "3"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Hàm mũ luôn nhận giá trị dương nghiêm ngặt.",
+      "Nên vế phải $m - 1$ phải $> 0$ (không lấy dấu $=$).",
+      "Chuyển vế được $m > 1$."
+    ],
+    "solution": {
+      "text": "$m - 1 > 0 \\iff m > 1$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Nhanh gọn, chính xác!",
+      "diagnostic_explanation": "Cẩn thận đừng lấy $m \\ge 1$ (khi $m = 1$, $(1/3)^x = 0$ vô nghiệm)."
+    }
+  },
+  {
+    "id": "v2_g11_b21_s4_2",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b21",
+    "stage": 4,
+    "metadata": {
+      "id6": "1D6V4-1",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "van_dung_cao",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 30,
+      "source": "Exambank 1D6V4-1",
+      "error_tags": [
+        "quen_dkxd"
+      ]
+    },
+    "prompt": {
+      "text": "Tìm tất cả giá trị của **tham số $m$** để phương trình $3^{x^2 + 1} = m - 1$ có nghiệm thực.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Đánh giá số mũ: vì $x^2 \\ge 0$ nên $x^2 + 1 \\ge 1$, suy ra $3^{x^2 + 1} \\ge 3^1 = \\placeholder[lo]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Để phương trình có nghiệm thì $m - 1 \\ge 3 \\iff m \\ge \\placeholder[ans]{}$."
+          }
+        ],
+        "slots": {
+          "lo": {
+            "accepted": [
+              "3"
+            ],
+            "bank": [
+              "3",
+              "1",
+              "0",
+              "9"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "4"
+            ],
+            "bank": [
+              "4",
+              "3",
+              "2",
+              "1"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Không chỉ $> 0$! Do số mũ $x^2 + 1 \\ge 1$, vế trái có GTNN bằng $3^1 = 3$ (đạt tại $x = 0$).",
+      "Nên điều kiện có nghiệm là $m - 1 \\ge 3$ (có dấu $=$!).",
+      "Chuyển vế được $m \\ge 4$."
+    ],
+    "solution": {
+      "text": "$m \\ge 4$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Quá chuẩn! Né gọn bẫy $m > 1$ và $m > 4$.",
+      "diagnostic_explanation": "Tại $m = 4$, phương trình vẫn có nghiệm $x = 0$!"
+    }
+  },
+  {
+    "id": "v2_g11_b21_s4_3",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b21",
+    "stage": 4,
+    "metadata": {
+      "id6": "1D6V4-4",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "van_dung_cao",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 30,
+      "source": "SGK KNTT 2026 - Bài 21 (tham số m)",
+      "error_tags": [
+        "quen_dkxd"
+      ]
+    },
+    "prompt": {
+      "text": "Tìm **tham số $m$** để phương trình $4^x - 2m \\cdot 2^x + 1 = 0$ có **hai nghiệm thực phân biệt**.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Đặt $t = 2^x$ ($t > 0$): cần $t^2 - 2mt + 1 = 0$ có **hai nghiệm dương phân biệt**."
+          },
+          {
+            "kind": "math",
+            "text": "Điều kiện Viète: $\\Delta' = m^2 - 1 > 0$, $S = 2m > 0$ và $P = 1 > 0$."
+          },
+          {
+            "kind": "math",
+            "text": "Giải $\\Delta' > 0$ ($m < -1$ hoặc $m > 1$) giao với $m > 0$, được $m > \\placeholder[ans]{}$."
+          }
+        ],
+        "slots": {
+          "ans": {
+            "accepted": [
+              "1"
+            ],
+            "bank": [
+              "1",
+              "-1",
+              "0",
+              "2"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Mỗi $t > 0$ cho đúng $1$ nghiệm $x = \\log_2 t$.",
+      "Nên $2$ nghiệm $x$ phân biệt $\\iff 2$ nghiệm $t$ **dương phân biệt**.",
+      "Phải giao thêm $S > 0 \\implies m > 0$ để loại nhánh $m < -1$!"
+    ],
+    "solution": {
+      "text": "$m > 1$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Xuất sắc! Không sót điều kiện tổng $S > 0$.",
+      "diagnostic_explanation": "Sai lầm hay gặp là chỉ giải $\\Delta' > 0$ rồi chọn cả nhánh $m < -1$."
+    }
+  },
+  {
+    "id": "v2_g11_b21_s4_4",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b21",
+    "stage": 4,
+    "metadata": {
+      "id6": "1D6V4-2",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "van_dung",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 25,
+      "source": "Exambank 1D6V4-2",
+      "error_tags": [
+        "loi_tinh_toan"
+      ]
+    },
+    "prompt": {
+      "text": "Giải phương trình $\\log_2(2^{x + 1} - 2) = x$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "ĐKXĐ: $2^{x + 1} - 2 > 0 \\iff 2^x > 1 \\iff x > 0$."
+          },
+          {
+            "kind": "math",
+            "text": "Đưa về mũ: $2^{x + 1} - 2 = 2^x \\iff 2 \\cdot 2^x - 2^x = 2 \\iff 2^x = \\placeholder[v]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Suy ra nghiệm duy nhất $x = \\placeholder[ans]{}$ (thỏa $x > 0$)."
+          }
+        ],
+        "slots": {
+          "v": {
+            "accepted": [
+              "2"
+            ],
+            "bank": [
+              "2",
+              "1",
+              "4",
+              "3"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "1"
+            ],
+            "bank": [
+              "1",
+              "2",
+              "0",
+              "-1"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Dùng định nghĩa: $\\log_2 u = x \\iff u = 2^x$.",
+      "Tách $2^{x+1} = 2 \\cdot 2^x$, rút gọn $2\\cdot 2^x - 2^x = 2^x$.",
+      "Vậy $2^x = 2 \\iff x = 1$."
+    ],
+    "solution": {
+      "text": "$x = 1$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Quá đẹp! Đưa PT hỗn hợp log–mũ về bậc nhất theo $2^x$.",
+      "diagnostic_explanation": "Kiểm tra lại: $\\log_2(2^2 - 2) = \\log_2 2 = 1$ (đúng!)."
+    }
+  },
+  {
+    "id": "v2_g11_b21_s4_5",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b21",
+    "stage": 4,
+    "metadata": {
+      "id6": "1D6C4-5",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "van_dung",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 25,
+      "source": "Exambank 1D6C4-5",
+      "error_tags": [
+        "quen_dkxd"
+      ]
+    },
+    "prompt": {
+      "text": "Giải bất phương trình $9^x - 2 \\cdot 3^x - 3 > 0$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Đặt $t = 3^x$ ($t > 0$): $t^2 - 2t - 3 > 0 \\iff (t + 1)(t - 3) > 0$."
+          },
+          {
+            "kind": "math",
+            "text": "Vì $t > 0$ nên $t + 1 > 0$, suy ra $t > \\placeholder[t]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Trả biến $x$: $3^x > 3 \\iff x > \\placeholder[ans]{}$."
+          }
+        ],
+        "slots": {
+          "t": {
+            "accepted": [
+              "3"
+            ],
+            "bank": [
+              "3",
+              "-1",
+              "1",
+              "9"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "1"
+            ],
+            "bank": [
+              "1",
+              "3",
+              "0",
+              "-1"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Tam thức bậc hai có hai nghiệm $-1$ và $3$.",
+      "Vì $t > 0$ nên loại hoàn toàn nhánh $t < -1$.",
+      "Chỉ còn $t > 3 \\iff 3^x > 3 \\iff x > 1$."
+    ],
+    "solution": {
+      "text": "Tập nghiệm $(1; +\\infty)$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Rất gọn gàng và chắc tay!",
+      "diagnostic_explanation": "Không được giữ lại nhánh $t < -1$ khi đặt $t = 3^x$."
+    }
+  },
+  {
+    "id": "v2_g11_b21_s4_6",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b21",
+    "stage": 4,
+    "metadata": {
+      "id6": "1D6H4-4",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "van_dung",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 25,
+      "source": "SGK KNTT 2026 - Bài 21",
+      "error_tags": [
+        "loi_tinh_toan"
+      ]
+    },
+    "prompt": {
+      "text": "Phương trình $3^{x^2 - 5x + 6} = 27$ có hai nghiệm phân biệt $x_1, x_2$. Tính **tổng và tích** $S = (x_1 + x_2) + x_1 x_2$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Đưa về cùng cơ số $3$: $x^2 - 5x + 6 = 3 \\iff x^2 - 5x + \\placeholder[c]{} = 0$."
+          },
+          {
+            "kind": "math",
+            "text": "Theo định lí Viète ($\\Delta = 13 > 0$): $x_1 + x_2 = 5$ và $x_1 x_2 = 3$."
+          },
+          {
+            "kind": "math",
+            "text": "Vậy $S = 5 + 3 = \\placeholder[ans]{}$."
+          }
+        ],
+        "slots": {
+          "c": {
+            "accepted": [
+              "3"
+            ],
+            "bank": [
+              "3",
+              "9",
+              "-3",
+              "6"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "8"
+            ],
+            "bank": [
+              "8",
+              "11",
+              "2",
+              "15"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Viết $27 = 3^3$, chuyển $3$ sang trái được $x^2 - 5x + 3 = 0$.",
+      "Dùng Viète: không cần giải nghiệm vô tỉ!",
+      "$x_1 + x_2 = 5, x_1 x_2 = 3 \\implies S = 8$."
+    ],
+    "solution": {
+      "text": "$S = 5 + 3 = 8$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Kỹ thuật dùng Viète né tính căn quá chuẩn!",
+      "diagnostic_explanation": "Kiểm tra $\\Delta = 25 - 12 = 13 > 0$ đảm bảo phương trình thật sự có 2 nghiệm."
+    }
+  },
+  {
+    "id": "v2_g11_b21_s4_7",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b21",
+    "stage": 4,
+    "metadata": {
+      "id6": "1D6H4-4",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "van_dung_cao",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 30,
+      "source": "Exambank 1D6H4-4",
+      "error_tags": [
+        "sai_dau",
+        "loi_tinh_toan"
+      ]
+    },
+    "prompt": {
+      "text": "Phương trình $3^{6x + 27} = \\left(\\dfrac{1}{27}\\right)^{x^2 + 3x - 3}$ có hai nghiệm $x_1 < x_2$. Tính **tích hai nghiệm** $x_1 \\cdot x_2$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Đưa vế phải về cơ số $3$: $\\left(\\dfrac{1}{27}\\right)^{x^2 + 3x - 3} = 3^{-3(x^2 + 3x - 3)} = 3^{-3x^2 - 9x + 9}$."
+          },
+          {
+            "kind": "math",
+            "text": "Đồng nhất số mũ: $6x + 27 = -3x^2 - 9x + 9 \\iff 3x^2 + 15x + 18 = 0 \\iff x^2 + 5x + \\placeholder[c]{} = 0$."
+          },
+          {
+            "kind": "math",
+            "text": "Theo Viète (hoặc giải $x \\in \\{-3; -2\\}$), tích hai nghiệm là $x_1 \\cdot x_2 = \\placeholder[ans]{}$."
+          }
+        ],
+        "slots": {
+          "c": {
+            "accepted": [
+              "6"
+            ],
+            "bank": [
+              "6",
+              "-6",
+              "18",
+              "9"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "6"
+            ],
+            "bank": [
+              "6",
+              "-6",
+              "5",
+              "-5"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Viết $\\dfrac{1}{27} = 3^{-3}$ rồi phân phối $-3$ vào **từng hạng tử** trong $x^2 + 3x - 3$.",
+      "Chuyển hết sang trái rồi chia cả phương trình cho $3$.",
+      "Dùng Viète $x_1 x_2 = c/a = 6$."
+    ],
+    "solution": {
+      "text": "$x^2 + 5x + 6 = 0 \\implies x_1 = -3,\\; x_2 = -2 \\implies x_1 \\cdot x_2 = 6$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chúc mừng Về đích Bài 21! Bạn đã chinh phục trọn vẹn PT & BPT mũ – lôgarit.",
+      "diagnostic_explanation": "Cẩn thận dấu khi phân phối $-3 \\cdot (-3) = +9$."
+    }
+  }
+]

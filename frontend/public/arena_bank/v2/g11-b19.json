@@ -1,0 +1,4103 @@
+[
+  {
+    "id": "v2_g11_b19_s1_1",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g11-b19",
+    "stage": 1,
+    "metadata": {
+      "id6": "1D6N2-1",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Bài 19",
+      "error_tags": [
+        "nham_cong_thuc"
+      ]
+    },
+    "prompt": {
+      "text": "Với $0 < a \\ne 1$ và $b > 0$, chạm chọn thẻ thích hợp để hoàn thiện **định nghĩa lôgarit**.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "\\log_a b = c \\iff \\placeholder[s1]{} = \\placeholder[s2]{}",
+      "word_bank": [
+        "a^c",
+        "b",
+        "c^a",
+        "a"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "accepted_answers": [
+            "a^c"
+          ]
+        },
+        {
+          "slot_id": "s2",
+          "accepted_answers": [
+            "b"
+          ]
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Lôgarit cơ số $a$ của $b$ chính là **số mũ** $c$ cần nâng cơ số $a$ lên để được $b$.",
+      "Ví dụ: $\\log_2 8 = 3 \\iff 2^3 = 8$.",
+      "Vậy $a^c = b$."
+    ],
+    "solution": {
+      "text": "Theo định nghĩa: $\\log_a b = c \\iff a^c = b$ (với $a > 0, a \\ne 1, b > 0$).",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác! Nắm chắc gốc rễ của bài Lôgarit.",
+      "diagnostic_explanation": "Tránh nhầm $\\log_a b = c$ thành $c^a = b$ hay $b^c = a$."
+    }
+  },
+  {
+    "id": "v2_g11_b19_s1_2",
+    "type": "mcq",
+    "status": "published",
+    "topic_id": "g11-b19",
+    "stage": 1,
+    "metadata": {
+      "id6": "1D6N2-1",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Bài 19",
+      "error_tags": [
+        "quen_dkxd"
+      ]
+    },
+    "prompt": {
+      "text": "Biểu thức $\\log_a b$ **có nghĩa** (xác định) khi $a$ và $b$ thỏa mãn điều kiện nào?",
+      "assets": []
+    },
+    "interaction_data": {
+      "layout": "list",
+      "options": [
+        {
+          "id": "A",
+          "text": "$a > 0,\\; a \\ne 1$ và $b > 0$",
+          "is_true": true
+        },
+        {
+          "id": "B",
+          "text": "$a > 0$ và $b > 0$",
+          "is_true": false
+        },
+        {
+          "id": "C",
+          "text": "$a \\ne 0$ và $b \\ge 0$",
+          "is_true": false
+        },
+        {
+          "id": "D",
+          "text": "$a > 1$ và $b \\ge 0$",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Nếu $a = 1$ thì $1^c = 1$ với mọi $c$ nên không xác định duy nhất $\\log_1 b$.",
+      "Vì $a > 0$ nên $a^c > 0$ với mọi $c$, suy ra $b$ bắt buộc dương.",
+      "Chọn điều kiện đầy đủ nhất: $a > 0, a \\ne 1$ và $b > 0$."
+    ],
+    "solution": {
+      "text": "Điều kiện xác định của $\\log_a b$: cơ số $0 < a \\ne 1$ và biểu thức dưới dấu log $b > 0$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Tuyệt vời! Bộ 3 điều kiện vàng của lôgarit.",
+      "diagnostic_explanation": "Bẫy hay gặp nhất là quên $a \\ne 1$ hoặc viết nhầm $b \\ge 0$."
+    }
+  },
+  {
+    "id": "v2_g11_b19_s1_3",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g11-b19",
+    "stage": 1,
+    "metadata": {
+      "id6": "1D6N2-1",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Bài 19",
+      "error_tags": [
+        "nham_cong_thuc"
+      ]
+    },
+    "prompt": {
+      "text": "Với $0 < a \\ne 1$ và $b > 0$, chạm chọn thẻ đúng để hoàn thiện 3 **đẳng thức đặc biệt**:",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "\\log_a 1 = \\placeholder[s1]{} \\; ; \\; \\log_a a = \\placeholder[s2]{} \\; ; \\; a^{\\log_a b} = \\placeholder[s3]{}",
+      "word_bank": [
+        "0",
+        "1",
+        "b",
+        "a"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "accepted_answers": [
+            "0"
+          ]
+        },
+        {
+          "slot_id": "s2",
+          "accepted_answers": [
+            "1"
+          ]
+        },
+        {
+          "slot_id": "s3",
+          "accepted_answers": [
+            "b"
+          ]
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Hỏi ngược: $a^0 = ?$, $a^1 = ?$",
+      "Vì $a^0 = 1$ nên $\\log_a 1 = 0$; vì $a^1 = a$ nên $\\log_a a = 1$.",
+      "Theo định nghĩa, $a^{\\log_a b} = b$."
+    ],
+    "solution": {
+      "text": "$\\log_a 1 = 0$; $\\log_a a = 1$; $a^{\\log_a b} = b$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Nhanh gọn và chính xác!",
+      "diagnostic_explanation": "Đừng nhầm $\\log_a 1 = 1$ hoặc $\\log_a a = 0$."
+    }
+  },
+  {
+    "id": "v2_g11_b19_s1_4",
+    "type": "mcq",
+    "status": "published",
+    "topic_id": "g11-b19",
+    "stage": 1,
+    "metadata": {
+      "id6": "1D6N2-1",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Bài 19",
+      "error_tags": [
+        "bay_ly_thuyet"
+      ]
+    },
+    "prompt": {
+      "text": "Trong SGK Toán 11, kí hiệu **$\\log x$** (không ghi cơ số) và **$\\ln x$** lần lượt có cơ số là:",
+      "assets": []
+    },
+    "interaction_data": {
+      "layout": "list",
+      "options": [
+        {
+          "id": "A",
+          "text": "$10$ và $\\mathrm{e}$",
+          "is_true": true
+        },
+        {
+          "id": "B",
+          "text": "$\\mathrm{e}$ và $10$",
+          "is_true": false
+        },
+        {
+          "id": "C",
+          "text": "$2$ và $10$",
+          "is_true": false
+        },
+        {
+          "id": "D",
+          "text": "$10$ và $2$",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "$\\log x$ gọi là lôgarit thập phân (hệ cơ số $10$).",
+      "$\\ln x$ gọi là lôgarit tự nhiên (cơ số $\\mathrm{e} \\approx 2{,}71828$).",
+      "Thứ tự lần lượt: $10$ và $\\mathrm{e}$."
+    ],
+    "solution": {
+      "text": "$\\log x = \\log_{10} x$ (thập phân) và $\\ln x = \\log_{\\mathrm{e}} x$ (tự nhiên).",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! Không bao giờ bị đảo hai kí hiệu.",
+      "diagnostic_explanation": "Tránh nhầm thứ tự giữa $\\log$ (cơ số $10$) và $\\ln$ (cơ số $\\mathrm{e}$)."
+    }
+  },
+  {
+    "id": "v2_g11_b19_s1_5",
+    "type": "mcq",
+    "status": "published",
+    "topic_id": "g11-b19",
+    "stage": 1,
+    "metadata": {
+      "id6": "1D6N2-1",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "Exambank 1D6N2-1",
+      "error_tags": [
+        "nham_cong_thuc"
+      ]
+    },
+    "prompt": {
+      "text": "Giá trị của $\\log_2 8$ bằng bao nhiêu?",
+      "assets": []
+    },
+    "interaction_data": {
+      "layout": "list",
+      "options": [
+        {
+          "id": "A",
+          "text": "$3$",
+          "is_true": true
+        },
+        {
+          "id": "B",
+          "text": "$4$",
+          "is_true": false
+        },
+        {
+          "id": "C",
+          "text": "$2$",
+          "is_true": false
+        },
+        {
+          "id": "D",
+          "text": "$6$",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Tự hỏi: $2$ mũ mấy thì bằng $8$?",
+      "$2^3 = 8$.",
+      "Chọn đáp án $3$."
+    ],
+    "solution": {
+      "text": "Vì $2^3 = 8$ nên $\\log_2 8 = 3$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn không cần chỉnh!",
+      "diagnostic_explanation": "Đừng lấy $8 : 2 = 4$ (lôgarit là tìm **số mũ**, không phải phép chia)."
+    }
+  },
+  {
+    "id": "v2_g11_b19_s1_6",
+    "type": "swipe_true_false",
+    "status": "published",
+    "topic_id": "g11-b19",
+    "stage": 1,
+    "metadata": {
+      "id6": "1D6N2-1",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Bài 19",
+      "error_tags": [
+        "bay_ly_thuyet",
+        "quen_dkxd"
+      ]
+    },
+    "prompt": {
+      "text": "Quẹt Đúng hoặc Sai cho 4 khẳng định cơ bản về lôgarit:",
+      "assets": []
+    },
+    "interaction_data": {
+      "statements": [
+        {
+          "stmt_id": "t1",
+          "text": "$\\log 100 = 2$ và $\\ln \\mathrm{e} = 1$.",
+          "is_true": true
+        },
+        {
+          "stmt_id": "t2",
+          "text": "$\\log_2 (-4) = -2$.",
+          "is_true": false
+        },
+        {
+          "stmt_id": "t3",
+          "text": "Với mọi $\\alpha \\in \\mathbb{R}$ và $0 < a \\ne 1$, $\\log_a (a^{\\alpha}) = \\alpha$.",
+          "is_true": true
+        },
+        {
+          "stmt_id": "t4",
+          "text": "Lôgarit cơ số $1$ của $5$ bằng $5$.",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Kiểm tra $10^2 = 100$ và $\\mathrm{e}^1 = \\mathrm{e}$.",
+      "Số âm ($-4$) không có lôgarit trong $\\mathbb{R}$; cơ số $a = 1$ không được phép.",
+      "Dùng $\\log_a(a^{\\alpha}) = \\alpha$."
+    ],
+    "solution": {
+      "text": "t1 Đúng; t2 Sai (biểu thức trong log âm); t3 Đúng; t4 Sai (cơ số $a \\ne 1$).",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Xuất sắc! Bốn mệnh đề nền tảng rất vững.",
+      "diagnostic_explanation": "Luôn kiểm tra $0 < a \\ne 1$ và $b > 0$ trước khi tính."
+    }
+  },
+  {
+    "id": "v2_g11_b19_s1_7",
+    "type": "bucket_sorting",
+    "status": "published",
+    "topic_id": "g11-b19",
+    "stage": 1,
+    "metadata": {
+      "id6": "1D6N2-1",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Bài 19",
+      "error_tags": [
+        "quen_dkxd"
+      ]
+    },
+    "prompt": {
+      "text": "Phân loại 4 biểu thức sau vào giỏ **Có nghĩa** hoặc **Vô nghĩa**:",
+      "assets": []
+    },
+    "interaction_data": {
+      "buckets": [
+        {
+          "id": "valid",
+          "label": "Xác định trong ℝ"
+        },
+        {
+          "id": "invalid",
+          "label": "Không xác định"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "content": "$\\log_3 1$",
+          "correct_bucket_id": "valid"
+        },
+        {
+          "id": "i2",
+          "content": "$\\log_1 5$",
+          "correct_bucket_id": "invalid"
+        },
+        {
+          "id": "i3",
+          "content": "$\\ln (-2)$",
+          "correct_bucket_id": "invalid"
+        },
+        {
+          "id": "i4",
+          "content": "$\\log_{\\tfrac{1}{2}} 4$",
+          "correct_bucket_id": "valid"
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Kiểm tra $0 < a \\ne 1$ và $b > 0$ cho từng biểu thức.",
+      "$\\log_1 5$ vi phạm $a \\ne 1$; $\\ln(-2)$ vi phạm $b > 0$.",
+      "Cơ số $\\dfrac{1}{2} \\in (0; 1)$ hoàn toàn hợp lệ ($\\log_{1/2} 4 = -2$)."
+    ],
+    "solution": {
+      "text": "Có nghĩa: $\\log_3 1 = 0$ và $\\log_{1/2} 4 = -2$. Vô nghĩa: $\\log_1 5$ và $\\ln(-2)$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Phân loại chuẩn 100%!",
+      "diagnostic_explanation": "Cơ số phân số $\\dfrac{1}{2}$ vẫn hợp lệ miễn lớn hơn $0$ và khác $1$."
+    }
+  },
+  {
+    "id": "v2_g11_b19_drill_1",
+    "type": "speed_match",
+    "status": "published",
+    "topic_id": "g11-b19",
+    "stage": 1,
+    "metadata": {
+      "id6": "1D6N2-2",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 12,
+      "source": "SGK KNTT 2026 - Bài 19",
+      "error_tags": [
+        "nham_cong_thuc"
+      ],
+      "node_role": "drill"
+    },
+    "prompt": {
+      "text": "Ghép nhanh 4 quy tắc tính lôgarit ($0 < a \\ne 1;\\; b, c > 0$):",
+      "assets": []
+    },
+    "interaction_data": {
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "$\\log_a(bc)$",
+          "right": "$\\log_a b + \\log_a c$"
+        },
+        {
+          "id": "p2",
+          "left": "$\\log_a\\dfrac{b}{c}$",
+          "right": "$\\log_a b - \\log_a c$"
+        },
+        {
+          "id": "p3",
+          "left": "$\\log_a(b^{\\alpha})$",
+          "right": "$\\alpha \\log_a b$"
+        },
+        {
+          "id": "p4",
+          "left": "$\\log_a\\dfrac{1}{b}$",
+          "right": "$-\\log_a b$"
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Lôgarit của tích = tổng; lôgarit của thương = hiệu.",
+      "Số mũ trên $b$ nhảy ra ngoài thành hệ số nhân.",
+      "Áp dụng cho $b^{-1} = \\dfrac{1}{b}$ được $-\\log_a b$."
+    ],
+    "solution": {
+      "text": "Bốn công thức vàng: tích→tổng, thương→hiệu, mũ trên→hệ số nhân, nghịch đảo→đổi dấu.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Phản xạ cực nhanh!",
+      "diagnostic_explanation": "Nhớ: chỉ có tích/thương trong dấu log mới tách được thành tổng/hiệu."
+    }
+  },
+  {
+    "id": "v2_g11_b19_drill_2",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g11-b19",
+    "stage": 1,
+    "metadata": {
+      "id6": "1D6N2-2",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 12,
+      "source": "SGK KNTT 2026 - Bài 19",
+      "error_tags": [
+        "nham_cong_thuc"
+      ],
+      "node_role": "drill"
+    },
+    "prompt": {
+      "text": "Với $a, b, c > 0;\\; a \\ne 1, c \\ne 1$, hoàn thiện **công thức đổi cơ số**:",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "\\log_a b = \\dfrac{\\placeholder[s1]{}}{\\placeholder[s2]{}} \\quad ; \\quad \\log_a b = \\dfrac{1}{\\placeholder[s3]{}}",
+      "word_bank": [
+        "\\log_c b",
+        "\\log_c a",
+        "\\log_b a",
+        "\\log_a c"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "accepted_answers": [
+            "\\log_c b"
+          ]
+        },
+        {
+          "slot_id": "s2",
+          "accepted_answers": [
+            "\\log_c a"
+          ]
+        },
+        {
+          "slot_id": "s3",
+          "accepted_answers": [
+            "\\log_b a"
+          ]
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Mẹo nhớ: \"Trên ra tử ($b$), dưới xuống mẫu ($a$)\".",
+      "$\\log_a b = \\dfrac{\\log_c b}{\\log_c a}$.",
+      "Khi chọn $c = b$ được $\\log_a b = \\dfrac{1}{\\log_b a}$ (với $b \\ne 1$)."
+    ],
+    "solution": {
+      "text": "Đổi cơ số: $\\log_a b = \\dfrac{\\log_c b}{\\log_c a} = \\dfrac{1}{\\log_b a}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! Mẹo \"trên tử, dưới mẫu\" cực dễ nhớ.",
+      "diagnostic_explanation": "Lỗi thường gặp là đảo ngược $\\log_c a$ lên trên tử."
+    }
+  },
+  {
+    "id": "v2_g11_b19_drill_3",
+    "type": "elimination_drill",
+    "status": "published",
+    "topic_id": "g11-b19",
+    "stage": 1,
+    "metadata": {
+      "id6": "1D6N2-2",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 12,
+      "source": "Exambank 1D6N2-2",
+      "error_tags": [
+        "nham_cong_thuc",
+        "bay_ly_thuyet"
+      ],
+      "node_role": "drill"
+    },
+    "prompt": {
+      "text": "Với $a, b, c > 0$ và $a \\ne 1$, hãy **gạch bỏ 2 công thức SAI kinh điển**:",
+      "assets": []
+    },
+    "interaction_data": {
+      "layout": "text_list",
+      "time_limit_sec": 18,
+      "eliminate_count": 2,
+      "options": [
+        {
+          "id": "A",
+          "text": "$\\log_a(b + c) = \\log_a b + \\log_a c$",
+          "is_obviously_wrong": true
+        },
+        {
+          "id": "B",
+          "text": "$\\log_a(bc) = \\log_a b + \\log_a c$",
+          "is_obviously_wrong": false
+        },
+        {
+          "id": "C",
+          "text": "$\\log_a(b - c) = \\log_a b - \\log_a c$",
+          "is_obviously_wrong": true
+        },
+        {
+          "id": "D",
+          "text": "$\\log_a(b^{\\alpha}) = \\alpha \\log_a b$",
+          "is_obviously_wrong": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Không có công thức nào tách $\\log(b + c)$ hay $\\log(b - c)$!",
+      "Thử $a = 2, b = 2, c = 2$: $\\log_2(2+2) = 2$, nhưng $\\log_2 2 + \\log_2 2 = 2$ (trùng ngẫu nhiên!). Thử $b = 4, c = 4$: $\\log_2 8 = 3 \\ne 2 + 2 = 4$.",
+      "Gạch bỏ A và C."
+    ],
+    "solution": {
+      "text": "Hai công thức sai là $\\log_a(b+c) = \\log_a b + \\log_a c$ và $\\log_a(b-c) = \\log_a b - \\log_a c$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Quá tỉnh táo! Quét sạch 2 bẫy cộng/trừ.",
+      "diagnostic_explanation": "Nhớ: lôgarit chỉ biến **nhân → cộng**, **chia → trừ**."
+    }
+  },
+  {
+    "id": "v2_g11_b19_drill_4",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g11-b19",
+    "stage": 1,
+    "metadata": {
+      "id6": "1D6N2-2",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 12,
+      "source": "SGK KNTT 2026 - Bài 19",
+      "error_tags": [
+        "nham_cong_thuc"
+      ],
+      "node_role": "drill"
+    },
+    "prompt": {
+      "text": "Hạ số mũ ở **cả cơ số và biểu thức** ($0 < a \\ne 1,\\; b > 0,\\; k \\ne 0$):",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "\\log_{a^k}(b^m) = \\dfrac{\\placeholder[s1]{}}{\\placeholder[s2]{}} \\log_a b",
+      "word_bank": [
+        "m",
+        "k",
+        "km",
+        "-k"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "accepted_answers": [
+            "m"
+          ]
+        },
+        {
+          "slot_id": "s2",
+          "accepted_answers": [
+            "k"
+          ]
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Số mũ trên ($m$) kéo ra ngoài ở **tử**.",
+      "Số mũ dưới cơ số ($k$) kéo ra ngoài ở **mẫu** (nghịch đảo $\\dfrac{1}{k}$).",
+      "Kết quả: $\\dfrac{m}{k}\\log_a b$."
+    ],
+    "solution": {
+      "text": "$\\log_{a^k}(b^m) = \\dfrac{m}{k}\\log_a b$ (mũ trên ở tử, mũ cơ số ở mẫu).",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác tuyệt đối!",
+      "diagnostic_explanation": "Đừng đảo thành $\\dfrac{k}{m}$ hay nhân thành $km$."
+    }
+  },
+  {
+    "id": "v2_g11_b19_drill_5",
+    "type": "speed_match",
+    "status": "published",
+    "topic_id": "g11-b19",
+    "stage": 1,
+    "metadata": {
+      "id6": "1D6N2-2",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 12,
+      "source": "Exambank 1D6N2-2",
+      "error_tags": [
+        "nham_cong_thuc"
+      ],
+      "node_role": "drill"
+    },
+    "prompt": {
+      "text": "Ghép nhanh mỗi biểu thức (với $0 < a \\ne 1,\\; b > 0$) với kết quả rút gọn:",
+      "assets": []
+    },
+    "interaction_data": {
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "$\\log_{\\sqrt{a}} b$",
+          "right": "$2\\log_a b$"
+        },
+        {
+          "id": "p2",
+          "left": "$\\log_{a^2} b$",
+          "right": "$\\dfrac{1}{2}\\log_a b$"
+        },
+        {
+          "id": "p3",
+          "left": "$\\log_{\\tfrac{1}{a}} b$",
+          "right": "$-\\log_a b$"
+        },
+        {
+          "id": "p4",
+          "left": "$\\log_a \\sqrt{b}$",
+          "right": "$\\dfrac{1}{2}\\log_a b$"
+        }
+      ]
+    },
+    "socratic_hints": [
+      "$\\sqrt{a} = a^{\\tfrac{1}{2}} \\implies$ kéo ra ngoài nghịch đảo thành $2$.",
+      "$a^2 \\implies$ kéo ra ngoài thành $\\dfrac{1}{2}$.",
+      "$\\dfrac{1}{a} = a^{-1} \\implies$ kéo ra ngoài thành $-1$."
+    ],
+    "solution": {
+      "text": "$\\log_{\\sqrt{a}} b = 2\\log_a b$; $\\log_{a^2} b = \\dfrac{1}{2}\\log_a b$; $\\log_{1/a} b = -\\log_a b$; $\\log_a\\sqrt{b} = \\dfrac{1}{2}\\log_a b$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Xử lý hạ mũ siêu nhanh!",
+      "diagnostic_explanation": "Chú ý $\\log_{\\sqrt{a}} b = 2\\log_a b$ (chứ không phải $\\dfrac{1}{2}$!)."
+    }
+  },
+  {
+    "id": "v2_g11_b19_drill_6",
+    "type": "swipe_true_false",
+    "status": "published",
+    "topic_id": "g11-b19",
+    "stage": 1,
+    "metadata": {
+      "id6": "1D6N2-1",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 12,
+      "source": "Exambank 1D6N2-1",
+      "error_tags": [
+        "nham_cong_thuc"
+      ],
+      "node_role": "drill"
+    },
+    "prompt": {
+      "text": "Với $a, b > 0$, quẹt Đúng hoặc Sai cho 4 đẳng thức với $\\ln$:",
+      "assets": []
+    },
+    "interaction_data": {
+      "statements": [
+        {
+          "stmt_id": "t1",
+          "text": "$\\ln a + \\ln b = \\ln(ab)$.",
+          "is_true": true
+        },
+        {
+          "stmt_id": "t2",
+          "text": "$\\ln(a + b) = \\ln a \\cdot \\ln b$.",
+          "is_true": false
+        },
+        {
+          "stmt_id": "t3",
+          "text": "$\\ln a - \\ln b = \\ln\\dfrac{a}{b}$.",
+          "is_true": true
+        },
+        {
+          "stmt_id": "t4",
+          "text": "$\\ln(a^3) = (\\ln a)^3$.",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "$\\ln$ cũng chỉ là lôgarit cơ số $\\mathrm{e}$ nên tuân theo mọi quy tắc cơ bản.",
+      "Chú ý phân biệt $\\ln(a^3) = 3\\ln a$ khác với $(\\ln a)^3$.",
+      "Kiểm tra t2 và t4."
+    ],
+    "solution": {
+      "text": "t1 Đúng; t2 Sai; t3 Đúng; t4 Sai (đúng là $3\\ln a$).",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn không mắc bẫy nào!",
+      "diagnostic_explanation": "Rất nhiều bạn nhầm $\\ln(a^3)$ với $(\\ln a)^3$."
+    }
+  },
+  {
+    "id": "v2_g11_b19_drill_7",
+    "type": "bucket_sorting",
+    "status": "published",
+    "topic_id": "g11-b19",
+    "stage": 1,
+    "metadata": {
+      "id6": "1D6N2-3",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 12,
+      "source": "Exambank 1D6N2-3",
+      "error_tags": [
+        "nham_cong_thuc"
+      ],
+      "node_role": "drill"
+    },
+    "prompt": {
+      "text": "Với $a > 0$, phân loại 4 khẳng định sau vào đúng giỏ:",
+      "assets": []
+    },
+    "interaction_data": {
+      "buckets": [
+        {
+          "id": "ok",
+          "label": "Đúng với mọi a > 0"
+        },
+        {
+          "id": "bad",
+          "label": "Sai"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "content": "$\\log_4(4a) = 1 + \\log_4 a$",
+          "correct_bucket_id": "ok"
+        },
+        {
+          "id": "i2",
+          "content": "$\\log_4(4a) = 4\\log_4 a$",
+          "correct_bucket_id": "bad"
+        },
+        {
+          "id": "i3",
+          "content": "$\\log_2\\dfrac{a}{8} = \\log_2 a - 3$",
+          "correct_bucket_id": "ok"
+        },
+        {
+          "id": "i4",
+          "content": "$\\log_2(a^2) = (\\log_2 a)^2$",
+          "correct_bucket_id": "bad"
+        }
+      ]
+    },
+    "socratic_hints": [
+      "$\\log_4(4a) = \\log_4 4 + \\log_4 a = 1 + \\log_4 a$.",
+      "$\\log_2(a/8) = \\log_2 a - \\log_2 8 = \\log_2 a - 3$.",
+      "$\\log_2(a^2) = 2\\log_2 a \\ne (\\log_2 a)^2$."
+    ],
+    "solution": {
+      "text": "Đúng: i1, i3. Sai: i2, i4.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Tuyệt vời! Phản xạ tách tích/thương rất tốt.",
+      "diagnostic_explanation": "Nhớ $\\log_4(4a)$ tách thành phép **cộng** $1 + \\log_4 a$, không phải phép nhân."
+    }
+  },
+  {
+    "id": "v2_g11_b19_p1_1",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b19",
+    "stage": 2,
+    "metadata": {
+      "id6": "1D6H2-1",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "Exambank 1D6H2-1",
+      "error_tags": [
+        "loi_tinh_toan"
+      ],
+      "node_role": "practice_1"
+    },
+    "prompt": {
+      "text": "Tính giá trị biểu thức $P = \\log_2 8 + \\log_3 27 - \\log_5 5^3$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Tính từng lôgarit: $\\log_2 8 = \\placeholder[s1]{}$, $\\log_3 27 = \\placeholder[s2]{}$, $\\log_5 5^3 = \\placeholder[s3]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Thay vào biểu thức: $P = 3 + 3 - 3 = \\placeholder[ans]{}$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "3"
+            ],
+            "bank": [
+              "3",
+              "4",
+              "2",
+              "6"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "3"
+            ],
+            "bank": [
+              "3",
+              "9",
+              "2",
+              "4"
+            ]
+          },
+          "s3": {
+            "accepted": [
+              "3"
+            ],
+            "bank": [
+              "3",
+              "15",
+              "5",
+              "1"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "3"
+            ],
+            "bank": [
+              "3",
+              "9",
+              "0",
+              "6"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Nhẩm $2^3 = 8$, $3^3 = 27$.",
+      "Dùng $\\log_5(5^3) = 3$.",
+      "Cộng trừ $3 + 3 - 3 = 3$."
+    ],
+    "solution": {
+      "text": "$P = 3 + 3 - 3 = 3$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Mượt mà! Ba số hạng đều gọn gàng.",
+      "diagnostic_explanation": "Cẩn thận dấu trừ trước $\\log_5 5^3$."
+    }
+  },
+  {
+    "id": "v2_g11_b19_p1_2",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b19",
+    "stage": 2,
+    "metadata": {
+      "id6": "1D6H2-1",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "Exambank 1D6H2-1",
+      "error_tags": [
+        "nham_cong_thuc"
+      ],
+      "node_role": "practice_1"
+    },
+    "prompt": {
+      "text": "Rút gọn biểu thức $Q = \\ln(2\\mathrm{e}) - \\log 100$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Tách tích: $\\ln(2\\mathrm{e}) = \\ln 2 + \\ln \\mathrm{e} = \\ln 2 + \\placeholder[s1]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Tính lôgarit thập phân: $\\log 100 = \\log(10^2) = \\placeholder[s2]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Vậy $Q = \\ln 2 + 1 - 2 = \\ln 2 - \\placeholder[ans]{}$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "1"
+            ],
+            "bank": [
+              "1",
+              "0",
+              "\\mathrm{e}",
+              "2"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "2"
+            ],
+            "bank": [
+              "2",
+              "10",
+              "1",
+              "100"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "1"
+            ],
+            "bank": [
+              "1",
+              "3",
+              "2",
+              "-1"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Nhớ $\\ln \\mathrm{e} = 1$ và $\\log = \\log_{10}$.",
+      "$\\log 100 = \\log(10^2) = 2$.",
+      "Rút gọn $1 - 2 = -1$."
+    ],
+    "solution": {
+      "text": "$Q = (\\ln 2 + 1) - 2 = \\ln 2 - 1$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! Tách $\\ln$ và $\\log$ quá chuẩn.",
+      "diagnostic_explanation": "Đừng nhầm $\\log 100 = 10$ hay $\\ln \\mathrm{e} = 0$."
+    }
+  },
+  {
+    "id": "v2_g11_b19_p1_3",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b19",
+    "stage": 2,
+    "metadata": {
+      "id6": "1D6H2-1",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Bài 19",
+      "error_tags": [
+        "nham_cong_thuc"
+      ],
+      "node_role": "practice_1"
+    },
+    "prompt": {
+      "text": "Tính giá trị biểu thức $A = 2^{\\log_4 9}$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Đổi cơ số của số mũ từ $4$ về $2$: $\\log_4 9 = \\log_{2^2}(3^2) = \\dfrac{2}{2} \\log_2 3 = \\placeholder[e]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Dùng $a^{\\log_a b} = b$: $A = 2^{\\log_2 3} = \\placeholder[ans]{}$."
+          }
+        ],
+        "slots": {
+          "e": {
+            "accepted": [
+              "\\log_2 3"
+            ],
+            "bank": [
+              "\\log_2 3",
+              "2\\log_2 3",
+              "\\dfrac{1}{2}\\log_2 3",
+              "\\log_2 9"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "3"
+            ],
+            "bank": [
+              "3",
+              "9",
+              "2",
+              "\\sqrt{3}"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Muốn triệt tiêu $2^{\\log_2(\\.\\cdot)}$, hãy đưa cơ số $4$ của log về $2$.",
+      "$\\log_{2^2}(3^2) = \\dfrac{2}{2}\\log_2 3 = \\log_2 3$.",
+      "Vậy $2^{\\log_2 3} = 3$."
+    ],
+    "solution": {
+      "text": "$A = 2^{\\log_{2^2}(3^2)} = 2^{\\log_2 3} = 3$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Rất đẹp! Triệt tiêu gọn gàng bằng đồng nhất cơ số.",
+      "diagnostic_explanation": "Sai lầm hay gặp là gạch luôn $2$ với $\\log_4$ ra $9$."
+    }
+  },
+  {
+    "id": "v2_g11_b19_p1_4",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b19",
+    "stage": 2,
+    "metadata": {
+      "id6": "1D6H2-2",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "Exambank 1D6H2-2",
+      "error_tags": [
+        "nham_cong_thuc"
+      ],
+      "node_role": "practice_1"
+    },
+    "prompt": {
+      "text": "Cho $0 < a \\ne 1$. Tính giá trị biểu thức $B = \\log_a \\sqrt{a\\sqrt{a}}$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Rút gọn biểu thức trong dấu log: $a\\sqrt{a} = a^{\\tfrac{3}{2}}$, nên $\\sqrt{a\\sqrt{a}} = \\placeholder[s1]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Áp dụng $\\log_a(a^{\\alpha}) = \\alpha$: $B = \\placeholder[ans]{}$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "a^{\\tfrac{3}{4}}"
+            ],
+            "bank": [
+              "a^{\\tfrac{3}{4}}",
+              "a^{\\tfrac{3}{2}}",
+              "a^{\\tfrac{1}{4}}",
+              "a^{\\tfrac{5}{4}}"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "\\dfrac{3}{4}"
+            ],
+            "bank": [
+              "\\dfrac{3}{4}",
+              "\\dfrac{3}{2}",
+              "\\dfrac{1}{4}",
+              "\\dfrac{5}{4}"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Rút gọn căn lồng từ trong ra ngoài trước khi tính $\\log_a$.",
+      "$a\\sqrt{a} = a^1 \\cdot a^{1/2} = a^{3/2}$, lấy căn bậc 2 được $a^{3/4}$.",
+      "Vậy $\\log_a(a^{3/4}) = \\dfrac{3}{4}$."
+    ],
+    "solution": {
+      "text": "$B = \\log_a\\left(a^{\\tfrac{3}{4}}\\right) = \\dfrac{3}{4}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác! Kết hợp cực mượt lũy thừa và lôgarit.",
+      "diagnostic_explanation": "Tránh quên thừa số $a$ đứng ngoài căn trong cùng."
+    }
+  },
+  {
+    "id": "v2_g11_b19_p1_5",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b19",
+    "stage": 2,
+    "metadata": {
+      "id6": "1D6H2-1",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Bài 19",
+      "error_tags": [
+        "sai_dau"
+      ],
+      "node_role": "practice_1"
+    },
+    "prompt": {
+      "text": "Tính giá trị biểu thức $C = \\log_4 \\left(\\dfrac{1}{8}\\right)$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Đưa cả cơ số và biểu thức về cơ số $2$: $4 = 2^{\\alpha}$ với $\\alpha = \\placeholder[a]{}$, và $\\dfrac{1}{8} = 2^{\\beta}$ với $\\beta = \\placeholder[b]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Hạ cả hai số mũ: $C = \\log_{2^2}(2^{-3}) = \\placeholder[ans]{}$."
+          }
+        ],
+        "slots": {
+          "a": {
+            "accepted": [
+              "2"
+            ],
+            "bank": [
+              "2",
+              "-2",
+              "4",
+              "1"
+            ]
+          },
+          "b": {
+            "accepted": [
+              "-3"
+            ],
+            "bank": [
+              "-3",
+              "3",
+              "-2",
+              "-4"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "-\\dfrac{3}{2}"
+            ],
+            "bank": [
+              "-\\dfrac{3}{2}",
+              "\\dfrac{3}{2}",
+              "-\\dfrac{2}{3}",
+              "-6"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Nhớ $\\dfrac{1}{8} = \\dfrac{1}{2^3} = 2^{-3}$.",
+      "Dùng $\\log_{2^k}(2^m) = \\dfrac{m}{k}$.",
+      "Kết quả $-\\dfrac{3}{2}$."
+    ],
+    "solution": {
+      "text": "$C = \\log_{2^2}(2^{-3}) = -\\dfrac{3}{2}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Quá gọn! Không bao giờ quên dấu trừ.",
+      "diagnostic_explanation": "Cẩn thận đừng đảo thành $-\\dfrac{2}{3}$ hay bỏ mất dấu trừ."
+    }
+  },
+  {
+    "id": "v2_g11_b19_p1_6",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b19",
+    "stage": 2,
+    "metadata": {
+      "id6": "1D6H2-1",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "Exambank 1D6H2-2",
+      "error_tags": [
+        "loi_tinh_toan"
+      ],
+      "node_role": "practice_1"
+    },
+    "prompt": {
+      "text": "Tính giá trị biểu thức $D = \\log_{\\sqrt{2}} 8 + \\log_9 27$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Số hạng 1: $\\log_{\\sqrt{2}} 8 = 2\\log_2 8 = 2 \\cdot 3 = \\placeholder[t1]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Số hạng 2: $\\log_9 27 = \\log_{3^2}(3^3) = \\placeholder[t2]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Cộng lại: $D = 6 + \\dfrac{3}{2} = \\dfrac{\\placeholder[ans]{}}{2}$."
+          }
+        ],
+        "slots": {
+          "t1": {
+            "accepted": [
+              "6"
+            ],
+            "bank": [
+              "6",
+              "3",
+              "\\dfrac{3}{2}",
+              "4"
+            ]
+          },
+          "t2": {
+            "accepted": [
+              "\\dfrac{3}{2}"
+            ],
+            "bank": [
+              "\\dfrac{3}{2}",
+              "\\dfrac{2}{3}",
+              "3",
+              "6"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "15"
+            ],
+            "bank": [
+              "15",
+              "9",
+              "12",
+              "13"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "$\\sqrt{2} = 2^{1/2}$ nên đưa ra ngoài thành $2$; $\\log_2 8 = 3$.",
+      "$\\log_{3^2}(3^3) = \\dfrac{3}{2}$.",
+      "Quy đồng $6 + \\dfrac{3}{2} = \\dfrac{15}{2}$."
+    ],
+    "solution": {
+      "text": "$D = 6 + \\dfrac{3}{2} = \\dfrac{15}{2}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! Xử lý cực tốt hai cơ số không nguyên tố.",
+      "diagnostic_explanation": "Cẩn thận lỗi $\\log_{\\sqrt{2}} 8 = \\dfrac{3}{2}$ thay vì $6$."
+    }
+  },
+  {
+    "id": "v2_g11_b19_p1_7",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b19",
+    "stage": 2,
+    "metadata": {
+      "id6": "1D6H2-2",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "Exambank 1D6H2-2",
+      "error_tags": [
+        "nham_cong_thuc"
+      ],
+      "node_role": "practice_1"
+    },
+    "prompt": {
+      "text": "Tính giá trị biểu thức $E = \\log_2 3 \\cdot \\log_3 4 \\cdot \\log_4 8$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Áp dụng tính chất dây chuyền $\\log_a b \\cdot \\log_b c = \\log_a c$: $\\log_2 3 \\cdot \\log_3 4 = \\placeholder[s1]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Tiếp tục khử $4$: $E = \\log_2 4 \\cdot \\log_4 8 = \\log_2 \\placeholder[s2]{} = \\placeholder[ans]{}$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "\\log_2 4"
+            ],
+            "bank": [
+              "\\log_2 4",
+              "\\log_4 2",
+              "2\\log_2 3",
+              "\\log_3 4"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "8"
+            ],
+            "bank": [
+              "8",
+              "4",
+              "16",
+              "2"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "3"
+            ],
+            "bank": [
+              "3",
+              "2",
+              "4",
+              "6"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Dùng công thức đổi cơ số: $\\log_2 3 \\cdot \\log_3 4 = \\log_2 3 \\cdot \\dfrac{\\log_2 4}{\\log_2 3} = \\log_2 4$.",
+      "Khử tiếp số $4$ chéo nhau được $\\log_2 8$.",
+      "$\\log_2 8 = 3$."
+    ],
+    "solution": {
+      "text": "$E = \\log_2 8 = 3$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Quá mượt! Mẹo khử chéo dây chuyền siêu nhanh.",
+      "diagnostic_explanation": "Không cần bấm máy tính, chỉ cần khử các cơ số nối tiếp nhau."
+    }
+  },
+  {
+    "id": "v2_g11_b19_p2_1",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b19",
+    "stage": 2,
+    "metadata": {
+      "id6": "1D6H2-3",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "Exambank 1D6H2-3",
+      "error_tags": [
+        "nham_cong_thuc"
+      ],
+      "node_role": "practice_2"
+    },
+    "prompt": {
+      "text": "Với $0 < a \\ne 1$ và $b > 0$, khai triển biểu thức $P = \\log_a(a^3 b^2)$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Tách tích thành tổng: $P = \\log_a(a^3) + \\log_a(b^2) = \\placeholder[s1]{} + \\placeholder[s2]{} \\cdot \\log_a b$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "3"
+            ],
+            "bank": [
+              "3",
+              "a^3",
+              "1",
+              "0"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "2"
+            ],
+            "bank": [
+              "2",
+              "b^2",
+              "3",
+              "\\dfrac{1}{2}"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Tách tích: $\\log_a(a^3 b^2) = \\log_a(a^3) + \\log_a(b^2)$.",
+      "$\\log_a(a^3) = 3$ và $\\log_a(b^2) = 2\\log_a b$.",
+      "Kết quả: $3 + 2\\log_a b$."
+    ],
+    "solution": {
+      "text": "$P = 3 + 2\\log_a b$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! Tách gọn gàng trong 1 dòng.",
+      "diagnostic_explanation": "Tránh bẫy nhân hai số mũ thành $6\\log_a b$."
+    }
+  },
+  {
+    "id": "v2_g11_b19_p2_2",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b19",
+    "stage": 2,
+    "metadata": {
+      "id6": "1D6V2-3",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "Exambank 1D6V2-3",
+      "error_tags": [
+        "nham_cong_thuc"
+      ],
+      "node_role": "practice_2"
+    },
+    "prompt": {
+      "text": "Với $0 < a \\ne 1$ và $b > 0$, biểu diễn $Q = \\log_{a^2}(ab^3)$ theo $\\log_a b$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Hạ số mũ $2$ ở cơ số: $Q = \\dfrac{1}{\\placeholder[k]{}} \\log_a(ab^3)$."
+          },
+          {
+            "kind": "math",
+            "text": "Tách tích: $Q = \\dfrac{1}{2}(1 + 3\\log_a b) = \\dfrac{1}{2} + \\dfrac{\\placeholder[n]{}}{2}\\log_a b$."
+          }
+        ],
+        "slots": {
+          "k": {
+            "accepted": [
+              "2"
+            ],
+            "bank": [
+              "2",
+              "-2",
+              "1",
+              "3"
+            ]
+          },
+          "n": {
+            "accepted": [
+              "3"
+            ],
+            "bank": [
+              "3",
+              "1",
+              "6",
+              "2"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Nhớ đưa $\\dfrac{1}{2}$ ra ngoài bao trọn **cả** $\\log_a(ab^3)$.",
+      "$\\log_a(ab^3) = \\log_a a + 3\\log_a b = 1 + 3\\log_a b$.",
+      "Phân phối $\\dfrac{1}{2}$ vào cả hai số hạng."
+    ],
+    "solution": {
+      "text": "$Q = \\dfrac{1}{2} + \\dfrac{3}{2}\\log_a b$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn rồi! Không sót hệ số $\\dfrac{1}{2}$.",
+      "diagnostic_explanation": "Nhiều bạn chỉ nhân $\\dfrac{1}{2}$ cho số đầu mà quên nhân cho $3\\log_a b$."
+    }
+  },
+  {
+    "id": "v2_g11_b19_p2_3",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b19",
+    "stage": 2,
+    "metadata": {
+      "id6": "1D6H2-2",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "Exambank 1D6H2-2",
+      "error_tags": [
+        "nham_cong_thuc"
+      ],
+      "node_role": "practice_2"
+    },
+    "prompt": {
+      "text": "Tính giá trị biểu thức $R = \\log_{16} 3 \\cdot \\log_9 64$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Đổi về cơ số $2$ và $3$: $\\log_{16} 3 = \\log_{2^4} 3 = \\dfrac{1}{\\placeholder[k1]{}} \\log_2 3$; $\\log_9 64 = \\log_{3^2}(2^6) = \\placeholder[k2]{} \\log_3 2$."
+          },
+          {
+            "kind": "math",
+            "text": "Nhân lại (vì $\\log_2 3 \\cdot \\log_3 2 = 1$): $R = \\dfrac{1}{4} \\cdot 3 = \\placeholder[ans]{}$."
+          }
+        ],
+        "slots": {
+          "k1": {
+            "accepted": [
+              "4"
+            ],
+            "bank": [
+              "4",
+              "2",
+              "3",
+              "16"
+            ]
+          },
+          "k2": {
+            "accepted": [
+              "3"
+            ],
+            "bank": [
+              "3",
+              "\\dfrac{1}{3}",
+              "6",
+              "2"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "\\dfrac{3}{4}"
+            ],
+            "bank": [
+              "\\dfrac{3}{4}",
+              "\\dfrac{4}{3}",
+              "12",
+              "\\dfrac{3}{2}"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Viết $16 = 2^4$, $9 = 3^2$, $64 = 2^6$.",
+      "Hạ mũ: $\\dfrac{1}{4}\\log_2 3 \\cdot \\dfrac{6}{2}\\log_3 2$.",
+      "Vì $\\log_2 3 \\cdot \\log_3 2 = 1$, còn lại $\\dfrac{1}{4} \\cdot 3 = \\dfrac{3}{4}$."
+    ],
+    "solution": {
+      "text": "$R = \\dfrac{1}{4}\\log_2 3 \\cdot 3\\log_3 2 = \\dfrac{3}{4}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Quá tinh gọn! Biến đổi chuẩn không cần bấm máy.",
+      "diagnostic_explanation": "Nhớ $\\dfrac{6}{2} = 3$ và $\\log_2 3 \\cdot \\log_3 2 = 1$."
+    }
+  },
+  {
+    "id": "v2_g11_b19_p2_4",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b19",
+    "stage": 2,
+    "metadata": {
+      "id6": "1D6V2-3",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "Exambank 1D6V2-3",
+      "error_tags": [
+        "nham_cong_thuc"
+      ],
+      "node_role": "practice_2"
+    },
+    "prompt": {
+      "text": "Đặt $a = \\log 2$ và $b = \\log 3$. Hãy biểu diễn $\\log_4 9$ theo $a, b$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Đổi sang cơ số $10$: $\\log_4 9 = \\dfrac{\\log 9}{\\log 4} = \\dfrac{2\\log 3}{\\placeholder[d]{}}$."
+          },
+          {
+            "kind": "math",
+            "text": "Rút gọn $2$ và thay $\\log 2 = a,\\; \\log 3 = b$: $\\log_4 9 = \\placeholder[ans]{}$."
+          }
+        ],
+        "slots": {
+          "d": {
+            "accepted": [
+              "2\\log 2"
+            ],
+            "bank": [
+              "2\\log 2",
+              "\\log 2",
+              "4\\log 2",
+              "2\\log 3"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "\\dfrac{b}{a}"
+            ],
+            "bank": [
+              "\\dfrac{b}{a}",
+              "\\dfrac{a}{b}",
+              "\\dfrac{2b}{a}",
+              "b - a"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Dùng công thức đổi cơ số $10$: $\\log_4 9 = \\dfrac{\\log 9}{\\log 4}$.",
+      "Viết $9 = 3^2$, $4 = 2^2$ rồi hạ số mũ $2$.",
+      "Giản ước số $2$ được $\\dfrac{b}{a}$."
+    ],
+    "solution": {
+      "text": "$\\log_4 9 = \\dfrac{\\log(3^2)}{\\log(2^2)} = \\dfrac{2b}{2a} = \\dfrac{b}{a}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Rất nhanh gọn!",
+      "diagnostic_explanation": "Đừng quên giản ước nhân tử $2$ ở tử và mẫu."
+    }
+  },
+  {
+    "id": "v2_g11_b19_p2_5",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b19",
+    "stage": 2,
+    "metadata": {
+      "id6": "1D6V2-3",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "Exambank 1D6V2-3",
+      "error_tags": [
+        "nham_cong_thuc"
+      ],
+      "node_role": "practice_2"
+    },
+    "prompt": {
+      "text": "Biết $\\log 2 = a$ và $\\log 3 = b$. Biểu diễn $\\log_6 12$ theo $a$ và $b$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Đổi sang cơ số $10$: $\\log_6 12 = \\dfrac{\\log 12}{\\log 6} = \\dfrac{\\log(2^2 \\cdot 3)}{\\log(2 \\cdot 3)}$."
+          },
+          {
+            "kind": "math",
+            "text": "Tách tích thành tổng: $\\log_6 12 = \\dfrac{\\placeholder[n]{}}{\\placeholder[d]{}}$."
+          }
+        ],
+        "slots": {
+          "n": {
+            "accepted": [
+              "2a + b"
+            ],
+            "bank": [
+              "2a + b",
+              "a + 2b",
+              "a + b",
+              "2ab"
+            ]
+          },
+          "d": {
+            "accepted": [
+              "a + b"
+            ],
+            "bank": [
+              "a + b",
+              "2a + b",
+              "ab",
+              "a - b"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Phân tích thừa số nguyên tố: $12 = 2^2 \\cdot 3$ và $6 = 2 \\cdot 3$.",
+      "Tách tử: $\\log(2^2 \\cdot 3) = 2\\log 2 + \\log 3 = 2a + b$.",
+      "Tách mẫu: $\\log(2 \\cdot 3) = a + b$."
+    ],
+    "solution": {
+      "text": "$\\log_6 12 = \\dfrac{2\\log 2 + \\log 3}{\\log 2 + \\log 3} = \\dfrac{2a + b}{a + b}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn bài thi THPT!",
+      "diagnostic_explanation": "Phân tích thừa số nguyên tố trước rồi mới tách tổng."
+    }
+  },
+  {
+    "id": "v2_g11_b19_p2_6",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b19",
+    "stage": 2,
+    "metadata": {
+      "id6": "1D6V2-3",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "Exambank 1D6V2-3",
+      "error_tags": [
+        "nham_cong_thuc"
+      ],
+      "node_role": "practice_2"
+    },
+    "prompt": {
+      "text": "Biết $\\log 2 = a$ và $\\log 3 = b$. Biểu diễn $\\log_5 6$ theo $a$ và $b$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Đổi sang cơ số $10$: $\\log_5 6 = \\dfrac{\\log(2 \\cdot 3)}{\\log 5}$."
+          },
+          {
+            "kind": "math",
+            "text": "Mẹo xử lý số $5$: viết $5 = \\dfrac{10}{2} \\implies \\log 5 = \\log 10 - \\log 2 = \\placeholder[d]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Vậy $\\log_5 6 = \\dfrac{a + b}{\\placeholder[ans]{}}$."
+          }
+        ],
+        "slots": {
+          "d": {
+            "accepted": [
+              "1 - a"
+            ],
+            "bank": [
+              "1 - a",
+              "1 + a",
+              "a - 1",
+              "1 - b"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "1 - a"
+            ],
+            "bank": [
+              "1 - a",
+              "1 - b",
+              "a",
+              "1 + a"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Gặp $\\log 5$ trong bài cơ số $10$, luôn dùng mẹo $5 = \\dfrac{10}{2}$.",
+      "$\\log 5 = \\log 10 - \\log 2 = 1 - a$.",
+      "Tử số là $\\log(2 \\cdot 3) = a + b$."
+    ],
+    "solution": {
+      "text": "$\\log_5 6 = \\dfrac{\\log 2 + \\log 3}{\\log(10/2)} = \\dfrac{a + b}{1 - a}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Mẹo vàng $\\log 5 = 1 - \\log 2$ cực kỳ hữu ích!",
+      "diagnostic_explanation": "Không được đoán $\\log 5 = \\log 2 + \\log 3$ (sai hoàn toàn vì $2+3$ là phép cộng!)."
+    }
+  },
+  {
+    "id": "v2_g11_b19_p2_7",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b19",
+    "stage": 2,
+    "metadata": {
+      "id6": "1D6N2-2",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "Exambank 1D6N2-2",
+      "error_tags": [
+        "sai_dau",
+        "quen_dkxd"
+      ],
+      "node_role": "practice_2"
+    },
+    "prompt": {
+      "text": "Với $a$ là số thực **khác $0$ tùy ý** ($a \\ne 0$), rút gọn biểu thức $T = \\log_2(a^2)$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Vì $a$ chỉ biết $a \\ne 0$ (có thể âm!), nên viết $a^2 = \\placeholder[s1]{}^2$ để đảm bảo cơ số dương."
+          },
+          {
+            "kind": "math",
+            "text": "Sau đó mới hạ số mũ $2$ xuống: $T = \\placeholder[ans]{}$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "|a|"
+            ],
+            "bank": [
+              "|a|",
+              "a",
+              "-a",
+              "a^2"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "2\\log_2|a|"
+            ],
+            "bank": [
+              "2\\log_2|a|",
+              "2\\log_2 a",
+              "\\log_2|a|",
+              "-2\\log_2 a"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Thử $a = -2$: $a^2 = 4$ nên $\\log_2(a^2) = 2$, nhưng $2\\log_2(-2)$ vô nghĩa!",
+      "Dùng hằng đẳng thức $a^2 = |a|^2$ với $|a| > 0$.",
+      "Hạ mũ $2$ được $2\\log_2|a|$."
+    ],
+    "solution": {
+      "text": "Với $a \\ne 0$: $\\log_2(a^2) = \\log_2(|a|^2) = 2\\log_2|a|$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Né gọn bẫy kinh điển nhất của chương Lôgarit!",
+      "diagnostic_explanation": "Chỉ khi đề cho sẵn $a > 0$ mới được bỏ dấu trị tuyệt đối."
+    }
+  },
+  {
+    "id": "v2_g11_b19_s2_1",
+    "type": "mcq",
+    "status": "published",
+    "topic_id": "g11-b19",
+    "stage": 2,
+    "metadata": {
+      "id6": "1D6N2-3",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Bài 19",
+      "error_tags": [
+        "bay_ly_thuyet"
+      ]
+    },
+    "prompt": {
+      "text": "Quan sát đồ thị hai hàm lôgarit $(L_1)$ và $(L_2)$ cùng đi qua điểm $(1; 0)$. Đường cong nào ứng với **cơ số $a > 1$**?",
+      "assets": [
+        "/arena_bank/v2/assets/g11-b19_log_graph_compare.svg"
+      ]
+    },
+    "interaction_data": {
+      "layout": "list",
+      "options": [
+        {
+          "id": "A",
+          "text": "Đường cong $(L_1)$",
+          "is_true": true
+        },
+        {
+          "id": "B",
+          "text": "Đường cong $(L_2)$",
+          "is_true": false
+        },
+        {
+          "id": "C",
+          "text": "Cả hai đường cong",
+          "is_true": false
+        },
+        {
+          "id": "D",
+          "text": "Không đủ dữ kiện",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Với cơ số $a > 1$, khi $x$ tăng từ $1$ đến $4$ thì $\\log_a x$ tăng dần (đồ thị đi lên).",
+      "Nhìn trên hình: đường $(L_1)$ đi lên khi $x$ tăng hay $(L_2)$ đi lên?",
+      "$(L_1)$ đi qua $(1; 0), (2; 1), (4; 2)$."
+    ],
+    "solution": {
+      "text": "Với $a > 1$, hàm $y = \\log_a x$ đồng biến (đồ thị đi lên từ trái qua phải) ⇒ là đường cong $(L_1)$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Đọc đồ thị cực chuẩn!",
+      "diagnostic_explanation": "Đường $(L_2)$ đi xuống nên ứng với cơ số $0 < b < 1$."
+    }
+  },
+  {
+    "id": "v2_g11_b19_s2_2",
+    "type": "mcq",
+    "status": "published",
+    "topic_id": "g11-b19",
+    "stage": 2,
+    "metadata": {
+      "id6": "1D6N2-3",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Bài 19",
+      "error_tags": [
+        "sai_chieu_bpt"
+      ]
+    },
+    "prompt": {
+      "text": "Từ đồ thị đường cong $(L_2)$ của hàm $y = \\log_b x$ ($0 < b < 1$), nhận xét đúng về **dấu của $\\log_b 2$ và $\\log_b 4$** là:",
+      "assets": [
+        "/arena_bank/v2/assets/g11-b19_log_graph_compare.svg"
+      ]
+    },
+    "interaction_data": {
+      "layout": "list",
+      "options": [
+        {
+          "id": "A",
+          "text": "$0 > \\log_b 2 > \\log_b 4$",
+          "is_true": true
+        },
+        {
+          "id": "B",
+          "text": "$0 < \\log_b 2 < \\log_b 4$",
+          "is_true": false
+        },
+        {
+          "id": "C",
+          "text": "$\\log_b 2 < \\log_b 4 < 0$",
+          "is_true": false
+        },
+        {
+          "id": "D",
+          "text": "$\\log_b 2 > 0 > \\log_b 4$",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Quan sát tung độ của các điểm màu xanh trên đường $(L_2)$ tại $x = 2$ và $x = 4$.",
+      "Cả hai điểm đều nằm **dưới** trục $Ox$ nên đều mang dấu âm.",
+      "Điểm tại $x = 2$ cao hơn điểm tại $x = 4$."
+    ],
+    "solution": {
+      "text": "Trên $(L_2)$ ($0 < b < 1$), với $x > 1$ thì $\\log_b x < 0$ và giảm dần: $0 > \\log_b 2 > \\log_b 4$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác! Đọc trực quan trên đồ thị.",
+      "diagnostic_explanation": "Chú ý: với cơ số $0 < b < 1$, lôgarit của số $> 1$ luôn **âm**."
+    }
+  },
+  {
+    "id": "v2_g11_b19_s2_3",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b19",
+    "stage": 2,
+    "metadata": {
+      "id6": "1D6N2-1",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "Exambank 1D6N2-1",
+      "error_tags": [
+        "quen_dkxd"
+      ]
+    },
+    "prompt": {
+      "text": "Tìm **tập xác định** của biểu thức $A = \\log_6(x + 5)$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Biểu thức $\\log_6(x + 5)$ xác định khi biểu thức trong dấu log dương: $x + 5 \\placeholder[cmp]{} 0$."
+          },
+          {
+            "kind": "math",
+            "text": "Giải ra được $x > -5$, tức tập xác định là $\\mathscr{D} = \\placeholder[ans]{}$."
+          }
+        ],
+        "slots": {
+          "cmp": {
+            "accepted": [
+              ">"
+            ],
+            "bank": [
+              ">",
+              "\\ge",
+              "<",
+              "\\ne"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "(-5; +\\infty)"
+            ],
+            "bank": [
+              "(-5; +\\infty)",
+              "[-5; +\\infty)",
+              "(5; +\\infty)",
+              "\\mathbb{R}"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Cơ số $6$ đã thỏa mãn $0 < 6 \\ne 1$.",
+      "Chỉ cần $x + 5 > 0$ (nghiêm ngặt, không lấy dấu $=$!).",
+      "Ngoặc tròn tại $-5$: $(-5; +\\infty)$."
+    ],
+    "solution": {
+      "text": "$x + 5 > 0 \\iff x > -5 \\implies \\mathscr{D} = (-5; +\\infty)$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn rồi! Nhớ dùng ngoặc tròn.",
+      "diagnostic_explanation": "Đừng nhầm với căn bậc hai ($\\ge 0$) mà lấy ngoặc vuông $[-5; +\\infty)$."
+    }
+  },
+  {
+    "id": "v2_g11_b19_s2_4",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b19",
+    "stage": 2,
+    "metadata": {
+      "id6": "1D6N2-1",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "Exambank 1D6N2-1",
+      "error_tags": [
+        "quen_dkxd",
+        "bay_ly_thuyet"
+      ]
+    },
+    "prompt": {
+      "text": "Tìm **điều kiện xác định** của biểu thức $B = \\ln\\left[(x - 1)^2\\right]$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Biểu thức xác định khi $(x - 1)^2 > 0$."
+          },
+          {
+            "kind": "math",
+            "text": "Vì bình phương luôn không âm nên $(x - 1)^2 > 0 \\iff x - 1 \\placeholder[op]{} 0 \\iff x \\ne \\placeholder[ans]{}$."
+          }
+        ],
+        "slots": {
+          "op": {
+            "accepted": [
+              "\\ne"
+            ],
+            "bank": [
+              "\\ne",
+              ">",
+              "\\ge",
+              "="
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "1"
+            ],
+            "bank": [
+              "1",
+              "-1",
+              "0",
+              "2"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Số bình phương $(x-1)^2$ luôn $\\ge 0$ với mọi $x \\in \\mathbb{R}$.",
+      "Nó chỉ bằng $0$ tại đúng $x = 1$.",
+      "Vậy điều kiện là $x \\ne 1$."
+    ],
+    "solution": {
+      "text": "$(x-1)^2 > 0 \\iff x - 1 \\ne 0 \\iff x \\ne 1$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Xuất sắc! Không sập bẫy chỉ lấy $x > 1$.",
+      "diagnostic_explanation": "Nếu bạn hạ mũ $2$ xuống thành $2\\ln(x-1)$ trước khi tìm ĐKXĐ sẽ mất nửa nhánh $x < 1$!"
+    }
+  },
+  {
+    "id": "v2_g11_b19_s2_5",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b19",
+    "stage": 2,
+    "metadata": {
+      "id6": "1D6H2-1",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Bài 19",
+      "error_tags": [
+        "quen_dkxd",
+        "sai_chieu_bpt"
+      ]
+    },
+    "prompt": {
+      "text": "Tìm **tập xác định** của biểu thức $C = \\log_2(x^2 - 4)$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Điều kiện xác định: $x^2 - 4 > 0 \\iff (x - 2)(x + 2) > 0$."
+          },
+          {
+            "kind": "math",
+            "text": "Hai nghiệm là $-2$ và $2$; lấy khoảng ngoài hai nghiệm: $x < \\placeholder[l]{}$ hoặc $x > \\placeholder[r]{}$."
+          }
+        ],
+        "slots": {
+          "l": {
+            "accepted": [
+              "-2"
+            ],
+            "bank": [
+              "-2",
+              "2",
+              "0",
+              "-4"
+            ]
+          },
+          "r": {
+            "accepted": [
+              "2"
+            ],
+            "bank": [
+              "2",
+              "-2",
+              "4",
+              "0"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Xét dấu tam thức bậc hai $x^2 - 4$: hệ số $a = 1 > 0$, trong trái ngoài cùng.",
+      "Cần dấu dương ($> 0$) nên lấy phía ngoài hai nghiệm $-2$ và $2$.",
+      "Vậy $x < -2$ hoặc $x > 2$."
+    ],
+    "solution": {
+      "text": "$(-\\infty; -2) \\cup (2; +\\infty)$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn không cần chỉnh!",
+      "diagnostic_explanation": "Cẩn thận lỗi lấy khoảng trong $(-2; 2)$ (lúc đó $x^2 - 4 < 0$)."
+    }
+  },
+  {
+    "id": "v2_g11_b19_s2_6",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b19",
+    "stage": 2,
+    "metadata": {
+      "id6": "1D6N2-3",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "Exambank 1D6N2-3",
+      "error_tags": [
+        "sai_chieu_bpt"
+      ]
+    },
+    "prompt": {
+      "text": "Cho hai số thực $a, b$ thỏa mãn $1 < a < b$. Hãy sắp xếp theo thứ tự tăng dần: $\\log_b a$, $1$, $\\log_a b$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Vì $a > 1$ và $b > a$ nên $\\log_a b > \\log_a a = \\placeholder[v]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Vì $b > 1$ và $a < b$ nên $\\log_b a < \\log_b b = 1$."
+          },
+          {
+            "kind": "math",
+            "text": "Thứ tự tăng dần là: $\\placeholder[s1]{} < 1 < \\placeholder[s2]{}$."
+          }
+        ],
+        "slots": {
+          "v": {
+            "accepted": [
+              "1"
+            ],
+            "bank": [
+              "1",
+              "0",
+              "a",
+              "b"
+            ]
+          },
+          "s1": {
+            "accepted": [
+              "\\log_b a"
+            ],
+            "bank": [
+              "\\log_b a",
+              "\\log_a b",
+              "0",
+              "a"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "\\log_a b"
+            ],
+            "bank": [
+              "\\log_a b",
+              "\\log_b a",
+              "0",
+              "b"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Dùng số $1$ làm trung gian so sánh!",
+      "Thử nhanh $a = 2, b = 4$: $\\log_4 2 = 0{,}5 < 1 < \\log_2 4 = 2$.",
+      "Sắp xếp đúng thứ tự $\\log_b a < 1 < \\log_a b$."
+    ],
+    "solution": {
+      "text": "Vì $1 < a < b$ nên $\\log_b a < 1 < \\log_a b$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Rất chắc! Mẹo dùng $a=2, b=4$ thử ngay cực nhanh.",
+      "diagnostic_explanation": "Tránh nhầm thứ tự hai cơ số $a$ và $b$."
+    }
+  },
+  {
+    "id": "v2_g11_b19_s2_7",
+    "type": "bucket_sorting",
+    "status": "published",
+    "topic_id": "g11-b19",
+    "stage": 2,
+    "metadata": {
+      "id6": "1D6N2-3",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Bài 19",
+      "error_tags": [
+        "sai_chieu_bpt"
+      ]
+    },
+    "prompt": {
+      "text": "Phân loại 4 so sánh lôgarit sau vào giỏ **Đúng** hoặc **Sai**:",
+      "assets": []
+    },
+    "interaction_data": {
+      "buckets": [
+        {
+          "id": "ok",
+          "label": "Khẳng định đúng"
+        },
+        {
+          "id": "bad",
+          "label": "Khẳng định sai"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "content": "$\\log_2 5 > \\log_2 3$",
+          "correct_bucket_id": "ok"
+        },
+        {
+          "id": "i2",
+          "content": "$\\log_{0{,}5} 5 > \\log_{0{,}5} 3$",
+          "correct_bucket_id": "bad"
+        },
+        {
+          "id": "i3",
+          "content": "$\\ln 3 > 1$",
+          "correct_bucket_id": "ok"
+        },
+        {
+          "id": "i4",
+          "content": "$\\log 8 > 1$",
+          "correct_bucket_id": "bad"
+        }
+      ]
+    },
+    "socratic_hints": [
+      "So sánh cơ số $2 > 1$ (giữ chiều) và $0{,}5 < 1$ (đảo chiều).",
+      "Nhớ $\\mathrm{e} \\approx 2{,}72 < 3$ nên $\\ln 3 > \\ln \\mathrm{e} = 1$.",
+      "Nhớ $8 < 10$ nên $\\log 8 < \\log 10 = 1$."
+    ],
+    "solution": {
+      "text": "Đúng: i1, i3. Sai: i2 (phải $<$), i4 (vì $8 < 10$).",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Tỉnh táo tuyệt đối với cơ số $\\mathrm{e}$ và $10$!",
+      "diagnostic_explanation": "Cơ số $0{,}5 \\in (0; 1)$ phải đảo chiều bất đẳng thức."
+    }
+  },
+  {
+    "id": "v2_g11_b19_p3_1",
+    "type": "spot_the_mistake",
+    "status": "published",
+    "topic_id": "g11-b19",
+    "stage": 2,
+    "metadata": {
+      "id6": "1D6H2-2",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "Exambank 1D6N2-2",
+      "error_tags": [
+        "quen_dkxd"
+      ],
+      "node_role": "practice_3"
+    },
+    "prompt": {
+      "text": "Xét lời giải rút gọn $A = \\log_2(x^2)$ khi $x = -4$ dưới đây. **Bài giải này sai từ bước nào?**",
+      "assets": []
+    },
+    "interaction_data": {
+      "solution_lines": [
+        {
+          "id": "L1",
+          "content": "Áp dụng công thức $\\log_2(x^2) = 2\\log_2 x$."
+        },
+        {
+          "id": "L2",
+          "content": "Thay $x = -4$: $A = 2\\log_2(-4)$."
+        },
+        {
+          "id": "L3",
+          "content": "Suy ra biểu thức không xác định."
+        }
+      ],
+      "mistake_line_id": "L1",
+      "corrected_line": "Vì $x = -4 < 0$, phải viết $\\log_2(x^2) = 2\\log_2|x| = 2\\log_2 4 = 4$!"
+    },
+    "socratic_hints": [
+      "Kiểm tra xem $A = \\log_2((-4)^2) = \\log_2 16$ có nghĩa hay không.",
+      "Tại sao ở L1 tác giả đã làm mất nghĩa của biểu thức?",
+      "L1 quên dấu giá trị tuyệt đối $|x|$."
+    ],
+    "solution": {
+      "text": "L1 sai vì hạ số mũ chẵn mà quên dấu giá trị tuyệt đối $|x|$. Kết quả đúng là $A = 4$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Bắt gọn lỗi mất nghiệm/vô nghĩa giả tạo!",
+      "diagnostic_explanation": "Luôn viết $\\log_a(x^{2k}) = 2k\\log_a|x|$ nếu chưa biết $x > 0$."
+    }
+  },
+  {
+    "id": "v2_g11_b19_p3_2",
+    "type": "spot_the_mistake",
+    "status": "published",
+    "topic_id": "g11-b19",
+    "stage": 2,
+    "metadata": {
+      "id6": "1D6H2-2",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Bài 19",
+      "error_tags": [
+        "nham_cong_thuc"
+      ],
+      "node_role": "practice_3"
+    },
+    "prompt": {
+      "text": "Xét lời giải tính $B = \\log_2(4 + 4)$ dưới đây. **Bài giải này sai từ bước nào?**",
+      "assets": []
+    },
+    "interaction_data": {
+      "solution_lines": [
+        {
+          "id": "L1",
+          "content": "Ta thấy $4 > 0$ nên các lôgarit đều xác định."
+        },
+        {
+          "id": "L2",
+          "content": "Tách tổng: $\\log_2(4 + 4) = \\log_2 4 + \\log_2 4 = 2 + 2 = 4$."
+        },
+        {
+          "id": "L3",
+          "content": "Kết luận $B = 4$."
+        }
+      ],
+      "mistake_line_id": "L2",
+      "corrected_line": "Không tách tổng trong log! Đúng: $B = \\log_2 8 = 3$!"
+    },
+    "socratic_hints": [
+      "Tính trực tiếp $4 + 4 = 8$, vậy $\\log_2 8 = ?$",
+      "Kiểm tra xem L2 có áp dụng sai công thức tích thành tổng không.",
+      "L2 sai."
+    ],
+    "solution": {
+      "text": "L2 sai vì tự bịa công thức $\\log(b+c) = \\log b + \\log c$. Đúng là $\\log_2 8 = 3$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! Chặn đứng lỗi cộng trong log.",
+      "diagnostic_explanation": "Lôgarit chỉ tách **phép nhân** thành tổng, không tách phép cộng."
+    }
+  },
+  {
+    "id": "v2_g11_b19_p3_3",
+    "type": "spot_the_mistake",
+    "status": "published",
+    "topic_id": "g11-b19",
+    "stage": 2,
+    "metadata": {
+      "id6": "1D6H2-2",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Bài 19",
+      "error_tags": [
+        "nham_cong_thuc"
+      ],
+      "node_role": "practice_3"
+    },
+    "prompt": {
+      "text": "Xét lời giải đổi cơ số tính $C = \\log_8 2$ dưới đây. **Bài giải này sai từ bước nào?**",
+      "assets": []
+    },
+    "interaction_data": {
+      "solution_lines": [
+        {
+          "id": "L1",
+          "content": "Đưa $8$ về cơ số $2$: $8 = 2^3$."
+        },
+        {
+          "id": "L2",
+          "content": "Kéo số mũ $3$ của cơ số ra ngoài: $\\log_{2^3} 2 = 3 \\log_2 2$."
+        },
+        {
+          "id": "L3",
+          "content": "Vậy $C = 3 \\cdot 1 = 3$."
+        }
+      ],
+      "mistake_line_id": "L2",
+      "corrected_line": "Số mũ $3$ nằm ở **cơ số** nên kéo ra phải nghịch đảo: $\\dfrac{1}{3}\\log_2 2 = \\dfrac{1}{3}$!"
+    },
+    "socratic_hints": [
+      "Kiểm tra $8^3 = 512 \\ne 2$.",
+      "Số mũ của **cơ số** khi kéo ra ngoài nằm trên tử hay dưới mẫu?",
+      "L2 sai."
+    ],
+    "solution": {
+      "text": "L2 sai vì không nghịch đảo số mũ của cơ số. Đúng: $\\log_{2^3} 2 = \\dfrac{1}{3}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Bắt lỗi quá nhanh!",
+      "diagnostic_explanation": "Mẹo: mũ trên kéo thẳng ra tử, mũ dưới cơ số phải kéo xuống mẫu."
+    }
+  },
+  {
+    "id": "v2_g11_b19_p3_4",
+    "type": "ordering_steps",
+    "status": "published",
+    "topic_id": "g11-b19",
+    "stage": 2,
+    "metadata": {
+      "id6": "1D6H2-2",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Bài 19",
+      "error_tags": [
+        "nham_cong_thuc"
+      ],
+      "node_role": "practice_3"
+    },
+    "prompt": {
+      "text": "Sắp xếp đúng thứ tự **4 bước tính** biểu thức $P = \\log_4 27 \\cdot \\log_3 16$:",
+      "assets": []
+    },
+    "interaction_data": {
+      "steps": [
+        {
+          "id": "st3",
+          "content": "Nhân hai kết quả: $\\dfrac{3}{2} \\cdot 4 \\cdot (\\log_2 3 \\cdot \\log_3 2)$."
+        },
+        {
+          "id": "st1",
+          "content": "Phân tích các số về cơ số nguyên tố: $4 = 2^2,\\; 27 = 3^3,\\; 16 = 2^4$."
+        },
+        {
+          "id": "st4",
+          "content": "Dùng $\\log_2 3 \\cdot \\log_3 2 = 1$, thu được $P = 6$."
+        },
+        {
+          "id": "st2",
+          "content": "Hạ số mũ: $\\log_{2^2}(3^3) = \\dfrac{3}{2}\\log_2 3$ và $\\log_3(2^4) = 4\\log_3 2$."
+        }
+      ],
+      "correct_order": [
+        "st1",
+        "st2",
+        "st3",
+        "st4"
+      ]
+    },
+    "socratic_hints": [
+      "Bắt đầu từ phân tích thừa số nguyên tố.",
+      "Sau đó mới hạ số mũ ra ngoài.",
+      "Gom cặp $\\log_2 3 \\cdot \\log_3 2 = 1$ ở bước cuối."
+    ],
+    "solution": {
+      "text": "Thứ tự chuẩn: phân tích cơ số → hạ mũ → gom hệ số & log → rút gọn $P = 6$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Quy trình mạch lạc, gọn gàng!",
+      "diagnostic_explanation": "Phân tích về cơ số nguyên tố giúp tính mọi tích lôgarit."
+    }
+  },
+  {
+    "id": "v2_g11_b19_p3_5",
+    "type": "counterexample_hunter",
+    "status": "published",
+    "topic_id": "g11-b19",
+    "stage": 2,
+    "metadata": {
+      "id6": "1D6N2-2",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Bài 19",
+      "error_tags": [
+        "bay_ly_thuyet"
+      ],
+      "node_role": "practice_3"
+    },
+    "prompt": {
+      "text": "Chọn **phản ví dụ** bác bỏ mệnh đề sai sau:",
+      "assets": []
+    },
+    "interaction_data": {
+      "false_claim": "Với mọi số thực dương $a, b$, ta luôn có $\\log_2(a + b) = \\log_2 a + \\log_2 b$.",
+      "candidates": [
+        {
+          "id": "c1",
+          "content": "$a = 1,\\; b = 1$",
+          "is_counterexample": true
+        },
+        {
+          "id": "c2",
+          "content": "$a = 2,\\; b = 2$",
+          "is_counterexample": false
+        },
+        {
+          "id": "c3",
+          "content": "$a = 0,\\; b = 2$",
+          "is_counterexample": false
+        },
+        {
+          "id": "c4",
+          "content": "$a = -1,\\; b = 3$",
+          "is_counterexample": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Thử $a = 1, b = 1 > 0$: vế trái $\\log_2 2 = 1$, vế phải $0 + 0 = 0 \\ne 1$.",
+      "Cẩn thận: $a = 2, b = 2$ tình cờ cho cả 2 vế cùng bằng $2$ (KHÔNG phải phản ví dụ!).",
+      "Hai cặp cuối vi phạm điều kiện $a > 0$."
+    ],
+    "solution": {
+      "text": "Với $a = 1, b = 1 > 0$: $\\log_2(1+1) = 1 \\ne \\log_2 1 + \\log_2 1 = 0$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Quá tinh! Né gọn cặp trùng ngẫu nhiên $(2; 2)$.",
+      "diagnostic_explanation": "Phản ví dụ phải thỏa $a, b > 0$ và cho hai vế khác nhau."
+    }
+  },
+  {
+    "id": "v2_g11_b19_p3_6",
+    "type": "noise_filter_sufficiency",
+    "status": "published",
+    "topic_id": "g11-b19",
+    "stage": 2,
+    "metadata": {
+      "id6": "1D6N2-1",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Bài 19",
+      "error_tags": [
+        "quen_dkxd"
+      ],
+      "node_role": "practice_3"
+    },
+    "prompt": {
+      "text": "Để xác định **$log_a b$ có tồn tại trong $\\mathbb{R}$ hay không**, hãy chọn **CHỈ các điều kiện cần thiết**:",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "noise_filter",
+      "segments": [
+        {
+          "id": "d1",
+          "text": "Cơ số $a > 0$",
+          "is_essential": true
+        },
+        {
+          "id": "d2",
+          "text": "Cơ số $a \\ne 1$",
+          "is_essential": true
+        },
+        {
+          "id": "d3",
+          "text": "Số $b > 0$",
+          "is_essential": true
+        },
+        {
+          "id": "d4",
+          "text": "Số $b \\ne 1$",
+          "is_essential": false
+        },
+        {
+          "id": "d5",
+          "text": "Cơ số $a > b$",
+          "is_essential": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Biểu thức $\\log_a 1 = 0$ hoàn toàn tồn tại, nên $b = 1$ vẫn được phép!",
+      "Cần đủ đúng 3 điều kiện: $a > 0$, $a \\ne 1$ và $b > 0$.",
+      "Bỏ qua $b \\ne 1$ và $a > b$."
+    ],
+    "solution": {
+      "text": "Chỉ cần $a > 0$, $a \\ne 1$ và $b > 0$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Lọc dữ kiện chuẩn xác 100%!",
+      "diagnostic_explanation": "Đừng nhầm thêm điều kiện $b \\ne 1$ (chỉ khi $\\log_a b$ ở dưới mẫu số mới cần $b \\ne 1$)."
+    }
+  },
+  {
+    "id": "v2_g11_b19_p3_7",
+    "type": "elimination_drill",
+    "status": "published",
+    "topic_id": "g11-b19",
+    "stage": 2,
+    "metadata": {
+      "id6": "1D6N2-1",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Bài 19",
+      "error_tags": [
+        "quen_dkxd"
+      ],
+      "node_role": "practice_3"
+    },
+    "prompt": {
+      "text": "Hãy **gạch bỏ 2 biểu thức KHÔNG xác định** trong tập số thực $\\mathbb{R}$:",
+      "assets": []
+    },
+    "interaction_data": {
+      "layout": "text_list",
+      "time_limit_sec": 18,
+      "eliminate_count": 2,
+      "options": [
+        {
+          "id": "A",
+          "text": "$\\log_3 0$",
+          "is_obviously_wrong": true
+        },
+        {
+          "id": "B",
+          "text": "$\\log 10$",
+          "is_obviously_wrong": false
+        },
+        {
+          "id": "C",
+          "text": "$\\log_{-2} 4$",
+          "is_obviously_wrong": true
+        },
+        {
+          "id": "D",
+          "text": "$\\ln 1$",
+          "is_obviously_wrong": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Kiểm tra $b > 0$ và $0 < a \\ne 1$.",
+      "$\\log_3 0$ có $b = 0$ (không dương); $\\log_{-2} 4$ có cơ số âm.",
+      "Còn $\\log 10 = 1$ và $\\ln 1 = 0$."
+    ],
+    "solution": {
+      "text": "Hai biểu thức vô nghĩa là $\\log_3 0$ và $\\log_{-2} 4$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Loại chuẩn 2 biểu thức vô nghĩa!",
+      "diagnostic_explanation": "Nhớ $\\log 1 = 0$, nhưng $\\log 0$ không bao giờ tồn tại."
+    }
+  },
+  {
+    "id": "v2_g11_b19_s3_1",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b19",
+    "stage": 3,
+    "metadata": {
+      "id6": "1D6H2-5",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "van_dung",
+      "content_focus": "toan_thuc_te",
+      "xp_reward": 20,
+      "source": "SGK KNTT 2026 - Bài 19",
+      "error_tags": [
+        "sai_dau"
+      ]
+    },
+    "prompt": {
+      "text": "Độ pH của dung dịch tính bởi $\\mathrm{pH} = -\\log[H^+]$. Tính độ pH của dung dịch có nồng độ $[H^+] = 10^{-3}$ mol/lít.",
+      "assets": [
+        "/arena_bank/v2/assets/g11-b19_ph_scale.svg"
+      ]
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Thay $[H^+] = 10^{-3}$ vào công thức: $\\mathrm{pH} = -\\log(10^{-3}) = -(\\placeholder[v]{})$."
+          },
+          {
+            "kind": "math",
+            "text": "Vậy $\\mathrm{pH} = \\placeholder[ans]{}$ (môi trường axit)."
+          }
+        ],
+        "slots": {
+          "v": {
+            "accepted": [
+              "-3"
+            ],
+            "bank": [
+              "-3",
+              "3",
+              "-10",
+              "10"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "3"
+            ],
+            "bank": [
+              "3",
+              "-3",
+              "10",
+              "7"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Dùng $\\log(10^{\\alpha}) = \\alpha$ với $\\alpha = -3$.",
+      "Nhớ dấu trừ phía trước công thức $-(-3) = 3$.",
+      "Nhìn thang pH: $\\mathrm{pH} = 3$ nằm vùng axit (tương đương giấm ăn)."
+    ],
+    "solution": {
+      "text": "$\\mathrm{pH} = -\\log(10^{-3}) = -(-3) = 3$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn thực tế Hóa học!",
+      "diagnostic_explanation": "Đừng quên dấu trừ phía trước $\\log[H^+]$ mà trả lời $-3$."
+    }
+  },
+  {
+    "id": "v2_g11_b19_s3_2",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b19",
+    "stage": 3,
+    "metadata": {
+      "id6": "1D6C2-5",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "van_dung",
+      "content_focus": "toan_thuc_te",
+      "xp_reward": 20,
+      "source": "Exambank 1D6C2-5",
+      "error_tags": [
+        "sai_dau",
+        "loi_tinh_toan"
+      ]
+    },
+    "prompt": {
+      "text": "Nhìn thang pH: nước chanh có $\\mathrm{pH}_1 = 2{,}4$, giấm ăn có $\\mathrm{pH}_2 = 3$. Hỏi nồng độ $[H^+]$ của nước chanh gấp bao nhiêu lần giấm (làm tròn $10^{0{,}6} \\approx 3{,}98$)?",
+      "assets": [
+        "/arena_bank/v2/assets/g11-b19_ph_scale.svg"
+      ]
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Từ $\\mathrm{pH} = -\\log[H^+]$ suy ra $[H^+]_1 = 10^{-2{,}4}$ và $[H^+]_2 = \\placeholder[e2]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Trừ số mũ: $-2{,}4 - (-3) = \\placeholder[diff]{}$, suy ra $\\dfrac{[H^+]_1}{[H^+]_2} = 10^{0{,}6} \\approx \\placeholder[ans]{}$ (lần)."
+          }
+        ],
+        "slots": {
+          "e2": {
+            "accepted": [
+              "10^{-3}"
+            ],
+            "bank": [
+              "10^{-3}",
+              "10^3",
+              "10^{-2{,}4}",
+              "10^{-0{,}6}"
+            ]
+          },
+          "diff": {
+            "accepted": [
+              "0{,}6"
+            ],
+            "bank": [
+              "0{,}6",
+              "-0{,}6",
+              "5{,}4",
+              "1{,}6"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "3{,}98"
+            ],
+            "bank": [
+              "3{,}98",
+              "0{,}25",
+              "0{,}6",
+              "1{,}25"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Viết lại $[H^+] = 10^{-\\mathrm{pH}}$.",
+      "Chia hai lũy thừa cùng cơ số $10$: trừ số mũ $-2{,}4 - (-3) = 0{,}6$.",
+      "Thay $10^{0{,}6} \\approx 3{,}98$."
+    ],
+    "solution": {
+      "text": "$\\dfrac{[H^+]_1}{[H^+]_2} = 10^{3 - 2{,}4} = 10^{0{,}6} \\approx 3{,}98$ lần.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Quá hay! pH giảm $0{,}6$ nhưng độ axit tăng gần gấp $4$ lần.",
+      "diagnostic_explanation": "Cẩn thận trừ nhầm $2{,}4 - 3 = -0{,}6$ (pH nhỏ hơn nghĩa là axit mạnh hơn!)."
+    }
+  },
+  {
+    "id": "v2_g11_b19_s3_3",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b19",
+    "stage": 3,
+    "metadata": {
+      "id6": "1D6N2-5",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "van_dung",
+      "content_focus": "toan_thuc_te",
+      "xp_reward": 20,
+      "source": "Exambank 1D6N2-5",
+      "error_tags": [
+        "sai_chieu_bpt"
+      ]
+    },
+    "prompt": {
+      "text": "Để chọn một dung dịch có môi trường bazơ (**$\\mathrm{pH} > 7$**), nồng độ ion $[H^+]$ (mol/lít) cần thỏa mãn điều kiện nào?",
+      "assets": [
+        "/arena_bank/v2/assets/g11-b19_ph_scale.svg"
+      ]
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Từ $-\\log[H^+] > 7$, nhân hai vế với $-1$ (đổi chiều): $\\log[H^+] \\placeholder[c]{} -7$."
+          },
+          {
+            "kind": "math",
+            "text": "Vì cơ số $10 > 1$ nên $0 < [H^+] < \\placeholder[ans]{}$."
+          }
+        ],
+        "slots": {
+          "c": {
+            "accepted": [
+              "<"
+            ],
+            "bank": [
+              "<",
+              ">",
+              "=",
+              "\\ge"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "10^{-7}"
+            ],
+            "bank": [
+              "10^{-7}",
+              "10^7",
+              "7",
+              "-7"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Khi nhân bất phương trình với $-1$ phải **đảo chiều**.",
+      "Giải $\\log_{10}[H^+] < -7$ với cơ số $10 > 1$.",
+      "Đừng quên $[H^+] > 0$."
+    ],
+    "solution": {
+      "text": "$-\\log[H^+] > 7 \\iff \\log[H^+] < -7 \\iff 0 < [H^+] < 10^{-7}$ mol/lít.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác! Hiểu rõ vì sao bazơ có $[H^+] < 10^{-7}$.",
+      "diagnostic_explanation": "Lỗi hay gặp là quên đổi chiều dấu khi bỏ dấu trừ trước $\\log$."
+    }
+  },
+  {
+    "id": "v2_g11_b19_s3_4",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b19",
+    "stage": 3,
+    "metadata": {
+      "id6": "1D6V2-5",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "van_dung",
+      "content_focus": "toan_thuc_te",
+      "xp_reward": 20,
+      "source": "Exambank 1D6V2-5",
+      "error_tags": [
+        "nham_cong_thuc"
+      ]
+    },
+    "prompt": {
+      "text": "Cường độ động đất theo độ Richter là $M = \\log \\dfrac{A}{A_0}$. Hỏi trận động đất mạnh **$7$ độ Richter** có biên độ rung chấn $A_1$ gấp bao nhiêu lần trận **$5$ độ Richter** ($A_2$)?",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Trừ hai phương trình: $M_1 - M_2 = \\log\\dfrac{A_1}{A_0} - \\log\\dfrac{A_2}{A_0} = \\log\\dfrac{A_1}{A_2} = \\placeholder[d]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Suy ra tỉ số biên độ: $\\dfrac{A_1}{A_2} = 10^2 = \\placeholder[ans]{}$ (lần)."
+          }
+        ],
+        "slots": {
+          "d": {
+            "accepted": [
+              "2"
+            ],
+            "bank": [
+              "2",
+              "12",
+              "1{,}4",
+              "35"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "100"
+            ],
+            "bank": [
+              "100",
+              "20",
+              "10",
+              "2"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Dùng hiệu hai lôgarit thành lôgarit của thương (triệt tiêu $A_0$).",
+      "$M_1 - M_2 = 7 - 5 = 2$.",
+      "Đổi từ $\\log_{10}$ sang mũ: $10^2 = 100$ lần."
+    ],
+    "solution": {
+      "text": "$\\log\\dfrac{A_1}{A_2} = 7 - 5 = 2 \\implies \\dfrac{A_1}{A_2} = 10^2 = 100$ lần.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn vật lý địa chất! Chênh 2 độ Richter là mạnh gấp **100 lần**.",
+      "diagnostic_explanation": "Tránh nghĩ tuyến tính là $7/5 = 1{,}4$ lần hay $20$ lần."
+    }
+  },
+  {
+    "id": "v2_g11_b19_s3_5",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b19",
+    "stage": 3,
+    "metadata": {
+      "id6": "1D6H2-5",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "van_dung",
+      "content_focus": "toan_thuc_te",
+      "xp_reward": 20,
+      "source": "SGK KNTT 2026 - Bài 19",
+      "error_tags": [
+        "nham_cong_thuc"
+      ]
+    },
+    "prompt": {
+      "text": "Mức cường độ âm tính bằng decibel: $L = 10\\log\\dfrac{I}{I_0}$ (dB). Nếu cường độ âm $I$ tăng gấp **$1000$ lần** ($I' = 1000 I$) thì mức cường độ âm $L$ tăng thêm bao nhiêu dB?",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Độ tăng: $L' - L = 10\\log\\dfrac{I'}{I} = 10\\log(\\placeholder[r]{})$."
+          },
+          {
+            "kind": "math",
+            "text": "Vì $\\log 1000 = 3$ nên $L' - L = 10 \\cdot 3 = \\placeholder[ans]{}$ (dB)."
+          }
+        ],
+        "slots": {
+          "r": {
+            "accepted": [
+              "1000"
+            ],
+            "bank": [
+              "1000",
+              "100",
+              "10",
+              "3"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "30"
+            ],
+            "bank": [
+              "30",
+              "3",
+              "1000",
+              "100"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Dùng hiệu $L' - L = 10\\left(\\log\\dfrac{I'}{I_0} - \\log\\dfrac{I}{I_0}\\right) = 10\\log\\dfrac{I'}{I}$.",
+      "Thay $\\dfrac{I'}{I} = 1000 = 10^3 \\implies \\log 1000 = 3$.",
+      "Nhân $10 \\cdot 3 = 30$ dB."
+    ],
+    "solution": {
+      "text": "$L' - L = 10\\log 1000 = 10 \\cdot 3 = 30$ dB.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn Vật lý 12 & Toán 11! Tăng $1000$ lần công suất chỉ tăng $+30$ dB.",
+      "diagnostic_explanation": "Cẩn thận quên nhân hệ số $10$ trước $\\log$."
+    }
+  },
+  {
+    "id": "v2_g11_b19_s3_6",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b19",
+    "stage": 3,
+    "metadata": {
+      "id6": "1D6V2-4",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "van_dung",
+      "content_focus": "toan_thuc_te",
+      "xp_reward": 20,
+      "source": "Exambank 1D6V2-5",
+      "error_tags": [
+        "nham_cong_thuc"
+      ]
+    },
+    "prompt": {
+      "text": "Một người gửi tiết kiệm $100$ triệu đồng lãi kép $r = 8\\%$/năm. Muốn số tiền **tăng gấp đôi** ($200$ triệu), cần tối thiểu bao nhiêu năm (biết $\\log_{1{,}08} 2 \\approx 9{,}01$)?",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Thiết lập phương trình: $100 \\cdot (1{,}08)^n \\ge 200 \\iff (1{,}08)^n \\ge \\placeholder[r]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Lấy lôgarit cơ số $1{,}08 > 1$: $n \\ge \\log_{1{,}08} 2 \\approx 9{,}01$, nên cần tối thiểu $n = \\placeholder[ans]{}$ năm."
+          }
+        ],
+        "slots": {
+          "r": {
+            "accepted": [
+              "2"
+            ],
+            "bank": [
+              "2",
+              "200",
+              "100",
+              "1{,}08"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "10"
+            ],
+            "bank": [
+              "10",
+              "9",
+              "8",
+              "11"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Chia cả hai vế cho $100$ để cô lập $(1{,}08)^n \\ge 2$.",
+      "Giải bằng định nghĩa lôgarit: $n \\ge \\log_{1{,}08} 2 \\approx 9{,}01$.",
+      "Vì số năm nguyên và phải đạt **ít nhất** $200$ triệu nên làm tròn **lên** $10$ năm!"
+    ],
+    "solution": {
+      "text": "$n \\ge \\log_{1{,}08} 2 \\approx 9{,}01 \\implies$ cần tối thiểu $n = 10$ năm.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Tuyệt vời! Làm tròn lên đúng thực tế tài chính.",
+      "diagnostic_explanation": "Nếu làm tròn xuống $9$ năm thì tiền mới đạt $\\approx 199{,}9$ triệu (chưa đủ $200$ triệu!)."
+    }
+  },
+  {
+    "id": "v2_g11_b19_s3_7",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b19",
+    "stage": 3,
+    "metadata": {
+      "id6": "1D6V2-5",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "van_dung",
+      "content_focus": "toan_thuc_te",
+      "xp_reward": 20,
+      "source": "SGK KNTT 2026 - Bài 19",
+      "error_tags": [
+        "nham_cong_thuc"
+      ]
+    },
+    "prompt": {
+      "text": "Một chất phóng xạ giảm khối lượng theo $m(t) = 100 \\cdot 2^{-\\tfrac{t}{4}}$ (ngày). Hỏi sau bao nhiêu ngày khối lượng còn lại đúng **$12{,}5$ gam**?",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Giải $100 \\cdot 2^{-\\tfrac{t}{4}} = 12{,}5 \\iff 2^{-\\tfrac{t}{4}} = \\dfrac{1}{\\placeholder[d]{}} = 2^{-3}$."
+          },
+          {
+            "kind": "math",
+            "text": "Đồng nhất số mũ: $-\\dfrac{t}{4} = -3 \\iff t = \\placeholder[ans]{}$ (ngày)."
+          }
+        ],
+        "slots": {
+          "d": {
+            "accepted": [
+              "8"
+            ],
+            "bank": [
+              "8",
+              "4",
+              "16",
+              "2"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "12"
+            ],
+            "bank": [
+              "12",
+              "8",
+              "16",
+              "6"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Tính tỉ số $\\dfrac{12{,}5}{100} = \\dfrac{1}{8} = 2^{-3}$.",
+      "So sánh số mũ: $-\\dfrac{t}{4} = -3$.",
+      "Nhân chéo $t = 12$ ngày."
+    ],
+    "solution": {
+      "text": "$2^{-t/4} = \\dfrac{1}{8} = 2^{-3} \\iff t = 12$ ngày.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác! Kết hợp trơn tru giữa mũ và lôgarit.",
+      "diagnostic_explanation": "Kiểm tra lại: $100 \\to 50$ (4 ngày) $\\to 25$ (8 ngày) $\\to 12{,}5$ (12 ngày)."
+    }
+  },
+  {
+    "id": "v2_g11_b19_s4_1",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b19",
+    "stage": 4,
+    "metadata": {
+      "id6": "1D6V2-1",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "van_dung",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 25,
+      "source": "Exambank 1D6V2-1",
+      "error_tags": [
+        "nham_cong_thuc"
+      ]
+    },
+    "prompt": {
+      "text": "Cho $a = \\log_{12} 18$. Biểu diễn $\\log_2 3$ theo $a$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Đổi sang cơ số $2$: $a = \\dfrac{\\log_2 18}{\\log_2 12} = \\dfrac{\\log_2(2 \\cdot 3^2)}{\\log_2(2^2 \\cdot 3)} = \\dfrac{1 + 2t}{\\placeholder[d]{}}$ (với $t = \\log_2 3$)."
+          },
+          {
+            "kind": "math",
+            "text": "Nhân chéo: $a(2 + t) = 1 + 2t \\iff (2 - a)t = 2a - 1 \\implies t = \\dfrac{\\placeholder[n]{}}{2 - a}$."
+          }
+        ],
+        "slots": {
+          "d": {
+            "accepted": [
+              "2 + t"
+            ],
+            "bank": [
+              "2 + t",
+              "1 + 2t",
+              "2 - t",
+              "2t"
+            ]
+          },
+          "n": {
+            "accepted": [
+              "2a - 1"
+            ],
+            "bank": [
+              "2a - 1",
+              "1 - 2a",
+              "2a + 1",
+              "a - 2"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Đặt $t = \\log_2 3$, tách $18 = 2 \\cdot 3^2$ và $12 = 2^2 \\cdot 3$.",
+      "Thu được phương trình bậc nhất theo $t$: $2a + at = 1 + 2t$.",
+      "Chuyển $t$ về một vế: $2a - 1 = (2 - a)t$."
+    ],
+    "solution": {
+      "text": "$\\log_2 3 = \\dfrac{2a - 1}{2 - a}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn kỹ thuật giải ngược biểu diễn lôgarit!",
+      "diagnostic_explanation": "Cẩn thận dấu khi chuyển vế $2a - 1 = 2t - at$."
+    }
+  },
+  {
+    "id": "v2_g11_b19_s4_2",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b19",
+    "stage": 4,
+    "metadata": {
+      "id6": "1D6V2-2",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "van_dung",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 25,
+      "source": "Exambank 1D6V2-2",
+      "error_tags": [
+        "nham_cong_thuc"
+      ]
+    },
+    "prompt": {
+      "text": "Với $a, b, c, d > 0$, tính giá trị biểu thức $A = \\log\\dfrac{a}{b} + \\log\\dfrac{b}{c} + \\log\\dfrac{c}{d} + \\log\\dfrac{d}{a}$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Gộp tổng các lôgarit thành lôgarit của tích: $A = \\log\\left(\\dfrac{a}{b} \\cdot \\dfrac{b}{c} \\cdot \\dfrac{c}{d} \\cdot \\dfrac{d}{a}\\right) = \\log(\\placeholder[p]{})$."
+          },
+          {
+            "kind": "math",
+            "text": "Suy ra giá trị biểu thức là $A = \\placeholder[ans]{}$."
+          }
+        ],
+        "slots": {
+          "p": {
+            "accepted": [
+              "1"
+            ],
+            "bank": [
+              "1",
+              "0",
+              "abcd",
+              "10"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "0"
+            ],
+            "bank": [
+              "0",
+              "1",
+              "10",
+              "abcd"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Áp dụng công thức $\\log u + \\log v = \\log(uv)$ cho cả 4 số hạng.",
+      "Giản ước dây chuyền tử và mẫu: $a/a = 1, b/b = 1, c/c = 1, d/d = 1$.",
+      "Tính $\\log 1 = 0$."
+    ],
+    "solution": {
+      "text": "$A = \\log 1 = 0$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Khử dây chuyền đẹp mắt!",
+      "diagnostic_explanation": "Đừng nhầm $\\log 1 = 1$ (đúng là $\\log 1 = 0$)."
+    }
+  },
+  {
+    "id": "v2_g11_b19_s4_3",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b19",
+    "stage": 4,
+    "metadata": {
+      "id6": "1D6H2-3",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "van_dung",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 25,
+      "source": "Exambank 1D6H2-3",
+      "error_tags": [
+        "sai_dau",
+        "quen_dkxd"
+      ]
+    },
+    "prompt": {
+      "text": "Cho biểu thức $Q = 2^{\\log_{16}(x^4) + \\log_2(x^2)}$ với $x \\ne 0$. Tính giá trị của $Q$ khi **$x = -2$**.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Rút gọn số mũ: $\\log_{16}(x^4) = \\log_{2^4}(|x|^4) = \\placeholder[s1]{}$ và $\\log_2(x^2) = \\log_2(|x|^2)$."
+          },
+          {
+            "kind": "math",
+            "text": "Cộng hai log: $Q = 2^{\\log_2(|x| \\cdot x^2)} = |x| \\cdot x^2$. Thay $x = -2$: $Q = 2 \\cdot 4 = \\placeholder[ans]{}$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "\\log_2|x|"
+            ],
+            "bank": [
+              "\\log_2|x|",
+              "\\log_2 x",
+              "4\\log_2|x|",
+              "\\dfrac{1}{4}\\log_2 x"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "8"
+            ],
+            "bank": [
+              "8",
+              "-8",
+              "16",
+              "4"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Vì $x = -2 < 0$, khi hạ mũ chẵn $4$ phải giữ dấu trị tuyệt đối $|x|$!",
+      "$\\log_{2^4}(|x|^4) = \\dfrac{4}{4}\\log_2|x| = \\log_2|x|$.",
+      "Thay $x = -2$: $|-2| \\cdot (-2)^2 = 2 \\cdot 4 = 8$."
+    ],
+    "solution": {
+      "text": "$Q = |x|\\cdot x^2$. Tại $x = -2$: $Q = 2 \\cdot 4 = 8$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Xuất sắc! Không sập bẫy $Q = x^3 = -8$.",
+      "diagnostic_explanation": "Vì $Q = 2^{(\\cdots)} > 0$ nên đáp số không thể âm!"
+    }
+  },
+  {
+    "id": "v2_g11_b19_s4_4",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b19",
+    "stage": 4,
+    "metadata": {
+      "id6": "1D6C2-1",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "van_dung",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 25,
+      "source": "Exambank 1D6C2-1",
+      "error_tags": [
+        "sai_dau",
+        "loi_tinh_toan"
+      ]
+    },
+    "prompt": {
+      "text": "Biết $\\log_2 x = \\sqrt{2}$. Tính giá trị biểu thức $P = \\log_2(x^2) + \\log_{\\tfrac{1}{2}}(x^3) + \\log_4 x$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Đưa cả 3 số hạng về $\\log_2 x$: $\\log_2(x^2) = 2\\log_2 x$; $\\log_{\\tfrac{1}{2}}(x^3) = \\placeholder[c2]{}\\log_2 x$; $\\log_4 x = \\dfrac{1}{2}\\log_2 x$."
+          },
+          {
+            "kind": "math",
+            "text": "Cộng hệ số: $2 - 3 + \\dfrac{1}{2} = \\placeholder[coef]{}$, vậy $P = -\\dfrac{\\sqrt{2}}{2}$."
+          }
+        ],
+        "slots": {
+          "c2": {
+            "accepted": [
+              "-3"
+            ],
+            "bank": [
+              "-3",
+              "3",
+              "-\\dfrac{1}{3}",
+              "\\dfrac{1}{3}"
+            ]
+          },
+          "coef": {
+            "accepted": [
+              "-\\dfrac{1}{2}"
+            ],
+            "bank": [
+              "-\\dfrac{1}{2}",
+              "\\dfrac{1}{2}",
+              "-\\dfrac{3}{2}",
+              "\\dfrac{3}{2}"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Nhớ $\\dfrac{1}{2} = 2^{-1}$ nên $\\log_{1/2}(x^3) = -3\\log_2 x$.",
+      "Nhớ $4 = 2^2$ nên $\\log_4 x = \\dfrac{1}{2}\\log_2 x$.",
+      "Tính $2 - 3 + \\dfrac{1}{2} = -\\dfrac{1}{2}$."
+    ],
+    "solution": {
+      "text": "$P = \\left(2 - 3 + \\dfrac{1}{2}\\right)\\sqrt{2} = -\\dfrac{\\sqrt{2}}{2}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác tuyệt đối!",
+      "diagnostic_explanation": "Cẩn thận dấu âm của cơ số $\\dfrac{1}{2}$."
+    }
+  },
+  {
+    "id": "v2_g11_b19_s4_5",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b19",
+    "stage": 4,
+    "metadata": {
+      "id6": "1D6V2-1",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "van_dung_cao",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 30,
+      "source": "SGK KNTT 2026 - Bài 19 (mở rộng tham số m)",
+      "error_tags": [
+        "quen_dkxd",
+        "sai_chieu_bpt"
+      ]
+    },
+    "prompt": {
+      "text": "Tìm **giá trị nguyên $m$ nhỏ nhất** để biểu thức $\\log_{m-2} 5$ xác định **và mang giá trị dương**.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Điều kiện xác định của cơ số: $m - 2 > 0$ và $m - 2 \\ne 1$, tức là $m > 2$ và $m \\ne \\placeholder[ex]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Vì $5 > 1$, để $\\log_{m-2} 5 > 0$ thì cơ số phải thỏa $m - 2 \\placeholder[cmp]{} 1 \\iff m > 3$."
+          },
+          {
+            "kind": "math",
+            "text": "Vậy giá trị nguyên $m$ nhỏ nhất là $m = \\placeholder[ans]{}$."
+          }
+        ],
+        "slots": {
+          "ex": {
+            "accepted": [
+              "3"
+            ],
+            "bank": [
+              "3",
+              "2",
+              "1",
+              "5"
+            ]
+          },
+          "cmp": {
+            "accepted": [
+              ">"
+            ],
+            "bank": [
+              ">",
+              "<",
+              "=",
+              "\\ge"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "4"
+            ],
+            "bank": [
+              "4",
+              "3",
+              "5",
+              "2"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Kiểm tra xem $5$ lớn hơn hay nhỏ hơn $1$.",
+      "Với $b = 5 > 1$: $\\log_a 5 > 0 \\iff a > 1$.",
+      "Giải $m - 2 > 1 \\iff m > 3$, chọn số nguyên nhỏ nhất là $4$."
+    ],
+    "solution": {
+      "text": "Cần $m - 2 > 1 \\iff m > 3$ nên $m_{\\min} = 4$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! Rất vững cả ĐKXĐ lẫn dấu lôgarit.",
+      "diagnostic_explanation": "Nếu $m = 3$ thì cơ số là $1$ (không xác định!)."
+    }
+  },
+  {
+    "id": "v2_g11_b19_s4_6",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b19",
+    "stage": 4,
+    "metadata": {
+      "id6": "1D6C2-2",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "van_dung_cao",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 30,
+      "source": "Exambank 1D6C2-2",
+      "error_tags": [
+        "nham_cong_thuc"
+      ]
+    },
+    "prompt": {
+      "text": "Cho hai số thực dương $a, b > 1$ với $a \\ne b$ thỏa mãn $\\log_a b + 2\\log_b a = 3$. Tính giá trị của $\\log_a b$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Đặt $t = \\log_a b$. Vì $a, b > 1$ và $a \\ne b$ nên $t > 0$ và $t \\ne \\placeholder[ex]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Vì $\\log_b a = \\dfrac{1}{t}$, ta có $t + \\dfrac{2}{t} = 3 \\iff t^2 - 3t + \\placeholder[c]{} = 0$."
+          },
+          {
+            "kind": "math",
+            "text": "Giải ra $t = 1$ (loại) hoặc $t = \\placeholder[ans]{}$."
+          }
+        ],
+        "slots": {
+          "ex": {
+            "accepted": [
+              "1"
+            ],
+            "bank": [
+              "1",
+              "0",
+              "2",
+              "-1"
+            ]
+          },
+          "c": {
+            "accepted": [
+              "2"
+            ],
+            "bank": [
+              "2",
+              "-2",
+              "3",
+              "1"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "2"
+            ],
+            "bank": [
+              "2",
+              "1",
+              "3",
+              "-2"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Dùng nghịch đảo $\\log_b a = \\dfrac{1}{\\log_a b}$.",
+      "Quy đồng được phương trình bậc hai $t^2 - 3t + 2 = 0$.",
+      "Vì $a \\ne b$ nên $\\log_a b \\ne 1$, loại $t = 1$, nhận $t = 2$."
+    ],
+    "solution": {
+      "text": "$t = 2$ (tức $b = a^2$).",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Rất sắc bén! Biết loại nghiệm $t = 1$ do $a \\ne b$.",
+      "diagnostic_explanation": "Đừng quên kiểm tra giả thiết $a \\ne b$ khi chọn nghiệm."
+    }
+  },
+  {
+    "id": "v2_g11_b19_s4_7",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b19",
+    "stage": 4,
+    "metadata": {
+      "id6": "1D6V2-2",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "van_dung_cao",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 30,
+      "source": "Exambank 1D6V2-2",
+      "error_tags": [
+        "nham_cong_thuc",
+        "loi_tinh_toan"
+      ]
+    },
+    "prompt": {
+      "text": "Cho hàm số $f(x) = \\log_2\\left(\\dfrac{x+1}{x}\\right)$. Tính tổng $S = f(1) + f(2) + f(3) + \\cdots + f(15)$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Gộp tổng các lôgarit thành lôgarit của tích: $S = \\log_2\\left(\\dfrac{2}{1} \\cdot \\dfrac{3}{2} \\cdot \\dfrac{4}{3} \\cdots \\dfrac{16}{15}\\right)$."
+          },
+          {
+            "kind": "math",
+            "text": "Giản ước chéo dây chuyền còn lại $S = \\log_2(\\placeholder[n]{}) = \\placeholder[ans]{}$."
+          }
+        ],
+        "slots": {
+          "n": {
+            "accepted": [
+              "16"
+            ],
+            "bank": [
+              "16",
+              "15",
+              "17",
+              "8"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "4"
+            ],
+            "bank": [
+              "4",
+              "16",
+              "3",
+              "5"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Dùng $\\log_2 u_1 + \\log_2 u_2 + \\cdots = \\log_2(u_1 u_2 \\cdots)$.",
+      "Tử số trước triệt tiêu mẫu số ngay sau: $2/2, 3/3, \\ldots, 15/15$.",
+      "Còn lại $\\dfrac{16}{1} = 16$, và $\\log_2 16 = 4$."
+    ],
+    "solution": {
+      "text": "$S = \\log_2 16 = 4$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chúc mừng Về đích Bài 19! Tổng lồng lôgarit gọn trong 2 dòng.",
+      "diagnostic_explanation": "Cẩn thận đừng dừng lại ở $\\log_2 15$ (số hạng cuối là $f(15) = \\log_2(16/15)$!)."
+    }
+  }
+]

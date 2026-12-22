@@ -95,7 +95,22 @@ export default defineConfig({
       workbox: {
         maximumFileSizeToCacheInBytes: 8000000,
         globPatterns: ['**/*.{js,css,html,ico,png,svg,woff,woff2,ttf}'],
+        globIgnores: ['arena_bank/**'],
         runtimeCaching: [
+          {
+            urlPattern: /\/arena_bank\/v2\//i,
+            handler: 'StaleWhileRevalidate',
+            options: {
+              cacheName: 'arena-bank-v2-cache',
+              expiration: {
+                maxEntries: 600,
+                maxAgeSeconds: 60 * 60 * 24 * 30
+              },
+              cacheableResponse: {
+                statuses: [0, 200]
+              }
+            }
+          },
           {
             urlPattern: /^https:\/\/fonts\.googleapis\.com\/.*/i,
             handler: 'CacheFirst',

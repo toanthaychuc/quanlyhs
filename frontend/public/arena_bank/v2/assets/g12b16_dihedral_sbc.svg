@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 220" width="420" height="220">
+<defs><marker id="aD1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#9d5c63" /></marker><marker id="aD2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#0f766e" /></marker></defs>
+<rect width="420" height="220" rx="8" fill="#ffffff" />
+<text x="210" y="20" text-anchor="middle" font-size="12.5" font-weight="600" fill="#475569" font-family="system-ui, -apple-system, 'Be Vietnam Pro', sans-serif">Góc nhị diện [S, BD, C]</text>
+<polygon points="122,168 292,168 352,130 182,130" fill="rgba(15, 118, 110, 0.15)" stroke="#0f766e" stroke-width="1.8" />
+<polygon points="122,168 292,168 212,56 106,82" fill="rgba(157, 92, 99, 0.16)" stroke="#9d5c63" stroke-width="1.8" />
+<line x1="122" y1="168" x2="292" y2="168" stroke="#1e293b" stroke-width="2.6" />
+<circle cx="122" cy="168" r="4" fill="#1e293b" />
+<circle cx="292" cy="168" r="4" fill="#1e293b" />
+<circle cx="212" cy="56" r="4" fill="#9d5c63" />
+<circle cx="352" cy="130" r="4" fill="#0f766e" />
+<text x="112" y="186" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a" font-family="Georgia, 'Times New Roman', serif" font-style="italic">B</text>
+<text x="302" y="186" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a" font-family="Georgia, 'Times New Roman', serif" font-style="italic">D</text>
+<text x="220" y="54" font-size="12.5" font-weight="700" fill="#9d5c63" font-family="Georgia, 'Times New Roman', serif" font-style="italic">S</text>
+<text x="364" y="134" font-size="12.5" font-weight="700" fill="#0f766e" font-family="Georgia, 'Times New Roman', serif" font-style="italic">C</text>
+<line x1="196" y1="138" x2="148" y2="96" stroke="#9d5c63" stroke-width="2" marker-end="url(#aD1)" />
+<text x="118" y="102" font-size="10.5" font-weight="700" fill="#9d5c63" font-family="system-ui, -apple-system, 'Be Vietnam Pro', sans-serif">[BD, BS]</text>
+<line x1="258" y1="146" x2="258" y2="92" stroke="#0f766e" stroke-width="2" marker-end="url(#aD2)" />
+<text x="266" y="100" font-size="10.5" font-weight="700" fill="#0f766e" font-family="system-ui, -apple-system, 'Be Vietnam Pro', sans-serif">[BD, BC]</text>
+</svg>

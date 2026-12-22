@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 270" width="360" height="270">
+  <rect width="360" height="270" rx="12" fill="#ffffff" stroke="#e5d5d7" stroke-width="1.5"/>
+  <!-- Pyramid S.ABCD with SA perpendicular to base (ABCD) -->
+  <!-- Coordinates:
+       S = (110, 38)
+       A = (110, 178) [hidden corner]
+       B = (62,  226)
+       C = (232, 226)
+       D = (284, 178)
+  -->
+  <!-- Right angle mark at A for SA perp AB and SA perp AD -->
+  <g stroke="#0f766e" stroke-width="1.3" fill="none">
+    <polyline points="110,164 124,164 124,178"/>
+    <polyline points="110,166 100,176 100,188"/>
+  </g>
+  <!-- Hidden edges -->
+  <g stroke="#7a6c6d" stroke-width="1.6" stroke-dasharray="5 4">
+    <line x1="110" y1="38" x2="110" y2="178"/>   <!-- SA -->
+    <line x1="110" y1="178" x2="62" y2="226"/>   <!-- AB -->
+    <line x1="110" y1="178" x2="284" y2="178"/>  <!-- AD -->
+  </g>
+  <!-- Visible edges -->
+  <g stroke="#4b3f40" stroke-width="2" stroke-linejoin="round" fill="none">
+    <line x1="62" y1="226" x2="232" y2="226"/>   <!-- BC -->
+    <line x1="232" y1="226" x2="284" y2="178"/>  <!-- CD -->
+    <line x1="110" y1="38" x2="62" y2="226"/>    <!-- SB -->
+    <line x1="110" y1="38" x2="232" y2="226"/>   <!-- SC -->
+    <line x1="110" y1="38" x2="284" y2="178"/>   <!-- SD -->
+  </g>
+  <!-- Vertices -->
+  <g fill="#4b3f40">
+    <circle cx="110" cy="38" r="3.2" fill="#9d5c63"/>
+    <circle cx="110" cy="178" r="3"/>
+    <circle cx="62" cy="226" r="3"/>
+    <circle cx="232" cy="226" r="3"/>
+    <circle cx="284" cy="178" r="3"/>
+  </g>
+  <!-- Labels -->
+  <g font-family="serif" font-style="italic" font-size="14.5" font-weight="700" fill="#4b3f40">
+    <text x="106" y="28" fill="#9d5c63">S</text>
+    <text x="95" y="172">A</text>
+    <text x="45" y="236">B</text>
+    <text x="233" y="243">C</text>
+    <text x="292" y="182">D</text>
+  </g>
+</svg>

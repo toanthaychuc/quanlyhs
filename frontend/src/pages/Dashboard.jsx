@@ -23,7 +23,8 @@ import {
   X,
   Medal,
   Users,
-  SlidersHorizontal
+  SlidersHorizontal,
+  Swords
 } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { 
@@ -305,15 +306,39 @@ const Dashboard = () => {
           if (!active) return;
 
           setCompletedExamsMap(history || {});
-          const completedIds = Object.keys(history || {});
-          const analyticsExams = completedIds.length > 0
-            ? await getExamsByIds(completedIds)
-            : [];
-          if (!active) return;
+          const completedIds = Object.keys(history || {}).sort();
+          const metaById = new Map((examsMeta || []).map((e) => [String(e.id), e.updatedAt || '']));
+          const sig = completedIds
+            .map((id) => `${id}:${(history[id] || []).length}:${metaById.get(String(id)) || ''}`)
+            .join('|');
+          const cacheKey = `edumanager_dashboard_analytics_v1_${currentStudentId}`;
 
-          const stats = computeStudentAnalytics(history || {}, analyticsExams);
-          setAnalyticsStats(stats);
-          setWeakTopics(getWeakTopics(stats, 3));
+          let cachedHit = null;
+          try {
+            const raw = localStorage.getItem(cacheKey);
+            const parsed = raw ? JSON.parse(raw) : null;
+            if (parsed && parsed.sig === sig && parsed.stats) {
+              cachedHit = parsed;
+            }
+          } catch {}
+
+          if (cachedHit) {
+            setAnalyticsStats(cachedHit.stats);
+            setWeakTopics(cachedHit.weakTopics || []);
+          } else {
+            const analyticsExams = completedIds.length > 0
+              ? await getExamsByIds(completedIds)
+              : [];
+            if (!active) return;
+
+            const stats = computeStudentAnalytics(history || {}, analyticsExams);
+            const weak = getWeakTopics(stats, 3);
+            setAnalyticsStats(stats);
+            setWeakTopics(weak);
+            try {
+              localStorage.setItem(cacheKey, JSON.stringify({ sig, stats, weakTopics: weak }));
+            } catch {}
+          }
           setGamificationData(myGami);
         }
       } catch (err) {
@@ -1025,6 +1050,55 @@ const Dashboard = () => {
       {/* Row 1: Tổng quan tiến độ, Mục tiêu cá nhân & Bảng tin thông báo */}
       {!isTeacher && (
         <>
+          <div
+            className="card"
+            style={{
+              marginBottom: '1rem',
+              padding: '14px 18px',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              gap: '12px',
+              flexWrap: 'wrap',
+              borderColor: 'var(--border-strong)',
+            }}
+          >
+            <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+              <div
+                style={{
+                  width: 38,
+                  height: 38,
+                  borderRadius: 10,
+                  backgroundColor: 'var(--sub-heading-bg)',
+                  color: 'var(--primary-color)',
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  flexShrink: 0,
+                }}
+              >
+                <Swords size={19} strokeWidth={1.7} />
+              </div>
+              <div>
+                <div style={{ fontWeight: 600, fontSize: '15px', color: 'var(--text-primary)' }}>
+                  Math Arena · Luyện phản xạ nhanh 3 phút
+                </div>
+                <div style={{ fontSize: '13px', color: 'var(--text-secondary)' }}>
+                  Điền khuyết công thức, quẹt Đúng/Sai & săn lỗi sai tích XP thẳng vào Rank Cú.
+                </div>
+              </div>
+            </div>
+            <button
+              type="button"
+              className="btn btn-primary"
+              onClick={() => navigate(`/arena?grade=${encodeURIComponent(studentInfo.grade || '12')}`)}
+              style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}
+            >
+              <Play size={15} />
+              <span>Vào đấu trường</span>
+            </button>
+          </div>
+
           <DailyReview studentId={currentStudentId} studentGrade={studentInfo.grade} />
           
           <div className="dashboard-grid">

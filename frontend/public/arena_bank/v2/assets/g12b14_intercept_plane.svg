@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 245" width="420" height="245">
+<defs><marker id="aAx" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#1e293b" /></marker></defs>
+<rect width="420" height="245" rx="8" fill="#ffffff" />
+<text x="210" y="20" text-anchor="middle" font-size="12.5" font-weight="600" fill="#475569" font-family="system-ui, -apple-system, 'Be Vietnam Pro', sans-serif">Mặt phẳng đoạn chắn qua A(a;0;0), B(0;b;0), C(0;0;c)</text>
+<polygon points="108,205 335,168 195,62" fill="rgba(15, 118, 110, 0.14)" stroke="#0f766e" stroke-width="2.2" />
+<line x1="195" y1="168" x2="195" y2="34" stroke="#1e293b" stroke-width="1.7" marker-end="url(#aAx)" />
+<line x1="195" y1="168" x2="380" y2="168" stroke="#1e293b" stroke-width="1.7" marker-end="url(#aAx)" />
+<line x1="195" y1="168" x2="72" y2="221" stroke="#1e293b" stroke-width="1.7" marker-end="url(#aAx)" />
+<text x="204" y="42" font-size="13.5" fill="#1e293b" font-family="Georgia, 'Times New Roman', serif" font-style="italic">z</text>
+<text x="386" y="172" font-size="13.5" fill="#1e293b" font-family="Georgia, 'Times New Roman', serif" font-style="italic">y</text>
+<text x="58" y="226" font-size="13.5" fill="#1e293b" font-family="Georgia, 'Times New Roman', serif" font-style="italic">x</text>
+<text x="180" y="162" font-size="12" fill="#475569" font-family="Georgia, 'Times New Roman', serif" font-style="italic">O</text>
+<circle cx="108" cy="205" r="4.5" fill="#9d5c63" stroke="#fff" stroke-width="1.4" />
+<circle cx="335" cy="168" r="4.5" fill="#9d5c63" stroke="#fff" stroke-width="1.4" />
+<circle cx="195" cy="62" r="4.5" fill="#9d5c63" stroke="#fff" stroke-width="1.4" />
+<text x="108" y="225" text-anchor="middle" font-size="11.5" font-weight="700" fill="#9d5c63" font-family="system-ui, -apple-system, 'Be Vietnam Pro', sans-serif">A(a; 0; 0)</text>
+<text x="335" y="190" text-anchor="middle" font-size="11.5" font-weight="700" fill="#9d5c63" font-family="system-ui, -apple-system, 'Be Vietnam Pro', sans-serif">B(0; b; 0)</text>
+<text x="206" y="64" font-size="11.5" font-weight="700" fill="#9d5c63" font-family="system-ui, -apple-system, 'Be Vietnam Pro', sans-serif">C(0; 0; c)</text>
+</svg>

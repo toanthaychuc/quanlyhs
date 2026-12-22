@@ -393,7 +393,7 @@ const NotificationBell = () => {
       if (isStudent && currentStudentId) {
         const [exams, assignments, documents, activeRooms, submittedExamIdList, customDocCats] = await Promise.all([
           getExamsMetadata().then((d) => d || []),
-          getAssignments(true).then((d) => d || []),
+          getAssignments(false).then((d) => d || []),
           getDocumentsMetadata().then((d) => d || []),
           getActiveExamRooms().catch(() => []),
           getStudentSubmittedExamIds(currentStudentId).then((d) => d || []),

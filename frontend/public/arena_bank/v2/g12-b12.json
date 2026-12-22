@@ -1,0 +1,5760 @@
+[
+  {
+    "id": "v2_g12_b12_s1_1",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b12",
+    "stage": 1,
+    "metadata": {
+      "id6": "2D4N2-1",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Định nghĩa Newton–Leibniz",
+      "error_tags": [
+        "sai_can_tich_phan"
+      ]
+    },
+    "prompt": {
+      "text": "Chạm chọn thẻ thích hợp để hoàn thiện công thức định nghĩa **tích phân** (Newton–Leibniz).",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "\\text{Nếu } F(x) \\text{ là một nguyên hàm của } f(x) \\text{ thì } \\int_a^b f(x)\\,\\mathrm{d}x = \\;\\placeholder[s1]{}\\; \\text{; và } \\int_a^a f(x)\\,\\mathrm{d}x = \\;\\placeholder[s2]{}",
+      "word_bank": [
+        "F(b) - F(a)",
+        "F(a) - F(b)",
+        "0",
+        "1"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "F(b) - F(a)"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s2",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "0"
+          ],
+          "tolerance": 0
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Luôn thay **cận trên $b$ trước**, rồi **trừ cận dưới $a$ sau**.",
+      "Nếu hai cận trùng nhau ($b = a$) thì $F(a) - F(a) = 0$.",
+      "Ô 1: \"$F(b) - F(a)$\", ô 2: \"$0$\"."
+    ],
+    "solution": {
+      "text": "Công thức Newton–Leibniz: $\\int_a^b f(x)\\,\\mathrm{d}x = F(b) - F(a)$. Khi $a = b$ thì $\\int_a^a f(x)\\,\\mathrm{d}x = F(a) - F(a) = 0$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! Đã nắm chắc chìa khóa vàng của toàn chương Tích phân.",
+      "diagnostic_explanation": "Thứ tự bất di bất dịch: **cận trên trừ cận dưới** ($F(b) - F(a)$)."
+    }
+  },
+  {
+    "id": "v2_g12_b12_s1_2",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b12",
+    "stage": 1,
+    "metadata": {
+      "id6": "2D4N2-1",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Ý nghĩa hình học",
+      "error_tags": [
+        "nham_cong_thuc"
+      ]
+    },
+    "prompt": {
+      "text": "Quan sát hình thang cong giới hạn bởi $y = x^2$, trục $Ox$ và $x = 0,\\; x = 2$. Hoàn thiện chuỗi tính diện tích $S$.",
+      "assets": [
+        "/arena_bank/v2/assets/g12b12_area_trap.svg"
+      ]
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "S = \\int_0^2 x^2\\,\\mathrm{d}x = \\Big[\\placeholder[s1]{}\\Big]\\Big|_0^2 = \\placeholder[s2]{} - 0 = \\placeholder[s3]{}",
+      "word_bank": [
+        "\\dfrac{4}{3}",
+        "x^3",
+        "\\dfrac{x^3}{3}",
+        "\\dfrac{8}{3}",
+        "8"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "\\dfrac{x^3}{3}"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s2",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "\\dfrac{8}{3}"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s3",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "\\dfrac{8}{3}"
+          ],
+          "tolerance": 0
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Một nguyên hàm của $x^2$ là $F(x) = \\dfrac{x^3}{3}$.",
+      "Thay cận trên $x = 2$ rồi trừ cận dưới $x = 0$.",
+      "$F(2) - F(0) = \\dfrac{2^3}{3} - 0 = \\dfrac{8}{3}$."
+    ],
+    "solution": {
+      "text": "$S = \\int_0^2 x^2\\,\\mathrm{d}x = \\left.\\dfrac{x^3}{3}\\right|_0^2 = \\dfrac{8}{3} - 0 = \\dfrac{8}{3}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác! Tích phân chính là diện tích hình thang cong phía trên $Ox$.",
+      "diagnostic_explanation": "Đừng quên chia cho $3$ trong nguyên hàm $\\dfrac{x^3}{3}$!"
+    }
+  },
+  {
+    "id": "v2_g12_b12_s1_3",
+    "type": "speed_match",
+    "status": "published",
+    "topic_id": "g12-b12",
+    "stage": 1,
+    "metadata": {
+      "id6": "2D4N2-1",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Tính chất tích phân",
+      "error_tags": [
+        "sai_can_tich_phan"
+      ]
+    },
+    "prompt": {
+      "text": "Ghép nhanh 4 **tính chất cơ bản** của tích phân với vế phải tương ứng.",
+      "assets": []
+    },
+    "interaction_data": {
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "$\\int_b^a f(x)\\,\\mathrm{d}x$",
+          "right": "$-\\int_a^b f(x)\\,\\mathrm{d}x$"
+        },
+        {
+          "id": "p2",
+          "left": "$\\int_a^c f + \\int_c^b f$",
+          "right": "$\\int_a^b f(x)\\,\\mathrm{d}x$"
+        },
+        {
+          "id": "p3",
+          "left": "$\\int_a^b f(t)\\,\\mathrm{d}t$",
+          "right": "$\\int_a^b f(x)\\,\\mathrm{d}x$"
+        },
+        {
+          "id": "p4",
+          "left": "$\\int_a^a f(x)\\,\\mathrm{d}x$",
+          "right": "$0$"
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Đảo vị trí hai cận sẽ làm đổi dấu tích phân.",
+      "Tên biến ($x$ hay $t$) **không** làm thay đổi giá trị tích phân.",
+      "Quy tắc chèn cận: đuôi của tích phân đầu khớp đầu của tích phân sau."
+    ],
+    "solution": {
+      "text": "4 tính chất vàng: đảo cận đổi dấu; chèn cận nối tiếp; không phụ thuộc biến số; hai cận bằng nhau thì bằng $0$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Thuộc làu cả 4 tính chất gốc của tích phân!",
+      "diagnostic_explanation": "Tích phân là một **con số**, không phụ thuộc tên biến $x, t$ hay $u$."
+    }
+  },
+  {
+    "id": "v2_g12_b12_s1_4",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b12",
+    "stage": 1,
+    "metadata": {
+      "id6": "2D4N2-1",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "Exambank 2D4N2-1",
+      "error_tags": [
+        "sai_can_tich_phan"
+      ]
+    },
+    "prompt": {
+      "text": "Biết $\\int_1^3 f(x)\\,\\mathrm{d}x = 5$. Hoàn thiện chuỗi tính $\\int_3^1 2f(x)\\,\\mathrm{d}x$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "\\int_3^1 2f(x)\\,\\mathrm{d}x = \\placeholder[s1]{} \\int_1^3 f(x)\\,\\mathrm{d}x = (-2) \\cdot \\placeholder[s2]{} = \\placeholder[s3]{}",
+      "word_bank": [
+        "-10",
+        "2",
+        "10",
+        "5",
+        "-2",
+        "-5"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "-2"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s2",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "5"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s3",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "-10"
+          ],
+          "tolerance": 0
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Đưa hằng số $2$ ra ngoài dấu tích phân.",
+      "Chú ý hai cận đã **bị đảo** từ $[1; 3]$ thành $[3; 1]$!",
+      "Tính $-2 \\cdot 5$."
+    ],
+    "solution": {
+      "text": "$\\int_3^1 2f(x)\\,\\mathrm{d}x = -2\\int_1^3 f(x)\\,\\mathrm{d}x = -2 \\cdot 5 = -10$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Quá tinh ý! Thấy ngay hai cận bị đảo $3 \\to 1$.",
+      "diagnostic_explanation": "Luôn soi thứ tự cận dưới/trên trước khi thay số."
+    }
+  },
+  {
+    "id": "v2_g12_b12_s1_5",
+    "type": "bucket_sorting",
+    "status": "published",
+    "topic_id": "g12-b12",
+    "stage": 1,
+    "metadata": {
+      "id6": "2D4N2-1",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Tính chất đúng/sai",
+      "error_tags": [
+        "bay_ly_thuyet"
+      ]
+    },
+    "prompt": {
+      "text": "Phân loại 4 đẳng thức tích phân vào đúng giỏ **Luôn đúng** hoặc **Sai lầm**.",
+      "assets": []
+    },
+    "interaction_data": {
+      "buckets": [
+        {
+          "id": "ok",
+          "label": "Luôn đúng"
+        },
+        {
+          "id": "bad",
+          "label": "Sai lầm"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "content": "$\\int_a^b (f - g) = \\int_a^b f - \\int_a^b g$",
+          "correct_bucket_id": "ok"
+        },
+        {
+          "id": "i2",
+          "content": "$\\int_a^b k\\cdot f = k\\int_a^b f$",
+          "correct_bucket_id": "ok"
+        },
+        {
+          "id": "i3",
+          "content": "$\\int_a^b (f\\cdot g) = \\int_a^b f \\cdot \\int_a^b g$",
+          "correct_bucket_id": "bad"
+        },
+        {
+          "id": "i4",
+          "content": "$\\int_a^b \\dfrac{f}{g} = \\dfrac{\\int_a^b f}{\\int_a^b g}$",
+          "correct_bucket_id": "bad"
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Cũng giống nguyên hàm, tích phân chỉ có tính **tuyến tính**.",
+      "Không bao giờ được tách tích phân của một tích hay một thương!",
+      "Hai biểu thức có phép nhân và chia hai hàm $f, g$ nằm ở giỏ **Sai lầm**."
+    ],
+    "solution": {
+      "text": "Tích phân tách được tổng, hiệu và hằng số $k$, nhưng **không** tách được tích hay thương.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn không cần chỉnh! Tránh xa 2 bẫy kinh điển.",
+      "diagnostic_explanation": "Khi gặp tích hoặc thương bên trong tích phân, phải biến đổi thành tổng/hiệu trước."
+    }
+  },
+  {
+    "id": "v2_g12_b12_s1_6",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b12",
+    "stage": 1,
+    "metadata": {
+      "id6": "2D4N2-1",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "Exambank 2D4N2-1",
+      "error_tags": [
+        "sai_can_tich_phan"
+      ]
+    },
+    "prompt": {
+      "text": "Cho $\\int_0^2 f(x)\\,\\mathrm{d}x = 3$ và $\\int_2^5 f(x)\\,\\mathrm{d}x = -1$. Hoàn thiện chuỗi tính $\\int_0^5 f(x)\\,\\mathrm{d}x$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "\\int_0^5 f(x)\\,\\mathrm{d}x = \\int_0^2 f(x)\\,\\mathrm{d}x + \\placeholder[s1]{} = 3 + (\\placeholder[s2]{}) = \\placeholder[s3]{}",
+      "word_bank": [
+        "\\int_5^2 f(x)\\,\\mathrm{d}x",
+        "-1",
+        "2",
+        "\\int_2^5 f(x)\\,\\mathrm{d}x",
+        "4",
+        "1"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "\\int_2^5 f(x)\\,\\mathrm{d}x"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s2",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "-1"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s3",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "2"
+          ],
+          "tolerance": 0
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Áp dụng quy tắc chèn cận: $\\int_0^5 f = \\int_0^2 f + \\int_2^5 f$.",
+      "Cộng đúng dấu: $3 + (-1)$.",
+      "Kết quả là $2$."
+    ],
+    "solution": {
+      "text": "$\\int_0^5 f(x)\\,\\mathrm{d}x = \\int_0^2 f(x)\\,\\mathrm{d}x + \\int_2^5 f(x)\\,\\mathrm{d}x = 3 + (-1) = 2$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! Tích phân hoàn toàn có thể nhận giá trị âm.",
+      "diagnostic_explanation": "Cộng đại số giữ nguyên dấu âm: $3 + (-1) = 2$."
+    }
+  },
+  {
+    "id": "v2_g12_b12_s1_7",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b12",
+    "stage": 1,
+    "metadata": {
+      "id6": "2D4N2-1",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "nhan_biet",
+      "content_focus": "van_dung_nhanh",
+      "xp_reward": 10,
+      "source": "Exambank 2D4N2-1",
+      "error_tags": [
+        "loi_tinh_toan"
+      ]
+    },
+    "prompt": {
+      "text": "Cho $F(x)$ là một nguyên hàm của $f(x)$ trên $[1; 4]$, biết $F(1) = 2$ và $F(4) = 9$. Hoàn thiện chuỗi tính $\\int_1^4 f(x)\\,\\mathrm{d}x$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "\\int_1^4 f(x)\\,\\mathrm{d}x = F(\\placeholder[s1]{}) - F(1) = \\placeholder[s2]{} - 2 = \\placeholder[s3]{}",
+      "word_bank": [
+        "4",
+        "7",
+        "2",
+        "11",
+        "1",
+        "9"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "4"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s2",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "9"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s3",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "7"
+          ],
+          "tolerance": 0
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Áp dụng thẳng định nghĩa: $\\int_1^4 f(x)\\,\\mathrm{d}x = F(4) - F(1)$.",
+      "Cẩn thận thứ tự: cận trên $4$ trước, cận dưới $1$ sau.",
+      "Thay số: $9 - 2 = 7$."
+    ],
+    "solution": {
+      "text": "$\\int_1^4 f(x)\\,\\mathrm{d}x = F(4) - F(1) = 9 - 2 = 7$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Gọn gàng! $F(4) - F(1) = 7$.",
+      "diagnostic_explanation": "Đừng nhầm lấy cận dưới trừ cận trên ($2 - 9 = -7$)."
+    }
+  },
+  {
+    "id": "v2_g12_b12_drill_1",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b12",
+    "stage": 1,
+    "metadata": {
+      "id6": "2D4N2-1",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "nhan_biet",
+      "content_focus": "van_dung_nhanh",
+      "xp_reward": 10,
+      "source": "Exambank 2D4N2-1",
+      "error_tags": [
+        "loi_tinh_toan"
+      ],
+      "node_role": "drill"
+    },
+    "prompt": {
+      "text": "Hoàn thiện chuỗi biến đổi tính nhanh $I = \\int_2^7 3\\,\\mathrm{d}x$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "I = \\Big[\\placeholder[s1]{}\\Big]\\Big|_2^7 = 3 \\cdot 7 - 3 \\cdot (\\placeholder[s2]{}) = \\placeholder[s3]{}",
+      "word_bank": [
+        "3x",
+        "\\dfrac{x^3}{3}",
+        "21",
+        "7",
+        "2",
+        "15"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "3x"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s2",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "2"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s3",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "15"
+          ],
+          "tolerance": 0
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Dùng mẹo nhanh: $\\int_a^b c\\,\\mathrm{d}x = c \\cdot (b - a)$.",
+      "Ở đây $c = 3$, $b - a = 7 - 2 = 5$.",
+      "Tính $3 \\cdot 5$."
+    ],
+    "solution": {
+      "text": "$I = \\left. 3x \\right|_2^7 = 3(7 - 2) = 3 \\cdot 5 = 15$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Nhanh như gió! Hình chữ nhật cao $3$, rộng $5$ có diện tích $15$.",
+      "diagnostic_explanation": "Ghi nhớ: $\\int_a^b c\\,\\mathrm{d}x = c(b - a)$."
+    }
+  },
+  {
+    "id": "v2_g12_b12_drill_2",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b12",
+    "stage": 1,
+    "metadata": {
+      "id6": "2D4N2-1",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "nhan_biet",
+      "content_focus": "van_dung_nhanh",
+      "xp_reward": 10,
+      "source": "Exambank 2D4N2-1",
+      "error_tags": [
+        "loi_tinh_toan"
+      ],
+      "node_role": "drill"
+    },
+    "prompt": {
+      "text": "Cho $\\int_0^3 f(x)\\,\\mathrm{d}x = 4$ và $\\int_0^3 g(x)\\,\\mathrm{d}x = -2$. Hoàn thiện chuỗi tính $\\int_0^3 [2f(x) - 3g(x)]\\,\\mathrm{d}x$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "I = 2\\,\\placeholder[s1]{} - 3\\,\\placeholder[s2]{} = 2 \\cdot 4 - 3 \\cdot (\\placeholder[s3]{}) = 14",
+      "word_bank": [
+        "\\int_3^0 f(x)\\,\\mathrm{d}x",
+        "-2",
+        "\\int_0^3 g(x)\\,\\mathrm{d}x",
+        "\\int_0^3 f(x)\\,\\mathrm{d}x",
+        "2",
+        "4"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "\\int_0^3 f(x)\\,\\mathrm{d}x"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s2",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "\\int_0^3 g(x)\\,\\mathrm{d}x"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s3",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "-2"
+          ],
+          "tolerance": 0
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Tách tuyến tính: $2\\int_0^3 f - 3\\int_0^3 g$.",
+      "Thay số: $2 \\cdot 4 - 3 \\cdot (-2)$.",
+      "Cẩn thận dấu: $-3 \\cdot (-2) = +6$."
+    ],
+    "solution": {
+      "text": "$2\\int_0^3 f - 3\\int_0^3 g = 2(4) - 3(-2) = 8 + 6 = 14$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn dấu! $8 + 6 = 14$.",
+      "diagnostic_explanation": "Sai lầm hay gặp là tính $8 - 6 = 2$ do quên dấu trừ của $-2$."
+    }
+  },
+  {
+    "id": "v2_g12_b12_drill_3",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b12",
+    "stage": 1,
+    "metadata": {
+      "id6": "2D4N2-1",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "Exambank 2D4N2-1",
+      "error_tags": [
+        "sai_can_tich_phan"
+      ],
+      "node_role": "drill"
+    },
+    "prompt": {
+      "text": "Cho $\\int_1^5 f(x)\\,\\mathrm{d}x = 10$ và $\\int_1^3 f(x)\\,\\mathrm{d}x = 4$. Hoàn thiện chuỗi tính $\\int_3^5 f(x)\\,\\mathrm{d}x$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "\\int_3^5 f(x)\\,\\mathrm{d}x = \\int_1^5 f(x)\\,\\mathrm{d}x - \\placeholder[s1]{} = 10 - \\placeholder[s2]{} = \\placeholder[s3]{}",
+      "word_bank": [
+        "\\int_3^1 f(x)\\,\\mathrm{d}x",
+        "10",
+        "14",
+        "4",
+        "\\int_1^3 f(x)\\,\\mathrm{d}x",
+        "6"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "\\int_1^3 f(x)\\,\\mathrm{d}x"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s2",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "4"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s3",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "6"
+          ],
+          "tolerance": 0
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Viết đẳng thức chèn cận: $\\int_1^5 f = \\int_1^3 f + \\int_3^5 f$.",
+      "Chuyển vế: $\\int_3^5 f = \\int_1^5 f - \\int_1^3 f$.",
+      "Thay số: $10 - 4 = 6$."
+    ],
+    "solution": {
+      "text": "$\\int_3^5 f(x)\\,\\mathrm{d}x = \\int_1^5 f(x)\\,\\mathrm{d}x - \\int_1^3 f(x)\\,\\mathrm{d}x = 10 - 4 = 6$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Rất nhanh! $10 - 4 = 6$.",
+      "diagnostic_explanation": "Hãy vẽ đoạn thẳng $[1; 5]$ chia tại điểm $3$: phần sau = cả đoạn trừ phần đầu."
+    }
+  },
+  {
+    "id": "v2_g12_b12_drill_4",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b12",
+    "stage": 1,
+    "metadata": {
+      "id6": "2D4N2-2",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "nhan_biet",
+      "content_focus": "van_dung_nhanh",
+      "xp_reward": 10,
+      "source": "Exambank 2D4N2-2",
+      "error_tags": [
+        "loi_tinh_toan"
+      ],
+      "node_role": "drill"
+    },
+    "prompt": {
+      "text": "Hoàn thiện chuỗi biến đổi tính $I = \\int_0^3 2x\\,\\mathrm{d}x$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "I = \\Big[\\placeholder[s1]{}\\Big]\\Big|_0^3 = \\placeholder[s2]{} - 0^2 = \\placeholder[s3]{}",
+      "word_bank": [
+        "2 \\cdot 3",
+        "x^2",
+        "3^2",
+        "9",
+        "2x^2",
+        "6"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "x^2"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s2",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "3^2"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s3",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "9"
+          ],
+          "tolerance": 0
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Nguyên hàm của $2x$ là $x^2$ (vì $(x^2)' = 2x$).",
+      "Thay cận trên $x = 3$ rồi trừ cận dưới $x = 0$.",
+      "Tính $3^2 - 0^2 = 9$."
+    ],
+    "solution": {
+      "text": "$I = \\left. x^2 \\right|_0^3 = 9 - 0 = 9$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Gọn đẹp! $I = 9$.",
+      "diagnostic_explanation": "Nguyên hàm của $2x$ là $x^2$ (không phải $2x^2$)."
+    }
+  },
+  {
+    "id": "v2_g12_b12_drill_5",
+    "type": "elimination_drill",
+    "status": "published",
+    "topic_id": "g12-b12",
+    "stage": 1,
+    "metadata": {
+      "id6": "2D4N2-1",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "Exambank 2D4N2-1",
+      "error_tags": [
+        "sai_can_tich_phan",
+        "loi_tinh_toan"
+      ],
+      "node_role": "drill"
+    },
+    "prompt": {
+      "text": "Trong 15 giây, gạch bỏ **2 đẳng thức sai** biết $\\int_0^2 f(x)\\,\\mathrm{d}x = 6$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "layout": "text_list",
+      "time_limit_sec": 15,
+      "eliminate_count": 2,
+      "options": [
+        {
+          "id": "A",
+          "text": "$\\int_0^2 [f(x) + 1]\\,\\mathrm{d}x = 8$",
+          "is_obviously_wrong": false,
+          "reason": "Đúng vì $6 + 1\\cdot(2-0) = 8$."
+        },
+        {
+          "id": "B",
+          "text": "$\\int_0^2 [f(x) + 1]\\,\\mathrm{d}x = 7$",
+          "is_obviously_wrong": true,
+          "reason": "Sai vì $\\int_0^2 1\\,\\mathrm{d}x = 2$, không phải $1$!"
+        },
+        {
+          "id": "C",
+          "text": "$\\int_2^0 f(t)\\,\\mathrm{d}t = -6$",
+          "is_obviously_wrong": false,
+          "reason": "Đúng (đổi tên biến và đảo cận)."
+        },
+        {
+          "id": "D",
+          "text": "$\\int_0^2 3f(x)\\,\\mathrm{d}x = 9$",
+          "is_obviously_wrong": true,
+          "reason": "Sai vì $3 \\cdot 6 = 18$, không phải $9$."
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Cẩn thận bẫy kinh điển: $\\int_0^2 1\\,\\mathrm{d}x = 2 - 0 = 2$ (không phải $1$)!",
+      "Kiểm tra phép nhân $3 \\cdot 6 = 18$ (không phải $9$).",
+      "Hai phương án sai cần gạch là **B** và **D**."
+    ],
+    "solution": {
+      "text": "A đúng ($6+2=8$), C đúng (đảo cận). B sai (cộng nhầm $1$ thay vì $2$) và D sai ($3\\cdot 6=18$).",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Né gọn bẫy $\\int_0^2 1\\,\\mathrm{d}x = 2$! Nhiều bạn hay cộng thẳng $6+1=7$.",
+      "diagnostic_explanation": "Hằng số $1$ trong tích phân luôn phải nhân độ dài đoạn cận $(b - a) = 2$."
+    }
+  },
+  {
+    "id": "v2_g12_b12_drill_6",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b12",
+    "stage": 1,
+    "metadata": {
+      "id6": "2D4N2-1",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "Exambank 2D4N2-1",
+      "error_tags": [
+        "sai_can_tich_phan"
+      ],
+      "node_role": "drill"
+    },
+    "prompt": {
+      "text": "Biết $\\int_1^2 f(x)\\,\\mathrm{d}x = 5$. Hoàn thiện chuỗi tính $I = \\int_1^2 [3f(x) - 2]\\,\\mathrm{d}x$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "I = 3\\int_1^2 f(x)\\,\\mathrm{d}x - \\int_1^2 \\placeholder[s1]{}\\,\\mathrm{d}x = 3 \\cdot 5 - \\placeholder[s2]{} = \\placeholder[s3]{}",
+      "word_bank": [
+        "13",
+        "2",
+        "2x",
+        "4",
+        "11"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "2"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s2",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "2"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s3",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "13"
+          ],
+          "tolerance": 0
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Tách thành $3\\int_1^2 f - \\int_1^2 2\\,\\mathrm{d}x$.",
+      "Tính $3 \\cdot 5 = 15$ và $\\int_1^2 2\\,\\mathrm{d}x = 2(2 - 1) = 2$.",
+      "Lấy $15 - 2 = 13$."
+    ],
+    "solution": {
+      "text": "$I = 3\\cdot 5 - 2(2-1) = 15 - 2 = 13$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! $15 - 2 = 13$.",
+      "diagnostic_explanation": "Nhớ $\\int_1^2 2\\,\\mathrm{d}x = 2(2 - 1) = 2$."
+    }
+  },
+  {
+    "id": "v2_g12_b12_drill_7",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b12",
+    "stage": 1,
+    "metadata": {
+      "id6": "2D4N2-4",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "nhan_biet",
+      "content_focus": "van_dung_nhanh",
+      "xp_reward": 10,
+      "source": "Exambank 2D4N2-4",
+      "error_tags": [
+        "loi_tinh_toan"
+      ],
+      "node_role": "drill"
+    },
+    "prompt": {
+      "text": "Hoàn thiện chuỗi biến đổi tính $I = \\int_0^{\\ln 3} e^x\\,\\mathrm{d}x$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "I = \\Big[\\placeholder[s1]{}\\Big]\\Big|_0^{\\ln 3} = e^{\\ln 3} - \\placeholder[s2]{} = \\placeholder[s3]{}",
+      "word_bank": [
+        "3",
+        "e^x",
+        "0",
+        "1",
+        "2",
+        "xe^x"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "e^x"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s2",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "1"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s3",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "2"
+          ],
+          "tolerance": 0
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Nguyên hàm của $e^x$ là chính nó $e^x$.",
+      "Thay cận: $e^{\\ln 3} - e^0$.",
+      "Nhớ $e^{\\ln 3} = 3$ và $e^0 = 1$!"
+    ],
+    "solution": {
+      "text": "$I = \\left. e^x \\right|_0^{\\ln 3} = e^{\\ln 3} - e^0 = 3 - 1 = 2$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Tuyệt vời! Nhớ chuẩn $e^0 = 1$ nên $3 - 1 = 2$.",
+      "diagnostic_explanation": "Lỗi hay gặp: nhầm $e^0 = 0$ rồi ghi đáp số $3$."
+    }
+  },
+  {
+    "id": "v2_g12_b12_p1_1",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b12",
+    "stage": 1,
+    "metadata": {
+      "id6": "2D4N2-2",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "nhan_biet",
+      "content_focus": "van_dung_nhanh",
+      "xp_reward": 10,
+      "source": "Exambank 2D4N2-2",
+      "error_tags": [
+        "loi_tinh_toan"
+      ],
+      "node_role": "practice_1"
+    },
+    "prompt": {
+      "text": "Hoàn thiện chuỗi biến đổi tính $I = \\int_1^2 3x^2\\,\\mathrm{d}x$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "I = \\Big[\\placeholder[s1]{}\\Big]\\Big|_1^2 = 2^3 - \\placeholder[s2]{} = \\placeholder[s3]{}",
+      "word_bank": [
+        "1",
+        "0",
+        "8",
+        "x^3",
+        "7",
+        "3x^3"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "x^3"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s2",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "1"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s3",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "7"
+          ],
+          "tolerance": 0
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Một nguyên hàm của $3x^2$ là $x^3$.",
+      "Thay cận trên $2^3 = 8$ và cận dưới $1^3 = 1$.",
+      "Lấy $8 - 1 = 7$."
+    ],
+    "solution": {
+      "text": "$I = \\left. x^3 \\right|_1^2 = 8 - 1 = 7$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Nhanh gọn! $8 - 1 = 7$.",
+      "diagnostic_explanation": "Đừng quên trừ cận dưới $1^3 = 1$."
+    }
+  },
+  {
+    "id": "v2_g12_b12_p1_2",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b12",
+    "stage": 1,
+    "metadata": {
+      "id6": "2D4N2-2",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "Exambank 2D4N2-2",
+      "error_tags": [
+        "nham_cong_thuc"
+      ],
+      "node_role": "practice_1"
+    },
+    "prompt": {
+      "text": "Hoàn thiện chuỗi biến đổi tính $I = \\int_1^e \\dfrac{1}{x}\\,\\mathrm{d}x$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "I = \\Big[\\placeholder[s1]{}\\Big]\\Big|_1^e = \\ln e - \\placeholder[s2]{} = \\placeholder[s3]{}",
+      "word_bank": [
+        "e",
+        "1",
+        "0",
+        "-\\dfrac{1}{x^2}",
+        "\\ln|x|"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "\\ln|x|"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s2",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "0"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s3",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "1"
+          ],
+          "tolerance": 0
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Trên $[1; e] \\subset (0; +\\infty)$, nguyên hàm của $\\dfrac{1}{x}$ là $\\ln x$.",
+      "Nhớ hai giá trị đặc biệt: $\\ln e = 1$ và $\\ln 1 = 0$.",
+      "Thay cận: $\\ln e - \\ln 1 = 1 - 0 = 1$."
+    ],
+    "solution": {
+      "text": "$I = \\left. \\ln x \\right|_1^e = \\ln e - \\ln 1 = 1 - 0 = 1$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Con số đẹp tuyệt đối! $\\int_1^e \\dfrac{1}{x}\\,\\mathrm{d}x = 1$.",
+      "diagnostic_explanation": "Nhớ 2 mốc vàng: $\\ln e = 1$ và $\\ln 1 = 0$."
+    }
+  },
+  {
+    "id": "v2_g12_b12_p1_3",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b12",
+    "stage": 2,
+    "metadata": {
+      "id6": "2D4H2-2",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "thong_hieu",
+      "content_focus": "van_dung_nhanh",
+      "xp_reward": 15,
+      "source": "Exambank 2D4H2-2",
+      "error_tags": [
+        "loi_tinh_toan"
+      ],
+      "node_role": "practice_1"
+    },
+    "prompt": {
+      "text": "Hoàn thiện chuỗi biến đổi tính $I = \\int_0^4 \\sqrt{x}\\,\\mathrm{d}x$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "I = \\Big[\\placeholder[s1]{}\\,x\\sqrt{x}\\Big]\\Big|_0^4 = \\dfrac{2}{3} \\cdot \\placeholder[s2]{} - 0 = \\placeholder[s3]{}",
+      "word_bank": [
+        "\\dfrac{16}{3}",
+        "4",
+        "\\dfrac{2}{3}",
+        "\\dfrac{8}{3}",
+        "8",
+        "\\dfrac{3}{2}"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "\\dfrac{2}{3}"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s2",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "8"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s3",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "\\dfrac{16}{3}"
+          ],
+          "tolerance": 0
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Nguyên hàm của $\\sqrt{x} = x^{\\tfrac{1}{2}}$ là $\\dfrac{2}{3}x\\sqrt{x}$.",
+      "Thay $x = 4$: $\\dfrac{2}{3} \\cdot 4 \\cdot \\sqrt{4} = \\dfrac{2}{3} \\cdot 8$.",
+      "Cận dưới tại $x = 0$ bằng $0$, nên đáp số là $\\dfrac{16}{3}$."
+    ],
+    "solution": {
+      "text": "$I = \\left.\\dfrac{2}{3}x\\sqrt{x}\\right|_0^4 = \\dfrac{2}{3}\\cdot 4\\cdot 2 - 0 = \\dfrac{16}{3}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác! $I = \\dfrac{16}{3}$.",
+      "diagnostic_explanation": "Nhớ $4\\sqrt{4} = 4 \\cdot 2 = 8$, nhân $\\dfrac{2}{3}$ ra $\\dfrac{16}{3}$."
+    }
+  },
+  {
+    "id": "v2_g12_b12_p1_4",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b12",
+    "stage": 2,
+    "metadata": {
+      "id6": "2D4H2-2",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "thong_hieu",
+      "content_focus": "van_dung_nhanh",
+      "xp_reward": 15,
+      "source": "Exambank 2D4H2-2",
+      "error_tags": [
+        "nham_cong_thuc"
+      ],
+      "node_role": "practice_1"
+    },
+    "prompt": {
+      "text": "Hoàn thiện chuỗi biến đổi tính $I = \\int_1^2 \\dfrac{x^2 + 1}{x^2}\\,\\mathrm{d}x$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "I = \\int_1^2 \\Big(1 + \\placeholder[s1]{}\\Big)\\,\\mathrm{d}x = \\Big[x - \\placeholder[s2]{}\\Big]\\Big|_1^2 = \\placeholder[s3]{}",
+      "word_bank": [
+        "\\dfrac{1}{2}",
+        "\\dfrac{1}{x}",
+        "\\dfrac{3}{2}",
+        "\\dfrac{1}{x^2}",
+        "-\\dfrac{1}{x}"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "\\dfrac{1}{x^2}"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s2",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "\\dfrac{1}{x}"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s3",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "\\dfrac{3}{2}"
+          ],
+          "tolerance": 0
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Chia tách tử: $\\dfrac{x^2+1}{x^2} = 1 + \\dfrac{1}{x^2}$.",
+      "Nguyên hàm là $x - \\dfrac{1}{x}$.",
+      "Thay cận: $\\left(2 - \\dfrac{1}{2}\\right) - \\left(1 - 1\\right) = \\dfrac{3}{2}$."
+    ],
+    "solution": {
+      "text": "$I = \\left.\\left(x - \\dfrac{1}{x}\\right)\\right|_1^2 = \\dfrac{3}{2} - 0 = \\dfrac{3}{2}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Gọn đẹp! Tách thành $1 + \\dfrac{1}{x^2}$ là giải trong 5 giây.",
+      "diagnostic_explanation": "Cẩn thận dấu: $\\int \\dfrac{1}{x^2} = -\\dfrac{1}{x}$, không phải $+\\dfrac{1}{x}$."
+    }
+  },
+  {
+    "id": "v2_g12_b12_p1_5",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b12",
+    "stage": 2,
+    "metadata": {
+      "id6": "2D4H2-2",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "thong_hieu",
+      "content_focus": "van_dung_nhanh",
+      "xp_reward": 15,
+      "source": "Exambank 2D4H2-2",
+      "error_tags": [
+        "loi_tinh_toan",
+        "sai_can_tich_phan"
+      ],
+      "node_role": "practice_1"
+    },
+    "prompt": {
+      "text": "Hoàn thiện chuỗi tính $\\int_1^2 \\dfrac{2x + 1}{x}\\,\\mathrm{d}x = a + \\ln b$ để suy ra $a + b$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "I = \\Big[2x + \\placeholder[s1]{}\\Big]\\Big|_1^2 = \\placeholder[s2]{} + \\ln 2 \\implies a + b = \\placeholder[s3]{}",
+      "word_bank": [
+        "-\\ln|x|",
+        "\\ln|x|",
+        "3",
+        "4",
+        "2"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "\\ln|x|"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s2",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "2"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s3",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "4"
+          ],
+          "tolerance": 0
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Chia tách: $\\dfrac{2x + 1}{x} = 2 + \\dfrac{1}{x}$.",
+      "Lấy tích phân: $\\left.(2x + \\ln x)\\right|_1^2 = (4 + \\ln 2) - (2 + 0) = 2 + \\ln 2$.",
+      "Suy ra $a = 2,\\; b = 2 \\Rightarrow a + b = 4$."
+    ],
+    "solution": {
+      "text": "$\\int_1^2 \\left(2 + \\dfrac{1}{x}\\right)\\mathrm{d}x = (4 + \\ln 2) - (2 + 0) = 2 + \\ln 2 \\Rightarrow a = 2, b = 2 \\Rightarrow a + b = 4$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác! $a = 2,\\; b = 2 \\Rightarrow a + b = 4$.",
+      "diagnostic_explanation": "Nhớ trừ cận dưới $2\\cdot 1 = 2$ nên phần nguyên là $4 - 2 = 2$."
+    }
+  },
+  {
+    "id": "v2_g12_b12_p1_6",
+    "type": "spot_the_mistake",
+    "status": "published",
+    "topic_id": "g12-b12",
+    "stage": 2,
+    "metadata": {
+      "id6": "2D4H2-2",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "thong_hieu",
+      "content_focus": "van_dung_nhanh",
+      "xp_reward": 15,
+      "source": "Exambank 2D4H2-2",
+      "error_tags": [
+        "sai_can_tich_phan"
+      ],
+      "node_role": "practice_1"
+    },
+    "prompt": {
+      "text": "Xét bài giải tính $I = \\int_0^1 (2x - 1)^2\\,\\mathrm{d}x$. **Bài giải này sai từ bước nào?**",
+      "assets": []
+    },
+    "interaction_data": {
+      "solution_lines": [
+        {
+          "id": "l1",
+          "content": "Bước 1: Áp dụng $\\int (2x-1)^2\\,\\mathrm{d}x = \\dfrac{(2x-1)^3}{6} + C$."
+        },
+        {
+          "id": "l2",
+          "content": "Bước 2: Thay cận trên $x = 1$: $\\dfrac{(2\\cdot 1 - 1)^3}{6} = \\dfrac{1}{6}$."
+        },
+        {
+          "id": "l3",
+          "content": "Bước 3: Thay cận dưới $x = 0$ được $0$."
+        },
+        {
+          "id": "l4",
+          "content": "Bước 4: Kết luận $I = \\dfrac{1}{6}$."
+        }
+      ],
+      "mistake_line_id": "l3",
+      "corrected_line": "Khi thay $x = 0$: $\\dfrac{(0 - 1)^3}{6} = -\\dfrac{1}{6}$. Vậy $I = \\dfrac{1}{6} - \\left(-\\dfrac{1}{6}\\right) = \\dfrac{1}{3}$."
+    },
+    "socratic_hints": [
+      "Đừng mặc định \"cận dưới $= 0$ thì thay vào luôn bằng $0$\"!",
+      "Hãy tính $\\dfrac{(2\\cdot 0 - 1)^3}{6}$.",
+      "Sai ngay ở bước 3!"
+    ],
+    "solution": {
+      "text": "Bước 3 sai vì $(2\\cdot 0 - 1)^3 = (-1)^3 = -1 \\ne 0$. Đáp số đúng là $\\dfrac{1}{6} - \\left(-\\dfrac{1}{6}\\right) = \\dfrac{1}{3}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Bắt sống bẫy \"cận dưới 0 = 0\"! Lỗi cực kỳ nhiều học sinh mắc.",
+      "diagnostic_explanation": "Luôn thay trực tiếp $x = 0$ vào biểu thức $(2x - 1)^3$ — không được bỏ qua!"
+    }
+  },
+  {
+    "id": "v2_g12_b12_p1_7",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b12",
+    "stage": 2,
+    "metadata": {
+      "id6": "2D4H2-2",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "thong_hieu",
+      "content_focus": "van_dung_nhanh",
+      "xp_reward": 15,
+      "source": "Exambank 2D4H2-2",
+      "error_tags": [
+        "loi_tinh_toan"
+      ],
+      "node_role": "practice_1"
+    },
+    "prompt": {
+      "text": "Hoàn thiện chuỗi biến đổi tính $I = \\int_0^1 \\dfrac{1}{(x + 1)^2}\\,\\mathrm{d}x$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "I = \\Big[\\placeholder[s1]{}\\Big]\\Big|_0^1 = -\\dfrac{1}{2} - (\\placeholder[s2]{}) = \\placeholder[s3]{}",
+      "word_bank": [
+        "-\\dfrac{1}{x+1}",
+        "-\\dfrac{1}{2}",
+        "0",
+        "\\dfrac{1}{2}",
+        "-1",
+        "\\dfrac{1}{x+1}"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "-\\dfrac{1}{x+1}"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s2",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "-1"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s3",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "\\dfrac{1}{2}"
+          ],
+          "tolerance": 0
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Một nguyên hàm của $\\dfrac{1}{(x + 1)^2}$ là $-\\dfrac{1}{x + 1}$.",
+      "Thay cận: $\\left(-\\dfrac{1}{2}\\right) - \\left(-\\dfrac{1}{1}\\right)$.",
+      "Tính $-\\dfrac{1}{2} + 1 = \\dfrac{1}{2}$."
+    ],
+    "solution": {
+      "text": "$I = \\left.-\\dfrac{1}{x+1}\\right|_0^1 = -\\dfrac{1}{2} - (-1) = \\dfrac{1}{2}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! $I = \\dfrac{1}{2}$.",
+      "diagnostic_explanation": "Thay $x = 0$ vào $-\\dfrac{1}{x+1}$ được $-1$, không phải $0$!"
+    }
+  },
+  {
+    "id": "v2_g12_b12_p2_1",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b12",
+    "stage": 1,
+    "metadata": {
+      "id6": "2D4N2-3",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Tích phân lượng giác",
+      "error_tags": [
+        "sai_dau"
+      ],
+      "node_role": "practice_2"
+    },
+    "prompt": {
+      "text": "Hoàn thiện chuỗi biến đổi tính $I = \\int_0^{\\tfrac{\\pi}{2}} \\cos x\\,\\mathrm{d}x$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "I = \\Big[\\placeholder[s1]{}\\Big]\\Big|_0^{\\tfrac{\\pi}{2}} = \\sin\\dfrac{\\pi}{2} - \\placeholder[s2]{} = \\placeholder[s3]{}",
+      "word_bank": [
+        "0",
+        "\\sin 0",
+        "\\cos 0",
+        "\\sin x",
+        "1",
+        "-\\sin x"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "\\sin x"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s2",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "\\sin 0"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s3",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "1"
+          ],
+          "tolerance": 0
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Nguyên hàm của $\\cos x$ là $\\sin x$.",
+      "Nhớ góc đặc biệt: $\\sin\\dfrac{\\pi}{2} = 1$ và $\\sin 0 = 0$.",
+      "Thay cận: $1 - 0 = 1$."
+    ],
+    "solution": {
+      "text": "$I = \\left. \\sin x \\right|_0^{\\tfrac{\\pi}{2}} = 1 - 0 = 1$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Con số vàng! Diện tích 1 nửa vòm $\\cos x$ từ $0$ đến $\\dfrac{\\pi}{2}$ bằng $1$.",
+      "diagnostic_explanation": "Nhớ $\\sin\\dfrac{\\pi}{2} = 1$ và $\\sin 0 = 0$."
+    }
+  },
+  {
+    "id": "v2_g12_b12_p2_2",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b12",
+    "stage": 1,
+    "metadata": {
+      "id6": "2D4N2-3",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "Exambank 2D4N2-3",
+      "error_tags": [
+        "sai_dau"
+      ],
+      "node_role": "practice_2"
+    },
+    "prompt": {
+      "text": "Hoàn thiện chuỗi biến đổi tính $I = \\int_0^{\\tfrac{\\pi}{2}} \\sin x\\,\\mathrm{d}x$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "I = \\Big[\\placeholder[s1]{}\\Big]\\Big|_0^{\\tfrac{\\pi}{2}} = -\\cos\\dfrac{\\pi}{2} + \\placeholder[s2]{} = \\placeholder[s3]{}",
+      "word_bank": [
+        "-\\cos 0",
+        "1",
+        "\\cos 0",
+        "-1",
+        "\\cos x",
+        "-\\cos x"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "-\\cos x"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s2",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "\\cos 0"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s3",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "1"
+          ],
+          "tolerance": 0
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Nguyên hàm của $\\sin x$ là $-\\cos x$ (có dấu trừ!).",
+      "Nhớ góc đặc biệt: $\\cos\\dfrac{\\pi}{2} = 0$ và $\\cos 0 = 1$.",
+      "Thay cận: $0 - (-1) = 1$."
+    ],
+    "solution": {
+      "text": "$I = \\left. -\\cos x \\right|_0^{\\tfrac{\\pi}{2}} = 0 - (-1) = 1$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn dấu! Cả $\\int_0^{\\pi/2}\\sin x$ lẫn $\\int_0^{\\pi/2}\\cos x$ đều bằng $1$.",
+      "diagnostic_explanation": "Cẩn thận $-(-\\cos 0) = +1$ (không phải $-1$)."
+    }
+  },
+  {
+    "id": "v2_g12_b12_p2_3",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b12",
+    "stage": 2,
+    "metadata": {
+      "id6": "2D4H2-3",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "thong_hieu",
+      "content_focus": "van_dung_nhanh",
+      "xp_reward": 15,
+      "source": "Exambank 2D4H2-3",
+      "error_tags": [
+        "nham_cong_thuc"
+      ],
+      "node_role": "practice_2"
+    },
+    "prompt": {
+      "text": "Hoàn thiện chuỗi biến đổi tính $I = \\int_0^{\\tfrac{\\pi}{4}} \\dfrac{1}{\\cos^2 x}\\,\\mathrm{d}x$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "I = \\Big[\\placeholder[s1]{}\\Big]\\Big|_0^{\\tfrac{\\pi}{4}} = \\tan\\dfrac{\\pi}{4} - \\placeholder[s2]{} = \\placeholder[s3]{}",
+      "word_bank": [
+        "-\\tan x",
+        "1",
+        "\\tan x",
+        "\\sqrt{2}",
+        "0"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "\\tan x"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s2",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "0"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s3",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "1"
+          ],
+          "tolerance": 0
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Nguyên hàm của $\\dfrac{1}{\\cos^2 x}$ là $\\tan x$.",
+      "Nhớ giá trị đặc biệt: $\\tan\\dfrac{\\pi}{4} = 1$ và $\\tan 0 = 0$.",
+      "Thay cận: $1 - 0 = 1$."
+    ],
+    "solution": {
+      "text": "$I = \\left. \\tan x \\right|_0^{\\tfrac{\\pi}{4}} = 1 - 0 = 1$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Đẹp quá! Đáp số bằng $1$.",
+      "diagnostic_explanation": "Nhớ góc $45^\\circ$: $\\tan\\dfrac{\\pi}{4} = 1$ và $\\tan 0 = 0$."
+    }
+  },
+  {
+    "id": "v2_g12_b12_p2_4",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b12",
+    "stage": 2,
+    "metadata": {
+      "id6": "2D4H2-3",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "thong_hieu",
+      "content_focus": "van_dung_nhanh",
+      "xp_reward": 15,
+      "source": "Exambank 2D4H2-3",
+      "error_tags": [
+        "nham_cong_thuc"
+      ],
+      "node_role": "practice_2"
+    },
+    "prompt": {
+      "text": "Hoàn thiện chuỗi biến đổi tính $I = \\int_0^{\\tfrac{\\pi}{2}} \\cos^2 x\\,\\mathrm{d}x$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "I = \\dfrac{1}{2}\\int_0^{\\tfrac{\\pi}{2}} (1 + \\placeholder[s1]{})\\,\\mathrm{d}x = \\Big[\\placeholder[s2]{} + \\dfrac{\\sin 2x}{4}\\Big]\\Big|_0^{\\tfrac{\\pi}{2}} = \\placeholder[s3]{}",
+      "word_bank": [
+        "\\dfrac{\\pi}{2}",
+        "\\dfrac{\\pi}{4}",
+        "x",
+        "-\\cos 2x",
+        "\\dfrac{x}{2}",
+        "\\cos 2x"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "\\cos 2x"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s2",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "\\dfrac{x}{2}"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s3",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "\\dfrac{\\pi}{4}"
+          ],
+          "tolerance": 0
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Hạ bậc: $\\cos^2 x = \\dfrac{1 + \\cos 2x}{2}$.",
+      "Nguyên hàm là $\\dfrac{x}{2} + \\dfrac{\\sin 2x}{4}$.",
+      "Tại $x = \\dfrac{\\pi}{2}$ và $x = 0$, $\\sin 2x$ đều bằng $0$!"
+    ],
+    "solution": {
+      "text": "$I = \\left.\\left(\\dfrac{x}{2} + \\dfrac{\\sin 2x}{4}\\right)\\right|_0^{\\tfrac{\\pi}{2}} = \\dfrac{\\pi}{4} + 0 - 0 = \\dfrac{\\pi}{4}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Mượt mà! Mẹo: trung bình của $\\cos^2 x$ trên $[0; \\pi/2]$ đúng bằng $\\dfrac{1}{2}$.",
+      "diagnostic_explanation": "Vì $\\sin\\pi = \\sin 0 = 0$ nên chỉ còn lại $\\dfrac{x}{2}$ từ $0$ đến $\\dfrac{\\pi}{2}$."
+    }
+  },
+  {
+    "id": "v2_g12_b12_p2_5",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b12",
+    "stage": 2,
+    "metadata": {
+      "id6": "2D4H2-4",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "thong_hieu",
+      "content_focus": "van_dung_nhanh",
+      "xp_reward": 15,
+      "source": "Exambank 2D4H2-4",
+      "error_tags": [
+        "loi_tinh_toan"
+      ],
+      "node_role": "practice_2"
+    },
+    "prompt": {
+      "text": "Hoàn thiện chuỗi biến đổi tính $I = \\int_0^{\\ln 2} 2e^{2x}\\,\\mathrm{d}x$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "I = \\Big[\\placeholder[s1]{}\\Big]\\Big|_0^{\\ln 2} = e^{2\\ln 2} - \\placeholder[s2]{} = \\placeholder[s3]{}",
+      "word_bank": [
+        "e^{2x}",
+        "1",
+        "4",
+        "2e^{2x}",
+        "3",
+        "0"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "e^{2x}"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s2",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "1"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s3",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "3"
+          ],
+          "tolerance": 0
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Một nguyên hàm của $2e^{2x}$ là $e^{2x}$.",
+      "Thay cận trên: $e^{2\\ln 2} = e^{\\ln 4} = 4$.",
+      "Trừ cận dưới: $4 - e^0 = 4 - 1$."
+    ],
+    "solution": {
+      "text": "$I = \\left. e^{2x} \\right|_0^{\\ln 2} = e^{2\\ln 2} - e^0 = 4 - 1 = 3$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Quá chuẩn! $e^{2\\ln 2} = 2^2 = 4$, trừ $1$ còn $3$.",
+      "diagnostic_explanation": "Chú ý $e^{2\\ln 2} = (e^{\\ln 2})^2 = 4$ (không phải $2\\cdot 2$ nhầm với $e^0 = 0$)."
+    }
+  },
+  {
+    "id": "v2_g12_b12_p2_6",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b12",
+    "stage": 2,
+    "metadata": {
+      "id6": "2D4H2-4",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "thong_hieu",
+      "content_focus": "van_dung_nhanh",
+      "xp_reward": 15,
+      "source": "Exambank 2D4H2-4",
+      "error_tags": [
+        "nham_cong_thuc"
+      ],
+      "node_role": "practice_2"
+    },
+    "prompt": {
+      "text": "Hoàn thiện chuỗi biến đổi tính $I = \\int_0^1 2^x\\,\\mathrm{d}x$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "I = \\Big[2^x \\div \\placeholder[s1]{}\\Big]\\Big|_0^1 = \\dfrac{1}{\\ln 2}(2 - \\placeholder[s2]{}) = \\placeholder[s3]{}",
+      "word_bank": [
+        "2",
+        "\\ln 2",
+        "0",
+        "1",
+        "\\dfrac{1}{\\ln 2}"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "\\ln 2"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s2",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "1"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s3",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "\\dfrac{1}{\\ln 2}"
+          ],
+          "tolerance": 0
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Nguyên hàm của $2^x$ là $\\dfrac{2^x}{\\ln 2}$.",
+      "Thay cận trên $2^1 = 2$ và cận dưới $2^0 = 1$.",
+      "Lấy $\\dfrac{2 - 1}{\\ln 2} = \\dfrac{1}{\\ln 2}$."
+    ],
+    "solution": {
+      "text": "$I = \\left.\\dfrac{2^x}{\\ln 2}\\right|_0^1 = \\dfrac{2^1 - 2^0}{\\ln 2} = \\dfrac{1}{\\ln 2}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn! Đừng quên trừ $2^0 = 1$.",
+      "diagnostic_explanation": "Cận dưới $x = 0$ cho $2^0 = 1$, nên tử số là $2 - 1 = 1$."
+    }
+  },
+  {
+    "id": "v2_g12_b12_p2_7",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b12",
+    "stage": 2,
+    "metadata": {
+      "id6": "2D4H2-4",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "thong_hieu",
+      "content_focus": "van_dung_nhanh",
+      "xp_reward": 15,
+      "source": "Exambank 2D4H2-4",
+      "error_tags": [
+        "loi_tinh_toan"
+      ],
+      "node_role": "practice_2"
+    },
+    "prompt": {
+      "text": "Hoàn thiện chuỗi tính $\\int_0^1 e^x(1 + e^{-x})\\,\\mathrm{d}x = e + a$ để tìm $a$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "I = \\int_0^1 (e^x + \\placeholder[s1]{})\\,\\mathrm{d}x = (e + 1) - (\\placeholder[s2]{}) = e \\implies a = \\placeholder[s3]{}",
+      "word_bank": [
+        "1",
+        "e^{-x}",
+        "0"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "1"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s2",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "1"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s3",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "0"
+          ],
+          "tolerance": 0
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Nhân phân phối: $e^x + 1$.",
+      "Lấy tích phân: $\\left.(e^x + x)\\right|_0^1 = (e + 1) - (1 + 0) = e$.",
+      "Suy ra $a = 0$!"
+    ],
+    "solution": {
+      "text": "$\\int_0^1 (e^x + 1)\\,\\mathrm{d}x = (e + 1) - (e^0 + 0) = e + 1 - 1 = e$. Vậy $a = 0$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Rút gọn quá đẹp! $+1$ và $-e^0 = -1$ triệt tiêu hoàn toàn.",
+      "diagnostic_explanation": "Cẩn thận khi thay $x = 0$: $e^0 + 0 = 1$, không phải $0$."
+    }
+  },
+  {
+    "id": "v2_g12_b12_s2_1",
+    "type": "mcq",
+    "status": "published",
+    "topic_id": "g12-b12",
+    "stage": 2,
+    "metadata": {
+      "id6": "2D4H2-5",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Diện tích có dấu",
+      "error_tags": [
+        "sai_dau"
+      ]
+    },
+    "prompt": {
+      "text": "Cho đồ thị $y = f(x)$ như hình vẽ, với diện tích hai miền tô màu lần lượt là $S_1 = 5$ (trên $Ox$) và $S_2 = 2$ (dưới $Ox$). Tích phân $\\int_a^c f(x)\\,\\mathrm{d}x$ bằng:",
+      "assets": [
+        "/arena_bank/v2/assets/g12b12_signed_area.svg"
+      ]
+    },
+    "interaction_data": {
+      "layout": "list",
+      "options": [
+        {
+          "id": "A",
+          "text": "$3$",
+          "is_true": true
+        },
+        {
+          "id": "B",
+          "text": "$7$",
+          "is_true": false
+        },
+        {
+          "id": "C",
+          "text": "$-3$",
+          "is_true": false
+        },
+        {
+          "id": "D",
+          "text": "$10$",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Phần đồ thị **phía trên** trục $Ox$ đóng góp **dương** ($+S_1$).",
+      "Phần đồ thị **phía dưới** trục $Ox$ đóng góp **âm** ($-S_2$).",
+      "Tính $S_1 - S_2 = 5 - 2$."
+    ],
+    "solution": {
+      "text": "$\\int_a^c f(x)\\,\\mathrm{d}x = \\int_a^b f(x)\\,\\mathrm{d}x + \\int_b^c f(x)\\,\\mathrm{d}x = S_1 - S_2 = 5 - 2 = 3$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn câu thi quốc dân! Tích phân là diện tích **đại số có dấu**.",
+      "diagnostic_explanation": "Nhầm sang $5 + 2 = 7$ là công thức của $\\int_a^c |f(x)|\\,\\mathrm{d}x$, không phải $\\int_a^c f(x)\\,\\mathrm{d}x$."
+    }
+  },
+  {
+    "id": "v2_g12_b12_s2_2",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g12-b12",
+    "stage": 2,
+    "metadata": {
+      "id6": "2D4H2-5",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "thong_hieu",
+      "content_focus": "van_dung_nhanh",
+      "xp_reward": 15,
+      "source": "Exambank 2D4H2-5",
+      "error_tags": [
+        "loi_tinh_toan"
+      ]
+    },
+    "prompt": {
+      "text": "Quan sát đồ thị gấp khúc $y = f(x) \\ge 0$ trên $[0; 4]$ gồm tam giác ($[0;2]$) và hình chữ nhật ($[2;4]$). Tính $\\int_0^4 f(x)\\,\\mathrm{d}x$.",
+      "assets": [
+        "/arena_bank/v2/assets/g12b12_piecewise_area.svg"
+      ]
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Diện tích tam giác trên $[0; 2]$: $S_1 = \\dfrac{1}{2}\\cdot 2\\cdot 4 = \\placeholder[s1]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Diện tích hình chữ nhật trên $[2; 4]$: $S_2 = 2\\cdot 4 = \\placeholder[s2]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Vậy $\\int_0^4 f(x)\\,\\mathrm{d}x = S_1 + S_2 = \\placeholder[ans]{}$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "4"
+            ],
+            "bank": [
+              "4",
+              "8",
+              "2",
+              "6"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "8"
+            ],
+            "bank": [
+              "8",
+              "4",
+              "6",
+              "12"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "12"
+            ],
+            "bank": [
+              "12",
+              "10",
+              "16",
+              "8"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Vì $f(x) \\ge 0$ toàn bộ nên tích phân đúng bằng tổng diện tích $S_1 + S_2$.",
+      "Tam giác $S_1 = \\dfrac{1}{2} \\cdot 2 \\cdot 4 = 4$.",
+      "Hình chữ nhật $S_2 = 2 \\cdot 4 = 8$. Cộng lại!"
+    ],
+    "solution": {
+      "text": "$\\int_0^4 f(x)\\,\\mathrm{d}x = S_1 + S_2 = \\dfrac{1}{2}\\cdot 2\\cdot 4 + 2\\cdot 4 = 4 + 8 = 12$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Giải bằng hình học siêu nhanh! $4 + 8 = 12$.",
+      "diagnostic_explanation": "Đừng quên hệ số $\\dfrac{1}{2}$ khi tính diện tích tam giác $S_1$."
+    }
+  },
+  {
+    "id": "v2_g12_b12_s2_3",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b12",
+    "stage": 2,
+    "metadata": {
+      "id6": "2D4H2-2",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "thong_hieu",
+      "content_focus": "van_dung_nhanh",
+      "xp_reward": 15,
+      "source": "Exambank 2D4H2-2",
+      "error_tags": [
+        "sai_dau",
+        "sai_can_tich_phan"
+      ]
+    },
+    "prompt": {
+      "text": "Hoàn thiện chuỗi biến đổi tính $I = \\int_0^3 |x - 1|\\,\\mathrm{d}x$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "I = \\int_0^1 (\\placeholder[s1]{})\\,\\mathrm{d}x + \\int_1^3 (x - 1)\\,\\mathrm{d}x = \\dfrac{1}{2} + \\placeholder[s2]{} = \\placeholder[s3]{}",
+      "word_bank": [
+        "x - 1",
+        "\\dfrac{5}{2}",
+        "\\dfrac{3}{2}",
+        "-2",
+        "2",
+        "1 - x"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "1 - x"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s2",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "2"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s3",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "\\dfrac{5}{2}"
+          ],
+          "tolerance": 0
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Tách cận tại nghiệm $x - 1 = 0 \\Leftrightarrow x = 1$.",
+      "Trên $[0; 1]$: $|x-1| = 1 - x$; trên $[1; 3]$: $|x-1| = x - 1$.",
+      "Hoặc tính diện tích 2 tam giác vuông: $\\dfrac{1}{2}(1\\cdot 1) + \\dfrac{1}{2}(2\\cdot 2) = 0{,}5 + 2$."
+    ],
+    "solution": {
+      "text": "$I = \\int_0^1 (1-x)\\,\\mathrm{d}x + \\int_1^3 (x-1)\\,\\mathrm{d}x = \\dfrac{1}{2} + 2 = \\dfrac{5}{2} = 2{,}5$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Mượt mà! Cả giải tích lẫn diện tích 2 tam giác đều ra $2{,}5$.",
+      "diagnostic_explanation": "Phải tách cận tại $x = 1$ vì biểu thức bên trong dấu $|\\cdot|$ đổi dấu tại đó."
+    }
+  },
+  {
+    "id": "v2_g12_b12_s2_4",
+    "type": "ordering_steps",
+    "status": "published",
+    "topic_id": "g12-b12",
+    "stage": 2,
+    "metadata": {
+      "id6": "2D4H2-2",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "thong_hieu",
+      "content_focus": "van_dung_nhanh",
+      "xp_reward": 15,
+      "source": "Exambank 2D4H2-2",
+      "error_tags": [
+        "sai_can_tich_phan"
+      ]
+    },
+    "prompt": {
+      "text": "Sắp xếp đúng 4 bước tính tích phân $I = \\int_0^2 |x - 1|\\,\\mathrm{d}x$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "steps": [
+        {
+          "id": "s3",
+          "content": "Tách tích phân: $I = \\int_0^1 (1-x)\\,\\mathrm{d}x + \\int_1^2 (x-1)\\,\\mathrm{d}x$."
+        },
+        {
+          "id": "s1",
+          "content": "Tìm nghiệm làm đổi dấu trong $[0; 2]$: $x - 1 = 0 \\Leftrightarrow x = 1$."
+        },
+        {
+          "id": "s4",
+          "content": "Tính từng phần và cộng lại: $I = \\dfrac{1}{2} + \\dfrac{1}{2} = 1$."
+        },
+        {
+          "id": "s2",
+          "content": "Phá dấu $|x-1|$: bằng $1-x$ trên $[0;1]$, bằng $x-1$ trên $[1;2]$."
+        }
+      ],
+      "correct_order": [
+        "s1",
+        "s2",
+        "s3",
+        "s4"
+      ]
+    },
+    "socratic_hints": [
+      "Luôn bắt đầu bằng việc tìm điểm đổi dấu $x = 1$.",
+      "Xét dấu rồi phá trị tuyệt đối trước khi tách cận.",
+      "Chốt đáp số $I = 1$ ở bước cuối."
+    ],
+    "solution": {
+      "text": "Trình tự chuẩn: Tìm nghiệm $x=1$ $\\to$ Phá trị tuyệt đối $\\to$ Tách cận $\\to$ Tính tổng $I = 1$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Quy trình xử lý trị tuyệt đối không sai một ly!",
+      "diagnostic_explanation": "Ghi nhớ: Nghiệm $\\to$ Dấu $\\to$ Tách cận $\\to$ Tính."
+    }
+  },
+  {
+    "id": "v2_g12_b12_s2_5",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b12",
+    "stage": 2,
+    "metadata": {
+      "id6": "2D4H2-5",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "thong_hieu",
+      "content_focus": "van_dung_nhanh",
+      "xp_reward": 15,
+      "source": "Exambank 2D4H2-5",
+      "error_tags": [
+        "loi_tinh_toan"
+      ]
+    },
+    "prompt": {
+      "text": "Với $f(x) = \\begin{cases} 2x & (x \\ge 1) \\\\ 3 & (x < 1) \\end{cases}$, hoàn thiện chuỗi tính $I = \\int_0^2 f(x)\\,\\mathrm{d}x$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "I = \\int_0^1 \\placeholder[s1]{}\\,\\mathrm{d}x + \\int_1^2 2x\\,\\mathrm{d}x = 3 + (\\placeholder[s2]{} - 1) = \\placeholder[s3]{}",
+      "word_bank": [
+        "2",
+        "6",
+        "3",
+        "4",
+        "2x"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "3"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s2",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "4"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s3",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "6"
+          ],
+          "tolerance": 0
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Tách cận tại điểm nối $x = 1$: $\\int_0^1 f + \\int_1^2 f$.",
+      "Trên $[0; 1]$ ($x < 1$): $\\int_0^1 3\\,\\mathrm{d}x = 3$.",
+      "Trên $[1; 2]$ ($x \\ge 1$): $\\int_1^2 2x\\,\\mathrm{d}x = 2^2 - 1^2 = 3$."
+    ],
+    "solution": {
+      "text": "$I = \\int_0^1 3\\,\\mathrm{d}x + \\int_1^2 2x\\,\\mathrm{d}x = 3 + (4 - 1) = 6$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn đét! Tách tại điểm nối $x = 1$ rất gọn.",
+      "diagnostic_explanation": "Không được thay cả đoạn $[0; 2]$ vào chung 1 nhánh công thức!"
+    }
+  },
+  {
+    "id": "v2_g12_b12_s2_6",
+    "type": "swipe_true_false",
+    "status": "published",
+    "topic_id": "g12-b12",
+    "stage": 2,
+    "metadata": {
+      "id6": "2D4H2-1",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "Exambank 2D4H2-1",
+      "error_tags": [
+        "sai_can_tich_phan",
+        "bay_ly_thuyet"
+      ]
+    },
+    "prompt": {
+      "text": "Cho $\\int_0^2 f(x)\\,\\mathrm{d}x = 3$ và $\\int_0^4 f(x)\\,\\mathrm{d}x = 10$. Quẹt **Đúng** hoặc **Sai**.",
+      "assets": []
+    },
+    "interaction_data": {
+      "scoring_rule": "thpt_2025",
+      "statements": [
+        {
+          "stmt_id": "a",
+          "text": "$\\int_2^4 f(x)\\,\\mathrm{d}x = 7$.",
+          "is_true": true,
+          "explanation": "$10 - 3 = 7$."
+        },
+        {
+          "stmt_id": "b",
+          "text": "$\\int_4^2 f(x)\\,\\mathrm{d}x = -7$.",
+          "is_true": true,
+          "explanation": "Đảo cận của câu a nên đổi dấu."
+        },
+        {
+          "stmt_id": "c",
+          "text": "$\\int_0^4 [f(x) - 1]\\,\\mathrm{d}x = 9$.",
+          "is_true": false,
+          "explanation": "Sai! $\\int_0^4 1\\,\\mathrm{d}x = 4$, nên đúng là $10 - 4 = 6$."
+        },
+        {
+          "stmt_id": "d",
+          "text": "$\\int_0^2 [2f(x) + 3]\\,\\mathrm{d}x = 12$.",
+          "is_true": true,
+          "explanation": "$2\\cdot 3 + 3\\cdot 2 = 6 + 6 = 12$."
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Luôn nhân hằng số với độ dài đoạn cận $(b - a)$!",
+      "Ở câu c, độ dài $[0; 4]$ là $4$ nên $\\int_0^4 1 = 4$.",
+      "Ở câu d, độ dài $[0; 2]$ là $2$ nên $2\\cdot 3 + 3\\cdot 2 = 12$."
+    ],
+    "solution": {
+      "text": "a, b, d ĐÚNG; c SAI vì $10 - 4 = 6$, không phải $10 - 1 = 9$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "4/4 chuẩn xác! Miễn nhiễm hoàn toàn với bẫy trừ hằng số.",
+      "diagnostic_explanation": "Kiểm tra kỹ độ dài đoạn $[a; b]$ mỗi khi cộng/trừ hằng số."
+    }
+  },
+  {
+    "id": "v2_g12_b12_s2_7",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b12",
+    "stage": 2,
+    "metadata": {
+      "id6": "2D4H2-1",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "thong_hieu",
+      "content_focus": "van_dung_nhanh",
+      "xp_reward": 15,
+      "source": "Exambank 2D4H2-1",
+      "error_tags": [
+        "sai_can_tich_phan"
+      ]
+    },
+    "prompt": {
+      "text": "Biết $\\int_1^3 f(x)\\,\\mathrm{d}x = 4$, $\\int_3^5 f(x)\\,\\mathrm{d}x = -2$ và $\\int_1^5 g(x)\\,\\mathrm{d}x = 6$. Hoàn thiện chuỗi tính $\\int_1^5 [f(x) + g(x)]\\,\\mathrm{d}x$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "I = \\int_1^3 f(x)\\,\\mathrm{d}x + \\placeholder[s1]{} + \\int_1^5 g(x)\\,\\mathrm{d}x = (4 - 2) + \\placeholder[s2]{} = \\placeholder[s3]{}",
+      "word_bank": [
+        "6",
+        "\\int_5^3 f(x)\\,\\mathrm{d}x",
+        "8",
+        "\\int_3^5 f(x)\\,\\mathrm{d}x",
+        "-6",
+        "12"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "\\int_3^5 f(x)\\,\\mathrm{d}x"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s2",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "6"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s3",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "8"
+          ],
+          "tolerance": 0
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Dùng quy tắc chèn cận: $\\int_1^5 f = \\int_1^3 f + \\int_3^5 f$.",
+      "Tính $\\int_1^5 f = 4 + (-2) = 2$.",
+      "Cộng thêm $\\int_1^5 g = 6$: $2 + 6 = 8$."
+    ],
+    "solution": {
+      "text": "$\\int_1^5 f = 4 + (-2) = 2 \\Rightarrow \\int_1^5 (f+g) = 2 + 6 = 8$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Rất mượt! Chèn cận xong cộng tuyến tính ra ngay $8$.",
+      "diagnostic_explanation": "Nhớ giữ nguyên dấu âm ở $-2$."
+    }
+  },
+  {
+    "id": "v2_g12_b12_p3_1",
+    "type": "mcq",
+    "status": "published",
+    "topic_id": "g12-b12",
+    "stage": 2,
+    "metadata": {
+      "id6": "2D4H2-1",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Hàm lẻ đối xứng",
+      "error_tags": [
+        "sai_dau"
+      ],
+      "node_role": "practice_3"
+    },
+    "prompt": {
+      "text": "Quan sát đồ thị hàm số **lẻ** $y = x^3 - x$ trên $[-1; 1]$ với 2 miền diện tích đối nhau qua gốc $O$. Giá trị $\\int_{-1}^1 (x^3 - x)\\,\\mathrm{d}x$ bằng:",
+      "assets": [
+        "/arena_bank/v2/assets/g12b12_odd_func.svg"
+      ]
+    },
+    "interaction_data": {
+      "layout": "list",
+      "options": [
+        {
+          "id": "A",
+          "text": "$0$",
+          "is_true": true
+        },
+        {
+          "id": "B",
+          "text": "$\\dfrac{1}{2}$",
+          "is_true": false
+        },
+        {
+          "id": "C",
+          "text": "$-\\dfrac{1}{2}$",
+          "is_true": false
+        },
+        {
+          "id": "D",
+          "text": "$1$",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Phần bên trái $[-1; 0]$ nằm phía **trên** $Ox$ ($+S$).",
+      "Phần bên phải $[0; 1]$ nằm phía **dưới** $Ox$ ($-S$).",
+      "Tổng đại số $+S + (-S)$ luôn bằng $0$!"
+    ],
+    "solution": {
+      "text": "Với mọi hàm lẻ $f(-x) = -f(x)$ liên tục trên $[-a; a]$, ta luôn có $\\int_{-a}^a f(x)\\,\\mathrm{d}x = 0$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Vũ khí thần tốc: tích phân hàm lẻ trên $[-a; a]$ luôn bằng **$0$**!",
+      "diagnostic_explanation": "Nhớ dấu hiệu nhận biết: toàn bộ số mũ $x$ đều lẻ ($x^3, x, \\sin x, \\tan x$)."
+    }
+  },
+  {
+    "id": "v2_g12_b12_p3_2",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b12",
+    "stage": 2,
+    "metadata": {
+      "id6": "2D4H2-1",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Hàm chẵn đối xứng",
+      "error_tags": [
+        "nham_cong_thuc"
+      ],
+      "node_role": "practice_3"
+    },
+    "prompt": {
+      "text": "Biết hàm chẵn $y = 4 - x^2$ có $\\int_0^2 (4 - x^2)\\,\\mathrm{d}x = \\dfrac{16}{3}$. Hoàn thiện chuỗi tính $\\int_{-2}^2 (4 - x^2)\\,\\mathrm{d}x$.",
+      "assets": [
+        "/arena_bank/v2/assets/g12b12_even_func.svg"
+      ]
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "\\int_{-2}^2 (4 - x^2)\\,\\mathrm{d}x = \\placeholder[s1]{} \\int_0^2 (4 - x^2)\\,\\mathrm{d}x = 2 \\cdot \\placeholder[s2]{} = \\placeholder[s3]{}",
+      "word_bank": [
+        "\\dfrac{32}{3}",
+        "2",
+        "\\dfrac{8}{3}",
+        "0",
+        "\\dfrac{16}{3}"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "2"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s2",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "\\dfrac{16}{3}"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s3",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "\\dfrac{32}{3}"
+          ],
+          "tolerance": 0
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Hai nửa trái/phải của đồ thị đối xứng nhau qua $Oy$ nên có diện tích **bằng nhau**.",
+      "Với hàm chẵn: $\\int_{-a}^a f(x)\\,\\mathrm{d}x = 2\\int_0^a f(x)\\,\\mathrm{d}x$.",
+      "Nhân đôi $\\dfrac{16}{3}$."
+    ],
+    "solution": {
+      "text": "Vì $4 - x^2$ là hàm chẵn nên $\\int_{-2}^2 (4 - x^2)\\,\\mathrm{d}x = 2\\int_0^2 (4 - x^2)\\,\\mathrm{d}x = 2\\cdot\\dfrac{16}{3} = \\dfrac{32}{3}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn đối xứng! Hàm lẻ $\\to 0$, hàm chẵn $\\to$ gấp đôi.",
+      "diagnostic_explanation": "Đừng nhầm hàm chẵn ($4 - x^2$) với hàm lẻ (mới bằng $0$)."
+    }
+  },
+  {
+    "id": "v2_g12_b12_p3_3",
+    "type": "bucket_sorting",
+    "status": "published",
+    "topic_id": "g12-b12",
+    "stage": 2,
+    "metadata": {
+      "id6": "2D4H2-1",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "Exambank 2D4H2",
+      "error_tags": [
+        "bay_ly_thuyet"
+      ],
+      "node_role": "practice_3"
+    },
+    "prompt": {
+      "text": "Phân loại 4 tích phân trên $[-1; 1]$ vào giỏ **Bằng $0$ (hàm lẻ)** hoặc **Gấp đôi $\\int_0^1$ (hàm chẵn)**.",
+      "assets": []
+    },
+    "interaction_data": {
+      "buckets": [
+        {
+          "id": "zero",
+          "label": "Bằng 0 (hàm lẻ)"
+        },
+        {
+          "id": "dbl",
+          "label": "Gấp đôi (hàm chẵn)"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "content": "$\\int_{-1}^1 x^5\\,\\mathrm{d}x$",
+          "correct_bucket_id": "zero"
+        },
+        {
+          "id": "i2",
+          "content": "$\\int_{-1}^1 \\sin x\\,\\mathrm{d}x$",
+          "correct_bucket_id": "zero"
+        },
+        {
+          "id": "i3",
+          "content": "$\\int_{-1}^1 x^4\\,\\mathrm{d}x$",
+          "correct_bucket_id": "dbl"
+        },
+        {
+          "id": "i4",
+          "content": "$\\int_{-1}^1 \\cos x\\,\\mathrm{d}x$",
+          "correct_bucket_id": "dbl"
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Thay $x$ bằng $-x$: nếu $f(-x) = -f(x)$ thì lẻ; nếu $f(-x) = f(x)$ thì chẵn.",
+      "Nhớ $\\sin(-x) = -\\sin x$ (lẻ) và $\\cos(-x) = \\cos x$ (chẵn).",
+      "Các hàm $x^5, \\sin x$ thuộc giỏ **Bằng 0**; $x^4, \\cos x$ thuộc giỏ **Gấp đôi**."
+    ],
+    "solution": {
+      "text": "Hàm lẻ ($=0$): $x^5, \\sin x$. Hàm chẵn ($=2\\int_0^1$): $x^4, \\cos x$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Phân loại siêu tốc! Rất hữu ích khi bấm giờ trắc nghiệm.",
+      "diagnostic_explanation": "Mũ lẻ & $\\sin$ là hàm lẻ; mũ chẵn & $\\cos$ là hàm chẵn."
+    }
+  },
+  {
+    "id": "v2_g12_b12_p3_4",
+    "type": "spot_the_mistake",
+    "status": "published",
+    "topic_id": "g12-b12",
+    "stage": 2,
+    "metadata": {
+      "id6": "2D4H2-2",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "thong_hieu",
+      "content_focus": "van_dung_nhanh",
+      "xp_reward": 15,
+      "source": "Exambank 2D4H2-2",
+      "error_tags": [
+        "sai_dau"
+      ],
+      "node_role": "practice_3"
+    },
+    "prompt": {
+      "text": "Xét bài giải tính $I = \\int_{-1}^1 \\dfrac{1}{x^2}\\,\\mathrm{d}x$. **Bài giải này sai từ bước nào?**",
+      "assets": []
+    },
+    "interaction_data": {
+      "solution_lines": [
+        {
+          "id": "l1",
+          "content": "Bước 1: Áp dụng ngay Newton–Leibniz trên $[-1; 1]$."
+        },
+        {
+          "id": "l2",
+          "content": "Bước 2: Chọn nguyên hàm $F(x) = -\\dfrac{1}{x}$."
+        },
+        {
+          "id": "l3",
+          "content": "Bước 3: Thay cận $I = F(1) - F(-1) = -1 - 1 = -2$."
+        },
+        {
+          "id": "l4",
+          "content": "Bước 4: Kết luận $I = -2$."
+        }
+      ],
+      "mistake_line_id": "l1",
+      "corrected_line": "Hàm $f(x) = \\dfrac{1}{x^2}$ **không liên tục (không xác định)** tại $x = 0 \\in [-1; 1]$ nên **không áp dụng được** công thức Newton–Leibniz!"
+    },
+    "socratic_hints": [
+      "Hãy kiểm tra mẫu số $x^2$ có bị bằng $0$ ở đâu trong $[-1; 1]$ không?",
+      "Hàm $f(x) = \\dfrac{1}{x^2}$ luôn dương mà kết quả lại ra $-2$ — quá vô lý!",
+      "Sai ngay từ **Bước 1**!"
+    ],
+    "solution": {
+      "text": "Bước 1 sai nghiêm trọng: điều kiện áp dụng Newton–Leibniz là $f(x)$ phải **liên tục** trên đoạn $[a; b]$. Ở đây $x = 0 \\in [-1; 1]$ làm hàm gián đoạn!",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Tư duy chặt chẽ tuyệt đối! Bắt được lỗi ngay từ dòng đầu tiên.",
+      "diagnostic_explanation": "Luôn kiểm tra tập xác định trước khi dùng $F(b) - F(a)$!"
+    }
+  },
+  {
+    "id": "v2_g12_b12_p3_5",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b12",
+    "stage": 2,
+    "metadata": {
+      "id6": "2D4H2-1",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "thong_hieu",
+      "content_focus": "van_dung_nhanh",
+      "xp_reward": 15,
+      "source": "Exambank 2D4H2-1",
+      "error_tags": [
+        "loi_tinh_toan"
+      ],
+      "node_role": "practice_3"
+    },
+    "prompt": {
+      "text": "Hoàn thiện chuỗi tính nhanh $I = \\int_{-2}^2 (x^3 - 3x + 2)\\,\\mathrm{d}x$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "I = \\placeholder[s1]{} + \\int_{-2}^2 2\\,\\mathrm{d}x = 4 - (\\placeholder[s2]{}) = \\placeholder[s3]{}",
+      "word_bank": [
+        "0",
+        "8",
+        "4",
+        "-4"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "0"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s2",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "-4"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s3",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "8"
+          ],
+          "tolerance": 0
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Cận $[-2; 2]$ đối xứng qua gốc $O$.",
+      "Hai số hạng $x^3$ và $-3x$ đều là **hàm lẻ** trên $[-2; 2]$ nên tích phân bằng $0$!",
+      "Chỉ còn lại $\\int_{-2}^2 2\\,\\mathrm{d}x = 2 \\cdot (2 - (-2)) = 8$."
+    ],
+    "solution": {
+      "text": "Triệt tiêu hàm lẻ: $I = 0 - 0 + \\int_{-2}^2 2\\,\\mathrm{d}x = 2 \\cdot 4 = 8$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Giải nhẩm 2 giây! Không tốn công tính $x^4/4$.",
+      "diagnostic_explanation": "Trên $[-a; a]$, cứ gạch bỏ thẳng mọi hạng tử lẻ rồi tính phần chẵn còn lại."
+    }
+  },
+  {
+    "id": "v2_g12_b12_p3_6",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b12",
+    "stage": 3,
+    "metadata": {
+      "id6": "2D4V2-2",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "van_dung",
+      "content_focus": "van_dung_nhanh",
+      "xp_reward": 20,
+      "source": "Exambank 2D4V2-2",
+      "error_tags": [
+        "sai_dau",
+        "sai_can_tich_phan"
+      ],
+      "node_role": "practice_3"
+    },
+    "prompt": {
+      "text": "Hoàn thiện chuỗi biến đổi tính $I = \\int_0^2 |x^2 - 1|\\,\\mathrm{d}x$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "I = \\int_0^1 (\\placeholder[s1]{})\\,\\mathrm{d}x + \\int_1^2 (x^2 - 1)\\,\\mathrm{d}x = \\dfrac{2}{3} + \\placeholder[s2]{} = \\placeholder[s3]{}",
+      "word_bank": [
+        "1 - x^2",
+        "2",
+        "\\dfrac{2}{3}",
+        "-\\dfrac{4}{3}",
+        "x^2 - 1",
+        "\\dfrac{4}{3}"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "1 - x^2"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s2",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "\\dfrac{4}{3}"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s3",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "2"
+          ],
+          "tolerance": 0
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Trong $[0; 2]$, $x^2 - 1$ đổi dấu tại $x = 1$.",
+      "Trên $[0; 1]$: $|x^2-1| = 1 - x^2 \\Rightarrow \\left.(x - \\dfrac{x^3}{3})\\right|_0^1 = \\dfrac{2}{3}$.",
+      "Trên $[1; 2]$: $|x^2-1| = x^2 - 1 \\Rightarrow \\left.(\\dfrac{x^3}{3} - x)\\right|_1^2 = \\dfrac{2}{3} - (-\\dfrac{2}{3}) = \\dfrac{4}{3}$."
+    ],
+    "solution": {
+      "text": "$I = \\int_0^1 (1-x^2)\\,\\mathrm{d}x + \\int_1^2 (x^2-1)\\,\\mathrm{d}x = \\dfrac{2}{3} + \\dfrac{4}{3} = 2$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Đẹp bất ngờ! $\\dfrac{2}{3} + \\dfrac{4}{3} = 2$.",
+      "diagnostic_explanation": "Nhớ kiểm tra dấu $x^2 - 1 < 0$ trên $[0; 1]$ và $> 0$ trên $[1; 2]$."
+    }
+  },
+  {
+    "id": "v2_g12_b12_p3_7",
+    "type": "mcq",
+    "status": "published",
+    "topic_id": "g12-b12",
+    "stage": 3,
+    "metadata": {
+      "id6": "2D4V2-1",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "van_dung",
+      "content_focus": "van_dung_nhanh",
+      "xp_reward": 20,
+      "source": "Exambank 2D4V2-1",
+      "error_tags": [
+        "bay_ly_thuyet"
+      ],
+      "node_role": "practice_3"
+    },
+    "prompt": {
+      "text": "Cho hàm số $f(x)$ liên tục trên $\\mathbb{R}$ có $\\int_1^4 f(x)\\,\\mathrm{d}x = 6$. Nếu $f$ là hàm chẵn, giá trị của $\\int_{-4}^{-1} f(x)\\,\\mathrm{d}x$ bằng:",
+      "assets": []
+    },
+    "interaction_data": {
+      "layout": "list",
+      "options": [
+        {
+          "id": "A",
+          "text": "$6$",
+          "is_true": true
+        },
+        {
+          "id": "B",
+          "text": "$-6$",
+          "is_true": false
+        },
+        {
+          "id": "C",
+          "text": "$12$",
+          "is_true": false
+        },
+        {
+          "id": "D",
+          "text": "$0$",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Đồ thị hàm **chẵn** đối xứng hoàn toàn qua trục $Oy$.",
+      "Miền đối xứng của $[1; 4]$ qua $Oy$ chính là $[-4; -1]$!",
+      "Vậy hai tích phân hoàn toàn bằng nhau."
+    ],
+    "solution": {
+      "text": "Do tính đối xứng của hàm chẵn qua trục $Oy$: $\\int_{-4}^{-1} f(x)\\,\\mathrm{d}x = \\int_1^4 f(x)\\,\\mathrm{d}x = 6$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn trực quan! Đối xứng qua $Oy$ giữ nguyên cả độ lớn lẫn dấu.",
+      "diagnostic_explanation": "Nếu $f$ là hàm **lẻ** thì mới ra $-6$; hàm **chẵn** giữ nguyên $+6$."
+    }
+  },
+  {
+    "id": "v2_g12_b12_s3_1",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b12",
+    "stage": 3,
+    "metadata": {
+      "id6": "2D4V2-6",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "van_dung",
+      "content_focus": "toan_thuc_te",
+      "xp_reward": 20,
+      "source": "SGK KNTT 2026 - Lưu lượng nước",
+      "error_tags": [
+        "loi_tinh_toan"
+      ]
+    },
+    "prompt": {
+      "text": "Nước chảy vào bể với lưu lượng $r(t) = 6 + 2t$ (lít/phút). Hoàn thiện chuỗi tính lượng nước từ $t = 1$ đến $t = 4$ phút.",
+      "assets": [
+        "/arena_bank/v2/assets/g12b12_flow_rate.svg"
+      ]
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "V = \\Big[6t + \\placeholder[s1]{}\\Big]\\Big|_1^4 = 40 - \\placeholder[s2]{} = \\placeholder[s3]{}",
+      "word_bank": [
+        "t^2",
+        "0",
+        "2t^2",
+        "40",
+        "33",
+        "7"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "t^2"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s2",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "7"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s3",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "33"
+          ],
+          "tolerance": 0
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Lượng nước chảy thêm $\\Delta V = \\int_1^4 (6 + 2t)\\,\\mathrm{d}t$.",
+      "Nguyên hàm là $6t + t^2$.",
+      "Thay cận: $(24 + 16) - (6 + 1) = 40 - 7$ (hoặc hình thang $\\dfrac{(8+14)\\cdot 3}{2}$)."
+    ],
+    "solution": {
+      "text": "$\\Delta V = \\left.(6t + t^2)\\right|_1^4 = (24 + 16) - (6 + 1) = 40 - 7 = 33$ (lít).",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! Cả công thức tích phân lẫn diện tích hình thang đều ra $33$ lít.",
+      "diagnostic_explanation": "Nhớ cận bắt đầu từ $t = 1$ (không phải $t = 0$!)."
+    }
+  },
+  {
+    "id": "v2_g12_b12_s3_2",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g12-b12",
+    "stage": 3,
+    "metadata": {
+      "id6": "2D4V2-6",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "van_dung",
+      "content_focus": "toan_thuc_te",
+      "xp_reward": 20,
+      "source": "SGK KNTT 2026 - Chuyển động",
+      "error_tags": [
+        "loi_tinh_toan"
+      ]
+    },
+    "prompt": {
+      "text": "Một tên lửa mini có vận tốc $v(t) = 3t^2 + 2t$ (m/s) trong $4$ giây đầu. Giải 3 nấc để tính quãng đường bay được từ $t = 1$ s đến $t = 3$ s.",
+      "assets": []
+    },
+    "interaction_data": {
+      "sub_steps": [
+        {
+          "step_type": "mcq",
+          "question": "Bước 1: Biểu thức tích phân tính quãng đường là:",
+          "options": [
+            "$\\int_1^3 (3t^2 + 2t)\\,\\mathrm{d}t$",
+            "$\\int_0^3 (3t^2 + 2t)\\,\\mathrm{d}t$",
+            "$\\int_1^3 (6t + 2)\\,\\mathrm{d}t$",
+            "$v(3) - v(1)$"
+          ],
+          "correct_index": 0
+        },
+        {
+          "step_type": "mcq",
+          "question": "Bước 2: Một nguyên hàm của $3t^2 + 2t$ là:",
+          "options": [
+            "$t^3 + t^2$",
+            "$3t^3 + t^2$",
+            "$6t + 2$",
+            "$t^3 + 2t^2$"
+          ],
+          "correct_index": 0
+        },
+        {
+          "step_type": "numeric_input",
+          "question": "Bước 3: Quãng đường từ $t = 1$ s đến $t = 3$ s là bao nhiêu mét?",
+          "correct_answer": "34",
+          "tolerance": 0.01,
+          "keypad_mode": "standard"
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Quãng đường trên $[1; 3]$ là $s = \\int_1^3 v(t)\\,\\mathrm{d}t$.",
+      "Thay vào $t^3 + t^2$: tại $t=3$ được $27+9=36$; tại $t=1$ được $1+1=2$.",
+      "Lấy $36 - 2 = 34$."
+    ],
+    "solution": {
+      "text": "$s = \\int_1^3 (3t^2+2t)\\,\\mathrm{d}t = \\left.(t^3+t^2)\\right|_1^3 = (27+9) - (1+1) = 34$ (m).",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "3/3 nấc hoàn hảo! $s = 34$ m.",
+      "diagnostic_explanation": "Nhớ thay đúng hai cận $[1; 3]$ chứ không lấy $[0; 3]$."
+    }
+  },
+  {
+    "id": "v2_g12_b12_s3_3",
+    "type": "noise_filter_sufficiency",
+    "status": "published",
+    "topic_id": "g12-b12",
+    "stage": 3,
+    "metadata": {
+      "id6": "2D4V2-6",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "van_dung",
+      "content_focus": "toan_thuc_te",
+      "xp_reward": 20,
+      "source": "Exambank 2D4V2-6",
+      "error_tags": [
+        "bay_ly_thuyet"
+      ]
+    },
+    "prompt": {
+      "text": "Chạm chọn **đúng các dữ kiện thực sự cần** để tính **độ tăng doanh thu** khi sản lượng tăng từ $x = 10$ lên $x = 20$ sản phẩm.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "noise_filter",
+      "segments": [
+        {
+          "id": "seg1",
+          "text": "Hàm doanh thu biên $R'(x) = 100 - 2x$ (nghìn đồng/sp)",
+          "is_essential": true
+        },
+        {
+          "id": "seg2",
+          "text": "Khoảng tăng sản lượng từ $x = 10$ đến $x = 20$ sản phẩm",
+          "is_essential": true
+        },
+        {
+          "id": "seg3",
+          "text": "Cửa hàng có $3$ chi nhánh ở quận trung tâm",
+          "is_essential": false
+        },
+        {
+          "id": "seg4",
+          "text": "Chi phí thuê mặt bằng là $25$ triệu đồng/tháng",
+          "is_essential": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Độ tăng doanh thu $\\Delta R = R(20) - R(10) = \\int_{10}^{20} R'(x)\\,\\mathrm{d}x$.",
+      "Cần hàm $R'(x)$ và hai cận $10, 20$.",
+      "Số chi nhánh và tiền thuê mặt bằng không nằm trong công thức $\\Delta R$."
+    ],
+    "solution": {
+      "text": "Chỉ cần $R'(x)$ và cận $[10; 20]$: $\\Delta R = \\int_{10}^{20}(100-2x)\\,\\mathrm{d}x = \\left.(100x-x^2)\\right|_{10}^{20} = 1600 - 900 = 700$ (nghìn đồng).",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Lọc nhiễu siêu đỉnh! Khác với nguyên hàm, tích phân xác định **không cần $R(0)$**.",
+      "diagnostic_explanation": "Muốn tính độ tăng $\\Delta R = R(b) - R(a)$ chỉ cần $R'(x)$ và hai cận $a, b$."
+    }
+  },
+  {
+    "id": "v2_g12_b12_s3_4",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b12",
+    "stage": 3,
+    "metadata": {
+      "id6": "2D4V2-6",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "van_dung",
+      "content_focus": "toan_thuc_te",
+      "xp_reward": 20,
+      "source": "Exambank 2D4V2-6",
+      "error_tags": [
+        "loi_tinh_toan"
+      ]
+    },
+    "prompt": {
+      "text": "Một máy bơm xả nước với tốc độ $Q'(t) = 12 - 2t$ ($\\text{m}^3$/giờ). Hoàn thiện chuỗi tính lượng nước trong $3$ giờ đầu.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "Q = \\Big[12t - \\placeholder[s1]{}\\Big]\\Big|_0^3 = 36 - \\placeholder[s2]{} = \\placeholder[s3]{}",
+      "word_bank": [
+        "9",
+        "27",
+        "t^2",
+        "18",
+        "2t^2"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "t^2"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s2",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "9"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s3",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "27"
+          ],
+          "tolerance": 0
+        }
+      ]
+    },
+    "socratic_hints": [
+      "$\\Delta Q = \\int_0^3 (12 - 2t)\\,\\mathrm{d}t$.",
+      "Nguyên hàm là $12t - t^2$.",
+      "Thay cận: $12\\cdot 3 - 3^2 = 36 - 9$."
+    ],
+    "solution": {
+      "text": "$\\Delta Q = \\left.(12t - t^2)\\right|_0^3 = 36 - 9 = 27$ ($\\text{m}^3$).",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác! $27\\,\\text{m}^3$ nước.",
+      "diagnostic_explanation": "Kiểm tra dấu dương: trên $[0; 3]$, tốc độ $12 - 2t \\ge 6 > 0$ luôn chảy ra."
+    }
+  },
+  {
+    "id": "v2_g12_b12_s3_5",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b12",
+    "stage": 3,
+    "metadata": {
+      "id6": "2D4V2-6",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "van_dung",
+      "content_focus": "toan_thuc_te",
+      "xp_reward": 20,
+      "source": "Exambank 2D4V2-6",
+      "error_tags": [
+        "loi_tinh_toan"
+      ]
+    },
+    "prompt": {
+      "text": "Công nhân sản xuất với tốc độ $P'(t) = 20 + 6t$ (sp/giờ). Hoàn thiện chuỗi tính số sản phẩm từ $t = 0$ đến $t = 2$ giờ.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "P = \\Big[20t + \\placeholder[s1]{}\\Big]\\Big|_0^2 = 40 + \\placeholder[s2]{} = \\placeholder[s3]{}",
+      "word_bank": [
+        "52",
+        "6t^2",
+        "64",
+        "3t^2",
+        "24",
+        "12"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "3t^2"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s2",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "12"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s3",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "52"
+          ],
+          "tolerance": 0
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Tổng sản phẩm: $\\int_0^2 (20 + 6t)\\,\\mathrm{d}t$.",
+      "Nguyên hàm là $20t + 3t^2$.",
+      "Thay $t = 2$: $40 + 12$."
+    ],
+    "solution": {
+      "text": "$\\int_0^2 (20+6t)\\,\\mathrm{d}t = \\left.(20t+3t^2)\\right|_0^2 = 40 + 12 = 52$ (sản phẩm).",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! $52$ sản phẩm.",
+      "diagnostic_explanation": "Nguyên hàm của $6t$ là $3t^2$ (không phải $6t^2$)."
+    }
+  },
+  {
+    "id": "v2_g12_b12_s3_6",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b12",
+    "stage": 3,
+    "metadata": {
+      "id6": "2D4V2-6",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "van_dung",
+      "content_focus": "toan_thuc_te",
+      "xp_reward": 20,
+      "source": "Exambank 2D4V2-6",
+      "error_tags": [
+        "loi_tinh_toan"
+      ]
+    },
+    "prompt": {
+      "text": "Tính giá trị trung bình của nhiệt độ $T(t) = 24 + 3t^2$ ($^\\circ$C) trên $[0; 2]$ theo công thức $\\overline{T} = \\dfrac{1}{2}\\int_0^2 T(t)\\,\\mathrm{d}t$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "\\overline{T} = \\dfrac{1}{2}\\Big[24t + \\placeholder[s1]{}\\Big]\\Big|_0^2 = \\dfrac{1}{2}(48 + \\placeholder[s2]{}) = \\placeholder[s3]{}",
+      "word_bank": [
+        "8",
+        "28",
+        "3t^3",
+        "56",
+        "t^3",
+        "24"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "t^3"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s2",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "8"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s3",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "28"
+          ],
+          "tolerance": 0
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Một nguyên hàm của $24 + 3t^2$ là $24t + t^3$.",
+      "Tính $\\int_0^2 (24 + 3t^2)\\,\\mathrm{d}t = 48 + 8 = 56$.",
+      "Chia cho độ dài khoảng thời gian $b - a = 2$: $\\dfrac{56}{2} = 28$."
+    ],
+    "solution": {
+      "text": "$\\overline{T} = \\dfrac{1}{2}\\left.(24t + t^3)\\right|_0^2 = \\dfrac{48 + 8}{2} = 28$ ($^\\circ$C).",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn thực tế! Công thức giá trị trung bình $\\dfrac{1}{b-a}\\int_a^b f(x)\\,\\mathrm{d}x$.",
+      "diagnostic_explanation": "Đừng quên chia cho độ dài khoảng thời gian $(2 - 0) = 2$!"
+    }
+  },
+  {
+    "id": "v2_g12_b12_s3_7",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b12",
+    "stage": 3,
+    "metadata": {
+      "id6": "2D4V2-6",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "van_dung",
+      "content_focus": "toan_thuc_te",
+      "xp_reward": 20,
+      "source": "Exambank 2D4V2-6",
+      "error_tags": [
+        "loi_tinh_toan"
+      ]
+    },
+    "prompt": {
+      "text": "Chi phí biên $C'(x) = 3x^2 + 4$ (triệu đồng/sp). Hoàn thiện chuỗi tính tổng chi phí tăng thêm khi nâng từ $x = 1$ lên $x = 3$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "\\Delta C = \\Big[\\placeholder[s1]{} + 4x\\Big]\\Big|_1^3 = 39 - \\placeholder[s2]{} = \\placeholder[s3]{}",
+      "word_bank": [
+        "0",
+        "39",
+        "3x^3",
+        "x^3",
+        "34",
+        "5"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "x^3"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s2",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "5"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s3",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "34"
+          ],
+          "tolerance": 0
+        }
+      ]
+    },
+    "socratic_hints": [
+      "$\\Delta C = \\int_1^3 (3x^2 + 4)\\,\\mathrm{d}x$.",
+      "Nguyên hàm là $x^3 + 4x$.",
+      "Thay cận: $(27 + 12) - (1 + 4) = 39 - 5$."
+    ],
+    "solution": {
+      "text": "$\\Delta C = \\left.(x^3 + 4x)\\right|_1^3 = (27 + 12) - (1 + 4) = 34$ (triệu đồng).",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chốt gọn Chặng 7! $\\Delta C = 34$ triệu đồng.",
+      "diagnostic_explanation": "Nhớ trừ cả cận dưới $1^3 + 4\\cdot 1 = 5$."
+    }
+  },
+  {
+    "id": "v2_g12_b12_s4_1",
+    "type": "counterexample_hunter",
+    "status": "published",
+    "topic_id": "g12-b12",
+    "stage": 4,
+    "metadata": {
+      "id6": "2D4C2-1",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "van_dung_cao",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 30,
+      "source": "SGK KNTT 2026 - Tư duy phản biện",
+      "error_tags": [
+        "bay_ly_thuyet"
+      ]
+    },
+    "prompt": {
+      "text": "Chọn **1 phản ví dụ** để bác bỏ nhận định sai sau đây:",
+      "assets": []
+    },
+    "interaction_data": {
+      "false_claim": "Nếu $\\int_a^b f(x)\\,\\mathrm{d}x = 0$ (với $a < b$) thì bắt buộc $f(x) = 0$ với mọi $x \\in [a; b]$.",
+      "candidates": [
+        {
+          "id": "c1",
+          "content": "$f(x) = x$ trên đoạn $[-1; 1]$",
+          "is_counterexample": true
+        },
+        {
+          "id": "c2",
+          "content": "$f(x) = x^2$ trên đoạn $[-1; 1]$",
+          "is_counterexample": false
+        },
+        {
+          "id": "c3",
+          "content": "$f(x) = 2$ trên đoạn $[0; 3]$",
+          "is_counterexample": false
+        },
+        {
+          "id": "c4",
+          "content": "$f(x) = 0$ trên đoạn $[0; 5]$",
+          "is_counterexample": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Hãy tìm 1 hàm số **khác $0$** nhưng có phần diện tích dương và âm tự triệt tiêu nhau!",
+      "Tích phân của hàm lẻ trên đoạn đối xứng $[-1; 1]$ luôn bằng $0$.",
+      "Xét ngay $f(x) = x$ trên đoạn $[-1; 1]$."
+    ],
+    "solution": {
+      "text": "$\\int_{-1}^1 x\\,\\mathrm{d}x = 0$ dù $f(x) = x$ không hề đồng nhất bằng $0$ trên $[-1; 1]$!",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Phản ví dụ sắc bén nhất có thể! $\\int_{-1}^1 x = 0$ nhưng $x \\not\\equiv 0$.",
+      "diagnostic_explanation": "Tích phân bằng $0$ chỉ nói rằng phần dương và phần âm **triệt tiêu** nhau."
+    }
+  },
+  {
+    "id": "v2_g12_b12_s4_2",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b12",
+    "stage": 4,
+    "metadata": {
+      "id6": "2D4C2-2",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "van_dung_cao",
+      "content_focus": "van_dung_nhanh",
+      "xp_reward": 30,
+      "source": "Exambank 2D4V2-2",
+      "error_tags": [
+        "loi_tinh_toan"
+      ]
+    },
+    "prompt": {
+      "text": "Tìm giá trị dương của tham số $m$ ($m > 0$) sao cho $\\int_0^m (2x + 1)\\,\\mathrm{d}x = 6$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "\\Big[x^2 + \\placeholder[s1]{}\\Big]\\Big|_0^m = 6 \\iff m^2 + m - \\placeholder[s2]{} = 0 \\implies m = \\placeholder[s3]{}",
+      "word_bank": [
+        "2",
+        "6",
+        "2x",
+        "-3",
+        "x",
+        "3"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "x"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s2",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "6"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s3",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "2"
+          ],
+          "tolerance": 0
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Tính vế trái theo $m$: $\\left.(x^2 + x)\\right|_0^m = m^2 + m$.",
+      "Giải phương trình $m^2 + m = 6 \\Leftrightarrow (m - 2)(m + 3) = 0$.",
+      "Chọn nghiệm dương $m = 2$."
+    ],
+    "solution": {
+      "text": "$m^2 + m = 6 \\Leftrightarrow m^2 + m - 6 = 0 \\Leftrightarrow m = 2$ (nhận vì $m > 0$) hoặc $m = -3$ (loại).",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Giải gọn tham số ở cận trên! $m = 2$.",
+      "diagnostic_explanation": "Chú ý điều kiện $m > 0$ để loại nghiệm âm $m = -3$."
+    }
+  },
+  {
+    "id": "v2_g12_b12_s4_3",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g12-b12",
+    "stage": 4,
+    "metadata": {
+      "id6": "2D4C2-5",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "van_dung_cao",
+      "content_focus": "van_dung_nhanh",
+      "xp_reward": 30,
+      "source": "Exambank 2D4V2-5",
+      "error_tags": [
+        "loi_tinh_toan"
+      ]
+    },
+    "prompt": {
+      "text": "Cho hàm số $f(x) = \\begin{cases} 3x^2 & (x \\ge 1) \\\\ mx + 1 & (x < 1) \\end{cases}$. Tìm giá trị tham số $m$ để $\\int_0^2 f(x)\\,\\mathrm{d}x = 10$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Tách cận tại $x = 1$: $\\int_0^2 f(x)\\,\\mathrm{d}x = \\int_0^1 (mx + 1)\\,\\mathrm{d}x + \\int_1^2 3x^2\\,\\mathrm{d}x$."
+          },
+          {
+            "kind": "math",
+            "text": "Tính được $\\Big(\\dfrac{m}{\\placeholder[d]{}} + 1\\Big) + (8 - \\placeholder[b]{}) = 10$."
+          },
+          {
+            "kind": "math",
+            "text": "Suy ra $\\dfrac{m}{2} = 2 \\Leftrightarrow m = \\placeholder[ans]{}$."
+          }
+        ],
+        "slots": {
+          "d": {
+            "accepted": [
+              "2"
+            ],
+            "bank": [
+              "2",
+              "1",
+              "3",
+              "4"
+            ]
+          },
+          "b": {
+            "accepted": [
+              "1"
+            ],
+            "bank": [
+              "1",
+              "0",
+              "3",
+              "2"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "4"
+            ],
+            "bank": [
+              "4",
+              "2",
+              "6",
+              "3"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Tách tại $x = 1$: $\\int_0^1 (mx + 1)\\,\\mathrm{d}x + \\int_1^2 3x^2\\,\\mathrm{d}x = 10$.",
+      "Nhánh 1: $\\dfrac{m}{2} + 1$. Nhánh 2: $2^3 - 1^3 = 7$.",
+      "Giải $\\dfrac{m}{2} + 8 = 10 \\Rightarrow m = 4$."
+    ],
+    "solution": {
+      "text": "$\\left(\\dfrac{m}{2} + 1\\right) + (8 - 1) = 10 \\Leftrightarrow \\dfrac{m}{2} = 2 \\Leftrightarrow m = 4$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Xử mượt tham số trong hàm từng khúc! $m = 4$.",
+      "diagnostic_explanation": "Cộng cẩn thận hai phần: $\\int_0^1 1\\,\\mathrm{d}x = 1$ và $\\int_1^2 3x^2 = 7$."
+    }
+  },
+  {
+    "id": "v2_g12_b12_s4_4",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g12-b12",
+    "stage": 4,
+    "metadata": {
+      "id6": "2D4C2-2",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "van_dung_cao",
+      "content_focus": "van_dung_nhanh",
+      "xp_reward": 30,
+      "source": "Exambank 2D4V2-2",
+      "error_tags": [
+        "loi_tinh_toan"
+      ]
+    },
+    "prompt": {
+      "text": "Có bao nhiêu giá trị thực của tham số $m$ thỏa mãn $\\int_0^2 (3x^2 + 2mx)\\,\\mathrm{d}x = 12$?",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Ta có $\\int_0^2 (3x^2 + 2mx)\\,\\mathrm{d}x = \\Big[x^3 + mx^2\\Big]\\Big|_0^2 = \\placeholder[a]{} + \\placeholder[b]{}m$."
+          },
+          {
+            "kind": "math",
+            "text": "Cho bằng $12$: $8 + 4m = 12 \\Leftrightarrow m = \\placeholder[m]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Vậy có $\\placeholder[ans]{}$ giá trị thực của $m$ thỏa mãn."
+          }
+        ],
+        "slots": {
+          "a": {
+            "accepted": [
+              "8"
+            ],
+            "bank": [
+              "8",
+              "4",
+              "6",
+              "2"
+            ]
+          },
+          "b": {
+            "accepted": [
+              "4"
+            ],
+            "bank": [
+              "4",
+              "2",
+              "8",
+              "6"
+            ]
+          },
+          "m": {
+            "accepted": [
+              "1"
+            ],
+            "bank": [
+              "1",
+              "2",
+              "0",
+              "-1"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "1"
+            ],
+            "bank": [
+              "1",
+              "2",
+              "0",
+              "3"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Tính vế trái: $\\left.(x^3 + mx^2)\\right|_0^2 = 8 + 4m$.",
+      "Giải $8 + 4m = 12 \\Rightarrow m = 1$.",
+      "Có duy nhất **$1$** giá trị thực của $m$ (chú ý đề hỏi **bao nhiêu giá trị**, tình cờ đáp số cũng là $1$)."
+    ],
+    "solution": {
+      "text": "$8 + 4m = 12 \\Leftrightarrow m = 1$. Có duy nhất $1$ giá trị thực của $m$ thỏa mãn.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác! $m = 1$ duy nhất.",
+      "diagnostic_explanation": "Nhớ nguyên hàm của $2mx$ theo biến $x$ là $mx^2$ (coi $m$ là hằng số!)."
+    }
+  },
+  {
+    "id": "v2_g12_b12_s4_5",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b12",
+    "stage": 4,
+    "metadata": {
+      "id6": "2D4C2-3",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "van_dung_cao",
+      "content_focus": "van_dung_nhanh",
+      "xp_reward": 30,
+      "source": "Exambank 2D4C2",
+      "error_tags": [
+        "sai_dau"
+      ]
+    },
+    "prompt": {
+      "text": "Hoàn thiện chuỗi biến đổi tính $I = \\int_0^{\\pi} |\\cos x|\\,\\mathrm{d}x$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "I = \\int_0^{\\tfrac{\\pi}{2}} \\cos x\\,\\mathrm{d}x + \\int_{\\tfrac{\\pi}{2}}^{\\pi} (\\placeholder[s1]{})\\,\\mathrm{d}x = 1 + \\placeholder[s2]{} = \\placeholder[s3]{}",
+      "word_bank": [
+        "\\cos x",
+        "-\\cos x",
+        "-1",
+        "0",
+        "2",
+        "1"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "-\\cos x"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s2",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "1"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s3",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "2"
+          ],
+          "tolerance": 0
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Trên $[0; \\pi]$, $\\cos x$ đổi dấu tại $x = \\dfrac{\\pi}{2}$.",
+      "Trên $[0; \\dfrac{\\pi}{2}]$: $\\cos x \\ge 0$; trên $[\\dfrac{\\pi}{2}; \\pi]$: $\\cos x \\le 0$.",
+      "Tính $I = \\int_0^{\\pi/2}\\cos x - \\int_{\\pi/2}^{\\pi}\\cos x = 1 - (-1) = 2$."
+    ],
+    "solution": {
+      "text": "$I = \\int_0^{\\pi/2}\\cos x\\,\\mathrm{d}x + \\int_{\\pi/2}^{\\pi}(-\\cos x)\\,\\mathrm{d}x = 1 + 1 = 2$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Rất đẹp! Hai nửa vòm bằng nhau nên tổng diện tích là $2$.",
+      "diagnostic_explanation": "Nếu quên trị tuyệt đối sẽ ra $\\int_0^{\\pi}\\cos x = 0$!"
+    }
+  },
+  {
+    "id": "v2_g12_b12_s4_6",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b12",
+    "stage": 4,
+    "metadata": {
+      "id6": "2D4C2-4",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "van_dung_cao",
+      "content_focus": "van_dung_nhanh",
+      "xp_reward": 30,
+      "source": "Exambank 2D4C2",
+      "error_tags": [
+        "nham_cong_thuc"
+      ]
+    },
+    "prompt": {
+      "text": "Hoàn thiện chuỗi tính nhanh tích phân đối xứng $I = \\int_{-1}^1 \\dfrac{x^2}{1 + e^x}\\,\\mathrm{d}x$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "2I = \\int_{-1}^1 \\placeholder[s1]{}\\,\\mathrm{d}x = \\placeholder[s2]{} \\implies I = \\placeholder[s3]{}",
+      "word_bank": [
+        "2x^2",
+        "\\dfrac{1}{3}",
+        "\\dfrac{2}{3}",
+        "x^2"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "x^2"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s2",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "\\dfrac{2}{3}"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s3",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "\\dfrac{1}{3}"
+          ],
+          "tolerance": 0
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Mẹo kinh điển: đặt $t = -x$ thì $I = \\int_{-1}^1 \\dfrac{e^x x^2}{1 + e^x}\\,\\mathrm{d}x$.",
+      "Cộng hai biểu thức của $I$: $2I = \\int_{-1}^1 \\dfrac{(1+e^x)x^2}{1+e^x}\\,\\mathrm{d}x = \\int_{-1}^1 x^2\\,\\mathrm{d}x$!",
+      "Tính $2I = \\dfrac{2}{3} \\Rightarrow I = \\dfrac{1}{3}$."
+    ],
+    "solution": {
+      "text": "Đổi $x \\to -x$ rồi cộng lại: $2I = \\int_{-1}^1 x^2\\,\\mathrm{d}x = \\dfrac{2}{3} \\Rightarrow I = \\dfrac{1}{3}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Đỉnh cao kỹ thuật! Một dòng giải gọn bài tích phân $e^x$ tưởng chừng bất khả thi!",
+      "diagnostic_explanation": "Ghi nhớ mẹo vàng: với hàm chẵn $g(x)$ trên $[-a;a]$, $\\int_{-a}^a \\dfrac{g(x)}{1+e^x} = \\dfrac{1}{2}\\int_{-a}^a g(x)$."
+    }
+  },
+  {
+    "id": "v2_g12_b12_s4_7",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b12",
+    "stage": 4,
+    "metadata": {
+      "id6": "2D4C2-1",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "van_dung_cao",
+      "content_focus": "van_dung_nhanh",
+      "xp_reward": 30,
+      "source": "Exambank 2D4C2",
+      "error_tags": [
+        "loi_tinh_toan",
+        "bay_ly_thuyet"
+      ]
+    },
+    "prompt": {
+      "text": "Cho $f(x)$ liên tục thỏa mãn $f(x) + f(2 - x) = 4$. Hoàn thiện chuỗi tính $I = \\int_0^2 f(x)\\,\\mathrm{d}x$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "2I = \\int_0^2 \\big(f(x) + \\placeholder[s1]{}\\big)\\,\\mathrm{d}x = \\int_0^2 \\placeholder[s2]{}\\,\\mathrm{d}x \\implies I = \\placeholder[s3]{}",
+      "word_bank": [
+        "2",
+        "8",
+        "4",
+        "f(-x)",
+        "f(2-x)"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "f(2-x)"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s2",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "4"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s3",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "4"
+          ],
+          "tolerance": 0
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Đặt $t = 2 - x$ (vẫn giữ nguyên cận $[0; 2]$!), ta được $I = \\int_0^2 f(2 - x)\\,\\mathrm{d}x$.",
+      "Cộng hai tích phân: $2I = \\int_0^2 [f(x) + f(2 - x)]\\,\\mathrm{d}x = \\int_0^2 4\\,\\mathrm{d}x$.",
+      "Tính $2I = 8 \\Rightarrow I = 4$."
+    ],
+    "solution": {
+      "text": "Vì $I = \\int_0^2 f(x) = \\int_0^2 f(2-x)$, cộng lại được $2I = \\int_0^2 4\\,\\mathrm{d}x = 8 \\Rightarrow I = 4$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Về đích xuất sắc! Đã chinh phục trọn vẹn Bài 12. Tích phân!",
+      "diagnostic_explanation": "Gặp đẳng thức $f(x) + f(a + b - x) = k$ trên $[a; b]$, luôn có $\\int_a^b f(x) = \\dfrac{k(b-a)}{2}$."
+    }
+  },
+  {
+    "id": "v2_g12_b12_p5_1",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b12",
+    "stage": 1,
+    "prompt": {
+      "text": "Tính từng bước tích phân: $\\displaystyle\\int_0^2 (3x^2 - 1)\\,\\mathrm{d}x$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "\\int_0^2 (3x^2 - 1)\\,\\mathrm{d}x = \\Big[\\placeholder[s1]{} - \\placeholder[s2]{}\\Big]\\Big|_0^2 = (8 - 2) - 0 = \\placeholder[s3]{}",
+      "word_bank": [
+        "x",
+        "3x^3",
+        "1",
+        "6",
+        "8",
+        "x^3"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "x^3"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s2",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "x"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s3",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "6"
+          ],
+          "tolerance": 0
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Nguyên hàm của $3x^2$ là $x^3$; nguyên hàm của $-1$ là $-x$.",
+      "Thế cận trên $x = 2$: $2^3 - 2 = 6$.",
+      "Thế cận dưới $x = 0$: $0 \\implies$ kết quả $6$."
+    ],
+    "solution": {
+      "text": "$\\Big[x^3 - x\\Big]\\Big|_0^2 = (8 - 2) - 0 = 6$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Gọn đẹp và rõ ràng từng bước!",
+      "diagnostic_explanation": "Đừng quên lấy nguyên hàm của hằng số $-1$ là $-x$."
+    },
+    "metadata": {
+      "id6": "2D4N2-1",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "nhan_biet",
+      "content_focus": "cong_thuc",
+      "node_role": "practice_5",
+      "xp_reward": 10,
+      "source": "Bảng nguyên hàm chuẩn có cận - Nhóm 1",
+      "error_tags": [
+        "loi_tinh_toan"
+      ]
+    }
+  },
+  {
+    "id": "v2_g12_b12_p5_2",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b12",
+    "stage": 1,
+    "prompt": {
+      "text": "Tính từng bước tích phân: $\\displaystyle\\int_1^2 (x^3 + 2x)\\,\\mathrm{d}x$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "\\int_1^2 (x^3 + 2x)\\,\\mathrm{d}x = \\Big[\\placeholder[s1]{} + x^2\\Big]\\Big|_1^2 = 8 - \\placeholder[s2]{} = \\placeholder[s3]{}",
+      "word_bank": [
+        "\\dfrac{1}{4}",
+        "\\dfrac{5}{4}",
+        "\\dfrac{27}{4}",
+        "\\dfrac{x^3}{3}",
+        "\\dfrac{x^4}{4}",
+        "7"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "\\dfrac{x^4}{4}"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s2",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "\\dfrac{5}{4}"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s3",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "\\dfrac{27}{4}"
+          ],
+          "tolerance": 0
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Nguyên hàm: $\\dfrac{x^4}{4} + x^2$.",
+      "Cận trên $x = 2$: $\\dfrac{16}{4} + 4 = 8$.",
+      "Cận dưới $x = 1$: $\\dfrac{1}{4} + 1 = \\dfrac{5}{4} \\implies 8 - \\dfrac{5}{4} = \\dfrac{27}{4}$."
+    ],
+    "solution": {
+      "text": "$\\Big[\\dfrac{x^4}{4} + x^2\\Big]\\Big|_1^2 = 8 - \\dfrac{5}{4} = \\dfrac{27}{4}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Thế cả cận trên lẫn cận dưới cực chuẩn!",
+      "diagnostic_explanation": "Rất hay quên trừ cận dưới $x = 1$ ($\\dfrac{5}{4}$)."
+    },
+    "metadata": {
+      "id6": "2D4N2-1",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "nhan_biet",
+      "content_focus": "cong_thuc",
+      "node_role": "practice_5",
+      "xp_reward": 10,
+      "source": "Bảng nguyên hàm chuẩn có cận - Nhóm 1",
+      "error_tags": [
+        "loi_tinh_toan"
+      ]
+    }
+  },
+  {
+    "id": "v2_g12_b12_p5_3",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b12",
+    "stage": 1,
+    "prompt": {
+      "text": "Tính từng bước tích phân: $\\displaystyle\\int_1^4 \\sqrt{x}\\,\\mathrm{d}x$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "\\int_1^4 x^{\\tfrac{1}{2}}\\,\\mathrm{d}x = \\Big[\\placeholder[s1]{}\\,x^{\\tfrac{3}{2}}\\Big]\\Big|_1^4 = \\dfrac{2}{3}(\\placeholder[s2]{} - 1) = \\placeholder[s3]{}",
+      "word_bank": [
+        "\\dfrac{14}{3}",
+        "\\dfrac{3}{2}",
+        "8",
+        "\\dfrac{16}{3}",
+        "\\dfrac{2}{3}",
+        "4"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "\\dfrac{2}{3}"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s2",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "8"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s3",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "\\dfrac{14}{3}"
+          ],
+          "tolerance": 0
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Nguyên hàm của $x^{\\tfrac{1}{2}}$ là $\\dfrac{2}{3}x^{\\tfrac{3}{2}}$.",
+      "Tại $x = 4$: $4^{\\tfrac{3}{2}} = (\\sqrt{4})^3 = 2^3 = 8$.",
+      "Tại $x = 1$: $1 \\implies \\dfrac{2}{3}(8 - 1) = \\dfrac{14}{3}$."
+    ],
+    "solution": {
+      "text": "$\\Big[\\dfrac{2}{3}x^{\\tfrac{3}{2}}\\Big]\\Big|_1^4 = \\dfrac{2}{3}(8 - 1) = \\dfrac{14}{3}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Tính $4^{\\tfrac{3}{2}} = 8$ cực mượt!",
+      "diagnostic_explanation": "Nhớ $x^{\\tfrac{3}{2}} = x\\sqrt{x}$: tại $x = 4$ được $4\\cdot 2 = 8$."
+    },
+    "metadata": {
+      "id6": "2D4N2-1",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "nhan_biet",
+      "content_focus": "cong_thuc",
+      "node_role": "practice_5",
+      "xp_reward": 10,
+      "source": "Bảng nguyên hàm chuẩn có cận - Nhóm 1",
+      "error_tags": [
+        "nham_cong_thuc"
+      ]
+    }
+  },
+  {
+    "id": "v2_g12_b12_p5_4",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b12",
+    "stage": 1,
+    "prompt": {
+      "text": "Tính từng bước tích phân: $\\displaystyle\\int_1^2 \\dfrac{2}{x^2}\\,\\mathrm{d}x$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "\\int_1^2 \\dfrac{2}{x^2}\\,\\mathrm{d}x = \\Big[\\placeholder[s1]{}\\Big]\\Big|_1^2 = -1 - (\\placeholder[s2]{}) = \\placeholder[s3]{}",
+      "word_bank": [
+        "1",
+        "-1",
+        "2",
+        "-2",
+        "-\\dfrac{2}{x}",
+        "\\dfrac{2}{x}"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "-\\dfrac{2}{x}"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s2",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "-2"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s3",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "1"
+          ],
+          "tolerance": 0
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Nguyên hàm của $\\dfrac{2}{x^2}$ là **$-\\dfrac{2}{x}$**.",
+      "Cận trên $x = 2$: $-\\dfrac{2}{2} = -1$. Cận dưới $x = 1$: $-\\dfrac{2}{1} = -2$.",
+      "Hiệu: $-1 - (-2) = 1$."
+    ],
+    "solution": {
+      "text": "$\\Big[-\\dfrac{2}{x}\\Big]\\Big|_1^2 = -1 - (-2) = 1$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Tích phân hàm dương luôn ra kết quả dương ($1$)!",
+      "diagnostic_explanation": "Nếu ra $-1$ là biết sai dấu ngay vì $\\dfrac{2}{x^2} > 0$ trên $[1; 2]$."
+    },
+    "metadata": {
+      "id6": "2D4N2-1",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "nhan_biet",
+      "content_focus": "cong_thuc",
+      "node_role": "practice_5",
+      "xp_reward": 10,
+      "source": "Bảng nguyên hàm chuẩn có cận - Nhóm 1",
+      "error_tags": [
+        "sai_dau"
+      ]
+    }
+  },
+  {
+    "id": "v2_g12_b12_p5_5",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b12",
+    "stage": 1,
+    "prompt": {
+      "text": "Tính từng bước tích phân: $\\displaystyle\\int_1^3 \\left(2x - \\dfrac{3}{x^2}\\right)\\,\\mathrm{d}x$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "\\int_1^3 \\left(2x - \\dfrac{3}{x^2}\\right)\\,\\mathrm{d}x = \\Big[x^2 + \\placeholder[s1]{}\\Big]\\Big|_1^3 = (9 + 1) - \\placeholder[s2]{} = \\placeholder[s3]{}",
+      "word_bank": [
+        "4",
+        "2",
+        "-\\dfrac{3}{x}",
+        "8",
+        "\\dfrac{3}{x}",
+        "6"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "\\dfrac{3}{x}"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s2",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "4"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s3",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "6"
+          ],
+          "tolerance": 0
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Nguyên hàm của $-\\dfrac{3}{x^2}$ là $+\\dfrac{3}{x}$.",
+      "Cận trên $x = 3$: $9 + \\dfrac{3}{3} = 10$.",
+      "Cận dưới $x = 1$: $1 + 3 = 4 \\implies 10 - 4 = 6$."
+    ],
+    "solution": {
+      "text": "$\\Big[x^2 + \\dfrac{3}{x}\\Big]\\Big|_1^3 = 10 - 4 = 6$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Số đẹp tròn trĩnh $6$!",
+      "diagnostic_explanation": "Kiểm tra dấu kép $-\\left(-\\dfrac{3}{x}\\right) = +\\dfrac{3}{x}$."
+    },
+    "metadata": {
+      "id6": "2D4H2-2",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "thong_hieu",
+      "content_focus": "cong_thuc",
+      "node_role": "practice_5",
+      "xp_reward": 15,
+      "source": "Bảng nguyên hàm chuẩn có cận - Nhóm 1",
+      "error_tags": [
+        "sai_dau"
+      ]
+    }
+  },
+  {
+    "id": "v2_g12_b12_p5_6",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b12",
+    "stage": 1,
+    "prompt": {
+      "text": "Tính từng bước tích phân: $\\displaystyle\\int_0^1 2^x\\,\\mathrm{d}x$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "\\int_0^1 2^x\\,\\mathrm{d}x = \\Big[\\dfrac{2^x}{\\placeholder[s1]{}}\\Big]\\Big|_0^1 = \\dfrac{2 - \\placeholder[s2]{}}{\\ln 2} = \\placeholder[s3]{}",
+      "word_bank": [
+        "0",
+        "\\dfrac{1}{\\ln 2}",
+        "\\dfrac{2}{\\ln 2}",
+        "2",
+        "\\ln 2",
+        "1"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "\\ln 2"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s2",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "1"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s3",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "\\dfrac{1}{\\ln 2}"
+          ],
+          "tolerance": 0
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Nguyên hàm của $2^x$ là $\\dfrac{2^x}{\\ln 2}$.",
+      "Chú ý tại cận dưới $x = 0$: **$2^0 = 1$** (không phải $0$!).",
+      "Hiệu: $\\dfrac{2 - 1}{\\ln 2} = \\dfrac{1}{\\ln 2}$."
+    ],
+    "solution": {
+      "text": "$\\Big[\\dfrac{2^x}{\\ln 2}\\Big]\\Big|_0^1 = \\dfrac{2 - 1}{\\ln 2} = \\dfrac{1}{\\ln 2}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Né gọn bẫy $2^0 = 0$!",
+      "diagnostic_explanation": "Mọi lũy thừa khác $0$ mũ $0$ đều bằng **$1$**."
+    },
+    "metadata": {
+      "id6": "2D4H2-2",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "thong_hieu",
+      "content_focus": "cong_thuc",
+      "node_role": "practice_5",
+      "xp_reward": 15,
+      "source": "Bảng nguyên hàm chuẩn có cận - Nhóm 1",
+      "error_tags": [
+        "nham_cong_thuc"
+      ]
+    }
+  },
+  {
+    "id": "v2_g12_b12_p5_7",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b12",
+    "stage": 1,
+    "prompt": {
+      "text": "Tính từng bước tích phân: $\\displaystyle\\int_0^1 (e^x + 3^x)\\,\\mathrm{d}x$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "\\int_0^1 (e^x + 3^x)\\,\\mathrm{d}x = \\Big[e^x + \\dfrac{3^x}{\\placeholder[s1]{}}\\Big]\\Big|_0^1 = (e - \\placeholder[s2]{}) + \\dfrac{\\placeholder[s3]{}}{\\ln 3}",
+      "word_bank": [
+        "\\ln 3",
+        "0",
+        "2",
+        "1",
+        "3"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "\\ln 3"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s2",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "1"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s3",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "2"
+          ],
+          "tolerance": 0
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Nguyên hàm: $e^x + \\dfrac{3^x}{\\ln 3}$.",
+      "Thế $x = 1$ trừ $x = 0$: $(e^1 - e^0) + \\dfrac{3^1 - 3^0}{\\ln 3}$.",
+      "Do $e^0 = 1, 3^0 = 1 \\implies (e - 1) + \\dfrac{2}{\\ln 3}$."
+    ],
+    "solution": {
+      "text": "$\\Big[e^x + \\dfrac{3^x}{\\ln 3}\\Big]\\Big|_0^1 = e - 1 + \\dfrac{2}{\\ln 3}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chốt đẹp nhóm 1 có cận!",
+      "diagnostic_explanation": "Luôn nhớ thế cận dưới $x = 0$ cho cả $e^0 = 1$ và $3^0 = 1$."
+    },
+    "metadata": {
+      "id6": "2D4H2-2",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "thong_hieu",
+      "content_focus": "cong_thuc",
+      "node_role": "practice_5",
+      "xp_reward": 15,
+      "source": "Bảng nguyên hàm chuẩn có cận - Nhóm 1",
+      "error_tags": [
+        "loi_tinh_toan"
+      ]
+    }
+  },
+  {
+    "id": "v2_g12_b12_p6_1",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b12",
+    "stage": 1,
+    "prompt": {
+      "text": "Tính từng bước tích phân: $\\displaystyle\\int_1^e \\dfrac{3}{x}\\,\\mathrm{d}x$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "\\int_1^e \\dfrac{3}{x}\\,\\mathrm{d}x = \\Big[3\\,\\placeholder[s1]{}\\Big]\\Big|_1^e = 3(\\ln e - \\ln 1) = 3(\\placeholder[s2]{} - 0) = \\placeholder[s3]{}",
+      "word_bank": [
+        "3",
+        "1",
+        "\\ln|x|",
+        "e",
+        "-\\dfrac{1}{x^2}",
+        "3e"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "\\ln|x|"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s2",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "1"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s3",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "3"
+          ],
+          "tolerance": 0
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Nguyên hàm của $\\dfrac{1}{x}$ là $\\ln|x|$.",
+      "Giá trị đặc biệt: $\\ln e = 1$ và $\\ln 1 = 0$.",
+      "Kết quả: $3(1 - 0) = 3$."
+    ],
+    "solution": {
+      "text": "$\\Big[3\\ln|x|\\Big]\\Big|_1^e = 3(1 - 0) = 3$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Gọn đẹp và chính xác!",
+      "diagnostic_explanation": "Đừng nhầm $\\ln e = e$ hay $\\ln 1 = 1$."
+    },
+    "metadata": {
+      "id6": "2D4N2-1",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "nhan_biet",
+      "content_focus": "cong_thuc",
+      "node_role": "practice_6",
+      "xp_reward": 10,
+      "source": "Bảng nguyên hàm chuẩn có cận - Nhóm 2",
+      "error_tags": [
+        "loi_tinh_toan"
+      ]
+    }
+  },
+  {
+    "id": "v2_g12_b12_p6_2",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b12",
+    "stage": 1,
+    "prompt": {
+      "text": "Tính từng bước tích phân: $\\displaystyle\\int_1^2 \\left(\\dfrac{1}{x} + \\dfrac{2}{x^2}\\right)\\,\\mathrm{d}x$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "\\int_1^2 \\left(\\dfrac{1}{x} + \\dfrac{2}{x^2}\\right)\\,\\mathrm{d}x = \\Big[\\ln x - \\placeholder[s1]{}\\Big]\\Big|_1^2 = (\\ln 2 - 1) - (0 - \\placeholder[s2]{}) = \\ln 2 + \\placeholder[s3]{}",
+      "word_bank": [
+        "\\dfrac{2}{x}",
+        "-3",
+        "1",
+        "2",
+        "\\dfrac{1}{x}"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "\\dfrac{2}{x}"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s2",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "2"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s3",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "1"
+          ],
+          "tolerance": 0
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Nguyên hàm của $\\dfrac{2}{x^2}$ là $-\\dfrac{2}{x}$.",
+      "Cận trên $x = 2$: $\\ln 2 - 1$. Cận dưới $x = 1$: $\\ln 1 - 2 = -2$.",
+      "Trừ nhau: $(\\ln 2 - 1) - (-2) = \\ln 2 + 1$."
+    ],
+    "solution": {
+      "text": "$\\Big[\\ln x - \\dfrac{2}{x}\\Big]\\Big|_1^2 = (\\ln 2 - 1) - (-2) = \\ln 2 + 1$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Rất cẩn thận dấu ở cận dưới!",
+      "diagnostic_explanation": "Cẩn thận $-(-2) = +2$, cộng với $-1$ thành $+1$."
+    },
+    "metadata": {
+      "id6": "2D4N2-1",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "nhan_biet",
+      "content_focus": "cong_thuc",
+      "node_role": "practice_6",
+      "xp_reward": 10,
+      "source": "Bảng nguyên hàm chuẩn có cận - Nhóm 2",
+      "error_tags": [
+        "sai_dau"
+      ]
+    }
+  },
+  {
+    "id": "v2_g12_b12_p6_3",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b12",
+    "stage": 1,
+    "prompt": {
+      "text": "Tính từng bước tích phân: $\\displaystyle\\int_0^{\\tfrac{\\pi}{2}} (2\\cos x - \\sin x)\\,\\mathrm{d}x$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "\\int_0^{\\tfrac{\\pi}{2}} (2\\cos x - \\sin x)\\,\\mathrm{d}x = \\Big[2\\sin x + \\placeholder[s1]{}\\Big]\\Big|_0^{\\tfrac{\\pi}{2}} = (2 + 0) - (0 + \\placeholder[s2]{}) = \\placeholder[s3]{}",
+      "word_bank": [
+        "1",
+        "2",
+        "\\cos x",
+        "-\\cos x",
+        "0"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "\\cos x"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s2",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "1"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s3",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "1"
+          ],
+          "tolerance": 0
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Nguyên hàm: $2\\sin x - (-\\cos x) = 2\\sin x + \\cos x$.",
+      "Cận trên $x = \\dfrac{\\pi}{2}$: $2(1) + 0 = 2$.",
+      "Cận dưới $x = 0$: $2(0) + \\cos 0 = 1 \\implies 2 - 1 = 1$."
+    ],
+    "solution": {
+      "text": "$\\Big[2\\sin x + \\cos x\\Big]\\Big|_0^{\\tfrac{\\pi}{2}} = 2 - 1 = 1$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Không quên $\\cos 0 = 1$ ở cận dưới!",
+      "diagnostic_explanation": "Bẫy phổ biến nhất: tưởng thay $x = 0$ vào hàm lượng giác thì luôn bằng $0$!"
+    },
+    "metadata": {
+      "id6": "2D4N2-1",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "nhan_biet",
+      "content_focus": "cong_thuc",
+      "node_role": "practice_6",
+      "xp_reward": 10,
+      "source": "Bảng nguyên hàm chuẩn có cận - Nhóm 2",
+      "error_tags": [
+        "sai_dau"
+      ]
+    }
+  },
+  {
+    "id": "v2_g12_b12_p6_4",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b12",
+    "stage": 1,
+    "prompt": {
+      "text": "Tính từng bước tích phân: $\\displaystyle\\int_0^\\pi (3\\sin x + \\cos x)\\,\\mathrm{d}x$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "\\int_0^\\pi (3\\sin x + \\cos x)\\,\\mathrm{d}x = \\Big[\\placeholder[s1]{} + \\sin x\\Big]\\Big|_0^\\pi = \\placeholder[s2]{} - (-3) = \\placeholder[s3]{}",
+      "word_bank": [
+        "3",
+        "-3",
+        "-3\\cos x",
+        "0",
+        "3\\cos x",
+        "6"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "-3\\cos x"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s2",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "3"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s3",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "6"
+          ],
+          "tolerance": 0
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Nguyên hàm của $3\\sin x$ là $-3\\cos x$.",
+      "Tại $x = \\pi$: $-3(-1) + 0 = +3$.",
+      "Tại $x = 0$: $-3(1) + 0 = -3 \\implies 3 - (-3) = 6$."
+    ],
+    "solution": {
+      "text": "$\\Big[-3\\cos x + \\sin x\\Big]\\Big|_0^\\pi = 3 - (-3) = 6$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Mượt mà $3 - (-3) = 6$!",
+      "diagnostic_explanation": "Nhớ $\\cos\\pi = -1$ và $\\cos 0 = 1$."
+    },
+    "metadata": {
+      "id6": "2D4N2-1",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "nhan_biet",
+      "content_focus": "cong_thuc",
+      "node_role": "practice_6",
+      "xp_reward": 10,
+      "source": "Bảng nguyên hàm chuẩn có cận - Nhóm 2",
+      "error_tags": [
+        "sai_dau"
+      ]
+    }
+  },
+  {
+    "id": "v2_g12_b12_p6_5",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b12",
+    "stage": 1,
+    "prompt": {
+      "text": "Tính từng bước tích phân: $\\displaystyle\\int_0^{\\tfrac{\\pi}{4}} \\dfrac{2}{\\cos^2 x}\\,\\mathrm{d}x$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "\\int_0^{\\tfrac{\\pi}{4}} \\dfrac{2}{\\cos^2 x}\\,\\mathrm{d}x = \\Big[\\placeholder[s1]{}\\Big]\\Big|_0^{\\tfrac{\\pi}{4}} = 2(\\placeholder[s2]{} - 0) = \\placeholder[s3]{}",
+      "word_bank": [
+        "1",
+        "2",
+        "\\dfrac{\\sqrt{2}}{2}",
+        "2\\tan x",
+        "-2\\cot x"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "2\\tan x"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s2",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "1"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s3",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "2"
+          ],
+          "tolerance": 0
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Nguyên hàm của $\\dfrac{2}{\\cos^2 x}$ là $2\\tan x$.",
+      "Giá trị: $\\tan\\dfrac{\\pi}{4} = 1$, $\\tan 0 = 0$.",
+      "Kết quả: $2(1 - 0) = 2$."
+    ],
+    "solution": {
+      "text": "$\\Big[2\\tan x\\Big]\\Big|_0^{\\tfrac{\\pi}{4}} = 2(1 - 0) = 2$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn không cần chỉnh!",
+      "diagnostic_explanation": "Ghi nhớ $\\tan\\dfrac{\\pi}{4} = 1$."
+    },
+    "metadata": {
+      "id6": "2D4H2-2",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "thong_hieu",
+      "content_focus": "cong_thuc",
+      "node_role": "practice_6",
+      "xp_reward": 15,
+      "source": "Bảng nguyên hàm chuẩn có cận - Nhóm 2",
+      "error_tags": [
+        "nham_cong_thuc"
+      ]
+    }
+  },
+  {
+    "id": "v2_g12_b12_p6_6",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b12",
+    "stage": 1,
+    "prompt": {
+      "text": "Tính từng bước tích phân: $\\displaystyle\\int_{\\tfrac{\\pi}{4}}^{\\tfrac{\\pi}{2}} \\dfrac{1}{\\sin^2 x}\\,\\mathrm{d}x$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "\\int_{\\tfrac{\\pi}{4}}^{\\tfrac{\\pi}{2}} \\dfrac{1}{\\sin^2 x}\\,\\mathrm{d}x = \\Big[\\placeholder[s1]{}\\Big]\\Big|_{\\tfrac{\\pi}{4}}^{\\tfrac{\\pi}{2}} = 0 - (\\placeholder[s2]{}) = \\placeholder[s3]{}",
+      "word_bank": [
+        "\\cot x",
+        "-\\cot x",
+        "-1",
+        "1"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "-\\cot x"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s2",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "-1"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s3",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "1"
+          ],
+          "tolerance": 0
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Nguyên hàm của $\\dfrac{1}{\\sin^2 x}$ là **$-\\cot x$**.",
+      "Tại $x = \\dfrac{\\pi}{2}$: $\\cot\\dfrac{\\pi}{2} = 0$. Tại $x = \\dfrac{\\pi}{4}$: $-\\cot\\dfrac{\\pi}{4} = -1$.",
+      "Hiệu: $0 - (-1) = 1$."
+    ],
+    "solution": {
+      "text": "$\\Big[-\\cot x\\Big]\\Big|_{\\tfrac{\\pi}{4}}^{\\tfrac{\\pi}{2}} = 0 - (-1) = 1$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn dấu trừ và giá trị $\\cot\\dfrac{\\pi}{2} = 0$!",
+      "diagnostic_explanation": "Hàm $\\dfrac{1}{\\sin^2 x} > 0$ nên kết quả bắt buộc dương."
+    },
+    "metadata": {
+      "id6": "2D4H2-2",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "thong_hieu",
+      "content_focus": "cong_thuc",
+      "node_role": "practice_6",
+      "xp_reward": 15,
+      "source": "Bảng nguyên hàm chuẩn có cận - Nhóm 2",
+      "error_tags": [
+        "sai_dau"
+      ]
+    }
+  },
+  {
+    "id": "v2_g12_b12_p6_7",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b12",
+    "stage": 1,
+    "prompt": {
+      "text": "Tính từng bước tích phân: $\\displaystyle\\int_{\\tfrac{\\pi}{6}}^{\\tfrac{\\pi}{3}} \\left(\\dfrac{1}{\\cos^2 x} - \\dfrac{1}{\\sin^2 x}\\right)\\,\\mathrm{d}x$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "\\int_{\\tfrac{\\pi}{6}}^{\\tfrac{\\pi}{3}} \\left(\\dfrac{1}{\\cos^2 x} - \\dfrac{1}{\\sin^2 x}\\right)\\,\\mathrm{d}x = \\Big[\\tan x + \\placeholder[s1]{}\\Big]\\Big|_{\\tfrac{\\pi}{6}}^{\\tfrac{\\pi}{3}} = \\dfrac{4}{\\sqrt{3}} - \\placeholder[s2]{} = \\placeholder[s3]{}",
+      "word_bank": [
+        "\\dfrac{2}{\\sqrt{3}}",
+        "-\\cot x",
+        "\\cot x",
+        "\\dfrac{4}{\\sqrt{3}}",
+        "0",
+        "2"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "\\cot x"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s2",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "\\dfrac{4}{\\sqrt{3}}"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s3",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "0"
+          ],
+          "tolerance": 0
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Nguyên hàm: $\\tan x - (-\\cot x) = \\tan x + \\cot x$.",
+      "Tại $x = \\dfrac{\\pi}{3}$: $\\sqrt{3} + \\dfrac{1}{\\sqrt{3}} = \\dfrac{4}{\\sqrt{3}}$.",
+      "Tại $x = \\dfrac{\\pi}{6}$: $\\dfrac{1}{\\sqrt{3}} + \\sqrt{3} = \\dfrac{4}{\\sqrt{3}} \\implies$ hiệu $= 0$!"
+    ],
+    "solution": {
+      "text": "$\\Big[\\tan x + \\cot x\\Big]\\Big|_{\\tfrac{\\pi}{6}}^{\\tfrac{\\pi}{3}} = \\dfrac{4}{\\sqrt{3}} - \\dfrac{4}{\\sqrt{3}} = 0$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Kết quả đối xứng đẹp bất ngờ: bằng đúng **$0$**!",
+      "diagnostic_explanation": "Hai góc phụ nhau $\\dfrac{\\pi}{6}$ và $\\dfrac{\\pi}{3}$ có tổng $\\tan + \\cot$ bằng nhau."
+    },
+    "metadata": {
+      "id6": "2D4H2-2",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "thong_hieu",
+      "content_focus": "cong_thuc",
+      "node_role": "practice_6",
+      "xp_reward": 15,
+      "source": "Bảng nguyên hàm chuẩn có cận - Nhóm 2",
+      "error_tags": [
+        "sai_dau"
+      ]
+    }
+  },
+  {
+    "id": "v2_g12_b12_p7_1",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b12",
+    "stage": 2,
+    "prompt": {
+      "text": "Tính từng bước tích phân: $\\displaystyle\\int_0^1 (2x + 1)^3\\,\\mathrm{d}x$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "\\int_0^1 (2x + 1)^3\\,\\mathrm{d}x = \\Big[\\dfrac{1}{\\placeholder[s1]{}}\\cdot\\dfrac{(2x+1)^4}{4}\\Big]\\Big|_0^1 = \\dfrac{81 - \\placeholder[s2]{}}{8} = \\placeholder[s3]{}",
+      "word_bank": [
+        "0",
+        "4",
+        "10",
+        "20",
+        "1",
+        "2"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "2"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s2",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "1"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s3",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "10"
+          ],
+          "tolerance": 0
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Hệ số trước $x$ là $a = 2$ nên có $\\dfrac{1}{2}$ phía trước: $\\dfrac{(2x+1)^4}{8}$.",
+      "Tại $x = 1$: $3^4 = 81$. Tại $x = 0$: $1^4 = 1$ (không phải $0$!).",
+      "Tính: $\\dfrac{81 - 1}{8} = \\dfrac{80}{8} = 10$."
+    ],
+    "solution": {
+      "text": "$\\Big[\\dfrac{(2x+1)^4}{8}\\Big]\\Big|_0^1 = \\dfrac{81 - 1}{8} = 10$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Số đẹp tròn trĩnh $10$!",
+      "diagnostic_explanation": "Hai bẫy kép: quên $\\dfrac{1}{2}$ và quên $(2\\cdot 0 + 1)^4 = 1$."
+    },
+    "metadata": {
+      "id6": "2D4N2-2",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "nhan_biet",
+      "content_focus": "cong_thuc",
+      "node_role": "practice_7",
+      "xp_reward": 10,
+      "source": "Bảng nguyên hàm mở rộng có cận - Dòng 2",
+      "error_tags": [
+        "nham_cong_thuc"
+      ]
+    }
+  },
+  {
+    "id": "v2_g12_b12_p7_2",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b12",
+    "stage": 2,
+    "prompt": {
+      "text": "Tính từng bước tích phân: $\\displaystyle\\int_0^1 \\dfrac{\\mathrm{d}x}{(2x + 1)^2}$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "\\int_0^1 \\dfrac{\\mathrm{d}x}{(2x+1)^2} = \\Big[\\placeholder[s1]{}\\cdot\\dfrac{1}{2x+1}\\Big]\\Big|_0^1 = -\\dfrac{1}{6} - (\\placeholder[s2]{}) = \\placeholder[s3]{}",
+      "word_bank": [
+        "-\\dfrac{1}{2}",
+        "\\dfrac{1}{3}",
+        "\\dfrac{1}{2}",
+        "-\\dfrac{2}{3}"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "-\\dfrac{1}{2}"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s2",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "-\\dfrac{1}{2}"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s3",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "\\dfrac{1}{3}"
+          ],
+          "tolerance": 0
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Dòng 3 mở rộng ($a = 2$): $-\\dfrac{1}{2}\\cdot\\dfrac{1}{2x+1}$.",
+      "Tại $x = 1$: $-\\dfrac{1}{6}$. Tại $x = 0$: $-\\dfrac{1}{2}$.",
+      "Hiệu: $-\\dfrac{1}{6} + \\dfrac{1}{2} = \\dfrac{2}{6} = \\dfrac{1}{3}$."
+    ],
+    "solution": {
+      "text": "$\\Big[-\\dfrac{1}{2(2x+1)}\\Big]\\Big|_0^1 = -\\dfrac{1}{6} + \\dfrac{1}{2} = \\dfrac{1}{3}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác tuyệt đối!",
+      "diagnostic_explanation": "Kiểm tra: hàm dương nên kết quả $\\dfrac{1}{3} > 0$."
+    },
+    "metadata": {
+      "id6": "2D4N2-2",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "nhan_biet",
+      "content_focus": "cong_thuc",
+      "node_role": "practice_7",
+      "xp_reward": 10,
+      "source": "Bảng nguyên hàm mở rộng có cận - Dòng 3",
+      "error_tags": [
+        "sai_dau"
+      ]
+    }
+  },
+  {
+    "id": "v2_g12_b12_p7_3",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b12",
+    "stage": 2,
+    "prompt": {
+      "text": "Tính từng bước tích phân: $\\displaystyle\\int_0^1 2^{2x}\\,\\mathrm{d}x$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "\\int_0^1 2^{2x}\\,\\mathrm{d}x = \\Big[\\dfrac{1}{\\placeholder[s1]{}}\\cdot\\dfrac{2^{2x}}{\\ln 2}\\Big]\\Big|_0^1 = \\dfrac{4 - \\placeholder[s2]{}}{2\\ln 2} = \\placeholder[s3]{}",
+      "word_bank": [
+        "1",
+        "4",
+        "\\dfrac{2}{\\ln 2}",
+        "\\dfrac{3}{2\\ln 2}",
+        "2",
+        "0"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "2"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s2",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "1"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s3",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "\\dfrac{3}{2\\ln 2}"
+          ],
+          "tolerance": 0
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Hệ số trước $x$ là $m = 2$, cơ số là $a = 2$: nguyên hàm là $\\dfrac{1}{2}\\cdot\\dfrac{2^{2x}}{\\ln 2}$.",
+      "Tại $x = 1$: $2^2 = 4$. Tại $x = 0$: $2^0 = 1$.",
+      "Kết quả: $\\dfrac{4 - 1}{2\\ln 2} = \\dfrac{3}{2\\ln 2}$."
+    ],
+    "solution": {
+      "text": "$\\Big[\\dfrac{2^{2x}}{2\\ln 2}\\Big]\\Big|_0^1 = \\dfrac{4 - 1}{2\\ln 2} = \\dfrac{3}{2\\ln 2}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chốt gọn công thức $a^{mx+n}$ có cận!",
+      "diagnostic_explanation": "Đừng quên $2^0 = 1$ ở cận dưới."
+    },
+    "metadata": {
+      "id6": "2D4H2-2",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "thong_hieu",
+      "content_focus": "cong_thuc",
+      "node_role": "practice_7",
+      "xp_reward": 15,
+      "source": "Bảng nguyên hàm mở rộng có cận - Dòng 4",
+      "error_tags": [
+        "nham_cong_thuc"
+      ]
+    }
+  },
+  {
+    "id": "v2_g12_b12_p7_4",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b12",
+    "stage": 2,
+    "prompt": {
+      "text": "Tính từng bước tích phân: $\\displaystyle\\int_0^1 e^{2x - 1}\\,\\mathrm{d}x$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "\\int_0^1 e^{2x-1}\\,\\mathrm{d}x = \\Big[\\placeholder[s1]{}\\,e^{2x-1}\\Big]\\Big|_0^1 = \\dfrac{1}{2}\\big(e - \\placeholder[s2]{}\\big)",
+      "word_bank": [
+        "2",
+        "1",
+        "\\dfrac{1}{2}",
+        "e^{-1}"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "\\dfrac{1}{2}"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s2",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "e^{-1}"
+          ],
+          "tolerance": 0
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Dòng 5 mở rộng ($a = 2$): nguyên hàm là $\\dfrac{1}{2}e^{2x-1}$.",
+      "Tại $x = 1$: $e^{2-1} = e$.",
+      "Tại $x = 0$: $e^{0-1} = e^{-1}$ (cẩn thận: lần này **không** phải $e^0 = 1$!)."
+    ],
+    "solution": {
+      "text": "$\\Big[\\dfrac{1}{2}e^{2x-1}\\Big]\\Big|_0^1 = \\dfrac{e - e^{-1}}{2}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Tỉnh táo cực đỉnh với cận dưới $e^{0-1} = e^{-1}$!",
+      "diagnostic_explanation": "Thay $x = 0$ vào $2x - 1$ ra $-1$, nên cận dưới là $e^{-1} = \\dfrac{1}{e}$."
+    },
+    "metadata": {
+      "id6": "2D4H2-2",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "thong_hieu",
+      "content_focus": "cong_thuc",
+      "node_role": "practice_7",
+      "xp_reward": 15,
+      "source": "Bảng nguyên hàm mở rộng có cận - Dòng 5",
+      "error_tags": [
+        "nham_cong_thuc"
+      ]
+    }
+  },
+  {
+    "id": "v2_g12_b12_p7_5",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b12",
+    "stage": 2,
+    "prompt": {
+      "text": "Tính từng bước tích phân: $\\displaystyle\\int_1^2 \\dfrac{\\mathrm{d}x}{2x - 1}$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "\\int_1^2 \\dfrac{\\mathrm{d}x}{2x - 1} = \\Big[\\placeholder[s1]{}\\,\\ln|2x - 1|\\Big]\\Big|_1^2 = \\dfrac{1}{2}(\\ln 3 - \\placeholder[s2]{}) = \\placeholder[s3]{}",
+      "word_bank": [
+        "\\ln 3",
+        "2",
+        "0",
+        "1",
+        "\\dfrac{1}{2}",
+        "\\dfrac{1}{2}\\ln 3"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "\\dfrac{1}{2}"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s2",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "0"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s3",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "\\dfrac{1}{2}\\ln 3"
+          ],
+          "tolerance": 0
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Dòng 6 mở rộng ($a = 2$): $\\dfrac{1}{2}\\ln|2x - 1|$.",
+      "Tại $x = 2$: $\\ln 3$. Tại $x = 1$: $\\ln 1 = 0$.",
+      "Kết quả: $\\dfrac{1}{2}\\ln 3$."
+    ],
+    "solution": {
+      "text": "$\\Big[\\dfrac{1}{2}\\ln|2x - 1|\\Big]\\Big|_1^2 = \\dfrac{1}{2}(\\ln 3 - 0) = \\dfrac{1}{2}\\ln 3$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Nhớ đủ hệ số $\\dfrac{1}{2}$ và $\\ln 1 = 0$!",
+      "diagnostic_explanation": "Bẫy phổ biến nhất: quên hệ số $\\dfrac{1}{2}$ trước $\\ln 3$."
+    },
+    "metadata": {
+      "id6": "2D4H2-2",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "thong_hieu",
+      "content_focus": "cong_thuc",
+      "node_role": "practice_7",
+      "xp_reward": 15,
+      "source": "Bảng nguyên hàm mở rộng có cận - Dòng 6",
+      "error_tags": [
+        "nham_cong_thuc"
+      ]
+    }
+  },
+  {
+    "id": "v2_g12_b12_p7_6",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b12",
+    "stage": 2,
+    "prompt": {
+      "text": "Tính từng bước tích phân: $\\displaystyle\\int_0^{\\tfrac{\\pi}{4}} \\big(\\cos 2x + \\sin 2x\\big)\\,\\mathrm{d}x$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "\\int_0^{\\tfrac{\\pi}{4}} (\\cos 2x + \\sin 2x)\\,\\mathrm{d}x = \\Big[\\dfrac{1}{2}\\sin 2x \\placeholder[s1]{} \\dfrac{1}{2}\\cos 2x\\Big]\\Big|_0^{\\tfrac{\\pi}{4}} = \\dfrac{1}{2} - (\\placeholder[s2]{}) = \\placeholder[s3]{}",
+      "word_bank": [
+        "1",
+        "+",
+        "\\dfrac{1}{2}",
+        "0",
+        "-",
+        "-\\dfrac{1}{2}"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "-"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s2",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "-\\dfrac{1}{2}"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s3",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "1"
+          ],
+          "tolerance": 0
+        }
+      ]
+    },
+    "socratic_hints": [
+      "$\\int \\cos 2x\\,\\mathrm{d}x = \\dfrac{1}{2}\\sin 2x$; $\\int \\sin 2x\\,\\mathrm{d}x = -\\dfrac{1}{2}\\cos 2x$.",
+      "Tại $x = \\dfrac{\\pi}{4}$ ($2x = \\dfrac{\\pi}{2}$): $\\dfrac{1}{2}(1) - \\dfrac{1}{2}(0) = \\dfrac{1}{2}$.",
+      "Tại $x = 0$: $0 - \\dfrac{1}{2}(1) = -\\dfrac{1}{2} \\implies \\dfrac{1}{2} - (-\\dfrac{1}{2}) = 1$."
+    ],
+    "solution": {
+      "text": "$\\Big[\\dfrac{1}{2}\\sin 2x - \\dfrac{1}{2}\\cos 2x\\Big]\\Big|_0^{\\tfrac{\\pi}{4}} = \\dfrac{1}{2} - \\left(-\\dfrac{1}{2}\\right) = 1$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Đẹp tròn trĩnh bằng $1$!",
+      "diagnostic_explanation": "Cẩn thận dấu ở cận dưới $x = 0$ ($\\cos 0 = 1$)."
+    },
+    "metadata": {
+      "id6": "2D4H2-2",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "thong_hieu",
+      "content_focus": "cong_thuc",
+      "node_role": "practice_7",
+      "xp_reward": 15,
+      "source": "Bảng nguyên hàm mở rộng có cận - Dòng 7 & 8",
+      "error_tags": [
+        "sai_dau"
+      ]
+    }
+  },
+  {
+    "id": "v2_g12_b12_p7_7",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b12",
+    "stage": 2,
+    "prompt": {
+      "text": "Tính từng bước tổng $2$ tích phân: $\\displaystyle\\int_0^{\\tfrac{\\pi}{8}} \\dfrac{\\mathrm{d}x}{\\cos^2(2x)} + \\int_{\\tfrac{\\pi}{8}}^{\\tfrac{\\pi}{4}} \\dfrac{\\mathrm{d}x}{\\sin^2(2x)}$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "I = \\Big[\\placeholder[s1]{}\\tan 2x\\Big]\\Big|_0^{\\tfrac{\\pi}{8}} + \\Big[\\placeholder[s2]{}\\cot 2x\\Big]\\Big|_{\\tfrac{\\pi}{8}}^{\\tfrac{\\pi}{4}} = \\dfrac{1}{2} + \\dfrac{1}{2} = \\placeholder[s3]{}",
+      "word_bank": [
+        "-\\dfrac{1}{2}",
+        "1",
+        "0",
+        "\\dfrac{1}{2}"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "\\dfrac{1}{2}"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s2",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "-\\dfrac{1}{2}"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s3",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "1"
+          ],
+          "tolerance": 0
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Dòng 9 mở rộng ($a = 2$): $\\Big[\\dfrac{1}{2}\\tan 2x\\Big]\\Big|_0^{\\tfrac{\\pi}{8}} = \\dfrac{1}{2}(1 - 0) = \\dfrac{1}{2}$.",
+      "Dòng 10 mở rộng ($a = 2$): $\\Big[-\\dfrac{1}{2}\\cot 2x\\Big]\\Big|_{\\tfrac{\\pi}{8}}^{\\tfrac{\\pi}{4}} = -\\dfrac{1}{2}(0 - 1) = \\dfrac{1}{2}$.",
+      "Cộng hai phần: $\\dfrac{1}{2} + \\dfrac{1}{2} = 1$."
+    ],
+    "solution": {
+      "text": "$I = \\dfrac{1}{2}(1 - 0) - \\dfrac{1}{2}(0 - 1) = \\dfrac{1}{2} + \\dfrac{1}{2} = 1$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "XUẤT SẮC! Hoàn thành trọn bộ **10 dòng cơ bản & 9 dòng mở rộng có cận**!",
+      "diagnostic_explanation": "Luôn kiểm tra dấu trừ trước $\\cot 2x$ và hệ số $\\dfrac{1}{2}$ do $a = 2$."
+    },
+    "metadata": {
+      "id6": "2D4V2-2",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "van_dung",
+      "content_focus": "cong_thuc",
+      "node_role": "practice_7",
+      "xp_reward": 20,
+      "source": "Bảng nguyên hàm mở rộng có cận - Dòng 9 & 10",
+      "error_tags": [
+        "sai_dau"
+      ]
+    }
+  }
+]

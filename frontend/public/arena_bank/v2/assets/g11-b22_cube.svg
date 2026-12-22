@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 270" width="360" height="270">
+  <rect width="360" height="270" rx="12" fill="#ffffff" stroke="#e5d5d7" stroke-width="1.5"/>
+  <!-- Cube ABCD.A'B'C'D': A back-left (hidden), B front-left, C front-right, D back-right -->
+  <!-- Coordinates:
+       A  = (115, 175)  [hidden]
+       B  = (65,  220)
+       C  = (220, 220)
+       D  = (270, 175)
+       A' = (115, 55)
+       B' = (65,  100)
+       C' = (220, 100)
+       D' = (270, 55)
+  -->
+  <!-- Hidden edges (dashed) -->
+  <g stroke="#7a6c6d" stroke-width="1.6" stroke-dasharray="5 4">
+    <line x1="115" y1="175" x2="65" y2="220"/>   <!-- AB -->
+    <line x1="115" y1="175" x2="270" y2="175"/>  <!-- AD -->
+    <line x1="115" y1="175" x2="115" y2="55"/>   <!-- AA' -->
+  </g>
+  <!-- Visible edges (solid) -->
+  <g stroke="#4b3f40" stroke-width="2" stroke-linejoin="round" fill="none">
+    <!-- Bottom front & right -->
+    <line x1="65" y1="220" x2="220" y2="220"/>   <!-- BC -->
+    <line x1="220" y1="220" x2="270" y2="175"/>  <!-- CD -->
+    <!-- Vertical visible -->
+    <line x1="65" y1="220" x2="65" y2="100"/>    <!-- BB' -->
+    <line x1="220" y1="220" x2="220" y2="100"/>  <!-- CC' -->
+    <line x1="270" y1="175" x2="270" y2="55"/>   <!-- DD' -->
+    <!-- Top face -->
+    <polygon points="115,55 65,100 220,100 270,55"/>
+  </g>
+  <!-- Subtle accent diagonals (only structure hints, no angle values) -->
+  <g stroke="#9d5c63" stroke-width="1.2" stroke-dasharray="3 3" opacity="0.6">
+    <line x1="115" y1="175" x2="220" y2="220"/>  <!-- AC -->
+    <line x1="65" y1="220" x2="270" y2="175"/>   <!-- BD -->
+  </g>
+  <!-- Vertices -->
+  <g fill="#4b3f40">
+    <circle cx="115" cy="175" r="3"/>
+    <circle cx="65" cy="220" r="3"/>
+    <circle cx="220" cy="220" r="3"/>
+    <circle cx="270" cy="175" r="3"/>
+    <circle cx="115" cy="55" r="3"/>
+    <circle cx="65" cy="100" r="3"/>
+    <circle cx="220" cy="100" r="3"/>
+    <circle cx="270" cy="55" r="3"/>
+  </g>
+  <!-- Labels -->
+  <g font-family="serif" font-style="italic" font-size="14" font-weight="700" fill="#4b3f40">
+    <text x="102" y="168">A</text>
+    <text x="48" y="232">B</text>
+    <text x="220" y="238">C</text>
+    <text x="278" y="180">D</text>
+    <text x="104" y="45">A'</text>
+    <text x="44" y="102">B'</text>
+    <text x="224" y="96">C'</text>
+    <text x="277" y="54">D'</text>
+  </g>
+</svg>

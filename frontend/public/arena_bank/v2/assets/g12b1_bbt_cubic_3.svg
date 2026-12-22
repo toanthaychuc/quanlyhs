@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 166" width="460" height="166">
+<defs>
+    <marker id="bbtArr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#9d5c63" />
+    </marker>
+  </defs>
+<rect x="1" y="1" width="458" height="164" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4" />
+<rect x="1" y="1" width="53" height="164" rx="7" fill="#f8fafc" />
+<line x1="54" y1="1" x2="54" y2="165" stroke="#1e293b" stroke-width="1.4" />
+<line x1="1" y1="34" x2="459" y2="34" stroke="#1e293b" stroke-width="1.4" />
+<line x1="1" y1="68" x2="459" y2="68" stroke="#1e293b" stroke-width="1.4" />
+<text x="27" y="22" text-anchor="middle" font-size="14.5" font-weight="600" fill="#1e293b" font-family="Georgia, 'Times New Roman', serif" font-style="italic">x</text>
+<text x="27" y="56" text-anchor="middle" font-size="14.5" font-weight="600" fill="#1e293b" font-family="Georgia, 'Times New Roman', serif" font-style="italic">y'</text>
+<text x="27" y="122" text-anchor="middle" font-size="14.5" font-weight="600" fill="#1e293b" font-family="Georgia, 'Times New Roman', serif" font-style="italic">y</text>
+<text x="72.0" y="22" text-anchor="start" font-size="13.5" font-weight="600" fill="#0f172a" font-family="system-ui, -apple-system, 'Be Vietnam Pro', sans-serif">−∞</text>
+<text x="72.0" y="148.0" text-anchor="start" font-size="13" font-weight="700" fill="#0f172a" font-family="system-ui, -apple-system, 'Be Vietnam Pro', sans-serif">−∞</text>
+<text x="192.0" y="22" text-anchor="middle" font-size="13.5" font-weight="600" fill="#0f172a" font-family="system-ui, -apple-system, 'Be Vietnam Pro', sans-serif">-1</text>
+<text x="192.0" y="56" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0f172a" font-family="system-ui, -apple-system, 'Be Vietnam Pro', sans-serif">0</text>
+<text x="192.0" y="90.0" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a" font-family="system-ui, -apple-system, 'Be Vietnam Pro', sans-serif">6</text>
+<text x="322.0" y="22" text-anchor="middle" font-size="13.5" font-weight="600" fill="#0f172a" font-family="system-ui, -apple-system, 'Be Vietnam Pro', sans-serif">1</text>
+<text x="322.0" y="56" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0f172a" font-family="system-ui, -apple-system, 'Be Vietnam Pro', sans-serif">0</text>
+<text x="322.0" y="148.0" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a" font-family="system-ui, -apple-system, 'Be Vietnam Pro', sans-serif">2</text>
+<text x="442.0" y="22" text-anchor="end" font-size="13.5" font-weight="600" fill="#0f172a" font-family="system-ui, -apple-system, 'Be Vietnam Pro', sans-serif">+∞</text>
+<text x="442.0" y="90.0" text-anchor="end" font-size="13" font-weight="700" fill="#0f172a" font-family="system-ui, -apple-system, 'Be Vietnam Pro', sans-serif">+∞</text>
+<text x="127.0" y="57" text-anchor="middle" font-size="16" font-weight="700" fill="#0f766e" font-family="system-ui, -apple-system, 'Be Vietnam Pro', sans-serif">+</text>
+<line x1="96.0" y1="144.0" x2="172.0" y2="86.0" stroke="#9d5c63" stroke-width="2" marker-end="url(#bbtArr)" />
+<text x="257.0" y="57" text-anchor="middle" font-size="16" font-weight="700" fill="#b91c1c" font-family="system-ui, -apple-system, 'Be Vietnam Pro', sans-serif">−</text>
+<line x1="212.0" y1="86.0" x2="302.0" y2="144.0" stroke="#9d5c63" stroke-width="2" marker-end="url(#bbtArr)" />
+<text x="387.0" y="57" text-anchor="middle" font-size="16" font-weight="700" fill="#0f766e" font-family="system-ui, -apple-system, 'Be Vietnam Pro', sans-serif">+</text>
+<line x1="342.0" y1="144.0" x2="418.0" y2="86.0" stroke="#9d5c63" stroke-width="2" marker-end="url(#bbtArr)" />
+</svg>

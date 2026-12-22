@@ -1,0 +1,2923 @@
+[
+  {
+    "id": "v2_g11_b27_s1_1",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g11-b27",
+    "stage": 1,
+    "metadata": {
+      "id6": "1H8N6-1",
+      "grade": 11,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Bài 27",
+      "error_tags": [
+        "nham_cong_thuc"
+      ]
+    },
+    "prompt": {
+      "text": "Hoàn thiện hai công thức cơ bản nhất cho **thể tích khối chóp** và **thể tích khối lăng trụ** (có diện tích đáy $S$ và chiều cao $h$):",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "V_{\\text{chóp}} = \\placeholder[s1]{}\\,S\\cdot h \\quad ; \\quad V_{\\text{lăng trụ}} = \\placeholder[s2]{}\\,S\\cdot h",
+      "word_bank": [
+        "\\dfrac{1}{3}",
+        "1",
+        "\\dfrac{1}{2}",
+        "\\dfrac{1}{6}"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "accepted_answers": [
+            "\\dfrac{1}{3}"
+          ]
+        },
+        {
+          "slot_id": "s2",
+          "accepted_answers": [
+            "1"
+          ]
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Khối chóp có đỉnh nhọn thu nhỏ lại nên chỉ chiếm $\\dfrac{1}{3}$ thể tích khối lăng trụ cùng đáy và chiều cao.",
+      "Khối lăng trụ có hai đáy bằng nhau nên $V = S \\cdot h$ (hệ số $1$).",
+      "Điền `1/3` và `1`."
+    ],
+    "solution": {
+      "text": "$V_{\\text{chóp}} = \\dfrac{1}{3}Sh$ và $V_{\\text{lăng trụ}} = Sh$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Thuộc nằm lòng! Tuyệt đối đừng bao giờ quên hệ số $\\dfrac{1}{3}$ ở khối chóp.",
+      "diagnostic_explanation": "Sai lầm phổ biến nhất khi thi là quên $\\dfrac{1}{3}$ ở chóp hoặc nhân nhầm $\\dfrac{1}{3}$ vào lăng trụ!"
+    }
+  },
+  {
+    "id": "v2_g11_b27_s1_2",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g11-b27",
+    "stage": 1,
+    "metadata": {
+      "id6": "1H8N6-1",
+      "grade": 11,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Bài 27",
+      "error_tags": [
+        "nham_cong_thuc"
+      ]
+    },
+    "prompt": {
+      "text": "Hoàn thiện **công thức thể tích khối chóp cụt đều** có chiều cao $h$ và diện tích hai đáy lần lượt là $S, S'$:",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "V = \\placeholder[s1]{}\\,h\\left(S + \\placeholder[s2]{} + S'\\right)",
+      "word_bank": [
+        "\\dfrac{1}{3}",
+        "\\sqrt{SS'}",
+        "\\dfrac{1}{2}",
+        "SS'"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "accepted_answers": [
+            "\\dfrac{1}{3}"
+          ]
+        },
+        {
+          "slot_id": "s2",
+          "accepted_answers": [
+            "\\sqrt{SS'}"
+          ]
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Thể tích chóp cụt có chung hệ số $\\dfrac{1}{3}h$ với khối chóp.",
+      "Bên trong ngoặc là tổng của hai diện tích đáy và **trung bình nhân** $\\sqrt{SS'}$ của chúng (để cùng đơn vị diện tích!).",
+      "Điền `1/3` và `\\sqrt{SS'}`."
+    ],
+    "solution": {
+      "text": "$V_{\\text{chóp cụt đều}} = \\dfrac{1}{3}h\\left(S + \\sqrt{SS'} + S'\\right)$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác! Kiểm tra nhanh khi $S' = S$ thì $V = \\dfrac{1}{3}h(3S) = Sh$ (trở về khối lăng trụ!).",
+      "diagnostic_explanation": "Khi $S' = 0$ công thức tự về $V = \\dfrac{1}{3}Sh$ (khối chóp) — mẹo kiểm tra cực hay!"
+    }
+  },
+  {
+    "id": "v2_g11_b27_s1_3",
+    "type": "speed_match",
+    "status": "published",
+    "topic_id": "g11-b27",
+    "stage": 1,
+    "metadata": {
+      "id6": "1H8N6-1",
+      "grade": 11,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Bài 27",
+      "error_tags": [
+        "nham_cong_thuc"
+      ]
+    },
+    "prompt": {
+      "text": "Ghép mỗi **hình khối** với **công thức thể tích** đúng của nó:",
+      "assets": []
+    },
+    "interaction_data": {
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "Hình lập phương cạnh $a$",
+          "right": "$a^3$"
+        },
+        {
+          "id": "p2",
+          "left": "Hình hộp chữ nhật ba kích thước $a, b, c$",
+          "right": "$abc$"
+        },
+        {
+          "id": "p3",
+          "left": "Tứ diện vuông $OABC$ ($OA=a, OB=b, OC=c$)",
+          "right": "$\\dfrac{1}{6}abc$"
+        },
+        {
+          "id": "p4",
+          "left": "Tứ diện đều cạnh $a$",
+          "right": "$\\dfrac{a^3\\sqrt{2}}{12}$"
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Với tứ diện vuông: $V = \\dfrac{1}{3} \\cdot \\left(\\dfrac{1}{2}ab\\right) \\cdot c = \\dfrac{1}{6}abc$.",
+      "Với tứ diện đều cạnh $a$: nhớ hằng số quen thuộc $\\dfrac{a^3\\sqrt{2}}{12}$.",
+      "Ghép đúng 4 cặp."
+    ],
+    "solution": {
+      "text": "Bộ 4 công thức tính nhanh thể tích cần thuộc lòng cho mọi kỳ thi.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Tốc độ nhớ công thức quá tốt!",
+      "diagnostic_explanation": "Lưu ý tứ diện vuông có hệ số $\\dfrac{1}{6}$ (vì $\\dfrac{1}{3} \\times \\dfrac{1}{2} = \\dfrac{1}{6}$)."
+    }
+  },
+  {
+    "id": "v2_g11_b27_s1_4",
+    "type": "speed_match",
+    "status": "published",
+    "topic_id": "g11-b27",
+    "stage": 1,
+    "metadata": {
+      "id6": "1H8N6-1",
+      "grade": 11,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Bài 27",
+      "error_tags": [
+        "nham_cong_thuc"
+      ]
+    },
+    "prompt": {
+      "text": "Ghép nhanh **hình phẳng đáy** với **công thức diện tích $S_{\\text{đáy}}$**:",
+      "assets": []
+    },
+    "interaction_data": {
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "Tam giác đều cạnh $a$",
+          "right": "$\\dfrac{a^2\\sqrt{3}}{4}$"
+        },
+        {
+          "id": "p2",
+          "left": "Tam giác vuông cạnh góc vuông $a, b$",
+          "right": "$\\dfrac{1}{2}ab$"
+        },
+        {
+          "id": "p3",
+          "left": "Hình thoi hai đường chéo $d_1, d_2$",
+          "right": "$\\dfrac{1}{2}d_1 d_2$"
+        },
+        {
+          "id": "p4",
+          "left": "Hình thang hai đáy $a, b$, chiều cao $h$",
+          "right": "$\\dfrac{1}{2}(a + b)h$"
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Diện tích hình vuông cạnh $a$ là $a^2$; tam giác đều cạnh $a$ là $\\dfrac{a^2\\sqrt{3}}{4}$.",
+      "Hình thoi bằng nửa tích hai đường chéo; hình thang bằng nửa tổng hai đáy nhân chiều cao.",
+      "Ghép đúng 4 cặp."
+    ],
+    "solution": {
+      "text": "Thuộc chắc 4 công thức diện tích đáy cơ bản nhất của bài thể tích.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Nền tảng vững vàng!",
+      "diagnostic_explanation": "Rất nhiều bài sai thể tích chỉ vì quên $\\dfrac{1}{2}$ trong diện tích tam giác hoặc hình thoi!"
+    }
+  },
+  {
+    "id": "v2_g11_b27_s1_5",
+    "type": "mcq",
+    "status": "published",
+    "topic_id": "g11-b27",
+    "stage": 1,
+    "metadata": {
+      "id6": "1H8N6-1",
+      "grade": 11,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "Exambank 1H8N6-1",
+      "error_tags": [
+        "sai_tinh_toan"
+      ]
+    },
+    "prompt": {
+      "text": "Nếu tăng **mỗi cạnh** của một hình lập phương lên **$k$ lần** ($k > 0$) thì thể tích của nó tăng lên bao nhiêu lần?",
+      "assets": []
+    },
+    "interaction_data": {
+      "layout": "grid2",
+      "options": [
+        {
+          "id": "A",
+          "text": "$k^3$ lần",
+          "is_true": true
+        },
+        {
+          "id": "B",
+          "text": "$k$ lần",
+          "is_true": false
+        },
+        {
+          "id": "C",
+          "text": "$k^2$ lần",
+          "is_true": false
+        },
+        {
+          "id": "D",
+          "text": "$3k$ lần",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Thể tích ban đầu là $V = a^3$.",
+      "Thể tích mới là $V' = (ka)^3 = k^3 a^3$.",
+      "Tỉ số $\\dfrac{V'}{V} = k^3$."
+    ],
+    "solution": {
+      "text": "Khi tăng đồng dạng mọi chiều dài lên $k$ lần, diện tích tăng $k^2$ lần còn thể tích tăng $k^3$ lần.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác! Tăng cạnh $2$ lần thì thể tích tăng tới $2^3 = 8$ lần!",
+      "diagnostic_explanation": "Đừng nhầm với diện tích ($k^2$) hay độ dài ($k$)."
+    }
+  },
+  {
+    "id": "v2_g11_b27_s1_6",
+    "type": "swipe_true_false",
+    "status": "published",
+    "topic_id": "g11-b27",
+    "stage": 1,
+    "metadata": {
+      "id6": "1H8H6-1",
+      "grade": 11,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "Exambank 1H8H6-1",
+      "error_tags": [
+        "bay_ly_thuyet"
+      ]
+    },
+    "prompt": {
+      "text": "Quẹt Đúng / Sai cho các mệnh đề sau về **thể tích khối đa diện**:",
+      "assets": []
+    },
+    "interaction_data": {
+      "statements": [
+        {
+          "stmt_id": "t1",
+          "text": "Chiều cao của khối lăng trụ xiên bằng khoảng cách giữa hai mặt phẳng chứa hai đáy.",
+          "is_true": true
+        },
+        {
+          "stmt_id": "t2",
+          "text": "Hai khối chóp có cùng diện tích đáy và cùng chiều cao thì có thể tích bằng nhau.",
+          "is_true": true
+        },
+        {
+          "stmt_id": "t3",
+          "text": "Thể tích khối lăng trụ xiên luôn bằng diện tích đáy nhân độ dài cạnh bên.",
+          "is_true": false
+        },
+        {
+          "stmt_id": "t4",
+          "text": "Trong khối chóp cụt đều, chiều cao là khoảng cách giữa hai mặt phẳng đáy.",
+          "is_true": true
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Ở lăng trụ **xiên**, cạnh bên nghiêng góc $\\alpha$ với đáy nên chiều cao chỉ bằng $h = AA' \\sin\\alpha < AA'$!",
+      "T3 chỉ đúng cho lăng trụ **đứng**.",
+      "Quẹt Đúng – Đúng – Sai – Đúng."
+    ],
+    "solution": {
+      "text": "T3 sai vì ở lăng trụ xiên phải nhân với chiều cao $h = AA'\\sin\\alpha$, không phải cạnh bên $AA'$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Rất tỉnh táo! Đây là bẫy kinh điển của bài lăng trụ xiên.",
+      "diagnostic_explanation": "Mọi công thức thể tích đều dùng **chiều cao vuông góc** $h$, không bao giờ dùng đường xiên."
+    }
+  },
+  {
+    "id": "v2_g11_b27_s1_7",
+    "type": "bucket_sorting",
+    "status": "published",
+    "topic_id": "g11-b27",
+    "stage": 1,
+    "metadata": {
+      "id6": "1H8H6-1",
+      "grade": 11,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Bài 27",
+      "error_tags": [
+        "nham_cong_thuc"
+      ]
+    },
+    "prompt": {
+      "text": "Phân loại các công thức sau vào đúng nhóm **Có hệ số $\\dfrac{1}{3}$** hoặc **Không có hệ số $\\dfrac{1}{3}$**:",
+      "assets": []
+    },
+    "interaction_data": {
+      "buckets": [
+        {
+          "id": "third",
+          "label": "Có $\\dfrac{1}{3}$"
+        },
+        {
+          "id": "no_third",
+          "label": "Không có $\\dfrac{1}{3}$"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "content": "Khối chóp tam giác",
+          "correct_bucket_id": "third"
+        },
+        {
+          "id": "i2",
+          "content": "Khối chóp cụt đều",
+          "correct_bucket_id": "third"
+        },
+        {
+          "id": "i3",
+          "content": "Khối lăng trụ xiên",
+          "correct_bucket_id": "no_third"
+        },
+        {
+          "id": "i4",
+          "content": "Khối hộp chữ nhật",
+          "correct_bucket_id": "no_third"
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Mọi khối có họ hàng với **chóp** (chóp, chóp cụt, tứ diện) đều có hệ số $\\dfrac{1}{3}$.",
+      "Mọi khối có họ hàng với **lăng trụ** (lăng trụ đứng, xiên, hộp, lập phương) đều không có $\\dfrac{1}{3}$.",
+      "Phân loại 2 – 2."
+    ],
+    "solution": {
+      "text": "Chóp & chóp cụt đều có $\\dfrac{1}{3}$; lăng trụ & hộp không có $\\dfrac{1}{3}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Quá rõ ràng! Nhớ nhóm là không bao giờ lẫn.",
+      "diagnostic_explanation": "Lần nào viết công thức $V$ cũng tự nhẩm lại: \"chóp có $\\dfrac{1}{3}$, lăng trụ không\"."
+    }
+  },
+  {
+    "id": "v2_g11_b27_drill_1",
+    "type": "mcq",
+    "status": "published",
+    "topic_id": "g11-b27",
+    "stage": 1,
+    "metadata": {
+      "id6": "1H8N6-2",
+      "grade": 11,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "Exambank 1H8N6-2",
+      "error_tags": [
+        "sai_tinh_toan"
+      ],
+      "node_role": "drill"
+    },
+    "prompt": {
+      "text": "Một khối chóp có **diện tích đáy $S = 12$** và **chiều cao $h = 5$**. Thể tích của khối chóp bằng:",
+      "assets": []
+    },
+    "interaction_data": {
+      "layout": "grid2",
+      "options": [
+        {
+          "id": "A",
+          "text": "$20$",
+          "is_true": true
+        },
+        {
+          "id": "B",
+          "text": "$60$",
+          "is_true": false
+        },
+        {
+          "id": "C",
+          "text": "$30$",
+          "is_true": false
+        },
+        {
+          "id": "D",
+          "text": "$15$",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Khối chóp có hệ số $\\dfrac{1}{3}$.",
+      "$V = \\dfrac{1}{3} \\cdot 12 \\cdot 5 = 4 \\cdot 5 = 20$.",
+      "Đừng chọn $60$ (quên chia $3$)."
+    ],
+    "solution": {
+      "text": "$V = \\dfrac{1}{3}Sh = \\dfrac{1}{3}\\cdot 12\\cdot 5 = 20$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác! Chia $12$ cho $3$ trước để nhẩm siêu nhanh.",
+      "diagnostic_explanation": "Đáp án $60$ là bẫy cho những ai quên $\\dfrac{1}{3}$!"
+    }
+  },
+  {
+    "id": "v2_g11_b27_drill_2",
+    "type": "mcq",
+    "status": "published",
+    "topic_id": "g11-b27",
+    "stage": 1,
+    "metadata": {
+      "id6": "1H8N6-2",
+      "grade": 11,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "Exambank 1H8N6-2",
+      "error_tags": [
+        "sai_tinh_toan"
+      ],
+      "node_role": "drill"
+    },
+    "prompt": {
+      "text": "Một khối **chóp** có thể tích **$V = 24$** và diện tích đáy **$S = 8$**. Chiều cao $h$ của khối chóp bằng:",
+      "assets": []
+    },
+    "interaction_data": {
+      "layout": "grid2",
+      "options": [
+        {
+          "id": "A",
+          "text": "$9$",
+          "is_true": true
+        },
+        {
+          "id": "B",
+          "text": "$3$",
+          "is_true": false
+        },
+        {
+          "id": "C",
+          "text": "$6$",
+          "is_true": false
+        },
+        {
+          "id": "D",
+          "text": "$12$",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Từ $V = \\dfrac{1}{3}Sh$ suy ngược ra $h = \\dfrac{3V}{S}$.",
+      "$h = \\dfrac{3 \\cdot 24}{8} = 3 \\cdot 3 = 9$.",
+      "Kiểm tra lại: $\\dfrac{1}{3} \\cdot 8 \\cdot 9 = 24$ đúng!"
+    ],
+    "solution": {
+      "text": "$h = \\dfrac{3V}{S} = \\dfrac{3\\cdot 24}{8} = 9$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Rất nhanh! Luôn nhớ nhân $3$ khi tính ngược chiều cao khối chóp.",
+      "diagnostic_explanation": "Đừng lấy $24 / 8 = 3$ — đó là chiều cao của khối **lăng trụ**."
+    }
+  },
+  {
+    "id": "v2_g11_b27_drill_3",
+    "type": "speed_match",
+    "status": "published",
+    "topic_id": "g11-b27",
+    "stage": 1,
+    "metadata": {
+      "id6": "1H8N6-2",
+      "grade": 11,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Bài 27",
+      "error_tags": [
+        "sai_tinh_toan"
+      ],
+      "node_role": "drill"
+    },
+    "prompt": {
+      "text": "Ghép nhanh mỗi **khối đa diện** với **thể tích** của nó:",
+      "assets": []
+    },
+    "interaction_data": {
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "Khối lập phương cạnh $2a$",
+          "right": "$8a^3$"
+        },
+        {
+          "id": "p2",
+          "left": "Hộp chữ nhật $2a \\times 3a \\times 4a$",
+          "right": "$24a^3$"
+        },
+        {
+          "id": "p3",
+          "left": "Tứ diện vuông $OA = 2a, OB = 3a, OC = 4a$",
+          "right": "$4a^3$"
+        },
+        {
+          "id": "p4",
+          "left": "Lăng trụ $S = 6a^2, h = 5a$",
+          "right": "$30a^3$"
+        }
+      ]
+    },
+    "socratic_hints": [
+      "$(2a)^3 = 8a^3$; $2\\cdot 3\\cdot 4 = 24$.",
+      "Tứ diện vuông: $\\dfrac{1}{6}\\cdot 24 = 4a^3$.",
+      "Lăng trụ: $6\\cdot 5 = 30a^3$."
+    ],
+    "solution": {
+      "text": "Tính nhẩm chuẩn xác cả 4 công thức cơ bản.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Phản xạ số học cực bén!",
+      "diagnostic_explanation": "Cẩn thận $(2a)^3 = 8a^3$, không phải $2a^3$ hay $6a^3$!"
+    }
+  },
+  {
+    "id": "v2_g11_b27_drill_4",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g11-b27",
+    "stage": 1,
+    "metadata": {
+      "id6": "1H8N6-2",
+      "grade": 11,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "Exambank 1H8N6-2",
+      "error_tags": [
+        "nham_cong_thuc"
+      ],
+      "node_role": "drill"
+    },
+    "prompt": {
+      "text": "Điền biểu thức đúng để tính nhanh **diện tích đáy** và **thể tích** của hình chóp $S.ABC$ đáy tam giác đều cạnh $a$, $SA \\perp (ABC)$, $SA = h$:",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "S_{\\triangle ABC} = \\placeholder[s1]{} \\implies V_{S.ABC} = \\dfrac{1}{3} \\cdot S_{\\triangle ABC} \\cdot h = \\placeholder[s2]{}",
+      "word_bank": [
+        "\\dfrac{a^2\\sqrt{3}}{4}",
+        "\\dfrac{a^2 h\\sqrt{3}}{12}",
+        "\\dfrac{a^2 h\\sqrt{3}}{4}",
+        "\\dfrac{a^2\\sqrt{3}}{2}"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "accepted_answers": [
+            "\\dfrac{a^2\\sqrt{3}}{4}"
+          ]
+        },
+        {
+          "slot_id": "s2",
+          "accepted_answers": [
+            "\\dfrac{a^2 h\\sqrt{3}}{12}"
+          ]
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Diện tích tam giác đều cạnh $a$ là $\\dfrac{a^2\\sqrt{3}}{4}$.",
+      "Nhân thêm $\\dfrac{1}{3}h$ vào mẫu số $3 \\cdot 4 = 12$.",
+      "Được $\\dfrac{a^2 h\\sqrt{3}}{12}$."
+    ],
+    "solution": {
+      "text": "$S = \\dfrac{a^2\\sqrt{3}}{4} \\implies V = \\dfrac{1}{3}\\cdot\\dfrac{a^2\\sqrt{3}}{4}\\cdot h = \\dfrac{a^2 h\\sqrt{3}}{12}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác! Mẫu số $12$ rất quen thuộc với chóp tam giác đều.",
+      "diagnostic_explanation": "Phân biệt với **lăng trụ** tam giác đều (mẫu số là $4$, không phải $12$!)."
+    }
+  },
+  {
+    "id": "v2_g11_b27_drill_5",
+    "type": "elimination_drill",
+    "status": "published",
+    "topic_id": "g11-b27",
+    "stage": 1,
+    "metadata": {
+      "id6": "1H8H6-2",
+      "grade": 11,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "Exambank 1H8H6-2",
+      "error_tags": [
+        "bay_ly_thuyet"
+      ],
+      "node_role": "drill"
+    },
+    "prompt": {
+      "text": "Cho **hình lập phương $ABCD.A'B'C'D'$** có thể tích **$V = 64$**. Chạm để **loại 2 khẳng định SAI**:",
+      "assets": [
+        "/arena_bank/v2/assets/g11-b22_cube.svg"
+      ]
+    },
+    "interaction_data": {
+      "layout": "text_list",
+      "time_limit_sec": 18,
+      "eliminate_count": 2,
+      "options": [
+        {
+          "id": "A",
+          "text": "Cạnh hình lập phương bằng $4$",
+          "is_obviously_wrong": false
+        },
+        {
+          "id": "B",
+          "text": "Đường chéo mặt bên bằng $4\\sqrt{2}$",
+          "is_obviously_wrong": false
+        },
+        {
+          "id": "C",
+          "text": "Cạnh hình lập phương bằng $8$ (nhầm $8^2 = 64$)",
+          "is_obviously_wrong": true
+        },
+        {
+          "id": "D",
+          "text": "Thể tích chóp $A'.ABCD$ bằng $32$ (nhầm $\\dfrac{1}{2}$ thay vì $\\dfrac{1}{3}$)",
+          "is_obviously_wrong": true
+        }
+      ]
+    },
+    "socratic_hints": [
+      "$a^3 = 64 \\implies a = 4$ (chứ không phải $8$!).",
+      "Thể tích khối chóp $A'.ABCD$ cùng đáy và chiều cao với lập phương nên bằng $\\dfrac{64}{3}$, không phải $32$!",
+      "Loại C và D."
+    ],
+    "solution": {
+      "text": "$a = \\sqrt[3]{64} = 4$ và $V_{A'.ABCD} = \\dfrac{1}{3}V = \\dfrac{64}{3}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Quá chuẩn! Bắt gọn cả bẫy căn bậc 2 và bẫy hệ số $\\dfrac{1}{2}$.",
+      "diagnostic_explanation": "Nhớ khai căn **bậc 3** khi biết thể tích lập phương!"
+    }
+  },
+  {
+    "id": "v2_g11_b27_drill_6",
+    "type": "swipe_true_false",
+    "status": "published",
+    "topic_id": "g11-b27",
+    "stage": 1,
+    "metadata": {
+      "id6": "1H8H6-2",
+      "grade": 11,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "Exambank 1H8H6-2",
+      "error_tags": [
+        "bay_ly_thuyet"
+      ],
+      "node_role": "drill"
+    },
+    "prompt": {
+      "text": "Cho hình chóp $S.ABCD$ đáy **hình vuông** cạnh $a$, $SA \\perp (ABCD)$, $SA = 3a$. Quẹt Đúng / Sai:",
+      "assets": [
+        "/arena_bank/v2/assets/g11-b22_pyramid_sabcd.svg"
+      ]
+    },
+    "interaction_data": {
+      "statements": [
+        {
+          "stmt_id": "t1",
+          "text": "$V_{S.ABCD} = a^3$.",
+          "is_true": true
+        },
+        {
+          "stmt_id": "t2",
+          "text": "$V_{S.ABC} = \\dfrac{a^3}{2}$.",
+          "is_true": true
+        },
+        {
+          "stmt_id": "t3",
+          "text": "$V_{S.ACD} = V_{S.BCD}$.",
+          "is_true": true
+        },
+        {
+          "stmt_id": "t4",
+          "text": "Nếu tăng $SA$ gấp đôi và giữ nguyên đáy thì thể tích tăng gấp $8$ lần.",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Tính $V_{S.ABCD} = \\dfrac{1}{3}a^2\\cdot 3a = a^3$.",
+      "Vì $S_{\\triangle ABC} = S_{\\triangle ACD} = S_{\\triangle BCD} = \\dfrac{a^2}{2}$, mỗi chóp con đều có thể tích $\\dfrac{a^3}{2}$.",
+      "Chỉ tăng duy nhất $SA$ gấp đôi (giữ nguyên đáy) thì $V$ chỉ tăng gấp **$2$ lần**, không phải $8$ lần!"
+    ],
+    "solution": {
+      "text": "T1, T2, T3 đúng; T4 sai vì chỉ tăng 1 chiều ($h$) gấp 2 thì thể tích tăng gấp 2 lần.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Cực tỉnh táo! Phân biệt rõ tăng *1 kích thước* với tăng *tất cả kích thước*.",
+      "diagnostic_explanation": "Tăng $h$ gấp 2 và giữ nguyên $S$ thì $V' = \\dfrac{1}{3}S(2h) = 2V$."
+    }
+  },
+  {
+    "id": "v2_g11_b27_drill_7",
+    "type": "mcq",
+    "status": "published",
+    "topic_id": "g11-b27",
+    "stage": 1,
+    "metadata": {
+      "id6": "1H8N6-2",
+      "grade": 11,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "Exambank 1H8N6-2",
+      "error_tags": [
+        "sai_tinh_toan"
+      ],
+      "node_role": "drill"
+    },
+    "prompt": {
+      "text": "Cho **hình chóp $S.ABCD$** có đáy $ABCD$ là hình thoi với hai đường chéo $AC = 4$, $BD = 6$ và chiều cao $SO = 5$. Thể tích khối chóp bằng:",
+      "assets": [
+        "/arena_bank/v2/assets/g11-b24_pyramid_so.svg"
+      ]
+    },
+    "interaction_data": {
+      "layout": "grid2",
+      "options": [
+        {
+          "id": "A",
+          "text": "$20$",
+          "is_true": true
+        },
+        {
+          "id": "B",
+          "text": "$40$",
+          "is_true": false
+        },
+        {
+          "id": "C",
+          "text": "$60$",
+          "is_true": false
+        },
+        {
+          "id": "D",
+          "text": "$120$",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Diện tích hình thoi bằng nửa tích hai đường chéo: $S = \\dfrac{1}{2} \\cdot 4 \\cdot 6 = 12$.",
+      "Thể tích chóp: $V = \\dfrac{1}{3} \\cdot 12 \\cdot 5 = 20$.",
+      "Chọn A."
+    ],
+    "solution": {
+      "text": "$S = \\dfrac{1}{2}\\cdot 4\\cdot 6 = 12 \\implies V = \\dfrac{1}{3}\\cdot 12\\cdot 5 = 20$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác! Cẩn thận không quên cả $\\dfrac{1}{2}$ (hình thoi) lẫn $\\dfrac{1}{3}$ (khối chóp)!",
+      "diagnostic_explanation": "Thủ thuật tính nhanh cho chóp đáy thoi: $V = \\dfrac{1}{6}\\cdot AC\\cdot BD\\cdot SO$."
+    }
+  },
+  {
+    "id": "v2_g11_b27_p1_1",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b27",
+    "stage": 2,
+    "metadata": {
+      "id6": "1H8H6-2",
+      "grade": 11,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Bài 27",
+      "error_tags": [
+        "sai_tinh_toan"
+      ],
+      "node_role": "practice_1"
+    },
+    "prompt": {
+      "text": "Cho hình chóp $S.ABCD$ đáy vuông cạnh $a$, $SA \\perp (ABCD)$ và **$SA = 3a$**. Tính **$V_{S.ABCD}$**.",
+      "assets": [
+        "/arena_bank/v2/assets/g11-b22_pyramid_sabcd.svg"
+      ]
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Diện tích đáy hình vuông: $S_{ABCD} = a^2$. Chiều cao $h = SA = 3a$."
+          },
+          {
+            "kind": "math",
+            "text": "Thể tích khối chóp: $V = \\dfrac{1}{3}\\cdot S_{ABCD}\\cdot SA = \\dfrac{1}{3}\\cdot a^2\\cdot 3a = \\placeholder[ans]{}$."
+          }
+        ],
+        "slots": {
+          "ans": {
+            "accepted": [
+              "a^3"
+            ],
+            "bank": [
+              "a^3",
+              "3a^3",
+              "\\dfrac{a^3}{3}",
+              "a^2"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Diện tích hình vuông cạnh $a$ là $a^2$.",
+      "Số $\\dfrac{1}{3}$ triệt tiêu gọn với số $3$ của $SA = 3a$.",
+      "Kết quả là $a^3$."
+    ],
+    "solution": {
+      "text": "$V = \\dfrac{1}{3}\\cdot a^2\\cdot 3a = a^3$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Mở màn siêu ngọt!",
+      "diagnostic_explanation": "Kiểm tra đơn vị bậc 3 ($a^3$) là đúng đơn vị thể tích."
+    }
+  },
+  {
+    "id": "v2_g11_b27_p1_2",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b27",
+    "stage": 2,
+    "metadata": {
+      "id6": "1H8H6-2",
+      "grade": 11,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "Exambank 1H8H6-2",
+      "error_tags": [
+        "sai_tinh_toan"
+      ],
+      "node_role": "practice_1"
+    },
+    "prompt": {
+      "text": "Cho hình chóp $S.ABCD$ đáy **hình chữ nhật** có $AB = a$, $AD = 2a$, $SA \\perp (ABCD)$ và **$SA = a\\sqrt{3}$**. Tính **$V_{S.ABCD}$**.",
+      "assets": [
+        "/arena_bank/v2/assets/g11-b22_pyramid_sabcd.svg"
+      ]
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Diện tích đáy: $S_{ABCD} = AB\\cdot AD = \\placeholder[s]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Thể tích: $V = \\dfrac{1}{3}\\cdot 2a^2\\cdot a\\sqrt{3} = \\placeholder[ans]{}$."
+          }
+        ],
+        "slots": {
+          "s": {
+            "accepted": [
+              "2a^2"
+            ],
+            "bank": [
+              "2a^2",
+              "a^2",
+              "3a^2",
+              "4a^2"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "\\dfrac{2a^3\\sqrt{3}}{3}"
+            ],
+            "bank": [
+              "\\dfrac{2a^3\\sqrt{3}}{3}",
+              "2a^3\\sqrt{3}",
+              "\\dfrac{a^3\\sqrt{3}}{3}",
+              "\\dfrac{2a^3}{3}"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Diện tích hình chữ nhật là $a \\cdot 2a = 2a^2$.",
+      "Nhân $\\dfrac{1}{3}$ với $2a^2 \\cdot a\\sqrt{3}$.",
+      "Được $\\dfrac{2a^3\\sqrt{3}}{3}$."
+    ],
+    "solution": {
+      "text": "$S = 2a^2 \\implies V = \\dfrac{1}{3}\\cdot 2a^2\\cdot a\\sqrt{3} = \\dfrac{2a^3\\sqrt{3}}{3}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác! Rất sạch sẽ.",
+      "diagnostic_explanation": "Không quên nhân $2$ từ cạnh $AD = 2a$ và chia $3$ từ công thức chóp."
+    }
+  },
+  {
+    "id": "v2_g11_b27_p1_3",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b27",
+    "stage": 2,
+    "metadata": {
+      "id6": "1H8V6-2",
+      "grade": 11,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "van_dung",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Bài 27",
+      "error_tags": [
+        "sai_tinh_toan"
+      ],
+      "node_role": "practice_1"
+    },
+    "prompt": {
+      "text": "Cho hình chóp $S.ABCD$ đáy **hình vuông** cạnh $a$, $SA \\perp (ABCD)$. Biết góc giữa đường thẳng **$SC$ và mặt đáy bằng $45^\\circ$**. Tính **$V_{S.ABCD}$**.",
+      "assets": [
+        "/arena_bank/v2/assets/g11-b22_pyramid_sabcd.svg"
+      ]
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Vì $SA \\perp (ABCD)$ nên $(SC, (ABCD)) = \\widehat{SCA} = 45^\\circ$. Đáy vuông có $AC = \\placeholder[ac]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Trong $\\triangle SAC$ vuông cân tại $A$: $SA = AC\\cdot\\tan 45^\\circ = a\\sqrt{2}$."
+          },
+          {
+            "kind": "math",
+            "text": "Vậy $V = \\dfrac{1}{3}\\cdot a^2\\cdot a\\sqrt{2} = \\placeholder[ans]{}$."
+          }
+        ],
+        "slots": {
+          "ac": {
+            "accepted": [
+              "a\\sqrt{2}"
+            ],
+            "bank": [
+              "a\\sqrt{2}",
+              "a",
+              "2a",
+              "a\\sqrt{3}"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "\\dfrac{a^3\\sqrt{2}}{3}"
+            ],
+            "bank": [
+              "\\dfrac{a^3\\sqrt{2}}{3}",
+              "a^3\\sqrt{2}",
+              "\\dfrac{a^3}{3}",
+              "\\dfrac{a^3\\sqrt{3}}{3}"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Nhờ Bài 24, $(SC, (ABCD)) = \\widehat{SCA} = 45^\\circ$.",
+      "Đường chéo đáy $AC = a\\sqrt{2}$, nên $SA = AC = a\\sqrt{2}$.",
+      "Thay vào $V = \\dfrac{1}{3}a^2\\cdot a\\sqrt{2} = \\dfrac{a^3\\sqrt{2}}{3}$."
+    ],
+    "solution": {
+      "text": "$AC = a\\sqrt{2} \\implies SA = a\\sqrt{2} \\implies V = \\dfrac{a^3\\sqrt{2}}{3}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Kết nối hoàn hảo giữa Bài 24 (góc) và Bài 27 (thể tích)!",
+      "diagnostic_explanation": "Cẩn thận đừng lấy nhầm $SA = AB = a$ (đó là khi $(SB, (ABCD)) = 45^\\circ$!)."
+    }
+  },
+  {
+    "id": "v2_g11_b27_p1_4",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b27",
+    "stage": 2,
+    "metadata": {
+      "id6": "1H8V6-2",
+      "grade": 11,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "van_dung",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "Exambank 1H8V6-2",
+      "error_tags": [
+        "sai_tinh_toan"
+      ],
+      "node_role": "practice_1"
+    },
+    "prompt": {
+      "text": "Cho hình chóp $S.ABCD$ đáy **hình vuông** cạnh $a$, $SA \\perp (ABCD)$. Biết góc nhị diện **$[S, BC, A] = 60^\\circ$**. Tính **$V_{S.ABCD}$**.",
+      "assets": [
+        "/arena_bank/v2/assets/g11-b22_pyramid_sabcd.svg"
+      ]
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Vì $BC \\perp (SAB)$ nên góc phẳng nhị diện $[S, BC, A]$ là $\\widehat{SBA} = 60^\\circ$."
+          },
+          {
+            "kind": "math",
+            "text": "Chiều cao $SA = AB\\cdot\\tan 60^\\circ = \\placeholder[sa]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Thể tích: $V = \\dfrac{1}{3}\\cdot a^2\\cdot a\\sqrt{3} = \\placeholder[ans]{}$."
+          }
+        ],
+        "slots": {
+          "sa": {
+            "accepted": [
+              "a\\sqrt{3}"
+            ],
+            "bank": [
+              "a\\sqrt{3}",
+              "\\dfrac{a\\sqrt{3}}{3}",
+              "a\\sqrt{2}",
+              "a"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "\\dfrac{a^3\\sqrt{3}}{3}"
+            ],
+            "bank": [
+              "\\dfrac{a^3\\sqrt{3}}{3}",
+              "a^3\\sqrt{3}",
+              "\\dfrac{a^3\\sqrt{3}}{9}",
+              "\\dfrac{a^3}{3}"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Từ Bài 25, góc phẳng nhị diện $[S, BC, A]$ là $\\widehat{SBA} = 60^\\circ$.",
+      "Tính $SA = a \\cdot \\tan 60^\\circ = a\\sqrt{3}$.",
+      "Thay vào $V = \\dfrac{1}{3}a^2\\cdot a\\sqrt{3} = \\dfrac{a^3\\sqrt{3}}{3}$."
+    ],
+    "solution": {
+      "text": "$SA = a\\sqrt{3} \\implies V = \\dfrac{1}{3}\\cdot a^2\\cdot a\\sqrt{3} = \\dfrac{a^3\\sqrt{3}}{3}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! Đúng góc nhị diện, đúng thể tích.",
+      "diagnostic_explanation": "Kiểm tra nhanh: $\\tan 60^\\circ = \\sqrt{3}$ (không phải $\\dfrac{\\sqrt{3}}{3}$)."
+    }
+  },
+  {
+    "id": "v2_g11_b27_p1_5",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b27",
+    "stage": 2,
+    "metadata": {
+      "id6": "1H8V6-2",
+      "grade": 11,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "van_dung",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Bài 27",
+      "error_tags": [
+        "sai_tinh_toan"
+      ],
+      "node_role": "practice_1"
+    },
+    "prompt": {
+      "text": "Cho **hình chóp tứ giác đều $S.ABCD$** tâm $O$ có **tất cả các cạnh đều bằng $a$**. Tính **$V_{S.ABCD}$**.",
+      "assets": [
+        "/arena_bank/v2/assets/g11-b24_pyramid_so.svg"
+      ]
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Có $OA = \\dfrac{a\\sqrt{2}}{2}$, $SA = a \\implies SO = \\sqrt{SA^2 - OA^2} = \\sqrt{a^2 - \\dfrac{a^2}{2}} = \\placeholder[so]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Vậy $V_{S.ABCD} = \\dfrac{1}{3}\\cdot a^2\\cdot \\dfrac{a\\sqrt{2}}{2} = \\placeholder[ans]{}$."
+          }
+        ],
+        "slots": {
+          "so": {
+            "accepted": [
+              "\\dfrac{a\\sqrt{2}}{2}"
+            ],
+            "bank": [
+              "\\dfrac{a\\sqrt{2}}{2}",
+              "\\dfrac{a\\sqrt{3}}{2}",
+              "a\\sqrt{2}",
+              "\\dfrac{a}{2}"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "\\dfrac{a^3\\sqrt{2}}{6}"
+            ],
+            "bank": [
+              "\\dfrac{a^3\\sqrt{2}}{6}",
+              "\\dfrac{a^3\\sqrt{2}}{3}",
+              "\\dfrac{a^3\\sqrt{3}}{6}",
+              "\\dfrac{a^3\\sqrt{2}}{2}"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Trong chóp đều tất cả cạnh $a$, chiều cao $SO = \\dfrac{a\\sqrt{2}}{2}$ (bằng nửa đường chéo đáy).",
+      "Thay vào $V = \\dfrac{1}{3} \\cdot a^2 \\cdot \\dfrac{a\\sqrt{2}}{2}$.",
+      "Mẫu số $3 \\cdot 2 = 6$, được $\\dfrac{a^3\\sqrt{2}}{6}$."
+    ],
+    "solution": {
+      "text": "$SO = \\dfrac{a\\sqrt{2}}{2} \\implies V = \\dfrac{a^3\\sqrt{2}}{6}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Hằng số vàng đáng nhớ! Một nửa bát diện đều có thể tích $\\dfrac{a^3\\sqrt{2}}{6}$ (cả bát diện đều là $\\dfrac{a^3\\sqrt{2}}{3}$).",
+      "diagnostic_explanation": "Sai lầm hay gặp nhất là tưởng chiều cao bằng cạnh bên $a$!"
+    }
+  },
+  {
+    "id": "v2_g11_b27_p1_6",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b27",
+    "stage": 2,
+    "metadata": {
+      "id6": "1H8H6-2",
+      "grade": 11,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "Exambank 1H8H6-2",
+      "error_tags": [
+        "sai_tinh_toan"
+      ],
+      "node_role": "practice_1"
+    },
+    "prompt": {
+      "text": "Cho hình chóp $S.ABC$ đáy $\\triangle ABC$ **đều cạnh $a$**, $SA \\perp (ABC)$ và **$SA = 2a$**. Tính **$V_{S.ABC}$**.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Diện tích tam giác đều: $S_{ABC} = \\placeholder[s]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Thể tích: $V = \\dfrac{1}{3}\\cdot \\dfrac{a^2\\sqrt{3}}{4}\\cdot 2a = \\placeholder[ans]{}$."
+          }
+        ],
+        "slots": {
+          "s": {
+            "accepted": [
+              "\\dfrac{a^2\\sqrt{3}}{4}"
+            ],
+            "bank": [
+              "\\dfrac{a^2\\sqrt{3}}{4}",
+              "\\dfrac{a^2\\sqrt{3}}{2}",
+              "a^2\\sqrt{3}",
+              "\\dfrac{a^2}{2}"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "\\dfrac{a^3\\sqrt{3}}{6}"
+            ],
+            "bank": [
+              "\\dfrac{a^3\\sqrt{3}}{6}",
+              "\\dfrac{a^3\\sqrt{3}}{12}",
+              "\\dfrac{a^3\\sqrt{3}}{3}",
+              "\\dfrac{a^3\\sqrt{3}}{2}"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "$S_{\\triangle ABC} = \\dfrac{a^2\\sqrt{3}}{4}$.",
+      "Rút gọn $2$ ở tử với $4$ ở mẫu còn $2$, nhân tiếp với $3$ được mẫu số $6$.",
+      "Kết quả là $\\dfrac{a^3\\sqrt{3}}{6}$."
+    ],
+    "solution": {
+      "text": "$V = \\dfrac{1}{3}\\cdot\\dfrac{a^2\\sqrt{3}}{4}\\cdot 2a = \\dfrac{a^3\\sqrt{3}}{6}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! Rút gọn rất gọn.",
+      "diagnostic_explanation": "Kiểm tra $2 / 12 = 1 / 6$!"
+    }
+  },
+  {
+    "id": "v2_g11_b27_p1_7",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b27",
+    "stage": 2,
+    "metadata": {
+      "id6": "1H8H6-2",
+      "grade": 11,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "Exambank 1H8H6-2",
+      "error_tags": [
+        "sai_tinh_toan"
+      ],
+      "node_role": "practice_1"
+    },
+    "prompt": {
+      "text": "Cho hình chóp $S.ABCD$ đáy là **hình thang vuông tại $A$ và $D$**, có $AB = 2a$, $AD = CD = a$, $SA \\perp (ABCD)$ và **$SA = 3a$**. Tính **$V_{S.ABCD}$**.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Diện tích đáy hình thang vuông: $S_{ABCD} = \\dfrac{(AB + CD)\\cdot AD}{2} = \\dfrac{(2a + a)\\cdot a}{2} = \\placeholder[s]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Thể tích: $V = \\dfrac{1}{3}\\cdot \\dfrac{3a^2}{2}\\cdot 3a = \\placeholder[ans]{}$."
+          }
+        ],
+        "slots": {
+          "s": {
+            "accepted": [
+              "\\dfrac{3a^2}{2}"
+            ],
+            "bank": [
+              "\\dfrac{3a^2}{2}",
+              "3a^2",
+              "2a^2",
+              "a^2"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "\\dfrac{3a^3}{2}"
+            ],
+            "bank": [
+              "\\dfrac{3a^3}{2}",
+              "\\dfrac{9a^3}{2}",
+              "3a^3",
+              "\\dfrac{a^3}{2}"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Hai đáy song song của hình thang vuông tại $A, D$ là $AB = 2a$ và $CD = a$; chiều cao là $AD = a$.",
+      "Tính $S = \\dfrac{3a \\cdot a}{2} = \\dfrac{3a^2}{2}$.",
+      "Triệt tiêu $3$ với $\\dfrac{1}{3}$: $V = \\dfrac{3a^3}{2}$."
+    ],
+    "solution": {
+      "text": "$S = \\dfrac{3a^2}{2} \\implies V = \\dfrac{1}{3}\\cdot\\dfrac{3a^2}{2}\\cdot 3a = \\dfrac{3a^3}{2}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác! Hình thang vuông này gặp cực kỳ thường xuyên.",
+      "diagnostic_explanation": "Nhớ lấy tổng hai đáy $(AB + CD) = 3a$, đừng lấy nhầm $AB$ nhân $AD$!"
+    }
+  },
+  {
+    "id": "v2_g11_b27_s2_1",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b27",
+    "stage": 2,
+    "metadata": {
+      "id6": "1H8H6-2",
+      "grade": 11,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Bài 27",
+      "error_tags": [
+        "sai_tinh_toan"
+      ]
+    },
+    "prompt": {
+      "text": "Cho **lăng trụ đứng $ABC.A'B'C'$** có đáy $\\triangle ABC$ **đều cạnh $a$**, chiều cao **$AA' = 2a$**. Tính thể tích khối lăng trụ.",
+      "assets": [
+        "/arena_bank/v2/assets/g11-b24_prism_abc.svg"
+      ]
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Diện tích đáy đều: $S_{ABC} = \\dfrac{a^2\\sqrt{3}}{4}$."
+          },
+          {
+            "kind": "math",
+            "text": "Thể tích lăng trụ (không có $\\dfrac{1}{3}$!): $V = S_{ABC}\\cdot AA' = \\dfrac{a^2\\sqrt{3}}{4}\\cdot 2a = \\placeholder[ans]{}$."
+          }
+        ],
+        "slots": {
+          "ans": {
+            "accepted": [
+              "\\dfrac{a^3\\sqrt{3}}{2}"
+            ],
+            "bank": [
+              "\\dfrac{a^3\\sqrt{3}}{2}",
+              "\\dfrac{a^3\\sqrt{3}}{6}",
+              "a^3\\sqrt{3}",
+              "\\dfrac{a^3\\sqrt{3}}{4}"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Lăng trụ dùng công thức $V = S_{\\text{đáy}} \\cdot h$ (KHÔNG có $\\dfrac{1}{3}$).",
+      "Rút gọn $\\dfrac{2}{4} = \\dfrac{1}{2}$.",
+      "Kết quả $\\dfrac{a^3\\sqrt{3}}{2}$."
+    ],
+    "solution": {
+      "text": "$V = \\dfrac{a^2\\sqrt{3}}{4}\\cdot 2a = \\dfrac{a^3\\sqrt{3}}{2}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! Không dính bẫy $\\dfrac{1}{3}$.",
+      "diagnostic_explanation": "Đáp án $\\dfrac{a^3\\sqrt{3}}{6}$ là bẫy cho những ai nhầm sang thể tích khối chóp!"
+    }
+  },
+  {
+    "id": "v2_g11_b27_s2_2",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b27",
+    "stage": 2,
+    "metadata": {
+      "id6": "1H8V6-2",
+      "grade": 11,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "van_dung",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "Exambank 1H8V6-2",
+      "error_tags": [
+        "sai_tinh_toan"
+      ]
+    },
+    "prompt": {
+      "text": "Cho **lăng trụ đứng $ABC.A'B'C'$** có đáy $\\triangle ABC$ vuông cân tại $B$ ($AB = BC = a$). Biết góc giữa **$A'C$ và mặt đáy $(ABC)$ bằng $45^\\circ$**. Tính thể tích khối lăng trụ.",
+      "assets": [
+        "/arena_bank/v2/assets/g11-b24_prism_abc.svg"
+      ]
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Hình chiếu của $A'C$ lên $(ABC)$ là $AC = a\\sqrt{2}$, nên $\\widehat{A'CA} = 45^\\circ \\implies AA' = \\placeholder[h]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Diện tích đáy $S_{ABC} = \\dfrac{1}{2}a^2$, suy ra $V = \\dfrac{1}{2}a^2\\cdot a\\sqrt{2} = \\placeholder[ans]{}$."
+          }
+        ],
+        "slots": {
+          "h": {
+            "accepted": [
+              "a\\sqrt{2}"
+            ],
+            "bank": [
+              "a\\sqrt{2}",
+              "a",
+              "2a",
+              "a\\sqrt{3}"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "\\dfrac{a^3\\sqrt{2}}{2}"
+            ],
+            "bank": [
+              "\\dfrac{a^3\\sqrt{2}}{2}",
+              "a^3\\sqrt{2}",
+              "\\dfrac{a^3\\sqrt{2}}{6}",
+              "\\dfrac{a^3}{2}"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Trong $\\triangle ABC$ vuông cân tại $B$, cạnh huyền $AC = a\\sqrt{2}$.",
+      "Vì góc $45^\\circ$ nên $\\triangle A'AC$ vuông cân tại $A$, suy ra $AA' = AC = a\\sqrt{2}$.",
+      "Nhân $S = \\dfrac{a^2}{2}$ với $h = a\\sqrt{2}$ được $\\dfrac{a^3\\sqrt{2}}{2}$."
+    ],
+    "solution": {
+      "text": "$AA' = AC = a\\sqrt{2}$, $S = \\dfrac{a^2}{2} \\implies V = \\dfrac{a^3\\sqrt{2}}{2}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác! Kết hợp gọn giữa góc và thể tích lăng trụ.",
+      "diagnostic_explanation": "Không quên $\\dfrac{1}{2}$ của tam giác vuông và KHÔNG nhân $\\dfrac{1}{3}$!"
+    }
+  },
+  {
+    "id": "v2_g11_b27_s2_3",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b27",
+    "stage": 2,
+    "metadata": {
+      "id6": "1H8V6-2",
+      "grade": 11,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "van_dung",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "Exambank 1H8V6-2",
+      "error_tags": [
+        "sai_tinh_toan"
+      ]
+    },
+    "prompt": {
+      "text": "Cho **lăng trụ đều $ABC.A'B'C'$** có cạnh đáy bằng $a$ và **góc nhị diện $[A', BC, A] = 60^\\circ$**. Tính thể tích khối lăng trụ.",
+      "assets": [
+        "/arena_bank/v2/assets/g11-b24_prism_abc.svg"
+      ]
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Gọi $M$ là trung điểm $BC$. Có $AM = \\dfrac{a\\sqrt{3}}{2}$ và $\\widehat{A'MA} = 60^\\circ$, suy ra $AA' = AM\\cdot\\tan 60^\\circ = \\placeholder[h]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Thể tích: $V = S_{ABC}\\cdot AA' = \\dfrac{a^2\\sqrt{3}}{4}\\cdot \\dfrac{3a}{2} = \\placeholder[ans]{}$."
+          }
+        ],
+        "slots": {
+          "h": {
+            "accepted": [
+              "\\dfrac{3a}{2}"
+            ],
+            "bank": [
+              "\\dfrac{3a}{2}",
+              "\\dfrac{a\\sqrt{3}}{2}",
+              "a\\sqrt{3}",
+              "\\dfrac{a}{2}"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "\\dfrac{3a^3\\sqrt{3}}{8}"
+            ],
+            "bank": [
+              "\\dfrac{3a^3\\sqrt{3}}{8}",
+              "\\dfrac{a^3\\sqrt{3}}{8}",
+              "\\dfrac{3a^3\\sqrt{3}}{4}",
+              "\\dfrac{a^3\\sqrt{3}}{2}"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Nhân $\\dfrac{a\\sqrt{3}}{2} \\cdot \\sqrt{3} = \\dfrac{3a}{2}$.",
+      "Nhân $S = \\dfrac{a^2\\sqrt{3}}{4}$ với $h = \\dfrac{3a}{2}$.",
+      "Tử $3a^3\\sqrt{3}$, mẫu $4\\cdot 2 = 8$."
+    ],
+    "solution": {
+      "text": "$AA' = \\dfrac{a\\sqrt{3}}{2}\\cdot\\sqrt{3} = \\dfrac{3a}{2} \\implies V = \\dfrac{3a^3\\sqrt{3}}{8}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! Rất vững tay.",
+      "diagnostic_explanation": "Kiểm tra $3$ ở tử nhân với $1$ ở mẫu $4\\cdot 2 = 8$, được $\\dfrac{3a^3\\sqrt{3}}{8}$."
+    }
+  },
+  {
+    "id": "v2_g11_b27_s2_4",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b27",
+    "stage": 2,
+    "metadata": {
+      "id6": "1H8H6-2",
+      "grade": 11,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "Exambank 1H8H6-2",
+      "error_tags": [
+        "sai_tinh_toan"
+      ]
+    },
+    "prompt": {
+      "text": "Cho **hình hộp chữ nhật** $ABCD.A'B'C'D'$ có $AB = a$, $AD = 2a$ và đường chéo mặt bên **$AB' = a\\sqrt{5}$**. Tính thể tích khối hộp.",
+      "assets": [
+        "/arena_bank/v2/assets/g11-b22_cube.svg"
+      ]
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Trong $\\triangle ABB'$ vuông tại $B$: $AA' = BB' = \\sqrt{AB'^2 - AB^2} = \\sqrt{5a^2 - a^2} = \\placeholder[h]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Thể tích khối hộp: $V = AB\\cdot AD\\cdot AA' = a\\cdot 2a\\cdot 2a = \\placeholder[ans]{}$."
+          }
+        ],
+        "slots": {
+          "h": {
+            "accepted": [
+              "2a"
+            ],
+            "bank": [
+              "2a",
+              "a\\sqrt{6}",
+              "a",
+              "4a"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "4a^3"
+            ],
+            "bank": [
+              "4a^3",
+              "2a^3",
+              "2a^3\\sqrt{5}",
+              "\\dfrac{4a^3}{3}"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Dùng Pythagore trong $\\triangle ABB'$: $BB' = \\sqrt{5a^2 - a^2} = \\sqrt{4a^2} = 2a$.",
+      "Nhân 3 kích thước: $a \\cdot 2a \\cdot 2a = 4a^3$.",
+      "Chọn `2a` và `4a^3`."
+    ],
+    "solution": {
+      "text": "$AA' = 2a \\implies V = a\\cdot 2a\\cdot 2a = 4a^3$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Quá gọn! Đúng Pythagore, đúng công thức hộp chữ nhật.",
+      "diagnostic_explanation": "Đừng nhân thẳng $a \\cdot 2a \\cdot a\\sqrt{5}$ — $AB'$ là đường chéo, không phải chiều cao!"
+    }
+  },
+  {
+    "id": "v2_g11_b27_s2_5",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b27",
+    "stage": 2,
+    "metadata": {
+      "id6": "1H8V6-3",
+      "grade": 11,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "van_dung",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Bài 27",
+      "error_tags": [
+        "sai_tinh_toan"
+      ]
+    },
+    "prompt": {
+      "text": "Cho **hình chóp cụt tứ giác đều** $ABCD.A'B'C'D'$ có cạnh đáy lớn **$a = 4$**, cạnh đáy nhỏ **$a' = 2$** và chiều cao **$h = 3$**. Tính thể tích khối chóp cụt.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Diện tích hai đáy: $S = 4^2 = 16$, $S' = 2^2 = 4$ và trung bình nhân $\\sqrt{SS'} = \\sqrt{64} = \\placeholder[m]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Thể tích: $V = \\dfrac{1}{3}\\cdot 3\\cdot (16 + 8 + 4) = \\placeholder[ans]{}$."
+          }
+        ],
+        "slots": {
+          "m": {
+            "accepted": [
+              "8"
+            ],
+            "bank": [
+              "8",
+              "10",
+              "6",
+              "12"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "28"
+            ],
+            "bank": [
+              "28",
+              "20",
+              "30",
+              "84"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Nhẩm nhanh $\\sqrt{SS'} = a \\cdot a' = 4 \\cdot 2 = 8$!",
+      "Thế vào: $\\dfrac{1}{3} \\cdot 3 \\cdot (16 + 8 + 4) = 1 \\cdot 28 = 28$.",
+      "Ghi nhớ: với hai hình vuông, $S + \\sqrt{SS'} + S' = a^2 + aa' + (a')^2$!"
+    ],
+    "solution": {
+      "text": "$S = 16, S' = 4, \\sqrt{SS'} = 8 \\implies V = \\dfrac{1}{3}\\cdot 3\\cdot 28 = 28$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Tuyệt vời! Số siêu tròn $V = 28$.",
+      "diagnostic_explanation": "Cẩn thận: không lấy trung bình cộng $\\dfrac{S+S'}{2} = 10$, phải lấy **trung bình nhân** $\\sqrt{SS'} = 8$!"
+    }
+  },
+  {
+    "id": "v2_g11_b27_s2_6",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b27",
+    "stage": 2,
+    "metadata": {
+      "id6": "1H8V6-3",
+      "grade": 11,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "van_dung",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "Exambank 1H8V6-3",
+      "error_tags": [
+        "sai_tinh_toan"
+      ]
+    },
+    "prompt": {
+      "text": "Cho **hình chóp cụt tam giác đều** $ABC.A'B'C'$ có cạnh đáy lớn **$a = 4$**, cạnh đáy nhỏ **$a' = 2$** và chiều cao **$h = 3\\sqrt{3}$**. Tính thể tích khối chóp cụt.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Có $S = \\dfrac{4^2\\sqrt{3}}{4} = 4\\sqrt{3}$, $S' = \\dfrac{2^2\\sqrt{3}}{4} = \\sqrt{3}$ và $\\sqrt{SS'} = \\sqrt{4\\sqrt{3}\\cdot\\sqrt{3}} = \\placeholder[m]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Thể tích: $V = \\dfrac{1}{3}\\cdot 3\\sqrt{3}\\cdot (4\\sqrt{3} + 2\\sqrt{3} + \\sqrt{3}) = \\sqrt{3}\\cdot 7\\sqrt{3} = \\placeholder[ans]{}$."
+          }
+        ],
+        "slots": {
+          "m": {
+            "accepted": [
+              "2\\sqrt{3}"
+            ],
+            "bank": [
+              "2\\sqrt{3}",
+              "3\\sqrt{3}",
+              "6",
+              "\\sqrt{3}"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "21"
+            ],
+            "bank": [
+              "21",
+              "7\\sqrt{3}",
+              "63",
+              "24"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Tính $S\\cdot S' = 4\\sqrt{3} \\cdot \\sqrt{3} = 12 \\implies \\sqrt{SS'} = \\sqrt{12} = 2\\sqrt{3}$.",
+      "Tổng trong ngoặc: $4\\sqrt{3} + 2\\sqrt{3} + \\sqrt{3} = 7\\sqrt{3}$.",
+      "Nhân với $\\sqrt{3}$: $7 \\cdot 3 = 21$."
+    ],
+    "solution": {
+      "text": "$S = 4\\sqrt{3}, S' = \\sqrt{3}, \\sqrt{SS'} = 2\\sqrt{3} \\implies V = \\sqrt{3}\\cdot 7\\sqrt{3} = 21$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! Hai căn $\\sqrt{3}$ nhân nhau thành $3$, ra đúng $21$ tròn trĩnh.",
+      "diagnostic_explanation": "Kiểm tra mẹo nhanh: $a^2 + aa' + (a')^2 = 16 + 8 + 4 = 28$, nhân $\\dfrac{\\sqrt{3}}{4} = 7\\sqrt{3}$, nhân $\\sqrt{3} = 21$!"
+    }
+  },
+  {
+    "id": "v2_g11_b27_s2_7",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b27",
+    "stage": 2,
+    "metadata": {
+      "id6": "1H8V6-2",
+      "grade": 11,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "van_dung",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "Exambank 1H8V6-2",
+      "error_tags": [
+        "sai_tinh_toan"
+      ]
+    },
+    "prompt": {
+      "text": "Cho **hình lập phương $ABCD.A'B'C'D'$** cạnh $a$. Tính thể tích khối **tứ diện đều $ACB'D'$** (được tạo bởi 4 đỉnh xen kẽ của hình lập phương).",
+      "assets": [
+        "/arena_bank/v2/assets/g11-b22_cube.svg"
+      ]
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Ta cắt bỏ $4$ khối chóp tam giác vuông bằng nhau ở $4$ góc ($B.ACB'$, $D.ACD'$, $A'.AB'D'$, $C'.CB'D'$). Mỗi chóp góc có thể tích $V_1 = \\dfrac{1}{6}a\\cdot a\\cdot a = \\placeholder[v1]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Vậy $V_{ACB'D'} = V_{\\text{lập phương}} - 4V_1 = a^3 - \\dfrac{2a^3}{3} = \\placeholder[ans]{}$."
+          }
+        ],
+        "slots": {
+          "v1": {
+            "accepted": [
+              "\\dfrac{a^3}{6}"
+            ],
+            "bank": [
+              "\\dfrac{a^3}{6}",
+              "\\dfrac{a^3}{3}",
+              "\\dfrac{a^3}{4}",
+              "\\dfrac{a^3}{2}"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "\\dfrac{a^3}{3}"
+            ],
+            "bank": [
+              "\\dfrac{a^3}{3}",
+              "\\dfrac{a^3}{6}",
+              "\\dfrac{2a^3}{3}",
+              "\\dfrac{a^3}{2}"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Mỗi chóp góc là một tứ diện vuông 3 cạnh bằng $a$, nên $V_1 = \\dfrac{a^3}{6}$.",
+      "Tổng $4$ chóp góc chiếm $4 \\cdot \\dfrac{a^3}{6} = \\dfrac{2a^3}{3}$.",
+      "Phần còn lại là $a^3 - \\dfrac{2a^3}{3} = \\dfrac{a^3}{3}$!"
+    ],
+    "solution": {
+      "text": "$V_{ACB'D'} = a^3 - 4\\cdot\\dfrac{a^3}{6} = \\dfrac{a^3}{3}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Tuyệt đỉnh! Cách \"lấy cả khối trừ 4 góc\" là tuyệt chiêu giải nhanh siêu đẹp.",
+      "diagnostic_explanation": "Kiểm chứng bằng công thức tứ diện đều cạnh $x = a\\sqrt{2}$: $\\dfrac{(a\\sqrt{2})^3\\sqrt{2}}{12} = \\dfrac{4a^3}{12} = \\dfrac{a^3}{3}$!"
+    }
+  },
+  {
+    "id": "v2_g11_b27_s3_1",
+    "type": "spot_the_mistake",
+    "status": "published",
+    "topic_id": "g11-b27",
+    "stage": 3,
+    "metadata": {
+      "id6": "1H8H6-2",
+      "grade": 11,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "Exambank 1H8H6-2",
+      "error_tags": [
+        "nham_cong_thuc"
+      ]
+    },
+    "prompt": {
+      "text": "Xét lời giải tính thể tích **khối chóp $S.ABC$** có đáy $\\triangle ABC$ đều cạnh $a$, $SA \\perp (ABC)$ và $SA = a\\sqrt{3}$. **Bài giải này sai từ bước nào?**",
+      "assets": []
+    },
+    "interaction_data": {
+      "solution_lines": [
+        {
+          "id": "L1",
+          "content": "Diện tích đáy tam giác đều cạnh $a$ là $S_{ABC} = \\dfrac{a^2\\sqrt{3}}{4}$."
+        },
+        {
+          "id": "L2",
+          "content": "Chiều cao của khối chóp là $h = SA = a\\sqrt{3}$."
+        },
+        {
+          "id": "L3",
+          "content": "Thể tích khối chóp là $V = S_{ABC}\\cdot h = \\dfrac{a^2\\sqrt{3}}{4}\\cdot a\\sqrt{3} = \\dfrac{3a^3}{4}$."
+        }
+      ],
+      "mistake_line_id": "L3",
+      "corrected_line": "Khối chóp bắt buộc có hệ số $\\dfrac{1}{3}$! Đúng: $V = \\dfrac{1}{3}\\cdot\\dfrac{3a^3}{4} = \\dfrac{a^3}{4}$."
+    },
+    "socratic_hints": [
+      "Dòng 1 diện tích tam giác đều đúng; dòng 2 chiều cao $SA$ đúng.",
+      "Nhìn công thức ở dòng 3: thiếu hệ số gì?",
+      "Thiếu $\\dfrac{1}{3}$!"
+    ],
+    "solution": {
+      "text": "Sai từ dòng 3: quên nhân $\\dfrac{1}{3}$ trong công thức thể tích khối chóp.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Bắt lỗi chuẩn không cần chỉnh!",
+      "diagnostic_explanation": "Cứ 10 bài trắc nghiệm thì có ít nhất 2 câu gài bẫy thiếu $\\dfrac{1}{3}$ như thế này!"
+    }
+  },
+  {
+    "id": "v2_g11_b27_s3_2",
+    "type": "spot_the_mistake",
+    "status": "published",
+    "topic_id": "g11-b27",
+    "stage": 3,
+    "metadata": {
+      "id6": "1H8H6-2",
+      "grade": 11,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "Exambank 1H8H6-2",
+      "error_tags": [
+        "nham_cong_thuc"
+      ]
+    },
+    "prompt": {
+      "text": "Xét lời giải tính thể tích **khối lăng trụ xiên $ABC.A'B'C'$** có diện tích đáy $S = 6\\text{ m}^2$, cạnh bên $AA' = 4\\text{ m}$ tạo với đáy góc $30^\\circ$. **Bài giải này sai từ bước nào?**",
+      "assets": []
+    },
+    "interaction_data": {
+      "solution_lines": [
+        {
+          "id": "L1",
+          "content": "Khối lăng trụ có công thức thể tích $V = S_{\\text{đáy}} \\cdot h$."
+        },
+        {
+          "id": "L2",
+          "content": "Đề bài cho $S_{\\text{đáy}} = 6\\text{ m}^2$ và cạnh bên $AA' = 4\\text{ m}$."
+        },
+        {
+          "id": "L3",
+          "content": "Suy ra thể tích khối lăng trụ là $V = 6 \\cdot 4 = 24\\text{ m}^3$."
+        }
+      ],
+      "mistake_line_id": "L3",
+      "corrected_line": "Lăng trụ **xiên** không dùng $AA'$ làm chiều cao! Phải tính $h = AA'\\sin 30^\\circ = 2\\text{ m}$, nên $V = 6\\cdot 2 = 12\\text{ m}^3$."
+    },
+    "socratic_hints": [
+      "Dòng 1 và dòng 2 đều đúng.",
+      "Đây là lăng trụ **xiên** — cạnh bên nghiêng góc $30^\\circ$ với đáy có bằng chiều cao $h$ không?",
+      "Không! Chạm vào dòng 3."
+    ],
+    "solution": {
+      "text": "Sai từ dòng 3: phải dùng $h = AA'\\sin 30^\\circ = 2\\text{ m}$, được $V = 12\\text{ m}^3$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Rất sắc sảo! Đã né gọn cái bẫy lăng trụ xiên.",
+      "diagnostic_explanation": "Thể tích lăng trụ xiên luôn **nhỏ hơn** $S_{\\text{đáy}} \\cdot AA'$."
+    }
+  },
+  {
+    "id": "v2_g11_b27_s3_3",
+    "type": "counterexample_hunter",
+    "status": "published",
+    "topic_id": "g11-b27",
+    "stage": 3,
+    "metadata": {
+      "id6": "1H8H6-1",
+      "grade": 11,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "Exambank 1H8H6-1",
+      "error_tags": [
+        "sai_tinh_toan"
+      ]
+    },
+    "prompt": {
+      "text": "Chọn **phản ví dụ** bác bỏ khẳng định sai sau:",
+      "assets": []
+    },
+    "interaction_data": {
+      "false_claim": "Nếu tăng gấp đôi mỗi cạnh của một hình lập phương thì thể tích của nó cũng tăng gấp đôi.",
+      "candidates": [
+        {
+          "id": "c1",
+          "content": "Cạnh tăng từ $1$ lên $2$: thể tích tăng từ $1^3 = 1$ lên $2^3 = 8$ (gấp $8$ lần)",
+          "is_counterexample": true
+        },
+        {
+          "id": "c2",
+          "content": "Cạnh bằng $1$ thì chu vi mỗi mặt bằng $4$",
+          "is_counterexample": false
+        },
+        {
+          "id": "c3",
+          "content": "Hình hộp chữ nhật tăng riêng chiều cao gấp đôi thì thể tích tăng gấp đôi",
+          "is_counterexample": false
+        },
+        {
+          "id": "c4",
+          "content": "Hình lập phương cạnh $2$ có diện tích mỗi mặt bằng $4$",
+          "is_counterexample": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Thay số cụ thể $a = 1$ và $a' = 2$ để kiểm tra.",
+      "$V = 1^3 = 1$, $V' = 2^3 = 8$ — gấp $8$ lần chứ không phải $2$ lần!",
+      "Chọn c1."
+    ],
+    "solution": {
+      "text": "Từ $a = 1$ lên $a' = 2$, thể tích tăng từ $1$ lên $8$ (gấp $2^3 = 8$ lần), bác bỏ khẳng định.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Phản ví dụ bằng số siêu thuyết phục!",
+      "diagnostic_explanation": "Chỉ tăng 1 kích thước gấp đôi mới làm thể tích gấp đôi."
+    }
+  },
+  {
+    "id": "v2_g11_b27_s3_4",
+    "type": "noise_filter_sufficiency",
+    "status": "published",
+    "topic_id": "g11-b27",
+    "stage": 3,
+    "metadata": {
+      "id6": "1H8H6-2",
+      "grade": 11,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "Exambank 1H8H6-2",
+      "error_tags": [
+        "bay_ly_thuyet"
+      ]
+    },
+    "prompt": {
+      "text": "Để tính thể tích khối chóp $S.ABCD$ đáy **hình vuông** có $SA \\perp (ABCD)$, hãy chọn **đúng các dữ kiện cốt lõi (cần thiết)** và bỏ qua dữ kiện nhiễu:",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "noise_filter",
+      "segments": [
+        {
+          "id": "d1",
+          "text": "Cạnh hình vuông $AB = a$",
+          "is_essential": true
+        },
+        {
+          "id": "d2",
+          "text": "Chiều cao $SA = 2a$",
+          "is_essential": true
+        },
+        {
+          "id": "d3",
+          "text": "Chu vi mặt bên $\\triangle SBC$",
+          "is_essential": false
+        },
+        {
+          "id": "d4",
+          "text": "Số đo góc giữa $SC$ và $(SAB)$",
+          "is_essential": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Công thức mục tiêu là $V = \\dfrac{1}{3} \\cdot AB^2 \\cdot SA$.",
+      "Chỉ cần $AB$ và $SA$ là tính xong ngay!",
+      "Chọn 2 ý đầu tiên."
+    ],
+    "solution": {
+      "text": "Chỉ cần $AB$ và $SA$ là đủ tính $V = \\dfrac{1}{3}AB^2\\cdot SA$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Lọc nhiễu chuẩn xác!",
+      "diagnostic_explanation": "Đừng để đề bài dài với các dữ kiện phụ làm rối mắt."
+    }
+  },
+  {
+    "id": "v2_g11_b27_s3_5",
+    "type": "ordering_steps",
+    "status": "published",
+    "topic_id": "g11-b27",
+    "stage": 3,
+    "metadata": {
+      "id6": "1H8H6-3",
+      "grade": 11,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Bài 27",
+      "error_tags": [
+        "nham_thu_tu"
+      ]
+    },
+    "prompt": {
+      "text": "Sắp xếp đúng **quy trình 4 bước** để tính thể tích **khối chóp cụt đều**:",
+      "assets": []
+    },
+    "interaction_data": {
+      "steps": [
+        {
+          "id": "s3",
+          "content": "Tính trung bình nhân $\\sqrt{S\\cdot S'}$ của hai diện tích đáy."
+        },
+        {
+          "id": "s1",
+          "content": "Xác định chiều cao $h = OO'$ (khoảng cách vuông góc giữa hai đáy)."
+        },
+        {
+          "id": "s4",
+          "content": "Thế vào công thức $V = \\dfrac{1}{3}h\\left(S + \\sqrt{SS'} + S'\\right)$ để ra kết quả."
+        },
+        {
+          "id": "s2",
+          "content": "Tính diện tích hai mặt đáy $S$ (đáy lớn) và $S'$ (đáy nhỏ)."
+        }
+      ],
+      "correct_order": [
+        "s1",
+        "s2",
+        "s3",
+        "s4"
+      ]
+    },
+    "socratic_hints": [
+      "Bước 1 tìm chiều cao $h$, bước 2 tính diện tích hai đáy $S, S'$.",
+      "Sau đó tính $\\sqrt{SS'}$ rồi thế vào công thức.",
+      "Đúng thứ tự 1 → 2 → 3 → 4."
+    ],
+    "solution": {
+      "text": "Thứ tự chuẩn: Tìm $h$ $\\to$ Tính $S, S'$ $\\to$ Tính $\\sqrt{SS'}$ $\\to$ Thế vào $V = \\dfrac{1}{3}h(S + \\sqrt{SS'} + S')$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Rất rõ ràng và dễ nhớ!",
+      "diagnostic_explanation": "Nếu đề chưa cho $h$, thường sẽ tìm $h$ từ hình thang vuông $OO'M'M$."
+    }
+  },
+  {
+    "id": "v2_g11_b27_s3_6",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b27",
+    "stage": 3,
+    "metadata": {
+      "id6": "1H8V6-4",
+      "grade": 11,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "van_dung",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Bài 27",
+      "error_tags": [
+        "sai_tinh_toan"
+      ]
+    },
+    "prompt": {
+      "text": "Một **bồn chứa hạt giống** có dạng **hình chóp cụt tứ giác đều** đặt ngửa với cạnh miệng trên **$2\\text{ m}$**, cạnh đáy dưới **$1\\text{ m}$** và chiều cao **$1{,}5\\text{ m}$**. Tính **sức chứa (m³)** của bồn:",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Có $S = 2^2 = 4\\text{ m}^2$, $S' = 1^2 = 1\\text{ m}^2$ và $\\sqrt{SS'} = \\sqrt{4\\cdot 1} = \\placeholder[m]{}\\text{ m}^2$."
+          },
+          {
+            "kind": "math",
+            "text": "Thể tích: $V = \\dfrac{1}{3}\\cdot 1{,}5\\cdot (4 + 2 + 1) = \\placeholder[ans]{}\\text{ (m}^3\\text{)}$."
+          }
+        ],
+        "slots": {
+          "m": {
+            "accepted": [
+              "2"
+            ],
+            "bank": [
+              "2",
+              "2{,}5",
+              "3",
+              "4"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "3{,}5"
+            ],
+            "bank": [
+              "3{,}5",
+              "4{,}5",
+              "7",
+              "2{,}5"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "$\\sqrt{4\\cdot 1} = 2$.",
+      "Tổng trong ngoặc: $4 + 2 + 1 = 7$.",
+      "Tính $\\dfrac{1}{3} \\cdot 1{,}5 = 0{,}5$, nhân $7$ được $3{,}5\\text{ m}^3$ (tức $3500$ lít!)."
+    ],
+    "solution": {
+      "text": "$V = \\dfrac{1}{3}\\cdot 1{,}5\\cdot (4 + 2 + 1) = 0{,}5\\cdot 7 = 3{,}5\\text{ m}^3$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Ứng dụng đời thực quá hay và dễ nhẩm!",
+      "diagnostic_explanation": "Đổi đơn vị thực tế: $1\\text{ m}^3 = 1000$ lít nước."
+    }
+  },
+  {
+    "id": "v2_g11_b27_s3_7",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b27",
+    "stage": 3,
+    "metadata": {
+      "id6": "1H8V6-4",
+      "grade": 11,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "van_dung",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "Exambank 1H8V6-4",
+      "error_tags": [
+        "sai_tinh_toan"
+      ]
+    },
+    "prompt": {
+      "text": "Một **mô hình kim tự tháp** có dạng hình chóp tứ giác đều với cạnh đáy **$30\\text{ cm}$** và chiều cao **$20\\text{ cm}$**. Tính **thể tích** mô hình theo đơn vị **lít** ($1\\text{ lít} = 1000\\text{ cm}^3$):",
+      "assets": [
+        "/arena_bank/v2/assets/g11-b24_pyramid_so.svg"
+      ]
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Diện tích đáy: $S = 30^2 = 900\\text{ cm}^2$. Thể tích: $V = \\dfrac{1}{3}\\cdot 900\\cdot 20 = \\placeholder[v]{}\\text{ cm}^3$."
+          },
+          {
+            "kind": "math",
+            "text": "Đổi sang lít: $V = \\placeholder[ans]{}\\text{ (lít)}$."
+          }
+        ],
+        "slots": {
+          "v": {
+            "accepted": [
+              "6000"
+            ],
+            "bank": [
+              "6000",
+              "18000",
+              "3000",
+              "9000"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "6"
+            ],
+            "bank": [
+              "6",
+              "18",
+              "3",
+              "60"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Chia $900$ cho $3$ được $300$, nhân $20$ được $6000\\text{ cm}^3$.",
+      "Chia cho $1000$ để đổi sang lít: $6$ lít!",
+      "Chọn `6000` và `6`."
+    ],
+    "solution": {
+      "text": "$V = \\dfrac{1}{3}\\cdot 900\\cdot 20 = 6000\\text{ cm}^3 = 6\\text{ lít}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác! Rất nhạy cả đơn vị.",
+      "diagnostic_explanation": "Đừng quên bước đổi từ $\\text{cm}^3$ sang lít (chia $1000$)!"
+    }
+  },
+  {
+    "id": "v2_g11_b27_s4_1",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b27",
+    "stage": 4,
+    "metadata": {
+      "id6": "1H8V6-2",
+      "grade": 11,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "van_dung",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Bài 27",
+      "error_tags": [
+        "sai_tinh_toan"
+      ]
+    },
+    "prompt": {
+      "text": "Chứng minh công thức thể tích **tứ diện đều $ABCD$ cạnh $a$**:",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Gọi $G$ là trọng tâm $\\triangle BCD$ thì $AG \\perp (BCD)$ và $BG = \\dfrac{a\\sqrt{3}}{3}$. Chiều cao $AG = \\sqrt{a^2 - \\dfrac{a^2}{3}} = \\placeholder[h]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Vậy $V = \\dfrac{1}{3}\\cdot\\dfrac{a^2\\sqrt{3}}{4}\\cdot\\dfrac{a\\sqrt{6}}{3} = \\dfrac{a^3\\sqrt{18}}{36} = \\placeholder[ans]{}$."
+          }
+        ],
+        "slots": {
+          "h": {
+            "accepted": [
+              "\\dfrac{a\\sqrt{6}}{3}"
+            ],
+            "bank": [
+              "\\dfrac{a\\sqrt{6}}{3}",
+              "\\dfrac{a\\sqrt{3}}{3}",
+              "\\dfrac{a\\sqrt{2}}{2}",
+              "\\dfrac{a\\sqrt{3}}{2}"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "\\dfrac{a^3\\sqrt{2}}{12}"
+            ],
+            "bank": [
+              "\\dfrac{a^3\\sqrt{2}}{12}",
+              "\\dfrac{a^3\\sqrt{2}}{6}",
+              "\\dfrac{a^3\\sqrt{3}}{12}",
+              "\\dfrac{a^3\\sqrt{6}}{12}"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "$\\sqrt{1 - \\dfrac{1}{3}} = \\sqrt{\\dfrac{2}{3}} = \\dfrac{\\sqrt{6}}{3}$.",
+      "Rút gọn $\\sqrt{18} = 3\\sqrt{2}$, chia $3$ với $36$ được mẫu $12$.",
+      "Được $\\dfrac{a^3\\sqrt{2}}{12}$!"
+    ],
+    "solution": {
+      "text": "$AG = \\dfrac{a\\sqrt{6}}{3} \\implies V_{ABCD} = \\dfrac{a^3\\sqrt{2}}{12}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Hoàn hảo! Bạn đã tự chứng minh được một trong những công thức đẹp nhất hình học không gian.",
+      "diagnostic_explanation": "Thuộc lòng cặp đôi: $h = \\dfrac{a\\sqrt{6}}{3}$ và $V = \\dfrac{a^3\\sqrt{2}}{12}$!"
+    }
+  },
+  {
+    "id": "v2_g11_b27_s4_2",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b27",
+    "stage": 4,
+    "metadata": {
+      "id6": "1H8V6-2",
+      "grade": 11,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "van_dung",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "Exambank 1H8V6-2",
+      "error_tags": [
+        "nham_hinh_chieu"
+      ]
+    },
+    "prompt": {
+      "text": "Cho hình chóp $S.ABCD$ đáy vuông cạnh $a$, **mặt bên $\\triangle SAB$ đều và nằm trong mặt phẳng vuông góc với đáy**. Tính **$V_{S.ABCD}$**.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Gọi $H$ là trung điểm $AB$. Vì $(SAB) \\perp (ABCD)$ và $SH \\perp AB$ nên $SH \\perp (ABCD)$ và $SH = \\placeholder[h]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Thể tích: $V = \\dfrac{1}{3}\\cdot a^2\\cdot \\dfrac{a\\sqrt{3}}{2} = \\placeholder[ans]{}$."
+          }
+        ],
+        "slots": {
+          "h": {
+            "accepted": [
+              "\\dfrac{a\\sqrt{3}}{2}"
+            ],
+            "bank": [
+              "\\dfrac{a\\sqrt{3}}{2}",
+              "a\\sqrt{3}",
+              "\\dfrac{a\\sqrt{2}}{2}",
+              "a"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "\\dfrac{a^3\\sqrt{3}}{6}"
+            ],
+            "bank": [
+              "\\dfrac{a^3\\sqrt{3}}{6}",
+              "\\dfrac{a^3\\sqrt{3}}{3}",
+              "\\dfrac{a^3\\sqrt{3}}{2}",
+              "\\dfrac{a^3\\sqrt{2}}{6}"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Chiều cao khối chóp là đường cao tam giác đều cạnh $a$: $SH = \\dfrac{a\\sqrt{3}}{2}$.",
+      "Diện tích đáy vuông là $a^2$.",
+      "Nhân $\\dfrac{1}{3}$ với $\\dfrac{\\sqrt{3}}{2}$ được $\\dfrac{a^3\\sqrt{3}}{6}$."
+    ],
+    "solution": {
+      "text": "$SH = \\dfrac{a\\sqrt{3}}{2} \\implies V = \\dfrac{1}{3}\\cdot a^2\\cdot\\dfrac{a\\sqrt{3}}{2} = \\dfrac{a^3\\sqrt{3}}{6}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! Rất gọn và sạch.",
+      "diagnostic_explanation": "Mẹo: đừng quên chia $2$ trong chiều cao tam giác đều $\\dfrac{a\\sqrt{3}}{2}$!"
+    }
+  },
+  {
+    "id": "v2_g11_b27_s4_3",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b27",
+    "stage": 4,
+    "metadata": {
+      "id6": "1H8C6-2",
+      "grade": 11,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "van_dung_cao",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "Exambank 1H8C6-2",
+      "error_tags": [
+        "sai_tinh_toan"
+      ]
+    },
+    "prompt": {
+      "text": "Cho tứ diện $S.ABC$ có thể tích **$V = 24$**. Trên các cạnh $SA, SB, SC$ lấy $M, N, P$ sao cho **$SM = \\dfrac{1}{2}SA$**, **$SN = \\dfrac{2}{3}SB$**, **$SP = \\dfrac{3}{4}SC$**. Tính **$V_{S.MNP}$**.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Áp dụng công thức tỉ số thể tích: $\\dfrac{V_{S.MNP}}{V_{S.ABC}} = \\dfrac{SM}{SA}\\cdot\\dfrac{SN}{SB}\\cdot\\dfrac{SP}{SC} = \\dfrac{1}{2}\\cdot\\dfrac{2}{3}\\cdot\\dfrac{3}{4} = \\placeholder[k]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Vậy $V_{S.MNP} = \\dfrac{1}{4}\\cdot 24 = \\placeholder[ans]{}$."
+          }
+        ],
+        "slots": {
+          "k": {
+            "accepted": [
+              "\\dfrac{1}{4}"
+            ],
+            "bank": [
+              "\\dfrac{1}{4}",
+              "\\dfrac{1}{2}",
+              "\\dfrac{1}{3}",
+              "\\dfrac{1}{6}"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "6"
+            ],
+            "bank": [
+              "6",
+              "8",
+              "4",
+              "12"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Rút gọn chéo $2$ với $2$, $3$ với $3$ còn lại $\\dfrac{1}{4}$!",
+      "Nhân $\\dfrac{1}{4}$ với $V = 24$ được $6$.",
+      "Lưu ý: công thức tỉ số này chỉ áp dụng trực tiếp cho **chóp tam giác**, không áp dụng thẳng cho chóp tứ giác!"
+    ],
+    "solution": {
+      "text": "$\\dfrac{V_{S.MNP}}{V_{S.ABC}} = \\dfrac{1}{2}\\cdot\\dfrac{2}{3}\\cdot\\dfrac{3}{4} = \\dfrac{1}{4} \\implies V_{S.MNP} = 6$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! Rút gọn đẹp như thơ.",
+      "diagnostic_explanation": "Nếu gặp chóp tứ giác $S.ABCD$, hãy cắt đôi thành hai chóp tam giác rồi mới dùng tỉ số thể tích!"
+    }
+  },
+  {
+    "id": "v2_g11_b27_s4_4",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b27",
+    "stage": 4,
+    "metadata": {
+      "id6": "1H8V6-2",
+      "grade": 11,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "van_dung",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "Exambank 1H8V6-2",
+      "error_tags": [
+        "sai_tinh_toan"
+      ]
+    },
+    "prompt": {
+      "text": "Cho hình chóp $S.ABCD$ đáy vuông cạnh $a$, $SA \\perp (ABCD)$ và **$SA = ma$** ($m > 0$). Tìm **$m$** để **$V_{S.ABCD} = \\dfrac{2a^3}{3}$**.",
+      "assets": [
+        "/arena_bank/v2/assets/g11-b22_pyramid_sabcd.svg"
+      ]
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Ta có $V_{S.ABCD} = \\dfrac{1}{3}\\cdot a^2\\cdot ma = \\dfrac{ma^3}{3}$."
+          },
+          {
+            "kind": "math",
+            "text": "Cho $\\dfrac{ma^3}{3} = \\dfrac{2a^3}{3} \\implies m = \\placeholder[ans]{}$."
+          }
+        ],
+        "slots": {
+          "ans": {
+            "accepted": [
+              "2"
+            ],
+            "bank": [
+              "2",
+              "\\dfrac{2}{3}",
+              "6",
+              "1"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Viết $V$ theo $m$: $\\dfrac{m a^3}{3}$.",
+      "Triệt tiêu $\\dfrac{a^3}{3}$ ở hai vế.",
+      "Được ngay $m = 2$."
+    ],
+    "solution": {
+      "text": "$\\dfrac{ma^3}{3} = \\dfrac{2a^3}{3} \\implies m = 2$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Nhanh gọn chuẩn mực!",
+      "diagnostic_explanation": "Kiểm tra ngược: $SA = 2a \\implies V = \\dfrac{1}{3}\\cdot a^2\\cdot 2a = \\dfrac{2a^3}{3}$."
+    }
+  },
+  {
+    "id": "v2_g11_b27_s4_5",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b27",
+    "stage": 4,
+    "metadata": {
+      "id6": "1H8V6-2",
+      "grade": 11,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "van_dung",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "Exambank 1H8V6-2",
+      "error_tags": [
+        "sai_tinh_toan"
+      ]
+    },
+    "prompt": {
+      "text": "Cho **hình chóp tứ giác đều $S.ABCD$** cạnh đáy $a$, chiều cao **$SO = ma$** ($m > 0$). Tìm **$m$** để **$V_{S.ABCD} = \\dfrac{a^3\\sqrt{6}}{6}$**.",
+      "assets": [
+        "/arena_bank/v2/assets/g11-b24_pyramid_so.svg"
+      ]
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Ta có $V = \\dfrac{1}{3}\\cdot a^2\\cdot ma = \\dfrac{ma^3}{3}$."
+          },
+          {
+            "kind": "math",
+            "text": "Theo đề $\\dfrac{ma^3}{3} = \\dfrac{a^3\\sqrt{6}}{6} \\implies m = 3\\cdot\\dfrac{\\sqrt{6}}{6} = \\placeholder[ans]{}$."
+          }
+        ],
+        "slots": {
+          "ans": {
+            "accepted": [
+              "\\dfrac{\\sqrt{6}}{2}"
+            ],
+            "bank": [
+              "\\dfrac{\\sqrt{6}}{2}",
+              "\\sqrt{6}",
+              "\\dfrac{\\sqrt{6}}{6}",
+              "\\dfrac{\\sqrt{3}}{2}"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Nhân chéo $3$ sang vế phải.",
+      "Rút gọn $\\dfrac{3}{6} = \\dfrac{1}{2}$.",
+      "Được $m = \\dfrac{\\sqrt{6}}{2}$."
+    ],
+    "solution": {
+      "text": "$m = 3\\cdot\\dfrac{\\sqrt{6}}{6} = \\dfrac{\\sqrt{6}}{2}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! Rất sạch sẽ.",
+      "diagnostic_explanation": "Kiểm tra lại góc: với $SO = \\dfrac{a\\sqrt{6}}{2}, OC = \\dfrac{a\\sqrt{2}}{2}$ thì $(SC, (ABCD)) = 60^\\circ$!"
+    }
+  },
+  {
+    "id": "v2_g11_b27_s4_6",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b27",
+    "stage": 4,
+    "metadata": {
+      "id6": "1H8C6-2",
+      "grade": 11,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "van_dung_cao",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Bài 27",
+      "error_tags": [
+        "sai_tinh_toan"
+      ]
+    },
+    "prompt": {
+      "text": "Cho **tứ diện $OABC$** có $OA, OB, OC$ đôi một vuông góc với **$OA = a$**, **$OB = OC = 2a$**. Dùng **phương pháp thể tích**, tính **$d(O, (ABC))$**.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Thể tích tứ diện vuông: $V = \\dfrac{1}{6}\\cdot a\\cdot 2a\\cdot 2a = \\placeholder[v]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Tam giác $ABC$ cân tại $A$ ($AB = AC = a\\sqrt{5}$, $BC = 2a\\sqrt{2}$), đường cao $AM = \\sqrt{5a^2 - 2a^2} = a\\sqrt{3}$, nên $S_{ABC} = \\dfrac{1}{2}\\cdot 2a\\sqrt{2}\\cdot a\\sqrt{3} = \\placeholder[s]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Từ $V = \\dfrac{1}{3}S_{ABC}\\cdot d(O, (ABC))$, suy ra $d(O, (ABC)) = \\dfrac{3V}{S_{ABC}} = \\dfrac{2a^3}{a^2\\sqrt{6}} = \\placeholder[ans]{}$."
+          }
+        ],
+        "slots": {
+          "v": {
+            "accepted": [
+              "\\dfrac{2a^3}{3}"
+            ],
+            "bank": [
+              "\\dfrac{2a^3}{3}",
+              "\\dfrac{4a^3}{3}",
+              "2a^3",
+              "\\dfrac{a^3}{3}"
+            ]
+          },
+          "s": {
+            "accepted": [
+              "a^2\\sqrt{6}"
+            ],
+            "bank": [
+              "a^2\\sqrt{6}",
+              "2a^2\\sqrt{6}",
+              "a^2\\sqrt{3}",
+              "\\dfrac{a^2\\sqrt{6}}{2}"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "\\dfrac{a\\sqrt{6}}{3}"
+            ],
+            "bank": [
+              "\\dfrac{a\\sqrt{6}}{3}",
+              "\\dfrac{a\\sqrt{6}}{6}",
+              "\\dfrac{2a\\sqrt{6}}{3}",
+              "\\dfrac{a\\sqrt{3}}{3}"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "$V = \\dfrac{1}{6}\\cdot 4a^3 = \\dfrac{2a^3}{3}$ nên $3V = 2a^3$.",
+      "$S_{\\triangle ABC} = a\\sqrt{2}\\cdot a\\sqrt{3} = a^2\\sqrt{6}$.",
+      "Trục căn thức $\\dfrac{2a}{\\sqrt{6}} = \\dfrac{2a\\sqrt{6}}{6} = \\dfrac{a\\sqrt{6}}{3}$."
+    ],
+    "solution": {
+      "text": "$V = \\dfrac{2a^3}{3}$, $S_{ABC} = a^2\\sqrt{6} \\implies d(O,(ABC)) = \\dfrac{3V}{S_{ABC}} = \\dfrac{a\\sqrt{6}}{3}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Quá đẹp! Kiểm chứng bằng $\\dfrac{1}{h^2} = \\dfrac{1}{a^2} + \\dfrac{1}{4a^2} + \\dfrac{1}{4a^2} = \\dfrac{3}{2a^2} \\implies h = \\dfrac{a\\sqrt{6}}{3}$ khớp 100%!",
+      "diagnostic_explanation": "Phương pháp $d = \\dfrac{3V}{S_{\\text{đáy}}}$ là vũ khí tối thượng khi không dễ vẽ đường vuông góc."
+    }
+  },
+  {
+    "id": "v2_g11_b27_s4_7",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b27",
+    "stage": 4,
+    "metadata": {
+      "id6": "1H8C6-2",
+      "grade": 11,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "van_dung_cao",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "Exambank 1H8C6-2",
+      "error_tags": [
+        "sai_tinh_toan"
+      ]
+    },
+    "prompt": {
+      "text": "Cho **lăng trụ xiên $ABC.A'B'C'$** có đáy $\\triangle ABC$ đều cạnh $a$, cạnh bên **$AA' = 2a$** tạo với mặt phẳng đáy **$(ABC)$ góc $60^\\circ$**. Tính thể tích khối lăng trụ.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Hạ $A'H \\perp (ABC)$. Vì $(AA', (ABC)) = \\widehat{A'AH} = 60^\\circ$, chiều cao $h = A'H = AA'\\cdot\\sin 60^\\circ = \\placeholder[h]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Diện tích đáy đều $S_{ABC} = \\dfrac{a^2\\sqrt{3}}{4}$, suy ra $V = S_{ABC}\\cdot h = \\dfrac{a^2\\sqrt{3}}{4}\\cdot a\\sqrt{3} = \\placeholder[ans]{}$."
+          }
+        ],
+        "slots": {
+          "h": {
+            "accepted": [
+              "a\\sqrt{3}"
+            ],
+            "bank": [
+              "a\\sqrt{3}",
+              "a",
+              "2a",
+              "\\dfrac{a\\sqrt{3}}{2}"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "\\dfrac{3a^3}{4}"
+            ],
+            "bank": [
+              "\\dfrac{3a^3}{4}",
+              "\\dfrac{a^3\\sqrt{3}}{4}",
+              "\\dfrac{a^3}{4}",
+              "\\dfrac{3a^3}{2}"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Trong $\\triangle A'HA$ vuông tại $H$, chiều cao đối diện góc $60^\\circ$ nên dùng $\\sin 60^\\circ = \\dfrac{\\sqrt{3}}{2}$!",
+      "$h = 2a \\cdot \\dfrac{\\sqrt{3}}{2} = a\\sqrt{3}$.",
+      "Nhân $\\dfrac{a^2\\sqrt{3}}{4} \\cdot a\\sqrt{3} = \\dfrac{3a^3}{4}$."
+    ],
+    "solution": {
+      "text": "$h = AA'\\sin 60^\\circ = a\\sqrt{3} \\implies V = \\dfrac{a^2\\sqrt{3}}{4}\\cdot a\\sqrt{3} = \\dfrac{3a^3}{4}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Về đích trọn vẹn! Bạn đã làm chủ toàn bộ Bài 27 (42 câu hình học tổng hợp).",
+      "diagnostic_explanation": "Với lăng trụ xiên, nhớ chiều cao luôn là $h = AA' \\cdot \\sin\\alpha$ (không dùng $\\cos$ hay $AA'$ trực tiếp)!"
+    }
+  }
+]

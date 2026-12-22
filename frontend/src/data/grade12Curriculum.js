@@ -70,7 +70,7 @@ export const GRADE_12_CURRICULUM = [
     items: [
       { id: 'g12-b14', name: 'Bài 14. Phương trình mặt phẳng', type: 'lesson', duration: 20 },
       { id: 'g12-b15', name: 'Bài 15. Phương trình đường thẳng trong không gian', type: 'lesson', duration: 20 },
-      { id: 'g12-b16', name: 'Bài 16. Công thức tính góc trong không gian', type: 'lesson', duration: 20 },
+      { id: 'g12-b16', name: 'Bài 16. Công thức tính góc và khoảng cách trong không gian', type: 'lesson', duration: 20 },
       { id: 'g12-b17', name: 'Bài 17. Phương trình mặt cầu', type: 'lesson', duration: 20 },
       { id: 'g12-c5', name: 'Bài tập cuối chương V', type: 'chapter_test', duration: 30 }
     ]

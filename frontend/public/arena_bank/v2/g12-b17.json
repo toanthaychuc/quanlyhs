@@ -1,0 +1,4015 @@
+[
+  {
+    "id": "v2_g12_b17_s1_1",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b17",
+    "stage": 1,
+    "metadata": {
+      "id6": "2H5N3-4",
+      "grade": 12,
+      "subject_code": "H",
+      "chapter_num": 5,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Mục 1",
+      "error_tags": [
+        "nham_cong_thuc"
+      ]
+    },
+    "prompt": {
+      "text": "Hoàn thiện phương trình mặt cầu $(S)$ có tâm $I(a; b; c)$ và bán kính $R > 0$.",
+      "assets": [
+        "/arena_bank/v2/assets/g12b17_sphere_center.svg"
+      ]
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "(x - \\placeholder[s1]{})^2 + (y - b)^2 + (z - \\placeholder[s2]{})^2 = \\placeholder[s3]{}",
+      "word_bank": [
+        "2R",
+        "b",
+        "R^2",
+        "R",
+        "c",
+        "a"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "a"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s2",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "c"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s3",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "R^2"
+          ],
+          "tolerance": 0
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Trong mỗi ngoặc đều trừ đúng tọa độ tâm $I(a; b; c)$ theo thứ tự $x, y, z$.",
+      "Vế phải là **bình phương bán kính $R^2$**, không phải $R$!",
+      "Điền `a`, `c`, `R^2`."
+    ],
+    "solution": {
+      "text": "Phương trình mặt cầu tâm $I(a; b; c)$, bán kính $R$ là $(x - a)^2 + (y - b)^2 + (z - c)^2 = R^2$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Khởi động chuẩn! Đừng bao giờ quên bình phương $R^2$ ở vế phải.",
+      "diagnostic_explanation": "Rất nhiều bạn nhầm ghi vế phải là $R$ thay vì $R^2$."
+    }
+  },
+  {
+    "id": "v2_g12_b17_s1_2",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b17",
+    "stage": 1,
+    "metadata": {
+      "id6": "2H5N3-4",
+      "grade": 12,
+      "subject_code": "H",
+      "chapter_num": 5,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Mục 1",
+      "error_tags": [
+        "sai_dau"
+      ]
+    },
+    "prompt": {
+      "text": "Xác định tâm $I$ và bán kính $R$ của mặt cầu $(S): (x - 1)^2 + (y + 2)^2 + z^2 = 9$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "I(\\placeholder[s1]{};\\; \\placeholder[s2]{};\\; 0)\\;; \\qquad R = \\placeholder[s3]{}",
+      "word_bank": [
+        "-1",
+        "9",
+        "1",
+        "-2",
+        "2",
+        "3"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "1"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s2",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "-2"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s3",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "3"
+          ],
+          "tolerance": 0
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Tọa độ tâm lấy **trái dấu** số trong ngoặc: $(x-1)\\to 1$, $(y+2)\\to -2$, $z^2\\to 0$.",
+      "Bán kính $R = \\sqrt{9} = 3$ (không phải $9$!).",
+      "Điền `1`, `-2`, `3`."
+    ],
+    "solution": {
+      "text": "Tâm $I(1; -2; 0)$ và bán kính $R = \\sqrt{9} = 3$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Né gọn cả bẫy dấu $+2 \\to -2$ lẫn bẫy $R = 9$!",
+      "diagnostic_explanation": "Vế phải luôn là $R^2$, nên muốn tìm $R$ phải **khai căn bậc hai**."
+    }
+  },
+  {
+    "id": "v2_g12_b17_s1_3",
+    "type": "mcq",
+    "status": "published",
+    "topic_id": "g12-b17",
+    "stage": 1,
+    "metadata": {
+      "id6": "2H5N3-4",
+      "grade": 12,
+      "subject_code": "H",
+      "chapter_num": 5,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Bài 5.25",
+      "error_tags": [
+        "sai_dau"
+      ]
+    },
+    "prompt": {
+      "text": "Mặt cầu $(S): \\left(x - \\dfrac{1}{2}\\right)^2 + (y + 1)^2 + z^2 = 9$ có tâm $I$ và bán kính $R$ là:",
+      "assets": []
+    },
+    "interaction_data": {
+      "layout": "list",
+      "options": [
+        {
+          "id": "A",
+          "text": "$I\\left(\\dfrac{1}{2}; -1; 0\\right),\\; R = 3$",
+          "is_true": true
+        },
+        {
+          "id": "B",
+          "text": "$I\\left(-\\dfrac{1}{2}; 1; 0\\right),\\; R = 3$",
+          "is_true": false
+        },
+        {
+          "id": "C",
+          "text": "$I\\left(\\dfrac{1}{2}; -1; 0\\right),\\; R = 9$",
+          "is_true": false
+        },
+        {
+          "id": "D",
+          "text": "$I\\left(\\dfrac{1}{2}; 1; 0\\right),\\; R = 3$",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Đọc trái dấu trong ngoặc: $a = \\dfrac{1}{2},\\; b = -1,\\; c = 0$.",
+      "Bán kính $R = \\sqrt{9} = 3$.",
+      "Chọn đáp án A."
+    ],
+    "solution": {
+      "text": "Tâm $I\\left(\\dfrac{1}{2}; -1; 0\\right)$ và bán kính $R = \\sqrt{9} = 3$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn không cần chỉnh!",
+      "diagnostic_explanation": "Chú ý B đổi sai dấu toàn bộ, C quên khai căn $\\sqrt{9}$."
+    }
+  },
+  {
+    "id": "v2_g12_b17_s1_4",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g12-b17",
+    "stage": 1,
+    "metadata": {
+      "id6": "2H5N3-4",
+      "grade": 12,
+      "subject_code": "H",
+      "chapter_num": 5,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "Exambank 2H5N3-4",
+      "error_tags": [
+        "nham_cong_thuc"
+      ]
+    },
+    "prompt": {
+      "text": "Mặt cầu tâm là **gốc tọa độ $O(0; 0; 0)$** và bán kính $R = 5$ có phương trình là:",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Phương trình mặt cầu tâm $I(a; b; c)$, bán kính $R$ có dạng $(x - a)^2 + (y - b)^2 + (z - c)^2 = \\placeholder[rhs]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Với tâm $O(0; 0; 0)$ và $R = 5$, thay vào ta được $(x - \\placeholder[a]{})^2 + (y - 0)^2 + (z - 0)^2 = \\placeholder[r2]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Thu gọn được phương trình mặt cầu: $x^2 + y^2 + z^2 = \\placeholder[ans]{}$."
+          }
+        ],
+        "slots": {
+          "rhs": {
+            "accepted": [
+              "R^2"
+            ],
+            "bank": [
+              "R^2",
+              "R",
+              "2R",
+              "R^3"
+            ]
+          },
+          "a": {
+            "accepted": [
+              "0"
+            ],
+            "bank": [
+              "0",
+              "5",
+              "-5",
+              "1"
+            ]
+          },
+          "r2": {
+            "accepted": [
+              "5^2"
+            ],
+            "bank": [
+              "5^2",
+              "5",
+              "2 \\cdot 5",
+              "5^3"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "25"
+            ],
+            "bank": [
+              "25",
+              "5",
+              "10",
+              "\\sqrt{5}"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Thay $a = b = c = 0$ và $R = 5$ vào công thức chuẩn.",
+      "Vế phải là $R^2 = 5^2 = 25$.",
+      "Thu gọn được $x^2 + y^2 + z^2 = 25$."
+    ],
+    "solution": {
+      "text": "Phương trình mặt cầu tâm $O(0;0;0)$, bán kính $5$ là $x^2 + y^2 + z^2 = 25$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Nhanh gọn! $x^2 + y^2 + z^2 = 25$.",
+      "diagnostic_explanation": "Đừng quên bình phương bán kính $5^2 = 25$."
+    }
+  },
+  {
+    "id": "v2_g12_b17_s1_5",
+    "type": "swipe_true_false",
+    "status": "published",
+    "topic_id": "g12-b17",
+    "stage": 1,
+    "metadata": {
+      "id6": "2H5N3-4",
+      "grade": 12,
+      "subject_code": "H",
+      "chapter_num": 5,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Mục 1",
+      "error_tags": [
+        "nham_dieu_kien"
+      ]
+    },
+    "prompt": {
+      "text": "Quẹt **Đúng** hoặc **Sai** cho 4 khẳng định cơ bản về mặt cầu $(S)$ tâm $I$, bán kính $R$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "statements": [
+        {
+          "stmt_id": "a",
+          "text": "Điểm $M$ nằm **bên trong** mặt cầu $(S)$ khi và chỉ khi $IM < R$.",
+          "is_true": true
+        },
+        {
+          "stmt_id": "b",
+          "text": "Điểm $M$ nằm **trên** mặt cầu $(S)$ khi và chỉ khi $IM = R$.",
+          "is_true": true
+        },
+        {
+          "stmt_id": "c",
+          "text": "Phương trình $(x - 1)^2 + (y - 2)^2 + z^2 = -4$ xác định một mặt cầu bán kính $2$.",
+          "is_true": false
+        },
+        {
+          "stmt_id": "d",
+          "text": "Nếu $IM > R$ thì điểm $M$ nằm **bên ngoài** mặt cầu $(S)$.",
+          "is_true": true
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Bình phương bán kính $R^2$ không bao giờ âm ($-4 < 0$ vô nghiệm!).",
+      "So sánh $IM$ với $R$: $< R$ (trong), $= R$ (trên), $> R$ (ngoài).",
+      "Đáp án: Đ – Đ – S – Đ."
+    ],
+    "solution": {
+      "text": "Ý c) sai vì $R^2 = -4 < 0$ không thể là mặt cầu. Ba ý còn lại đều đúng.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Nắm chắc 3 vị trí điểm–mặt cầu!",
+      "diagnostic_explanation": "Vế phải của phương trình mặt cầu chuẩn bắt buộc $> 0$."
+    }
+  },
+  {
+    "id": "v2_g12_b17_s1_6",
+    "type": "mcq",
+    "status": "published",
+    "topic_id": "g12-b17",
+    "stage": 1,
+    "metadata": {
+      "id6": "2H5N3-4",
+      "grade": 12,
+      "subject_code": "H",
+      "chapter_num": 5,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "Exambank 2H5N3-4",
+      "error_tags": [
+        "loi_tinh_toan"
+      ]
+    },
+    "prompt": {
+      "text": "Cho mặt cầu $(S): x^2 + y^2 + z^2 = 16$. Điểm nào sau đây **thuộc** mặt cầu $(S)$?",
+      "assets": []
+    },
+    "interaction_data": {
+      "layout": "list",
+      "options": [
+        {
+          "id": "A",
+          "text": "$A(4; 0; 0)$",
+          "is_true": true
+        },
+        {
+          "id": "B",
+          "text": "$B(16; 0; 0)$",
+          "is_true": false
+        },
+        {
+          "id": "C",
+          "text": "$C(2; 2; 2)$",
+          "is_true": false
+        },
+        {
+          "id": "D",
+          "text": "$D(1; 1; 1)$",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Thay tọa độ từng điểm vào $x^2 + y^2 + z^2$ xem điểm nào cho kết quả **đúng bằng $16$**.",
+      "$A(4; 0; 0) \\to 4^2 + 0 + 0 = 16$!",
+      "$C \\to 12$ (nằm trong), $D \\to 3$ (nằm trong), $B \\to 256$ (nằm ngoài)."
+    ],
+    "solution": {
+      "text": "Chỉ điểm $A(4; 0; 0)$ thỏa $4^2 + 0^2 + 0^2 = 16$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Thay nhanh 1 giây ra ngay!",
+      "diagnostic_explanation": "Đừng quên $B(16; 0; 0)$ có $16^2 = 256 \\ne 16$."
+    }
+  },
+  {
+    "id": "v2_g12_b17_s1_7",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b17",
+    "stage": 1,
+    "metadata": {
+      "id6": "2H5N3-4",
+      "grade": 12,
+      "subject_code": "H",
+      "chapter_num": 5,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Mục 1 (Dạng khai triển)",
+      "error_tags": [
+        "nham_dieu_kien"
+      ]
+    },
+    "prompt": {
+      "text": "Hoàn thiện điều kiện và công thức bán kính cho PT khai triển $x^2 + y^2 + z^2 - 2ax - 2by - 2cz + d = 0$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "\\text{ĐK: } a^2 + b^2 + c^2 - d \\placeholder[s1]{} 0\\;; \\qquad R = \\sqrt{a^2 + b^2 + c^2 \\placeholder[s2]{} d}",
+      "word_bank": [
+        "+",
+        "\\ge",
+        ">",
+        "-"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            ">"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s2",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "-"
+          ],
+          "tolerance": 0
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Bán kính $R$ phải **dương hẳn** ($> 0$), nên biểu thức trong căn phải **$> 0$** (không lấy dấu $=$!).",
+      "Khi gom hằng đẳng thức $(x-a)^2 + (y-b)^2 + (z-c)^2 = a^2 + b^2 + c^2 - d$, dấu trước $d$ là dấu **trừ**!",
+      "Chọn `>` và `-`."
+    ],
+    "solution": {
+      "text": "Điều kiện mặt cầu: $a^2 + b^2 + c^2 - d > 0$; tâm $I(a; b; c)$; bán kính $R = \\sqrt{a^2 + b^2 + c^2 - d}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Ghim chặt dấu **$-$** trước $d$ và điều kiện **$> 0$**!",
+      "diagnostic_explanation": "Hai bẫy lớn nhất: dùng $\\ge 0$ (khi $=0$ chỉ là 1 điểm) và cộng nhầm $+d$ thay vì $-d$."
+    }
+  },
+  {
+    "id": "v2_g12_b17_drill_1",
+    "type": "speed_match",
+    "status": "published",
+    "topic_id": "g12-b17",
+    "stage": 1,
+    "metadata": {
+      "id6": "2H5N3-4",
+      "grade": 12,
+      "subject_code": "H",
+      "chapter_num": 5,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Tổng hợp Bài 17",
+      "error_tags": [
+        "nham_cong_thuc"
+      ],
+      "node_role": "drill"
+    },
+    "prompt": {
+      "text": "Ghép nhanh 4 khái niệm ở cột trái với **công thức đúng** ở cột phải.",
+      "assets": []
+    },
+    "interaction_data": {
+      "time_limit_sec": 30,
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "Mặt cầu tâm $I(a;b;c)$, bán kính $R$",
+          "right": "$(x-a)^2+(y-b)^2+(z-c)^2=R^2$"
+        },
+        {
+          "id": "p2",
+          "left": "Bán kính từ PT khai triển",
+          "right": "$R = \\sqrt{a^2+b^2+c^2-d}$"
+        },
+        {
+          "id": "p3",
+          "left": "Đường tròn giao tuyến $(S)\\cap(P)$",
+          "right": "$r = \\sqrt{R^2 - d^2}$"
+        },
+        {
+          "id": "p4",
+          "left": "Mặt cầu đường kính $AB$",
+          "right": "$I = \\dfrac{A+B}{2},\\; R = \\dfrac{AB}{2}$"
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Cặp giao tuyến dùng Pytago $r = \\sqrt{R^2 - d^2}$.",
+      "Cặp đường kính $AB$ có tâm là trung điểm và $R = \\dfrac{AB}{2}$.",
+      "Cặp khai triển có dấu $-d$ dưới căn."
+    ],
+    "solution": {
+      "text": "Đã ghép đúng cả 4 công thức cốt lõi của Bài 17 Phương trình mặt cầu.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "4/4 siêu tốc! Bộ công thức mặt cầu đã sẵn sàng.",
+      "diagnostic_explanation": "Luôn kiểm tra dấu trừ trong $\\sqrt{a^2+b^2+c^2-d}$ và $\\sqrt{R^2-d^2}$."
+    }
+  },
+  {
+    "id": "v2_g12_b17_drill_2",
+    "type": "bucket_sorting",
+    "status": "published",
+    "topic_id": "g12-b17",
+    "stage": 1,
+    "metadata": {
+      "id6": "2H5N3-4",
+      "grade": 12,
+      "subject_code": "H",
+      "chapter_num": 5,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Bài 5.29",
+      "error_tags": [
+        "nham_dieu_kien"
+      ],
+      "node_role": "drill"
+    },
+    "prompt": {
+      "text": "Phân loại 4 phương trình vào giỏ: **Là mặt cầu** hay **Không phải mặt cầu**.",
+      "assets": []
+    },
+    "interaction_data": {
+      "buckets": [
+        {
+          "id": "yes",
+          "label": "Là mặt cầu"
+        },
+        {
+          "id": "no",
+          "label": "Không phải mặt cầu"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "content": "$x^2 + y^2 + z^2 = 1$",
+          "correct_bucket_id": "yes"
+        },
+        {
+          "id": "i2",
+          "content": "$x^2 + y^2 + z^2 - 4x = 0$",
+          "correct_bucket_id": "yes"
+        },
+        {
+          "id": "i3",
+          "content": "$x^2 + y^2 + z^2 + 5 = 0$",
+          "correct_bucket_id": "no"
+        },
+        {
+          "id": "i4",
+          "content": "$x^3 + y^3 + z^3 - 2x = 0$",
+          "correct_bucket_id": "no"
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Bậc 3 ($x^3$) hoặc vế trái luôn dương ($+5 = 0$) không phải mặt cầu.",
+      "$x^2+y^2+z^2-4x=0 \\iff (x-2)^2+y^2+z^2=4$ (tâm $(2;0;0), R=2$).",
+      "Phân loại 2 thẻ vào mỗi giỏ."
+    ],
+    "solution": {
+      "text": "Hai PT đầu là mặt cầu; $x^2+y^2+z^2+5=0$ vô nghiệm và $x^3+y^3+z^3-2x=0$ là bậc 3.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Phân biệt cực nhanh!",
+      "diagnostic_explanation": "Luôn kiểm tra bậc 2 của $x, y, z$ và dấu của $a^2+b^2+c^2-d$."
+    }
+  },
+  {
+    "id": "v2_g12_b17_drill_3",
+    "type": "elimination_drill",
+    "status": "published",
+    "topic_id": "g12-b17",
+    "stage": 1,
+    "metadata": {
+      "id6": "2H5N3-4",
+      "grade": 12,
+      "subject_code": "H",
+      "chapter_num": 5,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "Exambank 2H5N3-4",
+      "error_tags": [
+        "nham_dieu_kien"
+      ],
+      "node_role": "drill"
+    },
+    "prompt": {
+      "text": "Trong 15 giây, gạch bỏ **2 phương trình KHÔNG phải** là mặt cầu.",
+      "assets": []
+    },
+    "interaction_data": {
+      "layout": "text_list",
+      "time_limit_sec": 15,
+      "eliminate_count": 2,
+      "options": [
+        {
+          "id": "A",
+          "text": "$x^2 + y^2 + z^2 - 2x + 4y - 4 = 0$",
+          "is_obviously_wrong": false
+        },
+        {
+          "id": "B",
+          "text": "$x^2 + 2y^2 + z^2 - 4 = 0$",
+          "is_obviously_wrong": true
+        },
+        {
+          "id": "C",
+          "text": "$x^2 + y^2 + z^2 + 2xy - 9 = 0$",
+          "is_obviously_wrong": true
+        },
+        {
+          "id": "D",
+          "text": "$(x + 1)^2 + (y - 3)^2 + z^2 = 16$",
+          "is_obviously_wrong": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Hệ số của $x^2, y^2, z^2$ bắt buộc **bằng nhau** (B có $1, 2, 1$ là mặt elipxôit!).",
+      "Phương trình mặt cầu **không được chứa tích chéo $xy, yz, zx$** (loại C!).",
+      "Gạch bỏ B và C."
+    ],
+    "solution": {
+      "text": "B sai vì hệ số $y^2$ khác hệ số $x^2, z^2$; C sai vì chứa số hạng $2xy$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Nhận diện chuẩn chỉ trong vài giây!",
+      "diagnostic_explanation": "Nhớ 3 điều kiện vàng: hệ số $x^2, y^2, z^2$ bằng nhau, không có $xy, yz, zx$, và $a^2+b^2+c^2-d>0$."
+    }
+  },
+  {
+    "id": "v2_g12_b17_drill_4",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b17",
+    "stage": 1,
+    "metadata": {
+      "id6": "2H5N3-4",
+      "grade": 12,
+      "subject_code": "H",
+      "chapter_num": 5,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Mục 1",
+      "error_tags": [
+        "sai_dau"
+      ],
+      "node_role": "drill"
+    },
+    "prompt": {
+      "text": "Với $x^2 + y^2 + z^2 + 4x - 6y + 2z - 2 = 0$, tìm tâm $I(a; b; c)$ bằng cách **chia hệ số bậc nhất cho $-2$**.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "a = \\dfrac{4}{-2} = \\placeholder[s1]{}\\;; \\quad b = \\dfrac{-6}{-2} = \\placeholder[s2]{}\\;; \\quad c = \\dfrac{2}{-2} = \\placeholder[s3]{}",
+      "word_bank": [
+        "1",
+        "3",
+        "-2",
+        "-3",
+        "2",
+        "-1"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "-2"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s2",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "3"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s3",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "-1"
+          ],
+          "tolerance": 0
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Chia từng hệ số trước $x, y, z$ cho **$-2$**.",
+      "$4 : (-2) = -2$; $(-6) : (-2) = 3$; $2 : (-2) = -1$.",
+      "Điền `-2`, `3`, `-1`."
+    ],
+    "solution": {
+      "text": "Tâm $I(-2; 3; -1)$ (và $d = -2 \\Rightarrow R = \\sqrt{4 + 9 + 1 + 2} = 4$).",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn từng dấu âm dương!",
+      "diagnostic_explanation": "Mẹo nhanh: **đổi dấu rồi chia đôi** hệ số trước $x, y, z$."
+    }
+  },
+  {
+    "id": "v2_g12_b17_drill_5",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b17",
+    "stage": 1,
+    "metadata": {
+      "id6": "2H5N3-4",
+      "grade": 12,
+      "subject_code": "H",
+      "chapter_num": 5,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Mục 1",
+      "error_tags": [
+        "sai_dau"
+      ],
+      "node_role": "drill"
+    },
+    "prompt": {
+      "text": "Tiếp tục với mặt cầu tâm $I(-2; 3; -1)$ và $d = -2$. Tính bán kính $R = \\sqrt{a^2 + b^2 + c^2 - d}$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "R = \\sqrt{(-2)^2 + 3^2 + (-1)^2 - (\\placeholder[s1]{})} = \\sqrt{\\placeholder[s2]{}} = \\placeholder[s3]{}",
+      "word_bank": [
+        "2",
+        "12",
+        "4",
+        "16",
+        "-2"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "-2"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s2",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "16"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s3",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "4"
+          ],
+          "tolerance": 0
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Chú ý $d = -2$, nên $-d = -(-2) = +2$!",
+      "Tổng dưới căn: $4 + 9 + 1 + 2 = 16$.",
+      "Khai căn: $\\sqrt{16} = 4$."
+    ],
+    "solution": {
+      "text": "$R = \\sqrt{4 + 9 + 1 - (-2)} = \\sqrt{16} = 4$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Dấu $-(-2) = +2$ chuẩn chỉnh!",
+      "diagnostic_explanation": "Rất nhiều bạn tính sai $4 + 9 + 1 - 2 = 12$ do quên trừ của số âm."
+    }
+  },
+  {
+    "id": "v2_g12_b17_drill_6",
+    "type": "mcq",
+    "status": "published",
+    "topic_id": "g12-b17",
+    "stage": 1,
+    "metadata": {
+      "id6": "2H5N3-4",
+      "grade": 12,
+      "subject_code": "H",
+      "chapter_num": 5,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "Exambank 2H5N3-4",
+      "error_tags": [
+        "nham_dieu_kien"
+      ],
+      "node_role": "drill"
+    },
+    "prompt": {
+      "text": "Tập hợp các điểm thỏa mãn $x^2 + y^2 + z^2 - 2x + 1 = 0$ trong không gian $Oxyz$ là:",
+      "assets": []
+    },
+    "interaction_data": {
+      "layout": "list",
+      "options": [
+        {
+          "id": "A",
+          "text": "Chỉ gồm duy nhất $1$ điểm $I(1; 0; 0)$",
+          "is_true": true
+        },
+        {
+          "id": "B",
+          "text": "Một mặt cầu tâm $I(1; 0; 0)$, bán kính $R = 1$",
+          "is_true": false
+        },
+        {
+          "id": "C",
+          "text": "Một mặt cầu tâm $I(-1; 0; 0)$, bán kính $R = 0$",
+          "is_true": false
+        },
+        {
+          "id": "D",
+          "text": "Tập rỗng $\\varnothing$",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Gom hằng đẳng thức: $(x - 1)^2 + y^2 + z^2 = 0$.",
+      "Tổng 3 bình phương bằng $0$ khi và chỉ khi cả 3 đều bằng $0$: $x = 1, y = 0, z = 0$.",
+      "Đây là trường hợp $a^2+b^2+c^2-d = 0$ (KHÔNG phải mặt cầu)."
+    ],
+    "solution": {
+      "text": "$(x - 1)^2 + y^2 + z^2 = 0 \\iff (x; y; z) = (1; 0; 0)$ — chỉ duy nhất 1 điểm.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Né gọn bẫy $R = 0$!",
+      "diagnostic_explanation": "Mặt cầu bắt buộc có bán kính **dương hẳn** ($R > 0$)."
+    }
+  },
+  {
+    "id": "v2_g12_b17_drill_7",
+    "type": "mcq",
+    "status": "published",
+    "topic_id": "g12-b17",
+    "stage": 1,
+    "metadata": {
+      "id6": "2H5N3-4",
+      "grade": 12,
+      "subject_code": "H",
+      "chapter_num": 5,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "Exambank 2H5N3-4",
+      "error_tags": [
+        "sai_dau"
+      ],
+      "node_role": "drill"
+    },
+    "prompt": {
+      "text": "Mặt cầu $(S): x^2 + y^2 + z^2 - 2x + 4y - 6z - 2 = 0$ có tâm là:",
+      "assets": []
+    },
+    "interaction_data": {
+      "layout": "list",
+      "options": [
+        {
+          "id": "A",
+          "text": "$I(1; -2; 3)$",
+          "is_true": true
+        },
+        {
+          "id": "B",
+          "text": "$I(-1; 2; -3)$",
+          "is_true": false
+        },
+        {
+          "id": "C",
+          "text": "$I(2; -4; 6)$",
+          "is_true": false
+        },
+        {
+          "id": "D",
+          "text": "$I(-2; 4; -6)$",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Đổi dấu rồi chia $2$ từng hệ số của $x, y, z$: $(-2; 4; -6) : (-2)$.",
+      "Được tâm $I(1; -2; 3)$.",
+      "Chọn đáp án A."
+    ],
+    "solution": {
+      "text": "Tâm $I(1; -2; 3)$. (Và $R = \\sqrt{1 + 4 + 9 + 2} = 4$.)",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Nhẩm 1 giây trúng phóc!",
+      "diagnostic_explanation": "C quên chia cho $2$, B quên đổi dấu."
+    }
+  },
+  {
+    "id": "v2_g12_b17_p1_1",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b17",
+    "stage": 2,
+    "metadata": {
+      "id6": "2H5N3-4",
+      "grade": 12,
+      "subject_code": "H",
+      "chapter_num": 5,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Bài 5.26",
+      "error_tags": [
+        "sai_dau"
+      ],
+      "node_role": "practice_1"
+    },
+    "prompt": {
+      "text": "Viết phương trình mặt cầu $(S)$ có tâm $I(-2; 0; 5)$ và bán kính $R = 2$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "(x + \\placeholder[s1]{})^2 + y^2 + (z - \\placeholder[s2]{})^2 = \\placeholder[s3]{}",
+      "word_bank": [
+        "5",
+        "4",
+        "-2",
+        "-5",
+        "2"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "2"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s2",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "5"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s3",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "4"
+          ],
+          "tolerance": 0
+        }
+      ]
+    },
+    "socratic_hints": [
+      "$x - (-2) = x + 2$; $y - 0 = y$; $z - 5$.",
+      "Vế phải là $R^2 = 2^2 = 4$.",
+      "Điền `2`, `5`, `4`."
+    ],
+    "solution": {
+      "text": "$(x + 2)^2 + y^2 + (z - 5)^2 = 4$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Gọn đẹp! Chuẩn không cần chỉnh.",
+      "diagnostic_explanation": "Đừng quên bình phương $R = 2 \\to R^2 = 4$."
+    }
+  },
+  {
+    "id": "v2_g12_b17_p1_2",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b17",
+    "stage": 2,
+    "metadata": {
+      "id6": "2H5N3-4",
+      "grade": 12,
+      "subject_code": "H",
+      "chapter_num": 5,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "Exambank 2H5N3-4",
+      "error_tags": [
+        "sai_dau"
+      ],
+      "node_role": "practice_1"
+    },
+    "prompt": {
+      "text": "Viết phương trình mặt cầu $(S)$ có tâm $I(1; -2; 3)$ và bán kính $R = 4$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "(x - 1)^2 + (y + \\placeholder[s1]{})^2 + (z - \\placeholder[s2]{})^2 = \\placeholder[s3]{}",
+      "word_bank": [
+        "-3",
+        "-2",
+        "16",
+        "4",
+        "2",
+        "3"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "2"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s2",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "3"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s3",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "16"
+          ],
+          "tolerance": 0
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Trái dấu với $(1; -2; 3)$ được $(x-1), (y+2), (z-3)$.",
+      "Vế phải $R^2 = 4^2 = 16$.",
+      "Điền `2`, `3`, `16`."
+    ],
+    "solution": {
+      "text": "$(x - 1)^2 + (y + 2)^2 + (z - 3)^2 = 16$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác tuyệt đối!",
+      "diagnostic_explanation": "Luôn kiểm tra lại bình phương bán kính $4^2 = 16$."
+    }
+  },
+  {
+    "id": "v2_g12_b17_p1_3",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b17",
+    "stage": 2,
+    "metadata": {
+      "id6": "2H5H3-4",
+      "grade": 12,
+      "subject_code": "H",
+      "chapter_num": 5,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "Exambank 2H5H3-4",
+      "error_tags": [
+        "loi_tinh_toan"
+      ],
+      "node_role": "practice_1"
+    },
+    "prompt": {
+      "text": "Lập PT mặt cầu $(S)$ tâm $I(1; 0; -2)$ **đi qua điểm $A(3; 2; -1)$**.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "R^2 = IA^2 = (3-1)^2 + 2^2 + (\\placeholder[s1]{})^2 = \\placeholder[s2]{} \\implies (x-1)^2 + y^2 + (z+\\placeholder[s3]{})^2 = 9",
+      "word_bank": [
+        "9",
+        "1",
+        "2",
+        "-2",
+        "3"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "1"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s2",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "9"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s3",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "2"
+          ],
+          "tolerance": 0
+        }
+      ]
+    },
+    "socratic_hints": [
+      "$\\overrightarrow{IA} = (2; 2; 1) \\implies R^2 = 2^2 + 2^2 + 1^2 = 9$.",
+      "Tâm $I(1; 0; -2)$ cho $(z + 2)^2$.",
+      "Điền `1`, `9`, `2`."
+    ],
+    "solution": {
+      "text": "$R^2 = IA^2 = 4 + 4 + 1 = 9 \\Rightarrow (S): (x - 1)^2 + y^2 + (z + 2)^2 = 9$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Nhanh gọn! Không cần khai căn $R$ rồi lại bình phương lên.",
+      "diagnostic_explanation": "Vì vế phải dùng $R^2$, cứ để nguyên $IA^2 = 9$ vừa nhanh vừa không sai căn."
+    }
+  },
+  {
+    "id": "v2_g12_b17_p1_4",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b17",
+    "stage": 2,
+    "metadata": {
+      "id6": "2H5H3-4",
+      "grade": 12,
+      "subject_code": "H",
+      "chapter_num": 5,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "Exambank 2H5H3-4",
+      "error_tags": [
+        "loi_tinh_toan"
+      ],
+      "node_role": "practice_1"
+    },
+    "prompt": {
+      "text": "Lập PT mặt cầu $(S)$ có **đường kính $AB$** với $A(1; 2; -3)$ và $B(3; 0; 1)$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "I = \\dfrac{A+B}{2} = (2;\\; \\placeholder[s1]{};\\; -1)\\;; \\; R^2 = IA^2 = \\placeholder[s2]{} \\implies (x-2)^2 + (y-1)^2 + (z+1)^2 = \\placeholder[s3]{}",
+      "word_bank": [
+        "1",
+        "2",
+        "12",
+        "6",
+        "24"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "1"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s2",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "6"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s3",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "6"
+          ],
+          "tolerance": 0
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Tâm $I$ là **trung điểm $AB$**: $I\\left(\\dfrac{1+3}{2};\\; \\dfrac{2+0}{2};\\; \\dfrac{-3+1}{2}\\right) = (2; 1; -1)$.",
+      "$\\overrightarrow{IA} = (-1; 1; -2) \\implies R^2 = 1 + 1 + 4 = 6$.",
+      "(Chú ý: $AB^2 = 24$ nên $R^2 = \\dfrac{24}{4} = 6$, đừng nhầm $R = AB$!)"
+    ],
+    "solution": {
+      "text": "$I(2; 1; -1)$ và $R^2 = IA^2 = 6$. PT: $(x - 2)^2 + (y - 1)^2 + (z + 1)^2 = 6$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn bài đường kính $AB$! Không nhầm $R$ với đường kính.",
+      "diagnostic_explanation": "Lỗi phổ biến nhất: lấy thẳng $AB^2 = 24$ đặt sang vế phải thay vì $IA^2 = 6$."
+    }
+  },
+  {
+    "id": "v2_g12_b17_p1_5",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b17",
+    "stage": 2,
+    "metadata": {
+      "id6": "2H5H3-4",
+      "grade": 12,
+      "subject_code": "H",
+      "chapter_num": 5,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Bài 5.27",
+      "error_tags": [
+        "nham_cong_thuc"
+      ],
+      "node_role": "practice_1"
+    },
+    "prompt": {
+      "text": "Mặt cầu $(S)$ có tâm $I(0; 3; -1)$ và **tiếp xúc** với mặt phẳng $(P): 3x + 2y - z = 0$. Tính $R$ và $R^2$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "R = d(I,(P)) = \\dfrac{|0 + 6 + \\placeholder[s1]{}|}{\\sqrt{9 + 4 + 1}} = \\dfrac{7}{\\sqrt{\\placeholder[s2]{}}} \\implies R^2 = \\placeholder[s3]{}",
+      "word_bank": [
+        "12",
+        "-1",
+        "1",
+        "\\dfrac{49}{12}",
+        "14",
+        "\\dfrac{7}{2}"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "1"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s2",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "14"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s3",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "\\dfrac{7}{2}"
+          ],
+          "tolerance": 0
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Mặt cầu tiếp xúc $(P) \\iff R = d(I, (P))$.",
+      "Thay $I(0; 3; -1)$: $|3(0) + 2(3) - (-1)| = |6 + 1| = 7$; mẫu $\\sqrt{9+4+1} = \\sqrt{14}$.",
+      "Bình phương rút gọn: $R^2 = \\dfrac{49}{14} = \\dfrac{7}{2}$."
+    ],
+    "solution": {
+      "text": "$R = \\dfrac{7}{\\sqrt{14}} \\implies R^2 = \\dfrac{49}{14} = \\dfrac{7}{2}$. PT: $x^2 + (y - 3)^2 + (z + 1)^2 = \\dfrac{7}{2}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn không cần chỉnh! Rút gọn $R^2 = \\dfrac{7}{2}$ cực mượt.",
+      "diagnostic_explanation": "Cẩn thận dấu âm $-(-1) = +1$ trên tử số."
+    }
+  },
+  {
+    "id": "v2_g12_b17_p1_6",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g12-b17",
+    "stage": 2,
+    "metadata": {
+      "id6": "2H5H3-4",
+      "grade": 12,
+      "subject_code": "H",
+      "chapter_num": 5,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "Exambank 2H5H3-4",
+      "error_tags": [
+        "nham_cong_thuc"
+      ],
+      "node_role": "practice_1"
+    },
+    "prompt": {
+      "text": "Mặt cầu $(S)$ có tâm $I(2; -1; 3)$ và **tiếp xúc với mặt phẳng $(Oxy)$** có phương trình là:",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Mặt cầu $(S)$ tâm $I(2; -1; 3)$ tiếp xúc $(Oxy)$ nên bán kính $R = d(I, (Oxy)) = |z_I| = \\placeholder[r]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Vậy phương trình là $(x - 2)^2 + (y + 1)^2 + (z - 3)^2 = \\placeholder[r2]{}$."
+          }
+        ],
+        "slots": {
+          "r": {
+            "accepted": [
+              "3"
+            ],
+            "bank": [
+              "3",
+              "2",
+              "1",
+              "9"
+            ]
+          },
+          "r2": {
+            "accepted": [
+              "9"
+            ],
+            "bank": [
+              "9",
+              "3",
+              "4",
+              "14"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Khoảng cách từ $I(2; -1; 3)$ đến mặt phẳng $(Oxy)$ ($z = 0$) chính là $|z_I| = 3$.",
+      "Do đó $R = 3 \\implies R^2 = 9$.",
+      "Chọn đáp án A."
+    ],
+    "solution": {
+      "text": "$R = d(I, (Oxy)) = |z_I| = 3 \\Rightarrow R^2 = 9$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Mẹo nhanh: tiếp xúc $(Oxy) \\Rightarrow R = |z_I|$!",
+      "diagnostic_explanation": "Đừng quên bình phương $R^2 = 9$ (loại D)."
+    }
+  },
+  {
+    "id": "v2_g12_b17_p1_7",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g12-b17",
+    "stage": 2,
+    "metadata": {
+      "id6": "2H5V3-4",
+      "grade": 12,
+      "subject_code": "H",
+      "chapter_num": 5,
+      "difficulty": "van_dung",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 20,
+      "source": "Exambank 2H5V3-4",
+      "error_tags": [
+        "loi_tinh_toan"
+      ],
+      "node_role": "practice_1"
+    },
+    "prompt": {
+      "text": "Mặt cầu $(S)$ tâm $I(1; 2; -2)$ đi qua **giao điểm $M$** của đường thẳng $d: (t;\\; 1 + t;\\; -t)$ và mặt phẳng $(P): x + y + z - 1 = 0$. Bán kính $R$ của $(S)$ bằng:",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Thay $d(t; 1+t; -t)$ vào $(P)$ để tìm giao điểm $M$, sau đó tính bán kính $R = IM = \\placeholder[r]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Khi đó vế phải của phương trình mặt cầu $(x - 1)^2 + (y - 2)^2 + (z + 2)^2 = R^2$ bằng $\\placeholder[r2]{}$."
+          }
+        ],
+        "slots": {
+          "r": {
+            "accepted": [
+              "3"
+            ],
+            "bank": [
+              "3",
+              "2",
+              "5",
+              "4"
+            ]
+          },
+          "r2": {
+            "accepted": [
+              "9"
+            ],
+            "bank": [
+              "9",
+              "4",
+              "25",
+              "16"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Thay $d$ vào $(P)$: $t + (1 + t) + (-t) - 1 = 0 \\iff t = 0$.",
+      "Suy ra giao điểm $M(0; 1; 0)$.",
+      "Tính $R = IM = \\sqrt{(0-1)^2 + (1-2)^2 + (0+2)^2} = \\sqrt{1 + 1 + 4} = \\sqrt{6}$."
+    ],
+    "solution": {
+      "text": "$t = 0 \\Rightarrow M(0; 1; 0) \\Rightarrow R = IM = \\sqrt{1 + 1 + 4} = \\sqrt{6}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Kết nối mượt Bài 14, 15 và 17!",
+      "diagnostic_explanation": "Đề hỏi bán kính **$R$** (không phải $R^2 = 6$), nhớ khai căn nhé."
+    }
+  },
+  {
+    "id": "v2_g12_b17_p2_1",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b17",
+    "stage": 2,
+    "metadata": {
+      "id6": "2H5N3-4",
+      "grade": 12,
+      "subject_code": "H",
+      "chapter_num": 5,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Bài 5.28",
+      "error_tags": [
+        "sai_dau"
+      ],
+      "node_role": "practice_2"
+    },
+    "prompt": {
+      "text": "Tìm tâm $I$ và bán kính $R$ của mặt cầu $(S): x^2 + y^2 + z^2 + 2x - 2y + 8z - 18 = 0$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "I(\\placeholder[s1]{};\\; 1;\\; \\placeholder[s2]{})\\;; \\qquad R = \\sqrt{1 + 1 + 16 + 18} = \\placeholder[s3]{}",
+      "word_bank": [
+        "-4",
+        "6",
+        "4",
+        "1",
+        "-1",
+        "36"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "-1"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s2",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "-4"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s3",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "6"
+          ],
+          "tolerance": 0
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Chia hệ số trước $x, y, z$ cho $-2$: $(2; -2; 8) : (-2) = (-1; 1; -4)$.",
+      "Vì $d = -18$ nên $-d = +18$. Tổng dưới căn $= 36$.",
+      "Khai căn: $R = \\sqrt{36} = 6$."
+    ],
+    "solution": {
+      "text": "Tâm $I(-1; 1; -4)$ và bán kính $R = \\sqrt{1 + 1 + 16 - (-18)} = \\sqrt{36} = 6$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Số đẹp tròn trĩnh $R = 6$!",
+      "diagnostic_explanation": "Nhớ khai căn $\\sqrt{36} = 6$ và chú ý $d = -18 \\implies -d = +18$."
+    }
+  },
+  {
+    "id": "v2_g12_b17_p2_2",
+    "type": "mcq",
+    "status": "published",
+    "topic_id": "g12-b17",
+    "stage": 2,
+    "metadata": {
+      "id6": "2H5N3-4",
+      "grade": 12,
+      "subject_code": "H",
+      "chapter_num": 5,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Bài 5.29a",
+      "error_tags": [
+        "nham_dieu_kien"
+      ],
+      "node_role": "practice_2"
+    },
+    "prompt": {
+      "text": "Phương trình $x^2 + y^2 + z^2 - 2x - 5z + 30 = 0$ có phải là phương trình mặt cầu không?",
+      "assets": []
+    },
+    "interaction_data": {
+      "layout": "list",
+      "options": [
+        {
+          "id": "A",
+          "text": "Không, vì $a^2 + b^2 + c^2 - d = -\\dfrac{91}{4} < 0$",
+          "is_true": true
+        },
+        {
+          "id": "B",
+          "text": "Có, tâm $I\\left(1; 0; \\dfrac{5}{2}\\right)$",
+          "is_true": false
+        },
+        {
+          "id": "C",
+          "text": "Có, bán kính $R = \\sqrt{30}$",
+          "is_true": false
+        },
+        {
+          "id": "D",
+          "text": "Chỉ gồm duy nhất $1$ điểm",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Tính $a = 1,\\; b = 0,\\; c = \\dfrac{5}{2},\\; d = 30$.",
+      "$a^2 + b^2 + c^2 - d = 1 + 0 + \\dfrac{25}{4} - 30 = \\dfrac{29 - 120}{4} = -\\dfrac{91}{4} < 0$.",
+      "Âm nên **không phải** mặt cầu (tập rỗng!)."
+    ],
+    "solution": {
+      "text": "Vì $a^2 + b^2 + c^2 - d = -\\dfrac{91}{4} < 0$ nên phương trình vô nghiệm, không xác định mặt cầu.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Kiểm tra dấu $a^2+b^2+c^2-d$ quá chuẩn!",
+      "diagnostic_explanation": "Hằng số tự do $d = +30$ quá lớn khiến $a^2+b^2+c^2 - d < 0$."
+    }
+  },
+  {
+    "id": "v2_g12_b17_p2_3",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b17",
+    "stage": 2,
+    "metadata": {
+      "id6": "2H5H3-4",
+      "grade": 12,
+      "subject_code": "H",
+      "chapter_num": 5,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Bài 5.29b",
+      "error_tags": [
+        "loi_tinh_toan"
+      ],
+      "node_role": "practice_2"
+    },
+    "prompt": {
+      "text": "Xác định tâm $I$ và bán kính $R$ của mặt cầu $(S): x^2 + y^2 + z^2 - 4x + 2y - 2z = 0$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "I(\\placeholder[s1]{};\\; -1;\\; 1)\\;; \\qquad R = \\sqrt{4 + 1 + 1 - \\placeholder[s2]{}} = \\placeholder[s3]{}",
+      "word_bank": [
+        "0",
+        "\\sqrt{6}",
+        "-2",
+        "6",
+        "2"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "2"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s2",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "0"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s3",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "\\sqrt{6}"
+          ],
+          "tolerance": 0
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Chia $(-4; 2; -2)$ cho $-2$ được $I(2; -1; 1)$.",
+      "Không có số tự do nên $d = 0$ (mặt cầu đi qua gốc $O$!).",
+      "$R = \\sqrt{4 + 1 + 1 - 0} = \\sqrt{6}$."
+    ],
+    "solution": {
+      "text": "Tâm $I(2; -1; 1)$ và $R = \\sqrt{6}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Gọn đẹp! Nhớ khi $d = 0$ thì mặt cầu đi qua gốc $O(0;0;0)$.",
+      "diagnostic_explanation": "Đừng quên khai căn $\\sqrt{6}$."
+    }
+  },
+  {
+    "id": "v2_g12_b17_p2_4",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b17",
+    "stage": 2,
+    "metadata": {
+      "id6": "2H5H3-4",
+      "grade": 12,
+      "subject_code": "H",
+      "chapter_num": 5,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "Exambank 2H5H3-4",
+      "error_tags": [
+        "loi_tinh_toan"
+      ],
+      "node_role": "practice_2"
+    },
+    "prompt": {
+      "text": "Tìm tâm $I$ và bán kính $R$ của mặt cầu $(S): x^2 + y^2 + z^2 - 6x + 4y - 2z + 5 = 0$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "I(3;\\; \\placeholder[s1]{};\\; 1)\\;; \\qquad R = \\sqrt{9 + 4 + 1 - \\placeholder[s2]{}} = \\placeholder[s3]{}",
+      "word_bank": [
+        "-2",
+        "-5",
+        "2",
+        "9",
+        "3",
+        "5"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "-2"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s2",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "5"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s3",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "3"
+          ],
+          "tolerance": 0
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Tâm $I(3; -2; 1)$ và $d = 5$.",
+      "Dưới căn: $9 + 4 + 1 - 5 = 9$.",
+      "Khai căn: $R = \\sqrt{9} = 3$."
+    ],
+    "solution": {
+      "text": "Tâm $I(3; -2; 1)$ và $R = \\sqrt{14 - 5} = 3$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Số quá đẹp! $R = 3$.",
+      "diagnostic_explanation": "Chú ý $d = +5$ nên phải **trừ $5$** (đừng cộng thành $19$)."
+    }
+  },
+  {
+    "id": "v2_g12_b17_p2_5",
+    "type": "mcq",
+    "status": "published",
+    "topic_id": "g12-b17",
+    "stage": 2,
+    "metadata": {
+      "id6": "2H5H3-4",
+      "grade": 12,
+      "subject_code": "H",
+      "chapter_num": 5,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Bài 5.29d",
+      "error_tags": [
+        "nham_dieu_kien"
+      ],
+      "node_role": "practice_2"
+    },
+    "prompt": {
+      "text": "Phương trình $x^2 + y^2 + z^2 + 5 = 0$ trong không gian $Oxyz$ mô tả hình gì?",
+      "assets": []
+    },
+    "interaction_data": {
+      "layout": "list",
+      "options": [
+        {
+          "id": "A",
+          "text": "Tập rỗng (không có điểm nào thỏa mãn)",
+          "is_true": true
+        },
+        {
+          "id": "B",
+          "text": "Mặt cầu tâm $O$, bán kính $\\sqrt{5}$",
+          "is_true": false
+        },
+        {
+          "id": "C",
+          "text": "Điểm $O(0; 0; 0)$",
+          "is_true": false
+        },
+        {
+          "id": "D",
+          "text": "Mặt phẳng song song $(Oxy)$",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Chuyển vế: $x^2 + y^2 + z^2 = -5$.",
+      "Vế trái luôn $\\ge 0$, không bao giờ bằng số âm $-5$!",
+      "Chọn đáp án A (tập rỗng)."
+    ],
+    "solution": {
+      "text": "Vì $x^2 + y^2 + z^2 \\ge 0 > -5$ nên phương trình vô nghiệm (tập rỗng).",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn! Không bao giờ bị số $+5$ đánh lừa.",
+      "diagnostic_explanation": "Phải có $x^2 + y^2 + z^2 - 5 = 0$ mới là mặt cầu bán kính $\\sqrt{5}$."
+    }
+  },
+  {
+    "id": "v2_g12_b17_p2_6",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b17",
+    "stage": 2,
+    "metadata": {
+      "id6": "2H5H3-4",
+      "grade": 12,
+      "subject_code": "H",
+      "chapter_num": 5,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "Exambank 2H5H3-4",
+      "error_tags": [
+        "nham_dieu_kien"
+      ],
+      "node_role": "practice_2"
+    },
+    "prompt": {
+      "text": "Tìm tâm và bán kính của mặt cầu $(S): 2x^2 + 2y^2 + 2z^2 - 4x + 8y - 12z + 8 = 0$ (**chú ý hệ số $2$!**).",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "\\text{Chia } 2 \\implies I(1;\\; \\placeholder[s1]{};\\; 3),\\; d = \\placeholder[s2]{} \\implies R = \\sqrt{\\placeholder[s3]{}}",
+      "word_bank": [
+        "6",
+        "4",
+        "10",
+        "2",
+        "8",
+        "-2"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "-2"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s2",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "4"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s3",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "10"
+          ],
+          "tolerance": 0
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Chia cả phương trình cho **$2$**: $x^2 + y^2 + z^2 - 2x + 4y - 6z + 4 = 0$.",
+      "Tâm $I(1; -2; 3)$ và $d = 4$.",
+      "$R = \\sqrt{1 + 4 + 9 - 4} = \\sqrt{10}$."
+    ],
+    "solution": {
+      "text": "Chia 2 được $x^2+y^2+z^2-2x+4y-6z+4=0 \\Rightarrow I(1; -2; 3)$ và $R = \\sqrt{10}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Không sập bẫy hệ số $2$! Quá xịn.",
+      "diagnostic_explanation": "Luôn đưa hệ số của $x^2, y^2, z^2$ về đúng **$1$** trước khi đọc $a, b, c, d$."
+    }
+  },
+  {
+    "id": "v2_g12_b17_p2_7",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b17",
+    "stage": 2,
+    "metadata": {
+      "id6": "2H5V3-4",
+      "grade": 12,
+      "subject_code": "H",
+      "chapter_num": 5,
+      "difficulty": "van_dung",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 20,
+      "source": "Exambank 2H5V3-4",
+      "error_tags": [
+        "loi_tinh_toan"
+      ],
+      "node_role": "practice_2"
+    },
+    "prompt": {
+      "text": "Lập PT mặt cầu ngoại tiếp tứ diện $OABC$ với $O(0;0;0),\\; A(2;0;0),\\; B(0;4;0),\\; C(0;0;6)$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "I(\\placeholder[s1]{};\\; \\placeholder[s2]{};\\; 3)\\;; \\qquad R = \\sqrt{\\placeholder[s3]{}}",
+      "word_bank": [
+        "1",
+        "4",
+        "14",
+        "56",
+        "2"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "1"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s2",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "2"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s3",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "14"
+          ],
+          "tolerance": 0
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Mẹo nhanh cho tứ diện vuông $OABC$: tâm $I\\left(\\dfrac{x_A}{2};\\; \\dfrac{y_B}{2};\\; \\dfrac{z_C}{2}\\right) = (1; 2; 3)$!",
+      "Vì qua gốc $O$, $R = OI = \\sqrt{1^2 + 2^2 + 3^2} = \\sqrt{14}$.",
+      "Điền `1`, `2`, `14`."
+    ],
+    "solution": {
+      "text": "Tâm $I(1; 2; 3)$, $R = OI = \\sqrt{1 + 4 + 9} = \\sqrt{14}$. PT: $x^2 + y^2 + z^2 - 2x - 4y - 6z = 0$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Tuyệt chiêu tứ diện vuông $OABC$ nhanh gấp 5 lần giải hệ 4 ẩn!",
+      "diagnostic_explanation": "Kiểm tra lại cả 4 điểm $O, A, B, C$ đều thỏa $x^2+y^2+z^2-2x-4y-6z=0$."
+    }
+  },
+  {
+    "id": "v2_g12_b17_s2_1",
+    "type": "mcq",
+    "status": "published",
+    "topic_id": "g12-b17",
+    "stage": 2,
+    "metadata": {
+      "id6": "2H5N3-4",
+      "grade": 12,
+      "subject_code": "H",
+      "chapter_num": 5,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Bài 5.30",
+      "error_tags": [
+        "loi_tinh_toan"
+      ]
+    },
+    "prompt": {
+      "text": "Một thiết bị phát sóng đặt tại $A(2; 0; 0)$ có bán kính vùng phủ sóng $R = 1$. Vị trí $M(2; 1; 1)$ có thuộc vùng phủ sóng của thiết bị không?",
+      "assets": []
+    },
+    "interaction_data": {
+      "layout": "list",
+      "options": [
+        {
+          "id": "A",
+          "text": "Không, vì $AM = \\sqrt{2} > 1$",
+          "is_true": true
+        },
+        {
+          "id": "B",
+          "text": "Có, vì $AM = 1 = R$",
+          "is_true": false
+        },
+        {
+          "id": "C",
+          "text": "Có, vì $AM < 1$",
+          "is_true": false
+        },
+        {
+          "id": "D",
+          "text": "Không thể xác định nếu thiếu tần số phát sóng",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Tính khoảng cách $AM = \\sqrt{(2-2)^2 + (1-0)^2 + (1-0)^2} = \\sqrt{2} \\approx 1{,}41$.",
+      "So sánh với bán kính $R = 1$: $\\sqrt{2} > 1$ nên $M$ nằm **ngoài** vùng phủ sóng.",
+      "Chọn đáp án A."
+    ],
+    "solution": {
+      "text": "$AM = \\sqrt{0 + 1 + 1} = \\sqrt{2} > 1 = R$, nên $M$ nằm ngoài vùng phủ sóng.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! Cứ $IM \\le R$ là bắt được sóng.",
+      "diagnostic_explanation": "Đừng quên tính cả chênh lệch cao độ $z = 1$."
+    }
+  },
+  {
+    "id": "v2_g12_b17_s2_2",
+    "type": "bucket_sorting",
+    "status": "published",
+    "topic_id": "g12-b17",
+    "stage": 2,
+    "metadata": {
+      "id6": "2H5H3-4",
+      "grade": 12,
+      "subject_code": "H",
+      "chapter_num": 5,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Vị trí mp & mặt cầu",
+      "error_tags": [
+        "nham_cong_thuc"
+      ]
+    },
+    "prompt": {
+      "text": "Phân loại các điều kiện khoảng cách $d = d(I, (P))$ vào đúng vị trí tương đối với mặt cầu $(S)$ bán kính $R$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "buckets": [
+        {
+          "id": "cut",
+          "label": "Cắt theo đường tròn"
+        },
+        {
+          "id": "nocut",
+          "label": "Tiếp xúc hoặc không cắt"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "content": "$d < R$",
+          "correct_bucket_id": "cut"
+        },
+        {
+          "id": "i2",
+          "content": "$d = 0$ (qua tâm $I$)",
+          "correct_bucket_id": "cut"
+        },
+        {
+          "id": "i3",
+          "content": "$d = R$",
+          "correct_bucket_id": "nocut"
+        },
+        {
+          "id": "i4",
+          "content": "$d > R$",
+          "correct_bucket_id": "nocut"
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Khi $d < R$ (đặc biệt $d = 0$ là **đường tròn lớn** bán kính $R$), $(P)$ cắt $(S)$ theo đường tròn.",
+      "Khi $d = R$ chỉ tiếp xúc 1 điểm; $d > R$ không có điểm chung.",
+      "Ghép $d < R, d = 0$ vào nhóm cắt theo đường tròn; $d = R, d > R$ vào nhóm còn lại."
+    ],
+    "solution": {
+      "text": "Cắt theo đường tròn: $d < R$ (gồm $d = 0$). Tiếp xúc ($d = R$) hoặc không cắt ($d > R$).",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Phân loại rành mạch!",
+      "diagnostic_explanation": "Khi $d = 0$, mặt phẳng đi qua tâm $I$ tạo đường tròn lớn nhất ($r = R$)."
+    }
+  },
+  {
+    "id": "v2_g12_b17_s2_3",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b17",
+    "stage": 2,
+    "metadata": {
+      "id6": "2H5H3-4",
+      "grade": 12,
+      "subject_code": "H",
+      "chapter_num": 5,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "Exambank 2H5H3-4",
+      "error_tags": [
+        "nham_cong_thuc"
+      ]
+    },
+    "prompt": {
+      "text": "Mặt phẳng $(P)$ cắt mặt cầu $(S)$ bán kính $R = 5$ với khoảng cách từ tâm $d = 3$. Tính bán kính $r$ của đường tròn giao tuyến.",
+      "assets": [
+        "/arena_bank/v2/assets/g12b17_plane_cut.svg"
+      ]
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "r = \\sqrt{R^2 - \\placeholder[s1]{}^2} = \\sqrt{25 - \\placeholder[s2]{}} = \\placeholder[s3]{}",
+      "word_bank": [
+        "r",
+        "9",
+        "4",
+        "3",
+        "16",
+        "d"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "d"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s2",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "9"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s3",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "4"
+          ],
+          "tolerance": 0
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Áp dụng Pytago trong tam giác vuông $IHM$ (cạnh huyền là **$R$**!): $r = \\sqrt{R^2 - d^2}$.",
+      "Thay $R = 5, d = 3$: $\\sqrt{25 - 9} = \\sqrt{16} = 4$.",
+      "Điền `d`, `9`, `4`."
+    ],
+    "solution": {
+      "text": "$r = \\sqrt{R^2 - d^2} = \\sqrt{25 - 9} = 4$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Bộ số Pytago $(3; 4; 5)$ quá đẹp!",
+      "diagnostic_explanation": "Lưu ý $R$ là cạnh **huyền**, nên luôn là $\\sqrt{R^2 - d^2}$ (dấu trừ, không phải cộng!)."
+    }
+  },
+  {
+    "id": "v2_g12_b17_s2_4",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b17",
+    "stage": 2,
+    "metadata": {
+      "id6": "2H5H3-4",
+      "grade": 12,
+      "subject_code": "H",
+      "chapter_num": 5,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "Exambank 2H5H3-4",
+      "error_tags": [
+        "loi_tinh_toan"
+      ]
+    },
+    "prompt": {
+      "text": "Mặt cầu $(S): (x - 1)^2 + (y - 2)^2 + (z + 1)^2 = 25$ cắt $(P): 2x - y + 2z + 11 = 0$ theo đường tròn $(C)$. Tính bán kính $r$ của $(C)$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "d(I,(P)) = \\dfrac{|2 - 2 - 2 + 11|}{3} = \\placeholder[s1]{} \\implies r = \\sqrt{\\placeholder[s2]{} - 9} = \\placeholder[s3]{}",
+      "word_bank": [
+        "25",
+        "5",
+        "9",
+        "3",
+        "16",
+        "4"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "3"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s2",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "25"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s3",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "4"
+          ],
+          "tolerance": 0
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Tâm $I(1; 2; -1)$, bán kính $R = \\sqrt{25} = 5$.",
+      "$d(I, (P)) = \\dfrac{|2 - 2 - 2 + 11|}{\\sqrt{4 + 1 + 4}} = \\dfrac{9}{3} = 3$.",
+      "$r = \\sqrt{25 - 9} = 4$."
+    ],
+    "solution": {
+      "text": "$d(I, (P)) = 3,\\; R = 5 \\Rightarrow r = \\sqrt{25 - 9} = 4$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn không cần chỉnh! $r = 4$.",
+      "diagnostic_explanation": "Cẩn thận $R^2 = 25$ (đừng lấy $R = 5$ thay vào chỗ $R^2$!)."
+    }
+  },
+  {
+    "id": "v2_g12_b17_s2_5",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b17",
+    "stage": 2,
+    "metadata": {
+      "id6": "2H5H3-4",
+      "grade": 12,
+      "subject_code": "H",
+      "chapter_num": 5,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "Exambank 2H5H3-4",
+      "error_tags": [
+        "nham_cong_thuc"
+      ]
+    },
+    "prompt": {
+      "text": "Viết PT **mặt phẳng tiếp diện** của mặt cầu $(S)$ tâm $I(1; 2; -1)$ tại tiếp điểm $M(3; 3; 1) \\in (S)$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "\\vec{n} = \\overrightarrow{IM} = (2;\\; \\placeholder[s1]{};\\; 2) \\implies 2(x-3) + (y-3) + 2(z-1) = 0 \\iff 2x + y + 2z + \\placeholder[s2]{} = 0",
+      "word_bank": [
+        "-1",
+        "1",
+        "11",
+        "-11"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "1"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s2",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "-11"
+          ],
+          "tolerance": 0
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Mặt phẳng tiếp diện tại $M$ đi qua $M(3; 3; 1)$ và **vuông góc với bán kính $IM$**!",
+      "$\\vec{n} = \\overrightarrow{IM} = (3-1;\\; 3-2;\\; 1-(-1)) = (2; 1; 2)$.",
+      "Khai triển số tự do: $-6 - 3 - 2 = -11$."
+    ],
+    "solution": {
+      "text": "$\\vec{n} = \\overrightarrow{IM} = (2; 1; 2)$. Qua $M(3;3;1)$: $2x + y + 2z - 11 = 0$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chốt gọn bài toán tiếp diện!",
+      "diagnostic_explanation": "Nhớ thay tọa độ **tiếp điểm $M$** (chứ không phải tâm $I$!) vào phương trình mặt phẳng tiếp diện."
+    }
+  },
+  {
+    "id": "v2_g12_b17_s2_6",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b17",
+    "stage": 2,
+    "metadata": {
+      "id6": "2H5V3-4",
+      "grade": 12,
+      "subject_code": "H",
+      "chapter_num": 5,
+      "difficulty": "van_dung",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 20,
+      "source": "Exambank 2H5V3-4",
+      "error_tags": [
+        "nham_cong_thuc"
+      ]
+    },
+    "prompt": {
+      "text": "Đường thẳng $\\Delta$ cắt mặt cầu $(S)$ bán kính $R = 5$ tại $A, B$ với khoảng cách từ tâm $I$ đến $\\Delta$ là $d(I, \\Delta) = 3$. Tính **độ dài dây cung $AB$**.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "\\dfrac{AB}{2} = \\sqrt{R^2 - d^2} = \\placeholder[s1]{} \\implies AB = 2 \\cdot \\placeholder[s2]{} = \\placeholder[s3]{}",
+      "word_bank": [
+        "4",
+        "2",
+        "8"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "4"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s2",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "4"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s3",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "8"
+          ],
+          "tolerance": 0
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Chân đường vuông góc $H$ là trung điểm $AB$, nên $AH = \\sqrt{R^2 - d^2} = \\sqrt{25 - 9} = 4$.",
+      "Nhớ **nhân đôi** để ra cả dây cung: $AB = 2AH = 8$.",
+      "Điền `4`, `4`, `8`."
+    ],
+    "solution": {
+      "text": "$AB = 2\\sqrt{R^2 - d^2} = 2\\sqrt{25 - 9} = 8$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Không quên nhân $2$! $AB = 8$.",
+      "diagnostic_explanation": "Bẫy phổ biến nhất của bài dây cung là quên nhân đôi $AH = 4$ thành $AB = 8$."
+    }
+  },
+  {
+    "id": "v2_g12_b17_s2_7",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g12-b17",
+    "stage": 2,
+    "metadata": {
+      "id6": "2H5V3-4",
+      "grade": 12,
+      "subject_code": "H",
+      "chapter_num": 5,
+      "difficulty": "van_dung",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 20,
+      "source": "Exambank 2H5V3-4",
+      "error_tags": [
+        "nham_cong_thuc"
+      ]
+    },
+    "prompt": {
+      "text": "Cho $(S_1)$ tâm $I_1(0; 0; 0),\\; R_1 = 2$ và $(S_2)$ tâm $I_2(3; 4; 0),\\; R_2 = 3$. Vị trí tương đối của hai mặt cầu là:",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Khoảng cách hai tâm: $I_1I_2 = \\sqrt{3^2 + 4^2 + 0^2} = \\placeholder[d]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "So sánh với $R_1 + R_2 = 2 + 3 = 5$: vì $I_1I_2 = R_1 + R_2$ nên hai mặt cầu $\\placeholder[ans]{}$."
+          }
+        ],
+        "slots": {
+          "d": {
+            "accepted": [
+              "5"
+            ],
+            "bank": [
+              "5",
+              "7",
+              "1",
+              "3"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "tiếp xúc ngoài"
+            ],
+            "bank": [
+              "tiếp xúc ngoài",
+              "tiếp xúc trong",
+              "cắt nhau",
+              "không giao nhau"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Tính khoảng cách hai tâm: $I_1I_2 = \\sqrt{3^2 + 4^2 + 0^2} = 5$.",
+      "So sánh với $R_1 + R_2 = 2 + 3 = 5$!",
+      "Bằng nhau đúng $5 = 5 \\implies$ **tiếp xúc ngoài**."
+    ],
+    "solution": {
+      "text": "$I_1I_2 = 5 = R_1 + R_2$ nên hai mặt cầu tiếp xúc ngoài.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Nhẩm Pytago $(3; 4; 5)$ quá chuẩn!",
+      "diagnostic_explanation": "Nhớ: $= R_1 + R_2$ tiếp xúc ngoài; $= |R_1 - R_2|$ tiếp xúc trong; ở giữa hai số đó thì cắt nhau."
+    }
+  },
+  {
+    "id": "v2_g12_b17_p3_1",
+    "type": "ordering_steps",
+    "status": "published",
+    "topic_id": "g12-b17",
+    "stage": 3,
+    "metadata": {
+      "id6": "2H5H3-4",
+      "grade": 12,
+      "subject_code": "H",
+      "chapter_num": 5,
+      "difficulty": "thong_hieu",
+      "content_focus": "phuong_phap",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Mục 1",
+      "error_tags": [
+        "nham_dieu_kien"
+      ],
+      "node_role": "practice_3"
+    },
+    "prompt": {
+      "text": "Sắp xếp **4 bước** chuẩn để tìm tâm và bán kính từ phương trình khai triển bậc 2.",
+      "assets": []
+    },
+    "interaction_data": {
+      "steps": [
+        {
+          "id": "st3",
+          "content": "Kiểm tra điều kiện $a^2 + b^2 + c^2 - d > 0$."
+        },
+        {
+          "id": "st1",
+          "content": "Chia hai vế để hệ số của $x^2, y^2, z^2$ đều bằng $1$."
+        },
+        {
+          "id": "st4",
+          "content": "Kết luận tâm $I(a; b; c)$ và bán kính $R = \\sqrt{a^2 + b^2 + c^2 - d}$."
+        },
+        {
+          "id": "st2",
+          "content": "Đọc $a, b, c$ (chia hệ số $x, y, z$ cho $-2$) và hằng số $d$."
+        }
+      ],
+      "correct_order": [
+        "st1",
+        "st2",
+        "st3",
+        "st4"
+      ]
+    },
+    "socratic_hints": [
+      "Luôn bắt đầu bằng chuẩn hóa hệ số $x^2, y^2, z^2$ về $1$.",
+      "Tiếp theo đọc $a, b, c, d$, rồi kiểm tra $> 0$ trước khi khai căn.",
+      "Cuối cùng mới kết luận tâm $I(a; b; c)$ và bán kính $R = \\sqrt{a^2 + b^2 + c^2 - d}$."
+    ],
+    "solution": {
+      "text": "Thứ tự: Chuẩn hóa hệ số $= 1$ $\\to$ Đọc $a, b, c, d$ $\\to$ Kiểm tra $a^2+b^2+c^2-d > 0$ $\\to$ Kết luận $I, R$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Quy trình không thể sai!",
+      "diagnostic_explanation": "Bỏ qua bước 1 (chia hệ số) hoặc bước 3 (kiểm tra $>0$) là hai lỗi mất điểm oan nhất."
+    }
+  },
+  {
+    "id": "v2_g12_b17_p3_2",
+    "type": "spot_the_mistake",
+    "status": "published",
+    "topic_id": "g12-b17",
+    "stage": 3,
+    "metadata": {
+      "id6": "2H5H3-4",
+      "grade": 12,
+      "subject_code": "H",
+      "chapter_num": 5,
+      "difficulty": "thong_hieu",
+      "content_focus": "bat_loi",
+      "xp_reward": 15,
+      "source": "Exambank 2H5H3-4",
+      "error_tags": [
+        "nham_dieu_kien"
+      ],
+      "node_role": "practice_3"
+    },
+    "prompt": {
+      "text": "Xét bài giải tìm tâm của $(S): 2x^2 + 2y^2 + 2z^2 - 4x + 8y - 12z + 4 = 0$. **Bài giải này sai từ bước nào?**",
+      "assets": []
+    },
+    "interaction_data": {
+      "solution_lines": [
+        {
+          "id": "L1",
+          "content": "Nhận thấy hệ số trước $x^2, y^2, z^2$ đều bằng nhau nên đây là dạng mặt cầu."
+        },
+        {
+          "id": "L2",
+          "content": "Đọc tâm bằng cách chia hệ số $x, y, z$ cho $-2$: $I(2; -4; 6)$."
+        },
+        {
+          "id": "L3",
+          "content": "Suy ra $d = 4$."
+        }
+      ],
+      "mistake_line_id": "L2",
+      "corrected_line": "Phải **chia cả phương trình cho $2$ trước**: $x^2+y^2+z^2-2x+4y-6z+2=0 \\implies I(1; -2; 3),\\; d = 2$."
+    },
+    "socratic_hints": [
+      "Hệ số trước $x^2, y^2, z^2$ đang là **$2$**, chưa phải $1$!",
+      "Chia cả hai vế cho $2$ trước khi chia hệ số $x, y, z$ cho $-2$.",
+      "Chạm vào dòng L2."
+    ],
+    "solution": {
+      "text": "Dòng L2 quên chia cho $2$. Tâm đúng là $I(1; -2; 3)$ và $d = 2$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Bắt bài bẫy hệ số $2$ cực chuẩn!",
+      "diagnostic_explanation": "Luôn chia cả 2 vế cho hệ số của $x^2$ trước khi tính tâm và $d$."
+    }
+  },
+  {
+    "id": "v2_g12_b17_p3_3",
+    "type": "spot_the_mistake",
+    "status": "published",
+    "topic_id": "g12-b17",
+    "stage": 3,
+    "metadata": {
+      "id6": "2H5H3-4",
+      "grade": 12,
+      "subject_code": "H",
+      "chapter_num": 5,
+      "difficulty": "thong_hieu",
+      "content_focus": "bat_loi",
+      "xp_reward": 15,
+      "source": "Exambank 2H5H3-4",
+      "error_tags": [
+        "nham_cong_thuc"
+      ],
+      "node_role": "practice_3"
+    },
+    "prompt": {
+      "text": "Xét bài giải đọc bán kính của $(S): (x + 3)^2 + (y - 1)^2 + z^2 = 16$. **Bài giải này sai từ bước nào?**",
+      "assets": []
+    },
+    "interaction_data": {
+      "solution_lines": [
+        {
+          "id": "L1",
+          "content": "Tâm mặt cầu là $I(-3; 1; 0)$."
+        },
+        {
+          "id": "L2",
+          "content": "Bán kính mặt cầu là $R = 16$."
+        },
+        {
+          "id": "L3",
+          "content": "Đường kính mặt cầu là $2R = 32$."
+        }
+      ],
+      "mistake_line_id": "L2",
+      "corrected_line": "Vế phải là $R^2 = 16$, nên bán kính **$R = \\sqrt{16} = 4$** (đường kính $= 8$)."
+    },
+    "socratic_hints": [
+      "Kiểm tra số ở vế phải: $16$ là **$R^2$**, không phải $R$!",
+      "Bán kính đúng phải lấy căn: $R = \\sqrt{16} = 4$.",
+      "Chạm vào dòng L2."
+    ],
+    "solution": {
+      "text": "Dòng L2 quên khai căn. Đáp số đúng là $R = \\sqrt{16} = 4$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Nhanh nhạy tuyệt đối!",
+      "diagnostic_explanation": "Trong PT chuẩn, vế phải luôn là bình phương của bán kính."
+    }
+  },
+  {
+    "id": "v2_g12_b17_p3_4",
+    "type": "spot_the_mistake",
+    "status": "published",
+    "topic_id": "g12-b17",
+    "stage": 3,
+    "metadata": {
+      "id6": "2H5V3-4",
+      "grade": 12,
+      "subject_code": "H",
+      "chapter_num": 5,
+      "difficulty": "van_dung",
+      "content_focus": "bat_loi",
+      "xp_reward": 20,
+      "source": "Exambank 2H5V3-4",
+      "error_tags": [
+        "nham_cong_thuc"
+      ],
+      "node_role": "practice_3"
+    },
+    "prompt": {
+      "text": "Xét bài giải tính bán kính $r$ đường tròn giao tuyến của $(S)$ ($R = 5$) và $(P)$ ($d = 4$). **Bài giải này sai từ bước nào?**",
+      "assets": []
+    },
+    "interaction_data": {
+      "solution_lines": [
+        {
+          "id": "L1",
+          "content": "Vì $d = 4 < R = 5$ nên $(P)$ cắt $(S)$ theo một đường tròn."
+        },
+        {
+          "id": "L2",
+          "content": "Bán kính đường tròn giao tuyến là $r = \\sqrt{R^2 + d^2} = \\sqrt{41}$."
+        },
+        {
+          "id": "L3",
+          "content": "Chu vi đường tròn giao tuyến là $2\\pi\\sqrt{41}$."
+        }
+      ],
+      "mistake_line_id": "L2",
+      "corrected_line": "Vì $R$ là cạnh huyền nên phải trừ: $r = \\sqrt{R^2 - d^2} = \\sqrt{25 - 16} = 3$."
+    },
+    "socratic_hints": [
+      "Bán kính đường tròn giao tuyến $r$ **không thể lớn hơn bán kính mặt cầu $R = 5$**!",
+      "Áp dụng đúng Pytago: $r = \\sqrt{R^2 - d^2} = \\sqrt{25 - 16} = 3$.",
+      "Chạm vào dòng L2."
+    ],
+    "solution": {
+      "text": "Dòng L2 dùng sai dấu cộng. Đúng phải là $r = \\sqrt{25 - 16} = 3$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Nhớ kiểm tra thực tế: $r$ luôn phải $\\le R$!",
+      "diagnostic_explanation": "Trong tam giác vuông cắt mặt cầu, $R$ luôn là cạnh huyền: $r^2 + d^2 = R^2$."
+    }
+  },
+  {
+    "id": "v2_g12_b17_p3_5",
+    "type": "counterexample_hunter",
+    "status": "published",
+    "topic_id": "g12-b17",
+    "stage": 3,
+    "metadata": {
+      "id6": "2H5V3-4",
+      "grade": 12,
+      "subject_code": "H",
+      "chapter_num": 5,
+      "difficulty": "van_dung",
+      "content_focus": "phan_vi_du",
+      "xp_reward": 20,
+      "source": "SGK KNTT 2026 - Bài 5.29",
+      "error_tags": [
+        "nham_dieu_kien"
+      ],
+      "node_role": "practice_3"
+    },
+    "prompt": {
+      "text": "Săn **1 phản ví dụ** bác bỏ mệnh đề bên dưới.",
+      "assets": []
+    },
+    "interaction_data": {
+      "false_claim": "Mọi phương trình có dạng $x^2 + y^2 + z^2 - 2ax - 2by - 2cz + d = 0$ ($a,b,c,d \\in \\mathbb{R}$) đều xác định một mặt cầu.",
+      "candidates": [
+        {
+          "id": "c1",
+          "content": "$x^2 + y^2 + z^2 + 5 = 0$",
+          "is_counterexample": true
+        },
+        {
+          "id": "c2",
+          "content": "$x^2 + y^2 + z^2 - 4 = 0$",
+          "is_counterexample": false
+        },
+        {
+          "id": "c3",
+          "content": "$x^2 + y^2 + z^2 - 2x = 0$",
+          "is_counterexample": false
+        },
+        {
+          "id": "c4",
+          "content": "$x^2 + y^2 + z^2 + 2y - 3 = 0$",
+          "is_counterexample": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Cần tìm phương trình có $a^2 + b^2 + c^2 - d \\le 0$.",
+      "Thử $x^2 + y^2 + z^2 + 5 = 0$: $0 + 0 + 0 - 5 = -5 < 0$ (vô nghiệm!).",
+      "Ba phương trình còn lại đều có $a^2 + b^2 + c^2 - d > 0$."
+    ],
+    "solution": {
+      "text": "$x^2 + y^2 + z^2 + 5 = 0$ có $a^2+b^2+c^2-d = -5 < 0$ nên không xác định mặt cầu nào.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Săn phản ví dụ chuẩn không lệch phát nào!",
+      "diagnostic_explanation": "Ba phương trình còn lại đều có $a^2+b^2+c^2-d > 0$."
+    }
+  },
+  {
+    "id": "v2_g12_b17_p3_6",
+    "type": "elimination_drill",
+    "status": "published",
+    "topic_id": "g12-b17",
+    "stage": 3,
+    "metadata": {
+      "id6": "2H5V3-4",
+      "grade": 12,
+      "subject_code": "H",
+      "chapter_num": 5,
+      "difficulty": "van_dung",
+      "content_focus": "phan_xa",
+      "xp_reward": 20,
+      "source": "Exambank 2H5V3-4",
+      "error_tags": [
+        "nham_dieu_kien"
+      ],
+      "node_role": "practice_3"
+    },
+    "prompt": {
+      "text": "Trong 18 giây, gạch bỏ **2 phương trình KHÔNG phải** mặt cầu.",
+      "assets": []
+    },
+    "interaction_data": {
+      "layout": "text_list",
+      "time_limit_sec": 18,
+      "eliminate_count": 2,
+      "options": [
+        {
+          "id": "A",
+          "text": "$x^2 + y^2 + z^2 - 2x - 2y - 2z + 2 = 0$",
+          "is_obviously_wrong": false
+        },
+        {
+          "id": "B",
+          "text": "$x^2 + y^2 + z^2 - 2x - 2y - 2z + 3 = 0$",
+          "is_obviously_wrong": true
+        },
+        {
+          "id": "C",
+          "text": "$x^2 + y^2 + z^2 + 2y + 4 = 0$",
+          "is_obviously_wrong": true
+        },
+        {
+          "id": "D",
+          "text": "$x^2 + y^2 + z^2 + 2y = 0$",
+          "is_obviously_wrong": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "A: $1+1+1-2 = 1 > 0$ (mặt cầu). D: $0+1+0-0 = 1 > 0$ (mặt cầu).",
+      "B: $1+1+1-3 = 0$ (**chỉ là 1 điểm!**). C: $0+1+0-4 = -3 < 0$ (tập rỗng!).",
+      "Gạch bỏ B và C."
+    ],
+    "solution": {
+      "text": "B chỉ là 1 điểm $(1;1;1)$ vì $R^2=0$; C vô nghiệm vì $R^2=-3 < 0$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Kiểm tra dấu $a^2+b^2+c^2-d$ nhanh như máy!",
+      "diagnostic_explanation": "Nhớ phải **lớn hơn $0$ hẳn** mới được coi là mặt cầu."
+    }
+  },
+  {
+    "id": "v2_g12_b17_p3_7",
+    "type": "noise_filter_sufficiency",
+    "status": "published",
+    "topic_id": "g12-b17",
+    "stage": 3,
+    "metadata": {
+      "id6": "2H5V3-4",
+      "grade": 12,
+      "subject_code": "H",
+      "chapter_num": 5,
+      "difficulty": "van_dung",
+      "content_focus": "phuong_phap",
+      "xp_reward": 20,
+      "source": "Exambank 2H5V3-4",
+      "error_tags": [
+        "nhieu_du_kien"
+      ],
+      "node_role": "practice_3"
+    },
+    "prompt": {
+      "text": "Để tính bán kính $r$ đường tròn giao tuyến giữa mặt phẳng $(P)$ và mặt cầu $(S)$, chạm chọn đúng **3 dữ kiện cần thiết**.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "noise_filter",
+      "segments": [
+        {
+          "id": "d1",
+          "text": "Tâm $I$ và bán kính $R$ của mặt cầu $(S)$",
+          "is_essential": true
+        },
+        {
+          "id": "d2",
+          "text": "Phương trình mặt phẳng $(P)$",
+          "is_essential": true
+        },
+        {
+          "id": "d3",
+          "text": "Góc giữa $(P)$ và mặt phẳng $(Oxy)$",
+          "is_essential": false
+        },
+        {
+          "id": "d4",
+          "text": "Điều kiện $d(I, (P)) < R$",
+          "is_essential": true
+        },
+        {
+          "id": "d5",
+          "text": "Diện tích phần mặt cầu phía trên $(P)$",
+          "is_essential": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Cần $I, R$ và $(P)$ để tính $d = d(I, (P))$ và $r = \\sqrt{R^2 - d^2}$.",
+      "Điều kiện $d < R$ đảm bảo có đường tròn giao tuyến.",
+      "Loại bỏ góc với $(Oxy)$ và diện tích chỏm cầu."
+    ],
+    "solution": {
+      "text": "3 dữ kiện cần: tâm & bán kính $(S)$, PT $(P)$, và $d(I,(P)) < R$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Lọc nhiễu quá sắc!",
+      "diagnostic_explanation": "Góc với $(Oxy)$ không ảnh hưởng đến bán kính giao tuyến $r$."
+    }
+  },
+  {
+    "id": "v2_g12_b17_s3_1",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b17",
+    "stage": 3,
+    "metadata": {
+      "id6": "2H5H3-4",
+      "grade": 12,
+      "subject_code": "H",
+      "chapter_num": 5,
+      "difficulty": "thong_hieu",
+      "content_focus": "thuc_te",
+      "xp_reward": 15,
+      "source": "Exambank 2H5H3-4",
+      "error_tags": [
+        "loi_tinh_toan"
+      ]
+    },
+    "prompt": {
+      "text": "Một **trạm phát sóng 5G** có chân cột tại $O(0; 0; 0)$ trên mặt đất $(Oxy)$, đầu phát ở độ cao **$40$ m** ($I(0; 0; 40)$) và tầm phủ sóng **$R = 50$ m** (đơn vị mét). Lập phương trình mặt cầu phủ sóng và tính bán kính phủ sóng $r$ trên mặt đất ($z = 0$).",
+      "assets": [
+        "/arena_bank/v2/assets/g12b17_tower_coverage.svg"
+      ]
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "x^2 + y^2 + (z - \\placeholder[s1]{})^2 = \\placeholder[s2]{} \\implies r = \\sqrt{50^2 - 40^2} = \\placeholder[s3]{}",
+      "word_bank": [
+        "50",
+        "2500",
+        "40",
+        "10",
+        "-40",
+        "30"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "40"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s2",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "2500"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s3",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "30"
+          ],
+          "tolerance": 0
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Đầu phát đặt ở $I(0; 0; 40)$ nên phương trình là $x^2 + y^2 + (z - 40)^2 = R^2$ với $R^2 = 50^2 = 2500$.",
+      "Thay $z = 0$ (mặt đất) vào phương trình: $x^2 + y^2 + 1600 = 2500 \\iff x^2 + y^2 = 900$.",
+      "Suy ra bán kính phủ sóng trên mặt đất $r = \\sqrt{900} = 30$ (m)."
+    ],
+    "solution": {
+      "text": "Tâm $I(0; 0; 40),\\; R = 50 \\Rightarrow (S): x^2 + y^2 + (z - 40)^2 = 2500$. Giao với mặt đất $z = 0$: $r = \\sqrt{50^2 - 40^2} = 30$ m.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn thực tế! Cột càng cao thì vùng phủ sóng mặt đất càng thu hẹp theo Pytago.",
+      "diagnostic_explanation": "Cẩn thận 3 bẫy: dấu $(z - 40)^2$, quên bình phương $R^2 = 2500$, và lấy nhầm $50 - 40 = 10$ thay vì Pytago."
+    }
+  },
+  {
+    "id": "v2_g12_b17_s3_2",
+    "type": "mcq",
+    "status": "published",
+    "topic_id": "g12-b17",
+    "stage": 3,
+    "metadata": {
+      "id6": "2H5H3-4",
+      "grade": 12,
+      "subject_code": "H",
+      "chapter_num": 5,
+      "difficulty": "thong_hieu",
+      "content_focus": "thuc_te",
+      "xp_reward": 15,
+      "source": "Exambank 2H5H3-4",
+      "error_tags": [
+        "loi_tinh_toan"
+      ]
+    },
+    "prompt": {
+      "text": "Một bộ phát Wi-Fi đặt tại $I(0; 0; 2)$ (đơn vị mét) có tầm phát sóng $R = 5$ m. Thiết bị đặt tại vị trí nào dưới đây **KHÔNG bắt được sóng**?",
+      "assets": []
+    },
+    "interaction_data": {
+      "layout": "list",
+      "options": [
+        {
+          "id": "A",
+          "text": "$D(4; 4; 2)$",
+          "is_true": true
+        },
+        {
+          "id": "B",
+          "text": "$A(3; 4; 2)$",
+          "is_true": false
+        },
+        {
+          "id": "C",
+          "text": "$B(0; 0; 6)$",
+          "is_true": false
+        },
+        {
+          "id": "D",
+          "text": "$C(3; 0; 6)$",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Tính $IM^2$ cho từng điểm và so với $R^2 = 25$.",
+      "$D(4; 4; 2): ID^2 = 16 + 16 + 0 = 32 > 25$ (ngoài vùng phủ sóng!).",
+      "A và C cho đúng $25$ (vừa chạm ranh giới), B cho $16 < 25$."
+    ],
+    "solution": {
+      "text": "$ID = \\sqrt{16 + 16 + 0} = \\sqrt{32} \\approx 5{,}66 > 5$, nên $D$ nằm ngoài vùng phủ sóng.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Nhanh gọn! Dùng $IM^2 > R^2$ khỏi cần khai căn.",
+      "diagnostic_explanation": "Cả $A, B, C$ đều thỏa $IM^2 \\le 25$."
+    }
+  },
+  {
+    "id": "v2_g12_b17_s3_3",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g12-b17",
+    "stage": 3,
+    "metadata": {
+      "id6": "2H5V3-4",
+      "grade": 12,
+      "subject_code": "H",
+      "chapter_num": 5,
+      "difficulty": "van_dung",
+      "content_focus": "thuc_te",
+      "xp_reward": 20,
+      "source": "Exambank 2H5V3-4",
+      "error_tags": [
+        "loi_tinh_toan"
+      ]
+    },
+    "prompt": {
+      "text": "Một trạm radar đặt tại $I(1; -1; 2)$ có tầm quét $R = 10$ (km). Một máy bay đang ở $M(7; 7; 2)$ có nằm trong vùng radar phát hiện được không?",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Tính khoảng cách từ radar $I(1; -1; 2)$ đến máy bay $M(7; 7; 2)$: $IM = \\sqrt{6^2 + 8^2 + 0^2} = \\placeholder[im]{}$ (km)."
+          },
+          {
+            "kind": "math",
+            "text": "So sánh với tầm quét $R = 10$ km: vì $IM = R$ nên máy bay nằm $\\placeholder[ans]{}$ vùng quét."
+          }
+        ],
+        "slots": {
+          "im": {
+            "accepted": [
+              "10"
+            ],
+            "bank": [
+              "10",
+              "14",
+              "8",
+              "12"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "ngay trên biên"
+            ],
+            "bank": [
+              "ngay trên biên",
+              "bên ngoài",
+              "chính giữa"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Tính $\\overrightarrow{IM} = (6; 8; 0)$.",
+      "$IM = \\sqrt{6^2 + 8^2 + 0^2} = \\sqrt{100} = 10 = R$.",
+      "Máy bay nằm đúng trên ranh giới vùng quét!"
+    ],
+    "solution": {
+      "text": "$IM = \\sqrt{36 + 64 + 0} = 10 = R$ nên máy bay ở ngay trên biên mặt cầu vùng quét.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Bộ số Pytago $(6; 8; 10)$ cực mượt!",
+      "diagnostic_explanation": "Phân biệt chính xác: $< R$ bên trong, $= R$ ngay trên biên, $> R$ bên ngoài."
+    }
+  },
+  {
+    "id": "v2_g12_b17_s3_4",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g12-b17",
+    "stage": 3,
+    "metadata": {
+      "id6": "2H5V3-4",
+      "grade": 12,
+      "subject_code": "H",
+      "chapter_num": 5,
+      "difficulty": "van_dung",
+      "content_focus": "thuc_te",
+      "xp_reward": 20,
+      "source": "Exambank 2H5V3-4",
+      "error_tags": [
+        "nham_cong_thuc"
+      ]
+    },
+    "prompt": {
+      "text": "Một mái vòm sân vận động có dạng nửa mặt cầu tâm $O(0; 0; 0)$ bán kính $R = 13$ m (đơn vị mét). Người ta treo một vòng đèn LED hình tròn nằm ngang ở độ cao **$z = 5$ m** sát mặt trong mái vòm. Bán kính $r$ của vòng đèn LED bằng:",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Khoảng cách từ tâm $O(0; 0; 0)$ đến mặt phẳng vòng đèn $z = 5$ là $d = \\placeholder[d]{}$ (m)."
+          },
+          {
+            "kind": "math",
+            "text": "Bán kính vòng đèn LED: $r = \\sqrt{R^2 - d^2} = \\sqrt{13^2 - 5^2} = \\placeholder[ans]{}$ (m)."
+          }
+        ],
+        "slots": {
+          "d": {
+            "accepted": [
+              "5"
+            ],
+            "bank": [
+              "5",
+              "13",
+              "8",
+              "12"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "12"
+            ],
+            "bank": [
+              "12",
+              "8",
+              "10",
+              "18"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Mặt phẳng ngang $z = 5$ cách tâm $O$ một khoảng $d = 5$ m.",
+      "Áp dụng công thức giao tuyến $r = \\sqrt{R^2 - d^2} = \\sqrt{13^2 - 5^2} = \\sqrt{144}$.",
+      "Khai căn được $r = 12$ m."
+    ],
+    "solution": {
+      "text": "Giao tuyến với $z = 5$ là đường tròn bán kính $r = \\sqrt{13^2 - 5^2} = \\sqrt{144} = 12$ m.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Bộ số Pytago $(5; 12; 13)$ quá đẹp!",
+      "diagnostic_explanation": "Cẩn thận các bẫy: $13 - 5 = 8$ (quên bình phương), $\\sqrt{169 + 25} = \\sqrt{194}$ (cộng nhầm), và $144$ (quên khai căn)."
+    }
+  },
+  {
+    "id": "v2_g12_b17_s3_5",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g12-b17",
+    "stage": 3,
+    "metadata": {
+      "id6": "2H5V3-4",
+      "grade": 12,
+      "subject_code": "H",
+      "chapter_num": 5,
+      "difficulty": "van_dung",
+      "content_focus": "thuc_te",
+      "xp_reward": 20,
+      "source": "Exambank 2H5V3-4",
+      "error_tags": [
+        "loi_tinh_toan"
+      ]
+    },
+    "prompt": {
+      "text": "Một trạm kiểm soát không lưu đặt tại gốc $O(0; 0; 0)$ có vùng phủ sóng hình cầu bán kính **$R = 5$ km** (đơn vị km). Một thiết bị bay (drone) chuyển động thẳng theo quỹ đạo $M(t;\\; 4;\\; 0)$ ($t \\in \\mathbb{R}$). Tính **độ dài quãng đường** drone bay nằm trong vùng phủ sóng của trạm.",
+      "assets": []
+    },
+    "interaction_data": {
+      "sub_steps": [
+        {
+          "step_type": "mcq",
+          "question": "Bước 1: Thay tọa độ $M(t;\\; 4;\\; 0)$ vào điều kiện trong vùng phủ sóng $x^2 + y^2 + z^2 \\le 25$, ta được:",
+          "options": [
+            "$t^2 \\le 9$",
+            "$t^2 \\le 41$",
+            "$t^2 \\le 25$",
+            "$t^2 \\le 1$"
+          ],
+          "correct_index": 0
+        },
+        {
+          "step_type": "mcq",
+          "question": "Bước 2: Giải bất phương trình trên để tìm khoảng giá trị của $t$:",
+          "options": [
+            "$-3 \\le t \\le 3$",
+            "$0 \\le t \\le 3$",
+            "$-9 \\le t \\le 9$",
+            "$-5 \\le t \\le 5$"
+          ],
+          "correct_index": 0
+        },
+        {
+          "step_type": "numeric_input",
+          "question": "Bước 3: Quãng đường drone bay nằm trong vùng phủ sóng (tính theo đơn vị km) bằng:",
+          "correct_answer": "6",
+          "tolerance": 0.01,
+          "keypad_mode": "standard"
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Thay $x = t, y = 4, z = 0$ vào $x^2 + y^2 + z^2 \\le 25$: $t^2 + 16 \\le 25 \\iff t^2 \\le 9$.",
+      "Giải ra $-3 \\le t \\le 3$, ứng với 2 điểm biên $A(-3; 4; 0)$ và $B(3; 4; 0)$.",
+      "Độ dài đoạn $AB = 3 - (-3) = 6$ km."
+    ],
+    "solution": {
+      "text": "$t^2 + 16 \\le 25 \\iff -3 \\le t \\le 3$. Đoạn đường trong vùng phủ sóng từ $A(-3;4;0)$ đến $B(3;4;0)$ có độ dài $AB = 6$ km.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn bài toán radar thực tế kiểu đề minh họa THPT!",
+      "diagnostic_explanation": "Kiểm tra nhanh bằng công thức dây cung: $d = 4,\\; R = 5 \\implies AB = 2\\sqrt{R^2 - d^2} = 2 \\cdot 3 = 6$ km."
+    }
+  },
+  {
+    "id": "v2_g12_b17_s3_6",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g12-b17",
+    "stage": 3,
+    "metadata": {
+      "id6": "2H5V3-4",
+      "grade": 12,
+      "subject_code": "H",
+      "chapter_num": 5,
+      "difficulty": "van_dung",
+      "content_focus": "thuc_te",
+      "xp_reward": 20,
+      "source": "Exambank 2H5V3-4",
+      "error_tags": [
+        "nham_cong_thuc"
+      ]
+    },
+    "prompt": {
+      "text": "Một quả khí cầu thời tiết dạng hình cầu bán kính **$R = 3$ m** đang lơ lửng với tâm tại $I(2; -1; 8)$ (đơn vị mét, mặt đất là mặt phẳng $(Oxy)$). Tính **độ cao thấp nhất** của một điểm trên bề mặt khí cầu so với mặt đất.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Khoảng cách từ tâm khí cầu $I(2; -1; 8)$ tới mặt đất $(Oxy)$ là $d = |z_I| = \\placeholder[d]{}$ (m)."
+          },
+          {
+            "kind": "math",
+            "text": "Độ cao điểm thấp nhất trên bề mặt khí cầu: $h_{\\min} = d - R = 8 - 3 = \\placeholder[ans]{}$ (m)."
+          }
+        ],
+        "slots": {
+          "d": {
+            "accepted": [
+              "8"
+            ],
+            "bank": [
+              "8",
+              "3",
+              "2",
+              "11"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "5"
+            ],
+            "bank": [
+              "5",
+              "11",
+              "8",
+              "3"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Độ cao tâm khí cầu so với mặt đất $(Oxy)$ là $d(I, (Oxy)) = |z_I| = 8$ m.",
+      "Điểm thấp nhất trên vỏ khí cầu nằm ngay dưới tâm $I$ một đoạn bằng bán kính $R = 3$ m.",
+      "Do đó độ cao thấp nhất bằng $8 - 3 = 5$ m."
+    ],
+    "solution": {
+      "text": "$d(I, (Oxy)) = |z_I| = 8$ m $\\Rightarrow$ độ cao thấp nhất trên bề mặt khí cầu là $8 - 3 = 5$ m.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn thực tế! Điểm cao nhất trên vỏ là $8 + 3 = 11$ m.",
+      "diagnostic_explanation": "B là độ cao tâm $I$, C là độ cao **lớn nhất** ($8 + 3$), D trừ nhầm đường kính $2R = 6$."
+    }
+  },
+  {
+    "id": "v2_g12_b17_s3_7",
+    "type": "noise_filter_sufficiency",
+    "status": "published",
+    "topic_id": "g12-b17",
+    "stage": 3,
+    "metadata": {
+      "id6": "2H5V3-4",
+      "grade": 12,
+      "subject_code": "H",
+      "chapter_num": 5,
+      "difficulty": "van_dung",
+      "content_focus": "thuc_te",
+      "xp_reward": 20,
+      "source": "Exambank 2H5V3-4",
+      "error_tags": [
+        "nhieu_du_kien"
+      ]
+    },
+    "prompt": {
+      "text": "Để kiểm tra máy bay $M$ có nằm trong vùng phủ sóng của trạm radar mặt cầu $(S)$ không, chọn đúng **3 dữ kiện cần thiết**.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "noise_filter",
+      "segments": [
+        {
+          "id": "d1",
+          "text": "Tọa độ trạm radar $I(x_I; y_I; z_I)$",
+          "is_essential": true
+        },
+        {
+          "id": "d2",
+          "text": "Bán kính quét tối đa $R$ của radar",
+          "is_essential": true
+        },
+        {
+          "id": "d3",
+          "text": "Số lượng hành khách trên máy bay",
+          "is_essential": false
+        },
+        {
+          "id": "d4",
+          "text": "Tọa độ máy bay $M(x_M; y_M; z_M)$ tại thời điểm xét",
+          "is_essential": true
+        },
+        {
+          "id": "d5",
+          "text": "Màu sơn của thân máy bay",
+          "is_essential": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Ta chỉ cần tính khoảng cách $IM$ và so sánh với $R$.",
+      "Loại bỏ số hành khách và màu sơn.",
+      "Chọn đủ 3 dữ kiện: $I$, $R$, và $M$."
+    ],
+    "solution": {
+      "text": "Cần tọa độ trạm radar $I$, bán kính $R$, và tọa độ máy bay $M$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Lọc nhiễu gọn đẹp!",
+      "diagnostic_explanation": "Điều kiện phủ sóng chỉ là bất phương trình $IM \\le R$."
+    }
+  },
+  {
+    "id": "v2_g12_b17_s4_1",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b17",
+    "stage": 4,
+    "metadata": {
+      "id6": "2H5V3-4",
+      "grade": 12,
+      "subject_code": "H",
+      "chapter_num": 5,
+      "difficulty": "van_dung",
+      "content_focus": "tham_so_m",
+      "xp_reward": 20,
+      "source": "Exambank 2H5V3-4",
+      "error_tags": [
+        "nham_dieu_kien"
+      ]
+    },
+    "prompt": {
+      "text": "Tìm điều kiện tham số $m$ để $x^2 + y^2 + z^2 - 2mx + 4y - 2z + 2m^2 = 0$ là **phương trình mặt cầu**.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "m^2 + 4 + 1 - \\placeholder[s1]{} > 0 \\iff m^2 < \\placeholder[s2]{} \\iff -\\sqrt{5} < m < \\placeholder[s3]{}",
+      "word_bank": [
+        "\\sqrt{5}",
+        "2m^2",
+        "m^2",
+        "25",
+        "5"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "2m^2"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s2",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "5"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s3",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "\\sqrt{5}"
+          ],
+          "tolerance": 0
+        }
+      ]
+    },
+    "socratic_hints": [
+      "$a = m,\\; b = -2,\\; c = 1,\\; d = 2m^2$.",
+      "Điều kiện: $m^2 + 4 + 1 - 2m^2 > 0 \\iff 5 - m^2 > 0 \\iff m^2 < 5$.",
+      "Giải ra $-\\sqrt{5} < m < \\sqrt{5}$."
+    ],
+    "solution": {
+      "text": "$5 - m^2 > 0 \\iff -\\sqrt{5} < m < \\sqrt{5}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn không cần chỉnh! Điều kiện chặt $> 0$.",
+      "diagnostic_explanation": "Đừng quên đổi dấu khi trừ $d = 2m^2$ và lấy căn $\\sqrt{5}$."
+    }
+  },
+  {
+    "id": "v2_g12_b17_s4_2",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b17",
+    "stage": 4,
+    "metadata": {
+      "id6": "2H5V3-4",
+      "grade": 12,
+      "subject_code": "H",
+      "chapter_num": 5,
+      "difficulty": "van_dung",
+      "content_focus": "tham_so_m",
+      "xp_reward": 20,
+      "source": "Exambank 2H5V3-4",
+      "error_tags": [
+        "loi_tinh_toan"
+      ]
+    },
+    "prompt": {
+      "text": "Tìm tham số $m > 0$ sao cho mặt cầu $x^2 + y^2 + z^2 - 2mx + 2y + 4z + 1 = 0$ có bán kính **$R = 3$**.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "m^2 + 1 + 4 - \\placeholder[s1]{} = 3^2 \\iff m^2 = \\placeholder[s2]{} \\implies m = \\placeholder[s3]{}",
+      "word_bank": [
+        "9",
+        "3",
+        "\\sqrt{5}",
+        "5",
+        "-1",
+        "1"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "1"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s2",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "5"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s3",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "\\sqrt{5}"
+          ],
+          "tolerance": 0
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Bình phương bán kính: $a^2 + b^2 + c^2 - d = R^2 = 9$.",
+      "Thay $a = m, b = -1, c = -2, d = 1$: $m^2 + 1 + 4 - 1 = 9 \\iff m^2 = 5$.",
+      "Vì $m > 0$ nên $m = \\sqrt{5}$."
+    ],
+    "solution": {
+      "text": "$m^2 + 4 = 9 \\iff m^2 = 5 \\implies m = \\sqrt{5}$ (do $m > 0$).",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Gọn đẹp! $m = \\sqrt{5}$.",
+      "diagnostic_explanation": "Rất dễ quên bình phương $R = 3 \\to R^2 = 9$!"
+    }
+  },
+  {
+    "id": "v2_g12_b17_s4_3",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b17",
+    "stage": 4,
+    "metadata": {
+      "id6": "2H5V3-4",
+      "grade": 12,
+      "subject_code": "H",
+      "chapter_num": 5,
+      "difficulty": "van_dung",
+      "content_focus": "tham_so_m",
+      "xp_reward": 20,
+      "source": "Exambank 2H5V3-4",
+      "error_tags": [
+        "sai_dau"
+      ]
+    },
+    "prompt": {
+      "text": "Tìm các giá trị tham số $m$ sao cho mặt cầu tâm $I(1; 2; m)$, bán kính $R = 3$ **tiếp xúc** $(P): 2x - y + 2z - 3 = 0$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "\\dfrac{|2m - \\placeholder[s1]{}|}{3} = 3 \\iff |2m - 3| = \\placeholder[s2]{} \\implies m \\in \\{\\placeholder[s3]{}\\}",
+      "word_bank": [
+        "6; -3",
+        "9",
+        "2",
+        "3",
+        "6"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "3"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s2",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "9"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s3",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "6; -3"
+          ],
+          "tolerance": 0
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Thay $I(1; 2; m)$ vào tử: $|2(1) - 2 + 2m - 3| = |2m - 3|$.",
+      "Mẫu $\\sqrt{4 + 1 + 4} = 3 \\implies |2m - 3| = 9$.",
+      "Hai trường hợp: $2m - 3 = 9 \\Rightarrow m = 6$; $2m - 3 = -9 \\Rightarrow m = -3$."
+    ],
+    "solution": {
+      "text": "$|2m - 3| = 9 \\iff m = 6$ hoặc $m = -3$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Đủ cả 2 nghiệm $m = 6$ và $m = -3$!",
+      "diagnostic_explanation": "Nhớ luôn giải đủ cả hai dấu $+9$ và $-9$."
+    }
+  },
+  {
+    "id": "v2_g12_b17_s4_4",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g12-b17",
+    "stage": 4,
+    "metadata": {
+      "id6": "2H5V3-4",
+      "grade": 12,
+      "subject_code": "H",
+      "chapter_num": 5,
+      "difficulty": "van_dung",
+      "content_focus": "van_dung",
+      "xp_reward": 20,
+      "source": "Exambank 2H5V3-4",
+      "error_tags": [
+        "nham_cong_thuc"
+      ]
+    },
+    "prompt": {
+      "text": "Cho điểm $I(1; 2; 2)$ và mặt cầu $(S): x^2 + y^2 + z^2 = 4$. Khi điểm $M$ di chuyển trên $(S)$, độ dài đoạn $IM$ đạt **giá trị lớn nhất** bằng:",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Mặt cầu $(S)$ có tâm $O(0; 0; 0)$, bán kính $R = \\placeholder[r]{}$. Tính $OI = \\sqrt{1^2 + 2^2 + 2^2} = \\placeholder[oi]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Vì $I$ nằm ngoài $(S)$ nên $IM_{\\max} = OI + R = \\placeholder[ans]{}$."
+          }
+        ],
+        "slots": {
+          "r": {
+            "accepted": [
+              "2"
+            ],
+            "bank": [
+              "2",
+              "4",
+              "1",
+              "3"
+            ]
+          },
+          "oi": {
+            "accepted": [
+              "3"
+            ],
+            "bank": [
+              "3",
+              "9",
+              "5",
+              "1"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "5"
+            ],
+            "bank": [
+              "5",
+              "1",
+              "7",
+              "6"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Mặt cầu tâm $O$, bán kính $R = \\sqrt{4} = 2$. Tính $OI = \\sqrt{1 + 4 + 4} = 3 > R$ ($I$ ngoài $(S)$).",
+      "Bất đẳng thức tam giác: $IM_{\\max} = OI + R = 3 + 2 = 5$.",
+      "(Còn $IM_{\\min} = OI - R = 1$.)"
+    ],
+    "solution": {
+      "text": "$OI = 3,\\; R = 2 \\implies IM_{\\max} = OI + R = 5$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Bất đẳng thức tam giác quá sắc!",
+      "diagnostic_explanation": "B là $IM_{\\min} = 1$, C là $OI = 3$, D nhầm $R = 4$."
+    }
+  },
+  {
+    "id": "v2_g12_b17_s4_5",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g12-b17",
+    "stage": 4,
+    "metadata": {
+      "id6": "2H5C3-4",
+      "grade": 12,
+      "subject_code": "H",
+      "chapter_num": 5,
+      "difficulty": "van_dung_cao",
+      "content_focus": "tham_so_m",
+      "xp_reward": 30,
+      "source": "Exambank 2H5C3-4",
+      "error_tags": [
+        "loi_tinh_toan"
+      ]
+    },
+    "prompt": {
+      "text": "Có bao nhiêu **giá trị nguyên** của tham số $m$ để $x^2 + y^2 + z^2 - 2(m + 1)x + 2my + 2z + 3m^2 + 4m = 0$ là phương trình mặt cầu?",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Xác định tâm $I(m + 1;\\; \\placeholder[b]{};\\; -1)$ và $d = 3m^2 + 4m$."
+          },
+          {
+            "kind": "math",
+            "text": "Điều kiện mặt cầu: $(m+1)^2 + m^2 + 1 - (3m^2 + 4m) > 0 \\Leftrightarrow -m^2 - 2m + \\placeholder[k]{} > 0$."
+          },
+          {
+            "kind": "math",
+            "text": "Giải ra $-1 - \\sqrt{3} < m < -1 + \\sqrt{3}$ ($\\approx -2{,}73 < m < 0{,}73$)."
+          },
+          {
+            "kind": "math",
+            "text": "Các số nguyên là $\\{-2; -1; 0\\}$: có $\\placeholder[ans]{}$ giá trị."
+          }
+        ],
+        "slots": {
+          "b": {
+            "accepted": [
+              "-m"
+            ],
+            "bank": [
+              "-m",
+              "m",
+              "2m",
+              "-2m"
+            ]
+          },
+          "k": {
+            "accepted": [
+              "2"
+            ],
+            "bank": [
+              "2",
+              "1",
+              "3",
+              "-2"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "3"
+            ],
+            "bank": [
+              "3",
+              "2",
+              "4",
+              "5"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Xác định $a = m + 1,\\; b = -m,\\; c = -1,\\; d = 3m^2 + 4m$.",
+      "Rút gọn $a^2 + b^2 + c^2 - d = (m^2 + 2m + 1) + m^2 + 1 - 3m^2 - 4m = -m^2 - 2m + 2 > 0$.",
+      "Giải $-1 - \\sqrt{3} < m < -1 + \\sqrt{3} \\approx (-2{,}73;\\; 0{,}73) \\implies m \\in \\{-2; -1; 0\\}$ (có $3$ số nguyên!)."
+    ],
+    "solution": {
+      "text": "$-m^2 - 2m + 2 > 0 \\iff -1 - \\sqrt{3} < m < -1 + \\sqrt{3} \\Rightarrow m \\in \\{-2; -1; 0\\}$, có $3$ giá trị nguyên.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Đỉnh cao tham số nguyên! $3$ giá trị: $-2, -1, 0$.",
+      "diagnostic_explanation": "Thử lại từng số nguyên quanh $-1$: $m = -2, -1, 0$ đều cho biểu thức $> 0$, còn $-3$ và $1$ đều cho $-1 < 0$."
+    }
+  },
+  {
+    "id": "v2_g12_b17_s4_6",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b17",
+    "stage": 4,
+    "metadata": {
+      "id6": "2H5C3-4",
+      "grade": 12,
+      "subject_code": "H",
+      "chapter_num": 5,
+      "difficulty": "van_dung_cao",
+      "content_focus": "nang_cao",
+      "xp_reward": 30,
+      "source": "Exambank 2H5C3-4",
+      "error_tags": [
+        "loi_tinh_toan"
+      ]
+    },
+    "prompt": {
+      "text": "Mặt cầu $(S)$ đi qua $O(0;0;0), A(2;0;0), B(0;2;0), C(0;0;2)$ (tâm $I(1;1;1),\\; R = \\sqrt{3}$) bị $(P): x + y + z - 1 = 0$ cắt theo đường tròn $(C)$. Tính bán kính $r$ của $(C)$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "d(I,(P)) = \\dfrac{2}{\\sqrt{\\placeholder[s1]{}}} \\implies r = \\sqrt{3 - \\placeholder[s2]{}} = \\placeholder[s3]{}",
+      "word_bank": [
+        "\\dfrac{\\sqrt{15}}{3}",
+        "\\dfrac{\\sqrt{5}}{3}",
+        "\\dfrac{4}{3}",
+        "3",
+        "9",
+        "\\dfrac{2}{3}"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "3"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s2",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "\\dfrac{4}{3}"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s3",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "\\dfrac{\\sqrt{15}}{3}"
+          ],
+          "tolerance": 0
+        }
+      ]
+    },
+    "socratic_hints": [
+      "$d(I, (P)) = \\dfrac{|1 + 1 + 1 - 1|}{\\sqrt{1 + 1 + 1}} = \\dfrac{2}{\\sqrt{3}} \\implies d^2 = \\dfrac{4}{3}$.",
+      "$r = \\sqrt{R^2 - d^2} = \\sqrt{3 - \\dfrac{4}{3}} = \\sqrt{\\dfrac{5}{3}}$.",
+      "Trục căn thức: $\\dfrac{\\sqrt{15}}{3}$."
+    ],
+    "solution": {
+      "text": "$d = \\dfrac{2}{\\sqrt{3}} \\Rightarrow r = \\sqrt{3 - \\dfrac{4}{3}} = \\sqrt{\\dfrac{5}{3}} = \\dfrac{\\sqrt{15}}{3}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Xuất sắc! Đã chinh phục bài toán giao tuyến nâng cao.",
+      "diagnostic_explanation": "Cẩn thận khi bình phương $d = \\dfrac{2}{\\sqrt{3}} \\implies d^2 = \\dfrac{4}{3}$ (không phải $\\dfrac{2}{3}$!)."
+    }
+  },
+  {
+    "id": "v2_g12_b17_s4_7",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b17",
+    "stage": 4,
+    "metadata": {
+      "id6": "2H5C3-4",
+      "grade": 12,
+      "subject_code": "H",
+      "chapter_num": 5,
+      "difficulty": "van_dung_cao",
+      "content_focus": "nang_cao",
+      "xp_reward": 30,
+      "source": "Exambank 2H5C3-4 (Mặt cầu Apollonius)",
+      "error_tags": [
+        "loi_tinh_toan"
+      ]
+    },
+    "prompt": {
+      "text": "Tập hợp điểm $M(x; y; z)$ thỏa mãn $MA = 2MB$ với $A(0; 0; 0)$ và $B(3; 0; 0)$ là một mặt cầu. Tìm tâm $I$ và bán kính $R$ của mặt cầu đó.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "x^2 + y^2 + z^2 - \\placeholder[s1]{}x + 12 = 0 \\implies I(\\placeholder[s2]{};\\; 0;\\; 0),\\; R = \\placeholder[s3]{}",
+      "word_bank": [
+        "2",
+        "4",
+        "8"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "8"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s2",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "4"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s3",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "2"
+          ],
+          "tolerance": 0
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Bình phương: $x^2+y^2+z^2 = 4[(x-3)^2+y^2+z^2] = 4x^2-24x+36+4y^2+4z^2$.",
+      "Chuyển vế rút gọn chia $3$: $x^2 + y^2 + z^2 - 8x + 12 = 0$.",
+      "Tâm $I(4; 0; 0)$ và $R = \\sqrt{16 - 12} = 2$."
+    ],
+    "solution": {
+      "text": "$x^2+y^2+z^2-8x+12=0 \\iff (x-4)^2+y^2+z^2=4 \\Rightarrow I(4; 0; 0),\\; R = 2$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Về đích ngoạn mục! Bạn đã hoàn thành trọn bộ **Chương V — Phương pháp tọa độ trong không gian**!",
+      "diagnostic_explanation": "Thử nhanh hai điểm trên trục $Ox$: $M_1(2;0;0)$ ($MA=2, MB=1$) và $M_2(6;0;0)$ ($MA=6, MB=3$) đều cách $I(4;0;0)$ đúng $R = 2$!"
+    }
+  }
+]

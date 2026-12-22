@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 248" width="420" height="248">
+<defs>
+    <clipPath id="pc"><rect x="32" y="28" width="358" height="196" /></clipPath>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#1e293b" />
+    </marker>
+  </defs>
+<rect x="0" y="0" width="420" height="248" rx="8" fill="#ffffff" />
+<text x="210" y="17" text-anchor="middle" font-size="12.5" font-weight="600" fill="#475569" font-family="system-ui, -apple-system, 'Be Vietnam Pro', sans-serif">Đồ thị vận tốc khi phanh v(t) = 20 − 4t (m/s)</text>
+<line x1="54.4" y1="28" x2="54.4" y2="224" stroke="#e2e8f0" stroke-width="0.8" />
+<line x1="110.3" y1="28" x2="110.3" y2="224" stroke="#e2e8f0" stroke-width="0.8" />
+<line x1="166.2" y1="28" x2="166.2" y2="224" stroke="#e2e8f0" stroke-width="0.8" />
+<line x1="222.2" y1="28" x2="222.2" y2="224" stroke="#e2e8f0" stroke-width="0.8" />
+<line x1="278.1" y1="28" x2="278.1" y2="224" stroke="#e2e8f0" stroke-width="0.8" />
+<line x1="334.1" y1="28" x2="334.1" y2="224" stroke="#e2e8f0" stroke-width="0.8" />
+<line x1="390.0" y1="28" x2="390.0" y2="224" stroke="#e2e8f0" stroke-width="0.8" />
+<line x1="32" y1="212.0" x2="390" y2="212.0" stroke="#e2e8f0" stroke-width="0.8" />
+<line x1="32" y1="172.0" x2="390" y2="172.0" stroke="#e2e8f0" stroke-width="0.8" />
+<line x1="32" y1="132.0" x2="390" y2="132.0" stroke="#e2e8f0" stroke-width="0.8" />
+<line x1="32" y1="92.0" x2="390" y2="92.0" stroke="#e2e8f0" stroke-width="0.8" />
+<line x1="32" y1="52.0" x2="390" y2="52.0" stroke="#e2e8f0" stroke-width="0.8" />
+<g clip-path="url(#pc)">
+<path d="M54.4,212.0 L54.4,52.0 L57.9,54.0 L61.4,56.0 L64.9,58.0 L68.4,60.0 L71.9,62.0 L75.4,64.0 L78.8,66.0 L82.3,68.0 L85.8,70.0 L89.3,72.0 L92.8,74.0 L96.3,76.0 L99.8,78.0 L103.3,80.0 L106.8,82.0 L110.3,84.0 L113.8,86.0 L117.3,88.0 L120.8,90.0 L124.3,92.0 L127.8,94.0 L131.3,96.0 L134.8,98.0 L138.3,100.0 L141.8,102.0 L145.3,104.0 L148.8,106.0 L152.3,108.0 L155.8,110.0 L159.3,112.0 L162.8,114.0 L166.2,116.0 L169.7,118.0 L173.2,120.0 L176.7,122.0 L180.2,124.0 L183.7,126.0 L187.2,128.0 L190.7,130.0 L194.2,132.0 L197.7,134.0 L201.2,136.0 L204.7,138.0 L208.2,140.0 L211.7,142.0 L215.2,144.0 L218.7,146.0 L222.2,148.0 L225.7,150.0 L229.2,152.0 L232.7,154.0 L236.2,156.0 L239.7,158.0 L243.2,160.0 L246.7,162.0 L250.2,164.0 L253.7,166.0 L257.1,168.0 L260.6,170.0 L264.1,172.0 L267.6,174.0 L271.1,176.0 L274.6,178.0 L278.1,180.0 L281.6,182.0 L285.1,184.0 L288.6,186.0 L292.1,188.0 L295.6,190.0 L299.1,192.0 L302.6,194.0 L306.1,196.0 L309.6,198.0 L313.1,200.0 L316.6,202.0 L320.1,204.0 L323.6,206.0 L327.1,208.0 L330.6,210.0 L334.1,212.0 L334.1,212.0 Z" fill="rgba(157, 92, 99, 0.14)" />
+<path d="M54.4,52.0 L55.6,52.7 L56.9,53.5 L58.2,54.2 L59.5,54.9 L60.7,55.6 L62.0,56.4 L63.3,57.1 L64.5,57.8 L65.8,58.5 L67.1,59.3 L68.4,60.0 L69.6,60.7 L70.9,61.5 L72.2,62.2 L73.4,62.9 L74.7,63.6 L76.0,64.4 L77.3,65.1 L78.5,65.8 L79.8,66.5 L81.1,67.3 L82.3,68.0 L83.6,68.7 L84.9,69.5 L86.2,70.2 L87.4,70.9 L88.7,71.6 L90.0,72.4 L91.2,73.1 L92.5,73.8 L93.8,74.5 L95.1,75.3 L96.3,76.0 L97.6,76.7 L98.9,77.5 L100.1,78.2 L101.4,78.9 L102.7,79.6 L104.0,80.4 L105.2,81.1 L106.5,81.8 L107.8,82.5 L109.0,83.3 L110.3,84.0 L111.6,84.7 L112.9,85.5 L114.1,86.2 L115.4,86.9 L116.7,87.6 L117.9,88.4 L119.2,89.1 L120.5,89.8 L121.8,90.5 L123.0,91.3 L124.3,92.0 L125.6,92.7 L126.8,93.5 L128.1,94.2 L129.4,94.9 L130.7,95.6 L131.9,96.4 L133.2,97.1 L134.5,97.8 L135.7,98.5 L137.0,99.3 L138.3,100.0 L139.6,100.7 L140.8,101.5 L142.1,102.2 L143.4,102.9 L144.6,103.6 L145.9,104.4 L147.2,105.1 L148.5,105.8 L149.7,106.5 L151.0,107.3 L152.3,108.0 L153.5,108.7 L154.8,109.5 L156.1,110.2 L157.4,110.9 L158.6,111.6 L159.9,112.4 L161.2,113.1 L162.4,113.8 L163.7,114.5 L165.0,115.3 L166.2,116.0 L167.5,116.7 L168.8,117.5 L170.1,118.2 L171.3,118.9 L172.6,119.6 L173.9,120.4 L175.1,121.1 L176.4,121.8 L177.7,122.5 L179.0,123.3 L180.2,124.0 L181.5,124.7 L182.8,125.5 L184.0,126.2 L185.3,126.9 L186.6,127.6 L187.9,128.4 L189.1,129.1 L190.4,129.8 L191.7,130.5 L192.9,131.3 L194.2,132.0 L195.5,132.7 L196.8,133.5 L198.0,134.2 L199.3,134.9 L200.6,135.6 L201.8,136.4 L203.1,137.1 L204.4,137.8 L205.7,138.5 L206.9,139.3 L208.2,140.0 L209.5,140.7 L210.7,141.5 L212.0,142.2 L213.3,142.9 L214.6,143.6 L215.8,144.4 L217.1,145.1 L218.4,145.8 L219.6,146.5 L220.9,147.3 L222.2,148.0 L223.5,148.7 L224.7,149.5 L226.0,150.2 L227.3,150.9 L228.5,151.6 L229.8,152.4 L231.1,153.1 L232.4,153.8 L233.6,154.5 L234.9,155.3 L236.2,156.0 L237.4,156.7 L238.7,157.5 L240.0,158.2 L241.3,158.9 L242.5,159.6 L243.8,160.4 L245.1,161.1 L246.3,161.8 L247.6,162.5 L248.9,163.3 L250.2,164.0 L251.4,164.7 L252.7,165.5 L254.0,166.2 L255.2,166.9 L256.5,167.6 L257.8,168.4 L259.1,169.1 L260.3,169.8 L261.6,170.5 L262.9,171.3 L264.1,172.0 L265.4,172.7 L266.7,173.5 L268.0,174.2 L269.2,174.9 L270.5,175.6 L271.8,176.4 L273.0,177.1 L274.3,177.8 L275.6,178.5 L276.9,179.3 L278.1,180.0 L279.4,180.7 L280.7,181.5 L281.9,182.2 L283.2,182.9 L284.5,183.6 L285.8,184.4 L287.0,185.1 L288.3,185.8 L289.6,186.5 L290.8,187.3 L292.1,188.0 L293.4,188.7 L294.7,189.5 L295.9,190.2 L297.2,190.9 L298.5,191.6 L299.7,192.4 L301.0,193.1 L302.3,193.8 L303.6,194.5 L304.8,195.3 L306.1,196.0 L307.4,196.7 L308.6,197.5 L309.9,198.2 L311.2,198.9 L312.5,199.6 L313.7,200.4 L315.0,201.1 L316.3,201.8 L317.5,202.5 L318.8,203.3 L320.1,204.0 L321.3,204.7 L322.6,205.5 L323.9,206.2 L325.2,206.9 L326.4,207.6 L327.7,208.4 L329.0,209.1 L330.2,209.8 L331.5,210.5 L332.8,211.3 L334.1,212.0" fill="none" stroke="#9d5c63" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"  />
+</g>
+<line x1="28" y1="212.0" x2="400" y2="212.0" stroke="#1e293b" stroke-width="1.5" marker-end="url(#arr)" />
+<line x1="54.4" y1="228" x2="54.4" y2="20" stroke="#1e293b" stroke-width="1.5" marker-end="url(#arr)" />
+<text x="405" y="216.0" font-size="13.5" fill="#1e293b" font-family="Georgia, 'Times New Roman', serif" font-style="italic">t</text>
+<text x="62.4" y="22" font-size="13.5" fill="#1e293b" font-family="Georgia, 'Times New Roman', serif" font-style="italic">v</text>
+<text x="43.4" y="226.0" font-size="11.5" fill="#475569" font-family="Georgia, 'Times New Roman', serif" font-style="italic">O</text>
+<line x1="110.3" y1="209.0" x2="110.3" y2="215.0" stroke="#1e293b" stroke-width="1.3" />
+<text x="110.3" y="228.0" text-anchor="middle" font-size="11.5" font-weight="600" fill="#0f172a" font-family="system-ui, -apple-system, 'Be Vietnam Pro', sans-serif">1</text>
+<line x1="166.2" y1="209.0" x2="166.2" y2="215.0" stroke="#1e293b" stroke-width="1.3" />
+<text x="166.2" y="228.0" text-anchor="middle" font-size="11.5" font-weight="600" fill="#0f172a" font-family="system-ui, -apple-system, 'Be Vietnam Pro', sans-serif">2</text>
+<line x1="222.2" y1="209.0" x2="222.2" y2="215.0" stroke="#1e293b" stroke-width="1.3" />
+<text x="222.2" y="228.0" text-anchor="middle" font-size="11.5" font-weight="600" fill="#0f172a" font-family="system-ui, -apple-system, 'Be Vietnam Pro', sans-serif">3</text>
+<line x1="278.1" y1="209.0" x2="278.1" y2="215.0" stroke="#1e293b" stroke-width="1.3" />
+<text x="278.1" y="228.0" text-anchor="middle" font-size="11.5" font-weight="600" fill="#0f172a" font-family="system-ui, -apple-system, 'Be Vietnam Pro', sans-serif">4</text>
+<line x1="334.1" y1="209.0" x2="334.1" y2="215.0" stroke="#1e293b" stroke-width="1.3" />
+<text x="334.1" y="228.0" text-anchor="middle" font-size="11.5" font-weight="600" fill="#0f172a" font-family="system-ui, -apple-system, 'Be Vietnam Pro', sans-serif">5</text>
+<line x1="51.4" y1="132.0" x2="57.4" y2="132.0" stroke="#1e293b" stroke-width="1.3" />
+<text x="47.4" y="136.0" text-anchor="end" font-size="11.5" font-weight="600" fill="#0f172a" font-family="system-ui, -apple-system, 'Be Vietnam Pro', sans-serif">10</text>
+<line x1="51.4" y1="52.0" x2="57.4" y2="52.0" stroke="#1e293b" stroke-width="1.3" />
+<text x="47.4" y="56.0" text-anchor="end" font-size="11.5" font-weight="600" fill="#0f172a" font-family="system-ui, -apple-system, 'Be Vietnam Pro', sans-serif">20</text>
+<circle cx="54.4" cy="52.0" r="4.2" fill="#9d5c63" stroke="#ffffff" stroke-width="1.6" />
+<circle cx="334.1" cy="212.0" r="4.2" fill="#9d5c63" stroke="#ffffff" stroke-width="1.6" />
+<text x="314.1" y="200.0" text-anchor="middle" font-size="11.5" font-weight="600" fill="#0f172a" font-family="system-ui, -apple-system, 'Be Vietnam Pro', sans-serif">dừng (5s)</text>
+<text x="104.7" y="162.4" text-anchor="start" font-size="12" font-weight="700" fill="#9d5c63" font-family="system-ui, -apple-system, 'Be Vietnam Pro', sans-serif">s = ?</text>
+</svg>

@@ -1,0 +1,4179 @@
+[
+  {
+    "id": "v2_g12_c5_s1_1",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-c5",
+    "stage": 1,
+    "prompt": {
+      "text": "Hoàn thiện phương trình mặt phẳng $(P)$ đi qua $M_0(x_0; y_0; z_0)$ và có VTPT $\\vec{n} = (A; B; C)$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "A(x - \\placeholder[s1]{}) + B(y - y_0) + C(\\placeholder[s2]{} - z_0) = \\placeholder[s3]{}",
+      "word_bank": [
+        "z",
+        "x_0",
+        "y_0",
+        "z_0",
+        "1",
+        "0"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "accepted_answers": [
+            "x_0"
+          ]
+        },
+        {
+          "slot_id": "s2",
+          "accepted_answers": [
+            "z"
+          ]
+        },
+        {
+          "slot_id": "s3",
+          "accepted_answers": [
+            "0"
+          ]
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Điểm $M(x; y; z) \\in (P) \\iff \\vec{n} \\cdot \\overrightarrow{M_0 M} = 0$.",
+      "Thay $\\overrightarrow{M_0 M} = (x - x_0;\\; y - y_0;\\; z - z_0)$.",
+      "Vế phải của tích vô hướng hai vectơ vuông góc luôn bằng $0$."
+    ],
+    "solution": {
+      "text": "$A(x - x_0) + B(y - y_0) + C(z - z_0) = 0$."
+    },
+    "feedback": {
+      "correct_message": "Chốt chuẩn phương trình mặt phẳng!",
+      "diagnostic_explanation": "Nhớ vế phải luôn bằng $0$ và giữ đúng thứ tự $(x - x_0), (y - y_0), (z - z_0)$."
+    },
+    "metadata": {
+      "id6": "2H5N3-0",
+      "grade": 12,
+      "subject_code": "2H5",
+      "chapter_num": 5,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "node_role": null,
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Tổng hợp Chương V",
+      "error_tags": [
+        "nham_cong_thuc"
+      ]
+    }
+  },
+  {
+    "id": "v2_g12_c5_s1_2",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-c5",
+    "stage": 1,
+    "prompt": {
+      "text": "Hoàn thiện phương trình **chính tắc** của đường thẳng $\\Delta$ đi qua $A(x_0; y_0; z_0)$ có VTCP $\\vec{u} = (a; b; c)$ ($abc \\ne 0$).",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "\\dfrac{x - x_0}{\\placeholder[s1]{}} = \\dfrac{y - \\placeholder[s2]{}}{b} = \\dfrac{z - z_0}{\\placeholder[s3]{}}",
+      "word_bank": [
+        "a",
+        "b",
+        "z_0",
+        "x_0",
+        "c",
+        "y_0"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "accepted_answers": [
+            "a"
+          ]
+        },
+        {
+          "slot_id": "s2",
+          "accepted_answers": [
+            "y_0"
+          ]
+        },
+        {
+          "slot_id": "s3",
+          "accepted_answers": [
+            "c"
+          ]
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Trên tử luôn là $(x - x_0),\\; (y - y_0),\\; (z - z_0)$.",
+      "Dưới mẫu lần lượt là tọa độ VTCP $\\vec{u} = (a; b; c)$.",
+      "Hoàn thiện các ô: $a$, $y_0$, $c$."
+    ],
+    "solution": {
+      "text": "$\\dfrac{x - x_0}{a} = \\dfrac{y - y_0}{b} = \\dfrac{z - z_0}{c}$."
+    },
+    "feedback": {
+      "correct_message": "Gọn đẹp! Tọa độ điểm trên tử, tọa độ VTCP dưới mẫu.",
+      "diagnostic_explanation": "Đừng nhầm tọa độ điểm $A$ xuống mẫu số!"
+    },
+    "metadata": {
+      "id6": "2H5N3-0",
+      "grade": 12,
+      "subject_code": "2H5",
+      "chapter_num": 5,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "node_role": null,
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Tổng hợp Chương V",
+      "error_tags": [
+        "nham_cong_thuc"
+      ]
+    }
+  },
+  {
+    "id": "v2_g12_c5_s1_3",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-c5",
+    "stage": 1,
+    "prompt": {
+      "text": "Hoàn thiện phương trình mặt cầu $(S)$ có tâm $I(a; b; c)$ và bán kính $R > 0$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "(x - a)^2 + (y - \\placeholder[s1]{})^2 + (z - c)^2 = \\placeholder[s2]{}",
+      "word_bank": [
+        "R",
+        "b",
+        "R^2",
+        "-b"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "accepted_answers": [
+            "b"
+          ]
+        },
+        {
+          "slot_id": "s2",
+          "accepted_answers": [
+            "R^2"
+          ]
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Công thức khoảng cách $IM = R \\iff IM^2 = R^2$.",
+      "Bình phương tọa độ $\\overrightarrow{IM}$: $(x-a)^2 + (y-b)^2 + (z-c)^2 = R^2$.",
+      "Chú ý vế phải là **$R^2$**, không phải $R$."
+    ],
+    "solution": {
+      "text": "$(x - a)^2 + (y - b)^2 + (z - c)^2 = R^2$."
+    },
+    "feedback": {
+      "correct_message": "Khởi động quá mượt!",
+      "diagnostic_explanation": "Bẫy hay gặp nhất: quên bình phương bán kính $R$ thành $R^2$."
+    },
+    "metadata": {
+      "id6": "2H5N3-0",
+      "grade": 12,
+      "subject_code": "2H5",
+      "chapter_num": 5,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "node_role": null,
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Tổng hợp Chương V",
+      "error_tags": [
+        "nham_cong_thuc"
+      ]
+    }
+  },
+  {
+    "id": "v2_g12_c5_s1_4",
+    "type": "swipe_true_false",
+    "status": "published",
+    "topic_id": "g12-c5",
+    "stage": 1,
+    "prompt": {
+      "text": "Quẹt **Đúng** hoặc **Sai** cho 4 khẳng định tổng hợp về Chương V.",
+      "assets": []
+    },
+    "interaction_data": {
+      "statements": [
+        {
+          "stmt_id": "t1",
+          "text": "Mặt phẳng $(P): Ax + By + Cz + D = 0$ luôn có VTPT là $\\vec{n} = (A; B; C)$.",
+          "is_true": true
+        },
+        {
+          "stmt_id": "t2",
+          "text": "Mọi đường thẳng đều viết được dưới dạng phương trình chính tắc.",
+          "is_true": false
+        },
+        {
+          "stmt_id": "t3",
+          "text": "Góc giữa đường thẳng $\\Delta$ và mặt phẳng $(P)$ tính theo công thức **sin**.",
+          "is_true": true
+        },
+        {
+          "stmt_id": "t4",
+          "text": "Phương trình $x^2 + y^2 + z^2 - 2ax - 2by - 2cz + d = 0$ là mặt cầu khi $a^2+b^2+c^2-d \\ge 0$.",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Nếu VTCP có 1 tọa độ bằng $0$ thì không chia được $\\to$ không có dạng chính tắc!",
+      "Mặt cầu bắt buộc bán kính dương hẳn: $a^2 + b^2 + c^2 - d > 0$ (KHÔNG lấy dấu $=$).",
+      "Hai phát biểu t1 và t3 đều đúng."
+    ],
+    "solution": {
+      "text": "t1 Đúng; t2 Sai (cần $abc \\ne 0$); t3 Đúng; t4 Sai (phải $> 0$ hẳn, nếu $= 0$ chỉ là 1 điểm)."
+    },
+    "feedback": {
+      "correct_message": "Ôn gọn 4 cột mốc cả Chương V!",
+      "diagnostic_explanation": "Hai bẫy kinh điển: $abc \\ne 0$ cho chính tắc và $R^2 > 0$ (strict) cho mặt cầu."
+    },
+    "metadata": {
+      "id6": "2H5N3-0",
+      "grade": 12,
+      "subject_code": "2H5",
+      "chapter_num": 5,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "node_role": null,
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Tổng hợp Chương V",
+      "error_tags": [
+        "nham_dieu_kien"
+      ]
+    }
+  },
+  {
+    "id": "v2_g12_c5_s1_5",
+    "type": "mcq",
+    "status": "published",
+    "topic_id": "g12-c5",
+    "stage": 1,
+    "prompt": {
+      "text": "Một vectơ pháp tuyến của mặt phẳng $(P): 2x - 3z + 5 = 0$ là:",
+      "assets": []
+    },
+    "interaction_data": {
+      "layout": "list",
+      "options": [
+        {
+          "id": "A",
+          "text": "$\\vec{n} = (2; 0; -3)$",
+          "is_true": true
+        },
+        {
+          "id": "B",
+          "text": "$\\vec{n} = (2; -3; 5)$",
+          "is_true": false
+        },
+        {
+          "id": "C",
+          "text": "$\\vec{n} = (2; -3; 0)$",
+          "is_true": false
+        },
+        {
+          "id": "D",
+          "text": "$\\vec{n} = (2; 0; 3)$",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Phương trình bị khuyết ẩn $y$, tức là hệ số trước $y$ bằng $0$.",
+      "Hệ số trước $x, y, z$ lần lượt là $(2; 0; -3)$.",
+      "Bỏ qua hằng số tự do $+5$."
+    ],
+    "solution": {
+      "text": "Hệ số của $x, y, z$ là $(2; 0; -3)$, nên $\\vec{n} = (2; 0; -3)$."
+    },
+    "feedback": {
+      "correct_message": "Không sập bẫy khuyết ẩn $y$!",
+      "diagnostic_explanation": "Rất nhiều bạn đọc vội thành $(2; -3; 5)$ hoặc $(2; -3; 0)$."
+    },
+    "metadata": {
+      "id6": "2H5N3-0",
+      "grade": 12,
+      "subject_code": "2H5",
+      "chapter_num": 5,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "node_role": null,
+      "xp_reward": 10,
+      "source": "Exambank 2H5N1-2",
+      "error_tags": [
+        "loi_doc_he_so"
+      ]
+    }
+  },
+  {
+    "id": "v2_g12_c5_s1_6",
+    "type": "mcq",
+    "status": "published",
+    "topic_id": "g12-c5",
+    "stage": 1,
+    "prompt": {
+      "text": "Một vectơ chỉ phương của đường thẳng $d: \\begin{cases} x = 1 + 2t \\\\ y = 2 - 3t \\\\ z = 4 \\end{cases}$ là:",
+      "assets": []
+    },
+    "interaction_data": {
+      "layout": "list",
+      "options": [
+        {
+          "id": "A",
+          "text": "$\\vec{u} = (2; -3; 0)$",
+          "is_true": true
+        },
+        {
+          "id": "B",
+          "text": "$\\vec{u} = (1; 2; 4)$",
+          "is_true": false
+        },
+        {
+          "id": "C",
+          "text": "$\\vec{u} = (2; 3; 0)$",
+          "is_true": false
+        },
+        {
+          "id": "D",
+          "text": "$\\vec{u} = (2; -3; 4)$",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Tọa độ VTCP là **hệ số đứng trước tham số $t$**.",
+      "Ở dòng $z = 4$ không có $t$ nghĩa là hệ số bằng $0$.",
+      "Chú ý dấu trừ ở $y = 2 - 3t \\implies b = -3$."
+    ],
+    "solution": {
+      "text": "Hệ số trước $t$ là $(2; -3; 0)$. Điểm đi qua mới là $(1; 2; 4)$."
+    },
+    "feedback": {
+      "correct_message": "Chính xác tuyệt đối!",
+      "diagnostic_explanation": "B là tọa độ điểm đi qua, D lấy nhầm $z_0 = 4$ thay vì $0$."
+    },
+    "metadata": {
+      "id6": "2H5H3-0",
+      "grade": 12,
+      "subject_code": "2H5",
+      "chapter_num": 5,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "node_role": null,
+      "xp_reward": 15,
+      "source": "Exambank 2H5H2-2",
+      "error_tags": [
+        "sai_dau"
+      ]
+    }
+  },
+  {
+    "id": "v2_g12_c5_s1_7",
+    "type": "bucket_sorting",
+    "status": "published",
+    "topic_id": "g12-c5",
+    "stage": 1,
+    "prompt": {
+      "text": "Phân loại 4 phương trình sau vào đúng đối tượng hình học trong $Oxyz$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "buckets": [
+        {
+          "id": "plane",
+          "label": "Mặt phẳng"
+        },
+        {
+          "id": "sphere",
+          "label": "Mặt cầu"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "content": "$2x - y + 3z - 4 = 0$",
+          "correct_bucket_id": "plane"
+        },
+        {
+          "id": "i2",
+          "content": "$x^2 + y^2 + z^2 - 9 = 0$",
+          "correct_bucket_id": "sphere"
+        },
+        {
+          "id": "i3",
+          "content": "$z - 2 = 0$",
+          "correct_bucket_id": "plane"
+        },
+        {
+          "id": "i4",
+          "content": "$(x-1)^2 + y^2 + (z+2)^2 = 4$",
+          "correct_bucket_id": "sphere"
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Mặt phẳng luôn là phương trình **bậc nhất** theo $x, y, z$.",
+      "Mặt cầu luôn là phương trình **bậc hai** với hệ số $x^2, y^2, z^2$ bằng nhau và $R > 0$.",
+      "Xếp đúng 2 phương trình vào mỗi rổ."
+    ],
+    "solution": {
+      "text": "Mặt phẳng: bậc nhất ($2x-y+3z-4=0$, $z-2=0$). Mặt cầu: bậc hai ($x^2+y^2+z^2-9=0$, $(x-1)^2+y^2+(z+2)^2=4$)."
+    },
+    "feedback": {
+      "correct_message": "Nhận diện nhanh như chớp!",
+      "diagnostic_explanation": "Cả $z - 2 = 0$ (khuyết $x, y$) vẫn là mặt phẳng song song $(Oxy)$."
+    },
+    "metadata": {
+      "id6": "2H5H3-0",
+      "grade": 12,
+      "subject_code": "2H5",
+      "chapter_num": 5,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "node_role": null,
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Tổng hợp Chương V",
+      "error_tags": [
+        "nham_dang"
+      ]
+    }
+  },
+  {
+    "id": "v2_g12_c5_drill_1",
+    "type": "speed_match",
+    "status": "published",
+    "topic_id": "g12-c5",
+    "stage": 1,
+    "prompt": {
+      "text": "Ghép nhanh 4 công thức cốt lõi của Chương V với đúng đại lượng.",
+      "assets": []
+    },
+    "interaction_data": {
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "$d(M, (P))$",
+          "right": "$\\dfrac{|Ax_0+By_0+Cz_0+D|}{\\sqrt{A^2+B^2+C^2}}$"
+        },
+        {
+          "id": "p2",
+          "left": "$\\sin(\\Delta, (P))$",
+          "right": "$\\dfrac{|\\vec{u}\\cdot\\vec{n}|}{|\\vec{u}|\\cdot|\\vec{n}|}$"
+        },
+        {
+          "id": "p3",
+          "left": "$\\cos((P), (Q))$",
+          "right": "$\\dfrac{|\\vec{n}_1\\cdot\\vec{n}_2|}{|\\vec{n}_1|\\cdot|\\vec{n}_2|}$"
+        },
+        {
+          "id": "p4",
+          "left": "$R$ mặt cầu khai triển",
+          "right": "$\\sqrt{a^2+b^2+c^2-d}$"
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Góc giữa đường và mặt dùng **sin** với cặp $\\vec{u}, \\vec{n}$.",
+      "Góc giữa hai mặt phẳng dùng **cos** với cặp $\\vec{n}_1, \\vec{n}_2$.",
+      "Khoảng cách điểm–mp có trị tuyệt đối trên tử và căn tổng bình phương VTPT dưới mẫu."
+    ],
+    "solution": {
+      "text": "Đã ghép đủ 4 công thức xương sống của toàn Chương V."
+    },
+    "feedback": {
+      "correct_message": "Phản xạ công thức chuẩn không cần chỉnh!",
+      "diagnostic_explanation": "Luôn kiểm tra kỹ cặp vectơ $(\\vec{u}, \\vec{n}) \\leftrightarrow \\sin$ và $(\\vec{n}_1, \\vec{n}_2) \\leftrightarrow \\cos$."
+    },
+    "metadata": {
+      "id6": "2H5N3-0",
+      "grade": 12,
+      "subject_code": "2H5",
+      "chapter_num": 5,
+      "difficulty": "nhan_biet",
+      "content_focus": "cong_thuc",
+      "node_role": "drill",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Tổng hợp Chương V",
+      "error_tags": [
+        "nham_cong_thuc"
+      ]
+    }
+  },
+  {
+    "id": "v2_g12_c5_drill_2",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-c5",
+    "stage": 1,
+    "prompt": {
+      "text": "Hoàn thiện công thức khoảng cách từ $M(x_0; y_0; z_0)$ đến $(P): Ax + By + Cz + D = 0$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "d(M,(P)) = \\dfrac{\\placeholder[s1]{}}{\\sqrt{\\placeholder[s2]{}}}",
+      "word_bank": [
+        "A^2+B^2+C^2",
+        "x_0^2+y_0^2+z_0^2",
+        "Ax_0+By_0+Cz_0+D",
+        "|Ax_0+By_0+Cz_0+D|"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "accepted_answers": [
+            "|Ax_0+By_0+Cz_0+D|"
+          ]
+        },
+        {
+          "slot_id": "s2",
+          "accepted_answers": [
+            "A^2+B^2+C^2"
+          ]
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Khoảng cách luôn không âm nên tử số bắt buộc có dấu **trị tuyệt đối**.",
+      "Dưới mẫu là độ dài vectơ pháp tuyến $\\vec{n} = (A; B; C)$.",
+      "Không đưa tọa độ điểm $M$ hay $D$ xuống mẫu!"
+    ],
+    "solution": {
+      "text": "$d(M, (P)) = \\dfrac{|Ax_0 + By_0 + Cz_0 + D|}{\\sqrt{A^2 + B^2 + C^2}}$."
+    },
+    "feedback": {
+      "correct_message": "Thuộc lòng như bảng cửu chương!",
+      "diagnostic_explanation": "Hai lỗi hay gặp: thiếu $|\\cdot|$ trên tử và nhầm $x_0^2+y_0^2+z_0^2$ dưới mẫu."
+    },
+    "metadata": {
+      "id6": "2H5N3-0",
+      "grade": 12,
+      "subject_code": "2H5",
+      "chapter_num": 5,
+      "difficulty": "nhan_biet",
+      "content_focus": "cong_thuc",
+      "node_role": "drill",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Bài 14",
+      "error_tags": [
+        "nham_cong_thuc"
+      ]
+    }
+  },
+  {
+    "id": "v2_g12_c5_drill_3",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-c5",
+    "stage": 1,
+    "prompt": {
+      "text": "Hoàn thiện công thức tính góc giữa đường thẳng $\\Delta$ (VTCP $\\vec{u}$) và mặt phẳng $(P)$ (VTPT $\\vec{n}$).",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "\\placeholder[s1]{}(\\Delta, (P)) = \\dfrac{\\placeholder[s2]{}}{|\\vec{u}|\\cdot|\\vec{n}|}",
+      "word_bank": [
+        "\\cos",
+        "\\vec{u}\\cdot\\vec{n}",
+        "\\sin",
+        "|\\vec{u}\\cdot\\vec{n}|"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "accepted_answers": [
+            "\\sin"
+          ]
+        },
+        {
+          "slot_id": "s2",
+          "accepted_answers": [
+            "|\\vec{u}\\cdot\\vec{n}|"
+          ]
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Góc giữa đường và mặt phụ với góc giữa $\\vec{u}$ và $\\vec{n}$, nên dùng **sin**.",
+      "Góc $(\\Delta, (P)) \\in [0^\\circ; 90^\\circ]$ nên vế phải phải có dấu **trị tuyệt đối**.",
+      "Chọn `\\sin` và `|\\vec{u}\\cdot\\vec{n}|`."
+    ],
+    "solution": {
+      "text": "$\\sin(\\Delta, (P)) = \\dfrac{|\\vec{u}\\cdot\\vec{n}|}{|\\vec{u}|\\cdot|\\vec{n}|}$."
+    },
+    "feedback": {
+      "correct_message": "Không bao giờ nhầm sin với cos nữa!",
+      "diagnostic_explanation": "Chỉ góc nhị diện có hướng mới bỏ trị tuyệt đối; góc đường–mặt luôn dùng $\\sin$ và $|\\cdot|$."
+    },
+    "metadata": {
+      "id6": "2H5N3-0",
+      "grade": 12,
+      "subject_code": "2H5",
+      "chapter_num": 5,
+      "difficulty": "nhan_biet",
+      "content_focus": "cong_thuc",
+      "node_role": "drill",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Bài 16",
+      "error_tags": [
+        "nham_cong_thuc"
+      ]
+    }
+  },
+  {
+    "id": "v2_g12_c5_drill_4",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-c5",
+    "stage": 1,
+    "prompt": {
+      "text": "Hoàn thiện công thức khoảng cách giữa **hai đường thẳng chéo nhau** $\\Delta_1$ (qua $A_1$, VTCP $\\vec{u}_1$) và $\\Delta_2$ (qua $A_2$, VTCP $\\vec{u}_2$).",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "d(\\Delta_1, \\Delta_2) = \\dfrac{|\\overrightarrow{A_1 A_2} \\cdot \\placeholder[s1]{}|}{\\placeholder[s2]{}}",
+      "word_bank": [
+        "|\\vec{u}_1|\\cdot|\\vec{u}_2|",
+        "[\\vec{u}_1, \\vec{u}_2]",
+        "|[\\vec{u}_1, \\vec{u}_2]|",
+        "(\\vec{u}_1 + \\vec{u}_2)"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "accepted_answers": [
+            "[\\vec{u}_1, \\vec{u}_2]"
+          ]
+        },
+        {
+          "slot_id": "s2",
+          "accepted_answers": [
+            "|[\\vec{u}_1, \\vec{u}_2]|"
+          ]
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Tích hỗn tạp trên tử dùng **tích có hướng** $[\\vec{u}_1, \\vec{u}_2]$.",
+      "Mẫu số là **độ dài** của chính vectơ tích có hướng đó.",
+      "Không phải $|\\vec{u}_1|\\cdot|\\vec{u}_2|$!"
+    ],
+    "solution": {
+      "text": "$d(\\Delta_1, \\Delta_2) = \\dfrac{|\\overrightarrow{A_1 A_2} \\cdot [\\vec{u}_1, \\vec{u}_2]|}{|[\\vec{u}_1, \\vec{u}_2]|}$."
+    },
+    "feedback": {
+      "correct_message": "Chuẩn công thức khoảng cách chéo nhau!",
+      "diagnostic_explanation": "Nhớ mẫu là $|[\\vec{u}_1, \\vec{u}_2]|$, khác với công thức góc có $|\\vec{u}_1|\\cdot|\\vec{u}_2|$."
+    },
+    "metadata": {
+      "id6": "2H5N3-0",
+      "grade": 12,
+      "subject_code": "2H5",
+      "chapter_num": 5,
+      "difficulty": "nhan_biet",
+      "content_focus": "cong_thuc",
+      "node_role": "drill",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Bài 16",
+      "error_tags": [
+        "nham_cong_thuc"
+      ]
+    }
+  },
+  {
+    "id": "v2_g12_c5_drill_5",
+    "type": "bucket_sorting",
+    "status": "published",
+    "topic_id": "g12-c5",
+    "stage": 1,
+    "prompt": {
+      "text": "Phân loại các đại lượng sau theo hàm lượng giác đúng trong công thức tọa độ.",
+      "assets": []
+    },
+    "interaction_data": {
+      "buckets": [
+        {
+          "id": "cos",
+          "label": "Dùng cos"
+        },
+        {
+          "id": "sin",
+          "label": "Dùng sin"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "content": "Góc $(\\Delta_1, \\Delta_2)$",
+          "correct_bucket_id": "cos"
+        },
+        {
+          "id": "i2",
+          "content": "Góc $(\\Delta, (P))$",
+          "correct_bucket_id": "sin"
+        },
+        {
+          "id": "i3",
+          "content": "Góc $((P), (Q))$",
+          "correct_bucket_id": "cos"
+        },
+        {
+          "id": "i4",
+          "content": "Góc nhị diện $[P, a, Q]$",
+          "correct_bucket_id": "cos"
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Cặp **cùng loại** (đường–đường, mặt–mặt, nhị diện) đều dùng **cos**.",
+      "Duy nhất cặp **khác loại** (đường–mặt) dùng **sin**.",
+      "Phân loại đủ 4 mục."
+    ],
+    "solution": {
+      "text": "Dùng cos: $(\\Delta_1, \\Delta_2)$, $((P), (Q))$, $[P, a, Q]$. Dùng sin: $(\\Delta, (P))$."
+    },
+    "feedback": {
+      "correct_message": "Mẹo nhớ \"cùng loại cos — khác loại sin\" quá đỉnh!",
+      "diagnostic_explanation": "Ghi nhớ: chỉ có góc giữa đường thẳng và mặt phẳng mới dùng $\\sin$."
+    },
+    "metadata": {
+      "id6": "2H5H3-0",
+      "grade": 12,
+      "subject_code": "2H5",
+      "chapter_num": 5,
+      "difficulty": "thong_hieu",
+      "content_focus": "cong_thuc",
+      "node_role": "drill",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Bài 16",
+      "error_tags": [
+        "nham_cong_thuc"
+      ]
+    }
+  },
+  {
+    "id": "v2_g12_c5_drill_6",
+    "type": "elimination_drill",
+    "status": "published",
+    "topic_id": "g12-c5",
+    "stage": 1,
+    "prompt": {
+      "text": "Trong 18 giây, gạch bỏ **2 điều kiện SAI** về quan hệ giữa đường thẳng $d$ (VTCP $\\vec{u}$) và mặt phẳng $(P)$ (VTPT $\\vec{n}$).",
+      "assets": []
+    },
+    "interaction_data": {
+      "layout": "text_list",
+      "time_limit_sec": 18,
+      "eliminate_count": 2,
+      "options": [
+        {
+          "id": "A",
+          "text": "$d \\perp (P) \\iff \\vec{u}$ cùng phương $\\vec{n}$",
+          "is_obviously_wrong": false
+        },
+        {
+          "id": "B",
+          "text": "$d // (P) \\iff \\vec{u}$ cùng phương $\\vec{n}$",
+          "is_obviously_wrong": true
+        },
+        {
+          "id": "C",
+          "text": "$d \\perp (P) \\iff \\vec{u} \\cdot \\vec{n} = 0$",
+          "is_obviously_wrong": true
+        },
+        {
+          "id": "D",
+          "text": "$d // (P) \\iff \\vec{u} \\cdot \\vec{n} = 0$ và $A \\in d,\\; A \\notin (P)$",
+          "is_obviously_wrong": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Vì $\\vec{n} \\perp (P)$, nên $d \\perp (P)$ nghĩa là $\\vec{u}$ **song song** $\\vec{n}$.",
+      "Ngược lại, $d // (P)$ nghĩa là $\\vec{u} \\perp \\vec{n}$ ($\\vec{u}\\cdot\\vec{n} = 0$) và điểm thuộc $d$ không thuộc $(P)$.",
+      "Gạch bỏ B và C."
+    ],
+    "solution": {
+      "text": "B và C bị đảo ngược hoàn toàn vai trò song song / vuông góc."
+    },
+    "feedback": {
+      "correct_message": "Phản xạ né bẫy VTPT–VTCP quá chuẩn!",
+      "diagnostic_explanation": "Luôn vẽ nháp $\\vec{n}$ cắm thẳng đứng lên mặt bàn $(P)$ là không bao giờ nhầm."
+    },
+    "metadata": {
+      "id6": "2H5H3-0",
+      "grade": 12,
+      "subject_code": "2H5",
+      "chapter_num": 5,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "node_role": "drill",
+      "xp_reward": 15,
+      "source": "Exambank 2H5H2-3",
+      "error_tags": [
+        "nham_dieu_kien"
+      ]
+    }
+  },
+  {
+    "id": "v2_g12_c5_drill_7",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-c5",
+    "stage": 1,
+    "prompt": {
+      "text": "Nhẩm nhanh tâm $I$ và bán kính $R$ của mặt cầu $(S): x^2 + y^2 + z^2 + 4x - 2y - 6z - 2 = 0$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "I(\\placeholder[s1]{};\\; 1;\\; \\placeholder[s2]{}),\\qquad R = \\sqrt{4 + 1 + 9 + 2} = \\placeholder[s3]{}",
+      "word_bank": [
+        "-2",
+        "3",
+        "-3",
+        "2",
+        "4",
+        "16"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "accepted_answers": [
+            "-2"
+          ]
+        },
+        {
+          "slot_id": "s2",
+          "accepted_answers": [
+            "3"
+          ]
+        },
+        {
+          "slot_id": "s3",
+          "accepted_answers": [
+            "4"
+          ]
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Chia các hệ số $(4; -2; -6)$ cho $-2$ được tâm $I(-2; 1; 3)$.",
+      "Chú ý $d = -2 \\implies -d = +2$.",
+      "Tổng dưới căn $= 16 \\implies R = \\sqrt{16} = 4$."
+    ],
+    "solution": {
+      "text": "Tâm $I(-2; 1; 3)$, $R = \\sqrt{4 + 1 + 9 - (-2)} = \\sqrt{16} = 4$."
+    },
+    "feedback": {
+      "correct_message": "Tính nhẩm mượt mà!",
+      "diagnostic_explanation": "Nhớ khai căn $\\sqrt{16} = 4$ và đổi dấu $d = -2$."
+    },
+    "metadata": {
+      "id6": "2H5H3-0",
+      "grade": 12,
+      "subject_code": "2H5",
+      "chapter_num": 5,
+      "difficulty": "thong_hieu",
+      "content_focus": "cong_thuc",
+      "node_role": "drill",
+      "xp_reward": 15,
+      "source": "Exambank 2H5H3-4",
+      "error_tags": [
+        "sai_dau"
+      ]
+    }
+  },
+  {
+    "id": "v2_g12_c5_p1_1",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-c5",
+    "stage": 2,
+    "prompt": {
+      "text": "Viết phương trình mặt phẳng $(P)$ đi qua $A(2; -1; 3)$ và có VTPT $\\vec{n} = (1; 2; -2)$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "1(x - 2) + 2(y + \\placeholder[s1]{}) - 2(z - 3) = 0 \\iff x + 2y - 2z + \\placeholder[s2]{} = 0",
+      "word_bank": [
+        "1",
+        "6",
+        "-1",
+        "-6"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "accepted_answers": [
+            "1"
+          ]
+        },
+        {
+          "slot_id": "s2",
+          "accepted_answers": [
+            "6"
+          ]
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Vì $y_A = -1$ nên $y - (-1) = y + 1$.",
+      "Gom số tự do: $-2 + 2(1) - 2(-3) = -2 + 2 + 6 = 6$.",
+      "Điền `1` và `6`."
+    ],
+    "solution": {
+      "text": "$(x - 2) + 2(y + 1) - 2(z - 3) = 0 \\iff x + 2y - 2z + 6 = 0$."
+    },
+    "feedback": {
+      "correct_message": "Chuẩn không cần chỉnh!",
+      "diagnostic_explanation": "Cẩn thận dấu khi nhân $-2(-3) = +6$."
+    },
+    "metadata": {
+      "id6": "2H5N3-0",
+      "grade": 12,
+      "subject_code": "2H5",
+      "chapter_num": 5,
+      "difficulty": "nhan_biet",
+      "content_focus": "mat_phang",
+      "node_role": "practice_1",
+      "xp_reward": 10,
+      "source": "Exambank 2H5N1-2",
+      "error_tags": [
+        "loi_tinh_toan"
+      ]
+    }
+  },
+  {
+    "id": "v2_g12_c5_p1_2",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-c5",
+    "stage": 2,
+    "prompt": {
+      "text": "Tính tích có hướng $[\\vec{u}, \\vec{v}]$ với $\\vec{u} = (1; 0; -2)$ và $\\vec{v} = (2; 1; 1)$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "[\\vec{u}, \\vec{v}] = (0 - (-2);\\; \\placeholder[s1]{};\\; 1 - 0) = (2;\\; \\placeholder[s2]{};\\; 1)",
+      "word_bank": [
+        "-5",
+        "1 - (-4)",
+        "5",
+        "-4 - 1"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "accepted_answers": [
+            "-4 - 1"
+          ]
+        },
+        {
+          "slot_id": "s2",
+          "accepted_answers": [
+            "-5"
+          ]
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Hoành độ: $0\\cdot 1 - (-2)\\cdot 1 = 2$.",
+      "Tung độ (đổi thứ tự cột $z, x$!): $(-2)\\cdot 2 - 1\\cdot 1 = -4 - 1 = -5$.",
+      "Cao độ: $1\\cdot 1 - 0\\cdot 2 = 1$."
+    ],
+    "solution": {
+      "text": "$[\\vec{u}, \\vec{v}] = (2; -5; 1)$. Kiểm tra: $\\vec{u}\\cdot[\\vec{u},\\vec{v}] = 2 + 0 - 2 = 0$."
+    },
+    "feedback": {
+      "correct_message": "Không sập bẫy dấu tung độ!",
+      "diagnostic_explanation": "Sau khi tính xong luôn thử tích vô hướng với $\\vec{u}$ để chắc chắn bằng $0$."
+    },
+    "metadata": {
+      "id6": "2H5N3-0",
+      "grade": 12,
+      "subject_code": "2H5",
+      "chapter_num": 5,
+      "difficulty": "nhan_biet",
+      "content_focus": "mat_phang",
+      "node_role": "practice_1",
+      "xp_reward": 10,
+      "source": "Exambank 2H5N1-1",
+      "error_tags": [
+        "sai_dau"
+      ]
+    }
+  },
+  {
+    "id": "v2_g12_c5_p1_3",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-c5",
+    "stage": 2,
+    "prompt": {
+      "text": "Viết phương trình mặt phẳng đoạn chắn đi qua $A(3; 0; 0),\\; B(0; -2; 0),\\; C(0; 0; 6)$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "\\dfrac{x}{\\placeholder[s1]{}} + \\dfrac{y}{\\placeholder[s2]{}} + \\dfrac{z}{6} = 1 \\iff 2x - 3y + z - \\placeholder[s3]{} = 0",
+      "word_bank": [
+        "3",
+        "-2",
+        "6",
+        "2",
+        "-3",
+        "1"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "accepted_answers": [
+            "3"
+          ]
+        },
+        {
+          "slot_id": "s2",
+          "accepted_answers": [
+            "-2"
+          ]
+        },
+        {
+          "slot_id": "s3",
+          "accepted_answers": [
+            "6"
+          ]
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Phương trình đoạn chắn: $\\dfrac{x}{3} + \\dfrac{y}{-2} + \\dfrac{z}{6} = 1$.",
+      "Nhân cả hai vế với mẫu chung $6$: $2x - 3y + z = 6$.",
+      "Chuyển vế được $2x - 3y + z - 6 = 0$."
+    ],
+    "solution": {
+      "text": "$\\dfrac{x}{3} + \\dfrac{y}{-2} + \\dfrac{z}{6} = 1 \\iff 2x - 3y + z - 6 = 0$."
+    },
+    "feedback": {
+      "correct_message": "Quy đồng mượt mà!",
+      "diagnostic_explanation": "Đừng quên nhân cả vế phải $1 \\times 6 = 6$ khi khử mẫu."
+    },
+    "metadata": {
+      "id6": "2H5H3-0",
+      "grade": 12,
+      "subject_code": "2H5",
+      "chapter_num": 5,
+      "difficulty": "thong_hieu",
+      "content_focus": "mat_phang",
+      "node_role": "practice_1",
+      "xp_reward": 15,
+      "source": "Exambank 2H5H1-2",
+      "error_tags": [
+        "nham_cong_thuc"
+      ]
+    }
+  },
+  {
+    "id": "v2_g12_c5_p1_4",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-c5",
+    "stage": 2,
+    "prompt": {
+      "text": "Lập PT mặt phẳng $(P)$ đi qua 3 điểm $A(1; 0; 1),\\; B(2; 1; 0),\\; C(0; 2; 2)$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "\\vec{n} = [\\overrightarrow{AB}, \\overrightarrow{AC}] = (3;\\; \\placeholder[s1]{};\\; 3) \\implies x + z - \\placeholder[s2]{} = 0",
+      "word_bank": [
+        "0",
+        "1",
+        "2"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "accepted_answers": [
+            "0"
+          ]
+        },
+        {
+          "slot_id": "s2",
+          "accepted_answers": [
+            "2"
+          ]
+        }
+      ]
+    },
+    "socratic_hints": [
+      "$\\overrightarrow{AB} = (1; 1; -1)$ và $\\overrightarrow{AC} = (-1; 2; 1)$.",
+      "Tích có hướng: $(1\\cdot 1 - (-1)\\cdot 2;\\; (-1)(-1) - 1\\cdot 1;\\; 1\\cdot 2 - 1(-1)) = (3; 0; 3)$.",
+      "Rút gọn $\\vec{n} = (1; 0; 1)$, thay $A(1; 0; 1)$ được $x + z - 2 = 0$."
+    ],
+    "solution": {
+      "text": "$[\\overrightarrow{AB}, \\overrightarrow{AC}] = (3; 0; 3) \\parallel (1; 0; 1)$. Qua $A(1; 0; 1)$: $x + z - 2 = 0$."
+    },
+    "feedback": {
+      "correct_message": "Kiểm tra nhanh cả $A, B, C$ đều thỏa $x + z = 2$!",
+      "diagnostic_explanation": "Chú ý tung độ tích có hướng: $(-1)(-1) - 1\\cdot 1 = 0$."
+    },
+    "metadata": {
+      "id6": "2H5H3-0",
+      "grade": 12,
+      "subject_code": "2H5",
+      "chapter_num": 5,
+      "difficulty": "thong_hieu",
+      "content_focus": "mat_phang",
+      "node_role": "practice_1",
+      "xp_reward": 15,
+      "source": "Exambank 2H5H1-2",
+      "error_tags": [
+        "loi_tinh_toan"
+      ]
+    }
+  },
+  {
+    "id": "v2_g12_c5_p1_5",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-c5",
+    "stage": 2,
+    "prompt": {
+      "text": "Tính khoảng cách từ $M(1; -2; 3)$ đến mặt phẳng $(P): 2x + y - 2z + 5 = 0$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "d(M,(P)) = \\dfrac{|2 - 2 - \\placeholder[s1]{} + 5|}{\\sqrt{4 + 1 + 4}} = \\dfrac{\\placeholder[s2]{}}{\\placeholder[s3]{}}",
+      "word_bank": [
+        "3",
+        "11",
+        "6",
+        "1",
+        "9",
+        "-6"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "accepted_answers": [
+            "6"
+          ]
+        },
+        {
+          "slot_id": "s2",
+          "accepted_answers": [
+            "1"
+          ]
+        },
+        {
+          "slot_id": "s3",
+          "accepted_answers": [
+            "3"
+          ]
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Thay $M(1; -2; 3)$ vào tử: $|2(1) + (-2) - 2(3) + 5| = |2 - 2 - 6 + 5| = |-1| = 1$.",
+      "Mẫu số: $\\sqrt{2^2 + 1^2 + (-2)^2} = \\sqrt{9} = 3$.",
+      "Kết quả: $\\dfrac{1}{3}$."
+    ],
+    "solution": {
+      "text": "$d(M, (P)) = \\dfrac{|-1|}{3} = \\dfrac{1}{3}$."
+    },
+    "feedback": {
+      "correct_message": "Nhớ lấy trị tuyệt đối $|-1| = 1$ cực chuẩn!",
+      "diagnostic_explanation": "Bẫy: quên trị tuyệt đối ra $-\\dfrac{1}{3}$ hoặc quên khai căn mẫu số."
+    },
+    "metadata": {
+      "id6": "2H5H3-0",
+      "grade": 12,
+      "subject_code": "2H5",
+      "chapter_num": 5,
+      "difficulty": "thong_hieu",
+      "content_focus": "khoang_cach",
+      "node_role": "practice_1",
+      "xp_reward": 15,
+      "source": "Exambank 2H5H1-4",
+      "error_tags": [
+        "sai_dau"
+      ]
+    }
+  },
+  {
+    "id": "v2_g12_c5_p1_6",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-c5",
+    "stage": 2,
+    "prompt": {
+      "text": "Tính khoảng cách giữa hai mặt phẳng song song $(P): x - 2y + 2z - 3 = 0$ và $(Q): 2x - 4y + 4z + 6 = 0$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "(Q) \\iff x - 2y + 2z + \\placeholder[s1]{} = 0 \\implies d((P),(Q)) = \\dfrac{|\\placeholder[s2]{} - (-3)|}{\\sqrt{1 + 4 + 4}} = \\placeholder[s3]{}",
+      "word_bank": [
+        "3",
+        "2",
+        "6"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "accepted_answers": [
+            "3"
+          ]
+        },
+        {
+          "slot_id": "s2",
+          "accepted_answers": [
+            "3"
+          ]
+        },
+        {
+          "slot_id": "s3",
+          "accepted_answers": [
+            "2"
+          ]
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Bước bắt buộc: **đồng nhất** hệ số $(x, y, z)$ bằng cách chia $(Q)$ cho $2$: $x - 2y + 2z + 3 = 0$.",
+      "Áp dụng $d((P), (Q)) = \\dfrac{|D_2 - D_1|}{\\sqrt{A^2+B^2+C^2}} = \\dfrac{|3 - (-3)|}{3}$.",
+      "Kết quả: $\\dfrac{6}{3} = 2$."
+    ],
+    "solution": {
+      "text": "Chia $(Q)$ cho $2$: $x - 2y + 2z + 3 = 0 \\Rightarrow d((P),(Q)) = \\dfrac{|3 - (-3)|}{\\sqrt{1+4+4}} = \\dfrac{6}{3} = 2$."
+    },
+    "feedback": {
+      "correct_message": "Né gọn bẫy chưa đồng nhất hệ số!",
+      "diagnostic_explanation": "Nếu quên chia $(Q)$ cho $2$ sẽ lấy nhầm $|6 - (-3)| = 9$ và sai hoàn toàn."
+    },
+    "metadata": {
+      "id6": "2H5H3-0",
+      "grade": 12,
+      "subject_code": "2H5",
+      "chapter_num": 5,
+      "difficulty": "thong_hieu",
+      "content_focus": "khoang_cach",
+      "node_role": "practice_1",
+      "xp_reward": 15,
+      "source": "Exambank 2H5H1-4",
+      "error_tags": [
+        "nham_dieu_kien"
+      ]
+    }
+  },
+  {
+    "id": "v2_g12_c5_p1_7",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g12-c5",
+    "stage": 2,
+    "prompt": {
+      "text": "Phương trình **mặt phẳng trung trực** của đoạn thẳng $AB$ với $A(1; 3; -2)$ và $B(3; -1; 4)$ là:",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Trung điểm đoạn $AB$ là $M(\\placeholder[mx]{}; 1; 1)$ và VTPT $\\vec{n} = \\dfrac{1}{2}\\overrightarrow{AB} = (1; -2; 3)$."
+          },
+          {
+            "kind": "math",
+            "text": "Phương trình mặt phẳng trung trực: $(x - 2) - 2(y - 1) + 3(z - 1) = 0 \\Leftrightarrow x - 2y + 3z + \\placeholder[d]{} = 0$."
+          }
+        ],
+        "slots": {
+          "mx": {
+            "accepted": [
+              "2"
+            ],
+            "bank": [
+              "2",
+              "1",
+              "4",
+              "-2"
+            ]
+          },
+          "d": {
+            "accepted": [
+              "-3"
+            ],
+            "bank": [
+              "-3",
+              "3",
+              "-1",
+              "5"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Trung điểm $M$ của $AB$: $M\\left(\\dfrac{1+3}{2};\\; \\dfrac{3-1}{2};\\; \\dfrac{-2+4}{2}\\right) = (2; 1; 1)$.",
+      "VTPT: $\\overrightarrow{AB} = (2; -4; 6) \\parallel (1; -2; 3)$.",
+      "Thay $M(2; 1; 1)$: $1(x - 2) - 2(y - 1) + 3(z - 1) = 0 \\iff x - 2y + 3z - 3 = 0$."
+    ],
+    "solution": {
+      "text": "Đi qua trung điểm $M(2; 1; 1)$, VTPT $\\vec{n} = (1; -2; 3) \\Rightarrow x - 2y + 3z - 3 = 0$."
+    },
+    "feedback": {
+      "correct_message": "Chốt gọn bài toán mặt phẳng trung trực!",
+      "diagnostic_explanation": "Luôn kiểm tra lại điểm $M(2;1;1)$ thuộc đáp án: $2 - 2 + 3 - 3 = 0$."
+    },
+    "metadata": {
+      "id6": "2H5V3-0",
+      "grade": 12,
+      "subject_code": "2H5",
+      "chapter_num": 5,
+      "difficulty": "van_dung",
+      "content_focus": "mat_phang",
+      "node_role": "practice_1",
+      "xp_reward": 20,
+      "source": "Exambank 2H5V1-2",
+      "error_tags": [
+        "loi_tinh_toan"
+      ]
+    }
+  },
+  {
+    "id": "v2_g12_c5_p2_1",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-c5",
+    "stage": 2,
+    "prompt": {
+      "text": "Viết phương trình tham số đường thẳng $AB$ qua $A(1; -2; 3)$ và $B(3; 0; -1)$ (dùng VTCP rút gọn chia $2$).",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "\\vec{u} = (1;\\; \\placeholder[s1]{};\\; -2) \\implies x = 1 + t,\\; y = -2 + t,\\; z = 3 - \\placeholder[s2]{}t",
+      "word_bank": [
+        "2",
+        "-1",
+        "-2",
+        "1"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "accepted_answers": [
+            "1"
+          ]
+        },
+        {
+          "slot_id": "s2",
+          "accepted_answers": [
+            "2"
+          ]
+        }
+      ]
+    },
+    "socratic_hints": [
+      "$\\overrightarrow{AB} = (3-1;\\; 0-(-2);\\; -1-3) = (2; 2; -4)$.",
+      "Rút gọn chia $2$: $\\vec{u} = (1; 1; -2)$.",
+      "Đi qua $A(1; -2; 3)$: $z = 3 - 2t$."
+    ],
+    "solution": {
+      "text": "$\\vec{u} = \\dfrac{1}{2}\\overrightarrow{AB} = (1; 1; -2) \\Rightarrow \\begin{cases} x = 1 + t \\\\ y = -2 + t \\\\ z = 3 - 2t \\end{cases}$."
+    },
+    "feedback": {
+      "correct_message": "Gọn đẹp! Rút gọn VTCP cực nhanh.",
+      "diagnostic_explanation": "Kiểm tra khi $t = 2$ ta được đúng điểm $B(3; 0; -1)$."
+    },
+    "metadata": {
+      "id6": "2H5N3-0",
+      "grade": 12,
+      "subject_code": "2H5",
+      "chapter_num": 5,
+      "difficulty": "nhan_biet",
+      "content_focus": "duong_thang",
+      "node_role": "practice_2",
+      "xp_reward": 10,
+      "source": "Exambank 2H5N2-2",
+      "error_tags": [
+        "loi_tinh_toan"
+      ]
+    }
+  },
+  {
+    "id": "v2_g12_c5_p2_2",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-c5",
+    "stage": 2,
+    "prompt": {
+      "text": "Chuyển đường thẳng $d: \\begin{cases} x = 2 - t \\\\ y = -1 + 3t \\\\ z = 4 + 2t \\end{cases}$ sang phương trình **chính tắc**.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "\\dfrac{x - 2}{\\placeholder[s1]{}} = \\dfrac{y + \\placeholder[s2]{}}{3} = \\dfrac{z - 4}{\\placeholder[s3]{}}",
+      "word_bank": [
+        "-1",
+        "2",
+        "-2",
+        "1"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "accepted_answers": [
+            "-1"
+          ]
+        },
+        {
+          "slot_id": "s2",
+          "accepted_answers": [
+            "1"
+          ]
+        },
+        {
+          "slot_id": "s3",
+          "accepted_answers": [
+            "2"
+          ]
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Điểm đi qua là $(2; -1; 4)$ nên trên tử là $x - 2,\\; y + 1,\\; z - 4$.",
+      "VTCP là hệ số trước $t$: $(-1; 3; 2)$.",
+      "Điền `-1`, `1`, `2`."
+    ],
+    "solution": {
+      "text": "$\\dfrac{x - 2}{-1} = \\dfrac{y + 1}{3} = \\dfrac{z - 4}{2}$."
+    },
+    "feedback": {
+      "correct_message": "Đổi dạng tham số ↔ chính tắc chuẩn đét!",
+      "diagnostic_explanation": "Cẩn thận dấu âm ở $x = 2 - t \\implies$ mẫu là $-1$."
+    },
+    "metadata": {
+      "id6": "2H5N3-0",
+      "grade": 12,
+      "subject_code": "2H5",
+      "chapter_num": 5,
+      "difficulty": "nhan_biet",
+      "content_focus": "duong_thang",
+      "node_role": "practice_2",
+      "xp_reward": 10,
+      "source": "Exambank 2H5N2-2",
+      "error_tags": [
+        "sai_dau"
+      ]
+    }
+  },
+  {
+    "id": "v2_g12_c5_p2_3",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-c5",
+    "stage": 2,
+    "prompt": {
+      "text": "Viết PT đường thẳng $d$ đi qua $M(2; 1; -1)$ và **vuông góc** với mặt phẳng $(P): 3x - y + 2z - 7 = 0$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "\\vec{u}_d = \\vec{n}_P = (3;\\; \\placeholder[s1]{};\\; 2) \\implies x = 2 + 3t,\\; y = 1 - t,\\; z = \\placeholder[s2]{} + 2t",
+      "word_bank": [
+        "1",
+        "-1"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "accepted_answers": [
+            "-1"
+          ]
+        },
+        {
+          "slot_id": "s2",
+          "accepted_answers": [
+            "-1"
+          ]
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Vì $d \\perp (P)$ nên VTCP của $d$ chính là VTPT của $(P)$: $\\vec{n}_P = (3; -1; 2)$.",
+      "Đi qua $M(2; 1; -1)$ cho $z = -1 + 2t$.",
+      "Điền `-1` và `-1`."
+    ],
+    "solution": {
+      "text": "$\\vec{u}_d = (3; -1; 2) \\Rightarrow \\begin{cases} x = 2 + 3t \\\\ y = 1 - t \\\\ z = -1 + 2t \\end{cases}$."
+    },
+    "feedback": {
+      "correct_message": "Kết nối ngọt ngào Bài 14 và Bài 15!",
+      "diagnostic_explanation": "Đừng quên dấu âm ở hệ số $y$ của $(P)$ và cao độ $z_M = -1$."
+    },
+    "metadata": {
+      "id6": "2H5H3-0",
+      "grade": 12,
+      "subject_code": "2H5",
+      "chapter_num": 5,
+      "difficulty": "thong_hieu",
+      "content_focus": "duong_thang",
+      "node_role": "practice_2",
+      "xp_reward": 15,
+      "source": "Exambank 2H5H2-2",
+      "error_tags": [
+        "nham_cong_thuc"
+      ]
+    }
+  },
+  {
+    "id": "v2_g12_c5_p2_4",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-c5",
+    "stage": 2,
+    "prompt": {
+      "text": "Tìm giao điểm $I$ của $d: (1 + t;\\; -1 + 2t;\\; 2 - t)$ với mặt phẳng $(P): 2x + y - z - 4 = 0$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "2(1+t) + (-1+2t) - (2-t) - 4 = 0 \\iff 5t = \\placeholder[s1]{} \\implies t = \\placeholder[s2]{} \\implies I(\\placeholder[s3]{};\\; 1;\\; 1)",
+      "word_bank": [
+        "5",
+        "2",
+        "0",
+        "-1",
+        "1",
+        "3"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "accepted_answers": [
+            "5"
+          ]
+        },
+        {
+          "slot_id": "s2",
+          "accepted_answers": [
+            "1"
+          ]
+        },
+        {
+          "slot_id": "s3",
+          "accepted_answers": [
+            "2"
+          ]
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Gom hệ số $t$: $2t + 2t + t = 5t$; hằng số: $2 - 1 - 2 - 4 = -5$.",
+      "Giải $5t - 5 = 0 \\iff t = 1$.",
+      "Thay $t = 1$ vào $d$: $I(2; 1; 1)$."
+    ],
+    "solution": {
+      "text": "$5t - 5 = 0 \\iff t = 1 \\Rightarrow I(2; 1; 1)$."
+    },
+    "feedback": {
+      "correct_message": "Thử lại vào $(P)$: $4 + 1 - 1 - 4 = 0$ chuẩn đét!",
+      "diagnostic_explanation": "Cẩn thận dấu âm trước $(2 - t)$ khi mở ngoặc thành $-2 + t$."
+    },
+    "metadata": {
+      "id6": "2H5H3-0",
+      "grade": 12,
+      "subject_code": "2H5",
+      "chapter_num": 5,
+      "difficulty": "thong_hieu",
+      "content_focus": "duong_thang",
+      "node_role": "practice_2",
+      "xp_reward": 15,
+      "source": "Exambank 2H5H2-3",
+      "error_tags": [
+        "loi_tinh_toan"
+      ]
+    }
+  },
+  {
+    "id": "v2_g12_c5_p2_5",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-c5",
+    "stage": 2,
+    "prompt": {
+      "text": "Tìm **hình chiếu vuông góc $H$** của $A(1; 2; 3)$ lên mặt phẳng $(P): x - y + 2z + 1 = 0$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "H(1+t;\\; 2-t;\\; 3+2t) \\in (P) \\implies 6t + \\placeholder[s1]{} = 0 \\implies t = \\placeholder[s2]{} \\implies H(\\placeholder[s3]{};\\; 3;\\; 1)",
+      "word_bank": [
+        "1",
+        "6",
+        "-6",
+        "2",
+        "-1",
+        "0"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "accepted_answers": [
+            "6"
+          ]
+        },
+        {
+          "slot_id": "s2",
+          "accepted_answers": [
+            "-1"
+          ]
+        },
+        {
+          "slot_id": "s3",
+          "accepted_answers": [
+            "0"
+          ]
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Thay $H(1+t; 2-t; 3+2t)$ vào $(P)$: $(1+t) - (2-t) + 2(3+2t) + 1 = 0$.",
+      "Rút gọn: $6t + 6 = 0 \\iff t = -1$.",
+      "Thay $t = -1$ được $H(0; 3; 1)$."
+    ],
+    "solution": {
+      "text": "$6t + 6 = 0 \\iff t = -1 \\Rightarrow H(0; 3; 1)$."
+    },
+    "feedback": {
+      "correct_message": "Kiểm tra lại: $H \\in (P)$ và $\\overrightarrow{AH} = (-1; 1; -2) = -\\vec{n}_P$!",
+      "diagnostic_explanation": "Rất dễ quên nhân $2$ vào $(3 + 2t)$ hoặc sai dấu $-(2 - t)$."
+    },
+    "metadata": {
+      "id6": "2H5H3-0",
+      "grade": 12,
+      "subject_code": "2H5",
+      "chapter_num": 5,
+      "difficulty": "thong_hieu",
+      "content_focus": "duong_thang",
+      "node_role": "practice_2",
+      "xp_reward": 15,
+      "source": "Exambank 2H5H2-3",
+      "error_tags": [
+        "loi_tinh_toan"
+      ]
+    }
+  },
+  {
+    "id": "v2_g12_c5_p2_6",
+    "type": "mcq",
+    "status": "published",
+    "topic_id": "g12-c5",
+    "stage": 2,
+    "prompt": {
+      "text": "Cho $d_1: \\begin{cases} x = 1 + t \\\\ y = 2 - t \\\\ z = 3 + 2t \\end{cases}$ và $d_2: \\begin{cases} x = 2 + 2s \\\\ y = 1 - 2s \\\\ z = 5 + 4s \\end{cases}$. Vị trí tương đối của $d_1$ và $d_2$ là:",
+      "assets": []
+    },
+    "interaction_data": {
+      "layout": "list",
+      "options": [
+        {
+          "id": "A",
+          "text": "Trùng nhau ($d_1 \\equiv d_2$)",
+          "is_true": true
+        },
+        {
+          "id": "B",
+          "text": "Song song ($d_1 // d_2$)",
+          "is_true": false
+        },
+        {
+          "id": "C",
+          "text": "Cắt nhau tại đúng $1$ điểm",
+          "is_true": false
+        },
+        {
+          "id": "D",
+          "text": "Chéo nhau",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "VTCP $\\vec{u}_2 = (2; -2; 4) = 2(1; -1; 2) = 2\\vec{u}_1$ nên hai đường cùng phương.",
+      "Thử điểm $A(1; 2; 3) \\in d_1$ vào $d_2$: $2 + 2s = 1 \\implies s = -\\dfrac{1}{2}$.",
+      "Kiểm tra $y = 1 - 2(-\\tfrac{1}{2}) = 2$, $z = 5 + 4(-\\tfrac{1}{2}) = 3$ (thỏa mãn cả 3!). Vậy **$d_1 \\equiv d_2$**."
+    ],
+    "solution": {
+      "text": "$\\vec{u}_2 = 2\\vec{u}_1$ và $A(1; 2; 3) \\in d_2$ (ứng với $s = -\\dfrac{1}{2}$) nên hai đường thẳng **trùng nhau**."
+    },
+    "feedback": {
+      "correct_message": "Né gọn bẫy song song vs trùng nhau!",
+      "diagnostic_explanation": "Luôn thay 1 điểm của $d_1$ vào $d_2$ trước khi kết luận song song!"
+    },
+    "metadata": {
+      "id6": "2H5H3-0",
+      "grade": 12,
+      "subject_code": "2H5",
+      "chapter_num": 5,
+      "difficulty": "thong_hieu",
+      "content_focus": "duong_thang",
+      "node_role": "practice_2",
+      "xp_reward": 15,
+      "source": "Exambank 2H5H2-3",
+      "error_tags": [
+        "nham_dieu_kien"
+      ]
+    }
+  },
+  {
+    "id": "v2_g12_c5_p2_7",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-c5",
+    "stage": 2,
+    "prompt": {
+      "text": "Tìm **điểm đối xứng $A'$** của $A(2; -1; 3)$ qua mặt phẳng $(P): x + y + z - 7 = 0$ (biết hình chiếu $H$ nằm trên $AH$).",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "H(2+t;\\; -1+t;\\; 3+t) \\in (P) \\implies 3t = 3 \\implies H(3;\\; \\placeholder[s1]{};\\; 4) \\implies A' = 2H - A = (\\placeholder[s2]{};\\; 1;\\; \\placeholder[s3]{})",
+      "word_bank": [
+        "7",
+        "-1",
+        "0",
+        "4",
+        "5"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "accepted_answers": [
+            "0"
+          ]
+        },
+        {
+          "slot_id": "s2",
+          "accepted_answers": [
+            "4"
+          ]
+        },
+        {
+          "slot_id": "s3",
+          "accepted_answers": [
+            "5"
+          ]
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Thay $H(2+t; -1+t; 3+t)$ vào $(P)$: $(2+t)+(-1+t)+(3+t)-7 = 3t - 3 = 0 \\iff t = 1$.",
+      "Suy ra $H(3; 0; 4)$.",
+      "Vì $H$ là trung điểm $AA'$: $A' = 2H - A = (6-2;\\; 0-(-1);\\; 8-3) = (4; 1; 5)$."
+    ],
+    "solution": {
+      "text": "$t = 1 \\Rightarrow H(3; 0; 4) \\Rightarrow A' = 2H - A = (4; 1; 5)$."
+    },
+    "feedback": {
+      "correct_message": "Tuyệt chiêu $A' = 2H - A$ siêu gọn!",
+      "diagnostic_explanation": "Nhớ $H$ là trung điểm $AA'$, nên đừng quên nhân $2$ cho tọa độ $H$ rồi trừ $A$."
+    },
+    "metadata": {
+      "id6": "2H5V3-0",
+      "grade": 12,
+      "subject_code": "2H5",
+      "chapter_num": 5,
+      "difficulty": "van_dung",
+      "content_focus": "duong_thang",
+      "node_role": "practice_2",
+      "xp_reward": 20,
+      "source": "Exambank 2H5V2-3",
+      "error_tags": [
+        "nham_cong_thuc"
+      ]
+    }
+  },
+  {
+    "id": "v2_g12_c5_s2_1",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-c5",
+    "stage": 2,
+    "prompt": {
+      "text": "Tính góc giữa hai đường thẳng $\\Delta_1$ có VTCP $\\vec{u}_1 = (1; 1; 0)$ và $\\Delta_2$ có VTCP $\\vec{u}_2 = (1; 0; 1)$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "\\cos(\\Delta_1, \\Delta_2) = \\dfrac{|1 + 0 + 0|}{\\sqrt{2}\\cdot\\sqrt{\\placeholder[s1]{}}} = \\dfrac{1}{\\placeholder[s2]{}} \\implies (\\Delta_1, \\Delta_2) = \\placeholder[s3]{}",
+      "word_bank": [
+        "4",
+        "45^\\circ",
+        "2",
+        "60^\\circ"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "accepted_answers": [
+            "2"
+          ]
+        },
+        {
+          "slot_id": "s2",
+          "accepted_answers": [
+            "2"
+          ]
+        },
+        {
+          "slot_id": "s3",
+          "accepted_answers": [
+            "60^\\circ"
+          ]
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Tích vô hướng: $|1\\cdot 1 + 1\\cdot 0 + 0\\cdot 1| = 1$.",
+      "Độ dài: $|\\vec{u}_1| = \\sqrt{2}$, $|\\vec{u}_2| = \\sqrt{2} \\implies$ mẫu $= 2$.",
+      "$\\cos = \\dfrac{1}{2} \\implies 60^\\circ$."
+    ],
+    "solution": {
+      "text": "$\\cos(\\Delta_1, \\Delta_2) = \\dfrac{1}{\\sqrt{2}\\cdot\\sqrt{2}} = \\dfrac{1}{2} \\Rightarrow (\\Delta_1, \\Delta_2) = 60^\\circ$."
+    },
+    "feedback": {
+      "correct_message": "Chuẩn số đẹp $60^\\circ$!",
+      "diagnostic_explanation": "Nhớ $\\sqrt{2}\\cdot\\sqrt{2} = 2$ (không phải $4$)."
+    },
+    "metadata": {
+      "id6": "2H5N3-0",
+      "grade": 12,
+      "subject_code": "2H5",
+      "chapter_num": 5,
+      "difficulty": "nhan_biet",
+      "content_focus": "goc_kc",
+      "node_role": null,
+      "xp_reward": 10,
+      "source": "Exambank 2H5N3-1",
+      "error_tags": [
+        "nham_cong_thuc"
+      ]
+    }
+  },
+  {
+    "id": "v2_g12_c5_s2_2",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-c5",
+    "stage": 2,
+    "prompt": {
+      "text": "Tính góc giữa đường thẳng $\\Delta$ có VTCP $\\vec{u} = (1; 0; 1)$ và mặt phẳng $(P): z = 0$ (VTPT $\\vec{n} = (0; 0; 1)$).",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "\\placeholder[s1]{}(\\Delta, (P)) = \\dfrac{|1|}{\\sqrt{2}\\cdot 1} = \\dfrac{\\sqrt{2}}{2} \\implies (\\Delta, (P)) = \\placeholder[s2]{}",
+      "word_bank": [
+        "60^\\circ",
+        "\\sin",
+        "45^\\circ",
+        "\\cos"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "accepted_answers": [
+            "\\sin"
+          ]
+        },
+        {
+          "slot_id": "s2",
+          "accepted_answers": [
+            "45^\\circ"
+          ]
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Góc giữa **đường thẳng và mặt phẳng** bắt buộc dùng **sin**.",
+      "$\\sin\\varphi = \\dfrac{1}{\\sqrt{2}} = \\dfrac{\\sqrt{2}}{2}$.",
+      "Suy ra $\\varphi = 45^\\circ$."
+    ],
+    "solution": {
+      "text": "$\\sin(\\Delta, (P)) = \\dfrac{1}{\\sqrt{2}} \\Rightarrow (\\Delta, (P)) = 45^\\circ$."
+    },
+    "feedback": {
+      "correct_message": "Chốt gọn góc đường–mặt!",
+      "diagnostic_explanation": "Luôn kiểm tra mình đang viết $\\sin$ chứ không phải $\\cos$."
+    },
+    "metadata": {
+      "id6": "2H5N3-0",
+      "grade": 12,
+      "subject_code": "2H5",
+      "chapter_num": 5,
+      "difficulty": "nhan_biet",
+      "content_focus": "goc_kc",
+      "node_role": null,
+      "xp_reward": 10,
+      "source": "Exambank 2H5N3-2",
+      "error_tags": [
+        "nham_cong_thuc"
+      ]
+    }
+  },
+  {
+    "id": "v2_g12_c5_s2_3",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-c5",
+    "stage": 2,
+    "prompt": {
+      "text": "Tính góc giữa hai mặt phẳng $(P): x + y - 2 = 0$ và $(Q): x + z + 1 = 0$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "\\cos((P), (Q)) = \\dfrac{|1\\cdot 1 + 1\\cdot 0 + 0\\cdot 1|}{\\sqrt{2}\\cdot\\sqrt{\\placeholder[s1]{}}} = \\dfrac{\\placeholder[s2]{}}{2} \\implies ((P), (Q)) = \\placeholder[s3]{}",
+      "word_bank": [
+        "1",
+        "0",
+        "2",
+        "30^\\circ",
+        "60^\\circ"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "accepted_answers": [
+            "2"
+          ]
+        },
+        {
+          "slot_id": "s2",
+          "accepted_answers": [
+            "1"
+          ]
+        },
+        {
+          "slot_id": "s3",
+          "accepted_answers": [
+            "60^\\circ"
+          ]
+        }
+      ]
+    },
+    "socratic_hints": [
+      "VTPT: $\\vec{n}_P = (1; 1; 0)$ và $\\vec{n}_Q = (1; 0; 1)$.",
+      "Tử $= |1| = 1$; mẫu $= \\sqrt{2}\\cdot\\sqrt{2} = 2$.",
+      "$\\cos = \\dfrac{1}{2} \\implies 60^\\circ$."
+    ],
+    "solution": {
+      "text": "$\\cos((P), (Q)) = \\dfrac{1}{2} \\Rightarrow ((P), (Q)) = 60^\\circ$."
+    },
+    "feedback": {
+      "correct_message": "Nhẩm 1 giây trúng phóc!",
+      "diagnostic_explanation": "Chú ý hệ số khuyết của $(P)$ là $z = 0$ và của $(Q)$ là $y = 0$."
+    },
+    "metadata": {
+      "id6": "2H5H3-0",
+      "grade": 12,
+      "subject_code": "2H5",
+      "chapter_num": 5,
+      "difficulty": "thong_hieu",
+      "content_focus": "goc_kc",
+      "node_role": null,
+      "xp_reward": 15,
+      "source": "Exambank 2H5H3-3",
+      "error_tags": [
+        "loi_tinh_toan"
+      ]
+    }
+  },
+  {
+    "id": "v2_g12_c5_s2_4",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-c5",
+    "stage": 2,
+    "prompt": {
+      "text": "Tính khoảng cách từ $A(1; 1; 2)$ đến đường thẳng $d$ đi qua $M(1; 0; 1)$ có VTCP $\\vec{u} = (0; 3; 4)$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "\\overrightarrow{MA} = (0; 1; 1) \\implies |[\\overrightarrow{MA}, \\vec{u}]| = |(1; 0; 0)| = \\placeholder[s1]{} \\implies d(A, d) = \\dfrac{1}{\\placeholder[s2]{}}",
+      "word_bank": [
+        "5",
+        "25",
+        "7",
+        "1"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "accepted_answers": [
+            "1"
+          ]
+        },
+        {
+          "slot_id": "s2",
+          "accepted_answers": [
+            "5"
+          ]
+        }
+      ]
+    },
+    "socratic_hints": [
+      "$[\\overrightarrow{MA}, \\vec{u}] = (1\\cdot 4 - 1\\cdot 3;\\; 1\\cdot 0 - 0\\cdot 4;\\; 0\\cdot 3 - 1\\cdot 0) = (1; 0; 0)$.",
+      "Độ dài $|[\\overrightarrow{MA}, \\vec{u}]| = 1$.",
+      "Độ dài VTCP: $|\\vec{u}| = \\sqrt{0 + 9 + 16} = 5 \\implies d = \\dfrac{1}{5}$."
+    ],
+    "solution": {
+      "text": "$[\\overrightarrow{MA}, \\vec{u}] = (1; 0; 0) \\Rightarrow d(A, d) = \\dfrac{1}{\\sqrt{9 + 16}} = \\dfrac{1}{5}$."
+    },
+    "feedback": {
+      "correct_message": "Số quá đẹp! $d = \\dfrac{1}{5}$.",
+      "diagnostic_explanation": "Đừng quên khai căn $|\\vec{u}| = \\sqrt{25} = 5$ ở mẫu."
+    },
+    "metadata": {
+      "id6": "2H5H3-0",
+      "grade": 12,
+      "subject_code": "2H5",
+      "chapter_num": 5,
+      "difficulty": "thong_hieu",
+      "content_focus": "goc_kc",
+      "node_role": null,
+      "xp_reward": 15,
+      "source": "Exambank 2H5H3-4",
+      "error_tags": [
+        "nham_cong_thuc"
+      ]
+    }
+  },
+  {
+    "id": "v2_g12_c5_s2_5",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-c5",
+    "stage": 2,
+    "prompt": {
+      "text": "Tính khoảng cách giữa hai đường chéo nhau $\\Delta_1$ qua $A_1(0; 0; 0),\\; \\vec{u}_1 = (1; 0; 0)$ và $\\Delta_2$ qua $A_2(0; 1; 2),\\; \\vec{u}_2 = (0; 1; 0)$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "[\\vec{u}_1, \\vec{u}_2] = (0; 0; \\placeholder[s1]{}) \\implies d(\\Delta_1, \\Delta_2) = \\dfrac{|\\overrightarrow{A_1 A_2}\\cdot(0;0;1)|}{1} = \\placeholder[s2]{}",
+      "word_bank": [
+        "2",
+        "-1",
+        "1"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "accepted_answers": [
+            "1"
+          ]
+        },
+        {
+          "slot_id": "s2",
+          "accepted_answers": [
+            "2"
+          ]
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Tích có hướng $[\\vec{i}, \\vec{j}] = \\vec{k} = (0; 0; 1)$.",
+      "$\\overrightarrow{A_1 A_2} = (0; 1; 2) \\implies$ tích hỗn tạp $= 0\\cdot 0 + 1\\cdot 0 + 2\\cdot 1 = 2$.",
+      "Chia cho $|\\vec{k}| = 1$ được $d = 2$."
+    ],
+    "solution": {
+      "text": "$[\\vec{u}_1, \\vec{u}_2] = (0; 0; 1) \\Rightarrow d(\\Delta_1, \\Delta_2) = \\dfrac{|2|}{1} = 2$."
+    },
+    "feedback": {
+      "correct_message": "Hình dung ngay 2 đường chéo nhau nằm ở $z = 0$ và $z = 2$, cách nhau đúng $2$!",
+      "diagnostic_explanation": "Hai đường thẳng lần lượt song song $Ox$ (cao $0$) và $Oy$ (cao $2$)."
+    },
+    "metadata": {
+      "id6": "2H5H3-0",
+      "grade": 12,
+      "subject_code": "2H5",
+      "chapter_num": 5,
+      "difficulty": "thong_hieu",
+      "content_focus": "goc_kc",
+      "node_role": null,
+      "xp_reward": 15,
+      "source": "Exambank 2H5H3-4",
+      "error_tags": [
+        "loi_tinh_toan"
+      ]
+    }
+  },
+  {
+    "id": "v2_g12_c5_s2_6",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g12-c5",
+    "stage": 2,
+    "prompt": {
+      "text": "Cho hình lập phương $ABCD.A'B'C'D'$ cạnh $a$. Gọi $\\varphi$ là góc giữa đường chéo **$A'C$** và mặt phẳng đáy **$(ABCD)$**. Giá trị $\\sin\\varphi$ bằng:",
+      "assets": [
+        "/arena_bank/v2/assets/g12c5_cube_angle.svg"
+      ]
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Trong lập phương cạnh $a$: $AA' = a$ và đường chéo khối $A'C = \\placeholder[diag]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Do đó $\\sin\\varphi = \\dfrac{AA'}{A'C} = \\dfrac{a}{a\\sqrt{3}} = \\placeholder[ans]{}$."
+          }
+        ],
+        "slots": {
+          "diag": {
+            "accepted": [
+              "a\\sqrt{3}"
+            ],
+            "bank": [
+              "a\\sqrt{3}",
+              "a\\sqrt{2}",
+              "2a",
+              "a"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "\\dfrac{\\sqrt{3}}{3}"
+            ],
+            "bank": [
+              "\\dfrac{\\sqrt{3}}{3}",
+              "\\dfrac{\\sqrt{6}}{3}",
+              "\\dfrac{1}{\\sqrt{2}}",
+              "\\dfrac{\\sqrt{2}}{2}"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Gắn hệ trục tại $A(0;0;0)$: $A'(0;0;1)$, $C(1;1;0)$ $\\Rightarrow \\overrightarrow{A'C} = (1; 1; -1)$.",
+      "VTPT đáy $(ABCD)$ là $\\vec{k} = (0; 0; 1)$.",
+      "$\\sin\\varphi = \\dfrac{|1\\cdot 0 + 1\\cdot 0 + (-1)\\cdot 1|}{\\sqrt{1+1+1}\\cdot 1} = \\dfrac{1}{\\sqrt{3}} = \\dfrac{\\sqrt{3}}{3}$."
+    ],
+    "solution": {
+      "text": "$\\sin\\varphi = \\dfrac{AA'}{A'C} = \\dfrac{a}{a\\sqrt{3}} = \\dfrac{\\sqrt{3}}{3}$."
+    },
+    "feedback": {
+      "correct_message": "Cả tọa độ hóa lẫn hình học cổ điển đều ra $\\dfrac{\\sqrt{3}}{3}$!",
+      "diagnostic_explanation": "B là $\\cos\\varphi = \\dfrac{AC}{A'C} = \\dfrac{\\sqrt{2}}{\\sqrt{3}} = \\dfrac{\\sqrt{6}}{3}$."
+    },
+    "metadata": {
+      "id6": "2H5V3-0",
+      "grade": 12,
+      "subject_code": "2H5",
+      "chapter_num": 5,
+      "difficulty": "van_dung",
+      "content_focus": "goc_kc",
+      "node_role": null,
+      "xp_reward": 20,
+      "source": "Exambank 2H5V3-2",
+      "error_tags": [
+        "nham_cong_thuc"
+      ]
+    }
+  },
+  {
+    "id": "v2_g12_c5_s2_7",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g12-c5",
+    "stage": 2,
+    "prompt": {
+      "text": "Cho hình hộp chữ nhật $ABCD.A'B'C'D'$ với $AB = 3,\\; AD = 4,\\; AA' = 5$. Khoảng cách từ $A'$ đến mặt phẳng $(BDD'B')$ bằng:",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Gắn hệ trục $A(0;0;0)$: mặt phẳng $(BDD'B')$ có phương trình $4x + 3y - 12 = 0$."
+          },
+          {
+            "kind": "math",
+            "text": "Thay $A'(0; 0; 5)$ vào công thức khoảng cách: $d(A', (BDD'B')) = \\dfrac{|-12|}{\\sqrt{4^2 + 3^2}} = \\placeholder[ans]{}$."
+          }
+        ],
+        "slots": {
+          "ans": {
+            "accepted": [
+              "\\dfrac{12}{5}",
+              "12/5"
+            ],
+            "bank": [
+              "\\dfrac{12}{5}",
+              "\\dfrac{12}{7}",
+              "5",
+              "\\dfrac{7}{5}"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Gắn trục tại $A(0;0;0)$: $B(3;0;0), D(0;4;0), A'(0;0;5)$.",
+      "Mặt phẳng $(BDD'B')$ thẳng đứng có PT: $\\dfrac{x}{3} + \\dfrac{y}{4} = 1 \\iff 4x + 3y - 12 = 0$.",
+      "$d(A', (BDD'B')) = \\dfrac{|0 + 0 - 12|}{\\sqrt{16 + 9}} = \\dfrac{12}{5}$."
+    ],
+    "solution": {
+      "text": "PT $(BDD'B'): 4x + 3y - 12 = 0 \\Rightarrow d(A', (BDD'B')) = \\dfrac{|-12|}{5} = \\dfrac{12}{5}$."
+    },
+    "feedback": {
+      "correct_message": "Đúng là chiều cao hạ từ góc vuông tam giác $(3; 4; 5)$!",
+      "diagnostic_explanation": "Nhận xét nhanh: $d(A', (BDD'B')) = d(A, BD) = \\dfrac{AB\\cdot AD}{BD} = \\dfrac{3\\cdot 4}{5} = \\dfrac{12}{5}$."
+    },
+    "metadata": {
+      "id6": "2H5V3-0",
+      "grade": 12,
+      "subject_code": "2H5",
+      "chapter_num": 5,
+      "difficulty": "van_dung",
+      "content_focus": "goc_kc",
+      "node_role": null,
+      "xp_reward": 20,
+      "source": "Exambank 2H5V3-4",
+      "error_tags": [
+        "loi_tinh_toan"
+      ]
+    }
+  },
+  {
+    "id": "v2_g12_c5_p3_1",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-c5",
+    "stage": 3,
+    "prompt": {
+      "text": "Viết PT mặt cầu $(S)$ có **đường kính $AB$** với $A(2; -1; 3)$ và $B(4; 3; -1)$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "I = (3;\\; \\placeholder[s1]{};\\; 1),\\; R^2 = IA^2 = \\placeholder[s2]{} \\implies (x-3)^2 + (y-1)^2 + (z-1)^2 = \\placeholder[s3]{}",
+      "word_bank": [
+        "36",
+        "3",
+        "2",
+        "1",
+        "9"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "accepted_answers": [
+            "1"
+          ]
+        },
+        {
+          "slot_id": "s2",
+          "accepted_answers": [
+            "9"
+          ]
+        },
+        {
+          "slot_id": "s3",
+          "accepted_answers": [
+            "9"
+          ]
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Trung điểm $I = \\dfrac{A+B}{2} = (3; 1; 1)$.",
+      "$\\overrightarrow{IA} = (-1; -2; 2) \\implies R^2 = 1 + 4 + 4 = 9$.",
+      "Vế phải của PT chuẩn là $R^2 = 9$."
+    ],
+    "solution": {
+      "text": "$I(3; 1; 1),\\; R^2 = 9 \\Rightarrow (x-3)^2 + (y-1)^2 + (z-1)^2 = 9$."
+    },
+    "feedback": {
+      "correct_message": "Số đẹp tròn trĩnh $R = 3$!",
+      "diagnostic_explanation": "Bẫy phổ biến: nhầm $AB^2 = 36$ sang vế phải thay vì $R^2 = 9$."
+    },
+    "metadata": {
+      "id6": "2H5N3-0",
+      "grade": 12,
+      "subject_code": "2H5",
+      "chapter_num": 5,
+      "difficulty": "nhan_biet",
+      "content_focus": "mat_cau",
+      "node_role": "practice_3",
+      "xp_reward": 10,
+      "source": "Exambank 2H5N3-4",
+      "error_tags": [
+        "loi_tinh_toan"
+      ]
+    }
+  },
+  {
+    "id": "v2_g12_c5_p3_2",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-c5",
+    "stage": 3,
+    "prompt": {
+      "text": "Tìm tâm và bán kính của mặt cầu $(S): 3x^2 + 3y^2 + 3z^2 - 6x + 12y - 18z + 15 = 0$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "\\text{Chia } 3 \\implies I(1;\\; \\placeholder[s1]{};\\; 3),\\; d = \\placeholder[s2]{} \\implies R = \\sqrt{\\placeholder[s3]{}}",
+      "word_bank": [
+        "5",
+        "2",
+        "9",
+        "19",
+        "15",
+        "-2"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "accepted_answers": [
+            "-2"
+          ]
+        },
+        {
+          "slot_id": "s2",
+          "accepted_answers": [
+            "5"
+          ]
+        },
+        {
+          "slot_id": "s3",
+          "accepted_answers": [
+            "9"
+          ]
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Chia cả 2 vế cho $3$: $x^2 + y^2 + z^2 - 2x + 4y - 6z + 5 = 0$.",
+      "Đọc tâm $I(1; -2; 3)$ và $d = 5$.",
+      "$R = \\sqrt{1 + 4 + 9 - 5} = \\sqrt{9} = 3$."
+    ],
+    "solution": {
+      "text": "$I(1; -2; 3),\\; d = 5 \\Rightarrow R = \\sqrt{14 - 5} = \\sqrt{9} = 3$."
+    },
+    "feedback": {
+      "correct_message": "Xử lý hệ số $3$ gọn ghẽ!",
+      "diagnostic_explanation": "Luôn chia đưa hệ số $x^2, y^2, z^2$ về đúng $1$ trước khi tính tâm và $d$."
+    },
+    "metadata": {
+      "id6": "2H5N3-0",
+      "grade": 12,
+      "subject_code": "2H5",
+      "chapter_num": 5,
+      "difficulty": "nhan_biet",
+      "content_focus": "mat_cau",
+      "node_role": "practice_3",
+      "xp_reward": 10,
+      "source": "Exambank 2H5N3-4",
+      "error_tags": [
+        "nham_dieu_kien"
+      ]
+    }
+  },
+  {
+    "id": "v2_g12_c5_p3_3",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-c5",
+    "stage": 3,
+    "prompt": {
+      "text": "Mặt cầu $(S)$ có tâm $I(1; -2; 1)$ **tiếp xúc** mặt phẳng $(P): 2x - y + 2z - 1 = 0$. Tính $R$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "R = d(I,(P)) = \\dfrac{|2 + 2 + \\placeholder[s1]{} - 1|}{\\sqrt{4 + 1 + 4}} = \\dfrac{5}{\\placeholder[s2]{}}",
+      "word_bank": [
+        "-2",
+        "3",
+        "2",
+        "9"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "accepted_answers": [
+            "2"
+          ]
+        },
+        {
+          "slot_id": "s2",
+          "accepted_answers": [
+            "3"
+          ]
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Thay $I(1; -2; 1)$ vào tử: $|2(1) - (-2) + 2(1) - 1| = |2 + 2 + 2 - 1| = 5$.",
+      "Mẫu số: $\\sqrt{4 + 1 + 4} = 3$.",
+      "Vậy $R = \\dfrac{5}{3}$."
+    ],
+    "solution": {
+      "text": "$R = d(I, (P)) = \\dfrac{5}{3}$. PT: $(x-1)^2 + (y+2)^2 + (z-1)^2 = \\dfrac{25}{9}$."
+    },
+    "feedback": {
+      "correct_message": "Chính xác tuyệt đối!",
+      "diagnostic_explanation": "Cẩn thận dấu $-(-2) = +2$ và nhớ khai căn mẫu $\\sqrt{9} = 3$."
+    },
+    "metadata": {
+      "id6": "2H5H3-0",
+      "grade": 12,
+      "subject_code": "2H5",
+      "chapter_num": 5,
+      "difficulty": "thong_hieu",
+      "content_focus": "mat_cau",
+      "node_role": "practice_3",
+      "xp_reward": 15,
+      "source": "Exambank 2H5H3-4",
+      "error_tags": [
+        "nham_cong_thuc"
+      ]
+    }
+  },
+  {
+    "id": "v2_g12_c5_p3_4",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-c5",
+    "stage": 3,
+    "prompt": {
+      "text": "Mặt cầu $(S)$ bán kính $R = 10$ bị mặt phẳng $(P)$ cách tâm $I$ một khoảng $d = 6$ cắt theo đường tròn giao tuyến. Tính bán kính $r$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "r = \\sqrt{R^2 - d^2} = \\sqrt{100 - \\placeholder[s1]{}} = \\placeholder[s2]{}",
+      "word_bank": [
+        "6",
+        "4",
+        "8",
+        "36"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "accepted_answers": [
+            "36"
+          ]
+        },
+        {
+          "slot_id": "s2",
+          "accepted_answers": [
+            "8"
+          ]
+        }
+      ]
+    },
+    "socratic_hints": [
+      "$R = 10 \\implies R^2 = 100$; $d = 6 \\implies d^2 = 36$.",
+      "Hiệu: $100 - 36 = 64$.",
+      "Khai căn: $r = \\sqrt{64} = 8$."
+    ],
+    "solution": {
+      "text": "$r = \\sqrt{10^2 - 6^2} = \\sqrt{64} = 8$."
+    },
+    "feedback": {
+      "correct_message": "Bộ số Pytago $(6; 8; 10)$ cực mượt!",
+      "diagnostic_explanation": "Đừng nhầm $10 - 6 = 4$ — phải bình phương rồi mới trừ dưới căn!"
+    },
+    "metadata": {
+      "id6": "2H5H3-0",
+      "grade": 12,
+      "subject_code": "2H5",
+      "chapter_num": 5,
+      "difficulty": "thong_hieu",
+      "content_focus": "mat_cau",
+      "node_role": "practice_3",
+      "xp_reward": 15,
+      "source": "Exambank 2H5H3-4",
+      "error_tags": [
+        "nham_cong_thuc"
+      ]
+    }
+  },
+  {
+    "id": "v2_g12_c5_p3_5",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-c5",
+    "stage": 3,
+    "prompt": {
+      "text": "Viết PT **mặt phẳng tiếp diện** của mặt cầu $(S)$ tâm $I(0; 1; 2)$ tại tiếp điểm $M(1; 3; 4) \\in (S)$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "\\vec{n} = \\overrightarrow{IM} = (1;\\; \\placeholder[s1]{};\\; 2) \\implies x + 2y + 2z + \\placeholder[s2]{} = 0",
+      "word_bank": [
+        "2",
+        "15",
+        "-2",
+        "-15"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "accepted_answers": [
+            "2"
+          ]
+        },
+        {
+          "slot_id": "s2",
+          "accepted_answers": [
+            "-15"
+          ]
+        }
+      ]
+    },
+    "socratic_hints": [
+      "$\\vec{n} = \\overrightarrow{IM} = (1-0;\\; 3-1;\\; 4-2) = (1; 2; 2)$.",
+      "Thay tiếp điểm $M(1; 3; 4)$: $1(x-1) + 2(y-3) + 2(z-4) = 0$.",
+      "Số tự do: $-1 - 6 - 8 = -15$."
+    ],
+    "solution": {
+      "text": "$\\vec{n} = (1; 2; 2)$, qua $M(1; 3; 4) \\Rightarrow x + 2y + 2z - 15 = 0$."
+    },
+    "feedback": {
+      "correct_message": "Chốt gọn bài toán tiếp diện!",
+      "diagnostic_explanation": "Nhớ thay tọa độ **tiếp điểm $M$**, đừng thay nhầm tâm $I$."
+    },
+    "metadata": {
+      "id6": "2H5H3-0",
+      "grade": 12,
+      "subject_code": "2H5",
+      "chapter_num": 5,
+      "difficulty": "thong_hieu",
+      "content_focus": "mat_cau",
+      "node_role": "practice_3",
+      "xp_reward": 15,
+      "source": "Exambank 2H5H3-4",
+      "error_tags": [
+        "nham_cong_thuc"
+      ]
+    }
+  },
+  {
+    "id": "v2_g12_c5_p3_6",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-c5",
+    "stage": 3,
+    "prompt": {
+      "text": "Đường thẳng $d$ cắt mặt cầu $(S)$ bán kính $R = 13$ tại $A, B$ với khoảng cách $d(I, d) = 12$. Tính độ dài dây cung $AB$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "\\dfrac{AB}{2} = \\sqrt{169 - 144} = \\placeholder[s1]{} \\implies AB = \\placeholder[s2]{}",
+      "word_bank": [
+        "5",
+        "10",
+        "25"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "accepted_answers": [
+            "5"
+          ]
+        },
+        {
+          "slot_id": "s2",
+          "accepted_answers": [
+            "10"
+          ]
+        }
+      ]
+    },
+    "socratic_hints": [
+      "$R^2 - d^2 = 169 - 144 = 25 \\implies \\dfrac{AB}{2} = \\sqrt{25} = 5$.",
+      "Nhớ nhân đôi để ra cả dây cung $AB$.",
+      "$AB = 2 \\cdot 5 = 10$."
+    ],
+    "solution": {
+      "text": "$AB = 2\\sqrt{13^2 - 12^2} = 2\\cdot 5 = 10$."
+    },
+    "feedback": {
+      "correct_message": "Không quên nhân $2$! Quá xịn.",
+      "diagnostic_explanation": "Bẫy phổ biến nhất: dừng lại ở $AH = 5$ thay vì $AB = 10$."
+    },
+    "metadata": {
+      "id6": "2H5H3-0",
+      "grade": 12,
+      "subject_code": "2H5",
+      "chapter_num": 5,
+      "difficulty": "thong_hieu",
+      "content_focus": "mat_cau",
+      "node_role": "practice_3",
+      "xp_reward": 15,
+      "source": "Exambank 2H5H3-4",
+      "error_tags": [
+        "nham_cong_thuc"
+      ]
+    }
+  },
+  {
+    "id": "v2_g12_c5_p3_7",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g12-c5",
+    "stage": 3,
+    "prompt": {
+      "text": "Mặt cầu ngoại tiếp tứ diện vuông $OABC$ với $O(0;0;0),\\; A(4;0;0),\\; B(0;-2;0),\\; C(0;0;6)$ có phương trình là:",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Mặt cầu ngoại tiếp tứ diện vuông $OABC$ có tâm là trung điểm của đường kính, tọa độ $I(2; \\placeholder[iy]{}; 3)$."
+          },
+          {
+            "kind": "math",
+            "text": "Vì $(S)$ đi qua gốc $O$ nên $d = 0$, phương trình: $x^2 + y^2 + z^2 - 4x + 2y - 6z = \\placeholder[rhs]{}$."
+          }
+        ],
+        "slots": {
+          "iy": {
+            "accepted": [
+              "-1"
+            ],
+            "bank": [
+              "-1",
+              "1",
+              "-2",
+              "2"
+            ]
+          },
+          "rhs": {
+            "accepted": [
+              "0"
+            ],
+            "bank": [
+              "0",
+              "14",
+              "28",
+              "4"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Mẹo tứ diện vuông: tâm $I\\left(\\dfrac{x_A}{2};\\; \\dfrac{y_B}{2};\\; \\dfrac{z_C}{2}\\right) = (2; -1; 3)$.",
+      "Vì đi qua gốc $O(0;0;0)$ nên hệ số tự do $d = 0$ (loại D).",
+      "Thay tâm vào dạng khai triển: $-2ax - 2by - 2cz = -4x + 2y - 6z$."
+    ],
+    "solution": {
+      "text": "Tâm $I(2; -1; 3)$, $d = 0 \\Rightarrow x^2 + y^2 + z^2 - 4x + 2y - 6z = 0$."
+    },
+    "feedback": {
+      "correct_message": "Thử lại cả $O, A, B, C$ đều $= 0$ chuẩn 100%!",
+      "diagnostic_explanation": "C quên nhân $2$ trước tâm $I$ khi viết $-2ax, -2by, -2cz$."
+    },
+    "metadata": {
+      "id6": "2H5V3-0",
+      "grade": 12,
+      "subject_code": "2H5",
+      "chapter_num": 5,
+      "difficulty": "van_dung",
+      "content_focus": "mat_cau",
+      "node_role": "practice_3",
+      "xp_reward": 20,
+      "source": "Exambank 2H5V3-4",
+      "error_tags": [
+        "loi_tinh_toan"
+      ]
+    }
+  },
+  {
+    "id": "v2_g12_c5_s3_1",
+    "type": "ordering_steps",
+    "status": "published",
+    "topic_id": "g12-c5",
+    "stage": 3,
+    "prompt": {
+      "text": "Sắp xếp **4 bước** chuẩn để lập phương trình mặt phẳng đi qua 3 điểm không thẳng hàng $A, B, C$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "steps": [
+        {
+          "id": "st3",
+          "content": "Thay tọa độ điểm $A$ và $\\vec{n}$ vào $a(x-x_A)+b(y-y_A)+c(z-z_A)=0$."
+        },
+        {
+          "id": "st1",
+          "content": "Tính tọa độ hai vectơ $\\overrightarrow{AB}$ và $\\overrightarrow{AC}$."
+        },
+        {
+          "id": "st4",
+          "content": "Khai triển và rút gọn về dạng tổng quát $ax + by + cz + d = 0$."
+        },
+        {
+          "id": "st2",
+          "content": "Tính vectơ pháp tuyến $\\vec{n} = [\\overrightarrow{AB}, \\overrightarrow{AC}]$ (có thể rút gọn)."
+        }
+      ],
+      "correct_order": [
+        "st1",
+        "st2",
+        "st3",
+        "st4"
+      ]
+    },
+    "socratic_hints": [
+      "Cần tìm cặp vectơ chỉ phương trên mặt phẳng trước.",
+      "Sau đó lấy tích có hướng để có VTPT $\\vec{n}$.",
+      "Cuối cùng thế điểm $A$ rồi rút gọn phương trình."
+    ],
+    "solution": {
+      "text": "Thứ tự: Tính $\\overrightarrow{AB}, \\overrightarrow{AC}$ $\\to$ Tìm $\\vec{n} = [\\overrightarrow{AB}, \\overrightarrow{AC}]$ $\\to$ Thế điểm $A$ $\\to$ Rút gọn."
+    },
+    "feedback": {
+      "correct_message": "Quy trình viết mặt phẳng không bao giờ sai!",
+      "diagnostic_explanation": "Luôn kiểm tra lại cả 3 điểm $A, B, C$ đều thỏa phương trình cuối."
+    },
+    "metadata": {
+      "id6": "2H5H3-0",
+      "grade": 12,
+      "subject_code": "2H5",
+      "chapter_num": 5,
+      "difficulty": "thong_hieu",
+      "content_focus": "phuong_phap",
+      "node_role": null,
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Tổng hợp Chương V",
+      "error_tags": [
+        "nham_cong_thuc"
+      ]
+    }
+  },
+  {
+    "id": "v2_g12_c5_s3_2",
+    "type": "spot_the_mistake",
+    "status": "published",
+    "topic_id": "g12-c5",
+    "stage": 3,
+    "prompt": {
+      "text": "Xét bài giải tính khoảng cách giữa $(P): x - 2y + 2z - 3 = 0$ và $(Q): 2x - 4y + 4z + 2 = 0$. **Bài giải này sai từ bước nào?**",
+      "assets": []
+    },
+    "interaction_data": {
+      "solution_lines": [
+        {
+          "id": "L1",
+          "content": "Nhận thấy $\\vec{n}_Q = 2\\vec{n}_P$ nên $(P) // (Q)$."
+        },
+        {
+          "id": "L2",
+          "content": "Áp dụng công thức: $d((P), (Q)) = \\dfrac{|2 - (-3)|}{\\sqrt{1 + 4 + 4}} = \\dfrac{5}{3}$."
+        },
+        {
+          "id": "L3",
+          "content": "Kết luận khoảng cách bằng $\\dfrac{5}{3}$."
+        }
+      ],
+      "mistake_line_id": "L2",
+      "corrected_line": "Phải chia $(Q)$ cho $2$ trước: $x - 2y + 2z + 1 = 0 \\implies d = \\dfrac{|1 - (-3)|}{3} = \\dfrac{4}{3}$."
+    },
+    "socratic_hints": [
+      "So sánh hệ số $(x, y, z)$ của $(P)$ và $(Q)$: đang là $(1;-2;2)$ và $(2;-4;4)$ — **chưa đồng nhất**!",
+      "Phải chia $(Q)$ cho $2$ trước khi trừ hai hằng số tự do $D$.",
+      "Chạm vào dòng L2."
+    ],
+    "solution": {
+      "text": "Dòng L2 quên đồng nhất hệ số. Kết quả đúng là $\\dfrac{4}{3}$."
+    },
+    "feedback": {
+      "correct_message": "Bắt bài bẫy đồng nhất hệ số quá đỉnh!",
+      "diagnostic_explanation": "Luôn kiểm tra $(A_1; B_1; C_1) = (A_2; B_2; C_2)$ trước khi dùng $|D_2 - D_1|$."
+    },
+    "metadata": {
+      "id6": "2H5H3-0",
+      "grade": 12,
+      "subject_code": "2H5",
+      "chapter_num": 5,
+      "difficulty": "thong_hieu",
+      "content_focus": "bat_loi",
+      "node_role": null,
+      "xp_reward": 15,
+      "source": "Exambank 2H5H1-4",
+      "error_tags": [
+        "nham_dieu_kien"
+      ]
+    }
+  },
+  {
+    "id": "v2_g12_c5_s3_3",
+    "type": "spot_the_mistake",
+    "status": "published",
+    "topic_id": "g12-c5",
+    "stage": 3,
+    "prompt": {
+      "text": "Xét bài giải tính góc giữa đường thẳng $\\Delta$ (VTCP $\\vec{u} = (1; 0; 0)$) và $(P): x + y = 0$. **Bài giải này sai từ bước nào?**",
+      "assets": []
+    },
+    "interaction_data": {
+      "solution_lines": [
+        {
+          "id": "L1",
+          "content": "VTPT của mặt phẳng $(P)$ là $\\vec{n} = (1; 1; 0)$."
+        },
+        {
+          "id": "L2",
+          "content": "Ta có $\\cos(\\Delta, (P)) = \\dfrac{|\\vec{u}\\cdot\\vec{n}|}{|\\vec{u}|\\cdot|\\vec{n}|} = \\dfrac{1}{\\sqrt{2}}$."
+        },
+        {
+          "id": "L3",
+          "content": "Suy ra $(\\Delta, (P)) = 45^\\circ$ (trùng hợp do $\\sin 45^\\circ = \\cos 45^\\circ$)."
+        }
+      ],
+      "mistake_line_id": "L2",
+      "corrected_line": "Góc giữa đường và mặt phải viết **$\\sin(\\Delta, (P))$**, không phải $\\cos(\\Delta, (P))$!"
+    },
+    "socratic_hints": [
+      "Cặp $(\\vec{u}, \\vec{n})$ là VTCP và VTPT — khác loại nhau!",
+      "Dùng $\\cos$ ở đây tuy vô tình ra $45^\\circ$ nhưng sai công thức hoàn toàn (nếu góc $30^\\circ$ sẽ ra nhầm $60^\\circ$!).",
+      "Chạm vào dòng L2."
+    ],
+    "solution": {
+      "text": "Dòng L2 viết sai $\\cos$ thay vì $\\sin$."
+    },
+    "feedback": {
+      "correct_message": "Tỉnh táo cả khi đáp số \"vô tình\" trùng!",
+      "diagnostic_explanation": "Luôn ghi nhớ: đường–mặt dùng **sin**."
+    },
+    "metadata": {
+      "id6": "2H5H3-0",
+      "grade": 12,
+      "subject_code": "2H5",
+      "chapter_num": 5,
+      "difficulty": "thong_hieu",
+      "content_focus": "bat_loi",
+      "node_role": null,
+      "xp_reward": 15,
+      "source": "Exambank 2H5H3-2",
+      "error_tags": [
+        "nham_cong_thuc"
+      ]
+    }
+  },
+  {
+    "id": "v2_g12_c5_s3_4",
+    "type": "spot_the_mistake",
+    "status": "published",
+    "topic_id": "g12-c5",
+    "stage": 3,
+    "prompt": {
+      "text": "Xét bài giải tìm tâm mặt cầu $(S): 2x^2 + 2y^2 + 2z^2 - 8x + 4z - 2 = 0$. **Bài giải này sai từ bước nào?**",
+      "assets": []
+    },
+    "interaction_data": {
+      "solution_lines": [
+        {
+          "id": "L1",
+          "content": "Nhận thấy hệ số trước $x^2, y^2, z^2$ đều bằng $2$ nên chuẩn hóa trước khi đọc $I$."
+        },
+        {
+          "id": "L2",
+          "content": "Chia cho $2$: $x^2 + y^2 + z^2 - 4x + 2z - 1 = 0$."
+        },
+        {
+          "id": "L3",
+          "content": "Suy ra tâm $I(2; 0; -1)$ và bán kính $R = \\sqrt{4 + 0 + 1 - 1} = 2$."
+        }
+      ],
+      "mistake_line_id": "L3",
+      "corrected_line": "Vì $d = -1$ nên $-d = +1$: $R = \\sqrt{4 + 0 + 1 - (-1)} = \\sqrt{6}$!"
+    },
+    "socratic_hints": [
+      "Dòng L2 chia đúng rồi, kiểm tra kỹ dấu của $d$ ở dòng L3!",
+      "Trong $x^2+y^2+z^2-4x+2z-1=0$, hằng số $d = -1$, nên $-d = +1$.",
+      "Chạm vào dòng L3."
+    ],
+    "solution": {
+      "text": "Dòng L3 nhầm dấu $-d$ thành $-1$ thay vì $+1$. Bán kính đúng là $R = \\sqrt{6}$."
+    },
+    "feedback": {
+      "correct_message": "Soi lỗi dấu $-d$ cực kỳ sắc!",
+      "diagnostic_explanation": "Luôn cẩn thận công thức $R = \\sqrt{a^2 + b^2 + c^2 - d}$ khi $d < 0$."
+    },
+    "metadata": {
+      "id6": "2H5V3-0",
+      "grade": 12,
+      "subject_code": "2H5",
+      "chapter_num": 5,
+      "difficulty": "van_dung",
+      "content_focus": "bat_loi",
+      "node_role": null,
+      "xp_reward": 20,
+      "source": "Exambank 2H5V3-4",
+      "error_tags": [
+        "nham_dieu_kien"
+      ]
+    }
+  },
+  {
+    "id": "v2_g12_c5_s3_5",
+    "type": "counterexample_hunter",
+    "status": "published",
+    "topic_id": "g12-c5",
+    "stage": 3,
+    "prompt": {
+      "text": "Săn **1 phản ví dụ** bác bỏ mệnh đề bên dưới.",
+      "assets": []
+    },
+    "interaction_data": {
+      "false_claim": "Hai đường thẳng trong không gian có hai VTCP không cùng phương thì chắc chắn cắt nhau tại một điểm.",
+      "candidates": [
+        {
+          "id": "c1",
+          "content": "$\\Delta_1: (t; 0; 0)$ và $\\Delta_2: (0; s; 1)$ (hai đường chéo nhau)",
+          "is_counterexample": true
+        },
+        {
+          "id": "c2",
+          "content": "$\\Delta_1: (t; 0; 0)$ và $\\Delta_2: (0; s; 0)$ (cắt nhau tại $O$)",
+          "is_counterexample": false
+        },
+        {
+          "id": "c3",
+          "content": "$\\Delta_1: (t; t; 0)$ và $\\Delta_2: (t; -t; 0)$ (cắt nhau tại $O$)",
+          "is_counterexample": false
+        },
+        {
+          "id": "c4",
+          "content": "$\\Delta_1: (0; 0; t)$ và $\\Delta_2: (0; s; 0)$ (vuông góc tại $O$)",
+          "is_counterexample": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Trong không gian 3D, hai đường không cùng phương vẫn có thể **không đồng phẳng** (chéo nhau)!",
+      "Kiểm tra cao độ $z$: $\\Delta_1$ nằm ở $z = 0$, $\\Delta_2$ nằm ở $z = 1$ nên vô nghiệm.",
+      "Chọn cặp $\\Delta_1: (t;0;0)$ và $\\Delta_2: (0;s;1)$."
+    ],
+    "solution": {
+      "text": "$\\Delta_1$ ($z = 0$) và $\\Delta_2$ ($z = 1$) có hai VTCP $(1;0;0), (0;1;0)$ không cùng phương nhưng **chéo nhau** (không cắt nhau)."
+    },
+    "feedback": {
+      "correct_message": "Khác biệt lớn nhất giữa hình học phẳng và không gian 3D!",
+      "diagnostic_explanation": "3 cặp còn lại đều cắt nhau tại gốc tọa độ $O(0; 0; 0)$."
+    },
+    "metadata": {
+      "id6": "2H5V3-0",
+      "grade": 12,
+      "subject_code": "2H5",
+      "chapter_num": 5,
+      "difficulty": "van_dung",
+      "content_focus": "phan_vi_du",
+      "node_role": null,
+      "xp_reward": 20,
+      "source": "Exambank 2H5V2-3",
+      "error_tags": [
+        "nham_dieu_kien"
+      ]
+    }
+  },
+  {
+    "id": "v2_g12_c5_s3_6",
+    "type": "elimination_drill",
+    "status": "published",
+    "topic_id": "g12-c5",
+    "stage": 3,
+    "prompt": {
+      "text": "Trong 18 giây, gạch bỏ **2 khẳng định SAI** tổng hợp toàn Chương V.",
+      "assets": []
+    },
+    "interaction_data": {
+      "layout": "text_list",
+      "time_limit_sec": 18,
+      "eliminate_count": 2,
+      "options": [
+        {
+          "id": "A",
+          "text": "Mặt phẳng $(P)$ tiếp xúc mặt cầu $(S)$ $\\iff d(I, (P)) = R$.",
+          "is_obviously_wrong": false
+        },
+        {
+          "id": "B",
+          "text": "Đường tròn giao tuyến luôn có bán kính $r = \\sqrt{R^2 + d^2}$.",
+          "is_obviously_wrong": true
+        },
+        {
+          "id": "C",
+          "text": "Hai mặt phẳng vuông góc $\\iff \\vec{n}_1 \\cdot \\vec{n}_2 = 0$.",
+          "is_obviously_wrong": false
+        },
+        {
+          "id": "D",
+          "text": "Khoảng cách giữa 2 mặt phẳng song song luôn bằng $|D_2 - D_1|$ dù chưa đồng nhất hệ số.",
+          "is_obviously_wrong": true
+        }
+      ]
+    },
+    "socratic_hints": [
+      "A và C là hai định lý hoàn toàn đúng.",
+      "B sai dấu (phải là $R^2 - d^2$); D sai vì thiếu bước đồng nhất hệ số và chia mẫu $\\sqrt{A^2+B^2+C^2}$.",
+      "Gạch bỏ B và D."
+    ],
+    "solution": {
+      "text": "B sai (đúng là $\\sqrt{R^2 - d^2}$); D sai (phải đồng nhất hệ số và chia $\\sqrt{A^2+B^2+C^2}$)."
+    },
+    "feedback": {
+      "correct_message": "Quét sạch bẫy cả chương trong tích tắc!",
+      "diagnostic_explanation": "Cả hai lỗi ở B và D đều là lỗi mất điểm kinh điển trong đề thi."
+    },
+    "metadata": {
+      "id6": "2H5V3-0",
+      "grade": 12,
+      "subject_code": "2H5",
+      "chapter_num": 5,
+      "difficulty": "van_dung",
+      "content_focus": "phan_xa",
+      "node_role": null,
+      "xp_reward": 20,
+      "source": "Exambank 2H5V3-4",
+      "error_tags": [
+        "nham_dieu_kien"
+      ]
+    }
+  },
+  {
+    "id": "v2_g12_c5_s3_7",
+    "type": "noise_filter_sufficiency",
+    "status": "published",
+    "topic_id": "g12-c5",
+    "stage": 3,
+    "prompt": {
+      "text": "Để tính khoảng cách từ điểm $A$ đến đường thẳng $\\Delta$, chạm chọn đúng **3 dữ kiện cần thiết**.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "noise_filter",
+      "segments": [
+        {
+          "id": "d1",
+          "text": "Tọa độ điểm $A$",
+          "is_essential": true
+        },
+        {
+          "id": "d2",
+          "text": "Một điểm $M$ bất kỳ thuộc đường thẳng $\\Delta$",
+          "is_essential": true
+        },
+        {
+          "id": "d3",
+          "text": "Góc giữa $\\Delta$ và mặt phẳng $(Oxy)$",
+          "is_essential": false
+        },
+        {
+          "id": "d4",
+          "text": "Một vectơ chỉ phương $\\vec{u}$ của $\\Delta$",
+          "is_essential": true
+        },
+        {
+          "id": "d5",
+          "text": "Bán kính mặt cầu ngoại tiếp tứ diện $OABC$",
+          "is_essential": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Công thức: $d(A, \\Delta) = \\dfrac{|[\\overrightarrow{MA}, \\vec{u}]|}{|\\vec{u}|}$.",
+      "Chỉ cần $A$, một điểm $M \\in \\Delta$ và VTCP $\\vec{u}$.",
+      "Loại bỏ góc với $(Oxy)$ và bán kính mặt cầu."
+    ],
+    "solution": {
+      "text": "Cần tọa độ $A$, điểm $M \\in \\Delta$ và VTCP $\\vec{u}$."
+    },
+    "feedback": {
+      "correct_message": "Lọc nhiễu quá sắc bén!",
+      "diagnostic_explanation": "Hai dữ kiện còn lại hoàn toàn không xuất hiện trong công thức $d(A, \\Delta)$."
+    },
+    "metadata": {
+      "id6": "2H5V3-0",
+      "grade": 12,
+      "subject_code": "2H5",
+      "chapter_num": 5,
+      "difficulty": "van_dung",
+      "content_focus": "phuong_phap",
+      "node_role": null,
+      "xp_reward": 20,
+      "source": "Exambank 2H5V3-4",
+      "error_tags": [
+        "nhieu_du_kien"
+      ]
+    }
+  },
+  {
+    "id": "v2_g12_c5_p4_1",
+    "type": "mcq",
+    "status": "published",
+    "topic_id": "g12-c5",
+    "stage": 3,
+    "prompt": {
+      "text": "Một căn phòng hình hộp chữ nhật kích thước $6\\text{ m} \\times 4\\text{ m} \\times 3\\text{ m}$. Người ta kéo một dây cáp thẳng từ góc sàn $A(0; 0; 0)$ lên hộp điện $M(3; 2; 3)$ đặt giữa trần nhà. Độ dài đoạn dây cáp $AM$ bằng:",
+      "assets": [
+        "/arena_bank/v2/assets/g12c5_room_cable.svg"
+      ]
+    },
+    "interaction_data": {
+      "layout": "list",
+      "options": [
+        {
+          "id": "A",
+          "text": "$\\sqrt{22}$ m",
+          "is_true": true
+        },
+        {
+          "id": "B",
+          "text": "$\\sqrt{61}$ m",
+          "is_true": false
+        },
+        {
+          "id": "C",
+          "text": "$8$ m",
+          "is_true": false
+        },
+        {
+          "id": "D",
+          "text": "$\\sqrt{13}$ m",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Khoảng cách giữa $A(0;0;0)$ và $M(3;2;3)$ là $AM = \\sqrt{3^2 + 2^2 + 3^2}$.",
+      "Tính dưới căn: $9 + 4 + 9 = 22$.",
+      "Vậy $AM = \\sqrt{22} \\approx 4{,}69$ m."
+    ],
+    "solution": {
+      "text": "$AM = \\sqrt{3^2 + 2^2 + 3^2} = \\sqrt{22}$ m."
+    },
+    "feedback": {
+      "correct_message": "Tọa độ hóa căn phòng quá gọn!",
+      "diagnostic_explanation": "B là đường chéo cả phòng $\\sqrt{36 + 16 + 9} = \\sqrt{61}$ m, D quên cao độ trần $3$ m."
+    },
+    "metadata": {
+      "id6": "2H5H3-0",
+      "grade": 12,
+      "subject_code": "2H5",
+      "chapter_num": 5,
+      "difficulty": "thong_hieu",
+      "content_focus": "thuc_te",
+      "node_role": "practice_4",
+      "xp_reward": 15,
+      "source": "Exambank 2H5H3-4",
+      "error_tags": [
+        "loi_tinh_toan"
+      ]
+    }
+  },
+  {
+    "id": "v2_g12_c5_p4_2",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-c5",
+    "stage": 3,
+    "prompt": {
+      "text": "Một drone cất cánh thẳng đều từ $A(0; 0; 0)$ và sau **$5$ giây** tới điểm $B(20; 30; 10)$ (đơn vị mét). Tìm tọa độ của drone tại thời điểm **$t = 2$ giây**.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "\\vec{v} = \\dfrac{\\overrightarrow{AB}}{5} = (4;\\; \\placeholder[s1]{};\\; 2) \\implies M(2) = (\\placeholder[s2]{};\\; 12;\\; \\placeholder[s3]{})",
+      "word_bank": [
+        "30",
+        "6",
+        "10",
+        "4",
+        "8"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "accepted_answers": [
+            "6"
+          ]
+        },
+        {
+          "slot_id": "s2",
+          "accepted_answers": [
+            "8"
+          ]
+        },
+        {
+          "slot_id": "s3",
+          "accepted_answers": [
+            "4"
+          ]
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Vận tốc vectơ mỗi giây: $\\vec{v} = \\dfrac{1}{5}(20; 30; 10) = (4; 6; 2)$ (m/s).",
+      "Tại $t = 2$ giây: $M(2) = A + 2\\vec{v} = (8; 12; 4)$.",
+      "Điền `6`, `8`, `4`."
+    ],
+    "solution": {
+      "text": "$\\vec{v} = (4; 6; 2) \\Rightarrow M(2) = 2\\vec{v} = (8; 12; 4)$."
+    },
+    "feedback": {
+      "correct_message": "Ứng dụng đường thẳng tham số trong chuyển động drone quá mượt!",
+      "diagnostic_explanation": "Nhớ chia cho $5$ giây trước khi nhân với $t = 2$."
+    },
+    "metadata": {
+      "id6": "2H5H3-0",
+      "grade": 12,
+      "subject_code": "2H5",
+      "chapter_num": 5,
+      "difficulty": "thong_hieu",
+      "content_focus": "thuc_te",
+      "node_role": "practice_4",
+      "xp_reward": 15,
+      "source": "Exambank 2H5H2-2",
+      "error_tags": [
+        "loi_tinh_toan"
+      ]
+    }
+  },
+  {
+    "id": "v2_g12_c5_p4_3",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-c5",
+    "stage": 3,
+    "prompt": {
+      "text": "Một đèn pha treo tại $S(0; 0; 6)$ chiếu thẳng qua đỉnh cọc $M(2; 1; 2)$ xuống mặt sân phẳng $(Oxy)$ ($z = 0$) tạo bóng tại $N$. Tìm tọa độ điểm bóng $N$.",
+      "assets": [
+        "/arena_bank/v2/assets/g12c5_shadow_lamp.svg"
+      ]
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "\\overrightarrow{SM} = (2; 1; -4) \\implies z_N = 6 - 4t = 0 \\implies t = \\placeholder[s1]{} \\implies N(\\placeholder[s2]{};\\; \\placeholder[s3]{};\\; 0)",
+      "word_bank": [
+        "\\dfrac{2}{3}",
+        "2",
+        "3",
+        "\\dfrac{3}{2}"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "accepted_answers": [
+            "\\dfrac{3}{2}"
+          ]
+        },
+        {
+          "slot_id": "s2",
+          "accepted_answers": [
+            "3"
+          ]
+        },
+        {
+          "slot_id": "s3",
+          "accepted_answers": [
+            "\\dfrac{3}{2}"
+          ]
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Tia sáng $SM$: $(2t;\\; t;\\; 6 - 4t)$.",
+      "Chạm mặt sân $z = 0 \\iff 6 - 4t = 0 \\iff t = \\dfrac{3}{2}$.",
+      "Thay $t = \\dfrac{3}{2}$: $x_N = 2\\cdot\\dfrac{3}{2} = 3$, $y_N = \\dfrac{3}{2}$, $z_N = 0$."
+    ],
+    "solution": {
+      "text": "$t = \\dfrac{3}{2} \\Rightarrow N\\left(3;\\; \\dfrac{3}{2};\\; 0\\right)$."
+    },
+    "feedback": {
+      "correct_message": "Quá chuẩn bài toán bóng nắng / đèn pha trong đề thi!",
+      "diagnostic_explanation": "Kiểm tra nhanh: $\\overrightarrow{SN} = (3; 1{,}5; -6) = 1{,}5\\,(2; 1; -4)$ — thẳng hàng 100%!"
+    },
+    "metadata": {
+      "id6": "2H5V3-0",
+      "grade": 12,
+      "subject_code": "2H5",
+      "chapter_num": 5,
+      "difficulty": "van_dung",
+      "content_focus": "thuc_te",
+      "node_role": "practice_4",
+      "xp_reward": 20,
+      "source": "Exambank 2H5V2-3",
+      "error_tags": [
+        "loi_tinh_toan"
+      ]
+    }
+  },
+  {
+    "id": "v2_g12_c5_p4_4",
+    "type": "mcq",
+    "status": "published",
+    "topic_id": "g12-c5",
+    "stage": 3,
+    "prompt": {
+      "text": "Một camera an ninh đặt tại góc trần $C(4; 5; 3)$ (m) quan sát mặt bàn có tâm $T(2; 2; 1)$ (m). Khoảng cách thẳng từ camera tới tâm bàn bằng:",
+      "assets": []
+    },
+    "interaction_data": {
+      "layout": "list",
+      "options": [
+        {
+          "id": "A",
+          "text": "$\\sqrt{17}$ m",
+          "is_true": true
+        },
+        {
+          "id": "B",
+          "text": "$\\sqrt{13}$ m",
+          "is_true": false
+        },
+        {
+          "id": "C",
+          "text": "$7$ m",
+          "is_true": false
+        },
+        {
+          "id": "D",
+          "text": "$\\sqrt{29}$ m",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "$\\overrightarrow{TC} = (4-2;\\; 5-2;\\; 3-1) = (2; 3; 2)$.",
+      "$TC = \\sqrt{2^2 + 3^2 + 2^2} = \\sqrt{4 + 9 + 4} = \\sqrt{17}$.",
+      "Chọn đáp án A."
+    ],
+    "solution": {
+      "text": "$CT = \\sqrt{4 + 9 + 4} = \\sqrt{17}$ m ($\\approx 4{,}12$ m)."
+    },
+    "feedback": {
+      "correct_message": "Tính khoảng cách 3D trong 5 giây!",
+      "diagnostic_explanation": "B bỏ quên độ cao $\\Delta z = 2$, C cộng thẳng $2 + 3 + 2 = 7$."
+    },
+    "metadata": {
+      "id6": "2H5V3-0",
+      "grade": 12,
+      "subject_code": "2H5",
+      "chapter_num": 5,
+      "difficulty": "van_dung",
+      "content_focus": "thuc_te",
+      "node_role": "practice_4",
+      "xp_reward": 20,
+      "source": "Exambank 2H5V1-4",
+      "error_tags": [
+        "loi_tinh_toan"
+      ]
+    }
+  },
+  {
+    "id": "v2_g12_c5_p4_5",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g12-c5",
+    "stage": 3,
+    "prompt": {
+      "text": "Một mái hiên phẳng có phương trình $(P): 2x - y + 2z - 9 = 0$ (đơn vị mét). Người ta dựng một cột chống thẳng đứng (song song $Oz$) có chân cột tại $A(1; 1; 0)$ chạm tới mái hiên. Chiều cao $h$ của cột bằng:",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Thay tọa độ điểm chạm mái $K(1; 1; h)$ vào $(P): 2x - y + 2z - 9 = 0$: $2(1) - 1 + 2h - 9 = 0$."
+          },
+          {
+            "kind": "math",
+            "text": "Rút gọn: $2h = \\placeholder[r]{} \\Rightarrow h = \\placeholder[ans]{}$ (m)."
+          }
+        ],
+        "slots": {
+          "r": {
+            "accepted": [
+              "8"
+            ],
+            "bank": [
+              "8",
+              "10",
+              "6",
+              "4"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "4"
+            ],
+            "bank": [
+              "4",
+              "5",
+              "3",
+              "2"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Đỉnh cột nằm thẳng đứng trên $A(1; 1; 0)$ nên có dạng $H(1; 1; h)$.",
+      "Thay $H(1; 1; h)$ vào $(P)$: $2(1) - 1 + 2h - 9 = 0 \\iff 2h = 8$.",
+      "Vậy $h = 4$ m."
+    ],
+    "solution": {
+      "text": "$2(1) - 1 + 2h - 9 = 0 \\iff 2h = 8 \\implies h = 4$ m."
+    },
+    "feedback": {
+      "correct_message": "Gọn đẹp! $h = 4$ m.",
+      "diagnostic_explanation": "D là quên chia cho hệ số $2$ trước $z$."
+    },
+    "metadata": {
+      "id6": "2H5V3-0",
+      "grade": 12,
+      "subject_code": "2H5",
+      "chapter_num": 5,
+      "difficulty": "van_dung",
+      "content_focus": "thuc_te",
+      "node_role": "practice_4",
+      "xp_reward": 20,
+      "source": "Exambank 2H5V2-3",
+      "error_tags": [
+        "loi_tinh_toan"
+      ]
+    }
+  },
+  {
+    "id": "v2_g12_c5_p4_6",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g12-c5",
+    "stage": 3,
+    "prompt": {
+      "text": "Một trạm radar đặt tại $I(0; 0; 0)$ có vùng quét hình cầu bán kính **$R = 10$ km** (đơn vị km). Một máy bay bay thẳng theo quỹ đạo $M(t;\\; 6;\\; 0)$ ($t \\in \\mathbb{R}$). Tìm **độ dài quãng đường** máy bay nằm trong vùng radar.",
+      "assets": []
+    },
+    "interaction_data": {
+      "sub_steps": [
+        {
+          "step_type": "mcq",
+          "question": "Bước 1: Thay $M(t; 6; 0)$ vào điều kiện $x^2 + y^2 + z^2 \\le 100$, ta được:",
+          "options": [
+            "$t^2 \\le 64$",
+            "$t^2 \\le 136$",
+            "$t^2 \\le 100$",
+            "$t^2 \\le 4$"
+          ],
+          "correct_index": 0
+        },
+        {
+          "step_type": "mcq",
+          "question": "Bước 2: Khoảng giá trị của $t$ để máy bay ở trong vùng phủ sóng là:",
+          "options": [
+            "$-8 \\le t \\le 8$",
+            "$0 \\le t \\le 8$",
+            "$-64 \\le t \\le 64$",
+            "$-10 \\le t \\le 10$"
+          ],
+          "correct_index": 0
+        },
+        {
+          "step_type": "numeric_input",
+          "question": "Bước 3: Quãng đường máy bay nằm trong vùng radar (đơn vị km) bằng:",
+          "correct_answer": "16",
+          "tolerance": 0.01,
+          "keypad_mode": "standard"
+        }
+      ]
+    },
+    "socratic_hints": [
+      "$t^2 + 36 \\le 100 \\iff t^2 \\le 64$.",
+      "Giải ra $-8 \\le t \\le 8$.",
+      "Quãng đường $= 8 - (-8) = 16$ km."
+    ],
+    "solution": {
+      "text": "$t^2 \\le 64 \\iff -8 \\le t \\le 8 \\Rightarrow$ quãng đường nằm trong vùng radar là $16$ km."
+    },
+    "feedback": {
+      "correct_message": "Chuẩn bài toán THPT Quốc Gia! $2\\sqrt{10^2 - 6^2} = 16$ km.",
+      "diagnostic_explanation": "Kiểm tra bẫy phổ biến: dừng ở $8$ km mà quên cả nhánh âm $t \\in [-8; 0]$."
+    },
+    "metadata": {
+      "id6": "2H5V3-0",
+      "grade": 12,
+      "subject_code": "2H5",
+      "chapter_num": 5,
+      "difficulty": "van_dung",
+      "content_focus": "thuc_te",
+      "node_role": "practice_4",
+      "xp_reward": 20,
+      "source": "Exambank 2H5V3-4",
+      "error_tags": [
+        "loi_tinh_toan"
+      ]
+    }
+  },
+  {
+    "id": "v2_g12_c5_p4_7",
+    "type": "noise_filter_sufficiency",
+    "status": "published",
+    "topic_id": "g12-c5",
+    "stage": 3,
+    "prompt": {
+      "text": "Để tìm tọa độ bóng $N$ của đỉnh cọc $M$ trên mặt sân phẳng $(Oxy)$ dưới ánh đèn pha treo tại $S$, chọn đúng **3 dữ kiện cần thiết**.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "noise_filter",
+      "segments": [
+        {
+          "id": "d1",
+          "text": "Tọa độ bóng đèn pha $S$",
+          "is_essential": true
+        },
+        {
+          "id": "d2",
+          "text": "Tọa độ đỉnh cọc $M$",
+          "is_essential": true
+        },
+        {
+          "id": "d3",
+          "text": "Công suất (Watt) của bóng đèn pha",
+          "is_essential": false
+        },
+        {
+          "id": "d4",
+          "text": "Phương trình mặt sân phẳng $(Oxy): z = 0$",
+          "is_essential": true
+        },
+        {
+          "id": "d5",
+          "text": "Khối lượng của chiếc cọc",
+          "is_essential": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Điểm bóng $N$ là giao điểm của đường thẳng $SM$ với mặt sân $(Oxy)$.",
+      "Chỉ cần $S$, $M$ và phương trình mặt sân $(Oxy)$.",
+      "Công suất đèn và khối lượng cọc đều là dữ kiện nhiễu."
+    ],
+    "solution": {
+      "text": "Cần tọa độ $S$, tọa độ $M$ và phương trình mặt sân $(Oxy)$."
+    },
+    "feedback": {
+      "correct_message": "Lọc nhiễu thực tế quá sắc!",
+      "diagnostic_explanation": "Cả bài toán bóng nắng thực chất chỉ là tìm giao điểm đường thẳng và mặt phẳng."
+    },
+    "metadata": {
+      "id6": "2H5V3-0",
+      "grade": 12,
+      "subject_code": "2H5",
+      "chapter_num": 5,
+      "difficulty": "van_dung",
+      "content_focus": "thuc_te",
+      "node_role": "practice_4",
+      "xp_reward": 20,
+      "source": "Exambank 2H5V2-3",
+      "error_tags": [
+        "nhieu_du_kien"
+      ]
+    }
+  },
+  {
+    "id": "v2_g12_c5_s4_1",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-c5",
+    "stage": 4,
+    "prompt": {
+      "text": "Tìm tham số $m$ để hai mặt phẳng $(P): mx + 2y - z + 1 = 0$ và $(Q): 2x + (m - 1)y + 2z - 3 = 0$ **vuông góc** nhau.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "\\vec{n}_P\\cdot\\vec{n}_Q = 2m + 2(m - 1) - \\placeholder[s1]{} = 0 \\iff 4m = \\placeholder[s2]{} \\implies m = \\placeholder[s3]{}",
+      "word_bank": [
+        "1",
+        "-2",
+        "0",
+        "-1",
+        "2",
+        "4"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "accepted_answers": [
+            "2"
+          ]
+        },
+        {
+          "slot_id": "s2",
+          "accepted_answers": [
+            "4"
+          ]
+        },
+        {
+          "slot_id": "s3",
+          "accepted_answers": [
+            "1"
+          ]
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Hai mặt phẳng vuông góc $\\iff \\vec{n}_P\\cdot\\vec{n}_Q = 0$.",
+      "Nhân: $m\\cdot 2 + 2(m - 1) + (-1)\\cdot 2 = 2m + 2m - 2 - 2 = 4m - 4 = 0$.",
+      "Giải ra $m = 1$."
+    ],
+    "solution": {
+      "text": "$4m - 4 = 0 \\iff m = 1$."
+    },
+    "feedback": {
+      "correct_message": "Chốt gọn tham số $m$ vuông góc!",
+      "diagnostic_explanation": "Kiểm tra dấu cuối: $(-1)\\cdot 2 = -2$, nên $-2 - 2 = -4$."
+    },
+    "metadata": {
+      "id6": "2H5V3-0",
+      "grade": 12,
+      "subject_code": "2H5",
+      "chapter_num": 5,
+      "difficulty": "van_dung",
+      "content_focus": "tham_so_m",
+      "node_role": null,
+      "xp_reward": 20,
+      "source": "Exambank 2H5V1-3",
+      "error_tags": [
+        "loi_tinh_toan"
+      ]
+    }
+  },
+  {
+    "id": "v2_g12_c5_s4_2",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-c5",
+    "stage": 4,
+    "prompt": {
+      "text": "Tìm tham số $m$ để đường thẳng $d$ qua $A(1; 0; 2)$ có VTCP $\\vec{u} = (m; 2; -1)$ **song song** với $(P): 2x - y + 4z - 1 = 0$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "\\vec{u}\\cdot\\vec{n}_P = 2m - \\placeholder[s1]{} - 4 = 0 \\iff 2m = \\placeholder[s2]{} \\implies m = \\placeholder[s3]{}",
+      "word_bank": [
+        "2",
+        "3",
+        "1",
+        "-2",
+        "6"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "accepted_answers": [
+            "2"
+          ]
+        },
+        {
+          "slot_id": "s2",
+          "accepted_answers": [
+            "6"
+          ]
+        },
+        {
+          "slot_id": "s3",
+          "accepted_answers": [
+            "3"
+          ]
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Kiểm tra $A(1; 0; 2)$ vào $(P)$: $2 - 0 + 8 - 1 = 9 \\ne 0$ (nên $A \\notin (P)$, không sợ nằm trong!).",
+      "Điều kiện $\\vec{u}\\cdot\\vec{n}_P = 0$: $2m - 2 - 4 = 0$.",
+      "Giải ra $m = 3$."
+    ],
+    "solution": {
+      "text": "$A \\notin (P)$ và $2m - 6 = 0 \\iff m = 3$."
+    },
+    "feedback": {
+      "correct_message": "Luôn kiểm tra điều kiện $A \\notin (P)$ là thói quen của điểm 9+!",
+      "diagnostic_explanation": "Cẩn thận dấu âm ở $2(-1) = -2$ và $(-1)(4) = -4$."
+    },
+    "metadata": {
+      "id6": "2H5V3-0",
+      "grade": 12,
+      "subject_code": "2H5",
+      "chapter_num": 5,
+      "difficulty": "van_dung",
+      "content_focus": "tham_so_m",
+      "node_role": null,
+      "xp_reward": 20,
+      "source": "Exambank 2H5V2-3",
+      "error_tags": [
+        "nham_dieu_kien"
+      ]
+    }
+  },
+  {
+    "id": "v2_g12_c5_s4_3",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-c5",
+    "stage": 4,
+    "prompt": {
+      "text": "Tìm tham số $m > 0$ để mặt cầu $(S): x^2 + y^2 + z^2 - 2mx + 4y + 2z - 2 = 0$ có bán kính **$R = 4$**.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "m^2 + 4 + 1 + \\placeholder[s1]{} = 16 \\iff m^2 = \\placeholder[s2]{} \\implies m = \\placeholder[s3]{}",
+      "word_bank": [
+        "13",
+        "3",
+        "9",
+        "-2",
+        "2",
+        "\\sqrt{13}"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "accepted_answers": [
+            "2"
+          ]
+        },
+        {
+          "slot_id": "s2",
+          "accepted_answers": [
+            "9"
+          ]
+        },
+        {
+          "slot_id": "s3",
+          "accepted_answers": [
+            "3"
+          ]
+        }
+      ]
+    },
+    "socratic_hints": [
+      "$a = m,\\; b = -2,\\; c = -1,\\; d = -2 \\implies -d = +2$.",
+      "$m^2 + 4 + 1 + 2 = R^2 = 16 \\iff m^2 = 9$.",
+      "Vì $m > 0$ nên $m = 3$."
+    ],
+    "solution": {
+      "text": "$m^2 + 7 = 16 \\iff m^2 = 9 \\implies m = 3$ (do $m > 0$)."
+    },
+    "feedback": {
+      "correct_message": "Số đẹp tròn trĩnh $m = 3$!",
+      "diagnostic_explanation": "Cẩn thận $d = -2 \\implies -d = +2$ và vế phải là $R^2 = 16$."
+    },
+    "metadata": {
+      "id6": "2H5V3-0",
+      "grade": 12,
+      "subject_code": "2H5",
+      "chapter_num": 5,
+      "difficulty": "van_dung",
+      "content_focus": "tham_so_m",
+      "node_role": null,
+      "xp_reward": 20,
+      "source": "Exambank 2H5V3-4",
+      "error_tags": [
+        "loi_tinh_toan"
+      ]
+    }
+  },
+  {
+    "id": "v2_g12_c5_s4_4",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g12-c5",
+    "stage": 4,
+    "prompt": {
+      "text": "Có bao nhiêu **giá trị nguyên** của tham số $m$ để $x^2 + y^2 + z^2 - 2mx + 2(m - 1)y + 2z + 3m^2 - 2 = 0$ là phương trình mặt cầu?",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Tâm $I(m;\\; 1 - m;\\; -1)$ và $d = 3m^2 - 2$. Điều kiện mặt cầu: $m^2 + (1 - m)^2 + 1 - (3m^2 - 2) > 0$."
+          },
+          {
+            "kind": "math",
+            "text": "Thu gọn: $-m^2 - 2m + \\placeholder[k]{} > 0 \\Leftrightarrow -1 - \\sqrt{5} < m < -1 + \\sqrt{5}$."
+          },
+          {
+            "kind": "math",
+            "text": "Các số nguyên là $\\{-3; -2; -1; 0; 1\\}$: có $\\placeholder[ans]{}$ giá trị."
+          }
+        ],
+        "slots": {
+          "k": {
+            "accepted": [
+              "4"
+            ],
+            "bank": [
+              "4",
+              "2",
+              "3",
+              "-2"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "5"
+            ],
+            "bank": [
+              "5",
+              "4",
+              "3",
+              "6"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Tính $a = m,\\; b = 1 - m,\\; c = -1,\\; d = 3m^2 - 2$.",
+      "Rút gọn $a^2+b^2+c^2-d = m^2 + (m^2-2m+1) + 1 - 3m^2 + 2 = -m^2 - 2m + 4 > 0$.",
+      "Giải $-1-\\sqrt{5} < m < -1+\\sqrt{5} \\approx (-3{,}24;\\; 1{,}24) \\implies m \\in \\{-3; -2; -1; 0; 1\\}$ ($5$ giá trị nguyên)."
+    ],
+    "solution": {
+      "text": "$-m^2 - 2m + 4 > 0 \\iff -1-\\sqrt{5} < m < -1+\\sqrt{5} \\Rightarrow m \\in \\{-3; -2; -1; 0; 1\\}$ ($5$ số nguyên)."
+    },
+    "feedback": {
+      "correct_message": "Đếm đủ cả 5 giá trị nguyên $\\{-3; -2; -1; 0; 1\\}$!",
+      "diagnostic_explanation": "Thử nhanh $m = -3$ ($-9+6+4=1>0$) và $m = 1$ ($-1-2+4=1>0$); $m = -4$ và $m = 2$ đều âm."
+    },
+    "metadata": {
+      "id6": "2H5V3-0",
+      "grade": 12,
+      "subject_code": "2H5",
+      "chapter_num": 5,
+      "difficulty": "van_dung",
+      "content_focus": "tham_so_m",
+      "node_role": null,
+      "xp_reward": 20,
+      "source": "Exambank 2H5V3-4",
+      "error_tags": [
+        "loi_tinh_toan"
+      ]
+    }
+  },
+  {
+    "id": "v2_g12_c5_s4_5",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-c5",
+    "stage": 4,
+    "prompt": {
+      "text": "Tìm tham số $m > 0$ để mặt phẳng $(P): mx + y + z - 1 = 0$ hợp với mặt phẳng $(Oxy)$ một góc **$60^\\circ$**.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "\\dfrac{|1|}{\\sqrt{m^2 + 2}\\cdot 1} = \\dfrac{\\placeholder[s1]{}}{2} \\iff m^2 + 2 = \\placeholder[s2]{} \\implies m = \\placeholder[s3]{}",
+      "word_bank": [
+        "2",
+        "1",
+        "\\sqrt{3}",
+        "\\sqrt{2}",
+        "4"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "accepted_answers": [
+            "1"
+          ]
+        },
+        {
+          "slot_id": "s2",
+          "accepted_answers": [
+            "4"
+          ]
+        },
+        {
+          "slot_id": "s3",
+          "accepted_answers": [
+            "\\sqrt{2}"
+          ]
+        }
+      ]
+    },
+    "socratic_hints": [
+      "VTPT $(P)$: $(m; 1; 1)$; VTPT $(Oxy)$: $(0; 0; 1)$.",
+      "$\\cos 60^\\circ = \\dfrac{1}{2} = \\dfrac{1}{\\sqrt{m^2 + 2}} \\iff \\sqrt{m^2 + 2} = 2 \\iff m^2 + 2 = 4$.",
+      "Vì $m > 0$ nên $m = \\sqrt{2}$."
+    ],
+    "solution": {
+      "text": "$m^2 + 2 = 4 \\iff m^2 = 2 \\implies m = \\sqrt{2}$ (do $m > 0$)."
+    },
+    "feedback": {
+      "correct_message": "Chính xác tuyệt đối! Kết nối góc & tham số $m$.",
+      "diagnostic_explanation": "Chú ý $\\cos 60^\\circ = \\dfrac{1}{2}$ (đừng nhầm $\\dfrac{\\sqrt{3}}{2}$)."
+    },
+    "metadata": {
+      "id6": "2H5C3-0",
+      "grade": 12,
+      "subject_code": "2H5",
+      "chapter_num": 5,
+      "difficulty": "van_dung_cao",
+      "content_focus": "tham_so_m",
+      "node_role": null,
+      "xp_reward": 30,
+      "source": "Exambank 2H5C3-3",
+      "error_tags": [
+        "loi_tinh_toan"
+      ]
+    }
+  },
+  {
+    "id": "v2_g12_c5_s4_6",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g12-c5",
+    "stage": 4,
+    "prompt": {
+      "text": "Trong các mặt phẳng $(P)$ đi qua điểm $A(0; 1; 6)$, **giá trị lớn nhất** của khoảng cách từ điểm $M(3; 1; 2)$ đến mặt phẳng $(P)$ bằng bao nhiêu?",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Gọi $H$ là hình chiếu vuông góc của $M$ lên $(P)$ qua $A$: luôn có $d(M, (P)) = MH \\le \\placeholder[seg]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Dấu $=$ xảy ra khi $H \\equiv A$. Tính $\\overrightarrow{MA} = (-3; 0; \\placeholder[z]{})$."
+          },
+          {
+            "kind": "math",
+            "text": "Vậy $d_{\\max} = MA = \\sqrt{(-3)^2 + 0^2 + 4^2} = \\placeholder[ans]{}$."
+          }
+        ],
+        "slots": {
+          "seg": {
+            "accepted": [
+              "MA"
+            ],
+            "bank": [
+              "MA",
+              "OA",
+              "OM",
+              "2MA"
+            ]
+          },
+          "z": {
+            "accepted": [
+              "4"
+            ],
+            "bank": [
+              "4",
+              "-4",
+              "8",
+              "2"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "5"
+            ],
+            "bank": [
+              "5",
+              "7",
+              "25",
+              "4"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Với mọi mặt phẳng $(P)$ qua $A$, hạ $MH \\perp (P)$ thì cạnh góc vuông luôn $\\le$ cạnh huyền: $d(M, (P)) = MH \\le MA$.",
+      "Dấu bằng đạt được khi $H \\equiv A$ (tức $(P) \\perp MA$).",
+      "Tính $MA = \\sqrt{(3-0)^2 + (1-1)^2 + (2-6)^2} = \\sqrt{9 + 0 + 16} = 5$."
+    ],
+    "solution": {
+      "text": "$d(M, (P)) \\le MA = \\sqrt{3^2 + 0^2 + (-4)^2} = 5$. Đạt được khi $(P)$ qua $A$ và có VTPT $\\overrightarrow{MA}$."
+    },
+    "feedback": {
+      "correct_message": "Tuyệt chiêu cực trị hình học cực đỉnh!",
+      "diagnostic_explanation": "Bất cứ khi nào hỏi $\\max d(M, (P))$ với $(P)$ qua điểm cố định $A$, đáp số luôn là $MA$."
+    },
+    "metadata": {
+      "id6": "2H5C3-0",
+      "grade": 12,
+      "subject_code": "2H5",
+      "chapter_num": 5,
+      "difficulty": "van_dung_cao",
+      "content_focus": "nang_cao",
+      "node_role": null,
+      "xp_reward": 30,
+      "source": "Exambank 2H5C1-4",
+      "error_tags": [
+        "nham_cong_thuc"
+      ]
+    }
+  },
+  {
+    "id": "v2_g12_c5_s4_7",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-c5",
+    "stage": 4,
+    "prompt": {
+      "text": "Bài tổng hợp **Về đích**: Mặt cầu $(S)$ tâm $I(1; 2; -1)$ tiếp xúc mặt phẳng $(P)$ tại $A(3; 2; 1)$. Tìm VTPT $\\vec{n}_P$, bán kính $R$ và khoảng cách $d(O, (P))$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "\\vec{n}_P = \\overrightarrow{IA} = (2; 0; 2) \\implies (P): x + z - \\placeholder[s1]{} = 0,\\; R = \\placeholder[s2]{},\\; d(O,(P)) = \\placeholder[s3]{}",
+      "word_bank": [
+        "\\sqrt{2}",
+        "8",
+        "2",
+        "4",
+        "2\\sqrt{2}"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "accepted_answers": [
+            "4"
+          ]
+        },
+        {
+          "slot_id": "s2",
+          "accepted_answers": [
+            "2\\sqrt{2}"
+          ]
+        },
+        {
+          "slot_id": "s3",
+          "accepted_answers": [
+            "2\\sqrt{2}"
+          ]
+        }
+      ]
+    },
+    "socratic_hints": [
+      "$\\overrightarrow{IA} = (2; 0; 2) \\implies R = IA = \\sqrt{4 + 0 + 4} = 2\\sqrt{2}$.",
+      "Rút gọn VTPT $\\vec{n} = (1; 0; 1)$, đi qua $A(3; 2; 1)$: $x + z - 4 = 0$.",
+      "Tính $d(O, (P)) = \\dfrac{|-4|}{\\sqrt{1 + 0 + 1}} = \\dfrac{4}{\\sqrt{2}} = 2\\sqrt{2}$ (vì $O$ cũng nằm trên mặt phẳng cách $(P)$ đúng bằng $R$!)."
+    ],
+    "solution": {
+      "text": "$(P): x + z - 4 = 0$; $R = IA = 2\\sqrt{2}$; $d(O, (P)) = \\dfrac{4}{\\sqrt{2}} = 2\\sqrt{2}$."
+    },
+    "feedback": {
+      "correct_message": "Chúc mừng bạn đã hoàn thành **toàn bộ Chương V — Phương pháp tọa độ trong không gian**!",
+      "diagnostic_explanation": "Để ý $O$ và $I$ có cùng $x + z = 0$, nên $d(O, (P)) = d(I, (P)) = R = 2\\sqrt{2}$!"
+    },
+    "metadata": {
+      "id6": "2H5C3-0",
+      "grade": 12,
+      "subject_code": "2H5",
+      "chapter_num": 5,
+      "difficulty": "van_dung_cao",
+      "content_focus": "nang_cao",
+      "node_role": null,
+      "xp_reward": 30,
+      "source": "Exambank 2H5C3-4",
+      "error_tags": [
+        "loi_tinh_toan"
+      ]
+    }
+  }
+]

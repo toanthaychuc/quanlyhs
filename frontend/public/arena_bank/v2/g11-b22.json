@@ -1,0 +1,3029 @@
+[
+  {
+    "id": "v2_g11_b22_s1_1",
+    "type": "mcq",
+    "status": "published",
+    "topic_id": "g11-b22",
+    "stage": 1,
+    "metadata": {
+      "id6": "1H8N1-1",
+      "grade": 11,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Bài 22",
+      "error_tags": [
+        "bay_ly_thuyet"
+      ]
+    },
+    "prompt": {
+      "text": "Số đo góc giữa hai đường thẳng $a$ và $b$ trong không gian luôn thuộc đoạn nào?",
+      "assets": []
+    },
+    "interaction_data": {
+      "layout": "list",
+      "options": [
+        {
+          "id": "A",
+          "text": "$[0^\\circ;\\; 90^\\circ]$",
+          "is_true": true
+        },
+        {
+          "id": "B",
+          "text": "$[0^\\circ;\\; 180^\\circ]$",
+          "is_true": false
+        },
+        {
+          "id": "C",
+          "text": "$(0^\\circ;\\; 90^\\circ)$",
+          "is_true": false
+        },
+        {
+          "id": "D",
+          "text": "$[0^\\circ;\\; 360^\\circ]$",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Góc giữa hai đường thẳng luôn là góc nhọn hoặc vuông, không bao giờ tù.",
+      "Hai đường thẳng song song hoặc trùng nhau có góc bằng $0^\\circ$.",
+      "Đoạn đúng là $[0^\\circ; 90^\\circ]$."
+    ],
+    "solution": {
+      "text": "Theo định nghĩa SGK: $0^\\circ \\le (a, b) \\le 90^\\circ$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác! Góc giữa hai đường thẳng không bao giờ vượt quá $90^\\circ$.",
+      "diagnostic_explanation": "Góc giữa hai đường thẳng luôn thuộc $[0^\\circ; 90^\\circ]$, không phải $[0^\\circ; 180^\\circ]$."
+    }
+  },
+  {
+    "id": "v2_g11_b22_s1_2",
+    "type": "mcq",
+    "status": "published",
+    "topic_id": "g11-b22",
+    "stage": 1,
+    "metadata": {
+      "id6": "1H8N1-1",
+      "grade": 11,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "Exambank 1H8N1-1",
+      "error_tags": [
+        "bay_ly_thuyet"
+      ]
+    },
+    "prompt": {
+      "text": "Trong không gian, khẳng định nào sau đây là **đúng** về hai đường thẳng vuông góc với nhau?",
+      "assets": []
+    },
+    "interaction_data": {
+      "layout": "list",
+      "options": [
+        {
+          "id": "A",
+          "text": "Có thể cắt nhau hoặc chéo nhau",
+          "is_true": true
+        },
+        {
+          "id": "B",
+          "text": "Bắt buộc phải cắt nhau",
+          "is_true": false
+        },
+        {
+          "id": "C",
+          "text": "Bắt buộc phải cùng nằm trong một mặt phẳng",
+          "is_true": false
+        },
+        {
+          "id": "D",
+          "text": "Không bao giờ chéo nhau",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Xét hình lập phương $ABCD.A'B'C'D'$: hai cạnh $AA'$ và $BC$ có cắt nhau không?",
+      "Dời $BC$ về $AD$ (song song), ta thấy $AA' \\perp AD$ nên $(AA', BC) = 90^\\circ$!",
+      "Vậy hai đường thẳng vuông góc có thể cắt hoặc chéo nhau."
+    ],
+    "solution": {
+      "text": "Hai đường thẳng $a \\perp b \\iff (a, b) = 90^\\circ$; chúng có thể cắt nhau hoặc chéo nhau.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Rất tỉnh táo! Đây là điểm khác biệt lớn nhất so với hình phẳng.",
+      "diagnostic_explanation": "Đừng giữ thói quen hình phẳng tưởng vuông góc là phải cắt nhau!"
+    }
+  },
+  {
+    "id": "v2_g11_b22_s1_3",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g11-b22",
+    "stage": 1,
+    "metadata": {
+      "id6": "1H8N1-1",
+      "grade": 11,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Bài 22",
+      "error_tags": [
+        "nham_cong_thuc"
+      ]
+    },
+    "prompt": {
+      "text": "Điền kí hiệu đúng để hoàn thiện **mối liên hệ song song – vuông góc** trong không gian:",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "a \\parallel b \\implies (a, c) = \\placeholder[s1]{} \\quad ; \\quad \\text{Nếu } a \\parallel b \\text{ và } a \\perp c \\text{ thì } \\placeholder[s2]{}",
+      "word_bank": [
+        "(b, c)",
+        "b \\perp c",
+        "b \\parallel c",
+        "90^\\circ"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "accepted_answers": [
+            "(b, c)"
+          ]
+        },
+        {
+          "slot_id": "s2",
+          "accepted_answers": [
+            "b \\perp c"
+          ]
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Muốn tính góc $(a, c)$, ta có thể thay đường $a$ bằng bất kỳ đường $b$ nào song song với nó.",
+      "Đặc biệt khi $(a, c) = 90^\\circ$ thì $(b, c) = 90^\\circ$, tức $b \\perp c$.",
+      "Điền `(b, c)` và `b ⊥ c`."
+    ],
+    "solution": {
+      "text": "Nếu $a \\parallel b$ thì $(a, c) = (b, c)$; riêng khi $a \\perp c$ thì $b \\perp c$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác! Đây là công cụ chủ lực để tính góc không gian.",
+      "diagnostic_explanation": "Phân biệt rõ: $a \\parallel b$ và $a \\perp c$ suy ra $b \\perp c$ (luôn đúng!)."
+    }
+  },
+  {
+    "id": "v2_g11_b22_s1_4",
+    "type": "mcq",
+    "status": "published",
+    "topic_id": "g11-b22",
+    "stage": 1,
+    "metadata": {
+      "id6": "1H8H1-1",
+      "grade": 11,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "Exambank 1H8H1-1",
+      "error_tags": [
+        "bay_ly_thuyet"
+      ]
+    },
+    "prompt": {
+      "text": "Trong không gian, mệnh đề nào dưới đây là **SAI**?",
+      "assets": []
+    },
+    "interaction_data": {
+      "layout": "list",
+      "options": [
+        {
+          "id": "A",
+          "text": "Hai đường thẳng phân biệt cùng vuông góc với đường thẳng thứ ba thì song song với nhau",
+          "is_true": true
+        },
+        {
+          "id": "B",
+          "text": "Hai đường thẳng phân biệt cùng song song với đường thẳng thứ ba thì song song với nhau",
+          "is_true": false
+        },
+        {
+          "id": "C",
+          "text": "Nếu $a \\parallel b$ và $a \\perp c$ thì $b \\perp c$",
+          "is_true": false
+        },
+        {
+          "id": "D",
+          "text": "Góc giữa hai đường thẳng bằng góc giữa hai đường thẳng tương ứng song song với chúng",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Xét ba cạnh $AB, AD, AA'$ của hình lập phương xuất phát từ đỉnh $A$.",
+      "Cả $AB$ và $AD$ đều vuông góc với $AA'$, nhưng $AB$ và $AD$ có song song không?",
+      "Không! Chúng vuông góc (cắt nhau) tại $A$!"
+    ],
+    "solution": {
+      "text": "Trong không gian, hai đường cùng vuông góc với đường thứ ba có thể cắt nhau, chéo nhau hoặc song song.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Bắt gọn bẫy số 1 của Hình không gian lớp 11!",
+      "diagnostic_explanation": "Mệnh đề \"cùng vuông góc đường thứ ba thì song song\" CHỈ đúng trong mặt phẳng!"
+    }
+  },
+  {
+    "id": "v2_g11_b22_s1_5",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g11-b22",
+    "stage": 1,
+    "metadata": {
+      "id6": "1H8N1-1",
+      "grade": 11,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Bài 22",
+      "error_tags": [
+        "nham_cong_thuc"
+      ]
+    },
+    "prompt": {
+      "text": "Qua một điểm $O$ bất kì, kẻ $a' \\parallel a$ và $b' \\parallel b$ cắt nhau tạo góc hình học $\\widehat{xOy} = \\alpha$. Hoàn thiện công thức xác định **$(a, b)$**:",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "\\text{Nếu } \\alpha \\le 90^\\circ: (a, b) = \\placeholder[s1]{} \\quad ; \\quad \\text{Nếu } \\alpha > 90^\\circ: (a, b) = \\placeholder[s2]{}",
+      "word_bank": [
+        "\\alpha",
+        "180^\\circ - \\alpha",
+        "90^\\circ - \\alpha",
+        "\\alpha - 90^\\circ"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "accepted_answers": [
+            "\\alpha"
+          ]
+        },
+        {
+          "slot_id": "s2",
+          "accepted_answers": [
+            "180^\\circ - \\alpha"
+          ]
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Góc giữa hai đường thẳng luôn nhỏ hơn hoặc bằng $90^\\circ$.",
+      "Hai đường thẳng cắt nhau tạo ra hai cặp góc kề bù: $\\alpha$ và $180^\\circ - \\alpha$.",
+      "Nếu $\\alpha$ tù ($> 90^\\circ$) thì lấy góc kề bù với nó là $180^\\circ - \\alpha$."
+    ],
+    "solution": {
+      "text": "Nếu $\\alpha \\le 90^\\circ$ thì $(a, b) = \\alpha$; nếu $\\alpha > 90^\\circ$ thì $(a, b) = 180^\\circ - \\alpha$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! Quy tắc vàng khi dựng góc trong hình không gian.",
+      "diagnostic_explanation": "Khi tính góc trong tam giác ra góc tù (vd $120^\\circ$), luôn lấy $180^\\circ - 120^\\circ = 60^\\circ$."
+    }
+  },
+  {
+    "id": "v2_g11_b22_s1_6",
+    "type": "swipe_true_false",
+    "status": "published",
+    "topic_id": "g11-b22",
+    "stage": 1,
+    "metadata": {
+      "id6": "1H8N1-1",
+      "grade": 11,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "Exambank 1H8N1-1",
+      "error_tags": [
+        "bay_ly_thuyet"
+      ]
+    },
+    "prompt": {
+      "text": "Quẹt Đúng hoặc Sai cho 4 mệnh đề trong không gian:",
+      "assets": []
+    },
+    "interaction_data": {
+      "statements": [
+        {
+          "stmt_id": "t1",
+          "text": "Nếu $a \\parallel b$ thì $(a, c) = (b, c)$ với mọi đường thẳng $c$.",
+          "is_true": true
+        },
+        {
+          "stmt_id": "t2",
+          "text": "Nếu $a \\perp b$ và $b \\perp c$ thì $a \\parallel c$.",
+          "is_true": false
+        },
+        {
+          "stmt_id": "t3",
+          "text": "Nếu $a' \\parallel a, b' \\parallel b$ cắt nhau tạo góc $120^\\circ$ thì $(a, b) = 60^\\circ$.",
+          "is_true": true
+        },
+        {
+          "stmt_id": "t4",
+          "text": "Hai đường thẳng song song hoặc trùng nhau có góc giữa chúng bằng $0^\\circ$.",
+          "is_true": true
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Hai đường $a', b'$ cắt nhau tạo góc $120^\\circ$ thì góc nhọn kề bù là $180^\\circ - 120^\\circ = 60^\\circ$.",
+      "Xét ba cạnh $AB, AA', AD$ tại đỉnh $A$ của lập phương để bác bỏ t2.",
+      "Kiểm tra t1–t4."
+    ],
+    "solution": {
+      "text": "t1 Đúng; t2 Sai (có thể cắt/chéo); t3 Đúng; t4 Đúng.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Xuất sắc! Bốn mệnh đề cốt lõi đều chuẩn.",
+      "diagnostic_explanation": "Chỉ khi đồng phẳng thì $a \\perp b, b \\perp c$ mới suy ra $a \\parallel c$."
+    }
+  },
+  {
+    "id": "v2_g11_b22_s1_7",
+    "type": "bucket_sorting",
+    "status": "published",
+    "topic_id": "g11-b22",
+    "stage": 1,
+    "metadata": {
+      "id6": "1H8H1-1",
+      "grade": 11,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Bài 22",
+      "error_tags": [
+        "bay_ly_thuyet"
+      ]
+    },
+    "prompt": {
+      "text": "Phân loại 4 mệnh đề sau vào giỏ **Luôn đúng trong không gian** hay **Chỉ đúng trong mặt phẳng**:",
+      "assets": []
+    },
+    "interaction_data": {
+      "buckets": [
+        {
+          "id": "space",
+          "label": "Luôn đúng trong không gian"
+        },
+        {
+          "id": "plane",
+          "label": "Chỉ đúng trong mặt phẳng"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "content": "$a \\parallel b$ và $a \\perp c \\implies b \\perp c$",
+          "correct_bucket_id": "space"
+        },
+        {
+          "id": "i2",
+          "content": "$a \\perp c$ và $b \\perp c \\implies a \\parallel b$",
+          "correct_bucket_id": "plane"
+        },
+        {
+          "id": "i3",
+          "content": "Hai đường vuông góc có thể chéo nhau",
+          "correct_bucket_id": "space"
+        },
+        {
+          "id": "i4",
+          "content": "Hai đường vuông góc luôn cắt nhau",
+          "correct_bucket_id": "plane"
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Trong không gian có thêm khả năng **chéo nhau**.",
+      "Quan hệ $a \\parallel b, a \\perp c \\implies b \\perp c$ luôn đúng trong cả phẳng và không gian.",
+      "Xếp đúng 2–2."
+    ],
+    "solution": {
+      "text": "Không gian: i1, i3. Chỉ trong mặt phẳng: i2, i4.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Phân biệt sắc nét phẳng vs không gian!",
+      "diagnostic_explanation": "Luôn tưởng tượng mô hình hình lập phương khi xét mệnh đề không gian."
+    }
+  },
+  {
+    "id": "v2_g11_b22_drill_1",
+    "type": "speed_match",
+    "status": "published",
+    "topic_id": "g11-b22",
+    "stage": 1,
+    "metadata": {
+      "id6": "1H8N1-1",
+      "grade": 11,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 12,
+      "source": "SGK KNTT 2026 - Bài 22",
+      "error_tags": [
+        "nham_cong_thuc"
+      ],
+      "node_role": "drill"
+    },
+    "prompt": {
+      "text": "Qua $O$, kẻ $a' \\parallel a$ và $b' \\parallel b$. Ghép nhanh số đo góc hình học **$\\widehat{xOy}$** với **góc giữa hai đường thẳng $(a, b)$**:",
+      "assets": []
+    },
+    "interaction_data": {
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "$\\widehat{xOy} = 90^\\circ$",
+          "right": "$90^\\circ$"
+        },
+        {
+          "id": "p2",
+          "left": "$\\widehat{xOy} = 120^\\circ$",
+          "right": "$60^\\circ$"
+        },
+        {
+          "id": "p3",
+          "left": "$\\widehat{xOy} = 135^\\circ$",
+          "right": "$45^\\circ$"
+        },
+        {
+          "id": "p4",
+          "left": "$\\widehat{xOy} = 180^\\circ$",
+          "right": "$0^\\circ$"
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Nếu góc $\\widehat{xOy} > 90^\\circ$, hãy lấy góc kề bù $180^\\circ - \\widehat{xOy}$!",
+      "$180^\\circ - 120^\\circ = 60^\\circ$; $180^\\circ - 135^\\circ = 45^\\circ$.",
+      "$180^\\circ - 180^\\circ = 0^\\circ$ (hai đường song song hoặc trùng nhau)."
+    ],
+    "solution": {
+      "text": "Các góc tương ứng: $90^\\circ, 60^\\circ, 45^\\circ, 0^\\circ$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Phản xạ bảng góc cực nhanh!",
+      "diagnostic_explanation": "Không bao giờ trả lời góc giữa hai đường là $120^\\circ, 135^\\circ$ hay $180^\\circ$."
+    }
+  },
+  {
+    "id": "v2_g11_b22_drill_2",
+    "type": "mcq",
+    "status": "published",
+    "topic_id": "g11-b22",
+    "stage": 1,
+    "metadata": {
+      "id6": "1H8N1-2",
+      "grade": 11,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 12,
+      "source": "Exambank 1H8N1-2",
+      "error_tags": [
+        "bay_ly_thuyet"
+      ],
+      "node_role": "drill"
+    },
+    "prompt": {
+      "text": "Quan sát hình lập phương $ABCD.A'B'C'D'$. Đường thẳng nào sau đây **vuông góc với đường thẳng $AC$**?",
+      "assets": [
+        "/arena_bank/v2/assets/g11-b22_cube.svg"
+      ]
+    },
+    "interaction_data": {
+      "layout": "list",
+      "options": [
+        {
+          "id": "A",
+          "text": "$DD'$",
+          "is_true": true
+        },
+        {
+          "id": "B",
+          "text": "$A'C'$",
+          "is_true": false
+        },
+        {
+          "id": "C",
+          "text": "$AD'$",
+          "is_true": false
+        },
+        {
+          "id": "D",
+          "text": "$AB$",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Đường thẳng đứng $DD'$ song song với $AA'$ và vuông góc với mọi đường trong mặt đáy $(ABCD)$.",
+      "Vì $AC$ nằm trong mặt đáy nên $(AC, DD') = 90^\\circ$!",
+      "Còn $(AC, A'C') = 0^\\circ$, $(AC, AB) = 45^\\circ$, $(AC, AD') = 60^\\circ$."
+    ],
+    "solution": {
+      "text": "Vì $DD' \\parallel AA'$ và $AA' \\perp (ABCD)$ nên $DD' \\perp AC$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Nhìn hình quá chuẩn!",
+      "diagnostic_explanation": "Các cạnh bên $AA', BB', CC', DD'$ đều vuông góc với mọi đường nằm trong hai đáy."
+    }
+  },
+  {
+    "id": "v2_g11_b22_drill_3",
+    "type": "bucket_sorting",
+    "status": "published",
+    "topic_id": "g11-b22",
+    "stage": 1,
+    "metadata": {
+      "id6": "1H8N1-2",
+      "grade": 11,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 12,
+      "source": "SGK KNTT 2026 - Bài 22",
+      "error_tags": [
+        "bay_ly_thuyet"
+      ],
+      "node_role": "drill"
+    },
+    "prompt": {
+      "text": "Trên hình lập phương $ABCD.A'B'C'D'$, phân loại 4 đường thẳng sau theo quan hệ với **$AA'$**:",
+      "assets": [
+        "/arena_bank/v2/assets/g11-b22_cube.svg"
+      ]
+    },
+    "interaction_data": {
+      "buckets": [
+        {
+          "id": "perp",
+          "label": "Vuông góc với AA'"
+        },
+        {
+          "id": "not_perp",
+          "label": "Không vuông góc với AA'"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "content": "$BC$",
+          "correct_bucket_id": "perp"
+        },
+        {
+          "id": "i2",
+          "content": "$B'D'$",
+          "correct_bucket_id": "perp"
+        },
+        {
+          "id": "i3",
+          "content": "$CC'$",
+          "correct_bucket_id": "not_perp"
+        },
+        {
+          "id": "i4",
+          "content": "$AB'$",
+          "correct_bucket_id": "not_perp"
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Mọi đường nằm trên đáy dưới $(ABCD)$ hoặc đáy trên $(A'B'C'D')$ đều vuông góc với $AA'$.",
+      "$CC' \\parallel AA'$ (góc $0^\\circ$); $AB'$ là đường chéo mặt đứng ($45^\\circ$).",
+      "Xếp đúng 2–2."
+    ],
+    "solution": {
+      "text": "Vuông góc: $BC, B'D'$. Không vuông góc: $CC'$ ($0^\\circ$), $AB'$ ($45^\\circ$).",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác trên mô hình lập phương!",
+      "diagnostic_explanation": "Hai đường không cắt nhau ($AA'$ và $BC$, $AA'$ và $B'D'$) vẫn vuông góc bình thường!"
+    }
+  },
+  {
+    "id": "v2_g11_b22_drill_4",
+    "type": "elimination_drill",
+    "status": "published",
+    "topic_id": "g11-b22",
+    "stage": 1,
+    "metadata": {
+      "id6": "1H8N1-1",
+      "grade": 11,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 12,
+      "source": "SGK KNTT 2026 - Bài 22",
+      "error_tags": [
+        "bay_ly_thuyet"
+      ],
+      "node_role": "drill"
+    },
+    "prompt": {
+      "text": "Hãy **gạch bỏ 2 khẳng định SAI** về góc giữa hai đường thẳng:",
+      "assets": []
+    },
+    "interaction_data": {
+      "layout": "text_list",
+      "time_limit_sec": 18,
+      "eliminate_count": 2,
+      "options": [
+        {
+          "id": "A",
+          "text": "Góc giữa hai đường thẳng có thể bằng $120^\\circ$",
+          "is_obviously_wrong": true
+        },
+        {
+          "id": "B",
+          "text": "Góc giữa hai đường thẳng song song bằng $0^\\circ$",
+          "is_obviously_wrong": false
+        },
+        {
+          "id": "C",
+          "text": "Hai đường thẳng chéo nhau không có góc giữa chúng",
+          "is_obviously_wrong": true
+        },
+        {
+          "id": "D",
+          "text": "Góc giữa hai đường thẳng vuông góc bằng $90^\\circ$",
+          "is_obviously_wrong": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Góc giữa hai đường thẳng luôn nằm trong $[0^\\circ; 90^\\circ]$.",
+      "Hai đường chéo nhau vẫn xác định được góc bằng cách vẽ hai đường cắt nhau lần lượt song song với chúng.",
+      "Gạch bỏ A và C."
+    ],
+    "solution": {
+      "text": "A sai (không thể tù) và C sai (hai đường chéo nhau luôn có góc).",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Quét sạch 2 bẫy lý thuyết!",
+      "diagnostic_explanation": "Góc giữa hai đường thẳng **bất kỳ** trong không gian luôn xác định được."
+    }
+  },
+  {
+    "id": "v2_g11_b22_drill_5",
+    "type": "speed_match",
+    "status": "published",
+    "topic_id": "g11-b22",
+    "stage": 1,
+    "metadata": {
+      "id6": "1H8H1-3",
+      "grade": 11,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 12,
+      "source": "SGK KNTT 2026 - Bài 22",
+      "error_tags": [
+        "nham_cong_thuc"
+      ],
+      "node_role": "drill"
+    },
+    "prompt": {
+      "text": "Trên hình lập phương $ABCD.A'B'C'D'$, ghép nhanh 4 cặp đường thẳng với **số đo góc đúng**:",
+      "assets": [
+        "/arena_bank/v2/assets/g11-b22_cube.svg"
+      ]
+    },
+    "interaction_data": {
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "$(AB, CD)$",
+          "right": "$0^\\circ$"
+        },
+        {
+          "id": "p2",
+          "left": "$(AB, AC)$",
+          "right": "$45^\\circ$"
+        },
+        {
+          "id": "p3",
+          "left": "$(AB, AD)$",
+          "right": "$90^\\circ$"
+        },
+        {
+          "id": "p4",
+          "left": "$(A'B, A'C')$",
+          "right": "$60^\\circ$"
+        }
+      ]
+    },
+    "socratic_hints": [
+      "$AB \\parallel CD \\implies 0^\\circ$; $AB \\perp AD \\implies 90^\\circ$.",
+      "$AC$ là đường chéo hình vuông đáy $\\implies (AB, AC) = 45^\\circ$.",
+      "$\\triangle A'BC'$ có 3 cạnh đều là đường chéo mặt lập phương (đều!) $\\implies 60^\\circ$."
+    ],
+    "solution": {
+      "text": "Các góc lần lượt: $0^\\circ, 45^\\circ, 90^\\circ, 60^\\circ$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Thuộc lòng 4 góc vàng của hình lập phương!",
+      "diagnostic_explanation": "Mọi tam giác nối 3 đỉnh bằng 3 đường chéo mặt lập phương đều là **tam giác đều**."
+    }
+  },
+  {
+    "id": "v2_g11_b22_drill_6",
+    "type": "swipe_true_false",
+    "status": "published",
+    "topic_id": "g11-b22",
+    "stage": 1,
+    "metadata": {
+      "id6": "1H8H1-3",
+      "grade": 11,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 12,
+      "source": "Exambank 1H8H1-3",
+      "error_tags": [
+        "nham_cong_thuc"
+      ],
+      "node_role": "drill"
+    },
+    "prompt": {
+      "text": "Cho hình lập phương $ABCD.A'B'C'D'$. Quẹt Đúng hoặc Sai cho 4 khẳng định:",
+      "assets": [
+        "/arena_bank/v2/assets/g11-b22_cube.svg"
+      ]
+    },
+    "interaction_data": {
+      "statements": [
+        {
+          "stmt_id": "t1",
+          "text": "$BD \\parallel B'D'$.",
+          "is_true": true
+        },
+        {
+          "stmt_id": "t2",
+          "text": "$(AC, B'D') = 90^\\circ$.",
+          "is_true": true
+        },
+        {
+          "stmt_id": "t3",
+          "text": "$(AC, A'B) = 30^\\circ$.",
+          "is_true": false
+        },
+        {
+          "stmt_id": "t4",
+          "text": "$(A'B, C'D) = 90^\\circ$.",
+          "is_true": true
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Dời $B'D'$ xuống đáy $BD$ để thấy $(AC, B'D') = (AC, BD) = 90^\\circ$.",
+      "Với $(AC, A'B)$, dời $AC$ lên $A'C'$: tam giác $A'BC'$ đều nên góc là $60^\\circ$ (không phải $30^\\circ$!).",
+      "Với $(A'B, C'D)$, dời $C'D$ sang $B'A$: hai đường chéo hình vuông $AA'B'B$ vuông góc ($90^\\circ$)."
+    ],
+    "solution": {
+      "text": "t1 Đúng; t2 Đúng; t3 Sai; t4 Đúng.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác trên lập phương!",
+      "diagnostic_explanation": "Luôn đổi đường song song về chung một đỉnh để không bị đánh lừa bởi góc nhìn."
+    }
+  },
+  {
+    "id": "v2_g11_b22_drill_7",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g11-b22",
+    "stage": 1,
+    "metadata": {
+      "id6": "1H8N1-1",
+      "grade": 11,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 12,
+      "source": "SGK KNTT 2026 - Bài 22",
+      "error_tags": [
+        "nham_cong_thuc"
+      ],
+      "node_role": "drill"
+    },
+    "prompt": {
+      "text": "Trong hình lập phương $ABCD.A'B'C'D'$, để tính góc **$(AC, B'D')$**, hãy chọn đúng đường song song thay thế:",
+      "assets": [
+        "/arena_bank/v2/assets/g11-b22_cube.svg"
+      ]
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "\\text{Vì } B'D' \\parallel \\placeholder[s1]{} \\text{ nên } (AC, B'D') = (AC, BD) = \\placeholder[s2]{}.",
+      "word_bank": [
+        "BD",
+        "90^\\circ",
+        "BC",
+        "45^\\circ"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "accepted_answers": [
+            "BD"
+          ]
+        },
+        {
+          "slot_id": "s2",
+          "accepted_answers": [
+            "90^\\circ"
+          ]
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Dời $B'D'$ xuống mặt đáy theo phương thẳng đứng được đường chéo $BD$.",
+      "Hai đường chéo $AC$ và $BD$ của hình vuông $ABCD$ vuông góc nhau.",
+      "Kết quả $90^\\circ$."
+    ],
+    "solution": {
+      "text": "Vì $B'D' \\parallel BD$ nên $(AC, B'D') = (AC, BD) = 90^\\circ$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Mượt mà! Dời song song là thấy ngay $90^\\circ$.",
+      "diagnostic_explanation": "Hai đường chéo của hình vuông đáy luôn vuông góc nhau."
+    }
+  },
+  {
+    "id": "v2_g11_b22_p1_1",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b22",
+    "stage": 2,
+    "metadata": {
+      "id6": "1H8H1-3",
+      "grade": 11,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Bài 22",
+      "error_tags": [
+        "nham_cong_thuc"
+      ],
+      "node_role": "practice_1"
+    },
+    "prompt": {
+      "text": "Cho hình lập phương $ABCD.A'B'C'D'$. Tính góc giữa hai đường thẳng **$AB$ và $B'D'$**.",
+      "assets": [
+        "/arena_bank/v2/assets/g11-b22_cube.svg"
+      ]
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Dời đường thẳng song song về đáy: $B'D' \\parallel \\placeholder[p]{}$ nên $(AB, B'D') = (AB, BD)$."
+          },
+          {
+            "kind": "math",
+            "text": "Vì đáy $ABCD$ là hình vuông nên góc $\\widehat{ABD} = \\placeholder[ans]{}$."
+          }
+        ],
+        "slots": {
+          "p": {
+            "accepted": [
+              "BD"
+            ],
+            "bank": [
+              "BD",
+              "AC",
+              "CD",
+              "AD"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "45^\\circ"
+            ],
+            "bank": [
+              "45^\\circ",
+              "90^\\circ",
+              "60^\\circ",
+              "30^\\circ"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "$BB'D'D$ là hình chữ nhật nên $B'D' \\parallel BD$.",
+      "Đường chéo $BD$ chia góc vuông $\\widehat{ABC}$ thành hai góc bằng nhau.",
+      "Vậy $(AB, B'D') = 45^\\circ$."
+    ],
+    "solution": {
+      "text": "Vì $B'D' \\parallel BD$ nên $(AB, B'D') = \\widehat{ABD} = 45^\\circ$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Nhanh gọn, chính xác!",
+      "diagnostic_explanation": "Đừng nhầm góc giữa cạnh và đường chéo hình vuông là $60^\\circ$."
+    }
+  },
+  {
+    "id": "v2_g11_b22_p1_2",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b22",
+    "stage": 2,
+    "metadata": {
+      "id6": "1H8H1-3",
+      "grade": 11,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Bài 22",
+      "error_tags": [
+        "nham_cong_thuc"
+      ],
+      "node_role": "practice_1"
+    },
+    "prompt": {
+      "text": "Cho hình lập phương $ABCD.A'B'C'D'$. Tính góc giữa hai đường thẳng **$A'B$ và $AC$**.",
+      "assets": [
+        "/arena_bank/v2/assets/g11-b22_cube.svg"
+      ]
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Dời $AC$ lên mặt trên: $AC \\parallel \\placeholder[p]{}$ nên $(A'B, AC) = (A'B, A'C')$."
+          },
+          {
+            "kind": "math",
+            "text": "Tam giác $A'BC'$ có $A'B = A'C' = BC' = a\\sqrt{2}$ (tam giác đều) nên $(A'B, AC) = \\placeholder[ans]{}$."
+          }
+        ],
+        "slots": {
+          "p": {
+            "accepted": [
+              "A'C'"
+            ],
+            "bank": [
+              "A'C'",
+              "B'D'",
+              "A'D'",
+              "BC'"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "60^\\circ"
+            ],
+            "bank": [
+              "60^\\circ",
+              "45^\\circ",
+              "90^\\circ",
+              "120^\\circ"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "$ACC'A'$ là hình chữ nhật nên $AC \\parallel A'C'$.",
+      "Nối $B$ với $C'$, cả 3 cạnh $\\triangle A'BC'$ đều là đường chéo của các mặt vuông cạnh $a$.",
+      "Tam giác đều có mỗi góc bằng $60^\\circ$."
+    ],
+    "solution": {
+      "text": "Vì $AC \\parallel A'C'$ và $\\triangle A'BC'$ đều nên $(A'B, AC) = 60^\\circ$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Tuyệt vời! Tam giác đều đường chéo mặt rất hay ra thi.",
+      "diagnostic_explanation": "Tránh đoán $45^\\circ$ hoặc $90^\\circ$ theo góc nhìn nghiêng của hình vẽ."
+    }
+  },
+  {
+    "id": "v2_g11_b22_p1_3",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b22",
+    "stage": 2,
+    "metadata": {
+      "id6": "1H8H1-2",
+      "grade": 11,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "Exambank 1H8H1-2",
+      "error_tags": [
+        "nham_cong_thuc"
+      ],
+      "node_role": "practice_1"
+    },
+    "prompt": {
+      "text": "Cho hình lập phương $ABCD.A'B'C'D'$. Tính góc giữa hai đường thẳng **$BC'$ và $A'D$**.",
+      "assets": [
+        "/arena_bank/v2/assets/g11-b22_cube.svg"
+      ]
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Vì $ABC'D'$ là hình bình hành nên $BC' \\parallel \\placeholder[p]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Suy ra $(BC', A'D) = (AD', A'D)$. Đây là hai đường chéo của hình vuông $AA'D'D$, nên góc bằng $\\placeholder[ans]{}$."
+          }
+        ],
+        "slots": {
+          "p": {
+            "accepted": [
+              "AD'"
+            ],
+            "bank": [
+              "AD'",
+              "AC'",
+              "A'D",
+              "BD'"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "90^\\circ"
+            ],
+            "bank": [
+              "90^\\circ",
+              "60^\\circ",
+              "45^\\circ",
+              "0^\\circ"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Dời $BC'$ về mặt trái $AA'D'D$: $BC' \\parallel AD'$.",
+      "Trên hình vuông $AA'D'D$, $AD'$ và $A'D$ là hai đường chéo!",
+      "Hai đường chéo hình vuông vuông góc nhau ($90^\\circ$)."
+    ],
+    "solution": {
+      "text": "Vì $BC' \\parallel AD'$ và $AD' \\perp A'D$ nên $(BC', A'D) = 90^\\circ$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! Cặp đường chéo mặt đối nhau luôn vuông góc.",
+      "diagnostic_explanation": "Nhớ kiểm tra 2 đường chéo cùng chiều hay ngược chiều: $BC'$ song song $AD'$, không phải $A'D$!"
+    }
+  },
+  {
+    "id": "v2_g11_b22_p1_4",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b22",
+    "stage": 2,
+    "metadata": {
+      "id6": "1H8H1-3",
+      "grade": 11,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Bài 22",
+      "error_tags": [
+        "bay_ly_thuyet"
+      ],
+      "node_role": "practice_1"
+    },
+    "prompt": {
+      "text": "Cho hình lập phương $ABCD.A'B'C'D'$. Tính góc giữa hai đường thẳng **$AB'$ và $DC'$**.",
+      "assets": [
+        "/arena_bank/v2/assets/g11-b22_cube.svg"
+      ]
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Xét tứ giác $AB'C'D$: có $AD \\parallel B'C'$ và $AD = B'C'$, nên $AB'C'D$ là hình bình hành."
+          },
+          {
+            "kind": "math",
+            "text": "Do đó $AB' \\parallel \\placeholder[p]{}$, suy ra $(AB', DC') = \\placeholder[ans]{}$."
+          }
+        ],
+        "slots": {
+          "p": {
+            "accepted": [
+              "DC'"
+            ],
+            "bank": [
+              "DC'",
+              "BD",
+              "AC",
+              "A'C"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "0^\\circ"
+            ],
+            "bank": [
+              "0^\\circ",
+              "90^\\circ",
+              "60^\\circ",
+              "45^\\circ"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Kiểm tra tứ giác $AB'C'D$ có cặp cạnh đối $AD$ và $B'C'$ song song và bằng nhau.",
+      "Vậy $AB'$ và $DC'$ song song cùng chiều!",
+      "Góc giữa hai đường thẳng song song bằng $0^\\circ$."
+    ],
+    "solution": {
+      "text": "Vì $AB' \\parallel DC'$ nên $(AB', DC') = 0^\\circ$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Bắt gọn bẫy góc $0^\\circ$!",
+      "diagnostic_explanation": "Đừng nhầm $AB'$ với $DC'$ (song song, $0^\\circ$) và $AB'$ với $CD'$ (vuông góc, $90^\\circ$)."
+    }
+  },
+  {
+    "id": "v2_g11_b22_p1_5",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b22",
+    "stage": 2,
+    "metadata": {
+      "id6": "1H8C1-3",
+      "grade": 11,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "Exambank 1H8C1-3",
+      "error_tags": [
+        "nham_cong_thuc"
+      ],
+      "node_role": "practice_1"
+    },
+    "prompt": {
+      "text": "Cho hình lập phương $ABCD.A'B'C'D'$. Gọi $M, N$ lần lượt là **trung điểm của $AA'$ và $A'B'$**. Tính góc giữa **$MN$ và $BD$**.",
+      "assets": [
+        "/arena_bank/v2/assets/g11-b22_cube.svg"
+      ]
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Vì $MN$ là đường trung bình của $\\triangle AA'B'$ nên $MN \\parallel \\placeholder[p1]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Mà $AB' \\parallel DC'$, suy ra $(MN, BD) = (DC', BD)$. Tam giác $BDC'$ có $3$ cạnh đều bằng $a\\sqrt{2}$ (đều) nên góc bằng $\\placeholder[ans]{}$."
+          }
+        ],
+        "slots": {
+          "p1": {
+            "accepted": [
+              "AB'"
+            ],
+            "bank": [
+              "AB'",
+              "A'B",
+              "B'D'",
+              "AC"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "60^\\circ"
+            ],
+            "bank": [
+              "60^\\circ",
+              "45^\\circ",
+              "90^\\circ",
+              "30^\\circ"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Trong $\\triangle AA'B'$: $MN$ nối trung điểm hai cạnh nên $MN \\parallel AB'$.",
+      "Dời $AB'$ song song sang mặt đối diện được $DC'$.",
+      "$\\triangle BDC'$ đều nên góc bằng $60^\\circ$."
+    ],
+    "solution": {
+      "text": "Vì $MN \\parallel AB' \\parallel DC'$ và $\\triangle BDC'$ đều nên $(MN, BD) = 60^\\circ$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Quá đẹp! Dời song song 2 lần thấy ngay tam giác đều.",
+      "diagnostic_explanation": "Dùng đường trung bình để dời $MN$ về $AB'$ rồi dời tiếp về $DC'$ — cách thuần hình học cực gọn!"
+    }
+  },
+  {
+    "id": "v2_g11_b22_p1_6",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b22",
+    "stage": 2,
+    "metadata": {
+      "id6": "1H8H1-3",
+      "grade": 11,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Bài 22",
+      "error_tags": [
+        "nham_cong_thuc"
+      ],
+      "node_role": "practice_1"
+    },
+    "prompt": {
+      "text": "Cho hình lập phương $ABCD.A'B'C'D'$ cạnh $a$. Chứng minh đường chéo khối **$AC'$** vuông góc với đường chéo đáy **$BD$**.",
+      "assets": [
+        "/arena_bank/v2/assets/g11-b22_cube.svg"
+      ]
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Vì đáy $ABCD$ là hình vuông nên hai đường chéo vuông góc: $BD \\perp \\placeholder[l1]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Vì $CC' \\perp (ABCD)$ nên $BD \\perp CC'$. Do đó $BD \\perp (ACC'A')$, suy ra $BD \\perp \\placeholder[l2]{}$ và $(AC', BD) = \\placeholder[ans]{}$."
+          }
+        ],
+        "slots": {
+          "l1": {
+            "accepted": [
+              "AC"
+            ],
+            "bank": [
+              "AC",
+              "AB",
+              "CD",
+              "AD"
+            ]
+          },
+          "l2": {
+            "accepted": [
+              "AC'"
+            ],
+            "bank": [
+              "AC'",
+              "AB'",
+              "AD'",
+              "BC'"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "90^\\circ"
+            ],
+            "bank": [
+              "90^\\circ",
+              "60^\\circ",
+              "45^\\circ",
+              "30^\\circ"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Chỉ cần tìm một mặt phẳng chứa $AC'$ mà vuông góc với $BD$.",
+      "Mặt phẳng đó là $(ACC'A')$: $BD \\perp AC$ (hình vuông) và $BD \\perp CC'$ (cạnh bên vuông đáy).",
+      "Vì $AC' \\subset (ACC'A')$ nên $BD \\perp AC'$ ($90^\\circ$)."
+    ],
+    "solution": {
+      "text": "Vì $BD \\perp AC$ và $BD \\perp CC'$ nên $BD \\perp (ACC'A') \\implies BD \\perp AC'$ ($(AC', BD) = 90^\\circ$).",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chứng minh thuần hình học quá đẹp!",
+      "diagnostic_explanation": "Mẹo kinh điển lớp 11: muốn chứng minh $a \\perp b$, hãy tìm mặt phẳng $(P)$ chứa $b$ sao cho $a \\perp (P)$."
+    }
+  },
+  {
+    "id": "v2_g11_b22_p1_7",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b22",
+    "stage": 2,
+    "metadata": {
+      "id6": "1H8H1-3",
+      "grade": 11,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Bài 22",
+      "error_tags": [
+        "loi_tinh_toan"
+      ],
+      "node_role": "practice_1"
+    },
+    "prompt": {
+      "text": "Cho hình lập phương $ABCD.A'B'C'D'$ cạnh $a$. Tính $\\cos(AC', AB)$.",
+      "assets": [
+        "/arena_bank/v2/assets/g11-b22_cube.svg"
+      ]
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Độ dài đường chéo khối: $AC' = a\\sqrt{\\placeholder[k]{}}$."
+          },
+          {
+            "kind": "math",
+            "text": "Trong tam giác $ABC'$ vuông tại $B$: $\\cos\\widehat{BAC'} = \\dfrac{AB}{AC'} = \\dfrac{a}{a\\sqrt{3}} = \\placeholder[ans]{}$."
+          }
+        ],
+        "slots": {
+          "k": {
+            "accepted": [
+              "3"
+            ],
+            "bank": [
+              "3",
+              "2",
+              "4",
+              "5"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "\\dfrac{\\sqrt{3}}{3}"
+            ],
+            "bank": [
+              "\\dfrac{\\sqrt{3}}{3}",
+              "\\dfrac{\\sqrt{2}}{2}",
+              "\\dfrac{1}{2}",
+              "\\dfrac{\\sqrt{6}}{3}"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Theo Pythagore trong không gian: $AC' = \\sqrt{a^2 + a^2 + a^2} = a\\sqrt{3}$.",
+      "Trục căn thức $\\dfrac{1}{\\sqrt{3}} = \\dfrac{\\sqrt{3}}{3}$.",
+      "Vậy $\\cos(AC', AB) = \\dfrac{\\sqrt{3}}{3}$."
+    ],
+    "solution": {
+      "text": "$AC' = a\\sqrt{3} \\implies \\cos(AC', AB) = \\dfrac{AB}{AC'} = \\dfrac{\\sqrt{3}}{3}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác! Kết quả trục căn gọn gàng.",
+      "diagnostic_explanation": "Nhớ phân biệt đường chéo mặt ($a\\sqrt{2}$) và đường chéo khối ($a\\sqrt{3}$)."
+    }
+  },
+  {
+    "id": "v2_g11_b22_s2_1",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b22",
+    "stage": 2,
+    "metadata": {
+      "id6": "1H8H1-2",
+      "grade": 11,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Bài 22",
+      "error_tags": [
+        "nham_cong_thuc"
+      ]
+    },
+    "prompt": {
+      "text": "Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình chữ nhật và **$SA \\perp (ABCD)$**. Tính góc giữa hai đường thẳng **$SA$ và $CD$**.",
+      "assets": [
+        "/arena_bank/v2/assets/g11-b22_pyramid_sabcd.svg"
+      ]
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Vì $ABCD$ là hình chữ nhật nên $CD \\parallel \\placeholder[p]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Mà $SA \\perp AB$ nên $(SA, CD) = (SA, AB) = \\placeholder[ans]{}$."
+          }
+        ],
+        "slots": {
+          "p": {
+            "accepted": [
+              "AB"
+            ],
+            "bank": [
+              "AB",
+              "AD",
+              "AC",
+              "BC"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "90^\\circ"
+            ],
+            "bank": [
+              "90^\\circ",
+              "60^\\circ",
+              "45^\\circ",
+              "0^\\circ"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Dời $CD$ song song về cạnh $AB$ đi qua $A$.",
+      "Theo giả thiết $SA \\perp (ABCD)$ nên $SA \\perp AB$.",
+      "Vậy góc bằng $90^\\circ$."
+    ],
+    "solution": {
+      "text": "Vì $CD \\parallel AB$ và $SA \\perp AB$ nên $(SA, CD) = 90^\\circ$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Nhanh gọn, chuẩn mực!",
+      "diagnostic_explanation": "Cạnh $SA$ vuông góc với cả $AB, BC, CD, DA, AC, BD$."
+    }
+  },
+  {
+    "id": "v2_g11_b22_s2_2",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b22",
+    "stage": 2,
+    "metadata": {
+      "id6": "1H8H1-3",
+      "grade": 11,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Bài 22",
+      "error_tags": [
+        "nham_cong_thuc"
+      ]
+    },
+    "prompt": {
+      "text": "Cho hình chóp $S.ABCD$ đáy vuông cạnh $a$, $SA \\perp (ABCD)$ và **$SA = a$**. Tính góc giữa hai đường thẳng **$SB$ và $CD$**.",
+      "assets": [
+        "/arena_bank/v2/assets/g11-b22_pyramid_sabcd.svg"
+      ]
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Dời $CD$ song song về $AB$: $(SB, CD) = (SB, AB) = \\placeholder[ang]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Tam giác $SAB$ vuông cân tại $A$ ($SA = AB = a$) nên góc bằng $\\placeholder[ans]{}$."
+          }
+        ],
+        "slots": {
+          "ang": {
+            "accepted": [
+              "\\widehat{SBA}"
+            ],
+            "bank": [
+              "\\widehat{SBA}",
+              "\\widehat{SAB}",
+              "\\widehat{ASB}",
+              "\\widehat{SBC}"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "45^\\circ"
+            ],
+            "bank": [
+              "45^\\circ",
+              "60^\\circ",
+              "90^\\circ",
+              "30^\\circ"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Vì $AB \\parallel CD$, góc giữa $SB$ và $CD$ chính là góc giữa $SB$ và $AB$.",
+      "Hai đường cắt nhau tại $B$ nên đó là góc $\\widehat{SBA}$.",
+      "Tam giác $SAB$ vuông cân tại $A$ có $\\widehat{SBA} = 45^\\circ$."
+    ],
+    "solution": {
+      "text": "$(SB, CD) = (SB, AB) = \\widehat{SBA} = 45^\\circ$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác! Ký hiệu đúng đỉnh góc tại $B$.",
+      "diagnostic_explanation": "Đừng nhầm với góc $\\widehat{SAB} = 90^\\circ$!"
+    }
+  },
+  {
+    "id": "v2_g11_b22_s2_3",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b22",
+    "stage": 2,
+    "metadata": {
+      "id6": "1H8N1-2",
+      "grade": 11,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "Exambank 1H8N1-2",
+      "error_tags": [
+        "bay_ly_thuyet"
+      ]
+    },
+    "prompt": {
+      "text": "Cho hình chóp $S.ABCD$ đáy $ABCD$ là **hình thoi tâm $O$**, có $SA = SC$ và $SB = SD$. Chứng minh **$BD \\perp SA$**.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Vì $\\triangle SBD$ cân tại $S$ và $O$ là trung điểm $BD$ nên $SO \\perp \\placeholder[v1]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Vì $ABCD$ là hình thoi nên hai đường chéo vuông góc: $AC \\perp BD$."
+          },
+          {
+            "kind": "math",
+            "text": "Suy ra $BD$ vuông góc với cả $SO$ và $AC$ trong mặt phẳng $(SAC)$, nên $BD \\perp \\placeholder[v2]{}$ và $(BD, SA) = 90^\\circ$."
+          }
+        ],
+        "slots": {
+          "v1": {
+            "accepted": [
+              "BD"
+            ],
+            "bank": [
+              "BD",
+              "AC",
+              "SA",
+              "SC"
+            ]
+          },
+          "v2": {
+            "accepted": [
+              "SA"
+            ],
+            "bank": [
+              "SA",
+              "SB",
+              "AB",
+              "BC"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Trong tam giác cân, đường trung tuyến xuất phát từ đỉnh cân cũng là đường cao.",
+      "Nên $SO \\perp BD$ và $AC \\perp BD$.",
+      "Suy ra $BD \\perp (SAC)$, do đó $BD \\perp SA$."
+    ],
+    "solution": {
+      "text": "$BD \\perp SO$ và $BD \\perp AC \\implies BD \\perp (SAC) \\implies BD \\perp SA$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Rất mạch lạc! Chứng minh chuẩn SGK.",
+      "diagnostic_explanation": "Lưu ý tương tự $AC \\perp SB$ nhưng $AC$ **không** vuông góc với $SA$!"
+    }
+  },
+  {
+    "id": "v2_g11_b22_s2_4",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b22",
+    "stage": 2,
+    "metadata": {
+      "id6": "1H8H1-3",
+      "grade": 11,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Bài 22",
+      "error_tags": [
+        "nham_cong_thuc"
+      ]
+    },
+    "prompt": {
+      "text": "Cho **tứ diện đều $ABCD$** cạnh $a$. Chứng minh và tính góc giữa hai cạnh đối diện **$AB$ và $CD$**.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Gọi $M$ là trung điểm $CD$. Vì $\\triangle ACD$ và $\\triangle BCD$ là các tam giác đều nên $AM \\perp \\placeholder[c1]{}$ và $BM \\perp CD$."
+          },
+          {
+            "kind": "math",
+            "text": "Suy ra $CD \\perp (ABM)$, do đó $CD \\perp \\placeholder[c2]{}$ và góc $(AB, CD) = \\placeholder[ans]{}$."
+          }
+        ],
+        "slots": {
+          "c1": {
+            "accepted": [
+              "CD"
+            ],
+            "bank": [
+              "CD",
+              "AB",
+              "BC",
+              "AD"
+            ]
+          },
+          "c2": {
+            "accepted": [
+              "AB"
+            ],
+            "bank": [
+              "AB",
+              "AC",
+              "BC",
+              "AD"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "90^\\circ"
+            ],
+            "bank": [
+              "90^\\circ",
+              "60^\\circ",
+              "45^\\circ",
+              "120^\\circ"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Trong tam giác đều, đường trung tuyến cũng chính là đường cao.",
+      "Kẻ hai trung tuyến $AM$ và $BM$ xuống cùng trung điểm $M$ của cạnh $CD$.",
+      "$CD$ vuông góc hai đường cắt nhau $AM, BM$ nên $CD \\perp AB$ ($90^\\circ$)."
+    ],
+    "solution": {
+      "text": "Vì $CD \\perp AM$ và $CD \\perp BM$ nên $CD \\perp (ABM) \\implies CD \\perp AB$ ($(AB, CD) = 90^\\circ$).",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Cách dựng trung điểm chuẩn SGK lớp 11!",
+      "diagnostic_explanation": "Cặp cạnh kề nhau trong tứ diện đều tạo góc $60^\\circ$, còn cặp cạnh đối nhau tạo góc $90^\\circ$."
+    }
+  },
+  {
+    "id": "v2_g11_b22_s2_5",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b22",
+    "stage": 2,
+    "metadata": {
+      "id6": "1H8H1-4",
+      "grade": 11,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "Exambank 1H8H1-4",
+      "error_tags": [
+        "nham_cong_thuc"
+      ]
+    },
+    "prompt": {
+      "text": "Cho tứ diện $ABCD$. Gọi $M, N, P$ lần lượt là trung điểm của **$AB, BC, AD$**. Biết $MN = a$, $MP = a$, $NP = a\\sqrt{2}$. Tính góc **$(AC, BD)$**.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Theo đường trung bình: $MN \\parallel \\placeholder[p1]{}$ và $MP \\parallel BD$, nên $(AC, BD) = (MN, MP)$."
+          },
+          {
+            "kind": "math",
+            "text": "Kiểm tra Pythagore: $MN^2 + MP^2 = a^2 + a^2 = 2a^2 = NP^2$, nên $\\triangle MNP$ vuông tại $M$."
+          },
+          {
+            "kind": "math",
+            "text": "Vậy $(AC, BD) = \\widehat{NMP} = \\placeholder[ans]{}$."
+          }
+        ],
+        "slots": {
+          "p1": {
+            "accepted": [
+              "AC"
+            ],
+            "bank": [
+              "AC",
+              "AD",
+              "CD",
+              "BC"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "90^\\circ"
+            ],
+            "bank": [
+              "90^\\circ",
+              "60^\\circ",
+              "45^\\circ",
+              "120^\\circ"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Trong $\\triangle ABC$, $MN$ nối trung điểm $AB, BC$ nên $MN \\parallel AC$.",
+      "Trong $\\triangle ABD$, $MP$ nối trung điểm $AB, AD$ nên $MP \\parallel BD$.",
+      "Kiểm tra $a^2 + a^2 = (a\\sqrt{2})^2 \\implies \\widehat{NMP} = 90^\\circ$."
+    ],
+    "solution": {
+      "text": "Vì $MN \\parallel AC, MP \\parallel BD$ và $\\triangle MNP$ vuông tại $M$ nên $(AC, BD) = 90^\\circ$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Đẹp mắt! Mẹo lấy trung điểm 3 cạnh cực hay.",
+      "diagnostic_explanation": "Khi tính góc bằng tam giác trung bình, luôn nhớ kiểm tra định lí cô-sin (hoặc Pythagore đảo)."
+    }
+  },
+  {
+    "id": "v2_g11_b22_s2_6",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b22",
+    "stage": 2,
+    "metadata": {
+      "id6": "1H8H1-3",
+      "grade": 11,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Bài 22",
+      "error_tags": [
+        "loi_tinh_toan"
+      ]
+    },
+    "prompt": {
+      "text": "Cho lăng trụ đứng $ABC.A'B'C'$ có đáy tam giác vuông cân tại $A$, **$AB = AC = AA' = a$**. Tính góc giữa **$A'B$ và $AC$**.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Dời $AC$ lên đáy trên: $AC \\parallel \\placeholder[p]{}$, nên $(A'B, AC) = (A'B, A'C')$."
+          },
+          {
+            "kind": "math",
+            "text": "Xét $\\triangle A'BC'$: $A'C' = a$, $A'B = a\\sqrt{2}$, $BC' = \\sqrt{BC^2 + CC'^2} = a\\sqrt{\\placeholder[k]{}}$."
+          },
+          {
+            "kind": "math",
+            "text": "Vì $A'C'^2 + A'B^2 = a^2 + 2a^2 = 3a^2 = BC'^2$ nên $\\triangle A'BC'$ vuông tại $A'$, suy ra $(A'B, AC) = \\placeholder[ans]{}$."
+          }
+        ],
+        "slots": {
+          "p": {
+            "accepted": [
+              "A'C'"
+            ],
+            "bank": [
+              "A'C'",
+              "B'C'",
+              "A'B'",
+              "BC"
+            ]
+          },
+          "k": {
+            "accepted": [
+              "3"
+            ],
+            "bank": [
+              "3",
+              "2",
+              "4",
+              "5"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "90^\\circ"
+            ],
+            "bank": [
+              "90^\\circ",
+              "60^\\circ",
+              "45^\\circ",
+              "30^\\circ"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Dùng hình chữ nhật $ACC'A'$ để dời $AC \\parallel A'C'$.",
+      "Tính $BC = a\\sqrt{2}$ (tam giác đáy vuông cân), rồi $BC' = \\sqrt{(a\\sqrt{2})^2 + a^2} = a\\sqrt{3}$.",
+      "Áp dụng định lí Pythagore đảo trong $\\triangle A'BC'$."
+    ],
+    "solution": {
+      "text": "Vì $A'C'^2 + A'B^2 = BC'^2$ nên $\\widehat{BA'C'} = 90^\\circ$, suy ra $(A'B, AC) = 90^\\circ$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! Áp dụng Pythagore đảo siêu gọn.",
+      "diagnostic_explanation": "Ngoài ra có thể thấy ngay $A'C' \\perp (ABB'A') \\implies A'C' \\perp A'B$!"
+    }
+  },
+  {
+    "id": "v2_g11_b22_s2_7",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b22",
+    "stage": 2,
+    "metadata": {
+      "id6": "1H8V1-3",
+      "grade": 11,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "Exambank 1H8C1-3",
+      "error_tags": [
+        "loi_tinh_toan"
+      ]
+    },
+    "prompt": {
+      "text": "Cho hình chóp $S.ABC$ có $SA = SB = SC = a$, $\\widehat{BSA} = 90^\\circ$ và $\\widehat{BSC} = \\widehat{CSA} = 60^\\circ$. Tính góc **$(SA, BC)$**.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Gọi $M, N, P$ lần lượt là trung điểm $SB, SC, AB$. Theo đường trung bình: $MP \\parallel \\placeholder[p1]{}$ ($MP = \\dfrac{a}{2}$) và $MN \\parallel BC$ ($MN = \\dfrac{BC}{2} = \\dfrac{a}{2}$)."
+          },
+          {
+            "kind": "math",
+            "text": "Hai tam giác đều $SAC, SBC$ có đường cao $NA = NB = \\dfrac{a\\sqrt{3}}{2}$, nên $NP \\perp AB$. Pythagore: $NP = \\sqrt{\\dfrac{3a^2}{4} - \\dfrac{a^2}{2}} = \\placeholder[np]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Ba cạnh $MP = MN = NP = \\dfrac{a}{2}$ ($\\triangle MNP$ đều) nên $(SA, BC) = \\widehat{NMP} = \\placeholder[ans]{}$."
+          }
+        ],
+        "slots": {
+          "p1": {
+            "accepted": [
+              "SA"
+            ],
+            "bank": [
+              "SA",
+              "SB",
+              "SC",
+              "AC"
+            ]
+          },
+          "np": {
+            "accepted": [
+              "\\dfrac{a}{2}"
+            ],
+            "bank": [
+              "\\dfrac{a}{2}",
+              "\\dfrac{a\\sqrt{2}}{2}",
+              "\\dfrac{a\\sqrt{3}}{2}",
+              "a"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "60^\\circ"
+            ],
+            "bank": [
+              "60^\\circ",
+              "90^\\circ",
+              "45^\\circ",
+              "30^\\circ"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Dùng 3 trung điểm $M$ ($SB$), $N$ ($SC$), $P$ ($AB$) để đưa hai đường chéo nhau về $\\widehat{NMP}$.",
+      "Vì $\\triangle NAB$ cân tại $N$ ($NA = NB = a\\sqrt{3}/2$) và $P$ trung điểm $AB = a\\sqrt{2}$ nên $NP \\perp AB$.",
+      "Tính $NP^2 = 3a^2/4 - 2a^2/4 = a^2/4 \\implies NP = a/2$, tam giác $MNP$ đều ($60^\\circ$)."
+    ],
+    "solution": {
+      "text": "Vì $\\triangle MNP$ đều cạnh $\\dfrac{a}{2}$ nên $(SA, BC) = \\widehat{NMP} = 60^\\circ$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Cách dựng tam giác trung bình thuần hình học siêu đẹp!",
+      "diagnostic_explanation": "Ba cạnh của $\\triangle MNP$ bằng nhau đều là $\\dfrac{a}{2}$ nên suy ngay góc $60^\\circ$."
+    }
+  },
+  {
+    "id": "v2_g11_b22_s3_1",
+    "type": "spot_the_mistake",
+    "status": "published",
+    "topic_id": "g11-b22",
+    "stage": 3,
+    "metadata": {
+      "id6": "1H8H1-3",
+      "grade": 11,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 20,
+      "source": "SGK KNTT 2026 - Bài 22",
+      "error_tags": [
+        "bay_ly_thuyet"
+      ]
+    },
+    "prompt": {
+      "text": "Xét lời giải tính góc giữa hai đường thẳng $a$ và $b$ dưới đây. **Bài giải này sai từ bước nào?**",
+      "assets": []
+    },
+    "interaction_data": {
+      "solution_lines": [
+        {
+          "id": "L1",
+          "content": "Qua điểm $M$, kẻ $a' \\parallel a$ và $b' \\parallel b$ tạo thành tam giác $MNP$."
+        },
+        {
+          "id": "L2",
+          "content": "Dùng định lí cô-sin trong $\\triangle MNP$ tính được $\\cos\\widehat{NMP} = -\\dfrac{1}{2} \\implies \\widehat{NMP} = 120^\\circ$."
+        },
+        {
+          "id": "L3",
+          "content": "Vậy góc giữa hai đường thẳng $a$ và $b$ bằng $120^\\circ$."
+        }
+      ],
+      "mistake_line_id": "L3",
+      "corrected_line": "Góc giữa hai đường thẳng không thể tù! Đúng: $(a, b) = 180^\\circ - 120^\\circ = 60^\\circ$!"
+    },
+    "socratic_hints": [
+      "Kiểm tra L2: trong tam giác, góc $\\widehat{NMP} = 120^\\circ$ hoàn toàn hợp lệ!",
+      "Thế còn phạm vi góc giữa **hai đường thẳng**?",
+      "L3 sai."
+    ],
+    "solution": {
+      "text": "L3 sai vì kết luận góc tù $120^\\circ$. Đúng: $(a, b) = 60^\\circ$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Bắt gọn lỗi mất điểm phổ biến nhất!",
+      "diagnostic_explanation": "Mỗi khi tính định lí cô-sin ra số âm, nhớ lấy góc kề bù $180^\\circ - \\alpha$."
+    }
+  },
+  {
+    "id": "v2_g11_b22_s3_2",
+    "type": "spot_the_mistake",
+    "status": "published",
+    "topic_id": "g11-b22",
+    "stage": 3,
+    "metadata": {
+      "id6": "1H8H1-1",
+      "grade": 11,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 20,
+      "source": "Exambank 1H8H1-1",
+      "error_tags": [
+        "bay_ly_thuyet"
+      ]
+    },
+    "prompt": {
+      "text": "Xét lập luận trong không gian dưới đây. **Bài giải này sai từ bước nào?**",
+      "assets": []
+    },
+    "interaction_data": {
+      "solution_lines": [
+        {
+          "id": "L1",
+          "content": "Trong hình lập phương $ABCD.A'B'C'D'$, ta có $AB \\perp AA'$."
+        },
+        {
+          "id": "L2",
+          "content": "Tương tự, ta cũng có $AD \\perp AA'$."
+        },
+        {
+          "id": "L3",
+          "content": "Vì $AB$ và $AD$ cùng vuông góc với $AA'$ nên suy ra $AB \\parallel AD$."
+        }
+      ],
+      "mistake_line_id": "L3",
+      "corrected_line": "Trong không gian, cùng vuông góc với một đường thẳng **chưa chắc song song** ($AB \\perp AD$)!"
+    },
+    "socratic_hints": [
+      "Kiểm tra L1 và L2: cả $AB$ và $AD$ đều nằm trong đáy nên vuông góc $AA'$.",
+      "Nhìn $AB$ và $AD$ cắt nhau góc bao nhiêu độ?",
+      "L3 sai."
+    ],
+    "solution": {
+      "text": "L3 sai vì áp dụng nhầm định lí hình phẳng vào không gian.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác!",
+      "diagnostic_explanation": "Nhắc lại: hai đường cùng vuông góc đường thứ ba có thể cắt nhau, chéo nhau hoặc song song."
+    }
+  },
+  {
+    "id": "v2_g11_b22_s3_3",
+    "type": "spot_the_mistake",
+    "status": "published",
+    "topic_id": "g11-b22",
+    "stage": 3,
+    "metadata": {
+      "id6": "1H8H1-3",
+      "grade": 11,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 20,
+      "source": "SGK KNTT 2026 - Bài 22",
+      "error_tags": [
+        "nham_cong_thuc"
+      ]
+    },
+    "prompt": {
+      "text": "Xét lời giải tính góc $(AB, B'C')$ trong hình lập phương dưới đây. **Bài giải này sai từ bước nào?**",
+      "assets": []
+    },
+    "interaction_data": {
+      "solution_lines": [
+        {
+          "id": "L1",
+          "content": "Ta có $B'C' \\parallel BC$."
+        },
+        {
+          "id": "L2",
+          "content": "Do đó $(AB, B'C') = (AB, BC) = \\widehat{ABC}$."
+        },
+        {
+          "id": "L3",
+          "content": "Suy ra $(AB, B'C') = 45^\\circ$."
+        }
+      ],
+      "mistake_line_id": "L3",
+      "corrected_line": "Vì $ABCD$ là hình vuông nên góc $\\widehat{ABC} = 90^\\circ$ (không phải $45^\\circ$)!"
+    },
+    "socratic_hints": [
+      "Kiểm tra L1 ($B'C' \\parallel BC$): đúng.",
+      "Kiểm tra L2 ($(AB, BC) = \\widehat{ABC}$): đúng.",
+      "Góc giữa hai cạnh kề của hình vuông bằng bao nhiêu độ?"
+    ],
+    "solution": {
+      "text": "L3 sai vì $\\widehat{ABC} = 90^\\circ$ (nhầm với góc tạo bởi đường chéo).",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác!",
+      "diagnostic_explanation": "Chỉ đường chéo mới tạo góc $45^\\circ$ với cạnh hình vuông."
+    }
+  },
+  {
+    "id": "v2_g11_b22_s3_4",
+    "type": "counterexample_hunter",
+    "status": "published",
+    "topic_id": "g11-b22",
+    "stage": 3,
+    "metadata": {
+      "id6": "1H8H1-1",
+      "grade": 11,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 20,
+      "source": "SGK KNTT 2026 - Bài 22",
+      "error_tags": [
+        "bay_ly_thuyet"
+      ]
+    },
+    "prompt": {
+      "text": "Chọn **phản ví dụ** (trong hình lập phương $ABCD.A'B'C'D'$) bác bỏ mệnh đề sai sau:",
+      "assets": [
+        "/arena_bank/v2/assets/g11-b22_cube.svg"
+      ]
+    },
+    "interaction_data": {
+      "false_claim": "Trong không gian, nếu $a \\perp c$ và $b \\perp c$ (với $a, b$ phân biệt) thì $a \\parallel b$.",
+      "candidates": [
+        {
+          "id": "c1",
+          "content": "$a = AB,\\; b = AD,\\; c = AA'$",
+          "is_counterexample": true
+        },
+        {
+          "id": "c2",
+          "content": "$a = AB,\\; b = CD,\\; c = AA'$",
+          "is_counterexample": false
+        },
+        {
+          "id": "c3",
+          "content": "$a = AB,\\; b = A'B',\\; c = AA'$",
+          "is_counterexample": false
+        },
+        {
+          "id": "c4",
+          "content": "$a = AD,\\; b = BC,\\; c = AA'$",
+          "is_counterexample": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Tìm cặp $a, b$ đều vuông góc với $AA'$ nhưng **không** song song nhau.",
+      "Ba bộ c2, c3, c4 đều cho $a \\parallel b$.",
+      "Chỉ có c1: $AB \\perp AD$!"
+    ],
+    "solution": {
+      "text": "Với $a = AB, b = AD, c = AA'$: cả hai vuông góc $AA'$ nhưng $AB \\perp AD$ (không song song!).",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Săn phản ví dụ cực chuẩn!",
+      "diagnostic_explanation": "Mô hình góc phòng $3$ trục $Ox, Oy, Oz$ là phản ví dụ dễ nhớ nhất."
+    }
+  },
+  {
+    "id": "v2_g11_b22_s3_5",
+    "type": "ordering_steps",
+    "status": "published",
+    "topic_id": "g11-b22",
+    "stage": 3,
+    "metadata": {
+      "id6": "1H8N1-1",
+      "grade": 11,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 20,
+      "source": "SGK KNTT 2026 - Bài 22",
+      "error_tags": [
+        "nham_cong_thuc"
+      ]
+    },
+    "prompt": {
+      "text": "Sắp xếp đúng thứ tự **4 bước tính góc** giữa hai đường thẳng chéo nhau $a, b$ bằng cách dựng hình:",
+      "assets": []
+    },
+    "interaction_data": {
+      "steps": [
+        {
+          "id": "st3",
+          "content": "Tính số đo góc hình học $\\widehat{xOy}$ trong tam giác chứa nó (Pythagore / định lí cô-sin)."
+        },
+        {
+          "id": "st1",
+          "content": "Chọn một điểm $O$ thích hợp trong không gian (thường là trung điểm hoặc đỉnh có sẵn)."
+        },
+        {
+          "id": "st4",
+          "content": "Nếu góc thu được nhọn/vuông thì đó là $(a, b)$; nếu tù thì lấy $180^\\circ - \\widehat{xOy}$."
+        },
+        {
+          "id": "st2",
+          "content": "Qua $O$, xác định hai đường thẳng $a' \\parallel a$ và $b' \\parallel b$."
+        }
+      ],
+      "correct_order": [
+        "st1",
+        "st2",
+        "st3",
+        "st4"
+      ]
+    },
+    "socratic_hints": [
+      "Bắt đầu từ chọn điểm $O$, rồi mới vẽ đường song song qua $O$.",
+      "Sau khi tính xong góc trong tam giác, kiểm tra xem có tù không ở bước cuối!",
+      "Thứ tự st1 → st2 → st3 → st4."
+    ],
+    "solution": {
+      "text": "Chọn $O$ → dựng song song → tính góc tam giác → lấy góc nhọn/vuông.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Quy trình chuẩn sách giáo khoa!",
+      "diagnostic_explanation": "Đừng bao giờ bỏ qua bước 4 kiểm tra góc tù."
+    }
+  },
+  {
+    "id": "v2_g11_b22_s3_6",
+    "type": "noise_filter_sufficiency",
+    "status": "published",
+    "topic_id": "g11-b22",
+    "stage": 3,
+    "metadata": {
+      "id6": "1H8N1-1",
+      "grade": 11,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 20,
+      "source": "SGK KNTT 2026 - Bài 22",
+      "error_tags": [
+        "nham_cong_thuc"
+      ]
+    },
+    "prompt": {
+      "text": "Để tính được **góc $\\widehat{NMP}$** trong tam giác $MNP$ dựng theo hai đường song song $MN \\parallel a,\\; MP \\parallel b$, hãy chọn **CHỈ những dữ kiện cần thiết**:",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "noise_filter",
+      "segments": [
+        {
+          "id": "d1",
+          "text": "Độ dài hai cạnh $MN$ và $MP$",
+          "is_essential": true
+        },
+        {
+          "id": "d2",
+          "text": "Độ dài cạnh đối diện $NP$",
+          "is_essential": true
+        },
+        {
+          "id": "d3",
+          "text": "Khoảng cách giữa hai đường thẳng chéo nhau $a, b$",
+          "is_essential": false
+        },
+        {
+          "id": "d4",
+          "text": "Hai đường thẳng cắt nhau hay chéo nhau",
+          "is_essential": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Nhìn định lí cô-sin trong $\\triangle MNP$: cần biết đúng $3$ cạnh.",
+      "Hoàn toàn không phụ thuộc khoảng cách hay vị trí cắt/chéo của $a, b$.",
+      "Chỉ cần d1 và d2."
+    ],
+    "solution": {
+      "text": "Chỉ cần độ dài 3 cạnh $MN, MP, NP$ để áp dụng định lí cô-sin.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Lọc nhiễu siêu chuẩn!",
+      "diagnostic_explanation": "Sau khi dựng xong tam giác $MNP$, chỉ cần 3 cạnh là tính ra ngay $\\cos\\widehat{NMP}$."
+    }
+  },
+  {
+    "id": "v2_g11_b22_s3_7",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b22",
+    "stage": 3,
+    "metadata": {
+      "id6": "1H8H1-4",
+      "grade": 11,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "van_dung",
+      "content_focus": "toan_thuc_te",
+      "xp_reward": 20,
+      "source": "Exambank 1H8H1-4",
+      "error_tags": [
+        "loi_tinh_toan"
+      ]
+    },
+    "prompt": {
+      "text": "Một **mô hình Kim tự tháp** có dạng hình chóp tứ giác đều $S.ABCD$ với **tất cả các cạnh đều bằng $a$**. Tính góc giữa cạnh bên **$SA$** và cạnh đáy đối diện **$CD$**.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Vì đáy $ABCD$ là hình vuông nên $CD \\parallel \\placeholder[p]{}$, suy ra $(SA, CD) = (SA, AB)$."
+          },
+          {
+            "kind": "math",
+            "text": "Tam giác $SAB$ có $SA = SB = AB = a$ (tam giác đều) nên $(SA, CD) = \\placeholder[ans]{}$."
+          }
+        ],
+        "slots": {
+          "p": {
+            "accepted": [
+              "AB"
+            ],
+            "bank": [
+              "AB",
+              "BC",
+              "AC",
+              "BD"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "60^\\circ"
+            ],
+            "bank": [
+              "60^\\circ",
+              "45^\\circ",
+              "90^\\circ",
+              "30^\\circ"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Dời cạnh đáy $CD$ về $AB$ để cắt cạnh bên $SA$ tại $A$.",
+      "Mặt bên $SAB$ có 3 cạnh bằng nhau ($a$).",
+      "Vậy góc bằng $60^\\circ$."
+    ],
+    "solution": {
+      "text": "$(SA, CD) = (SA, AB) = \\widehat{SAB} = 60^\\circ$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Bài toán thực tế đẹp mắt và gọn gàng!",
+      "diagnostic_explanation": "Vì $SA$ và $CD$ chéo nhau, hãy dời $CD$ về $AB$ trước khi đọc góc."
+    }
+  },
+  {
+    "id": "v2_g11_b22_s4_1",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b22",
+    "stage": 4,
+    "metadata": {
+      "id6": "1H8V1-3",
+      "grade": 11,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "van_dung",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 25,
+      "source": "SGK KNTT 2026 - Bài 22",
+      "error_tags": [
+        "loi_tinh_toan"
+      ]
+    },
+    "prompt": {
+      "text": "Cho hình lập phương $ABCD.A'B'C'D'$ cạnh $a$. Chứng minh đường chéo khối **$A'C$** vuông góc với đường chéo mặt **$BC'$**.",
+      "assets": [
+        "/arena_bank/v2/assets/g11-b22_cube.svg"
+      ]
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Trong mặt bên vuông $BCC'B'$: hai đường chéo vuông góc nên $BC' \\perp \\placeholder[l1]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Vì $A'B' \\perp (BCC'B')$ nên $BC' \\perp A'B'$. Do đó $BC' \\perp (A'B'C)$, suy ra $BC' \\perp \\placeholder[l2]{}$ và $(A'C, BC') = 90^\\circ$."
+          }
+        ],
+        "slots": {
+          "l1": {
+            "accepted": [
+              "B'C"
+            ],
+            "bank": [
+              "B'C",
+              "BB'",
+              "BC",
+              "CC'"
+            ]
+          },
+          "l2": {
+            "accepted": [
+              "A'C"
+            ],
+            "bank": [
+              "A'C",
+              "AC",
+              "AD'",
+              "BD"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Tìm mặt phẳng chứa $A'C$ vuông góc với $BC'$: đó là mặt phẳng $(A'B'C)$.",
+      "Trên hình vuông $BCC'B'$: $BC' \\perp B'C$.",
+      "Thêm $BC' \\perp A'B'$ (do $A'B' \\perp (BCC'B')$) là đủ để suy ra $BC' \\perp A'C$!"
+    ],
+    "solution": {
+      "text": "Vì $BC' \\perp B'C$ và $BC' \\perp A'B'$ nên $BC' \\perp (A'B'C) \\implies BC' \\perp A'C$ ($90^\\circ$).",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chứng minh thuần hình học quá đẹp và gọn!",
+      "diagnostic_explanation": "Hai đường vuông góc bằng mặt phẳng trung gian là chiêu mạnh nhất Chương VII."
+    }
+  },
+  {
+    "id": "v2_g11_b22_s4_2",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b22",
+    "stage": 4,
+    "metadata": {
+      "id6": "1H8V1-3",
+      "grade": 11,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "van_dung",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 25,
+      "source": "SGK KNTT 2026 - Bài 22",
+      "error_tags": [
+        "loi_tinh_toan"
+      ]
+    },
+    "prompt": {
+      "text": "Cho tứ diện $OABC$ có $OA, OB, OC$ đôi một vuông góc và $OA = OB = OC = a$. Gọi $M$ là trung điểm $BC$. Tính góc **$(OM, AB)$**.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Gọi $N$ là trung điểm $AC$. Theo đường trung bình: $MN \\parallel \\placeholder[p]{}$ và $MN = \\dfrac{AB}{2} = \\dfrac{a\\sqrt{2}}{2}$."
+          },
+          {
+            "kind": "math",
+            "text": "Hai tam giác vuông cân $OBC$ và $OAC$ có đường trung tuyến ứng với cạnh huyền: $OM = ON = \\placeholder[m]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Do đó $\\triangle OMN$ đều, suy ra $(OM, AB) = \\widehat{OMN} = \\placeholder[ans]{}$."
+          }
+        ],
+        "slots": {
+          "p": {
+            "accepted": [
+              "AB"
+            ],
+            "bank": [
+              "AB",
+              "AC",
+              "BC",
+              "OC"
+            ]
+          },
+          "m": {
+            "accepted": [
+              "\\dfrac{a\\sqrt{2}}{2}"
+            ],
+            "bank": [
+              "\\dfrac{a\\sqrt{2}}{2}",
+              "a\\sqrt{2}",
+              "\\dfrac{a}{2}",
+              "a"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "60^\\circ"
+            ],
+            "bank": [
+              "60^\\circ",
+              "45^\\circ",
+              "90^\\circ",
+              "30^\\circ"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Lấy $N$ là trung điểm $AC$ để dời $AB$ về $MN$ cắt $OM$ tại $M$.",
+      "Trong tam giác vuông, đường trung tuyến ứng với cạnh huyền bằng một nửa cạnh huyền ($a\\sqrt{2}/2$).",
+      "Ba cạnh $OM = ON = MN = \\dfrac{a\\sqrt{2}}{2}$ ⇒ tam giác đều ($60^\\circ$)."
+    ],
+    "solution": {
+      "text": "Vì $\\triangle OMN$ đều cạnh $\\dfrac{a\\sqrt{2}}{2}$ nên $(OM, AB) = 60^\\circ$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Quá mượt! Dựng tam giác trung bình ra ngay tam giác đều.",
+      "diagnostic_explanation": "Khi gặp trung điểm cạnh đáy, mẹo lấy thêm một trung điểm nữa tạo tam giác trung bình cực kỳ hiệu quả."
+    }
+  },
+  {
+    "id": "v2_g11_b22_s4_3",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b22",
+    "stage": 4,
+    "metadata": {
+      "id6": "1H8V1-3",
+      "grade": 11,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "van_dung_cao",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 30,
+      "source": "SGK KNTT 2026 - Bài 22",
+      "error_tags": [
+        "loi_tinh_toan"
+      ]
+    },
+    "prompt": {
+      "text": "Cho **hình hộp $ABCD.A'B'C'D'$** có tất cả các cạnh bằng $a$ và $\\widehat{BAD} = \\widehat{BAA'} = \\widehat{DAA'} = 60^\\circ$. Chứng minh và tính góc **$(AC', BD)$**.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Gọi $O$ là tâm hình thoi đáy $ABCD$. Ta có $AO \\perp BD$ (hai đường chéo hình thoi)."
+          },
+          {
+            "kind": "math",
+            "text": "Hai mặt bên $BCC'B'$ và $DCC'D'$ là hai hình thoi bằng nhau có $\\widehat{C'CB} = \\widehat{C'CD} = 120^\\circ$, nên $C'B = C'D = a\\sqrt{\\placeholder[k]{}}$."
+          },
+          {
+            "kind": "math",
+            "text": "Do $\\triangle C'BD$ cân tại $C'$ nên $C'O \\perp BD$. Suy ra $BD \\perp (AOC')$, do đó $(AC', BD) = \\placeholder[ans]{}$."
+          }
+        ],
+        "slots": {
+          "k": {
+            "accepted": [
+              "3"
+            ],
+            "bank": [
+              "3",
+              "2",
+              "1",
+              "4"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "90^\\circ"
+            ],
+            "bank": [
+              "90^\\circ",
+              "60^\\circ",
+              "120^\\circ",
+              "45^\\circ"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Dùng định lí cô-sin trong $\\triangle C'CB$: $C'B^2 = a^2 + a^2 - 2a^2\\cos 120^\\circ = 3a^2$.",
+      "Tương tự $C'D = a\\sqrt{3}$ nên $\\triangle C'BD$ cân tại $C'$ ⇒ trung tuyến $C'O \\perp BD$.",
+      "Kết hợp $AO \\perp BD$ được $BD \\perp (AOC') \\implies BD \\perp AC'$."
+    ],
+    "solution": {
+      "text": "$BD \\perp AO$ và $BD \\perp C'O \\implies BD \\perp (AOC') \\implies (AC', BD) = 90^\\circ$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Tuyệt vời! Chứng minh thuần hình học cực kỳ thanh thoát.",
+      "diagnostic_explanation": "Trong hình hộp tất cả các cạnh bằng nhau có góc $60^\\circ$ ở đỉnh $A$, $AC'$ luôn vuông góc $BD$!"
+    }
+  },
+  {
+    "id": "v2_g11_b22_s4_4",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b22",
+    "stage": 4,
+    "metadata": {
+      "id6": "1H8C1-3",
+      "grade": 11,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "van_dung_cao",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 30,
+      "source": "Exambank 1H8C1-3",
+      "error_tags": [
+        "loi_tinh_toan"
+      ]
+    },
+    "prompt": {
+      "text": "Cho hình chóp $S.ABC$ có $SA = SB = SC = a$, $\\widehat{BSC} = \\widehat{CSA} = 60^\\circ$, $\\widehat{BSA} = 90^\\circ$. Gọi $E, F$ lần lượt là **trung điểm của $AB$ và $SC$**. Tính góc **$(EF, SC)$**.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Hai tam giác $SAC, SBC$ đều cạnh $a$ nên $CA = CB = a$, còn $AB = a\\sqrt{2}$ (vì $\\triangle SAB$ vuông cân tại $S$)."
+          },
+          {
+            "kind": "math",
+            "text": "Suy ra $\\triangle CAB$ cũng vuông cân tại $C$. Đường trung tuyến ứng với cạnh huyền: $SE = CE = \\placeholder[len]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Do $\\triangle ESC$ cân tại $E$ và $F$ là trung điểm $SC$ nên $EF \\perp SC$, tức $(EF, SC) = \\placeholder[ans]{}$."
+          }
+        ],
+        "slots": {
+          "len": {
+            "accepted": [
+              "\\dfrac{a\\sqrt{2}}{2}"
+            ],
+            "bank": [
+              "\\dfrac{a\\sqrt{2}}{2}",
+              "\\dfrac{a\\sqrt{3}}{2}",
+              "a",
+              "\\dfrac{a}{2}"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "90^\\circ"
+            ],
+            "bank": [
+              "90^\\circ",
+              "60^\\circ",
+              "45^\\circ",
+              "30^\\circ"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Kiểm tra $CA^2 + CB^2 = a^2 + a^2 = 2a^2 = AB^2 \\implies \\triangle CAB$ vuông cân tại $C$.",
+      "Hai tam giác vuông cân $SAB$ và $CAB$ chung cạnh huyền $AB$, nên $SE = CE = \\dfrac{AB}{2}$.",
+      "Trong tam giác cân $ESC$, trung tuyến $EF$ đồng thời là đường cao ($90^\\circ$)."
+    ],
+    "solution": {
+      "text": "Vì $SE = CE = \\dfrac{a\\sqrt{2}}{2}$ nên $\\triangle ESC$ cân tại $E \\implies EF \\perp SC$ ($(EF, SC) = 90^\\circ$).",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Quá đỉnh! Lời giải đối xứng thuần hình học không thể đẹp hơn.",
+      "diagnostic_explanation": "Kiểm tra độ dài cạnh đáy để phát hiện $\\triangle CAB$ vuông cân là chìa khóa!"
+    }
+  },
+  {
+    "id": "v2_g11_b22_s4_5",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b22",
+    "stage": 4,
+    "metadata": {
+      "id6": "1H8V1-3",
+      "grade": 11,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "van_dung_cao",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 30,
+      "source": "SGK KNTT 2026 - Bài 22 (tham số m)",
+      "error_tags": [
+        "loi_tinh_toan"
+      ]
+    },
+    "prompt": {
+      "text": "Cho hình chóp $S.ABCD$ đáy là hình chữ nhật có $AB = a$, **$AD = ma$** ($m > 0$), $SA \\perp (ABCD)$ và **$SA = a\\sqrt{3}$**. Tìm **tham số $m$** để góc giữa **$SD$ và $BC$** bằng **$60^\\circ$**.",
+      "assets": [
+        "/arena_bank/v2/assets/g11-b22_pyramid_sabcd.svg"
+      ]
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Vì $BC \\parallel AD$ nên $(SD, BC) = (SD, AD) = \\widehat{SDA} = 60^\\circ$."
+          },
+          {
+            "kind": "math",
+            "text": "Trong $\\triangle SAD$ vuông tại $A$: $\\tan 60^\\circ = \\dfrac{SA}{AD} = \\dfrac{a\\sqrt{3}}{ma} = \\dfrac{\\sqrt{3}}{m}$."
+          },
+          {
+            "kind": "math",
+            "text": "Vì $\\tan 60^\\circ = \\placeholder[t]{}$, giải ra $m = \\placeholder[ans]{}$."
+          }
+        ],
+        "slots": {
+          "t": {
+            "accepted": [
+              "\\sqrt{3}"
+            ],
+            "bank": [
+              "\\sqrt{3}",
+              "\\dfrac{\\sqrt{3}}{3}",
+              "1",
+              "\\dfrac{1}{2}"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "1"
+            ],
+            "bank": [
+              "1",
+              "3",
+              "\\sqrt{3}",
+              "\\dfrac{1}{3}"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Dời $BC$ song song về $AD$ để góc cần tìm nằm ngay trong $\\triangle SAD$ vuông tại $A$.",
+      "Dùng tỉ số lượng giác $\\tan\\widehat{SDA} = \\dfrac{\\text{đối}}{\\text{kề}} = \\dfrac{SA}{AD}$.",
+      "Giải $\\dfrac{\\sqrt{3}}{m} = \\sqrt{3} \\iff m = 1$."
+    ],
+    "solution": {
+      "text": "$\\dfrac{\\sqrt{3}}{m} = \\sqrt{3} \\iff m = 1$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác! Bài tham số $m$ thuần hình học không gian lớp 11.",
+      "diagnostic_explanation": "Tránh nhầm $\\tan 60^\\circ$ với $\\tan 30^\\circ = \\dfrac{\\sqrt{3}}{3}$."
+    }
+  },
+  {
+    "id": "v2_g11_b22_s4_6",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b22",
+    "stage": 4,
+    "metadata": {
+      "id6": "1H8V1-3",
+      "grade": 11,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "van_dung",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 25,
+      "source": "SGK KNTT 2026 - Bài 22",
+      "error_tags": [
+        "loi_tinh_toan"
+      ]
+    },
+    "prompt": {
+      "text": "Cho hình chóp $S.ABCD$ đáy vuông cạnh $a$, $SA \\perp (ABCD)$ và **$SA = a\\sqrt{2}$**. Tính **$\\cos(SB, CD)$**.",
+      "assets": [
+        "/arena_bank/v2/assets/g11-b22_pyramid_sabcd.svg"
+      ]
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Vì $CD \\parallel AB$, $(SB, CD) = \\widehat{SBA}$. Trong $\\triangle SAB$ vuông tại $A$: $SB = \\sqrt{a^2 + 2a^2} = a\\sqrt{\\placeholder[k]{}}$."
+          },
+          {
+            "kind": "math",
+            "text": "Tính $\\cos\\widehat{SBA} = \\dfrac{AB}{SB} = \\dfrac{a}{a\\sqrt{3}} = \\placeholder[ans]{}$."
+          }
+        ],
+        "slots": {
+          "k": {
+            "accepted": [
+              "3"
+            ],
+            "bank": [
+              "3",
+              "2",
+              "5",
+              "4"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "\\dfrac{\\sqrt{3}}{3}"
+            ],
+            "bank": [
+              "\\dfrac{\\sqrt{3}}{3}",
+              "\\dfrac{\\sqrt{6}}{3}",
+              "\\dfrac{\\sqrt{2}}{2}",
+              "\\dfrac{1}{2}"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Dùng Pythagore: $SB^2 = SA^2 + AB^2 = 2a^2 + a^2 = 3a^2$.",
+      "Cạnh kề góc $\\widehat{SBA}$ là $AB = a$, cạnh huyền là $SB = a\\sqrt{3}$.",
+      "Trục căn thức $\\dfrac{1}{\\sqrt{3}} = \\dfrac{\\sqrt{3}}{3}$."
+    ],
+    "solution": {
+      "text": "$\\cos(SB, CD) = \\dfrac{\\sqrt{3}}{3}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác!",
+      "diagnostic_explanation": "Cẩn thận đừng tính nhầm $\\cos = \\dfrac{SA}{SB} = \\dfrac{\\sqrt{6}}{3}$ (đó là $\\sin$!)."
+    }
+  },
+  {
+    "id": "v2_g11_b22_s4_7",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b22",
+    "stage": 4,
+    "metadata": {
+      "id6": "1H8C1-3",
+      "grade": 11,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "van_dung_cao",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 30,
+      "source": "SGK KNTT 2026 - Bài 22 (Về đích)",
+      "error_tags": [
+        "bay_ly_thuyet"
+      ]
+    },
+    "prompt": {
+      "text": "Cho tứ diện $ABCD$ có $AB = CD = a$. Gọi $M, N$ lần lượt là **trung điểm của $AD$ và $BC$**, biết **$MN = \\dfrac{a\\sqrt{3}}{2}$**. Tính góc **$(AB, CD)$**.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Lấy $P$ là trung điểm $AC$: $MP = \\dfrac{CD}{2} = \\dfrac{a}{2}$ ($MP \\parallel CD$), $NP = \\dfrac{AB}{2} = \\dfrac{a}{2}$ ($NP \\parallel AB$)."
+          },
+          {
+            "kind": "math",
+            "text": "Định lí cô-sin trong $\\triangle MNP$: $\\cos\\widehat{MPN} = \\dfrac{MP^2 + NP^2 - MN^2}{2\\cdot MP\\cdot NP} = \\placeholder[c]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Suy ra $\\widehat{MPN} = 120^\\circ$, vậy góc giữa hai đường thẳng $(AB, CD) = 180^\\circ - 120^\\circ = \\placeholder[ans]{}$."
+          }
+        ],
+        "slots": {
+          "c": {
+            "accepted": [
+              "-\\dfrac{1}{2}"
+            ],
+            "bank": [
+              "-\\dfrac{1}{2}",
+              "\\dfrac{1}{2}",
+              "-\\dfrac{\\sqrt{3}}{2}",
+              "0"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "60^\\circ"
+            ],
+            "bank": [
+              "60^\\circ",
+              "120^\\circ",
+              "30^\\circ",
+              "90^\\circ"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Tính tử số: $\\dfrac{a^2}{4} + \\dfrac{a^2}{4} - \\dfrac{3a^2}{4} = -\\dfrac{a^2}{4}$.",
+      "Tính mẫu số: $2 \\cdot \\dfrac{a}{2} \\cdot \\dfrac{a}{2} = \\dfrac{a^2}{2}$.",
+      "Tỉ số là $-\\dfrac{1}{2} \\implies \\widehat{MPN} = 120^\\circ$, đổi về góc nhọn $180^\\circ - 120^\\circ = 60^\\circ$!"
+    ],
+    "solution": {
+      "text": "Vì $\\widehat{MPN} = 120^\\circ$ (tù) nên $(AB, CD) = 180^\\circ - 120^\\circ = 60^\\circ$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chúc mừng Về đích Bài 22! Né trọn bẫy góc tù $120^\\circ$ kinh điển.",
+      "diagnostic_explanation": "Bài kinh điển nhất của mục Hai đường thẳng vuông góc — luôn lấy $180^\\circ - \\alpha$ nếu $\\alpha > 90^\\circ$."
+    }
+  }
+]

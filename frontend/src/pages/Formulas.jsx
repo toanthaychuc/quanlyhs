@@ -1,7 +1,8 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { motion, LayoutGroup, AnimatePresence } from 'framer-motion';
 import { useDebouncedValue } from '../hooks/useDebouncedValue';
-import { Plus, X, Edit, Trash2, Upload, FileText, ChevronRight, Save, Sigma, Search, SquareSigma, BookOpen, Download, PanelLeftClose, PanelLeftOpen } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
+import { Plus, X, Edit, Trash2, Upload, FileText, ChevronRight, Save, Sigma, Search, SquareSigma, BookOpen, Download, PanelLeftClose, PanelLeftOpen, Swords } from 'lucide-react';
 import { useRole } from '../context/RoleContext';
 import { getFormulas, getLocalFormulas, getFormulaCachedSvgs, addFormula, updateFormula, deleteFormula, updateFormulaOrders, subscribeToFormulas } from '../services/formulaService';
 import { createFocusVisibilityHandler } from '../utils/syncThrottle';
@@ -17,6 +18,7 @@ import { stripLatexPlaceholders } from '../utils/latexQuestionParser';
 import './Formulas.css';
 
 const Formulas = () => {
+  const navigate = useNavigate();
   const { isTeacher } = useRole();
   const [formulas, setFormulas] = useState(() => getLocalFormulas());
   const [activeFormulaId, setActiveFormulaId] = useState(() => {
@@ -712,6 +714,33 @@ const Formulas = () => {
                   {isSidebarOpen ? <PanelLeftClose size={17} /> : <PanelLeftOpen size={17} />}
                 </button>
                 <h2 className="formula-main-title">{activeFormula.title}</h2>
+                <button
+                  type="button"
+                  onClick={() => {
+                    const levelMatch = String(activeFormula.class_level || '').match(/10|11|12/);
+                    const gradeParam = levelMatch ? levelMatch[0] : '12';
+                    navigate(`/arena?grade=${gradeParam}&focus=ly_thuyet`);
+                  }}
+                  style={{
+                    marginLeft: 'auto',
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: '6px',
+                    padding: '6px 12px',
+                    borderRadius: '8px',
+                    border: '1px solid var(--border-strong)',
+                    backgroundColor: 'var(--sub-heading-bg)',
+                    color: 'var(--sub-heading-color)',
+                    fontSize: '12px',
+                    fontWeight: 600,
+                    cursor: 'pointer',
+                    flexShrink: 0,
+                  }}
+                  title="Thực hành điền khuyết công thức trên Math Arena"
+                >
+                  <Swords size={14} strokeWidth={1.7} />
+                  <span>Luyện trên Math Arena</span>
+                </button>
               </div>
               <div className="formula-viewer">
                 {activeFormula.content ? (

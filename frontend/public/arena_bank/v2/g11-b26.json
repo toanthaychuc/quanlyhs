@@ -1,0 +1,3522 @@
+[
+  {
+    "id": "v2_g11_b26_s1_1",
+    "type": "mcq",
+    "status": "published",
+    "topic_id": "g11-b26",
+    "stage": 1,
+    "metadata": {
+      "id6": "1H8N5-1",
+      "grade": 11,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Bài 26",
+      "error_tags": [
+        "bay_ly_thuyet"
+      ]
+    },
+    "prompt": {
+      "text": "Khoảng cách từ điểm $M$ đến mặt phẳng $(P)$ (với $M \\notin (P)$) là độ dài đoạn thẳng $MH$, trong đó $H$ là:",
+      "assets": []
+    },
+    "interaction_data": {
+      "layout": "list",
+      "options": [
+        {
+          "id": "A",
+          "text": "Hình chiếu vuông góc của $M$ lên mặt phẳng $(P)$",
+          "is_true": true
+        },
+        {
+          "id": "B",
+          "text": "Một điểm bất kỳ thuộc mặt phẳng $(P)$",
+          "is_true": false
+        },
+        {
+          "id": "C",
+          "text": "Giao điểm của đường thẳng bất kỳ qua $M$ với $(P)$",
+          "is_true": false
+        },
+        {
+          "id": "D",
+          "text": "Trung điểm đoạn nối $M$ với một đỉnh nằm trên $(P)$",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Khoảng cách luôn là **độ dài ngắn nhất** từ điểm $M$ đến mọi điểm nằm trên $(P)$.",
+      "Đoạn ngắn nhất chính là đoạn vuông góc $MH \\perp (P)$.",
+      "Nên $H$ là hình chiếu vuông góc của $M$ lên $(P)$."
+    ],
+    "solution": {
+      "text": "Theo định nghĩa: $d(M, (P)) = MH$ với $H$ là hình chiếu vuông góc của $M$ lên $(P)$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác! Luôn có $MH \\le MA$ với mọi điểm $A \\in (P)$.",
+      "diagnostic_explanation": "Khoảng cách bắt buộc phải vuông góc — đừng lấy nhầm độ dài đường xiên!"
+    }
+  },
+  {
+    "id": "v2_g11_b26_s1_2",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g11-b26",
+    "stage": 1,
+    "metadata": {
+      "id6": "1H8N5-1",
+      "grade": 11,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Bài 26",
+      "error_tags": [
+        "nham_cong_thuc"
+      ]
+    },
+    "prompt": {
+      "text": "Hoàn thiện **hệ thức lượng đường cao $h = d(A, (SBC))$** trong tam giác vuông có hai cạnh góc vuông $SA, AB$:",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "\\dfrac{1}{h^2} = \\dfrac{1}{\\placeholder[s1]{}} + \\dfrac{1}{\\placeholder[s2]{}} \\quad \\iff \\quad h = \\dfrac{SA \\cdot AB}{\\sqrt{SA^2 + AB^2}}",
+      "word_bank": [
+        "SA^2",
+        "AB^2",
+        "SB^2",
+        "SA \\cdot AB"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "accepted_answers": [
+            "SA^2"
+          ]
+        },
+        {
+          "slot_id": "s2",
+          "accepted_answers": [
+            "AB^2"
+          ]
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Đường cao ứng với cạnh huyền của tam giác vuông $SAB$ tại $A$ thỏa mãn hệ thức nghịch đảo bình phương.",
+      "Tổng nghịch đảo bình phương hai **cạnh góc vuông** $SA$ và $AB$.",
+      "Điền `SA^2` và `AB^2`."
+    ],
+    "solution": {
+      "text": "$\\dfrac{1}{h^2} = \\dfrac{1}{SA^2} + \\dfrac{1}{AB^2} \\iff h = \\dfrac{SA \\cdot AB}{\\sqrt{SA^2 + AB^2}}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Thuộc nằm lòng! Công thức này giải quyết gọn hơn 80% bài khoảng cách lớp 11.",
+      "diagnostic_explanation": "Nhớ mẫu số là **bình phương** hai cạnh góc vuông ($SA^2, AB^2$), không phải cạnh huyền $SB^2$!"
+    }
+  },
+  {
+    "id": "v2_g11_b26_s1_3",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g11-b26",
+    "stage": 1,
+    "metadata": {
+      "id6": "1H8N5-1",
+      "grade": 11,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Bài 26",
+      "error_tags": [
+        "nham_cong_thuc"
+      ]
+    },
+    "prompt": {
+      "text": "Hoàn thiện **quy tắc đổi điểm** khi tính khoảng cách đến mặt phẳng $(P)$:",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "AB \\parallel (P) \\implies d(B, (P)) = \\placeholder[s1]{} \\quad ; \\quad AB \\cap (P) = \\{I\\} \\implies \\dfrac{d(B, (P))}{d(A, (P))} = \\placeholder[s2]{}",
+      "word_bank": [
+        "d(A, (P))",
+        "\\dfrac{IB}{IA}",
+        "\\dfrac{IA}{IB}",
+        "2\\,d(A, (P))"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "accepted_answers": [
+            "d(A, (P))"
+          ]
+        },
+        {
+          "slot_id": "s2",
+          "accepted_answers": [
+            "\\dfrac{IB}{IA}"
+          ]
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Khi $AB \\parallel (P)$, hai điểm $A$ và $B$ cách đều mặt phẳng $(P)$.",
+      "Khi $AB$ cắt $(P)$ tại $I$, dùng định lí Ta-lét: điểm nào ở **tử** thì đoạn nối tới $I$ cũng ở **tử**!",
+      "Vậy $\\dfrac{d(B, (P))}{d(A, (P))} = \\dfrac{IB}{IA}$."
+    ],
+    "solution": {
+      "text": "Song song thì khoảng cách bằng nhau; cắt nhau tại $I$ thì tỉ số khoảng cách bằng tỉ số đoạn tới $I$: $\\dfrac{d(B)}{d(A)} = \\dfrac{IB}{IA}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Tuyệt vời! Nắm chắc 2 quy tắc này là đổi mọi điểm khó về chân đường cao dễ dàng.",
+      "diagnostic_explanation": "Cẩn thận đừng đảo ngược tử và mẫu giữa $IA$ và $IB$!"
+    }
+  },
+  {
+    "id": "v2_g11_b26_s1_4",
+    "type": "mcq",
+    "status": "published",
+    "topic_id": "g11-b26",
+    "stage": 1,
+    "metadata": {
+      "id6": "1H8N5-1",
+      "grade": 11,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Bài 26",
+      "error_tags": [
+        "bay_ly_thuyet"
+      ]
+    },
+    "prompt": {
+      "text": "Đoạn thẳng $MN$ ($M \\in a, N \\in b$) được gọi là **đoạn vuông góc chung** của hai đường thẳng chéo nhau $a$ và $b$ khi:",
+      "assets": []
+    },
+    "interaction_data": {
+      "layout": "list",
+      "options": [
+        {
+          "id": "A",
+          "text": "$MN$ đồng thời cắt và vuông góc với cả $a$ lẫn $b$",
+          "is_true": true
+        },
+        {
+          "id": "B",
+          "text": "$MN$ vuông góc với $a$ và song song với $b$",
+          "is_true": false
+        },
+        {
+          "id": "C",
+          "text": "$MN$ chỉ cần vuông góc với $a$ và $b$, không cần cắt",
+          "is_true": false
+        },
+        {
+          "id": "D",
+          "text": "$MN$ cắt cả $a$ và $b$ nhưng không cần vuông góc",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Đường vuông góc chung của hai đường thẳng chéo nhau là **duy nhất**.",
+      "Nó phải vừa **cắt** vừa **vuông góc** với cả hai đường $a$ và $b$.",
+      "Chọn đáp án A."
+    ],
+    "solution": {
+      "text": "Đoạn vuông góc chung $MN$ ($M \\in a, N \\in b$) thỏa mãn $MN \\perp a$ và $MN \\perp b$, và $d(a, b) = MN$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác! Hai đường thẳng chéo nhau có duy nhất một đường vuông góc chung.",
+      "diagnostic_explanation": "Nhớ cả hai điều kiện: **cắt cả hai** VÀ **vuông góc với cả hai**!"
+    }
+  },
+  {
+    "id": "v2_g11_b26_s1_5",
+    "type": "speed_match",
+    "status": "published",
+    "topic_id": "g11-b26",
+    "stage": 1,
+    "metadata": {
+      "id6": "1H8N5-1",
+      "grade": 11,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Bài 26",
+      "error_tags": [
+        "nham_cong_thuc"
+      ]
+    },
+    "prompt": {
+      "text": "Ghép mỗi **loại khoảng cách** với **cách tính đúng** của nó:",
+      "assets": []
+    },
+    "interaction_data": {
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "$d(a, b)$ với $a \\parallel b$",
+          "right": "$d(M, b)$ với $M \\in a$ bất kỳ"
+        },
+        {
+          "id": "p2",
+          "left": "$d(a, (P))$ với $a \\parallel (P)$",
+          "right": "$d(M, (P))$ với $M \\in a$ bất kỳ"
+        },
+        {
+          "id": "p3",
+          "left": "$d((P), (Q))$ với $(P) \\parallel (Q)$",
+          "right": "$d(M, (Q))$ với $M \\in (P)$ bất kỳ"
+        },
+        {
+          "id": "p4",
+          "left": "$d(a, b)$ với $a, b$ chéo nhau",
+          "right": "Độ dài đoạn vuông góc chung $MN$"
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Mọi khoảng cách giữa các đối tượng song song đều quy về khoảng cách từ **1 điểm bất kỳ**.",
+      "Riêng hai đường chéo nhau thì dùng độ dài đoạn vuông góc chung (hoặc $d(a, (P))$ với $(P) \\supset b, (P) \\parallel a$).",
+      "Ghép đúng 4 cặp."
+    ],
+    "solution": {
+      "text": "Tất cả 4 định nghĩa khoảng cách chuẩn SGK KNTT 2026 Bài 26.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Nắm vững hệ thống công thức cực nét!",
+      "diagnostic_explanation": "Với hai đường chéo nhau, ta cũng có công thức $d(a, b) = d(a, (P))$ trong đó $(P)$ chứa $b$ và song song $a$."
+    }
+  },
+  {
+    "id": "v2_g11_b26_s1_6",
+    "type": "swipe_true_false",
+    "status": "published",
+    "topic_id": "g11-b26",
+    "stage": 1,
+    "metadata": {
+      "id6": "1H8H5-1",
+      "grade": 11,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "Exambank 1H8H5-1",
+      "error_tags": [
+        "bay_ly_thuyet"
+      ]
+    },
+    "prompt": {
+      "text": "Quẹt Đúng / Sai cho các mệnh đề sau về **khoảng cách trong không gian**:",
+      "assets": []
+    },
+    "interaction_data": {
+      "statements": [
+        {
+          "stmt_id": "t1",
+          "text": "Khoảng cách giữa hai đường thẳng chéo nhau bằng khoảng cách từ một đường đến mặt phẳng chứa đường kia và song song với nó.",
+          "is_true": true
+        },
+        {
+          "stmt_id": "t2",
+          "text": "Khoảng cách từ điểm $M$ đến mặt phẳng $(P)$ luôn lớn hơn hoặc bằng khoảng cách từ $M$ đến một đường thẳng bất kỳ nằm trong $(P)$.",
+          "is_true": false
+        },
+        {
+          "stmt_id": "t3",
+          "text": "Với mọi điểm $M$ nằm trong $(P)$ thì $d(M, (P)) = 0$.",
+          "is_true": true
+        },
+        {
+          "stmt_id": "t4",
+          "text": "Nếu $M$ là trung điểm đoạn $AB$ và $B \\in (P)$ thì $d(M, (P)) = \\dfrac{1}{2} d(A, (P))$.",
+          "is_true": true
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Kiểm tra T2: $d(M, (P))$ là đoạn ngắn nhất tới **toàn bộ** $(P)$, nên nó phải **nhỏ hơn hoặc bằng** khoảng cách tới mọi đường $a \\subset (P)$!",
+      "Ba ý còn lại (T1, T3, T4) đều đúng hoàn toàn.",
+      "Quẹt Đúng – Sai – Đúng – Đúng."
+    ],
+    "solution": {
+      "text": "T2 sai vì $d(M, (P)) \\le d(M, a)$ với mọi $a \\subset (P)$, không phải lớn hơn hoặc bằng.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác! Cứ thấy \"lớn hơn hoặc bằng\" là phát hiện ra bẫy ngay.",
+      "diagnostic_explanation": "Đoạn vuông góc đến mặt phẳng luôn là đường ngắn nhất."
+    }
+  },
+  {
+    "id": "v2_g11_b26_s1_7",
+    "type": "bucket_sorting",
+    "status": "published",
+    "topic_id": "g11-b26",
+    "stage": 1,
+    "metadata": {
+      "id6": "1H8H5-1",
+      "grade": 11,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Bài 26",
+      "error_tags": [
+        "nham_cong_thuc"
+      ]
+    },
+    "prompt": {
+      "text": "Cho đoạn thẳng $AB$ không nằm trong $(P)$ và $M$ là **trung điểm của $AB$**. Phân loại trường hợp đúng cho **$d(M, (P))$**:",
+      "assets": []
+    },
+    "interaction_data": {
+      "buckets": [
+        {
+          "id": "avg",
+          "label": "Bằng $\\dfrac{1}{2}d(A, (P))$ (nếu $B \\in (P)$)"
+        },
+        {
+          "id": "same",
+          "label": "Bằng $d(A, (P))$"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "content": "$B \\in (P)$ và $A \\notin (P)$",
+          "correct_bucket_id": "avg"
+        },
+        {
+          "id": "i2",
+          "content": "$AB \\parallel (P)$",
+          "correct_bucket_id": "same"
+        },
+        {
+          "id": "i3",
+          "content": "$A, B$ cùng phía $(P)$ và $d(A,(P)) = d(B,(P))$",
+          "correct_bucket_id": "same"
+        },
+        {
+          "id": "i4",
+          "content": "Đoạn $SA$ với $M$ trung điểm $SA$, $A \\in (P)$",
+          "correct_bucket_id": "avg"
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Khi $AB \\parallel (P)$ (hoặc $A, B$ cách đều và cùng phía $(P)$), mọi điểm trên $AB$ đều cách đều $(P)$.",
+      "Khi một đầu mút nằm trên $(P)$ ($B \\in (P)$ hoặc $A \\in (P)$), trung điểm $M$ có khoảng cách bằng một nửa đầu kia.",
+      "Phân loại đúng 2 – 2."
+    ],
+    "solution": {
+      "text": "Song song / cùng phía cách đều thì $d(M) = d(A)$; một đầu nằm trên $(P)$ thì trung điểm có $d(M) = \\dfrac{1}{2}d(A)$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Rất nhạy! Áp dụng cực tốt vào bài đổi điểm ở Chặng 4.",
+      "diagnostic_explanation": "Cẩn thận trường hợp $A, B$ **khác phía** và cách đều $(P)$: khi đó $M \\in (P)$ nên $d(M, (P)) = 0$!"
+    }
+  },
+  {
+    "id": "v2_g11_b26_drill_1",
+    "type": "speed_match",
+    "status": "published",
+    "topic_id": "g11-b26",
+    "stage": 1,
+    "metadata": {
+      "id6": "1H8N5-2",
+      "grade": 11,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Bài 26",
+      "error_tags": [
+        "nham_hinh_chieu"
+      ],
+      "node_role": "drill"
+    },
+    "prompt": {
+      "text": "Quan sát hình chóp $S.ABCD$ đáy **hình vuông** cạnh $a$, **$SA \\perp (ABCD)$**. Ghép mỗi khoảng cách với **giá trị đúng**:",
+      "assets": [
+        "/arena_bank/v2/assets/g11-b22_pyramid_sabcd.svg"
+      ]
+    },
+    "interaction_data": {
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "$d(S, (ABCD))$",
+          "right": "$SA$"
+        },
+        {
+          "id": "p2",
+          "left": "$d(B, (SAD))$",
+          "right": "$a$"
+        },
+        {
+          "id": "p3",
+          "left": "$d(D, (SAC))$",
+          "right": "$\\dfrac{a\\sqrt{2}}{2}$"
+        },
+        {
+          "id": "p4",
+          "left": "$d(C, (SAB))$",
+          "right": "$BC$"
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Vì $SA \\perp (ABCD)$ nên $d(S, (ABCD)) = SA$.",
+      "$BA \\perp (SAD) \\implies d(B, (SAD)) = AB = a$; $CB \\perp (SAB) \\implies d(C, (SAB)) = BC$.",
+      "$DO \\perp (SAC) \\implies d(D, (SAC)) = DO = \\dfrac{a\\sqrt{2}}{2}$."
+    ],
+    "solution": {
+      "text": "Nhận diện trực tiếp 4 đoạn vuông góc có sẵn ngay trên hình chóp $S.ABCD$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Nhìn phát ra ngay — đỡ tốn biết bao thời gian tính toán!",
+      "diagnostic_explanation": "Luôn kiểm tra xem đoạn vuông góc có **sẵn** trong hình không trước khi vẽ thêm nét phụ."
+    }
+  },
+  {
+    "id": "v2_g11_b26_drill_2",
+    "type": "speed_match",
+    "status": "published",
+    "topic_id": "g11-b26",
+    "stage": 1,
+    "metadata": {
+      "id6": "1H8N5-2",
+      "grade": 11,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Bài 26",
+      "error_tags": [
+        "nham_hinh_chieu"
+      ],
+      "node_role": "drill"
+    },
+    "prompt": {
+      "text": "Quan sát **hình lập phương $ABCD.A'B'C'D'$** cạnh $a$. Ghép mỗi khoảng cách với **độ dài đúng**:",
+      "assets": [
+        "/arena_bank/v2/assets/g11-b22_cube.svg"
+      ]
+    },
+    "interaction_data": {
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "$d(A', (ABCD))$",
+          "right": "$a$"
+        },
+        {
+          "id": "p2",
+          "left": "$d(A, C'C)$",
+          "right": "$a\\sqrt{2}$"
+        },
+        {
+          "id": "p3",
+          "left": "$d(D, (ACC'A'))$",
+          "right": "$\\dfrac{a\\sqrt{2}}{2}$"
+        },
+        {
+          "id": "p4",
+          "left": "$d(A'B', (ABCD))$",
+          "right": "$AA'$"
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Chân đường cao từ $A'$ xuống đáy là $A$, nên $d(A', (ABCD)) = AA' = a$.",
+      "Vì $AC \\perp CC'$, đoạn vuông góc từ $A$ đến đường thẳng $CC'$ là đường chéo $AC = a\\sqrt{2}$.",
+      "$DO \\perp (ACC'A')$ nên $d(D, (ACC'A')) = DO = \\dfrac{a\\sqrt{2}}{2}$."
+    ],
+    "solution": {
+      "text": "Tất cả 4 khoảng cách kinh điển trên hình lập phương cạnh $a$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Phản xạ cực nhanh!",
+      "diagnostic_explanation": "Đừng nhầm $d(A, CC') = a\\sqrt{2}$ (đường chéo mặt) với cạnh $a$!"
+    }
+  },
+  {
+    "id": "v2_g11_b26_drill_3",
+    "type": "mcq",
+    "status": "published",
+    "topic_id": "g11-b26",
+    "stage": 1,
+    "metadata": {
+      "id6": "1H8N5-2",
+      "grade": 11,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "Exambank 1H8N5-2",
+      "error_tags": [
+        "nham_hinh_chieu"
+      ],
+      "node_role": "drill"
+    },
+    "prompt": {
+      "text": "Cho hình chóp $S.ABCD$ đáy **hình chữ nhật** có $AB = a$, $AD = 2a$, $SA \\perp (ABCD)$. Khoảng cách giữa hai đường thẳng chéo nhau **$SA$ và $CD$** là:",
+      "assets": [
+        "/arena_bank/v2/assets/g11-b22_pyramid_sabcd.svg"
+      ]
+    },
+    "interaction_data": {
+      "layout": "grid2",
+      "options": [
+        {
+          "id": "A",
+          "text": "$2a$",
+          "is_true": true
+        },
+        {
+          "id": "B",
+          "text": "$a$",
+          "is_true": false
+        },
+        {
+          "id": "C",
+          "text": "$a\\sqrt{5}$",
+          "is_true": false
+        },
+        {
+          "id": "D",
+          "text": "$\\dfrac{a\\sqrt{5}}{2}$",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Kiểm tra xem $AD$ có vuông góc với cả $SA$ lẫn $CD$ không?",
+      "Có! $AD \\perp SA$ (vì $SA \\perp$ đáy) và $AD \\perp CD$ (hình chữ nhật).",
+      "Vậy $AD = 2a$ chính là đoạn vuông góc chung của $SA$ và $CD$."
+    ],
+    "solution": {
+      "text": "Vì $AD \\perp SA$ và $AD \\perp CD$ nên $d(SA, CD) = AD = 2a$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác! Có sẵn đoạn vuông góc chung $AD$ trên hình.",
+      "diagnostic_explanation": "Đừng nhầm $d(SA, CD) = AD = 2a$ với $d(SA, BC) = AB = a$!"
+    }
+  },
+  {
+    "id": "v2_g11_b26_drill_4",
+    "type": "elimination_drill",
+    "status": "published",
+    "topic_id": "g11-b26",
+    "stage": 1,
+    "metadata": {
+      "id6": "1H8N5-2",
+      "grade": 11,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "Exambank 1H8N5-2",
+      "error_tags": [
+        "nham_hinh_chieu"
+      ],
+      "node_role": "drill"
+    },
+    "prompt": {
+      "text": "Cho hình chóp $S.ABCD$ đáy **hình vuông** cạnh $a$, $SA \\perp (ABCD)$. Chạm để **loại 2 đoạn chắc chắn KHÔNG phải** là $d(A, (SBC))$:",
+      "assets": [
+        "/arena_bank/v2/assets/g11-b22_pyramid_sabcd.svg"
+      ]
+    },
+    "interaction_data": {
+      "layout": "text_list",
+      "time_limit_sec": 18,
+      "eliminate_count": 2,
+      "options": [
+        {
+          "id": "A",
+          "text": "Đường cao $AH$ hạ từ $A$ vuông góc $SB$",
+          "is_obviously_wrong": false
+        },
+        {
+          "id": "B",
+          "text": "Cạnh $AB$ (vì $AB$ không vuông góc với $SB$)",
+          "is_obviously_wrong": true
+        },
+        {
+          "id": "C",
+          "text": "Đường chéo $AC$ (vì $AC$ không vuông góc với $BC$)",
+          "is_obviously_wrong": true
+        },
+        {
+          "id": "D",
+          "text": "Hình chiếu vuông góc của $A$ xuống $(SBC)$",
+          "is_obviously_wrong": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Trong $\\triangle SAB$ vuông tại $A$, cạnh $AB$ có vuông góc với $SB$ không? Không!",
+      "Trong đáy vuông, đường chéo $AC$ có vuông góc với $BC$ không? Không (tạo góc $45^\\circ$)!",
+      "Loại B và C."
+    ],
+    "solution": {
+      "text": "Cả $AB$ và $AC$ đều không vuông góc với mặt phẳng $(SBC)$. Đoạn đúng là $AH \\perp SB$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Rất tỉnh táo! Đây chính là sai lầm số 1 khi học sinh làm bài khoảng cách.",
+      "diagnostic_explanation": "Trong chóp $S.ABCD$ ($SA \\perp$ đáy): $d(A, (SBC))$ **không bao giờ** bằng $AB$!"
+    }
+  },
+  {
+    "id": "v2_g11_b26_drill_5",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g11-b26",
+    "stage": 1,
+    "metadata": {
+      "id6": "1H8H5-2",
+      "grade": 11,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Bài 26",
+      "error_tags": [
+        "nham_cong_thuc"
+      ],
+      "node_role": "drill"
+    },
+    "prompt": {
+      "text": "Cho hình chóp $S.ABCD$ đáy vuông cạnh $a$, tâm $O$, $SA \\perp (ABCD)$. Điền hệ số đúng để **đổi điểm về chân đường cao $A$**:",
+      "assets": [
+        "/arena_bank/v2/assets/g11-b22_pyramid_sabcd.svg"
+      ]
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "d(D, (SBC)) = \\placeholder[s1]{}\\,d(A, (SBC)) \\quad ; \\quad d(O, (SBC)) = \\placeholder[s2]{}\\,d(A, (SBC))",
+      "word_bank": [
+        "1",
+        "\\dfrac{1}{2}",
+        "2",
+        "\\dfrac{1}{3}"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "accepted_answers": [
+            "1"
+          ]
+        },
+        {
+          "slot_id": "s2",
+          "accepted_answers": [
+            "\\dfrac{1}{2}"
+          ]
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Đường thẳng $AD \\parallel BC \\subset (SBC)$ nên $AD \\parallel (SBC) \\implies d(D) = 1 \\cdot d(A)$.",
+      "Đường thẳng $AO$ cắt $(SBC)$ tại $C$ với $OC = \\dfrac{1}{2}AC$, nên $d(O) = \\dfrac{1}{2} d(A)$.",
+      "Điền `1` và `1/2`."
+    ],
+    "solution": {
+      "text": "$AD \\parallel (SBC) \\implies d(D,(SBC)) = d(A,(SBC))$; $AC \\cap (SBC) = \\{C\\}, OC = \\dfrac{1}{2}AC \\implies d(O,(SBC)) = \\dfrac{1}{2}d(A,(SBC))$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Phản xạ đổi điểm cực đỉnh!",
+      "diagnostic_explanation": "Cũng kiểm tra thêm: $d(C, (SBD)) = d(A, (SBD))$ vì $O$ là trung điểm $AC$ và $O \\in (SBD)$!"
+    }
+  },
+  {
+    "id": "v2_g11_b26_drill_6",
+    "type": "swipe_true_false",
+    "status": "published",
+    "topic_id": "g11-b26",
+    "stage": 1,
+    "metadata": {
+      "id6": "1H8H5-2",
+      "grade": 11,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "Exambank 1H8H5-2",
+      "error_tags": [
+        "nham_hinh_chieu"
+      ],
+      "node_role": "drill"
+    },
+    "prompt": {
+      "text": "Cho **hình chóp tứ giác đều $S.ABCD$** tâm $O$, cạnh đáy $a$. Quẹt Đúng / Sai cho các khẳng định về khoảng cách:",
+      "assets": [
+        "/arena_bank/v2/assets/g11-b24_pyramid_so.svg"
+      ]
+    },
+    "interaction_data": {
+      "statements": [
+        {
+          "stmt_id": "t1",
+          "text": "$d(S, (ABCD)) = SO$.",
+          "is_true": true
+        },
+        {
+          "stmt_id": "t2",
+          "text": "$d(A, (SBC)) = 2\\,d(O, (SBC))$.",
+          "is_true": true
+        },
+        {
+          "stmt_id": "t3",
+          "text": "$d(O, (SBC))$ bằng đúng cạnh $OM$ (với $M$ là trung điểm $BC$).",
+          "is_true": false
+        },
+        {
+          "stmt_id": "t4",
+          "text": "$d(B, (SAC)) = \\dfrac{a\\sqrt{2}}{2}$.",
+          "is_true": true
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Ở T2: $AO$ cắt $(SBC)$ tại $C$ và $AC = 2OC$ nên $d(A, (SBC)) = 2\\,d(O, (SBC))$ — đúng!",
+      "Ở T3: $OM$ là khoảng cách từ $O$ đến đường $BC$, KHÔNG phải đến mặt $(SBC)$ (phải kẻ $OH \\perp SM$!).",
+      "Ở T4: $BO \\perp (SAC)$ nên $d(B, (SAC)) = BO = \\dfrac{a\\sqrt{2}}{2}$."
+    ],
+    "solution": {
+      "text": "T1, T2, T4 đúng; T3 sai vì $OM$ không vuông góc với $SM$, phải hạ $OH \\perp SM$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Quá tinh! Phân biệt ngay $OM = d(O, BC)$ và $OH = d(O, (SBC))$.",
+      "diagnostic_explanation": "Luôn nhớ $d(O, (SBC)) = OH < OM$!"
+    }
+  },
+  {
+    "id": "v2_g11_b26_drill_7",
+    "type": "mcq",
+    "status": "published",
+    "topic_id": "g11-b26",
+    "stage": 1,
+    "metadata": {
+      "id6": "1H8N5-2",
+      "grade": 11,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Bài 26",
+      "error_tags": [
+        "nham_hinh_chieu"
+      ],
+      "node_role": "drill"
+    },
+    "prompt": {
+      "text": "Cho **lăng trụ đứng $ABC.A'B'C'$** có đáy $\\triangle ABC$ là tam giác đều cạnh $a$ và chiều cao $AA' = 2a$. Khoảng cách giữa hai mặt đáy **$(ABC)$ và $(A'B'C')$** là:",
+      "assets": [
+        "/arena_bank/v2/assets/g11-b24_prism_abc.svg"
+      ]
+    },
+    "interaction_data": {
+      "layout": "grid2",
+      "options": [
+        {
+          "id": "A",
+          "text": "$2a$",
+          "is_true": true
+        },
+        {
+          "id": "B",
+          "text": "$a$",
+          "is_true": false
+        },
+        {
+          "id": "C",
+          "text": "$\\dfrac{a\\sqrt{3}}{2}$",
+          "is_true": false
+        },
+        {
+          "id": "D",
+          "text": "$a\\sqrt{5}$",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Hai mặt đáy của lăng trụ đứng song song với nhau.",
+      "Cạnh bên $AA'$ vuông góc với cả hai mặt đáy nên $AA'$ chính là chiều cao.",
+      "Đáp án là $2a$."
+    ],
+    "solution": {
+      "text": "$d((ABC), (A'B'C')) = AA' = 2a$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác! Rất nhanh và gọn.",
+      "diagnostic_explanation": "Chú ý: chỉ trong lăng trụ **đứng** thì khoảng cách giữa hai đáy mới bằng cạnh bên $AA'$!"
+    }
+  },
+  {
+    "id": "v2_g11_b26_p1_1",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b26",
+    "stage": 2,
+    "metadata": {
+      "id6": "1H8H5-2",
+      "grade": 11,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Bài 26",
+      "error_tags": [
+        "sai_tinh_toan"
+      ],
+      "node_role": "practice_1"
+    },
+    "prompt": {
+      "text": "Cho hình chóp $S.ABCD$ đáy vuông cạnh $a$, $SA \\perp (ABCD)$ và **$SA = a$**. Tính **$d(A, (SBC))$**.",
+      "assets": [
+        "/arena_bank/v2/assets/g11-b22_pyramid_sabcd.svg"
+      ]
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Kẻ $AH \\perp SB$ ($H \\in SB$). Vì $BC \\perp (SAB)$ nên $BC \\perp AH$, suy ra $AH \\perp \\placeholder[pl]{}$, tức $d(A, (SBC)) = AH$."
+          },
+          {
+            "kind": "math",
+            "text": "Trong $\\triangle SAB$ vuông cân tại $A$ ($SA = AB = a$): $AH = \\dfrac{SA\\cdot AB}{\\sqrt{SA^2 + AB^2}} = \\placeholder[ans]{}$."
+          }
+        ],
+        "slots": {
+          "pl": {
+            "accepted": [
+              "(SBC)"
+            ],
+            "bank": [
+              "(SBC)",
+              "(SCD)",
+              "(SBD)",
+              "(SAC)"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "\\dfrac{a\\sqrt{2}}{2}"
+            ],
+            "bank": [
+              "\\dfrac{a\\sqrt{2}}{2}",
+              "a\\sqrt{2}",
+              "\\dfrac{a\\sqrt{3}}{2}",
+              "\\dfrac{a}{2}"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Nhớ bài mẫu ở Bài 23: kẻ $AH \\perp SB$ thì $AH \\perp (SBC)$.",
+      "Áp dụng công thức $AH = \\dfrac{a\\cdot a}{\\sqrt{a^2 + a^2}} = \\dfrac{a}{\\sqrt{2}}$.",
+      "Trục căn thức được $\\dfrac{a\\sqrt{2}}{2}$."
+    ],
+    "solution": {
+      "text": "$d(A, (SBC)) = AH = \\dfrac{a\\cdot a}{a\\sqrt{2}} = \\dfrac{a\\sqrt{2}}{2}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Quá mượt! Đây là bài toán \"chân ái\" của cả chương khoảng cách.",
+      "diagnostic_explanation": "Trong tam giác vuông cân cạnh $a$, đường cao bằng nửa cạnh huyền: $\\dfrac{a\\sqrt{2}}{2}$."
+    }
+  },
+  {
+    "id": "v2_g11_b26_p1_2",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b26",
+    "stage": 2,
+    "metadata": {
+      "id6": "1H8H5-2",
+      "grade": 11,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "Exambank 1H8H5-2",
+      "error_tags": [
+        "sai_tinh_toan"
+      ],
+      "node_role": "practice_1"
+    },
+    "prompt": {
+      "text": "Cho hình chóp $S.ABCD$ đáy vuông cạnh $a$, $SA \\perp (ABCD)$ và **$SA = a\\sqrt{3}$**. Tính **$d(A, (SCD))$**.",
+      "assets": [
+        "/arena_bank/v2/assets/g11-b22_pyramid_sabcd.svg"
+      ]
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Kẻ $AK \\perp SD$ ($K \\in SD$). Vì $CD \\perp (SAD)$ nên $AK \\perp (SCD)$, suy ra $d(A, (SCD)) = AK$."
+          },
+          {
+            "kind": "math",
+            "text": "Tính $SD = \\sqrt{3a^2 + a^2} = \\placeholder[sd]{}$, do đó $AK = \\dfrac{SA\\cdot AD}{SD} = \\dfrac{a\\sqrt{3}\\cdot a}{2a} = \\placeholder[ans]{}$."
+          }
+        ],
+        "slots": {
+          "sd": {
+            "accepted": [
+              "2a"
+            ],
+            "bank": [
+              "2a",
+              "a\\sqrt{3}",
+              "a\\sqrt{2}",
+              "4a"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "\\dfrac{a\\sqrt{3}}{2}"
+            ],
+            "bank": [
+              "\\dfrac{a\\sqrt{3}}{2}",
+              "\\dfrac{a}{2}",
+              "a\\sqrt{3}",
+              "\\dfrac{a\\sqrt{2}}{2}"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Dùng Pythagore: $SD = \\sqrt{(a\\sqrt{3})^2 + a^2} = 2a$.",
+      "Thay vào $AK = \\dfrac{SA \\cdot AD}{SD}$.",
+      "Rút gọn $a$ được $\\dfrac{a\\sqrt{3}}{2}$."
+    ],
+    "solution": {
+      "text": "$SD = 2a \\implies d(A, (SCD)) = AK = \\dfrac{a\\sqrt{3}\\cdot a}{2a} = \\dfrac{a\\sqrt{3}}{2}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! Rất gọn và sạch.",
+      "diagnostic_explanation": "Kiểm tra nhanh: $\\dfrac{a\\sqrt{3}}{2} < a = AD$, hoàn toàn hợp lý!"
+    }
+  },
+  {
+    "id": "v2_g11_b26_p1_3",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b26",
+    "stage": 2,
+    "metadata": {
+      "id6": "1H8H5-2",
+      "grade": 11,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "Exambank 1H8H5-2",
+      "error_tags": [
+        "sai_tinh_toan"
+      ],
+      "node_role": "practice_1"
+    },
+    "prompt": {
+      "text": "Cho hình chóp $S.ABCD$ đáy **hình chữ nhật** có $AB = a$, $AD = 2a$, $SA \\perp (ABCD)$ và **$SA = 2a$**. Tính **$d(A, (SBC))$**.",
+      "assets": [
+        "/arena_bank/v2/assets/g11-b22_pyramid_sabcd.svg"
+      ]
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Kẻ $AH \\perp SB$ ($H \\in SB$) thì $AH \\perp (SBC)$. Ta có $SB = \\sqrt{SA^2 + AB^2} = \\placeholder[sb]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Suy ra $d(A, (SBC)) = \\dfrac{SA\\cdot AB}{SB} = \\dfrac{2a\\cdot a}{a\\sqrt{5}} = \\placeholder[ans]{}$."
+          }
+        ],
+        "slots": {
+          "sb": {
+            "accepted": [
+              "a\\sqrt{5}"
+            ],
+            "bank": [
+              "a\\sqrt{5}",
+              "a\\sqrt{3}",
+              "3a",
+              "2a\\sqrt{2}"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "\\dfrac{2a\\sqrt{5}}{5}"
+            ],
+            "bank": [
+              "\\dfrac{2a\\sqrt{5}}{5}",
+              "\\dfrac{2a}{5}",
+              "\\dfrac{a\\sqrt{5}}{5}",
+              "\\dfrac{2a\\sqrt{3}}{3}"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Trong $\\triangle SAB$, dùng $SA = 2a$ và $AB = a$ (KHÔNG dùng $AD = 2a$!).",
+      "Tính $SB = \\sqrt{4a^2 + a^2} = a\\sqrt{5}$.",
+      "Trục căn thức $\\dfrac{2a}{\\sqrt{5}} = \\dfrac{2a\\sqrt{5}}{5}$."
+    ],
+    "solution": {
+      "text": "$SB = a\\sqrt{5} \\implies d(A, (SBC)) = \\dfrac{2a\\cdot a}{a\\sqrt{5}} = \\dfrac{2a\\sqrt{5}}{5}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác! Không bị dữ kiện $AD = 2a$ làm phân tâm.",
+      "diagnostic_explanation": "Khi tính $d(A, (SBC))$, chỉ dùng cạnh $AB$ (không dùng $AD$)!"
+    }
+  },
+  {
+    "id": "v2_g11_b26_p1_4",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b26",
+    "stage": 2,
+    "metadata": {
+      "id6": "1H8V5-2",
+      "grade": 11,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "van_dung",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Bài 26",
+      "error_tags": [
+        "sai_tinh_toan"
+      ],
+      "node_role": "practice_1"
+    },
+    "prompt": {
+      "text": "Cho hình chóp $S.ABCD$ đáy **hình vuông** cạnh $a$, tâm $O$, $SA \\perp (ABCD)$ và **$SA = a$**. Tính **$d(A, (SBD))$**.",
+      "assets": [
+        "/arena_bank/v2/assets/g11-b22_pyramid_sabcd.svg"
+      ]
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Vì $BD \\perp (SAC)$, kẻ $AH \\perp SO$ ($H \\in SO$) thì $AH \\perp (SBD)$, suy ra $d(A, (SBD)) = AH$."
+          },
+          {
+            "kind": "math",
+            "text": "Với $AO = \\dfrac{a\\sqrt{2}}{2}$, ta có $\\dfrac{1}{AH^2} = \\dfrac{1}{SA^2} + \\dfrac{1}{AO^2} = \\dfrac{1}{a^2} + \\dfrac{2}{a^2} = \\placeholder[inv]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Suy ra $AH = \\placeholder[ans]{}$."
+          }
+        ],
+        "slots": {
+          "inv": {
+            "accepted": [
+              "\\dfrac{3}{a^2}"
+            ],
+            "bank": [
+              "\\dfrac{3}{a^2}",
+              "\\dfrac{2}{a^2}",
+              "\\dfrac{5}{a^2}",
+              "\\dfrac{3}{2a^2}"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "\\dfrac{a\\sqrt{3}}{3}"
+            ],
+            "bank": [
+              "\\dfrac{a\\sqrt{3}}{3}",
+              "\\dfrac{a\\sqrt{2}}{2}",
+              "\\dfrac{a}{3}",
+              "a\\sqrt{3}"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Nhớ bình phương $AO^2 = \\left(\\dfrac{a\\sqrt{2}}{2}\\right)^2 = \\dfrac{a^2}{2}$, nên $\\dfrac{1}{AO^2} = \\dfrac{2}{a^2}$!",
+      "Cộng lại: $\\dfrac{1}{a^2} + \\dfrac{2}{a^2} = \\dfrac{3}{a^2}$.",
+      "Nghịch đảo và lấy căn: $AH = \\dfrac{a}{\\sqrt{3}} = \\dfrac{a\\sqrt{3}}{3}$."
+    ],
+    "solution": {
+      "text": "$\\dfrac{1}{AH^2} = \\dfrac{1}{SA^2} + \\dfrac{1}{AO^2} = \\dfrac{3}{a^2} \\implies d(A, (SBD)) = \\dfrac{a\\sqrt{3}}{3}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Tuyệt vời! Chú ý bài này cũng chính là $d(A, (SBD))$ trong tam diện vuông $SA, AB, AD$ cạnh $a$.",
+      "diagnostic_explanation": "Mẹo nhớ siêu tốc: với $SA, AB, AD$ đôi một vuông góc, $\\dfrac{1}{d(A,(SBD))^2} = \\dfrac{1}{SA^2} + \\dfrac{1}{AB^2} + \\dfrac{1}{AD^2}$!"
+    }
+  },
+  {
+    "id": "v2_g11_b26_p1_5",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b26",
+    "stage": 2,
+    "metadata": {
+      "id6": "1H8H5-2",
+      "grade": 11,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "Exambank 1H8H5-2",
+      "error_tags": [
+        "nham_hinh_chieu"
+      ],
+      "node_role": "practice_1"
+    },
+    "prompt": {
+      "text": "Cho hình chóp $S.ABC$ đáy $\\triangle ABC$ **vuông tại $B$**, $AB = a$, $BC = a\\sqrt{3}$, $SA \\perp (ABC)$ và **$SA = a$**. Tính **$d(A, (SBC))$**.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Vì $BC \\perp AB$ và $BC \\perp SA$ nên $BC \\perp (SAB)$. Kẻ $AH \\perp SB$ ($H \\in SB$) thì $AH \\perp \\placeholder[pl]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Trong $\\triangle SAB$ vuông cân tại $A$ ($SA = AB = a$): $d(A, (SBC)) = AH = \\placeholder[ans]{}$."
+          }
+        ],
+        "slots": {
+          "pl": {
+            "accepted": [
+              "(SBC)"
+            ],
+            "bank": [
+              "(SBC)",
+              "(SAC)",
+              "(SAB)",
+              "(ABC)"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "\\dfrac{a\\sqrt{2}}{2}"
+            ],
+            "bank": [
+              "\\dfrac{a\\sqrt{2}}{2}",
+              "\\dfrac{a\\sqrt{3}}{2}",
+              "a",
+              "\\dfrac{a}{2}"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Vì đáy vuông tại $B$, $BC$ đã vuông góc sẵn với $AB$ nên chỉ cần dựng 1 nét $AH \\perp SB$!",
+      "Độ dài $BC = a\\sqrt{3}$ không cần dùng đến.",
+      "Trong $\\triangle SAB$ vuông cân cạnh $a$: $AH = \\dfrac{a\\sqrt{2}}{2}$."
+    ],
+    "solution": {
+      "text": "$AH \\perp SB$ và $BC \\perp (SAB) \\implies d(A,(SBC)) = AH = \\dfrac{a\\sqrt{2}}{2}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Quá gọn! Đáy vuông tại $B$ là dạng 1 nét cực kỳ nhanh.",
+      "diagnostic_explanation": "Phân biệt: nếu đáy không vuông tại $B$ thì phải kẻ **2 nét** ($AE \\perp BC$ rồi $AH \\perp SE$)."
+    }
+  },
+  {
+    "id": "v2_g11_b26_p1_6",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b26",
+    "stage": 2,
+    "metadata": {
+      "id6": "1H8V5-2",
+      "grade": 11,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "van_dung",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "Exambank 1H8V5-2",
+      "error_tags": [
+        "sai_tinh_toan"
+      ],
+      "node_role": "practice_1"
+    },
+    "prompt": {
+      "text": "Cho hình chóp $S.ABC$ đáy $\\triangle ABC$ **đều cạnh $a$**, $SA \\perp (ABC)$ và **$SA = \\dfrac{a}{2}$**. Tính **$d(A, (SBC))$**.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Gọi $M$ là trung điểm $BC$, ta có $AM \\perp BC$ và $AM = \\placeholder[am]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Kẻ $AH \\perp SM$ ($H \\in SM$) thì $AH \\perp (SBC)$. Tính $SM = \\sqrt{SA^2 + AM^2} = \\sqrt{\\dfrac{a^2}{4} + \\dfrac{3a^2}{4}} = \\placeholder[sm]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Vậy $d(A, (SBC)) = \\dfrac{SA\\cdot AM}{SM} = \\dfrac{\\tfrac{a}{2}\\cdot\\tfrac{a\\sqrt{3}}{2}}{a} = \\placeholder[ans]{}$."
+          }
+        ],
+        "slots": {
+          "am": {
+            "accepted": [
+              "\\dfrac{a\\sqrt{3}}{2}"
+            ],
+            "bank": [
+              "\\dfrac{a\\sqrt{3}}{2}",
+              "\\dfrac{a}{2}",
+              "a",
+              "\\dfrac{a\\sqrt{2}}{2}"
+            ]
+          },
+          "sm": {
+            "accepted": [
+              "a"
+            ],
+            "bank": [
+              "a",
+              "a\\sqrt{3}",
+              "\\dfrac{a\\sqrt{3}}{2}",
+              "2a"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "\\dfrac{a\\sqrt{3}}{4}"
+            ],
+            "bank": [
+              "\\dfrac{a\\sqrt{3}}{4}",
+              "\\dfrac{a\\sqrt{3}}{2}",
+              "\\dfrac{a}{4}",
+              "\\dfrac{a\\sqrt{2}}{4}"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Dạng 2 nét: nét 1 kẻ $AM \\perp BC$ ($M$ là trung điểm $BC$, $AM = \\dfrac{a\\sqrt{3}}{2}$).",
+      "Nét 2 kẻ $AH \\perp SM$. Tính $SM = \\sqrt{\\dfrac{1}{4} + \\dfrac{3}{4}}\\,a = a$ siêu đẹp!",
+      "Tích hai cạnh góc vuông chia $a$: $\\dfrac{a}{2} \\cdot \\dfrac{\\sqrt{3}}{2} = \\dfrac{a\\sqrt{3}}{4}$."
+    ],
+    "solution": {
+      "text": "$AM = \\dfrac{a\\sqrt{3}}{2}$, $SM = a \\implies d(A, (SBC)) = \\dfrac{a\\sqrt{3}}{4}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! Đúng 2 nét kinh điển của bài đáy tam giác đều.",
+      "diagnostic_explanation": "Kiểm tra $d = \\dfrac{a\\sqrt{3}}{4} \\approx 0{,}433a < SA = 0{,}5a$ — hoàn toàn hợp lý!"
+    }
+  },
+  {
+    "id": "v2_g11_b26_p1_7",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b26",
+    "stage": 2,
+    "metadata": {
+      "id6": "1H8V5-2",
+      "grade": 11,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "van_dung",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Bài 26",
+      "error_tags": [
+        "nham_cong_thuc"
+      ],
+      "node_role": "practice_1"
+    },
+    "prompt": {
+      "text": "Cho **tứ diện $OABC$** có $OA, OB, OC$ **đôi một vuông góc** và **$OA = OB = OC = a$**. Tính **$d(O, (ABC))$**.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Công thức tứ diện vuông (với $OH \\perp (ABC)$): $\\dfrac{1}{OH^2} = \\dfrac{1}{OA^2} + \\dfrac{1}{OB^2} + \\dfrac{1}{OC^2}$."
+          },
+          {
+            "kind": "math",
+            "text": "Thay số: $\\dfrac{1}{OH^2} = \\dfrac{1}{a^2} + \\dfrac{1}{a^2} + \\dfrac{1}{a^2} = \\placeholder[inv]{} \\implies OH = \\placeholder[ans]{}$."
+          }
+        ],
+        "slots": {
+          "inv": {
+            "accepted": [
+              "\\dfrac{3}{a^2}"
+            ],
+            "bank": [
+              "\\dfrac{3}{a^2}",
+              "\\dfrac{2}{a^2}",
+              "\\dfrac{1}{3a^2}",
+              "3a^2"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "\\dfrac{a\\sqrt{3}}{3}"
+            ],
+            "bank": [
+              "\\dfrac{a\\sqrt{3}}{3}",
+              "a\\sqrt{3}",
+              "\\dfrac{a}{3}",
+              "\\dfrac{a\\sqrt{6}}{3}"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Cộng 3 phân số bằng nhau: $\\dfrac{1}{a^2} + \\dfrac{1}{a^2} + \\dfrac{1}{a^2} = \\dfrac{3}{a^2}$.",
+      "Nghịch đảo: $OH^2 = \\dfrac{a^2}{3}$.",
+      "Khai căn trục mẫu: $OH = \\dfrac{a\\sqrt{3}}{3}$."
+    ],
+    "solution": {
+      "text": "$\\dfrac{1}{OH^2} = \\dfrac{3}{a^2} \\implies d(O, (ABC)) = \\dfrac{a\\sqrt{3}}{3}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! Công thức 3 nghịch đảo bình phương này siêu hữu ích cho mọi góc tường chữ L.",
+      "diagnostic_explanation": "Tương tự, nó cũng chính là khoảng cách từ đỉnh $A$ tới $(A'BD)$ trong hình lập phương cạnh $a$!"
+    }
+  },
+  {
+    "id": "v2_g11_b26_s2_1",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b26",
+    "stage": 2,
+    "metadata": {
+      "id6": "1H8H5-2",
+      "grade": 11,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Bài 26",
+      "error_tags": [
+        "nham_hinh_chieu"
+      ]
+    },
+    "prompt": {
+      "text": "Cho hình chóp $S.ABCD$ đáy vuông cạnh $a$, $SA \\perp (ABCD)$ và **$SA = a$**. Tính **$d(D, (SBC))$**.",
+      "assets": [
+        "/arena_bank/v2/assets/g11-b22_pyramid_sabcd.svg"
+      ]
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Vì $AD \\parallel BC$ nên $AD \\parallel (SBC)$, suy ra $d(D, (SBC)) = \\placeholder[eq]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Kẻ $AH \\perp SB$ ($SA = AB = a$), ta được $d(D, (SBC)) = AH = \\placeholder[ans]{}$."
+          }
+        ],
+        "slots": {
+          "eq": {
+            "accepted": [
+              "d(A, (SBC))"
+            ],
+            "bank": [
+              "d(A, (SBC))",
+              "2\\,d(A, (SBC))",
+              "\\dfrac{1}{2}d(A, (SBC))",
+              "AD"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "\\dfrac{a\\sqrt{2}}{2}"
+            ],
+            "bank": [
+              "\\dfrac{a\\sqrt{2}}{2}",
+              "a",
+              "a\\sqrt{2}",
+              "\\dfrac{a}{2}"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "$D$ không phải chân đường cao, nhưng $AD \\parallel BC \\subset (SBC)$.",
+      "Nên $d(D, (SBC)) = d(A, (SBC))$.",
+      "Tính $d(A, (SBC)) = \\dfrac{a\\sqrt{2}}{2}$."
+    ],
+    "solution": {
+      "text": "$AD \\parallel (SBC) \\implies d(D, (SBC)) = d(A, (SBC)) = \\dfrac{a\\sqrt{2}}{2}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! Đổi song song là phép đổi điểm nhanh nhất.",
+      "diagnostic_explanation": "Tương tự, $d(B, (SCD)) = d(A, (SCD))$ vì $AB \\parallel (SCD)$."
+    }
+  },
+  {
+    "id": "v2_g11_b26_s2_2",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b26",
+    "stage": 2,
+    "metadata": {
+      "id6": "1H8V5-2",
+      "grade": 11,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "van_dung",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "Exambank 1H8V5-2",
+      "error_tags": [
+        "sai_tinh_toan"
+      ]
+    },
+    "prompt": {
+      "text": "Cho hình chóp $S.ABCD$ đáy vuông cạnh $a$, tâm $O$, $SA \\perp (ABCD)$ và **$SA = a$**. Tính **$d(O, (SBC))$**.",
+      "assets": [
+        "/arena_bank/v2/assets/g11-b22_pyramid_sabcd.svg"
+      ]
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Đường thẳng $AO$ cắt $(SBC)$ tại điểm $C$ với $\\dfrac{CO}{CA} = \\placeholder[k]{}$, suy ra $d(O, (SBC)) = \\dfrac{1}{2}d(A, (SBC))$."
+          },
+          {
+            "kind": "math",
+            "text": "Vì $d(A, (SBC)) = \\dfrac{a\\sqrt{2}}{2}$ nên $d(O, (SBC)) = \\placeholder[ans]{}$."
+          }
+        ],
+        "slots": {
+          "k": {
+            "accepted": [
+              "\\dfrac{1}{2}"
+            ],
+            "bank": [
+              "\\dfrac{1}{2}",
+              "1",
+              "\\dfrac{1}{3}",
+              "2"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "\\dfrac{a\\sqrt{2}}{4}"
+            ],
+            "bank": [
+              "\\dfrac{a\\sqrt{2}}{4}",
+              "\\dfrac{a\\sqrt{2}}{2}",
+              "\\dfrac{a}{4}",
+              "a\\sqrt{2}"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Nối điểm cần tính $O$ với chân đường cao $A$: đường thẳng $AO$ kéo dài cắt $(SBC)$ đúng tại $C$.",
+      "Vì $O$ là trung điểm $AC$ nên $\\dfrac{d(O)}{d(A)} = \\dfrac{OC}{AC} = \\dfrac{1}{2}$.",
+      "Nhân đôi mẫu số: $\\dfrac{1}{2} \\cdot \\dfrac{a\\sqrt{2}}{2} = \\dfrac{a\\sqrt{2}}{4}$."
+    ],
+    "solution": {
+      "text": "$\\dfrac{d(O,(SBC))}{d(A,(SBC))} = \\dfrac{CO}{CA} = \\dfrac{1}{2} \\implies d(O,(SBC)) = \\dfrac{a\\sqrt{2}}{4}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác! Quá mượt.",
+      "diagnostic_explanation": "Luôn nhớ công thức vàng: nối điểm lạ với chân đường cao $A$, tìm giao điểm $I$ với mặt phẳng!"
+    }
+  },
+  {
+    "id": "v2_g11_b26_s2_3",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b26",
+    "stage": 2,
+    "metadata": {
+      "id6": "1H8V5-2",
+      "grade": 11,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "van_dung",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "Exambank 1H8V5-2",
+      "error_tags": [
+        "nham_hinh_chieu"
+      ]
+    },
+    "prompt": {
+      "text": "Cho hình chóp $S.ABCD$ đáy vuông cạnh $a$, tâm $O$, $SA \\perp (ABCD)$ và **$SA = a$**. Tính **$d(C, (SBD))$**.",
+      "assets": [
+        "/arena_bank/v2/assets/g11-b22_pyramid_sabcd.svg"
+      ]
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Đường thẳng $CA$ cắt $(SBD)$ tại $O$ là trung điểm $AC$, nên $\\dfrac{d(C, (SBD))}{d(A, (SBD))} = \\dfrac{OC}{OA} = \\placeholder[k]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Mà $d(A, (SBD)) = \\dfrac{a\\sqrt{3}}{3}$ (tứ diện vuông cạnh $a$), suy ra $d(C, (SBD)) = \\placeholder[ans]{}$."
+          }
+        ],
+        "slots": {
+          "k": {
+            "accepted": [
+              "1"
+            ],
+            "bank": [
+              "1",
+              "\\dfrac{1}{2}",
+              "2",
+              "\\dfrac{1}{3}"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "\\dfrac{a\\sqrt{3}}{3}"
+            ],
+            "bank": [
+              "\\dfrac{a\\sqrt{3}}{3}",
+              "\\dfrac{a\\sqrt{3}}{6}",
+              "\\dfrac{a\\sqrt{2}}{2}",
+              "\\dfrac{2a\\sqrt{3}}{3}"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Nối $C$ với chân đường cao $A$: đoạn $AC$ cắt mặt phẳng $(SBD)$ tại tâm $O$.",
+      "Vì $O$ là trung điểm $AC$ nên $OC = OA$, tỉ số bằng $1$!",
+      "Vậy $d(C, (SBD)) = d(A, (SBD)) = \\dfrac{a\\sqrt{3}}{3}$."
+    ],
+    "solution": {
+      "text": "$O$ là trung điểm $AC$ và $O \\in (SBD)$ nên $d(C, (SBD)) = d(A, (SBD)) = \\dfrac{a\\sqrt{3}}{3}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! Cặp điểm đối xứng qua mặt phẳng có khoảng cách bằng nhau.",
+      "diagnostic_explanation": "Thủ thuật đối xứng qua $O$ này giúp tiết kiệm rất nhiều dòng biến đổi!"
+    }
+  },
+  {
+    "id": "v2_g11_b26_s2_4",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b26",
+    "stage": 2,
+    "metadata": {
+      "id6": "1H8V5-2",
+      "grade": 11,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "van_dung",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "Exambank 1H8V5-2",
+      "error_tags": [
+        "sai_tinh_toan"
+      ]
+    },
+    "prompt": {
+      "text": "Cho hình chóp $S.ABCD$ đáy vuông cạnh $a$, $SA \\perp (ABCD)$, **$SA = a$**. Gọi $M$ là **trung điểm của $SA$**. Tính **$d(M, (SBC))$**.",
+      "assets": [
+        "/arena_bank/v2/assets/g11-b22_pyramid_sabcd.svg"
+      ]
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Đường thẳng $MA$ cắt $(SBC)$ tại điểm $S$. Vì $M$ là trung điểm $SA$ nên $\\dfrac{d(M, (SBC))}{d(A, (SBC))} = \\dfrac{SM}{SA} = \\placeholder[k]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Vì $d(A, (SBC)) = \\dfrac{a\\sqrt{2}}{2}$, suy ra $d(M, (SBC)) = \\placeholder[ans]{}$."
+          }
+        ],
+        "slots": {
+          "k": {
+            "accepted": [
+              "\\dfrac{1}{2}"
+            ],
+            "bank": [
+              "\\dfrac{1}{2}",
+              "1",
+              "\\dfrac{1}{3}",
+              "2"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "\\dfrac{a\\sqrt{2}}{4}"
+            ],
+            "bank": [
+              "\\dfrac{a\\sqrt{2}}{4}",
+              "\\dfrac{a\\sqrt{2}}{2}",
+              "\\dfrac{a}{4}",
+              "\\dfrac{a\\sqrt{2}}{8}"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Điểm $M$ nằm trên đường thẳng $SA$ cắt $(SBC)$ tại đỉnh $S$.",
+      "Tỉ số $\\dfrac{SM}{SA} = \\dfrac{1}{2}$.",
+      "Nhân $\\dfrac{1}{2}$ với $\\dfrac{a\\sqrt{2}}{2}$ được $\\dfrac{a\\sqrt{2}}{4}$."
+    ],
+    "solution": {
+      "text": "$\\dfrac{d(M,(SBC))}{d(A,(SBC))} = \\dfrac{SM}{SA} = \\dfrac{1}{2} \\implies d(M,(SBC)) = \\dfrac{a\\sqrt{2}}{4}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! Rất nhanh và tự nhiên.",
+      "diagnostic_explanation": "Lưu ý giao điểm của $MA$ với $(SBC)$ là $S$, không phải $B$!"
+    }
+  },
+  {
+    "id": "v2_g11_b26_s2_5",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b26",
+    "stage": 2,
+    "metadata": {
+      "id6": "1H8H5-2",
+      "grade": 11,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "Exambank 1H8H5-2",
+      "error_tags": [
+        "nham_hinh_chieu"
+      ]
+    },
+    "prompt": {
+      "text": "Cho hình chóp $S.ABCD$ đáy **hình chữ nhật** có $AB = a$, $AD = 2a$, $SA \\perp (ABCD)$. Gọi $M$ là **trung điểm của $SD$**. Tính **$d(M, (SAB))$**.",
+      "assets": [
+        "/arena_bank/v2/assets/g11-b22_pyramid_sabcd.svg"
+      ]
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Đường thẳng $MD$ cắt $(SAB)$ tại $S$ với $\\dfrac{SM}{SD} = \\placeholder[k]{}$, suy ra $d(M, (SAB)) = \\dfrac{1}{2}d(D, (SAB))$."
+          },
+          {
+            "kind": "math",
+            "text": "Vì $DA \\perp (SAB)$ nên $d(D, (SAB)) = AD = 2a \\implies d(M, (SAB)) = \\placeholder[ans]{}$."
+          }
+        ],
+        "slots": {
+          "k": {
+            "accepted": [
+              "\\dfrac{1}{2}"
+            ],
+            "bank": [
+              "\\dfrac{1}{2}",
+              "1",
+              "2",
+              "\\dfrac{1}{3}"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "a"
+            ],
+            "bank": [
+              "a",
+              "2a",
+              "\\dfrac{a}{2}",
+              "a\\sqrt{2}"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Từ $M$ chuyển về $D$ (vì $MS = \\dfrac{1}{2}DS$).",
+      "Mà $DA \\perp AB$ và $DA \\perp SA \\implies DA \\perp (SAB)$, nên $d(D, (SAB)) = AD = 2a$.",
+      "Chia đôi ra $d(M, (SAB)) = a$."
+    ],
+    "solution": {
+      "text": "$d(M, (SAB)) = \\dfrac{1}{2}d(D, (SAB)) = \\dfrac{1}{2}AD = a$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Siêu gọn! Nhìn ra ngay $DA \\perp (SAB)$ là xong bài.",
+      "diagnostic_explanation": "Không cần vẽ thêm một nét phụ nào cả!"
+    }
+  },
+  {
+    "id": "v2_g11_b26_s2_6",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b26",
+    "stage": 2,
+    "metadata": {
+      "id6": "1H8V5-2",
+      "grade": 11,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "van_dung",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "Exambank 1H8V5-2",
+      "error_tags": [
+        "sai_tinh_toan"
+      ]
+    },
+    "prompt": {
+      "text": "Cho hình chóp $S.ABC$ đáy $\\triangle ABC$ **đều cạnh $a$**, $SA \\perp (ABC)$ và **$SA = a$**. Gọi $G$ là **trọng tâm $\\triangle ABC$**. Tính **$d(G, (SBC))$**.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Gọi $M$ là trung điểm $BC$. Đường $AG$ cắt $(SBC)$ tại $M$ với $\\dfrac{GM}{AM} = \\placeholder[k]{}$, nên $d(G, (SBC)) = \\dfrac{1}{3}d(A, (SBC))$."
+          },
+          {
+            "kind": "math",
+            "text": "Có $AM = \\dfrac{a\\sqrt{3}}{2}$, $SA = a \\implies \\dfrac{1}{d(A)^2} = \\dfrac{1}{a^2} + \\dfrac{4}{3a^2} = \\dfrac{7}{3a^2} \\implies d(A) = \\dfrac{a\\sqrt{21}}{7}$."
+          },
+          {
+            "kind": "math",
+            "text": "Vậy $d(G, (SBC)) = \\dfrac{1}{3} \\cdot \\dfrac{a\\sqrt{21}}{7} = \\placeholder[ans]{}$."
+          }
+        ],
+        "slots": {
+          "k": {
+            "accepted": [
+              "\\dfrac{1}{3}"
+            ],
+            "bank": [
+              "\\dfrac{1}{3}",
+              "\\dfrac{2}{3}",
+              "\\dfrac{1}{2}",
+              "1"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "\\dfrac{a\\sqrt{21}}{21}"
+            ],
+            "bank": [
+              "\\dfrac{a\\sqrt{21}}{21}",
+              "\\dfrac{a\\sqrt{21}}{7}",
+              "\\dfrac{2a\\sqrt{21}}{21}",
+              "\\dfrac{a\\sqrt{3}}{6}"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Trọng tâm $G$ chia trung tuyến $AM$ theo tỉ lệ $AG = \\dfrac{2}{3}AM$, $GM = \\dfrac{1}{3}AM$.",
+      "Vì $M \\in (SBC)$, lấy tỉ số đoạn nối tới $M$: $\\dfrac{d(G)}{d(A)} = \\dfrac{GM}{AM} = \\dfrac{1}{3}$!",
+      "Chia $d(A) = \\dfrac{a\\sqrt{21}}{7}$ cho $3$ được $\\dfrac{a\\sqrt{21}}{21}$."
+    ],
+    "solution": {
+      "text": "$\\dfrac{d(G,(SBC))}{d(A,(SBC))} = \\dfrac{GM}{AM} = \\dfrac{1}{3} \\implies d(G,(SBC)) = \\dfrac{a\\sqrt{21}}{21}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác! Rất nhiều học sinh bị lừa dùng $\\dfrac{2}{3}$ thay vì $\\dfrac{1}{3}$.",
+      "diagnostic_explanation": "Mẹo nhớ: $G$ nằm **gần** cạnh $BC$ (và mặt $(SBC)$) hơn $A$, nên khoảng cách phải nhỏ hơn ($\\dfrac{1}{3}$, không phải $\\dfrac{2}{3}$!)."
+    }
+  },
+  {
+    "id": "v2_g11_b26_s2_7",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b26",
+    "stage": 2,
+    "metadata": {
+      "id6": "1H8V5-2",
+      "grade": 11,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "van_dung",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "Exambank 1H8V5-2",
+      "error_tags": [
+        "sai_tinh_toan"
+      ]
+    },
+    "prompt": {
+      "text": "Cho **hình chóp tứ giác đều $S.ABCD$** tâm $O$, cạnh đáy $a$, chiều cao **$SO = \\dfrac{a\\sqrt{3}}{2}$**. Tính **$d(A, (SBC))$**.",
+      "assets": [
+        "/arena_bank/v2/assets/g11-b24_pyramid_so.svg"
+      ]
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Chuyển về chân đường cao $O$: $AO$ cắt $(SBC)$ tại $C$ với $AC = 2OC$, nên $d(A, (SBC)) = \\placeholder[k]{}\\,d(O, (SBC))$."
+          },
+          {
+            "kind": "math",
+            "text": "Gọi $M$ là trung điểm $BC$: $OM = \\dfrac{a}{2}$, $SO = \\dfrac{a\\sqrt{3}}{2} \\implies SM = \\sqrt{\\dfrac{a^2}{4} + \\dfrac{3a^2}{4}} = a$."
+          },
+          {
+            "kind": "math",
+            "text": "Có $d(O, (SBC)) = \\dfrac{SO\\cdot OM}{SM} = \\dfrac{a\\sqrt{3}}{4} \\implies d(A, (SBC)) = \\placeholder[ans]{}$."
+          }
+        ],
+        "slots": {
+          "k": {
+            "accepted": [
+              "2"
+            ],
+            "bank": [
+              "2",
+              "\\dfrac{1}{2}",
+              "1",
+              "3"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "\\dfrac{a\\sqrt{3}}{2}"
+            ],
+            "bank": [
+              "\\dfrac{a\\sqrt{3}}{2}",
+              "\\dfrac{a\\sqrt{3}}{4}",
+              "a\\sqrt{3}",
+              "\\dfrac{a}{2}"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Trong chóp đều, chân đường cao là tâm $O$ (không phải $A$!).",
+      "Tính trước $d(O, (SBC)) = \\dfrac{SO\\cdot OM}{SM} = \\dfrac{\\tfrac{a\\sqrt{3}}{2}\\cdot\\tfrac{a}{2}}{a} = \\dfrac{a\\sqrt{3}}{4}$.",
+      "Nhân $2$ lên được $d(A, (SBC)) = \\dfrac{a\\sqrt{3}}{2}$."
+    ],
+    "solution": {
+      "text": "$d(O,(SBC)) = \\dfrac{a\\sqrt{3}}{4} \\implies d(A,(SBC)) = 2\\,d(O,(SBC)) = \\dfrac{a\\sqrt{3}}{2}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Tuyệt đỉnh! Rất nhiều đề thi hay hỏi ngược từ đỉnh $A$ để bắt bạn nhân $2$.",
+      "diagnostic_explanation": "Trong chóp đều, **luôn tính $d(O, \text{mặt bên})$ trước** rồi mới nhân $2$ ra $d(A)$!"
+    }
+  },
+  {
+    "id": "v2_g11_b26_lp_1",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b26",
+    "stage": 3,
+    "metadata": {
+      "id6": "1H8V5-3",
+      "grade": 11,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "van_dung",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Bài 26",
+      "error_tags": [
+        "nham_hinh_chieu"
+      ],
+      "node_role": "leapfrog"
+    },
+    "prompt": {
+      "text": "Cho hình chóp $S.ABCD$ đáy **hình chữ nhật** có $AB = a$, $AD = 2a$, $SA \\perp (ABCD)$. Tính **$d(SA, BC)$** và **$d(SA, CD)$**.",
+      "assets": [
+        "/arena_bank/v2/assets/g11-b22_pyramid_sabcd.svg"
+      ]
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Vì $AB \\perp SA$ và $AB \\perp BC$ nên đoạn vuông góc chung của $SA$ và $BC$ là $AB \\implies d(SA, BC) = \\placeholder[d1]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Tương tự, $AD \\perp SA$ và $AD \\perp CD$ nên $d(SA, CD) = \\placeholder[d2]{}$."
+          }
+        ],
+        "slots": {
+          "d1": {
+            "accepted": [
+              "a"
+            ],
+            "bank": [
+              "a",
+              "2a",
+              "a\\sqrt{5}",
+              "\\dfrac{a}{2}"
+            ]
+          },
+          "d2": {
+            "accepted": [
+              "2a"
+            ],
+            "bank": [
+              "2a",
+              "a",
+              "a\\sqrt{5}",
+              "\\dfrac{2a\\sqrt{5}}{5}"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Tìm đoạn vừa vuông góc với $SA$ vừa vuông góc với cạnh đáy tương ứng.",
+      "$AB$ nối $SA$ và $BC$ vuông góc cả hai $\\implies d(SA, BC) = AB = a$.",
+      "$AD$ nối $SA$ và $CD$ vuông góc cả hai $\\implies d(SA, CD) = AD = 2a$."
+    ],
+    "solution": {
+      "text": "$d(SA, BC) = AB = a$ và $d(SA, CD) = AD = 2a$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Mở màn quá gọn! Đoạn vuông góc chung lộ ngay trên mặt đáy.",
+      "diagnostic_explanation": "Kiểm tra xem $SA$ có vuông góc với mặt đáy chứa đoạn vuông góc chung không."
+    }
+  },
+  {
+    "id": "v2_g11_b26_lp_2",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b26",
+    "stage": 3,
+    "metadata": {
+      "id6": "1H8V5-3",
+      "grade": 11,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "van_dung",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "Exambank 1H8V5-3",
+      "error_tags": [
+        "nham_hinh_chieu"
+      ],
+      "node_role": "leapfrog"
+    },
+    "prompt": {
+      "text": "Cho hình chóp $S.ABCD$ đáy **hình vuông** cạnh $a$, tâm $O$, $SA \\perp (ABCD)$. Tính **$d(SA, BD)$**.",
+      "assets": [
+        "/arena_bank/v2/assets/g11-b22_pyramid_sabcd.svg"
+      ]
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Vì $SA \\perp (ABCD)$ nên $SA \\perp AO$. Lại có $ABCD$ là hình vuông nên $AO \\perp \\placeholder[s1]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Vậy $AO$ là đoạn vuông góc chung của $SA$ và $BD$, suy ra $d(SA, BD) = AO = \\placeholder[ans]{}$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "BD"
+            ],
+            "bank": [
+              "BD",
+              "BC",
+              "CD",
+              "AB"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "\\dfrac{a\\sqrt{2}}{2}"
+            ],
+            "bank": [
+              "\\dfrac{a\\sqrt{2}}{2}",
+              "a\\sqrt{2}",
+              "a",
+              "\\dfrac{a}{2}"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Chỉ cần hạ đường vuông góc từ chân đường cao $A$ xuống $BD$ ngay trong mặt đáy!",
+      "Trong hình vuông, hình chiếu của $A$ lên $BD$ chính là tâm $O$.",
+      "Độ dài $AO = \\dfrac{AC}{2} = \\dfrac{a\\sqrt{2}}{2}$."
+    ],
+    "solution": {
+      "text": "$AO \\perp SA$ và $AO \\perp BD \\implies d(SA, BD) = AO = \\dfrac{a\\sqrt{2}}{2}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác! Mẹo tổng quát: $d(SA, \text{đường } b subset \text{đáy}) = d(A, b)$!",
+      "diagnostic_explanation": "Ghi nhớ quy tắc vàng này: mọi đường nằm dưới đáy đều quy về khoảng cách từ $A$ đến đường đó."
+    }
+  },
+  {
+    "id": "v2_g11_b26_lp_3",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b26",
+    "stage": 3,
+    "metadata": {
+      "id6": "1H8V5-3",
+      "grade": 11,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "van_dung",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Bài 26",
+      "error_tags": [
+        "nham_hinh_chieu"
+      ],
+      "node_role": "leapfrog"
+    },
+    "prompt": {
+      "text": "Cho hình chóp $S.ABCD$ đáy **hình vuông** cạnh $a$, $SA \\perp (ABCD)$ và **$SA = a$**. Tính **$d(AD, SB)$**.",
+      "assets": [
+        "/arena_bank/v2/assets/g11-b22_pyramid_sabcd.svg"
+      ]
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Chọn mặt phẳng chứa $SB$ và song song với $AD$: đó là mặt phẳng $\\placeholder[pl]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Do đó $d(AD, SB) = d(AD, (SBC)) = d(A, (SBC)) = \\placeholder[ans]{}$."
+          }
+        ],
+        "slots": {
+          "pl": {
+            "accepted": [
+              "(SBC)"
+            ],
+            "bank": [
+              "(SBC)",
+              "(SCD)",
+              "(SBD)",
+              "(SAD)"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "\\dfrac{a\\sqrt{2}}{2}"
+            ],
+            "bank": [
+              "\\dfrac{a\\sqrt{2}}{2}",
+              "a",
+              "a\\sqrt{2}",
+              "\\dfrac{a}{2}"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Vì $AD \\parallel BC$ nên mặt phẳng $(SBC)$ chứa $SB$ và song song với $AD$!",
+      "Chuyển $d(AD, SB)$ thành $d(A, (SBC))$.",
+      "Kẻ $AH \\perp SB$ trong tam giác vuông cân cạnh $a$: $AH = \\dfrac{a\\sqrt{2}}{2}$."
+    ],
+    "solution": {
+      "text": "$AD \\parallel (SBC) \\implies d(AD, SB) = d(A, (SBC)) = \\dfrac{a\\sqrt{2}}{2}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Quá đẹp! Kĩ thuật chọn mặt phẳng song song biến bài chéo nhau thành bài chân đường cao.",
+      "diagnostic_explanation": "Bước khó nhất chỉ là chọn mặt phẳng $(SBC) \\supset SB$ song song với $AD$."
+    }
+  },
+  {
+    "id": "v2_g11_b26_lp_4",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b26",
+    "stage": 3,
+    "metadata": {
+      "id6": "1H8V5-3",
+      "grade": 11,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "van_dung",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "Exambank 1H8V5-3",
+      "error_tags": [
+        "nham_hinh_chieu"
+      ],
+      "node_role": "leapfrog"
+    },
+    "prompt": {
+      "text": "Cho hình chóp $S.ABCD$ đáy **hình vuông** cạnh $a$, $SA \\perp (ABCD)$ và **$SA = 2a$**. Tính **$d(CD, SB)$**.",
+      "assets": [
+        "/arena_bank/v2/assets/g11-b22_pyramid_sabcd.svg"
+      ]
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Vì $CD \\parallel AB$ nên $CD \\parallel \\placeholder[pl]{}$, suy ra $d(CD, SB) = d(CD, (SAB)) = d(D, (SAB))$."
+          },
+          {
+            "kind": "math",
+            "text": "Vì $DA \\perp (SAB)$ nên $d(D, (SAB)) = AD = \\placeholder[ans]{}$."
+          }
+        ],
+        "slots": {
+          "pl": {
+            "accepted": [
+              "(SAB)"
+            ],
+            "bank": [
+              "(SAB)",
+              "(SBC)",
+              "(SAD)",
+              "(SBD)"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "a"
+            ],
+            "bank": [
+              "a",
+              "2a",
+              "\\dfrac{a\\sqrt{2}}{2}",
+              "\\dfrac{2a\\sqrt{5}}{5}"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Mặt phẳng chứa $SB$ và song song với $CD$ chính là $(SAB)$ (vì $CD \\parallel AB$)!",
+      "Suy ra $d(CD, SB) = d(D, (SAB))$.",
+      "Mà $DA \\perp (SAB)$ sẵn nên đáp án ngay là $AD = a$ (không cần dùng $SA = 2a$!)."
+    ],
+    "solution": {
+      "text": "$CD \\parallel (SAB) \\implies d(CD, SB) = d(D, (SAB)) = AD = a$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác! Rất nhiều bạn hì hục tính $AH$ rồi mới nhận ra đáp số chỉ là cạnh đáy $a$.",
+      "diagnostic_explanation": "Cứ thử cặp mặt chứa $SB$ song song $CD$ trước — kết quả đơn giản bất ngờ!"
+    }
+  },
+  {
+    "id": "v2_g11_b26_lp_5",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b26",
+    "stage": 3,
+    "metadata": {
+      "id6": "1H8V5-3",
+      "grade": 11,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "van_dung",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "Exambank 1H8V5-3",
+      "error_tags": [
+        "nham_hinh_chieu"
+      ],
+      "node_role": "leapfrog"
+    },
+    "prompt": {
+      "text": "Cho **hình lập phương $ABCD.A'B'C'D'$** cạnh $a$. Tính **$d(AA', BD)$** và **$d(AA', B'C)$**.",
+      "assets": [
+        "/arena_bank/v2/assets/g11-b22_cube.svg"
+      ]
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Vì $AA' \\perp (ABCD)$, ta có $d(AA', BD) = d(A, BD) = AO = \\placeholder[d1]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Vì $AA' \\parallel (BCC'B')$ chứa $B'C$ nên $d(AA', B'C) = d(A, (BCC'B')) = AB = \\placeholder[d2]{}$."
+          }
+        ],
+        "slots": {
+          "d1": {
+            "accepted": [
+              "\\dfrac{a\\sqrt{2}}{2}"
+            ],
+            "bank": [
+              "\\dfrac{a\\sqrt{2}}{2}",
+              "a",
+              "a\\sqrt{2}",
+              "\\dfrac{a}{2}"
+            ]
+          },
+          "d2": {
+            "accepted": [
+              "a"
+            ],
+            "bank": [
+              "a",
+              "\\dfrac{a\\sqrt{2}}{2}",
+              "a\\sqrt{2}",
+              "a\\sqrt{3}"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Mọi đường trong mặt đáy $(ABCD)$ đều quy về $d(A, BD) = AO = \\dfrac{a\\sqrt{2}}{2}$.",
+      "Với $B'C$: nằm trọn trong mặt $(BCC'B')$ song song với $AA'$, nên khoảng cách chính là $AB = a$!",
+      "Điền $\\dfrac{a\\sqrt{2}}{2}$ và $a$."
+    ],
+    "solution": {
+      "text": "$d(AA', BD) = AO = \\dfrac{a\\sqrt{2}}{2}$ và $d(AA', B'C) = d(AA', (BCC'B')) = AB = a$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Rất nhanh! Đúng bản chất hình lập phương.",
+      "diagnostic_explanation": "Thủ thuật mặt bên song song giúp tính $d(AA', B'C)$ trong đúng 1 giây."
+    }
+  },
+  {
+    "id": "v2_g11_b26_lp_6",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b26",
+    "stage": 3,
+    "metadata": {
+      "id6": "1H8V5-3",
+      "grade": 11,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "van_dung",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Bài 26",
+      "error_tags": [
+        "nham_hinh_chieu"
+      ],
+      "node_role": "leapfrog"
+    },
+    "prompt": {
+      "text": "Cho **hình lập phương $ABCD.A'B'C'D'$** cạnh $a$. Tính **$d(AB, B'D')$**.",
+      "assets": [
+        "/arena_bank/v2/assets/g11-b22_cube.svg"
+      ]
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Đường thẳng $AB$ nằm trong $(ABCD)$, đường thẳng $B'D'$ nằm trong $(A'B'C'D')$ và hai mặt này $\\placeholder[rel]{}$ với nhau."
+          },
+          {
+            "kind": "math",
+            "text": "Do đó $d(AB, B'D') = d((ABCD), (A'B'C'D')) = AA' = \\placeholder[ans]{}$."
+          }
+        ],
+        "slots": {
+          "rel": {
+            "accepted": [
+              "song song"
+            ],
+            "bank": [
+              "song song",
+              "vuông góc",
+              "cắt nhau",
+              "trùng nhau"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "a"
+            ],
+            "bank": [
+              "a",
+              "a\\sqrt{2}",
+              "\\dfrac{a\\sqrt{2}}{2}",
+              "a\\sqrt{3}"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "$AB \\subset (ABCD)$ và $B'D' \\subset (A'B'C'D')$.",
+      "Hai mặt đáy đối diện của hình lập phương song song với nhau.",
+      "Nên khoảng cách bằng đúng $AA' = a$."
+    ],
+    "solution": {
+      "text": "$d(AB, B'D') = d((ABCD), (A'B'C'D')) = AA' = a$ (đoạn vuông góc chung chính là $BB'$!).",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Quá tinh tế! Thật ra $BB' \\perp AB$ và $BB' \\perp B'D'$ luôn.",
+      "diagnostic_explanation": "Khi hai đường nằm trên hai mặt phẳng song song và có đường nối vuông góc cả hai thì khoảng cách bằng khoảng cách hai mặt đó!"
+    }
+  },
+  {
+    "id": "v2_g11_b26_lp_7",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b26",
+    "stage": 3,
+    "metadata": {
+      "id6": "1H8V5-3",
+      "grade": 11,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "van_dung",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "Exambank 1H8V5-3",
+      "error_tags": [
+        "sai_tinh_toan"
+      ],
+      "node_role": "leapfrog"
+    },
+    "prompt": {
+      "text": "Cho **hình hộp chữ nhật** $ABCD.A'B'C'D'$ có **$AB = 3a$**, **$AD = 4a$**, **$AA' = 5a$**. Tính **$d(AC, B'D')$** và **$d(AA', BD)$**.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Vì $AC \\subset (ABCD)$ và $B'D' \\subset (A'B'C'D')$ song song nhau nên $d(AC, B'D') = AA' = \\placeholder[d1]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Tính $BD = \\sqrt{(3a)^2 + (4a)^2} = 5a$. Trong $\\triangle ABD$ vuông tại $A$: $d(AA', BD) = d(A, BD) = \\dfrac{AB\\cdot AD}{BD} = \\placeholder[d2]{}$."
+          }
+        ],
+        "slots": {
+          "d1": {
+            "accepted": [
+              "5a"
+            ],
+            "bank": [
+              "5a",
+              "3a",
+              "4a",
+              "5a\\sqrt{2}"
+            ]
+          },
+          "d2": {
+            "accepted": [
+              "\\dfrac{12a}{5}"
+            ],
+            "bank": [
+              "\\dfrac{12a}{5}",
+              "\\dfrac{5a}{2}",
+              "\\dfrac{7a}{5}",
+              "2a"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Hai đường chéo ở hai mặt đáy song song có khoảng cách đúng bằng chiều cao $AA' = 5a$.",
+      "Với $d(AA', BD)$: hạ đường cao từ $A$ xuống $BD$ trong $\\triangle ABD$ vuông tại $A$.",
+      "Tính $\\dfrac{3a \\cdot 4a}{5a} = \\dfrac{12a}{5}$."
+    ],
+    "solution": {
+      "text": "$d(AC, B'D') = 5a$ và $d(AA', BD) = \\dfrac{3a\\cdot 4a}{5a} = \\dfrac{12a}{5}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! Đừng bao giờ lấy $AO = \\dfrac{BD}{2}$ trong hình chữ nhật vì $AO$ không vuông góc với $BD$!",
+      "diagnostic_explanation": "Cạm bẫy rất hay gặp: trong hình **chữ nhật** ($AB \\ne AD$), đường cao từ $A$ xuống $BD$ là $\\dfrac{12a}{5} = 2{,}4a$, **không phải** $AO = 2{,}5a$!"
+    }
+  },
+  {
+    "id": "v2_g11_b26_s3_1",
+    "type": "spot_the_mistake",
+    "status": "published",
+    "topic_id": "g11-b26",
+    "stage": 3,
+    "metadata": {
+      "id6": "1H8H5-2",
+      "grade": 11,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "Exambank 1H8H5-2",
+      "error_tags": [
+        "nham_hinh_chieu"
+      ]
+    },
+    "prompt": {
+      "text": "Xét lời giải tính **$d(A, (SBC))$** cho hình chóp $S.ABCD$ đáy vuông cạnh $a$, $SA \\perp (ABCD)$, $SA = a$. **Bài giải này sai từ bước nào?**",
+      "assets": []
+    },
+    "interaction_data": {
+      "solution_lines": [
+        {
+          "id": "L1",
+          "content": "Ta có cạnh $AB \\subset (ABCD)$ và điểm $B$ nằm trên mặt phẳng $(SBC)$."
+        },
+        {
+          "id": "L2",
+          "content": "Do $ABCD$ là hình vuông nên $AB \\perp BC$, suy ra $AB \\perp (SBC)$."
+        },
+        {
+          "id": "L3",
+          "content": "Vậy khoảng cách từ $A$ đến $(SBC)$ là $d(A, (SBC)) = AB = a$."
+        }
+      ],
+      "mistake_line_id": "L2",
+      "corrected_line": "Chỉ có $AB \\perp BC$ chưa đủ! $AB$ không vuông góc với $SB$. Phải kẻ $AH \\perp SB$ mới được $AH \\perp (SBC)$ và $d = \\dfrac{a\\sqrt{2}}{2}$."
+    },
+    "socratic_hints": [
+      "Dòng 1 chỉ nêu vị trí $AB, B$ nên đúng.",
+      "Ở dòng 2, $AB$ mới vuông góc với đúng **1** đường $BC \\subset (SBC)$ mà đã kết luận $AB \\perp (SBC)$!",
+      "Chạm vào dòng 2."
+    ],
+    "solution": {
+      "text": "Sai từ dòng 2: $AB \\perp BC$ không suy ra $AB \\perp (SBC)$. Phải hạ $AH \\perp SB$ để có $d(A,(SBC)) = \\dfrac{a\\sqrt{2}}{2}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Bắt lỗi chuẩn không cần chỉnh! Né ngay cái bẫy mất điểm phổ biến nhất.",
+      "diagnostic_explanation": "Kiểm tra nhanh: $\\dfrac{a\\sqrt{2}}{2} < a = AB$ vì $AH$ là đoạn vuông góc, $AB$ là đường xiên!"
+    }
+  },
+  {
+    "id": "v2_g11_b26_s3_2",
+    "type": "spot_the_mistake",
+    "status": "published",
+    "topic_id": "g11-b26",
+    "stage": 3,
+    "metadata": {
+      "id6": "1H8V5-2",
+      "grade": 11,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "van_dung",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "Exambank 1H8V5-2",
+      "error_tags": [
+        "sai_tinh_toan"
+      ]
+    },
+    "prompt": {
+      "text": "Xét lời giải tính **$d(O, (SBC))$** (với $O$ là tâm đáy) cho chóp $S.ABCD$ đáy vuông cạnh $a$, $SA \\perp (ABCD)$, $SA = a$. **Bài giải này sai từ bước nào?**",
+      "assets": []
+    },
+    "interaction_data": {
+      "solution_lines": [
+        {
+          "id": "L1",
+          "content": "Kẻ $AH \\perp SB$ ($H \\in SB$), chứng minh được $AH \\perp (SBC)$."
+        },
+        {
+          "id": "L2",
+          "content": "Trong $\\triangle SAB$ vuông cân tại $A$, tính được $d(A, (SBC)) = AH = \\dfrac{a\\sqrt{2}}{2}$."
+        },
+        {
+          "id": "L3",
+          "content": "Vì $O$ nằm trong mặt đáy $(ABCD)$ nên $d(O, (SBC)) = d(A, (SBC)) = \\dfrac{a\\sqrt{2}}{2}$."
+        }
+      ],
+      "mistake_line_id": "L3",
+      "corrected_line": "Hai điểm cùng nằm trong $(ABCD)$ không chắc cách đều $(SBC)$! Vì $AO$ cắt $(SBC)$ tại $C$ nên $d(O, (SBC)) = \\dfrac{CO}{CA} d(A, (SBC)) = \\dfrac{a\\sqrt{2}}{4}$."
+    },
+    "socratic_hints": [
+      "Dòng 1 và dòng 2 tính đúng $d(A, (SBC)) = \\dfrac{a\\sqrt{2}}{2}$.",
+      "Kiểm tra xem đường thẳng $AO$ có song song với $(SBC)$ không? Không, nó cắt $(SBC)$ tại $C$!",
+      "Chạm vào dòng 3."
+    ],
+    "solution": {
+      "text": "Sai từ dòng 3: chỉ khi $AO \\parallel (SBC)$ thì khoảng cách mới bằng nhau; ở đây $AO$ cắt $(SBC)$ tại $C$ nên phải nhân tỉ lệ $\\dfrac{1}{2}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Mắt tinh cực độ! Luôn kiểm tra đường thẳng nối hai điểm **song song** hay **cắt** mặt phẳng.",
+      "diagnostic_explanation": "Một sai lầm rất hay mắc: tưởng hễ cùng nằm dưới đáy thì cách mặt bên như nhau!"
+    }
+  },
+  {
+    "id": "v2_g11_b26_s3_3",
+    "type": "counterexample_hunter",
+    "status": "published",
+    "topic_id": "g11-b26",
+    "stage": 3,
+    "metadata": {
+      "id6": "1H8H5-3",
+      "grade": 11,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "Exambank 1H8H5-3",
+      "error_tags": [
+        "bay_ly_thuyet"
+      ]
+    },
+    "prompt": {
+      "text": "Trong **hình lập phương $ABCD.A'B'C'D'$** cạnh $a$, chọn **phản ví dụ** bác bỏ khẳng định sai sau:",
+      "assets": [
+        "/arena_bank/v2/assets/g11-b22_cube.svg"
+      ]
+    },
+    "interaction_data": {
+      "false_claim": "Khoảng cách giữa hai đường thẳng chéo nhau bất kỳ đi qua các đỉnh của hình lập phương cạnh $a$ luôn bằng $a$.",
+      "candidates": [
+        {
+          "id": "c1",
+          "content": "Cặp $AA'$ và $BD$ (có $d(AA', BD) = \\dfrac{a\\sqrt{2}}{2} \\ne a$)",
+          "is_counterexample": true
+        },
+        {
+          "id": "c2",
+          "content": "Cặp cạnh $AB$ và $CC'$ (có $d(AB, CC') = a$)",
+          "is_counterexample": false
+        },
+        {
+          "id": "c3",
+          "content": "Cặp cạnh $AA'$ và $BC$ (có $d(AA', BC) = a$)",
+          "is_counterexample": false
+        },
+        {
+          "id": "c4",
+          "content": "Cặp cạnh $AB$ và $DD'$ (có $d(AB, DD') = a$)",
+          "is_counterexample": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Cần tìm hai đường thẳng chéo nhau trong hình lập phương có khoảng cách **khác $a$**.",
+      "Ba cặp cạnh $(AB, CC')$, $(AA', BC)$, $(AB, DD')$ đều có đoạn vuông góc chung chính là 1 cạnh lập phương dài $a$.",
+      "Riêng $AA'$ và $BD$ có đoạn vuông góc chung là $AO = \\dfrac{a\\sqrt{2}}{2} \\ne a$!"
+    ],
+    "solution": {
+      "text": "Cặp $AA'$ và $BD$ chéo nhau và có đoạn vuông góc chung $AO = \\dfrac{a\\sqrt{2}}{2} \\ne a$, bác bỏ khẳng định.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Phản ví dụ quá đỉnh! Đừng nhầm khoảng cách mọi cặp đường chéo nhau đều bằng cạnh $a$.",
+      "diagnostic_explanation": "Chú ý: giữa hai **cạnh** chéo nhau của hình lập phương thì khoảng cách luôn bằng $a$, nhưng dính đến **đường chéo mặt** ($BD$) thì khác $a$!"
+    }
+  },
+  {
+    "id": "v2_g11_b26_s3_4",
+    "type": "noise_filter_sufficiency",
+    "status": "published",
+    "topic_id": "g11-b26",
+    "stage": 3,
+    "metadata": {
+      "id6": "1H8H5-2",
+      "grade": 11,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "Exambank 1H8H5-2",
+      "error_tags": [
+        "bay_ly_thuyet"
+      ]
+    },
+    "prompt": {
+      "text": "Để tính **$d(A, (SBC))$** trong hình chóp $S.ABCD$ đáy vuông có $SA \\perp (ABCD)$, hãy chọn **đúng các dữ kiện cốt lõi (cần thiết)** và bỏ qua dữ kiện nhiễu:",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "noise_filter",
+      "segments": [
+        {
+          "id": "d1",
+          "text": "Chiều cao $SA = a$",
+          "is_essential": true
+        },
+        {
+          "id": "d2",
+          "text": "Cạnh đáy $AB = a$",
+          "is_essential": true
+        },
+        {
+          "id": "d3",
+          "text": "Đường chéo mặt đáy $BD = a\\sqrt{2}$",
+          "is_essential": false
+        },
+        {
+          "id": "d4",
+          "text": "Góc giữa $SC$ và mặt đáy bằng $35^\\circ$",
+          "is_essential": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Vì $d(A, (SBC)) = AH = \\dfrac{SA \\cdot AB}{\\sqrt{SA^2 + AB^2}}$, bạn chỉ cần đúng hai số đo $SA$ và $AB$!",
+      "Đường chéo $BD$ và góc của $SC$ đều là dữ kiện thừa.",
+      "Chọn hai dòng đầu tiên."
+    ],
+    "solution": {
+      "text": "Chỉ cần $SA$ và $AB$ là tính được ngay $d(A, (SBC)) = \\dfrac{SA\\cdot AB}{\\sqrt{SA^2 + AB^2}}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Lọc nhiễu chuẩn xác!",
+      "diagnostic_explanation": "Mỗi khi thấy bài khoảng cách dài dòng, hãy viết ngay tên tam giác vuông chứa đường cao."
+    }
+  },
+  {
+    "id": "v2_g11_b26_s3_5",
+    "type": "ordering_steps",
+    "status": "published",
+    "topic_id": "g11-b26",
+    "stage": 3,
+    "metadata": {
+      "id6": "1H8H5-2",
+      "grade": 11,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Bài 26",
+      "error_tags": [
+        "nham_thu_tu"
+      ]
+    },
+    "prompt": {
+      "text": "Sắp xếp đúng **quy trình 4 bước** tính $d(M, (P))$ (trong đó $M$ **chưa phải** chân đường cao $A$):",
+      "assets": []
+    },
+    "interaction_data": {
+      "steps": [
+        {
+          "id": "s3",
+          "content": "Hạ đường vuông góc từ chân đường cao $A$ xuống $(P)$ và tính $d(A, (P))$."
+        },
+        {
+          "id": "s1",
+          "content": "Xác định chân đường cao $A$ của hình chóp."
+        },
+        {
+          "id": "s4",
+          "content": "Nhân với tỉ số đã tìm ở bước 2 để suy ra $d(M, (P))$."
+        },
+        {
+          "id": "s2",
+          "content": "Đổi điểm từ $M$ về $A$ (xét $MA$ song song hay cắt $(P)$ tại $I$ để tìm tỉ số $\\dfrac{d(M)}{d(A)}$)."
+        }
+      ],
+      "correct_order": [
+        "s1",
+        "s2",
+        "s3",
+        "s4"
+      ]
+    },
+    "socratic_hints": [
+      "Bước 1 luôn là xác định chân đường cao $A$.",
+      "Sau đó tìm mối liên hệ (song song / cắt) giữa $MA$ và $(P)$.",
+      "Tính $d(A, (P))$ rồi nhân tỉ số ở bước cuối."
+    ],
+    "solution": {
+      "text": "Thứ tự chuẩn: Chân đường cao $A$ $\\to$ Đổi điểm tìm tỉ số $\\to$ Tính $d(A, (P))$ $\\to$ Nhân tỉ số ra $d(M, (P))$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Thuộc lòng 4 bước này là làm mọi bài khoảng cách trơn tru như bôi mỡ.",
+      "diagnostic_explanation": "Không nên cố dựng trực tiếp đường vuông góc từ điểm lơ lửng $M$ xuống $(P)$!"
+    }
+  },
+  {
+    "id": "v2_g11_b26_s3_6",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b26",
+    "stage": 3,
+    "metadata": {
+      "id6": "1H8V5-4",
+      "grade": 11,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "van_dung",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Bài 26",
+      "error_tags": [
+        "sai_tinh_toan"
+      ]
+    },
+    "prompt": {
+      "text": "Một **cái thang** dài $5\\text{ m}$ tựa vào bức tường thẳng đứng. Biết chân thang cách chân tường **$3\\text{ m}$**. Tính **chiều cao đầu thang** và **khoảng cách từ chân tường đến thang** (hình chiếu vuông góc từ gốc $A$ lên chiếc thang):",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Chiều cao đầu thang: $h = \\sqrt{5^2 - 3^2} = \\placeholder[h]{}\\text{ (m)}$."
+          },
+          {
+            "kind": "math",
+            "text": "Khoảng cách từ góc tường đến thang: $d = \\dfrac{3 \\cdot 4}{5} = \\placeholder[ans]{}\\text{ (m)}$."
+          }
+        ],
+        "slots": {
+          "h": {
+            "accepted": [
+              "4"
+            ],
+            "bank": [
+              "4",
+              "2",
+              "\\sqrt{34}",
+              "3"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "2{,}4"
+            ],
+            "bank": [
+              "2{,}4",
+              "2{,}5",
+              "3",
+              "1{,}8"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Bộ ba Pythagore quen thuộc $3 - 4 - 5$: chiều cao đầu thang là $4\\text{ m}$.",
+      "Áp dụng công thức đường cao tam giác vuông: $d = \\dfrac{3 \\cdot 4}{5} = \\dfrac{12}{5}$.",
+      "Đổi ra số thập phân là $2{,}4\\text{ m}$."
+    ],
+    "solution": {
+      "text": "$h = 4\\text{ m}$ và $d = \\dfrac{3\\cdot 4}{5} = 2{,}4\\text{ m}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Ứng dụng quá gần gũi! Tính nhanh không cần bấm máy.",
+      "diagnostic_explanation": "Kiểm tra $d = 2{,}4\\text{ m} < 3\\text{ m}$ (chân thang) — hoàn toàn hợp lý!"
+    }
+  },
+  {
+    "id": "v2_g11_b26_s3_7",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b26",
+    "stage": 3,
+    "metadata": {
+      "id6": "1H8V5-4",
+      "grade": 11,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "van_dung",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "Exambank 1H8V5-4",
+      "error_tags": [
+        "sai_tinh_toan"
+      ]
+    },
+    "prompt": {
+      "text": "Một **căn phòng hình hộp chữ nhật** rộng **$3\\text{ m}$**, dài **$4\\text{ m}$** và cao **$3\\text{ m}$**. Một sợi dây đèn căng thẳng từ một góc trần xuống hai góc sàn đối diện tạo thành mặt phẳng chéo. Tính **khoảng cách từ góc phòng trên sàn $A$ đến mặt phẳng chéo** (bài toán $OABC$ với $OA = 3, OB = 4, OC = 3$):",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Áp dụng công thức tam diện vuông: $\\dfrac{1}{d^2} = \\dfrac{1}{3^2} + \\dfrac{1}{4^2} + \\dfrac{1}{3^2} = \\dfrac{2}{9} + \\dfrac{1}{16} = \\placeholder[inv]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Suy ra $d = \\dfrac{12}{\\sqrt{41}} \\approx \\placeholder[ans]{}\\text{ (m)}$ (làm tròn đến hàng phần mười)."
+          }
+        ],
+        "slots": {
+          "inv": {
+            "accepted": [
+              "\\dfrac{41}{144}"
+            ],
+            "bank": [
+              "\\dfrac{41}{144}",
+              "\\dfrac{3}{16}",
+              "\\dfrac{25}{144}",
+              "\\dfrac{1}{34}"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "1{,}9"
+            ],
+            "bank": [
+              "1{,}9",
+              "2{,}4",
+              "2{,}1",
+              "3{,}0"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Quy đồng mẫu số $9 \\cdot 16 = 144$: $\\dfrac{2\\cdot 16 + 9}{144} = \\dfrac{41}{144}$.",
+      "Khai căn: $d = \\dfrac{12}{\\sqrt{41}}$.",
+      "Ước lượng $\\sqrt{41} \\approx 6{,}403$, nên $12 / 6{,}403 \\approx 1{,}87 \\approx 1{,}9\\text{ m}$."
+    ],
+    "solution": {
+      "text": "$\\dfrac{1}{d^2} = \\dfrac{41}{144} \\implies d = \\dfrac{12}{\\sqrt{41}} \\approx 1{,}9\\text{ m}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! Rất giỏi khi xử lý cả số liệu thực tế không tròn.",
+      "diagnostic_explanation": "Thủ thuật kiểm nhanh: $d$ phải nhỏ hơn cạnh ngắn nhất $3\\text{ m}$ ($1{,}9 < 3$)."
+    }
+  },
+  {
+    "id": "v2_g11_b26_s4_1",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b26",
+    "stage": 4,
+    "metadata": {
+      "id6": "1H8V5-2",
+      "grade": 11,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "van_dung",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "Exambank 1H8V5-2",
+      "error_tags": [
+        "sai_tinh_toan"
+      ]
+    },
+    "prompt": {
+      "text": "Cho hình chóp $S.ABCD$ đáy vuông cạnh $a$, $SA \\perp (ABCD)$ và **$SA = ma$** ($m > 0$). Tìm **$m$** để **$d(A, (SBC)) = \\dfrac{a\\sqrt{2}}{2}$**.",
+      "assets": [
+        "/arena_bank/v2/assets/g11-b22_pyramid_sabcd.svg"
+      ]
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Có $\\dfrac{1}{d^2} = \\dfrac{1}{SA^2} + \\dfrac{1}{AB^2} \\iff \\dfrac{2}{a^2} = \\dfrac{1}{m^2 a^2} + \\dfrac{1}{a^2}$."
+          },
+          {
+            "kind": "math",
+            "text": "Rút gọn được $\\dfrac{1}{m^2} = \\placeholder[k]{} \\implies m = \\placeholder[ans]{}$ (do $m > 0$)."
+          }
+        ],
+        "slots": {
+          "k": {
+            "accepted": [
+              "1"
+            ],
+            "bank": [
+              "1",
+              "2",
+              "\\dfrac{1}{2}",
+              "3"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "1"
+            ],
+            "bank": [
+              "1",
+              "\\sqrt{2}",
+              "\\dfrac{1}{2}",
+              "2"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Nghịch đảo $d^2 = \\dfrac{a^2}{2}$ thành $\\dfrac{1}{d^2} = \\dfrac{2}{a^2}$.",
+      "Trừ $\\dfrac{1}{a^2}$ ở hai vế: $\\dfrac{1}{m^2} = 2 - 1 = 1$.",
+      "Do $m > 0$ nên $m = 1$."
+    ],
+    "solution": {
+      "text": "$\\dfrac{1}{m^2} = 2 - 1 = 1 \\implies m = 1$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Gọn gàng chuẩn mực!",
+      "diagnostic_explanation": "Cũng chính là chiều ngược của bài 3.1 ở Chặng 3."
+    }
+  },
+  {
+    "id": "v2_g11_b26_s4_2",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b26",
+    "stage": 4,
+    "metadata": {
+      "id6": "1H8V5-2",
+      "grade": 11,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "van_dung",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "Exambank 1H8V5-2",
+      "error_tags": [
+        "sai_tinh_toan"
+      ]
+    },
+    "prompt": {
+      "text": "Cho hình chóp $S.ABCD$ đáy vuông cạnh $a$, $SA \\perp (ABCD)$ và **$SA = ma$** ($m > 0$). Tìm **$m$** để **$d(A, (SBD)) = \\dfrac{a\\sqrt{3}}{3}$**.",
+      "assets": [
+        "/arena_bank/v2/assets/g11-b22_pyramid_sabcd.svg"
+      ]
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Ta có $\\dfrac{1}{d(A,(SBD))^2} = \\dfrac{1}{SA^2} + \\dfrac{1}{AB^2} + \\dfrac{1}{AD^2} = \\dfrac{1}{m^2 a^2} + \\dfrac{2}{a^2}$."
+          },
+          {
+            "kind": "math",
+            "text": "Theo đề $\\dfrac{1}{d^2} = \\dfrac{3}{a^2} \\implies \\dfrac{1}{m^2} = \\placeholder[k]{} \\implies m = \\placeholder[ans]{}$ (do $m > 0$)."
+          }
+        ],
+        "slots": {
+          "k": {
+            "accepted": [
+              "1"
+            ],
+            "bank": [
+              "1",
+              "2",
+              "3",
+              "\\dfrac{1}{2}"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "1"
+            ],
+            "bank": [
+              "1",
+              "\\sqrt{3}",
+              "\\sqrt{2}",
+              "3"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Dùng hệ thức 3 số: $\\dfrac{1}{d^2} = \\dfrac{1}{SA^2} + \\dfrac{1}{a^2} + \\dfrac{1}{a^2} = \\dfrac{1}{m^2 a^2} + \\dfrac{2}{a^2}$.",
+      "Cho bằng $\\dfrac{3}{a^2}$, trừ đi $\\dfrac{2}{a^2}$ còn $\\dfrac{1}{m^2} = 1$.",
+      "Vậy $m = 1$."
+    ],
+    "solution": {
+      "text": "$\\dfrac{1}{m^2} + 2 = 3 \\implies m^2 = 1 \\implies m = 1$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! Rất nhanh và sắc bén.",
+      "diagnostic_explanation": "Nếu đề thay bằng $d(A, (SBD)) = \\dfrac{a}{2}$ thì $\\dfrac{1}{m^2} = 4 - 2 = 2 \\implies m = \\dfrac{\\sqrt{2}}{2}$!"
+    }
+  },
+  {
+    "id": "v2_g11_b26_s4_3",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b26",
+    "stage": 4,
+    "metadata": {
+      "id6": "1H8C5-2",
+      "grade": 11,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "van_dung_cao",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "Exambank 1H8C5-2",
+      "error_tags": [
+        "nham_hinh_chieu"
+      ]
+    },
+    "prompt": {
+      "text": "Cho hình chóp $S.ABCD$ đáy vuông cạnh $a$, **mặt bên $\\triangle SAB$ đều và nằm trong mặt phẳng vuông góc với đáy**. Tính **$d(A, (SCD))$**.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Gọi $H$ là trung điểm $AB$ thì $SH \\perp (ABCD)$ và $SH = \\dfrac{a\\sqrt{3}}{2}$. Vì $AB \\parallel (SCD)$ nên $d(A, (SCD)) = d(H, (SCD))$."
+          },
+          {
+            "kind": "math",
+            "text": "Gọi $K$ là trung điểm $CD$, có $HK = a$ và $SK = \\sqrt{SH^2 + HK^2} = \\sqrt{\\dfrac{3a^2}{4} + a^2} = \\placeholder[sk]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Vậy $d(H, (SCD)) = \\dfrac{SH\\cdot HK}{SK} = \\dfrac{\\tfrac{a\\sqrt{3}}{2}\\cdot a}{\\tfrac{a\\sqrt{7}}{2}} = \\placeholder[ans]{}$."
+          }
+        ],
+        "slots": {
+          "sk": {
+            "accepted": [
+              "\\dfrac{a\\sqrt{7}}{2}"
+            ],
+            "bank": [
+              "\\dfrac{a\\sqrt{7}}{2}",
+              "\\dfrac{a\\sqrt{5}}{2}",
+              "a\\sqrt{7}",
+              "\\dfrac{a\\sqrt{3}}{2}"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "\\dfrac{a\\sqrt{21}}{7}"
+            ],
+            "bank": [
+              "\\dfrac{a\\sqrt{21}}{7}",
+              "\\dfrac{a\\sqrt{3}}{2}",
+              "\\dfrac{2a\\sqrt{21}}{7}",
+              "\\dfrac{a\\sqrt{7}}{7}"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Vì $AB \\parallel CD \\subset (SCD)$, nên chuyển thẳng $A$ về chân đường cao $H$ ($d(A) = d(H)$, KHÔNG nhân 2!).",
+      "Tính $SK = \\sqrt{\\dfrac{3}{4} + 1}\\,a = \\dfrac{a\\sqrt{7}}{2}$.",
+      "Rút gọn $\\dfrac{\\sqrt{3}}{\\sqrt{7}} = \\dfrac{\\sqrt{21}}{7}$."
+    ],
+    "solution": {
+      "text": "$d(A,(SCD)) = d(H,(SCD)) = \\dfrac{\\tfrac{a\\sqrt{3}}{2}\\cdot a}{\\tfrac{a\\sqrt{7}}{2}} = \\dfrac{a\\sqrt{21}}{7}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Xuất sắc! Không dính bẫy nhân 2 khi hai điểm nằm trên đường song song mặt phẳng.",
+      "diagnostic_explanation": "Kiểm tra nhanh: $\\dfrac{\\sqrt{21}}{7} \\approx 0{,}655a < SH \\approx 0{,}866a$ — hoàn toàn hợp lý!"
+    }
+  },
+  {
+    "id": "v2_g11_b26_s4_4",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b26",
+    "stage": 4,
+    "metadata": {
+      "id6": "1H8C5-2",
+      "grade": 11,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "van_dung_cao",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "Exambank 1H8C5-2",
+      "error_tags": [
+        "sai_tinh_toan"
+      ]
+    },
+    "prompt": {
+      "text": "Cho **hình chóp tứ giác đều $S.ABCD$** tâm $O$ có **tất cả các cạnh đều bằng $a$**. Tính **$d(O, (SBC))$**.",
+      "assets": [
+        "/arena_bank/v2/assets/g11-b24_pyramid_so.svg"
+      ]
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Gọi $M$ là trung điểm $BC$: $OM = \\dfrac{a}{2}$ và $SO = \\sqrt{SB^2 - OB^2} = \\sqrt{a^2 - \\dfrac{a^2}{2}} = \\placeholder[so]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Trung đoạn $SM = \\dfrac{a\\sqrt{3}}{2}$. Vậy $d(O, (SBC)) = \\dfrac{SO\\cdot OM}{SM} = \\dfrac{\\tfrac{a\\sqrt{2}}{2}\\cdot\\tfrac{a}{2}}{\\tfrac{a\\sqrt{3}}{2}} = \\placeholder[ans]{}$."
+          }
+        ],
+        "slots": {
+          "so": {
+            "accepted": [
+              "\\dfrac{a\\sqrt{2}}{2}"
+            ],
+            "bank": [
+              "\\dfrac{a\\sqrt{2}}{2}",
+              "\\dfrac{a\\sqrt{3}}{2}",
+              "a\\sqrt{2}",
+              "\\dfrac{a}{2}"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "\\dfrac{a\\sqrt{6}}{6}"
+            ],
+            "bank": [
+              "\\dfrac{a\\sqrt{6}}{6}",
+              "\\dfrac{a\\sqrt{3}}{6}",
+              "\\dfrac{a\\sqrt{6}}{3}",
+              "\\dfrac{a\\sqrt{2}}{4}"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Trong chóp đều tất cả các cạnh bằng $a$: chiều cao $SO = \\dfrac{a\\sqrt{2}}{2}$, $OM = \\dfrac{a}{2}$, trung đoạn $SM = \\dfrac{a\\sqrt{3}}{2}$.",
+      "Rút gọn một cặp $\\dfrac{a}{2}$ ở tử và mẫu còn $\\dfrac{\\sqrt{2}}{2\\sqrt{3}}$.",
+      "Trục căn thức mẫu: $\\dfrac{\\sqrt{6}}{6}\\,a$."
+    ],
+    "solution": {
+      "text": "$SO = \\dfrac{a\\sqrt{2}}{2}$, $OM = \\dfrac{a}{2}$, $SM = \\dfrac{a\\sqrt{3}}{2} \\implies d(O,(SBC)) = \\dfrac{a\\sqrt{6}}{6}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Quá đẹp! Hằng số $\\dfrac{a\\sqrt{6}}{6}$ rất nổi tiếng của chóp tứ giác đều cạnh $a$.",
+      "diagnostic_explanation": "Và nếu đề hỏi $d(A, (SBC))$ thì chỉ cần nhân đôi thành $\\dfrac{a\\sqrt{6}}{3}$!"
+    }
+  },
+  {
+    "id": "v2_g11_b26_s4_5",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b26",
+    "stage": 4,
+    "metadata": {
+      "id6": "1H8C5-3",
+      "grade": 11,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "van_dung_cao",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Bài 26",
+      "error_tags": [
+        "sai_tinh_toan"
+      ]
+    },
+    "prompt": {
+      "text": "Cho **tứ diện đều $ABCD$** cạnh $a$. Tính **khoảng cách giữa hai cạnh đối diện $d(AB, CD)$**.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Gọi $M$ là trung điểm $CD$, $N$ là trung điểm $AB$. Do tính đối xứng của các tam giác đều, $MN \\perp CD$ và $MN \\perp AB$ nên $MN$ là đoạn vuông góc chung."
+          },
+          {
+            "kind": "math",
+            "text": "Có $AM = \\dfrac{a\\sqrt{3}}{2}$ và $AN = \\dfrac{a}{2}$. Trong $\\triangle AMN$ vuông tại $N$: $MN = \\sqrt{AM^2 - AN^2} = \\sqrt{\\dfrac{3a^2}{4} - \\dfrac{a^2}{4}} = \\placeholder[ans]{}$."
+          }
+        ],
+        "slots": {
+          "ans": {
+            "accepted": [
+              "\\dfrac{a\\sqrt{2}}{2}"
+            ],
+            "bank": [
+              "\\dfrac{a\\sqrt{2}}{2}",
+              "\\dfrac{a\\sqrt{3}}{2}",
+              "\\dfrac{a}{2}",
+              "\\dfrac{a\\sqrt{6}}{3}"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Trong $\\triangle ABM$ cân tại $M$ ($AM = BM = \\dfrac{a\\sqrt{3}}{2}$), đường trung tuyến $MN$ vuông góc với $AB$.",
+      "Dùng Pythagore trong $\\triangle AMN$: $\\dfrac{3}{4} - \\dfrac{1}{4} = \\dfrac{1}{2}$.",
+      "Khai căn: $MN = \\dfrac{a\\sqrt{2}}{2}$."
+    ],
+    "solution": {
+      "text": "$d(AB, CD) = MN = \\sqrt{\\dfrac{3a^2}{4} - \\dfrac{a^2}{4}} = \\dfrac{a\\sqrt{2}}{2}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! Con số $\\dfrac{a\\sqrt{2}}{2}$ đẹp đến ngỡ ngàng (bằng một nửa đường chéo hình vuông cạnh $a$).",
+      "diagnostic_explanation": "Chú ý: trong tứ diện đều, cả 3 cặp cạnh đối đều có khoảng cách bằng $\\dfrac{a\\sqrt{2}}{2}$!"
+    }
+  },
+  {
+    "id": "v2_g11_b26_s4_6",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b26",
+    "stage": 4,
+    "metadata": {
+      "id6": "1H8C5-2",
+      "grade": 11,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "van_dung_cao",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "Exambank 1H8C5-2",
+      "error_tags": [
+        "sai_tinh_toan"
+      ]
+    },
+    "prompt": {
+      "text": "Cho **lăng trụ đứng $ABC.A'B'C'$** có đáy $\\triangle ABC$ đều cạnh $a$, chiều cao **$AA' = a$**. Tính **$d(A, (A'BC))$**.",
+      "assets": [
+        "/arena_bank/v2/assets/g11-b24_prism_abc.svg"
+      ]
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Gọi $M$ là trung điểm $BC$. Vì $BC \\perp (A'AM)$, kẻ $AH \\perp A'M$ thì $AH \\perp (A'BC)$. Ta có $AM = \\placeholder[am]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Trong $\\triangle A'AM$ vuông tại $A$ ($AA' = a$): $\\dfrac{1}{AH^2} = \\dfrac{1}{a^2} + \\dfrac{4}{3a^2} = \\dfrac{7}{3a^2} \\implies d(A, (A'BC)) = \\placeholder[ans]{}$."
+          }
+        ],
+        "slots": {
+          "am": {
+            "accepted": [
+              "\\dfrac{a\\sqrt{3}}{2}"
+            ],
+            "bank": [
+              "\\dfrac{a\\sqrt{3}}{2}",
+              "\\dfrac{a}{2}",
+              "a",
+              "\\dfrac{a\\sqrt{2}}{2}"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "\\dfrac{a\\sqrt{21}}{7}"
+            ],
+            "bank": [
+              "\\dfrac{a\\sqrt{21}}{7}",
+              "\\dfrac{a\\sqrt{7}}{7}",
+              "\\dfrac{a\\sqrt{3}}{2}",
+              "\\dfrac{a\\sqrt{2}}{2}"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Trong lăng trụ đứng, $AA' \\perp (ABC)$ nên $d(A, (A'BC))$ y hệt như bài hình chóp $A'.ABC$!",
+      "Dùng $AM = \\dfrac{a\\sqrt{3}}{2}$ và $AA' = a$: $\\dfrac{1}{AH^2} = \\dfrac{7}{3a^2}$.",
+      "Khai căn trục mẫu: $\\sqrt{\\dfrac{3}{7}} = \\dfrac{\\sqrt{21}}{7}$."
+    ],
+    "solution": {
+      "text": "$AM = \\dfrac{a\\sqrt{3}}{2} \\implies \\dfrac{1}{AH^2} = \\dfrac{7}{3a^2} \\implies d(A,(A'BC)) = \\dfrac{a\\sqrt{21}}{7}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Tuyệt vời! Biến lăng trụ thành hình chóp con $A'.ABC$ giúp bài toán sáng hẳn.",
+      "diagnostic_explanation": "Thủ thuật tách chóp con $A'.ABC$ dùng cực nhiều ở cả Bài 26 và Bài 27!"
+    }
+  },
+  {
+    "id": "v2_g11_b26_s4_7",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b26",
+    "stage": 4,
+    "metadata": {
+      "id6": "1H8C5-2",
+      "grade": 11,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "van_dung_cao",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "Exambank 1H8C5-2",
+      "error_tags": [
+        "sai_tinh_toan"
+      ]
+    },
+    "prompt": {
+      "text": "Cho **hình lập phương $ABCD.A'B'C'D'$** cạnh $a$. Tính **$d(A, (A'BD))$** và **$d(C', (A'BD))$**.",
+      "assets": [
+        "/arena_bank/v2/assets/g11-b22_cube.svg"
+      ]
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Xét tứ diện vuông $A.A'BD$ có $AA' = AB = AD = a$: $d(A, (A'BD)) = \\placeholder[d1]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Vì $AC' = a\\sqrt{3}$ vuông góc với $(A'BD)$ (và bị mặt này chia theo tỉ lệ $1 : 2$), suy ra $d(C', (A'BD)) = AC' - d(A, (A'BD)) = \\placeholder[d2]{}$."
+          }
+        ],
+        "slots": {
+          "d1": {
+            "accepted": [
+              "\\dfrac{a\\sqrt{3}}{3}"
+            ],
+            "bank": [
+              "\\dfrac{a\\sqrt{3}}{3}",
+              "\\dfrac{a\\sqrt{2}}{2}",
+              "\\dfrac{a}{3}",
+              "a\\sqrt{3}"
+            ]
+          },
+          "d2": {
+            "accepted": [
+              "\\dfrac{2a\\sqrt{3}}{3}"
+            ],
+            "bank": [
+              "\\dfrac{2a\\sqrt{3}}{3}",
+              "\\dfrac{a\\sqrt{3}}{3}",
+              "a\\sqrt{3}",
+              "\\dfrac{a\\sqrt{6}}{3}"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Dùng công thức tam diện vuông ở $A$: $\\dfrac{1}{d^2} = \\dfrac{3}{a^2} \\implies d(A, (A'BD)) = \\dfrac{a\\sqrt{3}}{3}$.",
+      "Đường chéo không gian $AC' = a\\sqrt{3}$ vuông góc với $(A'BD)$, nên $d(C', (A'BD)) = a\\sqrt{3} - \\dfrac{a\\sqrt{3}}{3}$.",
+      "Kết quả là $\\dfrac{2a\\sqrt{3}}{3}$."
+    ],
+    "solution": {
+      "text": "$d(A,(A'BD)) = \\dfrac{a\\sqrt{3}}{3}$ và $d(C',(A'BD)) = \\dfrac{2a\\sqrt{3}}{3}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Về đích đỉnh cao! Bạn đã chinh phục trọn vẹn Bài 26 (49 câu hình học tổng hợp).",
+      "diagnostic_explanation": "Nhớ cặp mặt $(A'BD) \\parallel (B'CD')$ chia đường chéo $AC' = a\\sqrt{3}$ thành đúng **3 phần bằng nhau**, mỗi phần $\\dfrac{a\\sqrt{3}}{3}$!"
+    }
+  }
+]

@@ -1,0 +1,3964 @@
+[
+  {
+    "id": "v2_g11_b20_s1_1",
+    "type": "mcq",
+    "status": "published",
+    "topic_id": "g11-b20",
+    "stage": 1,
+    "metadata": {
+      "id6": "1D6N3-1",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "Exambank 1D6N3-1",
+      "error_tags": [
+        "bay_ly_thuyet"
+      ]
+    },
+    "prompt": {
+      "text": "Trong các hàm số sau đây, hàm số nào **KHÔNG PHẢI** là hàm số mũ?",
+      "assets": []
+    },
+    "interaction_data": {
+      "layout": "list",
+      "options": [
+        {
+          "id": "A",
+          "text": "$y = x^{-4}$",
+          "is_true": true
+        },
+        {
+          "id": "B",
+          "text": "$y = (\\sqrt{3})^x$",
+          "is_true": false
+        },
+        {
+          "id": "C",
+          "text": "$y = 4^{-x}$",
+          "is_true": false
+        },
+        {
+          "id": "D",
+          "text": "$y = 5^{\\tfrac{x}{3}}$",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Hàm số mũ có dạng $y = a^x$ ($0 < a \\ne 1$), trong đó **biến $x$ nằm trên số mũ**.",
+      "Kiểm tra $y = x^{-4}$: biến $x$ nằm ở cơ số hay số mũ?",
+      "Còn $4^{-x} = (1/4)^x$ và $5^{x/3} = (\\sqrt[3]{5})^x$ đều là hàm số mũ."
+    ],
+    "solution": {
+      "text": "$y = x^{-4}$ có biến $x$ ở cơ số nên là hàm lũy thừa, không phải hàm số mũ.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác! Luôn nhìn vị trí của biến $x$.",
+      "diagnostic_explanation": "Nhiều bạn bị lừa bởi số mũ âm ở $y = 4^{-x}$ (vẫn là hàm mũ với cơ số $1/4$)."
+    }
+  },
+  {
+    "id": "v2_g11_b20_s1_2",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g11-b20",
+    "stage": 1,
+    "metadata": {
+      "id6": "1D6N3-2",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Bài 20",
+      "error_tags": [
+        "bay_ly_thuyet"
+      ]
+    },
+    "prompt": {
+      "text": "Với $0 < a \\ne 1$, chạm chọn thẻ đúng để hoàn thiện **tập xác định** và **tập giá trị** của hàm số mũ $y = a^x$:",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "\\text{TXĐ: } \\mathscr{D} = \\placeholder[s1]{} \\quad ; \\quad \\text{TGT: } \\mathscr{T} = \\placeholder[s2]{}",
+      "word_bank": [
+        "\\mathbb{R}",
+        "(0; +\\infty)",
+        "[0; +\\infty)",
+        "\\mathbb{R} \\setminus \\{0\\}"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "accepted_answers": [
+            "\\mathbb{R}"
+          ]
+        },
+        {
+          "slot_id": "s2",
+          "accepted_answers": [
+            "(0; +\\infty)"
+          ]
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Mọi số thực $x \\in \\mathbb{R}$ đều tính được $a^x$.",
+      "Với $a > 0$, lũy thừa $a^x$ luôn dương nghiêm ngặt ($> 0$, không bao giờ bằng $0$).",
+      "TXĐ là $\\mathbb{R}$, TGT là $(0; +\\infty)$."
+    ],
+    "solution": {
+      "text": "Hàm số mũ $y = a^x$ có TXĐ $\\mathscr{D} = \\mathbb{R}$ và TGT $\\mathscr{T} = (0; +\\infty)$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Tuyệt vời! Hai tập này đảo chỗ cho hàm lôgarit.",
+      "diagnostic_explanation": "Cẩn thận đừng chọn TGT là $[0; +\\infty)$ (vì $a^x > 0$, không bao giờ chạm $0$)."
+    }
+  },
+  {
+    "id": "v2_g11_b20_s1_3",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g11-b20",
+    "stage": 1,
+    "metadata": {
+      "id6": "1D6N3-2",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Bài 20",
+      "error_tags": [
+        "bay_ly_thuyet"
+      ]
+    },
+    "prompt": {
+      "text": "Với $0 < a \\ne 1$, hoàn thiện **tập xác định** và **tập giá trị** của hàm số lôgarit $y = \\log_a x$:",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "\\text{TXĐ: } \\mathscr{D} = \\placeholder[s1]{} \\quad ; \\quad \\text{TGT: } \\mathscr{T} = \\placeholder[s2]{}",
+      "word_bank": [
+        "(0; +\\infty)",
+        "\\mathbb{R}",
+        "[0; +\\infty)",
+        "(-\\infty; 0)"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "accepted_answers": [
+            "(0; +\\infty)"
+          ]
+        },
+        {
+          "slot_id": "s2",
+          "accepted_answers": [
+            "\\mathbb{R}"
+          ]
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Hàm lôgarit là hàm ngược của hàm mũ nên TXĐ và TGT đổi vai trò cho nhau.",
+      "Điều kiện trong dấu log là $x > 0 \\implies \\mathscr{D} = (0; +\\infty)$.",
+      "Giá trị $\\log_a x$ nhận mọi số thực $\\mathbb{R}$."
+    ],
+    "solution": {
+      "text": "Hàm $y = \\log_a x$ có TXĐ $\\mathscr{D} = (0; +\\infty)$ và TGT $\\mathscr{T} = \\mathbb{R}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! Cặp ngược mũ – lôgarit rất dễ nhớ.",
+      "diagnostic_explanation": "Đừng nhầm TGT của hàm lôgarit là $(0; +\\infty)$ (vẫn có giá trị âm!)."
+    }
+  },
+  {
+    "id": "v2_g11_b20_s1_4",
+    "type": "mcq",
+    "status": "published",
+    "topic_id": "g11-b20",
+    "stage": 1,
+    "metadata": {
+      "id6": "1D6N3-1",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Bài 20",
+      "error_tags": [
+        "bay_ly_thuyet"
+      ]
+    },
+    "prompt": {
+      "text": "Với mọi cơ số $0 < a \\ne 1$, đồ thị hàm số $y = a^x$ và $y = \\log_a x$ lần lượt luôn đi qua **hai điểm cố định** nào?",
+      "assets": []
+    },
+    "interaction_data": {
+      "layout": "list",
+      "options": [
+        {
+          "id": "A",
+          "text": "$(0; 1)$ và $(1; 0)$",
+          "is_true": true
+        },
+        {
+          "id": "B",
+          "text": "$(1; 0)$ và $(0; 1)$",
+          "is_true": false
+        },
+        {
+          "id": "C",
+          "text": "$(0; 0)$ và $(1; 1)$",
+          "is_true": false
+        },
+        {
+          "id": "D",
+          "text": "$(1; a)$ và $(a; 0)$",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Thay $x = 0$ vào $y = a^x$ được $y = a^0 = 1 \\implies$ điểm $(0; 1)$.",
+      "Thay $x = 1$ vào $y = \\log_a x$ được $y = \\log_a 1 = 0 \\implies$ điểm $(1; 0)$.",
+      "Chú ý đúng thứ tự: mũ trước, lôgarit sau!"
+    ],
+    "solution": {
+      "text": "Đồ thị $y = a^x$ luôn đi qua $(0; 1)$; đồ thị $y = \\log_a x$ luôn đi qua $(1; 0)$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! Không bị đảo thứ tự hai điểm.",
+      "diagnostic_explanation": "Tránh chọn nhầm B (đảo ngược thứ tự hàm mũ và lôgarit)."
+    }
+  },
+  {
+    "id": "v2_g11_b20_s1_5",
+    "type": "mcq",
+    "status": "published",
+    "topic_id": "g11-b20",
+    "stage": 1,
+    "metadata": {
+      "id6": "1D6N3-2",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Bài 20",
+      "error_tags": [
+        "nham_cong_thuc"
+      ]
+    },
+    "prompt": {
+      "text": "Đường tiệm cận của đồ thị hàm số **$y = a^x$** ($0 < a \\ne 1$) là đường thẳng nào?",
+      "assets": []
+    },
+    "interaction_data": {
+      "layout": "list",
+      "options": [
+        {
+          "id": "A",
+          "text": "Trục hoành $Ox$ (tiệm cận ngang $y = 0$)",
+          "is_true": true
+        },
+        {
+          "id": "B",
+          "text": "Trục tung $Oy$ (tiệm cận đứng $x = 0$)",
+          "is_true": false
+        },
+        {
+          "id": "C",
+          "text": "Đường thẳng $y = 1$",
+          "is_true": false
+        },
+        {
+          "id": "D",
+          "text": "Đường thẳng $x = 1$",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Khi $x \\to -\\infty$ (với $a > 1$) hoặc $x \\to +\\infty$ (với $0 < a < 1$), $a^x$ tiến sát về $0$ nhưng không cắt.",
+      "Đồ thị luôn nằm phía trên trục hoành $Ox$.",
+      "Vậy $Ox$ ($y = 0$) là tiệm cận ngang."
+    ],
+    "solution": {
+      "text": "Đồ thị $y = a^x$ nhận trục hoành $Ox$ ($y = 0$) làm tiệm cận ngang.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn rồi! Nhớ hàm mũ có **TCN $y = 0$**, hàm log có **TCĐ $x = 0$**.",
+      "diagnostic_explanation": "Đừng nhầm tiệm cận ngang $Ox$ của hàm mũ với tiệm cận đứng $Oy$ của hàm lôgarit."
+    }
+  },
+  {
+    "id": "v2_g11_b20_s1_6",
+    "type": "swipe_true_false",
+    "status": "published",
+    "topic_id": "g11-b20",
+    "stage": 1,
+    "metadata": {
+      "id6": "1D6N3-2",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "Exambank 1D6N3-2",
+      "error_tags": [
+        "bay_ly_thuyet"
+      ]
+    },
+    "prompt": {
+      "text": "Quẹt Đúng hoặc Sai cho 4 mệnh đề về hàm số mũ và hàm số lôgarit ($0 < a \\ne 1$):",
+      "assets": []
+    },
+    "interaction_data": {
+      "statements": [
+        {
+          "stmt_id": "t1",
+          "text": "Đồ thị hàm số $y = \\log_a x$ nhận trục tung $Oy$ làm tiệm cận đứng.",
+          "is_true": true
+        },
+        {
+          "stmt_id": "t2",
+          "text": "Tập giá trị của hàm số $y = \\mathrm{e}^{-2x+4}$ là $(0; +\\infty)$.",
+          "is_true": true
+        },
+        {
+          "stmt_id": "t3",
+          "text": "Đồ thị $y = a^x$ luôn cắt trục hoành tại đúng $1$ điểm.",
+          "is_true": false
+        },
+        {
+          "stmt_id": "t4",
+          "text": "Hàm số $y = \\log_a x$ đi qua điểm $(a; 1)$.",
+          "is_true": true
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Vì $a^x > 0$ với mọi $x$ nên đồ thị $y = a^x$ **không bao giờ** cắt trục $Ox$.",
+      "Với $y = \\log_a x$: thay $x = a$ được $y = \\log_a a = 1$.",
+      "Kiểm tra t1, t2, t3, t4."
+    ],
+    "solution": {
+      "text": "t1 Đúng; t2 Đúng; t3 Sai ($a^x = 0$ vô nghiệm); t4 Đúng.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Xuất sắc! Bốn tính chất nền tảng rất vững.",
+      "diagnostic_explanation": "Nhớ hàm mũ chỉ cắt trục tung $Oy$ tại $(0;1)$, không cắt trục hoành $Ox$."
+    }
+  },
+  {
+    "id": "v2_g11_b20_s1_7",
+    "type": "bucket_sorting",
+    "status": "published",
+    "topic_id": "g11-b20",
+    "stage": 1,
+    "metadata": {
+      "id6": "1D6N3-2",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Bài 20",
+      "error_tags": [
+        "bay_ly_thuyet"
+      ]
+    },
+    "prompt": {
+      "text": "Phân loại 4 đặc điểm sau vào đúng **hàm số tương ứng** ($0 < a \\ne 1$):",
+      "assets": []
+    },
+    "interaction_data": {
+      "buckets": [
+        {
+          "id": "exp",
+          "label": "Hàm số mũ y = aˣ"
+        },
+        {
+          "id": "log",
+          "label": "Hàm số lôgarit y = logₐx"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "content": "Nhận trục $Ox$ ($y = 0$) làm tiệm cận ngang",
+          "correct_bucket_id": "exp"
+        },
+        {
+          "id": "i2",
+          "content": "Nhận trục $Oy$ ($x = 0$) làm tiệm cận đứng",
+          "correct_bucket_id": "log"
+        },
+        {
+          "id": "i3",
+          "content": "Luôn đi qua $(0; 1)$ và $(1; a)$",
+          "correct_bucket_id": "exp"
+        },
+        {
+          "id": "i4",
+          "content": "Luôn đi qua $(1; 0)$ và $(a; 1)$",
+          "correct_bucket_id": "log"
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Mẹo: hàm mũ và lôgarit đối xứng qua $y = x$, nên hoành độ và tung độ luôn hoán đổi.",
+      "TCN $y = 0 \\leftrightarrow$ TCĐ $x = 0$.",
+      "$(0; 1) \\leftrightarrow (1; 0)$ và $(1; a) \\leftrightarrow (a; 1)$."
+    ],
+    "solution": {
+      "text": "Hàm mũ: TCN $y = 0$, qua $(0;1), (1;a)$. Hàm log: TCĐ $x = 0$, qua $(1;0), (a;1)$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Phân biệt sắc nét cả 4 đặc điểm!",
+      "diagnostic_explanation": "Cứ nhớ quy tắc hoán đổi $x \\leftrightarrow y$ là không bao giờ lẫn."
+    }
+  },
+  {
+    "id": "v2_g11_b20_drill_1",
+    "type": "speed_match",
+    "status": "published",
+    "topic_id": "g11-b20",
+    "stage": 1,
+    "metadata": {
+      "id6": "1D6N3-3",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 12,
+      "source": "SGK KNTT 2026 - Bài 20",
+      "error_tags": [
+        "sai_chieu_bpt"
+      ],
+      "node_role": "drill"
+    },
+    "prompt": {
+      "text": "Ghép nhanh tính chất đơn điệu của $y = a^x$ và $y = \\log_a x$ theo cơ số:",
+      "assets": []
+    },
+    "interaction_data": {
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "$y = a^x$ ($a > 1$)",
+          "right": "Đồng biến trên $\\mathbb{R}$"
+        },
+        {
+          "id": "p2",
+          "left": "$y = a^x$ ($0 < a < 1$)",
+          "right": "Nghịch biến trên $\\mathbb{R}$"
+        },
+        {
+          "id": "p3",
+          "left": "$y = \\log_a x$ ($a > 1$)",
+          "right": "Đồng biến trên $(0; +\\infty)$"
+        },
+        {
+          "id": "p4",
+          "left": "$y = \\log_a x$ ($0 < a < 1$)",
+          "right": "Nghịch biến trên $(0; +\\infty)$"
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Cùng một cơ số $a$: hai hàm $a^x$ và $\\log_a x$ luôn **cùng chiều biến thiên**!",
+      "Chú ý tập xác định: hàm mũ trên $\\mathbb{R}$, hàm lôgarit trên $(0; +\\infty)$.",
+      "$a > 1$ ⇒ đồng biến; $0 < a < 1$ ⇒ nghịch biến."
+    ],
+    "solution": {
+      "text": "Cả $a^x$ và $\\log_a x$ đều đồng biến khi $a > 1$, nghịch biến khi $0 < a < 1$ (trên đúng TXĐ).",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Phản xạ cực nhanh!",
+      "diagnostic_explanation": "Đừng nói hàm $\\log_a x$ đồng biến trên $\\mathbb{R}$ (chỉ trên TXĐ $(0; +\\infty)$!)."
+    }
+  },
+  {
+    "id": "v2_g11_b20_drill_2",
+    "type": "bucket_sorting",
+    "status": "published",
+    "topic_id": "g11-b20",
+    "stage": 1,
+    "metadata": {
+      "id6": "1D6N3-3",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 12,
+      "source": "SGK KNTT 2026 - Bài 20",
+      "error_tags": [
+        "sai_chieu_bpt"
+      ],
+      "node_role": "drill"
+    },
+    "prompt": {
+      "text": "Phân loại 4 hàm số sau vào giỏ **Đồng biến** hoặc **Nghịch biến** trên TXĐ:",
+      "assets": []
+    },
+    "interaction_data": {
+      "buckets": [
+        {
+          "id": "inc",
+          "label": "Đồng biến"
+        },
+        {
+          "id": "dec",
+          "label": "Nghịch biến"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "content": "$y = \\mathrm{e}^x$",
+          "correct_bucket_id": "inc"
+        },
+        {
+          "id": "i2",
+          "content": "$y = \\left(\\dfrac{1}{3}\\right)^x$",
+          "correct_bucket_id": "dec"
+        },
+        {
+          "id": "i3",
+          "content": "$y = \\log_{\\tfrac{\\pi}{4}} x$",
+          "correct_bucket_id": "dec"
+        },
+        {
+          "id": "i4",
+          "content": "$y = \\ln x$",
+          "correct_bucket_id": "inc"
+        }
+      ]
+    },
+    "socratic_hints": [
+      "So sánh từng cơ số với $1$: $\\mathrm{e} \\approx 2{,}72 > 1$; $\\pi \\approx 3{,}14 < 4$.",
+      "Suy ra $\\dfrac{\\pi}{4} \\approx 0{,}785 \\in (0; 1)$ ⇒ nghịch biến!",
+      "Còn $\\ln x = \\log_{\\mathrm{e}} x$ có cơ số $\\mathrm{e} > 1$."
+    ],
+    "solution": {
+      "text": "Đồng biến: $\\mathrm{e}^x, \\ln x$. Nghịch biến: $(1/3)^x, \\log_{\\pi/4} x$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn không mắc bẫy $\\pi/4$!",
+      "diagnostic_explanation": "Cẩn thận ước lượng $\\pi \\approx 3{,}14$ để biết $\\dfrac{\\pi}{4} < 1$ hay $> 1$."
+    }
+  },
+  {
+    "id": "v2_g11_b20_drill_3",
+    "type": "elimination_drill",
+    "status": "published",
+    "topic_id": "g11-b20",
+    "stage": 1,
+    "metadata": {
+      "id6": "1D6N3-3",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 12,
+      "source": "Exambank 1D6N3-3",
+      "error_tags": [
+        "sai_chieu_bpt"
+      ],
+      "node_role": "drill"
+    },
+    "prompt": {
+      "text": "Hãy **gạch bỏ 2 hàm số NGHỊCH BIẾN** trên tập xác định:",
+      "assets": []
+    },
+    "interaction_data": {
+      "layout": "text_list",
+      "time_limit_sec": 18,
+      "eliminate_count": 2,
+      "options": [
+        {
+          "id": "A",
+          "text": "$y = 2^{-x}$",
+          "is_obviously_wrong": true
+        },
+        {
+          "id": "B",
+          "text": "$y = \\left(\\dfrac{\\pi}{3}\\right)^x$",
+          "is_obviously_wrong": false
+        },
+        {
+          "id": "C",
+          "text": "$y = \\log_{0{,}8} x$",
+          "is_obviously_wrong": true
+        },
+        {
+          "id": "D",
+          "text": "$y = \\log x$",
+          "is_obviously_wrong": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Đổi $2^{-x} = \\left(\\dfrac{1}{2}\\right)^x$: cơ số $\\dfrac{1}{2} < 1$!",
+      "So sánh $\\dfrac{\\pi}{3} \\approx 1{,}05 > 1$; cơ số $\\log$ là $10 > 1$.",
+      "Gạch bỏ A và C."
+    ],
+    "solution": {
+      "text": "Hai hàm nghịch biến là $y = 2^{-x} = (1/2)^x$ và $y = \\log_{0{,}8} x$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Nhận diện cơ số ẩn $2^{-x}$ quá chuẩn!",
+      "diagnostic_explanation": "Đừng thấy số $2 > 1$ trong $2^{-x}$ mà vội tưởng đồng biến!"
+    }
+  },
+  {
+    "id": "v2_g11_b20_drill_4",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g11-b20",
+    "stage": 1,
+    "metadata": {
+      "id6": "1D6N3-3",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 12,
+      "source": "SGK KNTT 2026 - Bài 20",
+      "error_tags": [
+        "sai_chieu_bpt"
+      ],
+      "node_role": "drill"
+    },
+    "prompt": {
+      "text": "Điền từ thích hợp để hoàn thiện tính chất **cùng chiều biến thiên** của $f(x) = a^x$ và $g(x) = \\log_a x$:",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "\\text{Với } 0 < a < 1: f(x) \\text{ } \\placeholder[s1]{} \\text{ trên } \\mathbb{R}, \\; g(x) \\text{ } \\placeholder[s2]{} \\text{ trên } (0;+\\infty).",
+      "word_bank": [
+        "nghịch biến",
+        "đồng biến",
+        "không đổi",
+        "đổi dấu"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "accepted_answers": [
+            "nghịch biến"
+          ]
+        },
+        {
+          "slot_id": "s2",
+          "accepted_answers": [
+            "nghịch biến"
+          ]
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Cơ số nằm giữa $0$ và $1$ khiến giá trị giảm dần khi $x$ tăng.",
+      "Cả hai hàm mũ và lôgarit cùng cơ số $a$ luôn cùng tính chất.",
+      "Điền `nghịch biến` cho cả hai chỗ."
+    ],
+    "solution": {
+      "text": "Khi $0 < a < 1$, cả $y = a^x$ và $y = \\log_a x$ đều nghịch biến trên TXĐ.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác!",
+      "diagnostic_explanation": "Sai lầm hay gặp là nghĩ hai hàm ngược nhau thì một đồng biến, một nghịch biến."
+    }
+  },
+  {
+    "id": "v2_g11_b20_drill_5",
+    "type": "swipe_true_false",
+    "status": "published",
+    "topic_id": "g11-b20",
+    "stage": 1,
+    "metadata": {
+      "id6": "1D6N3-3",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 12,
+      "source": "Exambank 1D6N3-3",
+      "error_tags": [
+        "sai_chieu_bpt"
+      ],
+      "node_role": "drill"
+    },
+    "prompt": {
+      "text": "Quẹt Đúng hoặc Sai cho 4 mệnh đề về tính đơn điệu:",
+      "assets": []
+    },
+    "interaction_data": {
+      "statements": [
+        {
+          "stmt_id": "t1",
+          "text": "Hàm số $y = a^x$ với $a > 1$ nghịch biến trên $\\mathbb{R}$.",
+          "is_true": false
+        },
+        {
+          "stmt_id": "t2",
+          "text": "Hàm số $y = a^x$ với $0 < a < 0{,}5$ nghịch biến trên $\\mathbb{R}$.",
+          "is_true": true
+        },
+        {
+          "stmt_id": "t3",
+          "text": "Hàm số $y = \\left(\\dfrac{3}{2}\\right)^{-x}$ nghịch biến trên $\\mathbb{R}$.",
+          "is_true": true
+        },
+        {
+          "stmt_id": "t4",
+          "text": "Với $0 < a < 1$, $a^x > a^y \\iff x > y$.",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Viết lại $(3/2)^{-x} = (2/3)^x$, có cơ số $2/3 < 1$.",
+      "Với $0 < a < 1$, $a^x > a^y \\iff x < y$ (đổi chiều!).",
+      "Kiểm tra t1–t4."
+    ],
+    "solution": {
+      "text": "t1 Sai; t2 Đúng; t3 Đúng; t4 Sai (phải đổi chiều $x < y$).",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Tỉnh táo 100%!",
+      "diagnostic_explanation": "Luôn đổi $b^{-x} = (1/b)^x$ trước khi xét đơn điệu."
+    }
+  },
+  {
+    "id": "v2_g11_b20_drill_6",
+    "type": "mcq",
+    "status": "published",
+    "topic_id": "g11-b20",
+    "stage": 1,
+    "metadata": {
+      "id6": "1D6N3-3",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 12,
+      "source": "Exambank 1D6N3-3",
+      "error_tags": [
+        "sai_chieu_bpt"
+      ],
+      "node_role": "drill"
+    },
+    "prompt": {
+      "text": "Hàm số nào dưới đây **đồng biến trên $\\mathbb{R}$**?",
+      "assets": []
+    },
+    "interaction_data": {
+      "layout": "list",
+      "options": [
+        {
+          "id": "A",
+          "text": "$y = \\left(\\dfrac{\\mathrm{e}}{2}\\right)^x$",
+          "is_true": true
+        },
+        {
+          "id": "B",
+          "text": "$y = \\left(\\dfrac{2}{\\mathrm{e}}\\right)^x$",
+          "is_true": false
+        },
+        {
+          "id": "C",
+          "text": "$y = \\log_2 x$",
+          "is_true": false
+        },
+        {
+          "id": "D",
+          "text": "$y = (0{,}99)^x$",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Chú ý chữ **\"trên $\\mathbb{R}$\"** — loại ngay $y = \\log_2 x$ (chỉ xác định trên $(0; +\\infty)$)!",
+      "So sánh $\\mathrm{e} \\approx 2{,}72$ với $2$: $\\dfrac{\\mathrm{e}}{2} > 1$.",
+      "Chọn A."
+    ],
+    "solution": {
+      "text": "Vì $\\dfrac{\\mathrm{e}}{2} \\approx 1{,}36 > 1$ nên $y = (\\mathrm{e}/2)^x$ đồng biến trên $\\mathbb{R}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn! Né gọn bẫy $\\log_2 x$ không xác định trên $\\mathbb{R}$.",
+      "diagnostic_explanation": "Luôn đọc kỹ miền biến thiên ($mathbb{R}$ hay $(0;+\\infty)$) trong đề."
+    }
+  },
+  {
+    "id": "v2_g11_b20_drill_7",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g11-b20",
+    "stage": 1,
+    "metadata": {
+      "id6": "1D6H3-4",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 12,
+      "source": "Exambank 1D6H3-4",
+      "error_tags": [
+        "sai_chieu_bpt"
+      ],
+      "node_role": "drill"
+    },
+    "prompt": {
+      "text": "Với cơ số $0 < a < 1$, điền dấu thích hợp vào hai bất đẳng thức sau:",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "a^{\\sqrt{2}} \\; \\placeholder[s1]{} \\; a^{\\sqrt{3}} \\quad ; \\quad \\log_a 30 \\; \\placeholder[s2]{} \\; \\log_a 29{,}7",
+      "word_bank": [
+        ">",
+        "<",
+        "="
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "accepted_answers": [
+            ">"
+          ]
+        },
+        {
+          "slot_id": "s2",
+          "accepted_answers": [
+            "<"
+          ]
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Vì $0 < a < 1$ nên cả hai hàm đều **đảo chiều** bất đẳng thức.",
+      "$\\sqrt{2} < \\sqrt{3} \\implies a^{\\sqrt{2}} > a^{\\sqrt{3}}$.",
+      "$30 > 29{,}7 \\implies \\log_a 30 < \\log_a 29{,}7$."
+    ],
+    "solution": {
+      "text": "Cơ số $0 < a < 1$ làm đảo chiều cả hai: $a^{\\sqrt{2}} > a^{\\sqrt{3}}$ và $\\log_a 30 < \\log_a 29{,}7$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác! Không nhầm chiều ở cả mũ lẫn log.",
+      "diagnostic_explanation": "Gặp $0 < a < 1$ hãy gạch chân ngay chữ **\"đảo chiều\"**."
+    }
+  },
+  {
+    "id": "v2_g11_b20_p1_1",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b20",
+    "stage": 2,
+    "metadata": {
+      "id6": "1D6H3-2",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Bài 20",
+      "error_tags": [
+        "quen_dkxd"
+      ],
+      "node_role": "practice_1"
+    },
+    "prompt": {
+      "text": "Tìm **tập xác định** của hàm số $y = \\ln(x^2 - 2x)$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Điều kiện xác định: $x^2 - 2x > 0 \\iff x(x - 2) > 0$."
+          },
+          {
+            "kind": "math",
+            "text": "Nghiệm của tam thức là $x = 0$ và $x = 2$. Lấy khoảng ngoài hai nghiệm: $x < \\placeholder[l]{}$ hoặc $x > \\placeholder[r]{}$."
+          }
+        ],
+        "slots": {
+          "l": {
+            "accepted": [
+              "0"
+            ],
+            "bank": [
+              "0",
+              "2",
+              "-2",
+              "1"
+            ]
+          },
+          "r": {
+            "accepted": [
+              "2"
+            ],
+            "bank": [
+              "2",
+              "0",
+              "-2",
+              "4"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Tam thức bậc hai có hệ số $a = 1 > 0$: trong trái (âm), ngoài cùng (dương).",
+      "Cần dấu dương ($> 0$) nên lấy phía ngoài $0$ và $2$.",
+      "Tập xác định $(-\\infty; 0) \\cup (2; +\\infty)$."
+    ],
+    "solution": {
+      "text": "$\\mathscr{D} = (-\\infty; 0) \\cup (2; +\\infty)$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Mượt mà từng bước!",
+      "diagnostic_explanation": "Cẩn thận đừng lấy khoảng giữa $(0; 2)$."
+    }
+  },
+  {
+    "id": "v2_g11_b20_p1_2",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b20",
+    "stage": 2,
+    "metadata": {
+      "id6": "1D6H3-3",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "Exambank 1D6H3-3",
+      "error_tags": [
+        "quen_dkxd"
+      ],
+      "node_role": "practice_1"
+    },
+    "prompt": {
+      "text": "Tìm **tập xác định** của hàm số $y = \\log_3(5x - 3)$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Điều kiện: $5x - 3 \\placeholder[cmp]{} 0 \\iff x > \\dfrac{\\placeholder[n]{}}{5}$."
+          },
+          {
+            "kind": "math",
+            "text": "Vậy tập xác định là $\\mathscr{D} = \\left(\\dfrac{3}{5}; +\\infty\\right)$."
+          }
+        ],
+        "slots": {
+          "cmp": {
+            "accepted": [
+              ">"
+            ],
+            "bank": [
+              ">",
+              "\\ge",
+              "<",
+              "\\ne"
+            ]
+          },
+          "n": {
+            "accepted": [
+              "3"
+            ],
+            "bank": [
+              "3",
+              "-3",
+              "5",
+              "1"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Biểu thức trong $\\log_3$ phải dương nghiêm ngặt.",
+      "Giải $5x - 3 > 0 \\iff 5x > 3 \\iff x > \\dfrac{3}{5}$.",
+      "Ngoặc tròn tại $\\dfrac{3}{5}$."
+    ],
+    "solution": {
+      "text": "$\\mathscr{D} = \\left(\\dfrac{3}{5}; +\\infty\\right)$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! Rất gọn gàng.",
+      "diagnostic_explanation": "Tránh bẫy chọn TXĐ là $(0; +\\infty)$ hoặc lấy ngoặc vuông."
+    }
+  },
+  {
+    "id": "v2_g11_b20_p1_3",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b20",
+    "stage": 2,
+    "metadata": {
+      "id6": "1D6H3-2",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "Exambank 1D6H3-2",
+      "error_tags": [
+        "quen_dkxd"
+      ],
+      "node_role": "practice_1"
+    },
+    "prompt": {
+      "text": "Tìm **tập xác định** của hàm số $y = \\ln\\left(\\dfrac{1}{x^2}\\right)$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Điều kiện xác định: $x^2 \\ne 0$ và $\\dfrac{1}{x^2} > 0$."
+          },
+          {
+            "kind": "math",
+            "text": "Vì $x^2 > 0$ với mọi $x \\ne 0$, nên tập xác định là $\\mathscr{D} = \\placeholder[ans]{}$."
+          }
+        ],
+        "slots": {
+          "ans": {
+            "accepted": [
+              "\\mathbb{R}\\setminus\\{0\\}"
+            ],
+            "bank": [
+              "\\mathbb{R}\\setminus\\{0\\}",
+              "(0; +\\infty)",
+              "\\mathbb{R}",
+              "[0; +\\infty)"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Thử $x = -2$: $\\dfrac{1}{(-2)^2} = \\dfrac{1}{4} > 0$, hoàn toàn xác định!",
+      "Giá trị duy nhất làm hỏng biểu thức là $x = 0$ (mẫu bằng $0$).",
+      "Vậy $\\mathscr{D} = \\mathbb{R} \\setminus \\{0\\}$."
+    ],
+    "solution": {
+      "text": "$\\mathscr{D} = \\mathbb{R} \\setminus \\{0\\}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn rồi! Không bỏ sót nửa trục âm.",
+      "diagnostic_explanation": "Sai lầm hay gặp là quên rằng bình phương của số âm vẫn dương."
+    }
+  },
+  {
+    "id": "v2_g11_b20_p1_4",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b20",
+    "stage": 2,
+    "metadata": {
+      "id6": "1D6H3-2",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Bài 20",
+      "error_tags": [
+        "quen_dkxd"
+      ],
+      "node_role": "practice_1"
+    },
+    "prompt": {
+      "text": "Tìm **tập xác định** của hàm số $y = \\log_2\\sqrt{x - 1}$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Cần $\\sqrt{x - 1}$ xác định **và** dương nghiêm ngặt: $\\sqrt{x - 1} \\placeholder[c]{} 0$."
+          },
+          {
+            "kind": "math",
+            "text": "Giải ra $x - 1 > 0 \\iff x > \\placeholder[ans]{}$, tức $\\mathscr{D} = (1; +\\infty)$."
+          }
+        ],
+        "slots": {
+          "c": {
+            "accepted": [
+              ">"
+            ],
+            "bank": [
+              ">",
+              "\\ge",
+              "<",
+              "\\ne"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "1"
+            ],
+            "bank": [
+              "1",
+              "-1",
+              "0",
+              "2"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Bình thường căn bậc hai cần $x - 1 \\ge 0$, NHƯNG nằm trong $\\log_2$ thì không được bằng $0$!",
+      "Kết hợp $x - 1 \\ge 0$ và $x - 1 \\ne 0$ được $x - 1 > 0$.",
+      "Vậy $\\mathscr{D} = (1; +\\infty)$."
+    ],
+    "solution": {
+      "text": "$\\mathscr{D} = (1; +\\infty)$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác! Kết hợp gọn điều kiện căn + log.",
+      "diagnostic_explanation": "Đừng lấy $[1; +\\infty)$ vì tại $x = 1$ ta gặp $\\log_2 0$ vô nghĩa."
+    }
+  },
+  {
+    "id": "v2_g11_b20_p1_5",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b20",
+    "stage": 2,
+    "metadata": {
+      "id6": "1D6H3-2",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "Exambank 1D6N3-2",
+      "error_tags": [
+        "quen_dkxd"
+      ],
+      "node_role": "practice_1"
+    },
+    "prompt": {
+      "text": "Tìm **tập xác định** của hàm số $y = \\log_{x - 3}(4 - x)$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Điều kiện cơ số: $x - 3 > 0$ và $x - 3 \\ne 1 \\iff x > 3$ và $x \\ne \\placeholder[ex]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Điều kiện biểu thức trong log: $4 - x > 0 \\iff x < \\placeholder[up]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Giao hai điều kiện được $\\mathscr{D} = (3; 4)$."
+          }
+        ],
+        "slots": {
+          "ex": {
+            "accepted": [
+              "4"
+            ],
+            "bank": [
+              "4",
+              "3",
+              "1",
+              "2"
+            ]
+          },
+          "up": {
+            "accepted": [
+              "4"
+            ],
+            "bank": [
+              "4",
+              "3",
+              "-4",
+              "1"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Khi ẩn $x$ nằm ở **cả cơ số và biểu thức**, phải đặt đủ 3 điều kiện.",
+      "Cơ số: $x - 3 > 0, x - 3 \\ne 1$.",
+      "Biểu thức: $4 - x > 0 \\iff x < 4$. Giao lại là $(3; 4)$."
+    ],
+    "solution": {
+      "text": "$\\mathscr{D} = (3; 4)$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Tuyệt vời! Đặt đủ 3 điều kiện chuẩn mực.",
+      "diagnostic_explanation": "Nhiều bạn quên đặt điều kiện cơ số $x - 3 > 0$ và $x - 3 \\ne 1$."
+    }
+  },
+  {
+    "id": "v2_g11_b20_p1_6",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b20",
+    "stage": 2,
+    "metadata": {
+      "id6": "1D6H3-2",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Bài 20",
+      "error_tags": [
+        "quen_dkxd"
+      ],
+      "node_role": "practice_1"
+    },
+    "prompt": {
+      "text": "Tìm **tập xác định** của hàm số $y = \\dfrac{1}{\\log_2(x - 1)}$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Điều kiện trong log: $x - 1 > 0 \\iff x > \\placeholder[l]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Điều kiện mẫu khác $0$: $\\log_2(x - 1) \\ne 0 \\iff x - 1 \\ne 1 \\iff x \\ne \\placeholder[ex]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Vậy $\\mathscr{D} = (1; +\\infty) \\setminus \\{2\\}$."
+          }
+        ],
+        "slots": {
+          "l": {
+            "accepted": [
+              "1"
+            ],
+            "bank": [
+              "1",
+              "0",
+              "2",
+              "-1"
+            ]
+          },
+          "ex": {
+            "accepted": [
+              "2"
+            ],
+            "bank": [
+              "2",
+              "1",
+              "0",
+              "3"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Khi $\\log_2(x - 1)$ nằm dưới mẫu số, phải thêm điều kiện $\\log_2(x - 1) \\ne 0$.",
+      "Mà $\\log_2 u = 0 \\iff u = 2^0 = 1$.",
+      "Suy ra $x - 1 \\ne 1 \\iff x \\ne 2$."
+    ],
+    "solution": {
+      "text": "$\\mathscr{D} = (1; +\\infty) \\setminus \\{2\\}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Né gọn bẫy điểm loại trừ $x = 2$!",
+      "diagnostic_explanation": "Lỗi kinh điển là giải $x - 1 \\ne 0$ thay vì $x - 1 \\ne 1$."
+    }
+  },
+  {
+    "id": "v2_g11_b20_p1_7",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b20",
+    "stage": 2,
+    "metadata": {
+      "id6": "1D6H3-2",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Bài 20",
+      "error_tags": [
+        "quen_dkxd"
+      ],
+      "node_role": "practice_1"
+    },
+    "prompt": {
+      "text": "Tìm **tập xác định** của hàm số $y = 3^{\\sqrt{x + 2}}$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Vì cơ số $3 > 0$, lũy thừa $3^u$ xác định với mọi số thực $u \\in \\mathbb{R}$."
+          },
+          {
+            "kind": "math",
+            "text": "Nên chỉ cần căn thức trên số mũ có nghĩa: $x + 2 \\placeholder[c]{} 0 \\iff x \\ge \\placeholder[ans]{}$."
+          }
+        ],
+        "slots": {
+          "c": {
+            "accepted": [
+              "\\ge"
+            ],
+            "bank": [
+              "\\ge",
+              ">",
+              "\\le",
+              "\\ne"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "-2"
+            ],
+            "bank": [
+              "-2",
+              "2",
+              "0",
+              "-3"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Kiểm tra xem $3^0 = 1$ có xác định không? Có!",
+      "Vậy căn bậc hai trên mũ được phép bằng $0$: $x + 2 \\ge 0$.",
+      "TXĐ là $[-2; +\\infty)$."
+    ],
+    "solution": {
+      "text": "$\\mathscr{D} = [-2; +\\infty)$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! Ngoặc vuông tại $-2$.",
+      "diagnostic_explanation": "Đừng nhầm với $\\log_2\\sqrt{x+2}$ (khi đó mới cần ngoặc tròn)."
+    }
+  },
+  {
+    "id": "v2_g11_b20_p2_1",
+    "type": "mcq",
+    "status": "published",
+    "topic_id": "g11-b20",
+    "stage": 2,
+    "metadata": {
+      "id6": "1D6V3-3",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "Exambank 1D6V3-3",
+      "error_tags": [
+        "sai_chieu_bpt"
+      ],
+      "node_role": "practice_2"
+    },
+    "prompt": {
+      "text": "Quan sát đồ thị 3 hàm số mũ $y = a^x, y = b^x, y = c^x$ và đường cắt dọc $x = 1$. Thứ tự **đúng** của ba cơ số $a, b, c$ là:",
+      "assets": [
+        "/arena_bank/v2/assets/g11-b20_exp_3curves.svg"
+      ]
+    },
+    "interaction_data": {
+      "layout": "list",
+      "options": [
+        {
+          "id": "A",
+          "text": "$0 < c < 1 < a < b$",
+          "is_true": true
+        },
+        {
+          "id": "B",
+          "text": "$0 < c < 1 < b < a$",
+          "is_true": false
+        },
+        {
+          "id": "C",
+          "text": "$0 < a < c < 1 < b$",
+          "is_true": false
+        },
+        {
+          "id": "D",
+          "text": "$1 < c < a < b$",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Tại đường thẳng $x = 1$, tung độ các giao điểm chính là $c^1 = c$, $a^1 = a$, $b^1 = b$!",
+      "Nhìn từ dưới lên trên dọc đường $x = 1$: xanh ngọc ($c$) → cam ($a$) → đỏ rượu ($b$).",
+      "Vậy $c < 1 < a < b$."
+    ],
+    "solution": {
+      "text": "Cắt dọc bởi $x = 1$, tung độ giao điểm theo thứ tự tăng dần là $c < 1 < a < b$ (và $c > 0$).",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Mẹo cắt đường $x = 1$ quá đỉnh!",
+      "diagnostic_explanation": "Cứ kẻ $x = 1$ là đọc thẳng ra giá trị $a, b, c$ từ dưới lên trên."
+    }
+  },
+  {
+    "id": "v2_g11_b20_p2_2",
+    "type": "mcq",
+    "status": "published",
+    "topic_id": "g11-b20",
+    "stage": 2,
+    "metadata": {
+      "id6": "1D6V3-3",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "Exambank 1D6V3-3",
+      "error_tags": [
+        "sai_chieu_bpt"
+      ],
+      "node_role": "practice_2"
+    },
+    "prompt": {
+      "text": "Quan sát đồ thị 3 hàm số lôgarit $y = \\log_a x, y = \\log_b x, y = \\log_c x$ và đường cắt ngang $y = 1$. Thứ tự **đúng** của ba cơ số là:",
+      "assets": [
+        "/arena_bank/v2/assets/g11-b20_log_3curves.svg"
+      ]
+    },
+    "interaction_data": {
+      "layout": "list",
+      "options": [
+        {
+          "id": "A",
+          "text": "$0 < c < 1 < a < b$",
+          "is_true": true
+        },
+        {
+          "id": "B",
+          "text": "$0 < c < 1 < b < a$",
+          "is_true": false
+        },
+        {
+          "id": "C",
+          "text": "$0 < a < b < 1 < c$",
+          "is_true": false
+        },
+        {
+          "id": "D",
+          "text": "$c < a < b < 1$",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Tại đường thẳng $y = 1$, ta có $\\log_a x = 1 \\iff x = a$! Hoành độ giao điểm chính là cơ số!",
+      "Đọc từ trái sang phải trên đường $y = 1$: xanh ngọc ($c$) → $1$ → đỏ rượu ($a$) → cam ($b$).",
+      "Vậy $0 < c < 1 < a < b$."
+    ],
+    "solution": {
+      "text": "Cắt ngang bởi $y = 1$, hoành độ các giao điểm từ trái qua phải là $0 < c < 1 < a < b$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Quá chuẩn! Mẹo cắt $y = 1$ cho hàm log siêu nhanh.",
+      "diagnostic_explanation": "Nhiều bạn nhìn đồ thị $\\log_a x$ nằm cao hơn $\\log_b x$ lại tưởng nhầm $a > b$!"
+    }
+  },
+  {
+    "id": "v2_g11_b20_p2_3",
+    "type": "mcq",
+    "status": "published",
+    "topic_id": "g11-b20",
+    "stage": 2,
+    "metadata": {
+      "id6": "1D6N3-3",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Bài 20",
+      "error_tags": [
+        "bay_ly_thuyet"
+      ],
+      "node_role": "practice_2"
+    },
+    "prompt": {
+      "text": "Trên hình vẽ, hai đồ thị $(C_1)$ của $y = 2^x$ và $(C_2)$ của $y = \\log_2 x$ **đối xứng nhau** qua đường thẳng nào?",
+      "assets": [
+        "/arena_bank/v2/assets/g11-b20_exp_log_sym.svg"
+      ]
+    },
+    "interaction_data": {
+      "layout": "list",
+      "options": [
+        {
+          "id": "A",
+          "text": "Đường phân giác $y = x$",
+          "is_true": true
+        },
+        {
+          "id": "B",
+          "text": "Đường thẳng $y = -x$",
+          "is_true": false
+        },
+        {
+          "id": "C",
+          "text": "Trục hoành $Ox$",
+          "is_true": false
+        },
+        {
+          "id": "D",
+          "text": "Trục tung $Oy$",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Vì $y = 2^x$ và $y = \\log_2 x$ là hai hàm ngược nhau.",
+      "Điểm $(0; 1)$ đối xứng với $(1; 0)$ qua đường thẳng nào?",
+      "Qua đường phân giác góc phần tư thứ nhất $d: y = x$."
+    ],
+    "solution": {
+      "text": "Đồ thị $y = a^x$ và $y = \\log_a x$ luôn đối xứng nhau qua đường thẳng $y = x$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác! Hình ảnh đối xứng cực đẹp.",
+      "diagnostic_explanation": "Đừng nhầm với $y = -x$ hay trục tọa độ."
+    }
+  },
+  {
+    "id": "v2_g11_b20_p2_4",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b20",
+    "stage": 2,
+    "metadata": {
+      "id6": "1D6N3-4",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "Exambank 1D6N3-4",
+      "error_tags": [
+        "sai_chieu_bpt"
+      ],
+      "node_role": "practice_2"
+    },
+    "prompt": {
+      "text": "Cho $a, b > 0$ ($b \\ne 1$) thỏa mãn $a^{\\tfrac{3}{4}} > a^{\\tfrac{4}{5}}$ và $\\log_b\\dfrac{1}{2} < \\log_b\\dfrac{2}{3}$. Xác định khoảng của $a$ và $b$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "So sánh số mũ: $\\dfrac{3}{4} = 0{,}75 < 0{,}8 = \\dfrac{4}{5}$, mà $a^{\\tfrac{3}{4}} > a^{\\tfrac{4}{5}}$ (đổi chiều) nên $\\placeholder[ca]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "So sánh $\\dfrac{1}{2} < \\dfrac{2}{3}$ và $\\log_b\\dfrac{1}{2} < \\log_b\\dfrac{2}{3}$ (cùng chiều) nên $b \\placeholder[cb]{}$."
+          }
+        ],
+        "slots": {
+          "ca": {
+            "accepted": [
+              "0 < a < 1"
+            ],
+            "bank": [
+              "0 < a < 1",
+              "a > 1",
+              "a < 0",
+              "a = 1"
+            ]
+          },
+          "cb": {
+            "accepted": [
+              "> 1"
+            ],
+            "bank": [
+              "> 1",
+              "< 1",
+              "= 1",
+              "> 0"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Quy đồng $\\dfrac{3}{4} = \\dfrac{15}{20} < \\dfrac{16}{20} = \\dfrac{4}{5}$.",
+      "Đổi chiều ⇒ $0 < a < 1$.",
+      "Cùng chiều ($\\dfrac{1}{2} = \\dfrac{3}{6} < \\dfrac{4}{6} = \\dfrac{2}{3}$) ⇒ $b > 1$."
+    ],
+    "solution": {
+      "text": "$0 < a < 1$ và $b > 1$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác tuyệt đối!",
+      "diagnostic_explanation": "Luôn quy đồng phân số trước khi kết luận cùng chiều hay đổi chiều."
+    }
+  },
+  {
+    "id": "v2_g11_b20_p2_5",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b20",
+    "stage": 2,
+    "metadata": {
+      "id6": "1D6H3-3",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Bài 20",
+      "error_tags": [
+        "nham_cong_thuc"
+      ],
+      "node_role": "practice_2"
+    },
+    "prompt": {
+      "text": "Đồ thị hàm số mũ $y = a^x$ ($0 < a \\ne 1$) đi qua điểm $M(2; 9)$. Tìm cơ số $a$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Thay tọa độ $x = 2,\\; y = 9$ vào phương trình: $a^2 = \\placeholder[r]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Vì cơ số $a > 0$ nên nhận $a = \\placeholder[ans]{}$ (loại $-3$)."
+          }
+        ],
+        "slots": {
+          "r": {
+            "accepted": [
+              "9"
+            ],
+            "bank": [
+              "9",
+              "2",
+              "3",
+              "81"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "3"
+            ],
+            "bank": [
+              "3",
+              "\\pm 3",
+              "-3",
+              "4{,}5"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Điểm thuộc đồ thị nên tọa độ thỏa mãn $y = a^x$.",
+      "Giải $a^2 = 9$ với điều kiện $a > 0$.",
+      "Loại nghiệm âm $-3$, nhận $a = 3$."
+    ],
+    "solution": {
+      "text": "$a^2 = 9$ và $a > 0 \\implies a = 3$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Nhanh gọn, chính xác!",
+      "diagnostic_explanation": "Đừng quên loại nghiệm âm $a = -3$ vì cơ số hàm mũ luôn dương."
+    }
+  },
+  {
+    "id": "v2_g11_b20_p2_6",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b20",
+    "stage": 2,
+    "metadata": {
+      "id6": "1D6H3-3",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Bài 20",
+      "error_tags": [
+        "nham_cong_thuc"
+      ],
+      "node_role": "practice_2"
+    },
+    "prompt": {
+      "text": "Đồ thị hàm số $y = \\log_a x$ ($0 < a \\ne 1$) đi qua điểm $N(8; 3)$. Tìm cơ số $a$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Thay $x = 8,\\; y = 3$: $\\log_a 8 = 3 \\iff a^3 = \\placeholder[r]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Suy ra cơ số $a = \\sqrt[3]{8} = \\placeholder[ans]{}$."
+          }
+        ],
+        "slots": {
+          "r": {
+            "accepted": [
+              "8"
+            ],
+            "bank": [
+              "8",
+              "3",
+              "9",
+              "6"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "2"
+            ],
+            "bank": [
+              "2",
+              "3",
+              "4",
+              "\\dfrac{8}{3}"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Dùng định nghĩa lôgarit: $\\log_a 8 = 3 \\iff a^3 = 8$.",
+      "Lấy căn bậc ba của $8$ được $2$.",
+      "Kiểm tra lại: $\\log_2 8 = 3$ (đúng!)."
+    ],
+    "solution": {
+      "text": "$a^3 = 8 \\iff a = 2$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Rất gọn! Đổi từ log về mũ là thấy ngay.",
+      "diagnostic_explanation": "Tránh nhầm $\\log_a 8 = 3$ thành $3^a = 8$."
+    }
+  },
+  {
+    "id": "v2_g11_b20_p2_7",
+    "type": "swipe_true_false",
+    "status": "published",
+    "topic_id": "g11-b20",
+    "stage": 2,
+    "metadata": {
+      "id6": "1D6H3-4",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "Exambank 1D6H3-4",
+      "error_tags": [
+        "sai_chieu_bpt"
+      ],
+      "node_role": "practice_2"
+    },
+    "prompt": {
+      "text": "Cho $a > 1$. Quẹt Đúng hoặc Sai cho 4 khẳng định sau:",
+      "assets": []
+    },
+    "interaction_data": {
+      "statements": [
+        {
+          "stmt_id": "t1",
+          "text": "$a^{6{,}3} > a^{6{,}2}$.",
+          "is_true": true
+        },
+        {
+          "stmt_id": "t2",
+          "text": "$\\log_a(\\sqrt{3} - 1) < \\log_a(\\sqrt{2} + 1)$.",
+          "is_true": true
+        },
+        {
+          "stmt_id": "t3",
+          "text": "$\\log_a(\\sqrt{3} - 2) < \\log_a\\sqrt{3}$.",
+          "is_true": false
+        },
+        {
+          "stmt_id": "t4",
+          "text": "$a^3 < a^{2\\sqrt{2}}$.",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Kiểm tra $\\sqrt{3} - 2 \\approx -0{,}27 < 0$ nên $\\log_a(\\sqrt{3}-2)$ **vô nghĩa**!",
+      "So sánh $3 = \\sqrt{9}$ với $2\\sqrt{2} = \\sqrt{8}$: $3 > 2\\sqrt{2}$.",
+      "So sánh $\\sqrt{3} - 1 \\approx 0{,}73 < 2{,}41 \\approx \\sqrt{2} + 1$."
+    ],
+    "solution": {
+      "text": "t1 Đúng; t2 Đúng; t3 Sai (biểu thức âm vô nghĩa!); t4 Sai (vì $3 > 2\\sqrt{2}$).",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Rất tỉnh! Không dính bẫy $\\sqrt{3} - 2 < 0$.",
+      "diagnostic_explanation": "Trước khi so sánh hai lôgarit, luôn kiểm tra cả hai biểu thức có **dương** không!"
+    }
+  },
+  {
+    "id": "v2_g11_b20_s2_1",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b20",
+    "stage": 2,
+    "metadata": {
+      "id6": "1D6N3-4",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Bài 20",
+      "error_tags": [
+        "sai_chieu_bpt"
+      ]
+    },
+    "prompt": {
+      "text": "Sử dụng tính đơn điệu của hàm mũ, giải bất phương trình $2^x > 8$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Đưa về cùng cơ số $2$: $2^x > 2^k$ với $k = \\placeholder[k]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Vì cơ số $2 > 1$ (đồng biến) nên $x \\placeholder[cmp]{} 3$."
+          }
+        ],
+        "slots": {
+          "k": {
+            "accepted": [
+              "3"
+            ],
+            "bank": [
+              "3",
+              "4",
+              "2",
+              "-3"
+            ]
+          },
+          "cmp": {
+            "accepted": [
+              ">"
+            ],
+            "bank": [
+              ">",
+              "<",
+              "\\ge",
+              "="
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Viết $8 = 2^3$.",
+      "Cơ số $2 > 1$ giữ nguyên chiều bất phương trình.",
+      "Tập nghiệm $(3; +\\infty)$."
+    ],
+    "solution": {
+      "text": "$2^x > 2^3 \\iff x > 3$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn gọn!",
+      "diagnostic_explanation": "Cơ số lớn hơn $1$ giữ nguyên chiều."
+    }
+  },
+  {
+    "id": "v2_g11_b20_s2_2",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b20",
+    "stage": 2,
+    "metadata": {
+      "id6": "1D6N3-4",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Bài 20",
+      "error_tags": [
+        "sai_chieu_bpt"
+      ]
+    },
+    "prompt": {
+      "text": "Sử dụng tính đơn điệu, giải bất phương trình $\\left(\\dfrac{1}{3}\\right)^x \\ge 9$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Đưa $9$ về cơ số $\\dfrac{1}{3}$: $9 = 3^2 = \\left(\\dfrac{1}{3}\\right)^{\\alpha}$ với $\\alpha = \\placeholder[a]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Vì $0 < \\dfrac{1}{3} < 1$ (nghịch biến), đổi chiều được $x \\placeholder[cmp]{} -2$."
+          }
+        ],
+        "slots": {
+          "a": {
+            "accepted": [
+              "-2"
+            ],
+            "bank": [
+              "-2",
+              "2",
+              "-3",
+              "3"
+            ]
+          },
+          "cmp": {
+            "accepted": [
+              "\\le"
+            ],
+            "bank": [
+              "\\le",
+              "\\ge",
+              "<",
+              ">"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Viết $9 = 3^2 = (1/3)^{-2}$.",
+      "Cơ số $\\dfrac{1}{3} \\in (0; 1)$ nên khi bỏ cơ số phải **đổi chiều** từ $\\ge$ sang $\\le$.",
+      "Vậy $x \\le -2$."
+    ],
+    "solution": {
+      "text": "$\\left(\\dfrac{1}{3}\\right)^x \\ge \\left(\\dfrac{1}{3}\\right)^{-2} \\iff x \\le -2$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Xuất sắc! Đổi dấu mũ và đổi chiều chuẩn 100%.",
+      "diagnostic_explanation": "Quên đổi chiều bất phương trình khi $0 < a < 1$ là lỗi mất điểm nhiều nhất."
+    }
+  },
+  {
+    "id": "v2_g11_b20_s2_3",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b20",
+    "stage": 2,
+    "metadata": {
+      "id6": "1D6N3-4",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "Exambank 1D6N3-4",
+      "error_tags": [
+        "sai_chieu_bpt",
+        "quen_dkxd"
+      ]
+    },
+    "prompt": {
+      "text": "Sử dụng tính đơn điệu, giải bất phương trình $\\log_5 x > 1$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Điều kiện xác định: $x > 0$. Viết $1 = \\log_5(\\placeholder[v]{})$."
+          },
+          {
+            "kind": "math",
+            "text": "Vì cơ số $5 > 1$ nên $\\log_5 x > \\log_5 5 \\iff x > \\placeholder[ans]{}$."
+          }
+        ],
+        "slots": {
+          "v": {
+            "accepted": [
+              "5"
+            ],
+            "bank": [
+              "5",
+              "1",
+              "0",
+              "25"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "5"
+            ],
+            "bank": [
+              "5",
+              "1",
+              "0",
+              "25"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Thay số $1 = \\log_5 5$.",
+      "Cơ số $5 > 1$ giữ nguyên chiều: $x > 5$.",
+      "Kết hợp ĐKXĐ $x > 0$ vẫn là $x > 5$."
+    ],
+    "solution": {
+      "text": "$x > 5$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn không cần chỉnh!",
+      "diagnostic_explanation": "Đừng nhầm $1 = \\log_5 1$ (đúng ra $\\log_5 1 = 0$)."
+    }
+  },
+  {
+    "id": "v2_g11_b20_s2_4",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b20",
+    "stage": 2,
+    "metadata": {
+      "id6": "1D6N3-4",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Bài 20",
+      "error_tags": [
+        "sai_chieu_bpt",
+        "quen_dkxd"
+      ]
+    },
+    "prompt": {
+      "text": "Giải bất phương trình $\\log_{\\tfrac{1}{2}} x > -2$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Điều kiện xác định: $x > 0$. Đổi $-2 = \\log_{\\tfrac{1}{2}}(\\placeholder[v]{})$."
+          },
+          {
+            "kind": "math",
+            "text": "Vì $0 < \\dfrac{1}{2} < 1$, **đổi chiều**: $x < 4$. Kết hợp ĐKXĐ: $\\placeholder[ans]{}$."
+          }
+        ],
+        "slots": {
+          "v": {
+            "accepted": [
+              "4"
+            ],
+            "bank": [
+              "4",
+              "\\dfrac{1}{4}",
+              "-4",
+              "2"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "0 < x < 4"
+            ],
+            "bank": [
+              "0 < x < 4",
+              "x < 4",
+              "x > 4",
+              "0 \\le x < 4"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Tính $\\left(\\dfrac{1}{2}\\right)^{-2} = 2^2 = 4$, nên $-2 = \\log_{1/2} 4$.",
+      "Đổi chiều bất phương trình được $x < 4$.",
+      "Bắt buộc giao với ĐKXĐ $x > 0$ được $0 < x < 4$!"
+    ],
+    "solution": {
+      "text": "$0 < x < 4$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Quá chuẩn! Nhớ chặn dưới $x > 0$.",
+      "diagnostic_explanation": "Sai lầm phổ biến nhất là kết luận $x < 4$ mà quên mất ĐKXĐ $x > 0$."
+    }
+  },
+  {
+    "id": "v2_g11_b20_s2_5",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b20",
+    "stage": 2,
+    "metadata": {
+      "id6": "1D6H3-3",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "Exambank 1D6H3-3",
+      "error_tags": [
+        "sai_chieu_bpt"
+      ]
+    },
+    "prompt": {
+      "text": "Tìm **số nguyên dương $a$ lớn nhất** để hàm số $y = \\log_{\\tfrac{\\pi}{a}} x$ **đồng biến** trên khoảng $(0; +\\infty)$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Hàm số đồng biến trên $(0; +\\infty)$ khi cơ số thỏa $\\dfrac{\\pi}{a} \\placeholder[cmp]{} 1$."
+          },
+          {
+            "kind": "math",
+            "text": "Với $a > 0$: $\\pi > a \\approx 3{,}14 \\implies$ số nguyên dương $a$ lớn nhất là $a = \\placeholder[ans]{}$."
+          }
+        ],
+        "slots": {
+          "cmp": {
+            "accepted": [
+              ">"
+            ],
+            "bank": [
+              ">",
+              "<",
+              "\\ge",
+              "="
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "3"
+            ],
+            "bank": [
+              "3",
+              "4",
+              "2",
+              "1"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Hàm $y = \\log_b x$ đồng biến khi $b > 1$.",
+      "Giải $\\dfrac{\\pi}{a} > 1 \\iff a < \\pi \\approx 3{,}14$ (với $a > 0$).",
+      "Số nguyên lớn nhất nhỏ hơn $3{,}14$ là $3$."
+    ],
+    "solution": {
+      "text": "$a < \\pi \\approx 3{,}14 \\implies a_{\\max} = 3$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn bài kiểm tra Exambank!",
+      "diagnostic_explanation": "Cẩn thận ước lượng $\\pi \\approx 3{,}14$ (nếu chọn $a = 4$ thì $\\pi/4 < 1$, nghịch biến!)."
+    }
+  },
+  {
+    "id": "v2_g11_b20_s2_6",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b20",
+    "stage": 2,
+    "metadata": {
+      "id6": "1D6H3-3",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Bài 20",
+      "error_tags": [
+        "sai_chieu_bpt"
+      ]
+    },
+    "prompt": {
+      "text": "Tìm khoảng giá trị của $a$ để hàm số $y = \\left(\\dfrac{2a - 1}{3}\\right)^x$ **nghịch biến** trên $\\mathbb{R}$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Hàm số nghịch biến trên $\\mathbb{R}$ khi $0 < \\dfrac{2a - 1}{3} < 1$."
+          },
+          {
+            "kind": "math",
+            "text": "Nhân $3$: $0 < 2a - 1 < 3 \\iff 1 < 2a < 4 \\iff \\placeholder[l]{} < a < \\placeholder[r]{}$."
+          }
+        ],
+        "slots": {
+          "l": {
+            "accepted": [
+              "\\dfrac{1}{2}"
+            ],
+            "bank": [
+              "\\dfrac{1}{2}",
+              "0",
+              "1",
+              "-\\dfrac{1}{2}"
+            ]
+          },
+          "r": {
+            "accepted": [
+              "2"
+            ],
+            "bank": [
+              "2",
+              "4",
+              "3",
+              "\\dfrac{3}{2}"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Điều kiện hàm mũ nghịch biến: $0 < \\text{cơ số} < 1$.",
+      "Giải bất phương trình kép $0 < 2a - 1 < 3$.",
+      "Cộng $1$ rồi chia $2$ được $\\dfrac{1}{2} < a < 2$."
+    ],
+    "solution": {
+      "text": "$\\dfrac{1}{2} < a < 2$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Mượt mà từng bước!",
+      "diagnostic_explanation": "Đừng quên chặn dưới $0 < \\text{cơ số}$ khi giải hàm nghịch biến."
+    }
+  },
+  {
+    "id": "v2_g11_b20_s2_7",
+    "type": "mcq",
+    "status": "published",
+    "topic_id": "g11-b20",
+    "stage": 2,
+    "metadata": {
+      "id6": "1D6H3-3",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "Exambank 1D6H3-3",
+      "error_tags": [
+        "quen_dkxd"
+      ]
+    },
+    "prompt": {
+      "text": "Hàm số $y = \\log_3(5x - 3)$ **đồng biến** trên khoảng nào?",
+      "assets": []
+    },
+    "interaction_data": {
+      "layout": "list",
+      "options": [
+        {
+          "id": "A",
+          "text": "$\\left(\\dfrac{3}{5}; +\\infty\\right)$",
+          "is_true": true
+        },
+        {
+          "id": "B",
+          "text": "$(0; +\\infty)$",
+          "is_true": false
+        },
+        {
+          "id": "C",
+          "text": "$\\mathbb{R}$",
+          "is_true": false
+        },
+        {
+          "id": "D",
+          "text": "$\\left(-\\infty; \\dfrac{3}{5}\\right)$",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Cơ số $3 > 1$ và biểu thức trong $5x - 3$ đồng biến nên hàm đồng biến trên toàn TXĐ.",
+      "Tìm TXĐ: $5x - 3 > 0 \\iff x > \\dfrac{3}{5}$.",
+      "Chọn $\\left(\\dfrac{3}{5}; +\\infty\\right)$."
+    ],
+    "solution": {
+      "text": "TXĐ là $\\left(\\dfrac{3}{5}; +\\infty\\right)$ và cơ số $3 > 1$ nên hàm đồng biến trên $\\left(\\dfrac{3}{5}; +\\infty\\right)$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn rồi! Né gọn bẫy $(0; +\\infty)$.",
+      "diagnostic_explanation": "Không phải mọi hàm lôgarit đều có TXĐ $(0; +\\infty)$ — phải giải biểu thức trong ngoặc $> 0$."
+    }
+  },
+  {
+    "id": "v2_g11_b20_p3_1",
+    "type": "spot_the_mistake",
+    "status": "published",
+    "topic_id": "g11-b20",
+    "stage": 2,
+    "metadata": {
+      "id6": "1D6H3-2",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Bài 20",
+      "error_tags": [
+        "quen_dkxd"
+      ],
+      "node_role": "practice_3"
+    },
+    "prompt": {
+      "text": "Xét lời giải tìm tập xác định hàm số $y = 2^x$ dưới đây. **Bài giải này sai từ bước nào?**",
+      "assets": []
+    },
+    "interaction_data": {
+      "solution_lines": [
+        {
+          "id": "L1",
+          "content": "Ta nhận thấy đây là hàm số mũ với cơ số $a = 2 > 1$."
+        },
+        {
+          "id": "L2",
+          "content": "Vì $2^x > 0$ nên tập xác định của hàm số là $\\mathscr{D} = (0; +\\infty)$."
+        },
+        {
+          "id": "L3",
+          "content": "Kết luận $\\mathscr{D} = (0; +\\infty)$."
+        }
+      ],
+      "mistake_line_id": "L2",
+      "corrected_line": "$(0; +\\infty)$ là **tập giá trị**! Còn tập xác định của $y = 2^x$ là $\\mathscr{D} = \\mathbb{R}$!"
+    },
+    "socratic_hints": [
+      "Thử thay $x = -3$: $2^{-3} = \\dfrac{1}{8}$ có tồn tại không?",
+      "L2 đã nhầm giữa **tập giá trị** ($y$) và **tập xác định** ($x$).",
+      "Sai ở L2."
+    ],
+    "solution": {
+      "text": "L2 sai vì nhầm TGT $(0; +\\infty)$ thành TXĐ. Đúng: $\\mathscr{D} = \\mathbb{R}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Bắt gọn lỗi nhầm TXĐ – TGT!",
+      "diagnostic_explanation": "$x$ được quyền âm thoải mái ở hàm số mũ $y = a^x$."
+    }
+  },
+  {
+    "id": "v2_g11_b20_p3_2",
+    "type": "spot_the_mistake",
+    "status": "published",
+    "topic_id": "g11-b20",
+    "stage": 2,
+    "metadata": {
+      "id6": "1D6H3-2",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Bài 20",
+      "error_tags": [
+        "quen_dkxd"
+      ],
+      "node_role": "practice_3"
+    },
+    "prompt": {
+      "text": "Xét lời giải tìm TXĐ hàm số $y = \\dfrac{1}{\\log_3(x + 2)}$ dưới đây. **Bài giải này sai từ bước nào?**",
+      "assets": []
+    },
+    "interaction_data": {
+      "solution_lines": [
+        {
+          "id": "L1",
+          "content": "Điều kiện để $\\log_3(x + 2)$ xác định là $x + 2 > 0 \\iff x > -2$."
+        },
+        {
+          "id": "L2",
+          "content": "Điều kiện để mẫu khác $0$ là $x + 2 \\ne 0 \\iff x \\ne -2$."
+        },
+        {
+          "id": "L3",
+          "content": "Vậy tập xác định là $\\mathscr{D} = (-2; +\\infty)$."
+        }
+      ],
+      "mistake_line_id": "L2",
+      "corrected_line": "Mẫu là $\\log_3(x+2)$, phải giải $\\log_3(x+2) \\ne 0 \\iff x + 2 \\ne 1 \\iff x \\ne -1$!"
+    },
+    "socratic_hints": [
+      "Thử $x = -1$: $\\log_3(-1 + 2) = \\log_3 1 = 0$ ⇒ mẫu số bằng $0$!",
+      "Kiểm tra L2 xem tác giả giải điều kiện gì.",
+      "L2 sai."
+    ],
+    "solution": {
+      "text": "L2 sai vì giải $x+2 \\ne 0$ thay vì $x+2 \\ne 1$. Đúng: $\\mathscr{D} = (-2; +\\infty) \\setminus \\{-1\\}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Quá tỉnh táo! Không sót điểm $-1$.",
+      "diagnostic_explanation": "Luôn nhớ $\\log_a u = 0 \\iff u = 1$, không phải $u = 0$."
+    }
+  },
+  {
+    "id": "v2_g11_b20_p3_3",
+    "type": "spot_the_mistake",
+    "status": "published",
+    "topic_id": "g11-b20",
+    "stage": 2,
+    "metadata": {
+      "id6": "1D6H3-4",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "Exambank 1D6H3-4",
+      "error_tags": [
+        "sai_chieu_bpt"
+      ],
+      "node_role": "practice_3"
+    },
+    "prompt": {
+      "text": "Xét lời giải bất phương trình $\\log_{0{,}2} x > 0$ dưới đây. **Bài giải này sai từ bước nào?**",
+      "assets": []
+    },
+    "interaction_data": {
+      "solution_lines": [
+        {
+          "id": "L1",
+          "content": "Điều kiện xác định: $x > 0$."
+        },
+        {
+          "id": "L2",
+          "content": "Viết lại $0 = \\log_{0{,}2} 1$, nên $\\log_{0{,}2} x > \\log_{0{,}2} 1$."
+        },
+        {
+          "id": "L3",
+          "content": "Bỏ lôgarit thu được $x > 1$."
+        }
+      ],
+      "mistake_line_id": "L3",
+      "corrected_line": "Cơ số $0 < 0{,}2 < 1$ nên phải **đổi chiều**: $0 < x < 1$!"
+    },
+    "socratic_hints": [
+      "Kiểm tra L1 ($x > 0$) và L2 ($\\log_{0,2} 1 = 0$): cả hai đúng.",
+      "Nhìn cơ số $0{,}2$: lớn hơn $1$ hay nhỏ hơn $1$?",
+      "L3 quên đổi chiều!"
+    ],
+    "solution": {
+      "text": "L3 sai vì quên đảo chiều khi $0 < 0{,}2 < 1$. Đúng: $0 < x < 1$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Bắt chuẩn từng dòng biến đổi!",
+      "diagnostic_explanation": "Cơ số nằm trong $(0; 1)$ bắt buộc đảo chiều bất phương trình."
+    }
+  },
+  {
+    "id": "v2_g11_b20_p3_4",
+    "type": "ordering_steps",
+    "status": "published",
+    "topic_id": "g11-b20",
+    "stage": 2,
+    "metadata": {
+      "id6": "1D6H3-3",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Bài 20",
+      "error_tags": [
+        "quen_dkxd"
+      ],
+      "node_role": "practice_3"
+    },
+    "prompt": {
+      "text": "Sắp xếp đúng thứ tự **4 bước khảo sát tính đơn điệu** của hàm số $y = \\log_a(u(x))$:",
+      "assets": []
+    },
+    "interaction_data": {
+      "steps": [
+        {
+          "id": "st3",
+          "content": "So sánh cơ số $a$ với $1$ ($a > 1$ cùng chiều với $u(x)$, $0 < a < 1$ ngược chiều)."
+        },
+        {
+          "id": "st1",
+          "content": "Tìm điều kiện xác định $u(x) > 0$."
+        },
+        {
+          "id": "st4",
+          "content": "Kết luận khoảng đồng biến, nghịch biến trên tập xác định."
+        },
+        {
+          "id": "st2",
+          "content": "Xét xem biểu thức $u(x)$ tăng hay giảm trên tập xác định."
+        }
+      ],
+      "correct_order": [
+        "st1",
+        "st2",
+        "st3",
+        "st4"
+      ]
+    },
+    "socratic_hints": [
+      "Luôn bắt đầu bằng tìm **tập xác định** $u(x) > 0$.",
+      "Kế đến xét tính tăng/giảm của ruột $u(x)$, rồi kết hợp cơ số $a$.",
+      "Cuối cùng kết luận khoảng đơn điệu."
+    ],
+    "solution": {
+      "text": "Thứ tự đúng: TXĐ → chiều của $u(x)$ → so sánh cơ số $a$ với $1$ → kết luận.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Quy trình chuẩn mực!",
+      "diagnostic_explanation": "Không bao giờ bỏ qua bước 1 (TXĐ)."
+    }
+  },
+  {
+    "id": "v2_g11_b20_p3_5",
+    "type": "counterexample_hunter",
+    "status": "published",
+    "topic_id": "g11-b20",
+    "stage": 2,
+    "metadata": {
+      "id6": "1D6N3-3",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Bài 20",
+      "error_tags": [
+        "bay_ly_thuyet"
+      ],
+      "node_role": "practice_3"
+    },
+    "prompt": {
+      "text": "Chọn **phản ví dụ** bác bỏ mệnh đề sai sau:",
+      "assets": []
+    },
+    "interaction_data": {
+      "false_claim": "Với mọi cơ số $a > 0,\\; a \\ne 1$, hàm số $y = a^x$ luôn đồng biến trên $\\mathbb{R}$.",
+      "candidates": [
+        {
+          "id": "c1",
+          "content": "$a = \\dfrac{1}{2}$",
+          "is_counterexample": true
+        },
+        {
+          "id": "c2",
+          "content": "$a = 2$",
+          "is_counterexample": false
+        },
+        {
+          "id": "c3",
+          "content": "$a = \\mathrm{e}$",
+          "is_counterexample": false
+        },
+        {
+          "id": "c4",
+          "content": "$a = 1$",
+          "is_counterexample": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Phản ví dụ phải thỏa mãn giả thiết ($a > 0, a \\ne 1$) nhưng làm hàm **nghịch biến**.",
+      "Loại $a = 1$ vì vi phạm $a \\ne 1$.",
+      "Với $a = \\dfrac{1}{2} \\in (0; 1)$, $y = (1/2)^x$ nghịch biến."
+    ],
+    "solution": {
+      "text": "$a = \\dfrac{1}{2}$ thỏa $0 < a \\ne 1$ nhưng $y = (1/2)^x$ nghịch biến trên $\\mathbb{R}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Săn phản ví dụ chuẩn xác!",
+      "diagnostic_explanation": "Chú ý loại $a = 1$ vì không thỏa giả thiết."
+    }
+  },
+  {
+    "id": "v2_g11_b20_p3_6",
+    "type": "noise_filter_sufficiency",
+    "status": "published",
+    "topic_id": "g11-b20",
+    "stage": 2,
+    "metadata": {
+      "id6": "1D6N3-3",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Bài 20",
+      "error_tags": [
+        "quen_dkxd"
+      ],
+      "node_role": "practice_3"
+    },
+    "prompt": {
+      "text": "Để kết luận **hàm số $y = \\log_a x$ đồng biến trên $(0; +\\infty)$**, hãy chọn **CHỈ dữ kiện thật sự cần thiết**:",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "noise_filter",
+      "segments": [
+        {
+          "id": "d1",
+          "text": "Cơ số $a > 1$",
+          "is_essential": true
+        },
+        {
+          "id": "d2",
+          "text": "Số $a$ là số hữu tỉ hay vô tỉ",
+          "is_essential": false
+        },
+        {
+          "id": "d3",
+          "text": "Tọa độ giao điểm với trục tung",
+          "is_essential": false
+        },
+        {
+          "id": "d4",
+          "text": "Giá trị của $\\log_a 1 = 0$",
+          "is_essential": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Điều kiện cần và đủ để $y = \\log_a x$ đồng biến là $a > 1$ (đã bao gồm $a > 0, a \\ne 1$).",
+      "Đồ thị hàm lôgarit không hề cắt trục tung!",
+      "Chỉ chọn đúng 1 dữ kiện."
+    ],
+    "solution": {
+      "text": "Duy nhất điều kiện $a > 1$ là đủ để $y = \\log_a x$ đồng biến trên $(0; +\\infty)$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Lọc nhiễu siêu gọn!",
+      "diagnostic_explanation": "Không cần biết $a$ hữu tỉ hay vô tỉ, chỉ cần $a > 1$."
+    }
+  },
+  {
+    "id": "v2_g11_b20_p3_7",
+    "type": "elimination_drill",
+    "status": "published",
+    "topic_id": "g11-b20",
+    "stage": 2,
+    "metadata": {
+      "id6": "1D6N3-2",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Bài 20",
+      "error_tags": [
+        "bay_ly_thuyet"
+      ],
+      "node_role": "practice_3"
+    },
+    "prompt": {
+      "text": "Với $0 < a \\ne 1$, hãy **gạch bỏ 2 khẳng định SAI** về đồ thị hàm số mũ và lôgarit:",
+      "assets": []
+    },
+    "interaction_data": {
+      "layout": "text_list",
+      "time_limit_sec": 18,
+      "eliminate_count": 2,
+      "options": [
+        {
+          "id": "A",
+          "text": "Đồ thị $y = 2^x$ cắt trục hoành tại $(1; 0)$",
+          "is_obviously_wrong": true
+        },
+        {
+          "id": "B",
+          "text": "Đồ thị $y = 2^x$ luôn nằm phía trên trục hoành",
+          "is_obviously_wrong": false
+        },
+        {
+          "id": "C",
+          "text": "Đồ thị $y = \\log_2 x$ nhận trục hoành làm tiệm cận ngang",
+          "is_obviously_wrong": true
+        },
+        {
+          "id": "D",
+          "text": "Đồ thị $y = \\log_2 x$ luôn nằm bên phải trục tung",
+          "is_obviously_wrong": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Hàm mũ $2^x > 0$ nên không cắt trục hoành ($Ox$).",
+      "Hàm lôgarit $y = \\log_2 x$ có tiệm cận **đứng** là trục tung $Oy$, không có tiệm cận ngang!",
+      "Gạch bỏ A và C."
+    ],
+    "solution": {
+      "text": "A sai ($y = 2^x$ không cắt $Ox$) và C sai ($y = \\log_2 x$ nhận $Oy$ làm TCĐ).",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Loại sạch 2 bẫy đồ thị!",
+      "diagnostic_explanation": "Luôn hình dung dáng đồ thị nằm trên $Ox$ (hàm mũ) và bên phải $Oy$ (hàm log)."
+    }
+  },
+  {
+    "id": "v2_g11_b20_s3_1",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b20",
+    "stage": 3,
+    "metadata": {
+      "id6": "1D6V3-5",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "van_dung",
+      "content_focus": "toan_thuc_te",
+      "xp_reward": 20,
+      "source": "Exambank 1D6V3-5",
+      "error_tags": [
+        "sai_dau",
+        "loi_tinh_toan"
+      ]
+    },
+    "prompt": {
+      "text": "Cường độ ánh sáng mặt trời dưới nước giảm theo $I = I_0 \\cdot 10^{-\\tfrac{x}{3}}$ ($x$ là độ sâu tính bằng mét). Hỏi ở độ sâu **$x = 6$ m**, cường độ ánh sáng còn lại bao nhiêu phần trăm so với mặt nước?",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Thay $x = 6$: $-\\dfrac{x}{3} = -\\dfrac{6}{3} = \\placeholder[k]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Tính tỉ số $\\dfrac{I}{I_0} = 10^{-2} = \\dfrac{1}{\\placeholder[d]{}} = \\placeholder[ans]{}\\%$."
+          }
+        ],
+        "slots": {
+          "k": {
+            "accepted": [
+              "-2"
+            ],
+            "bank": [
+              "-2",
+              "2",
+              "-3",
+              "-6"
+            ]
+          },
+          "d": {
+            "accepted": [
+              "100"
+            ],
+            "bank": [
+              "100",
+              "10",
+              "1000",
+              "20"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "1"
+            ],
+            "bank": [
+              "1",
+              "10",
+              "0{,}1",
+              "2"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Ở độ sâu $6$ m, số mũ là $-6/3 = -2$.",
+      "$10^{-2} = 0{,}01 = 1\\%$.",
+      "Cứ sâu thêm $3$ m, ánh sáng giảm đi $10$ lần!"
+    ],
+    "solution": {
+      "text": "$I = I_0 \\cdot 10^{-2} = 1\\%\\, I_0$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn thực tế! Sau $6$ m ánh sáng chỉ còn $1\\%$.",
+      "diagnostic_explanation": "Đừng nhầm $10^{-2} = 0{,}1 = 10\\%$ hoặc $10^{-2} = -100$."
+    }
+  },
+  {
+    "id": "v2_g11_b20_s3_2",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b20",
+    "stage": 3,
+    "metadata": {
+      "id6": "1D6H3-5",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "van_dung",
+      "content_focus": "toan_thuc_te",
+      "xp_reward": 20,
+      "source": "Exambank 1D6H3-5",
+      "error_tags": [
+        "loi_tinh_toan"
+      ]
+    },
+    "prompt": {
+      "text": "Mối liên hệ giữa năng lượng động đất $E$ (erg) và độ lớn Richter $M$ là $\\log E = 11{,}8 + 1{,}5M$. Nếu độ lớn $M$ **tăng thêm $2$ độ Richter**, năng lượng $E$ tăng gấp bao nhiêu lần?",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Trừ hai phương trình: $\\log\\dfrac{E_2}{E_1} = 1{,}5(M_2 - M_1) = 1{,}5 \\cdot 2 = \\placeholder[d]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Đổi sang lũy thừa cơ số $10$: $\\dfrac{E_2}{E_1} = 10^3 = \\placeholder[ans]{}$ (lần)."
+          }
+        ],
+        "slots": {
+          "d": {
+            "accepted": [
+              "3"
+            ],
+            "bank": [
+              "3",
+              "2",
+              "1{,}5",
+              "4{,}5"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "1000"
+            ],
+            "bank": [
+              "1000",
+              "100",
+              "30",
+              "300"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Khi $M$ tăng $2$, hiệu $M_2 - M_1 = 2$.",
+      "Hệ số $1{,}5 \\cdot 2 = 3$.",
+      "Suy ra $\\dfrac{E_2}{E_1} = 10^3 = 1000$ lần."
+    ],
+    "solution": {
+      "text": "$\\log\\dfrac{E_2}{E_1} = 3 \\implies \\dfrac{E_2}{E_1} = 1000$ lần.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn địa chất! Tăng $2$ độ Richter ⇒ năng lượng tăng gấp **1000 lần**.",
+      "diagnostic_explanation": "Đừng nhầm với biên độ rung chấn (tăng $100$ lần) — năng lượng có hệ số $1{,}5$!"
+    }
+  },
+  {
+    "id": "v2_g11_b20_s3_3",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b20",
+    "stage": 3,
+    "metadata": {
+      "id6": "1D6H3-5",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "van_dung",
+      "content_focus": "toan_thuc_te",
+      "xp_reward": 20,
+      "source": "Exambank 1D6H3-5",
+      "error_tags": [
+        "sai_dau"
+      ]
+    },
+    "prompt": {
+      "text": "Với lạm phát $5\\%$/năm, sức mua của $100$ triệu đồng sau $t$ năm là $V(t) = 100 \\cdot (1 - 0{,}05)^t$. Tính sức mua còn lại sau **$2$ năm**.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Cơ số suy giảm mỗi năm là $1 - 0{,}05 = \\placeholder[b]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Tính $(0{,}95)^2 = \\placeholder[sq]{}$, suy ra $V(2) = \\placeholder[ans]{}$ (triệu đồng)."
+          }
+        ],
+        "slots": {
+          "b": {
+            "accepted": [
+              "0{,}95"
+            ],
+            "bank": [
+              "0{,}95",
+              "1{,}05",
+              "0{,}5",
+              "0{,}05"
+            ]
+          },
+          "sq": {
+            "accepted": [
+              "0{,}9025"
+            ],
+            "bank": [
+              "0{,}9025",
+              "0{,}9",
+              "0{,}95",
+              "0{,}81"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "90{,}25"
+            ],
+            "bank": [
+              "90{,}25",
+              "90",
+              "95",
+              "110{,}25"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Mỗi năm mất $5\\%$ sức mua ⇒ còn lại $95\\% = 0{,}95$.",
+      "Mẹo nhẩm bình phương số tận cùng $5$: $95^2 = 9\\cdot 10$ ghép $25 = 9025$.",
+      "Nhân với $100$ được $90{,}25$ triệu đồng."
+    ],
+    "solution": {
+      "text": "$V(2) = 100 \\cdot (0{,}95)^2 = 90{,}25$ triệu đồng.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Mẹo nhẩm $95^2 = 9025$ siêu nhanh!",
+      "diagnostic_explanation": "Lạm phát là trừ đi $r$, khác với lãi kép cộng thêm $r$."
+    }
+  },
+  {
+    "id": "v2_g11_b20_s3_4",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b20",
+    "stage": 3,
+    "metadata": {
+      "id6": "1D6N3-5",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "van_dung",
+      "content_focus": "toan_thuc_te",
+      "xp_reward": 20,
+      "source": "Exambank 1D6N3-5",
+      "error_tags": [
+        "loi_tinh_toan"
+      ]
+    },
+    "prompt": {
+      "text": "Số lượng vi khuẩn $A$ sau $t$ giờ là $s(t) = s(0) \\cdot 2^t$. Nếu ban đầu có $100$ con, hỏi sau bao lâu số lượng đạt **$3200$ con**?",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Chia hai vế cho $100$: $2^t = \\dfrac{3200}{100} = \\placeholder[r]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Giải bằng lôgarit: $t = \\log_2 32 = \\placeholder[ans]{}$ (giờ)."
+          }
+        ],
+        "slots": {
+          "r": {
+            "accepted": [
+              "32"
+            ],
+            "bank": [
+              "32",
+              "320",
+              "16",
+              "64"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "5"
+            ],
+            "bank": [
+              "5",
+              "4",
+              "6",
+              "16"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Chia $3200 : 100 = 32$.",
+      "Nhẩm $2^5 = 32$.",
+      "Vậy $t = 5$ giờ."
+    ],
+    "solution": {
+      "text": "$2^t = 32 \\iff t = \\log_2 32 = 5$ giờ.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! Đếm nhẩm $100 \\to 200 \\to 400 \\to 800 \\to 1600 \\to 3200$.",
+      "diagnostic_explanation": "Đừng lấy $32 : 2 = 16$ giờ."
+    }
+  },
+  {
+    "id": "v2_g11_b20_s3_5",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b20",
+    "stage": 3,
+    "metadata": {
+      "id6": "1D6V3-5",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "van_dung",
+      "content_focus": "toan_thuc_te",
+      "xp_reward": 20,
+      "source": "Exambank 1D6V3-5",
+      "error_tags": [
+        "nham_cong_thuc"
+      ]
+    },
+    "prompt": {
+      "text": "Gửi tiết kiệm $T$ triệu đồng lãi kép $0{,}5%$/tháng. Viết biểu thức số tiền nhận được sau $n$ tháng và tính hệ số tăng sau **$2$ tháng**.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Đổi $0{,}5\\% = 0{,}005$. Sau $n$ tháng số tiền là $A = T \\cdot (\\placeholder[b]{})^n$."
+          },
+          {
+            "kind": "math",
+            "text": "Với $n = 2$: hệ số $(1{,}005)^2 = 1 + 0{,}01 + 0{,}000025 = \\placeholder[ans]{}$."
+          }
+        ],
+        "slots": {
+          "b": {
+            "accepted": [
+              "1{,}005"
+            ],
+            "bank": [
+              "1{,}005",
+              "1{,}05",
+              "1{,}5",
+              "0{,}005"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "1{,}010025"
+            ],
+            "bank": [
+              "1{,}010025",
+              "1{,}01",
+              "1{,}1025",
+              "1{,}0025"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Cẩn thận hàng thập phân: $0{,}5\\% = \\dfrac{0{,}5}{100} = 0{,}005$!",
+      "Dùng $(1 + x)^2 = 1 + 2x + x^2$ với $x = 0{,}005$.",
+      "Cộng đúng: $1 + 0{,}01 + 0{,}000025 = 1{,}010025$."
+    ],
+    "solution": {
+      "text": "$A = T(1{,}005)^n$; sau $2$ tháng hệ số là $1{,}010025$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác tới từng chữ số thập phân!",
+      "diagnostic_explanation": "Bẫy kinh điển là đổi nhầm $0{,}5\\%$ thành $0{,}05$ (gấp 10 lần lãi thực tế!)."
+    }
+  },
+  {
+    "id": "v2_g11_b20_s3_6",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b20",
+    "stage": 3,
+    "metadata": {
+      "id6": "1D6H3-5",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "van_dung",
+      "content_focus": "toan_thuc_te",
+      "xp_reward": 20,
+      "source": "SGK KNTT 2026 - Bài 20",
+      "error_tags": [
+        "loi_tinh_toan"
+      ]
+    },
+    "prompt": {
+      "text": "Nhiệt độ một cốc nước nóng giảm dần theo $T(t) = 25 + 64 \\cdot \\left(\\dfrac{1}{2}\\right)^{\\tfrac{t}{10}}$ ($^\\circ\\text{C}$, $t$ tính bằng phút). Hỏi sau bao lâu nước nguội còn **$33^\\circ\\text{C}$**?",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Thay $T(t) = 33$: $64 \\cdot \\left(\\dfrac{1}{2}\\right)^{\\tfrac{t}{10}} = 33 - 25 = \\placeholder[d]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Chia $64$: $\\left(\\dfrac{1}{2}\\right)^{\\tfrac{t}{10}} = \\dfrac{1}{8} = \\left(\\dfrac{1}{2}\\right)^3 \\implies t = \\placeholder[ans]{}$ (phút)."
+          }
+        ],
+        "slots": {
+          "d": {
+            "accepted": [
+              "8"
+            ],
+            "bank": [
+              "8",
+              "33",
+              "58",
+              "16"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "30"
+            ],
+            "bank": [
+              "30",
+              "3",
+              "20",
+              "40"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Bước 1: Trừ nhiệt độ phòng $25^\\circ\\text{C}$ ở cả hai vế.",
+      "Bước 2: Chia $64$ được $\\dfrac{8}{64} = \\dfrac{1}{8} = \\left(\\dfrac{1}{2}\\right)^3$.",
+      "Bước 3: $\\dfrac{t}{10} = 3 \\implies t = 30$ phút."
+    ],
+    "solution": {
+      "text": "$\\left(\\dfrac{1}{2}\\right)^{t/10} = \\dfrac{1}{8} \\implies \\dfrac{t}{10} = 3 \\implies t = 30$ phút.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn thực tế! Đúng mô hình làm nguội Newton.",
+      "diagnostic_explanation": "Nhớ trừ hằng số $25$ trước khi chia $64$."
+    }
+  },
+  {
+    "id": "v2_g11_b20_s3_7",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b20",
+    "stage": 3,
+    "metadata": {
+      "id6": "1D6V3-5",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "van_dung",
+      "content_focus": "toan_thuc_te",
+      "xp_reward": 20,
+      "source": "SGK KNTT 2026 - Bài 20",
+      "error_tags": [
+        "nham_cong_thuc"
+      ]
+    },
+    "prompt": {
+      "text": "Số tiền sau $t$ năm đầu tư theo lãi kép liên tục là $A(t) = P \\cdot \\mathrm{e}^{rt}$. Với $r = 0{,}1$/năm, cần bao nhiêu năm để số tiền tăng gấp **$\\mathrm{e}^2$ lần**?",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Thiết lập phương trình: $P \\cdot \\mathrm{e}^{0{,}1 t} = P \\cdot \\mathrm{e}^2 \\iff \\mathrm{e}^{0{,}1 t} = \\placeholder[r]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Lấy $\\ln$ hai vế: $0{,}1 t = 2 \\iff t = \\placeholder[ans]{}$ (năm)."
+          }
+        ],
+        "slots": {
+          "r": {
+            "accepted": [
+              "\\mathrm{e}^2"
+            ],
+            "bank": [
+              "\\mathrm{e}^2",
+              "2",
+              "2\\mathrm{e}",
+              "\\mathrm{e}"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "20"
+            ],
+            "bank": [
+              "20",
+              "2",
+              "0{,}2",
+              "10"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Rút gọn $P > 0$ ở hai vế.",
+      "Lấy $\\ln$ hai vế để hạ số mũ $0{,}1t = 2$.",
+      "Chia $2 : 0{,}1 = 20$ năm."
+    ],
+    "solution": {
+      "text": "$0{,}1t = 2 \\iff t = 20$ năm.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Gọn gàng! Lãi kép liên tục siêu trực quan.",
+      "diagnostic_explanation": "Đừng nhân $2 \\cdot 0{,}1 = 0{,}2$ thay vì chia!"
+    }
+  },
+  {
+    "id": "v2_g11_b20_s4_1",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b20",
+    "stage": 4,
+    "metadata": {
+      "id6": "1D6V3-2",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "van_dung_cao",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 30,
+      "source": "SGK KNTT 2026 - Bài 20 (tham số m)",
+      "error_tags": [
+        "quen_dkxd"
+      ]
+    },
+    "prompt": {
+      "text": "Có bao nhiêu **giá trị nguyên của tham số $m$** để hàm số $y = \\ln(x^2 - 2mx + 4)$ có tập xác định là **$mathbb{R}$**?",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Cần $x^2 - 2mx + 4 > 0$ với mọi $x \\in \\mathbb{R}$. Vì $a = 1 > 0$, điều kiện là $\\Delta' = m^2 - 4 \\placeholder[c]{} 0$."
+          },
+          {
+            "kind": "math",
+            "text": "Giải ra $\\placeholder[l]{} < m < 2$. Các số nguyên $m$ là $\\{-1; 0; 1\\}$, có tất cả $\\placeholder[ans]{}$ giá trị."
+          }
+        ],
+        "slots": {
+          "c": {
+            "accepted": [
+              "<"
+            ],
+            "bank": [
+              "<",
+              "\\le",
+              ">",
+              "\\ge"
+            ]
+          },
+          "l": {
+            "accepted": [
+              "-2"
+            ],
+            "bank": [
+              "-2",
+              "0",
+              "-4",
+              "1"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "3"
+            ],
+            "bank": [
+              "3",
+              "5",
+              "4",
+              "2"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Tam thức bậc hai $ax^2 + bx + c > 0$ với mọi $x \\in \\mathbb{R} \\iff a > 0$ và $\\Delta' < 0$.",
+      "Tính $\\Delta' = (-m)^2 - 1 \\cdot 4 = m^2 - 4 < 0 \\iff -2 < m < 2$.",
+      "Đếm kỹ số nguyên trong $(-2; 2)$: $-1, 0, 1$ (có $3$ số)."
+    ],
+    "solution": {
+      "text": "$-2 < m < 2 \\implies m \\in \\{-1; 0; 1\\}$: có **3** giá trị nguyên.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn bài tham số $m$ kinh điển!",
+      "diagnostic_explanation": "Cẩn thận đừng lấy $\\Delta' \\le 0$ (nếu $m = \\pm 2$ thì tại nghiệm kép biểu thức bằng $0$, log vô nghĩa!)."
+    }
+  },
+  {
+    "id": "v2_g11_b20_s4_2",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b20",
+    "stage": 4,
+    "metadata": {
+      "id6": "1D6V3-3",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "van_dung_cao",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 30,
+      "source": "SGK KNTT 2026 - Bài 20 (tham số m)",
+      "error_tags": [
+        "sai_chieu_bpt"
+      ]
+    },
+    "prompt": {
+      "text": "Tìm tất cả giá trị của tham số $m$ để hàm số $y = (m^2 - 3m + 3)^x$ **đồng biến** trên $\\mathbb{R}$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Điều kiện đồng biến: cơ số $m^2 - 3m + 3 > \\placeholder[v]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Chuyển vế: $m^2 - 3m + 2 > 0 \\iff (m - 1)(m - 2) > 0$."
+          },
+          {
+            "kind": "math",
+            "text": "Kết luận: $m < 1$ hoặc $m > \\placeholder[ans]{}$."
+          }
+        ],
+        "slots": {
+          "v": {
+            "accepted": [
+              "1"
+            ],
+            "bank": [
+              "1",
+              "0",
+              "2",
+              "3"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "2"
+            ],
+            "bank": [
+              "2",
+              "1",
+              "3",
+              "-1"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Hàm mũ đồng biến khi cơ số lớn hơn $1$ (tự động $> 0$).",
+      "Rút gọn $m^2 - 3m + 2 > 0$ có hai nghiệm $1$ và $2$.",
+      "Lấy ngoài hai nghiệm: $m < 1$ hoặc $m > 2$."
+    ],
+    "solution": {
+      "text": "$m \\in (-\\infty; 1) \\cup (2; +\\infty)$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! Rất mạch lạc.",
+      "diagnostic_explanation": "Sai lầm hay gặp là giải cơ số $> 0$ thay vì $> 1$."
+    }
+  },
+  {
+    "id": "v2_g11_b20_s4_3",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b20",
+    "stage": 4,
+    "metadata": {
+      "id6": "1D6V3-4",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "van_dung_cao",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 30,
+      "source": "Exambank 1D6V3-4",
+      "error_tags": [
+        "nham_cong_thuc"
+      ]
+    },
+    "prompt": {
+      "text": "Cho số thực $a > 1$. Đường thẳng $y = 3$ cắt trục tung $Oy$, đồ thị $y = 4^x$ và đồ thị $y = a^x$ lần lượt tại $A, M, N$ sao cho **$AN = 2AM$** ($M, N$ cùng phía phải $Oy$). Tìm $a$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Hoành độ giao điểm: $4^{x_M} = 3 \\implies x_M = \\log_4 3$, và $a^{x_N} = 3 \\implies x_N = \\log_a 3$."
+          },
+          {
+            "kind": "math",
+            "text": "Vì $AN = 2AM$ và cùng phía dương: $\\log_a 3 = 2\\log_4 3 = \\placeholder[b]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Đồng nhất cơ số (vì cùng biểu thức $3$) suy ra $a = \\sqrt{4} = \\placeholder[ans]{}$."
+          }
+        ],
+        "slots": {
+          "b": {
+            "accepted": [
+              "\\log_{\\sqrt{4}} 3"
+            ],
+            "bank": [
+              "\\log_{\\sqrt{4}} 3",
+              "\\log_{16} 3",
+              "\\log_8 3",
+              "\\log_4 6"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "2"
+            ],
+            "bank": [
+              "2",
+              "16",
+              "8",
+              "\\sqrt{2}"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Dùng quy tắc kéo hệ số $2$ **vào cơ số**: $2\\log_4 3 = \\dfrac{1}{\\tfrac{1}{2}}\\log_4 3 = \\log_{4^{1/2}} 3 = \\log_2 3$!",
+      "Kiểm tra lại: $2^{2\\log_4 3} = (2^2)^{\\log_4 3} = 4^{\\log_4 3} = 3$.",
+      "Vậy $a = 2$ (không phải $16$!)."
+    ],
+    "solution": {
+      "text": "$\\log_a 3 = 2\\log_4 3 = \\log_2 3 \\implies a = 2$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Quá tinh tế! Bẫy $a = 16$ rất nhiều bạn dính.",
+      "diagnostic_explanation": "Khi kéo số $2$ vào **cơ số** phải lấy căn (mũ $\\tfrac{1}{2}$), không phải bình phương!"
+    }
+  },
+  {
+    "id": "v2_g11_b20_s4_4",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b20",
+    "stage": 4,
+    "metadata": {
+      "id6": "1D6V3-2",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "van_dung_cao",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 30,
+      "source": "Exambank 1D6V3-2",
+      "error_tags": [
+        "quen_dkxd"
+      ]
+    },
+    "prompt": {
+      "text": "Tìm **giá trị nguyên lớn nhất của tham số $m$** để hàm số $y = \\dfrac{1}{\\sqrt{\\log_3(x^2 - 2mx + 17)}}$ có tập xác định $\\mathbb{R}$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Cần $\\log_3(x^2 - 2mx + 17) > 0$ với mọi $x \\in \\mathbb{R}$, tức $x^2 - 2mx + 17 > \\placeholder[v]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Hay $x^2 - 2mx + 16 > 0\\; \\forall x \\in \\mathbb{R} \\iff \\Delta' = m^2 - 16 < 0 \\iff -4 < m < 4$."
+          },
+          {
+            "kind": "math",
+            "text": "Giá trị nguyên lớn nhất của $m$ là $m = \\placeholder[ans]{}$."
+          }
+        ],
+        "slots": {
+          "v": {
+            "accepted": [
+              "1"
+            ],
+            "bank": [
+              "1",
+              "0",
+              "3",
+              "17"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "3"
+            ],
+            "bank": [
+              "3",
+              "4",
+              "2",
+              "8"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Vì căn nằm ở mẫu số, biểu thức dưới căn phải dương nghiêm ngặt: $\\log_3(\\cdots) > 0$.",
+      "$\\log_3 u > 0 \\iff u > 3^0 = 1$ (đã tự động đảm bảo $u > 0$!).",
+      "Giải $\\Delta' = m^2 - 16 < 0 \\iff -4 < m < 4 \\implies m_{\\max} = 3$."
+    ],
+    "solution": {
+      "text": "$-4 < m < 4 \\implies m_{\\max} = 3$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Đỉnh cao! Giải gọn câu 9+ Exambank trong 3 dòng.",
+      "diagnostic_explanation": "Tránh quên số $1$ bên phải (nếu giải $x^2 - 2mx + 17 > 0$ sẽ ra nhầm $m = 4$!)."
+    }
+  },
+  {
+    "id": "v2_g11_b20_s4_5",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b20",
+    "stage": 4,
+    "metadata": {
+      "id6": "1D6V3-2",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "van_dung_cao",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 30,
+      "source": "Exambank 1D6V3-2",
+      "error_tags": [
+        "quen_dkxd",
+        "sai_chieu_bpt"
+      ]
+    },
+    "prompt": {
+      "text": "Tìm điều kiện của tham số $m$ để hàm số $y = \\ln(-x^2 + mx + 2m + 1)$ xác định với mọi $x \\in (1; 2)$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Cần $-x^2 + mx + 2m + 1 > 0 \\iff m(x + 2) > x^2 - 1$ với mọi $x \\in (1; 2)$."
+          },
+          {
+            "kind": "math",
+            "text": "Vì $x + 2 > 0$, cô lập $m$: $m > g(x) = \\dfrac{x^2 - 1}{x + 2}$. Hàm $g(x)$ tăng trên $[1; 2]$ nên $g(2) = \\dfrac{\\placeholder[n]{}}{4}$."
+          },
+          {
+            "kind": "math",
+            "text": "Do xét trên khoảng mở $(1; 2)$, điều kiện là $m \\placeholder[cmp]{} \\dfrac{3}{4}$."
+          }
+        ],
+        "slots": {
+          "n": {
+            "accepted": [
+              "3"
+            ],
+            "bank": [
+              "3",
+              "5",
+              "4",
+              "1"
+            ]
+          },
+          "cmp": {
+            "accepted": [
+              "\\ge"
+            ],
+            "bank": [
+              "\\ge",
+              ">",
+              "\\le",
+              "<"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Cô lập tham số $m$ sang một vế: $m > \\dfrac{x^2 - 1}{x + 2}$.",
+      "Thay $x = 1$: $g(1) = 0$; thay $x = 2$: $g(2) = \\dfrac{3}{4}$ (hàm đồng biến trên $[1; 2]$).",
+      "Vì $x \\in (1; 2)$ không chạm $x = 2$ nên $m = \\dfrac{3}{4}$ vẫn thỏa mãn: $m \\ge \\dfrac{3}{4}$!"
+    ],
+    "solution": {
+      "text": "$m \\ge \\dfrac{3}{4}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Xuất sắc! Xử lý cực tinh tế dấu $\\ge$ trên khoảng mở.",
+      "diagnostic_explanation": "Kiểm tra $m = 3/4$: $-x^2 + \\tfrac{3}{4}x + \\tfrac{5}{2} > 0$ đúng với mọi $x \\in (1; 2)$."
+    }
+  },
+  {
+    "id": "v2_g11_b20_s4_6",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b20",
+    "stage": 4,
+    "metadata": {
+      "id6": "1D6V3-3",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "van_dung_cao",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 30,
+      "source": "SGK KNTT 2026 - Bài 20 (bẫy tham số m)",
+      "error_tags": [
+        "sai_chieu_bpt"
+      ]
+    },
+    "prompt": {
+      "text": "Có bao nhiêu **giá trị nguyên $m$** để hàm số $y = \\log_{2m - 5} x$ **nghịch biến** trên khoảng $(0; +\\infty)$?",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Điều kiện nghịch biến: $0 < 2m - 5 < 1$."
+          },
+          {
+            "kind": "math",
+            "text": "Cộng $5$ rồi chia $2$: $\\dfrac{5}{2} < m < \\placeholder[r]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Trong khoảng $(2{,}5; 3)$ có tất cả $\\placeholder[ans]{}$ số nguyên."
+          }
+        ],
+        "slots": {
+          "r": {
+            "accepted": [
+              "3"
+            ],
+            "bank": [
+              "3",
+              "2",
+              "4",
+              "6"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "0"
+            ],
+            "bank": [
+              "0",
+              "1",
+              "2",
+              "3"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Giải bất phương trình kép $0 < 2m - 5 < 1$.",
+      "Thu được $2{,}5 < m < 3$.",
+      "Chú ý dấu bất đẳng thức nghiêm ngặt: không có số nguyên nào nằm giữa $2{,}5$ và $3$!"
+    ],
+    "solution": {
+      "text": "Vì $2{,}5 < m < 3$ nên có **0** giá trị nguyên của $m$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Không sập bẫy đếm luôn $m = 3$!",
+      "diagnostic_explanation": "Tại $m = 3$, cơ số bằng $1$ — vi phạm điều kiện cơ số lôgarit!"
+    }
+  },
+  {
+    "id": "v2_g11_b20_s4_7",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b20",
+    "stage": 4,
+    "metadata": {
+      "id6": "1D6V3-3",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "van_dung_cao",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 30,
+      "source": "SGK KNTT 2026 - Bài 20 (Về đích)",
+      "error_tags": [
+        "nham_cong_thuc"
+      ]
+    },
+    "prompt": {
+      "text": "Tìm **giá trị lớn nhất $M$** và **giá trị nhỏ nhất $m_0$** của hàm số $y = \\log_2(x^2 + 4) - 1$ trên đoạn $[-2; 2]$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Với $x \\in [-2; 2]$, ta có $0 \\le x^2 \\le 4 \\implies 4 \\le x^2 + 4 \\le \\placeholder[hi]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Vì hàm $\\log_2$ đồng biến: $2 \\le \\log_2(x^2 + 4) \\le \\placeholder[lv]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Trừ đi $1$: $1 \\le y \\le 2$. Vậy $M + m_0 = 2 + 1 = \\placeholder[ans]{}$."
+          }
+        ],
+        "slots": {
+          "hi": {
+            "accepted": [
+              "8"
+            ],
+            "bank": [
+              "8",
+              "6",
+              "4",
+              "16"
+            ]
+          },
+          "lv": {
+            "accepted": [
+              "3"
+            ],
+            "bank": [
+              "3",
+              "4",
+              "2",
+              "8"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "3"
+            ],
+            "bank": [
+              "3",
+              "5",
+              "4",
+              "2"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Chặn miền giá trị của $x^2 + 4$ trên $[-2; 2]$: nhỏ nhất tại $x = 0$, lớn nhất tại $x = \\pm 2$.",
+      "Lấy $\\log_2$ cả ba vế (giữ chiều vì cơ số $2 > 1$): $\\log_2 4 = 2$, $\\log_2 8 = 3$.",
+      "Trừ đi $1$ được GTNN $= 1$, GTLN $= 2$."
+    ],
+    "solution": {
+      "text": "$m_0 = 1,\\; M = 2 \\implies M + m_0 = 3$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chúc mừng Về đích Bài 20! Chinh phục trọn bộ 56 câu Chương VI.",
+      "diagnostic_explanation": "Không cần đạo hàm vẫn tìm được GTLN/GTNN cực gọn bằng tính đơn điệu."
+    }
+  }
+]

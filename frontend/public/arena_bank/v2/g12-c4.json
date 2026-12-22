@@ -1,0 +1,4097 @@
+[
+  {
+    "id": "v2_g12_c4_s1_1",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-c4",
+    "stage": 1,
+    "metadata": {
+      "id6": "2D4N1-1",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Tổng hợp Chương IV",
+      "error_tags": [
+        "quen_hang_so_c"
+      ]
+    },
+    "prompt": {
+      "text": "Hoàn thiện định nghĩa **nguyên hàm** của hàm số $f(x)$ trên khoảng $K$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "F'(x) = \\;\\placeholder[s1]{}\\; \\implies \\int f(x)\\,\\mathrm{d}x = \\;\\placeholder[s2]{}\\;",
+      "word_bank": [
+        "f(x)",
+        "F(x) + C",
+        "f'(x)",
+        "F(x)"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "f(x)"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s2",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "F(x) + C"
+          ],
+          "tolerance": 0
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Nguyên hàm là phép toán ngược của đạo hàm: đạo hàm của $F(x)$ phải trả về chính $f(x)$.",
+      "Khi viết **họ tất cả các nguyên hàm**, luôn cộng thêm hằng số tùy ý $C$.",
+      "Chọn $f(x)$ cho ô 1 và $F(x) + C$ cho ô 2."
+    ],
+    "solution": {
+      "text": "Hàm số $F(x)$ là một nguyên hàm của $f(x)$ trên $K$ nếu $F'(x) = f(x)$, và họ nguyên hàm là $\\int f(x)\\,\\mathrm{d}x = F(x) + C$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Khởi động quá chuẩn! Đừng bao giờ quên $+C$.",
+      "diagnostic_explanation": "Thiếu $+C$ chỉ là **một** nguyên hàm, chưa phải **họ** nguyên hàm."
+    }
+  },
+  {
+    "id": "v2_g12_c4_s1_2",
+    "type": "mcq",
+    "status": "published",
+    "topic_id": "g12-c4",
+    "stage": 1,
+    "metadata": {
+      "id6": "2D4N2-1",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Công thức Newton–Leibniz",
+      "error_tags": [
+        "sai_dau"
+      ]
+    },
+    "prompt": {
+      "text": "Nếu $F(x)$ là một nguyên hàm của $f(x)$ trên đoạn $[a; b]$ thì $\\int_a^b f(x)\\,\\mathrm{d}x$ bằng:",
+      "assets": []
+    },
+    "interaction_data": {
+      "layout": "list",
+      "options": [
+        {
+          "id": "A",
+          "text": "$F(b) - F(a)$",
+          "is_true": true
+        },
+        {
+          "id": "B",
+          "text": "$F(a) - F(b)$",
+          "is_true": false
+        },
+        {
+          "id": "C",
+          "text": "$F(b) + F(a)$",
+          "is_true": false
+        },
+        {
+          "id": "D",
+          "text": "$f(b) - f(a)$",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Theo công thức Newton–Leibniz: lấy giá trị **cận trên** trừ giá trị **cận dưới**.",
+      "Phải thay vào **nguyên hàm $F$**, không phải thay vào $f$!",
+      "Vậy kết quả là $F(b) - F(a)$."
+    ],
+    "solution": {
+      "text": "$\\int_a^b f(x)\\,\\mathrm{d}x = \\left.F(x)\\right|_a^b = F(b) - F(a)$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn Newton–Leibniz: trên trừ dưới!",
+      "diagnostic_explanation": "Cẩn thận bẫy B ($F(a)-F(b)$) ngược dấu và D thay nhầm vào $f$."
+    }
+  },
+  {
+    "id": "v2_g12_c4_s1_3",
+    "type": "swipe_true_false",
+    "status": "published",
+    "topic_id": "g12-c4",
+    "stage": 1,
+    "metadata": {
+      "id6": "2D4N4-1",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Tổng hợp Chương IV",
+      "error_tags": [
+        "nham_cong_thuc"
+      ]
+    },
+    "prompt": {
+      "text": "Quẹt **Đúng** hoặc **Sai** cho 4 khẳng định nền tảng của Chương IV.",
+      "assets": []
+    },
+    "interaction_data": {
+      "statements": [
+        {
+          "stmt_id": "t1",
+          "text": "$\\int_a^a f(x)\\,\\mathrm{d}x = 0$ với mọi $f$ liên tục.",
+          "is_true": true
+        },
+        {
+          "stmt_id": "t2",
+          "text": "$\\int_a^b k f(x)\\,\\mathrm{d}x = k\\int_a^b f(x)\\,\\mathrm{d}x$ ($k \\in \\mathbb{R}$).",
+          "is_true": true
+        },
+        {
+          "stmt_id": "t3",
+          "text": "Diện tích giữa $y = f(x)$ và $Ox$ luôn bằng $\\int_a^b f(x)\\,\\mathrm{d}x$.",
+          "is_true": false
+        },
+        {
+          "stmt_id": "t4",
+          "text": "Thể tích tròn xoay quanh $Ox$ có công thức $V = \\pi\\int_a^b f^2(x)\\,\\mathrm{d}x$.",
+          "is_true": true
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Cận trên bằng cận dưới thì tích phân bằng $0$; hằng số $k$ được đưa ra ngoài dấu tích phân.",
+      "Diện tích hình phẳng **bắt buộc có dấu giá trị tuyệt đối** $|f(x)|$ để không bị âm.",
+      "Tóm lại: Đ – Đ – S – Đ."
+    ],
+    "solution": {
+      "text": "Phát biểu 3 sai vì thiếu trị tuyệt đối: $S = \\int_a^b |f(x)|\\,\\mathrm{d}x$. Ba phát biểu còn lại đều đúng.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Nắm chắc 4 trụ cột cả chương IV!",
+      "diagnostic_explanation": "Luôn nhớ $|f(x)|$ cho diện tích và $\\pi f^2(x)$ cho thể tích tròn xoay."
+    }
+  },
+  {
+    "id": "v2_g12_c4_s1_4",
+    "type": "mcq",
+    "status": "published",
+    "topic_id": "g12-c4",
+    "stage": 1,
+    "metadata": {
+      "id6": "2D4N1-3",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Bài 4.20",
+      "error_tags": [
+        "sai_dau",
+        "quen_he_so_1_tren_a"
+      ]
+    },
+    "prompt": {
+      "text": "**Một** nguyên hàm của hàm số $f(x) = \\sin 2x$ là:",
+      "assets": []
+    },
+    "interaction_data": {
+      "layout": "list",
+      "options": [
+        {
+          "id": "A",
+          "text": "$F(x) = 2\\cos 2x$",
+          "is_true": false
+        },
+        {
+          "id": "B",
+          "text": "$F(x) = -\\cos 2x$",
+          "is_true": false
+        },
+        {
+          "id": "C",
+          "text": "$F(x) = \\dfrac{1}{2}\\cos 2x$",
+          "is_true": false
+        },
+        {
+          "id": "D",
+          "text": "$F(x) = -\\dfrac{1}{2}\\cos 2x$",
+          "is_true": true
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Nguyên hàm của $\\sin(ax)$ có **dấu trừ** và chia cho hệ số **$a$**.",
+      "Thử đạo hàm ngược lại: $\\left(-\\dfrac{1}{2}\\cos 2x\\right)' = -\\dfrac{1}{2}(-2\\sin 2x) = \\sin 2x$.",
+      "Chọn đáp án D."
+    ],
+    "solution": {
+      "text": "$\\int \\sin 2x\\,\\mathrm{d}x = -\\dfrac{1}{2}\\cos 2x + C$. Chọn $C = 0$ được $F(x) = -\\dfrac{1}{2}\\cos 2x$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn bài 4.20 SGK! Không quên dấu trừ lẫn $\\dfrac{1}{2}$.",
+      "diagnostic_explanation": "Hai bẫy kinh điển: quên dấu $-$ (C) và quên chia $2$ (B)."
+    }
+  },
+  {
+    "id": "v2_g12_c4_s1_5",
+    "type": "mcq",
+    "status": "published",
+    "topic_id": "g12-c4",
+    "stage": 1,
+    "metadata": {
+      "id6": "2D4N1-4",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Bài 4.21",
+      "error_tags": [
+        "quen_hang_so_c"
+      ]
+    },
+    "prompt": {
+      "text": "**Họ các nguyên hàm** của hàm số $f(x) = 2e^x$ là:",
+      "assets": []
+    },
+    "interaction_data": {
+      "layout": "list",
+      "options": [
+        {
+          "id": "A",
+          "text": "$2xe^x + C$",
+          "is_true": false
+        },
+        {
+          "id": "B",
+          "text": "$-2e^x + C$",
+          "is_true": false
+        },
+        {
+          "id": "C",
+          "text": "$2e^x$",
+          "is_true": false
+        },
+        {
+          "id": "D",
+          "text": "$2e^x + C$",
+          "is_true": true
+        }
+      ]
+    },
+    "socratic_hints": [
+      "$(e^x)' = e^x$ nên $\\int e^x\\,\\mathrm{d}x = e^x + C$.",
+      "Đề hỏi **họ** các nguyên hàm nên bắt buộc phải có $+C$.",
+      "Loại ngay C vì thiếu $+C$, chọn D."
+    ],
+    "solution": {
+      "text": "$\\int 2e^x\\,\\mathrm{d}x = 2\\int e^x\\,\\mathrm{d}x = 2e^x + C$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Tỉnh táo né được bẫy thiếu $+C$ ở C!",
+      "diagnostic_explanation": "Hàm $e^x$ giữ nguyên khi lấy nguyên hàm, đừng nhân thêm $x$ hay bỏ $+C$."
+    }
+  },
+  {
+    "id": "v2_g12_c4_s1_6",
+    "type": "mcq",
+    "status": "published",
+    "topic_id": "g12-c4",
+    "stage": 1,
+    "metadata": {
+      "id6": "2D4N3-1",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "Exambank 2D4N3-1",
+      "error_tags": [
+        "nham_cong_thuc"
+      ]
+    },
+    "prompt": {
+      "text": "Diện tích hình phẳng giới hạn bởi hai đường cong $y = f(x)$, $y = g(x)$ liên tục và hai đường thẳng $x = a$, $x = b$ ($a < b$) là:",
+      "assets": []
+    },
+    "interaction_data": {
+      "layout": "list",
+      "options": [
+        {
+          "id": "A",
+          "text": "$S = \\int_a^b |f(x) - g(x)|\\,\\mathrm{d}x$",
+          "is_true": true
+        },
+        {
+          "id": "B",
+          "text": "$S = \\left|\\int_a^b (f(x) + g(x))\\,\\mathrm{d}x\\right|$",
+          "is_true": false
+        },
+        {
+          "id": "C",
+          "text": "$S = \\pi\\int_a^b |f(x) - g(x)|\\,\\mathrm{d}x$",
+          "is_true": false
+        },
+        {
+          "id": "D",
+          "text": "$S = \\int_a^b (f(x) - g(x))\\,\\mathrm{d}x$",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Khi chưa biết đồ thị nào nằm trên, ta đặt trị tuyệt đối **bên trong** dấu tích phân.",
+      "Diện tích hình phẳng không có hằng số $\\pi$.",
+      "Chọn đáp án A."
+    ],
+    "solution": {
+      "text": "Công thức tổng quát: $S = \\int_a^b |f(x) - g(x)|\\,\\mathrm{d}x$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Ghim chặt dấu $| \\cdot |$ bên trong tích phân!",
+      "diagnostic_explanation": "Đáp án D chỉ đúng khi biết trước $f(x) \\ge g(x)$ trên cả $[a; b]$."
+    }
+  },
+  {
+    "id": "v2_g12_c4_s1_7",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-c4",
+    "stage": 1,
+    "metadata": {
+      "id6": "2D4N2-1",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "nhan_biet",
+      "content_focus": "van_dung_nhanh",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Bài 4.23",
+      "error_tags": [
+        "loi_tinh_toan"
+      ]
+    },
+    "prompt": {
+      "text": "Cho $f(1) = 16$ và $\\int_1^3 f'(x)\\,\\mathrm{d}x = 4$. Hoàn thiện chuỗi tính $f(3)$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "\\int_1^3 f'(x)\\,\\mathrm{d}x = f(3) - \\placeholder[s1]{} = 4 \\implies f(3) = 16 + \\placeholder[s2]{} = \\placeholder[s3]{}",
+      "word_bank": [
+        "f(1)",
+        "20",
+        "4",
+        "f(3)",
+        "12",
+        "-4"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "f(1)"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s2",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "4"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s3",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "20"
+          ],
+          "tolerance": 0
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Vì $f(x)$ là một nguyên hàm của $f'(x)$, áp dụng Newton–Leibniz: $\\int_1^3 f'(x)\\,\\mathrm{d}x = f(3) - f(1)$.",
+      "Suy ra $f(3) - 16 = 4$.",
+      "Chuyển vế: $f(3) = 20$."
+    ],
+    "solution": {
+      "text": "$\\int_1^3 f'(x)\\,\\mathrm{d}x = f(3) - f(1) \\Rightarrow f(3) = f(1) + 4 = 16 + 4 = 20$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Gọn đẹp! Đúng bài 4.23 SGK.",
+      "diagnostic_explanation": "Đừng lấy $16 - 4 = 12$ nhé — chuyển $-f(1)$ sang phải phải đổi dấu thành $+f(1)$."
+    }
+  },
+  {
+    "id": "v2_g12_c4_drill_1",
+    "type": "speed_match",
+    "status": "published",
+    "topic_id": "g12-c4",
+    "stage": 1,
+    "metadata": {
+      "id6": "2D4N1-2",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "nhan_biet",
+      "content_focus": "phan_xa",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Bảng nguyên hàm",
+      "error_tags": [
+        "nham_cong_thuc"
+      ],
+      "node_role": "drill"
+    },
+    "prompt": {
+      "text": "Ghép nhanh 4 hàm số ở cột trái với **một nguyên hàm** tương ứng ở cột phải.",
+      "assets": []
+    },
+    "interaction_data": {
+      "time_limit_sec": 30,
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "$2^x$",
+          "right": "$\\dfrac{2^x}{\\ln 2}$"
+        },
+        {
+          "id": "p2",
+          "left": "$\\dfrac{1}{x}$",
+          "right": "$\\ln|x|$"
+        },
+        {
+          "id": "p3",
+          "left": "$\\cos 2x$",
+          "right": "$\\dfrac{1}{2}\\sin 2x$"
+        },
+        {
+          "id": "p4",
+          "left": "$\\dfrac{1}{\\sin^2 x}$",
+          "right": "$-\\cot x$"
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Nguyên hàm của $a^x$ phải **chia cho $\\ln a$** (khác đạo hàm nhân $\\ln a$).",
+      "Nguyên hàm của $\\dfrac{1}{x}$ là $\\ln|x|$ và của $\\dfrac{1}{\\sin^2 x}$ là $-\\cot x$.",
+      "Đạo hàm của $\\dfrac{1}{2}\\sin 2x$ là $\\cos 2x$."
+    ],
+    "solution": {
+      "text": "$2^x \\to \\dfrac{2^x}{\\ln 2}$; $\\dfrac{1}{x} \\to \\ln|x|$; $\\cos 2x \\to \\dfrac{1}{2}\\sin 2x$; $\\dfrac{1}{\\sin^2 x} \\to -\\cot x$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Tốc độ tia chớp! Thuộc nằm lòng bảng nguyên hàm.",
+      "diagnostic_explanation": "Để ý kỹ: $2^x$ phải chia $\\ln 2$ và $\\dfrac{1}{\\sin^2 x}$ có dấu trừ."
+    }
+  },
+  {
+    "id": "v2_g12_c4_drill_2",
+    "type": "bucket_sorting",
+    "status": "published",
+    "topic_id": "g12-c4",
+    "stage": 1,
+    "metadata": {
+      "id6": "2D4N4-1",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "nhan_biet",
+      "content_focus": "phan_xa",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Tổng hợp Chương IV",
+      "error_tags": [
+        "nham_cong_thuc"
+      ],
+      "node_role": "drill"
+    },
+    "prompt": {
+      "text": "Phân loại nhanh 4 bài toán vào đúng giỏ: **Có $\\pi$ hoặc $|\\cdot|$** hay **Không có**. ",
+      "assets": []
+    },
+    "interaction_data": {
+      "buckets": [
+        {
+          "id": "need",
+          "label": "Cần π hoặc |·|"
+        },
+        {
+          "id": "plain",
+          "label": "Không cần π, |·|"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "content": "Quay $y = f(x)$ quanh $Ox$",
+          "correct_bucket_id": "need"
+        },
+        {
+          "id": "i2",
+          "content": "Diện tích giữa $y = f(x)$ và $y = g(x)$",
+          "correct_bucket_id": "need"
+        },
+        {
+          "id": "i3",
+          "content": "Thiết diện vuông cạnh $a(x)$",
+          "correct_bucket_id": "plain"
+        },
+        {
+          "id": "i4",
+          "content": "Tích phân $\\int_a^b f(x)\\,\\mathrm{d}x$",
+          "correct_bucket_id": "plain"
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Quay quanh $Ox$ luôn xuất hiện $\\pi$; diện tích hình phẳng luôn xuất hiện $|\\cdot|$ khi chưa biết dấu.",
+      "Thiết diện đã cho cạnh hình vuông $a(x)$ thì $S(x) = a^2(x)$ (không $\\pi$, không $|\\cdot|$).",
+      "Tích phân thông thường tính giá trị có dấu nên không có $\\pi$ hay $|\\cdot|$."
+    ],
+    "solution": {
+      "text": "Cần $\\pi$ hoặc $|\\cdot|$: tròn xoay quanh $Ox$ và diện tích phẳng tổng quát. Không cần: thiết diện vuông và tích phân thường.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Tách bạch rõ ràng đại số vs hình học!",
+      "diagnostic_explanation": "Đừng nhầm tích phân $\\int_a^b f(x)\\,\\mathrm{d}x$ (có thể âm) với diện tích (luôn $\\ge 0$)."
+    }
+  },
+  {
+    "id": "v2_g12_c4_drill_3",
+    "type": "elimination_drill",
+    "status": "published",
+    "topic_id": "g12-c4",
+    "stage": 1,
+    "metadata": {
+      "id6": "2D4N2-1",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "nhan_biet",
+      "content_focus": "phan_xa",
+      "xp_reward": 10,
+      "source": "Exambank 2D4N2-1",
+      "error_tags": [
+        "nham_cong_thuc"
+      ],
+      "node_role": "drill"
+    },
+    "prompt": {
+      "text": "Trong 15 giây, gạch bỏ **2 tính chất sai** của tích phân xác định.",
+      "assets": []
+    },
+    "interaction_data": {
+      "layout": "text_list",
+      "time_limit_sec": 15,
+      "eliminate_count": 2,
+      "options": [
+        {
+          "id": "A",
+          "text": "$\\int_a^b [f(x) + g(x)]\\,\\mathrm{d}x = \\int_a^b f(x)\\,\\mathrm{d}x + \\int_a^b g(x)\\,\\mathrm{d}x$",
+          "is_obviously_wrong": false
+        },
+        {
+          "id": "B",
+          "text": "$\\int_a^b [f(x) \\cdot g(x)]\\,\\mathrm{d}x = \\int_a^b f(x)\\,\\mathrm{d}x \\cdot \\int_a^b g(x)\\,\\mathrm{d}x$",
+          "is_obviously_wrong": true
+        },
+        {
+          "id": "C",
+          "text": "$\\int_a^c f(x)\\,\\mathrm{d}x + \\int_c^b f(x)\\,\\mathrm{d}x = \\int_a^b f(x)\\,\\mathrm{d}x$",
+          "is_obviously_wrong": false
+        },
+        {
+          "id": "D",
+          "text": "$\\int_a^b f(x)\\,\\mathrm{d}x = \\int_b^a f(x)\\,\\mathrm{d}x$",
+          "is_obviously_wrong": true
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Tích phân **không** tách được tích thành tích hai tích phân.",
+      "Khi **đổi chỗ hai cận** $a$ và $b$ phải thêm **dấu trừ** phía trước.",
+      "Gạch bỏ B và D."
+    ],
+    "solution": {
+      "text": "B sai (tích phân của tích khác tích hai tích phân); D sai (thiếu dấu trừ: $\\int_a^b f = -\\int_b^a f$).",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Bắt bài cực nhanh 2 bẫy kinh điển!",
+      "diagnostic_explanation": "Nhớ: chỉ có tổng/hiệu và hằng số là đưa ra ngoài tích phân được."
+    }
+  },
+  {
+    "id": "v2_g12_c4_drill_4",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-c4",
+    "stage": 1,
+    "metadata": {
+      "id6": "2D4N2-1",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "nhan_biet",
+      "content_focus": "phan_xa",
+      "xp_reward": 10,
+      "source": "Exambank 2D4N2-1",
+      "error_tags": [
+        "sai_dau"
+      ],
+      "node_role": "drill"
+    },
+    "prompt": {
+      "text": "Biết $\\int_0^2 f(x)\\,\\mathrm{d}x = 5$ và $\\int_2^7 f(x)\\,\\mathrm{d}x = -2$. Hoàn thiện chuỗi tính $\\int_0^7 f(x)\\,\\mathrm{d}x$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "\\int_0^7 f(x)\\,\\mathrm{d}x = \\int_0^2 f(x)\\,\\mathrm{d}x + \\placeholder[s1]{} = 5 + (\\placeholder[s2]{}) = \\placeholder[s3]{}",
+      "word_bank": [
+        "7",
+        "\\int_7^2 f(x)\\,\\mathrm{d}x",
+        "-2",
+        "\\int_2^7 f(x)\\,\\mathrm{d}x",
+        "2",
+        "3"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "\\int_2^7 f(x)\\,\\mathrm{d}x"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s2",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "-2"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s3",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "3"
+          ],
+          "tolerance": 0
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Chèn cận $2$: $\\int_0^7 f = \\int_0^2 f + \\int_2^7 f$.",
+      "Thay số: $5 + (-2)$.",
+      "Đáp số là $3$."
+    ],
+    "solution": {
+      "text": "$\\int_0^7 f(x)\\,\\mathrm{d}x = 5 + (-2) = 3$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! Tích phân được phép mang giá trị âm.",
+      "diagnostic_explanation": "Đừng lấy $|{-2}| = 2$ rồi cộng thành $7$ nhé — đây là tích phân, không phải diện tích!"
+    }
+  },
+  {
+    "id": "v2_g12_c4_drill_5",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-c4",
+    "stage": 1,
+    "metadata": {
+      "id6": "2D4N2-1",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "nhan_biet",
+      "content_focus": "phan_xa",
+      "xp_reward": 10,
+      "source": "Exambank 2D4N2-1",
+      "error_tags": [
+        "sai_dau"
+      ],
+      "node_role": "drill"
+    },
+    "prompt": {
+      "text": "Biết $\\int_1^4 f(x)\\,\\mathrm{d}x = 6$. Hoàn thiện chuỗi tính $\\int_4^1 2f(x)\\,\\mathrm{d}x$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "\\int_4^1 2f(x)\\,\\mathrm{d}x = \\placeholder[s1]{} \\int_1^4 f(x)\\,\\mathrm{d}x = (-2) \\cdot \\placeholder[s2]{} = \\placeholder[s3]{}",
+      "word_bank": [
+        "2",
+        "6",
+        "-12",
+        "-6",
+        "-2",
+        "12"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "-2"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s2",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "6"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s3",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "-12"
+          ],
+          "tolerance": 0
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Đưa số $2$ ra ngoài: $2\\int_4^1 f(x)\\,\\mathrm{d}x$.",
+      "Cận bị đảo từ $[1; 4]$ thành $[4; 1]$ nên đổi dấu: $\\int_4^1 f = -6$.",
+      "Nhân $2 \\cdot (-6) = -12$."
+    ],
+    "solution": {
+      "text": "$\\int_4^1 2f(x)\\,\\mathrm{d}x = -2\\int_1^4 f(x)\\,\\mathrm{d}x = -2 \\cdot 6 = -12$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Mắt tinh phát hiện ngay cận đảo ngược!",
+      "diagnostic_explanation": "Nhiều bạn chỉ nhân $2$ ra $12$ mà quên kiểm tra thứ tự cận trên – dưới."
+    }
+  },
+  {
+    "id": "v2_g12_c4_drill_6",
+    "type": "speed_match",
+    "status": "published",
+    "topic_id": "g12-c4",
+    "stage": 1,
+    "metadata": {
+      "id6": "2D4N3-3",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "nhan_biet",
+      "content_focus": "phan_xa",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Ứng dụng hình học",
+      "error_tags": [
+        "nham_cong_thuc"
+      ],
+      "node_role": "drill"
+    },
+    "prompt": {
+      "text": "Ghép nhanh 4 yêu cầu hình học với công thức tích phân tương ứng trên $[a; b]$ ($a < b$).",
+      "assets": []
+    },
+    "interaction_data": {
+      "time_limit_sec": 30,
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "Diện tích dưới $y = f(x)$ tới $Ox$",
+          "right": "$\\int_a^b |f(x)|\\,\\mathrm{d}x$"
+        },
+        {
+          "id": "p2",
+          "left": "Diện tích giữa $y = f(x)$ và $y = g(x)$",
+          "right": "$\\int_a^b |f(x) - g(x)|\\,\\mathrm{d}x$"
+        },
+        {
+          "id": "p3",
+          "left": "Thể tích biết thiết diện $S(x)$",
+          "right": "$\\int_a^b S(x)\\,\\mathrm{d}x$"
+        },
+        {
+          "id": "p4",
+          "left": "Quay $y = f(x)$ quanh $Ox$",
+          "right": "$\\pi\\int_a^b f^2(x)\\,\\mathrm{d}x$"
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Cặp có chữ \"Quay quanh $Ox$\" duy nhất chứa $\\pi$ và bình phương.",
+      "Thiết diện $S(x)$ đã là diện tích sẵn nên chỉ tích phân trực tiếp $S(x)$.",
+      "Hai dạng diện tích phẳng chứa trị tuyệt đối $|\\cdot|$."
+    ],
+    "solution": {
+      "text": "Diện tích 1 đường $\\to \\int |f|$; 2 đường $\\to \\int |f-g|$; thiết diện $\\to \\int S(x)$; tròn xoay $\\to \\pi\\int f^2$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "4/4 gọn lẹ! Bộ công thức hình học đã khắc sâu.",
+      "diagnostic_explanation": "Luôn phân biệt rõ: $S(x)$ chỉ tích phân bậc 1, còn tròn xoay phải $\\pi f^2(x)$."
+    }
+  },
+  {
+    "id": "v2_g12_c4_drill_7",
+    "type": "elimination_drill",
+    "status": "published",
+    "topic_id": "g12-c4",
+    "stage": 1,
+    "metadata": {
+      "id6": "2D4N1-4",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "nhan_biet",
+      "content_focus": "phan_xa",
+      "xp_reward": 10,
+      "source": "Exambank 2D4N1-4",
+      "error_tags": [
+        "nham_cong_thuc"
+      ],
+      "node_role": "drill"
+    },
+    "prompt": {
+      "text": "Với $x > 0$, gạch bỏ **2 biểu thức sai** khi hỏi họ nguyên hàm của $f(x) = e^{-x} + \\dfrac{1}{x}$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "layout": "text_list",
+      "time_limit_sec": 18,
+      "eliminate_count": 2,
+      "options": [
+        {
+          "id": "A",
+          "text": "$-e^{-x} + \\ln x + C$",
+          "is_obviously_wrong": false
+        },
+        {
+          "id": "B",
+          "text": "$e^{-x} + \\ln x + C$",
+          "is_obviously_wrong": true
+        },
+        {
+          "id": "C",
+          "text": "$-e^{-x} + \\ln|x| + C$",
+          "is_obviously_wrong": false
+        },
+        {
+          "id": "D",
+          "text": "$-e^{-x} - \\dfrac{1}{x^2} + C$",
+          "is_obviously_wrong": true
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Nguyên hàm của $e^{-x}$ là $-e^{-x}$ (có dấu trừ vì hệ số trước $x$ là $-1$).",
+      "$-\\dfrac{1}{x^2}$ là **đạo hàm** của $\\dfrac{1}{x}$, không phải nguyên hàm!",
+      "Gạch bỏ B và D."
+    ],
+    "solution": {
+      "text": "Với $x > 0$, $\\ln|x| = \\ln x$, nên A và C đều đúng; B sai dấu $e^{-x}$, D nhầm sang đạo hàm của $\\dfrac{1}{x}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Không bị nhầm giữa đạo hàm và nguyên hàm của $\\dfrac{1}{x}$!",
+      "diagnostic_explanation": "Rất nhiều bạn vội vàng ghi $\\left(\\dfrac{1}{x}\\right)' = -\\dfrac{1}{x^2}$ thay vì $\\ln|x|$."
+    }
+  },
+  {
+    "id": "v2_g12_c4_p1_1",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g12-c4",
+    "stage": 2,
+    "metadata": {
+      "id6": "2D4N1-2",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "nhan_biet",
+      "content_focus": "luyen_tap",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Bài 4.28b",
+      "error_tags": [
+        "loi_tinh_toan"
+      ],
+      "node_role": "practice_1"
+    },
+    "prompt": {
+      "text": "Với $x > 0$, họ nguyên hàm của hàm số $f(x) = x\\sqrt{x}$ là:",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Đưa về lũy thừa: $x\\sqrt{x} = x^1 \\cdot x^{\\tfrac{1}{2}} = x^{\\alpha}$ với $\\alpha = \\placeholder[e]{}$ ($x > 0$)."
+          },
+          {
+            "kind": "math",
+            "text": "Ta có $\\int x^{\\tfrac{3}{2}}\\,\\mathrm{d}x = \\dfrac{x^{\\tfrac{5}{2}}}{\\tfrac{5}{2}} + C = \\placeholder[ans]{} + C$."
+          }
+        ],
+        "slots": {
+          "e": {
+            "accepted": [
+              "3/2",
+              "\\tfrac{3}{2}"
+            ],
+            "bank": [
+              "\\tfrac{3}{2}",
+              "\\tfrac{5}{2}",
+              "\\tfrac{1}{2}",
+              "2"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "\\dfrac{2}{5}x^2\\sqrt{x}"
+            ],
+            "bank": [
+              "\\dfrac{2}{5}x^2\\sqrt{x}",
+              "\\dfrac{5}{2}x^2\\sqrt{x}",
+              "\\dfrac{2}{3}x\\sqrt{x}",
+              "\\dfrac{x^2}{2}\\sqrt{x}"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Đưa về lũy thừa: $x\\sqrt{x} = x^1 \\cdot x^{1/2} = x^{3/2}$.",
+      "Áp dụng $\\int x^\\alpha\\,\\mathrm{d}x = \\dfrac{x^{\\alpha+1}}{\\alpha+1} + C$ với $\\alpha + 1 = \\dfrac{5}{2}$.",
+      "Chia cho $\\dfrac{5}{2}$ chính là nhân $\\dfrac{2}{5}$."
+    ],
+    "solution": {
+      "text": "$\\int x^{3/2}\\,\\mathrm{d}x = \\dfrac{x^{5/2}}{5/2} + C = \\dfrac{2}{5}x^2\\sqrt{x} + C$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Biến đổi căn sang lũy thừa cực mượt!",
+      "diagnostic_explanation": "Cẩn thận nghịch đảo $\\dfrac{1}{5/2} = \\dfrac{2}{5}$ (tránh chọn B) và đừng nhầm đạo hàm (D)."
+    }
+  },
+  {
+    "id": "v2_g12_c4_p1_2",
+    "type": "mcq",
+    "status": "published",
+    "topic_id": "g12-c4",
+    "stage": 2,
+    "metadata": {
+      "id6": "2D4N1-4",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "nhan_biet",
+      "content_focus": "luyen_tap",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Bài 4.28a",
+      "error_tags": [
+        "nham_cong_thuc"
+      ],
+      "node_role": "practice_1"
+    },
+    "prompt": {
+      "text": "Họ nguyên hàm của hàm số $y = 2^x - \\dfrac{1}{x}$ (trên từng khoảng xác định) là:",
+      "assets": []
+    },
+    "interaction_data": {
+      "layout": "list",
+      "options": [
+        {
+          "id": "A",
+          "text": "$2^x\\ln 2 - \\ln|x| + C$",
+          "is_true": false
+        },
+        {
+          "id": "B",
+          "text": "$\\dfrac{2^x}{\\ln 2} - \\ln|x| + C$",
+          "is_true": true
+        },
+        {
+          "id": "C",
+          "text": "$\\dfrac{2^x}{\\ln 2} - \\ln x + C$",
+          "is_true": false
+        },
+        {
+          "id": "D",
+          "text": "$\\dfrac{2^{x+1}}{x+1} - \\ln|x| + C$",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Nguyên hàm của $2^x$ là $\\dfrac{2^x}{\\ln 2}$ (không phải $2^x\\ln 2$, không phải hàm lũy thừa).",
+      "Vì đề nói \"trên từng khoảng xác định\" (gồm cả $x < 0$), phải giữ **dấu trị tuyệt đối** $\\ln|x|$.",
+      "Chọn đáp án B."
+    ],
+    "solution": {
+      "text": "$\\int \\left(2^x - \\dfrac{1}{x}\\right)\\mathrm{d}x = \\dfrac{2^x}{\\ln 2} - \\ln|x| + C$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác bài 4.28a SGK!",
+      "diagnostic_explanation": "C sai khi $x < 0$ vì thiếu $|x|$; A nhầm sang đạo hàm của $2^x$; D nhầm sang quy tắc $x^n$."
+    }
+  },
+  {
+    "id": "v2_g12_c4_p1_3",
+    "type": "spot_the_mistake",
+    "status": "published",
+    "topic_id": "g12-c4",
+    "stage": 2,
+    "metadata": {
+      "id6": "2D4H1-3",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "thong_hieu",
+      "content_focus": "bat_loi",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Bài 4.28b",
+      "error_tags": [
+        "sai_dau"
+      ],
+      "node_role": "practice_1"
+    },
+    "prompt": {
+      "text": "Xét lời giải tìm họ nguyên hàm của $f(x) = 3\\cos x - \\dfrac{2}{\\sin^2 x}$. **Bài giải này sai từ bước nào?**",
+      "assets": []
+    },
+    "interaction_data": {
+      "solution_lines": [
+        {
+          "id": "L1",
+          "content": "$F(x) = \\int 3\\cos x\\,\\mathrm{d}x - 2\\int \\dfrac{1}{\\sin^2 x}\\,\\mathrm{d}x$"
+        },
+        {
+          "id": "L2",
+          "content": "$= 3\\sin x - 2\\cot x + C$"
+        },
+        {
+          "id": "L3",
+          "content": "Kết luận: $F(x) = 3\\sin x - 2\\cot x + C$."
+        }
+      ],
+      "mistake_line_id": "L2",
+      "corrected_line": "$= 3\\sin x + 2\\cot x + C$ (vì $\\int \\dfrac{1}{\\sin^2 x}\\,\\mathrm{d}x = -\\cot x + C$)."
+    },
+    "socratic_hints": [
+      "Kiểm tra lại đạo hàm của $\\cot x$: $(\\cot x)' = -\\dfrac{1}{\\sin^2 x}$.",
+      "Nên $-2\\int \\dfrac{1}{\\sin^2 x}\\,\\mathrm{d}x = -2(-\\cot x) = +2\\cot x$!",
+      "Chạm vào dòng L2."
+    ],
+    "solution": {
+      "text": "Dòng L2 sai dấu: $\\int \\dfrac{1}{\\sin^2 x}\\,\\mathrm{d}x = -\\cot x + C$, nên $-2(-\\cot x) = +2\\cot x$. Đáp án đúng: $3\\sin x + 2\\cot x + C$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Soi dấu trừ của $-\\cot x$ quá chuẩn!",
+      "diagnostic_explanation": "Nhớ mẹo: chữ **co** ($\\cos, \\cot$) đạo hàm đều ra dấu **trừ**; do đó nguyên hàm của $\\dfrac{1}{\\sin^2 x}$ phải có dấu trừ."
+    }
+  },
+  {
+    "id": "v2_g12_c4_p1_4",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g12-c4",
+    "stage": 2,
+    "metadata": {
+      "id6": "2D4H1-4",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "thong_hieu",
+      "content_focus": "luyen_tap",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Bài 4.22",
+      "error_tags": [
+        "sai_dau",
+        "quen_hang_so_c"
+      ],
+      "node_role": "practice_1"
+    },
+    "prompt": {
+      "text": "Nguyên hàm $F(x)$ của hàm số $f(x) = e^x - 3e^{-x}$ thỏa mãn $F(0) = 4$ là:",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Ta có $F(x) = \\int (e^x - 3e^{-x})\\,\\mathrm{d}x = e^x + \\placeholder[t2]{} + C$."
+          },
+          {
+            "kind": "math",
+            "text": "Từ $F(0) = 4$: $1 + 3 + C = 4 \\Rightarrow C = \\placeholder[c]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Vậy $F(x) = e^x + 3e^{-x} + \\placeholder[ans]{}$."
+          }
+        ],
+        "slots": {
+          "t2": {
+            "accepted": [
+              "3e^{-x}"
+            ],
+            "bank": [
+              "3e^{-x}",
+              "-3e^{-x}",
+              "3e^x",
+              "-e^{-x}"
+            ]
+          },
+          "c": {
+            "accepted": [
+              "0"
+            ],
+            "bank": [
+              "0",
+              "4",
+              "1",
+              "-1"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "0"
+            ],
+            "bank": [
+              "0",
+              "4",
+              "1",
+              "-4"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Tính họ nguyên hàm: $F(x) = e^x - 3(-e^{-x}) + C = e^x + 3e^{-x} + C$.",
+      "Chú ý $e^0 = 1$ (không phải $0$)! Thay $x = 0$: $1 + 3 + C = 4$.",
+      "Suy ra $C = 0$, chọn C."
+    ],
+    "solution": {
+      "text": "$F(x) = e^x + 3e^{-x} + C$. Từ $F(0) = e^0 + 3e^0 + C = 4 + C = 4 \\Rightarrow C = 0$. Vậy $F(x) = e^x + 3e^{-x}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn bài 4.22 SGK! Không quên $e^0 = 1$.",
+      "diagnostic_explanation": "Bẫy B: nhiều bạn tưởng $F(0) = 4$ thì gán thẳng $C = 4$ mà quên $e^0 = 1$."
+    }
+  },
+  {
+    "id": "v2_g12_c4_p1_5",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-c4",
+    "stage": 2,
+    "metadata": {
+      "id6": "2D4H1-3",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "thong_hieu",
+      "content_focus": "luyen_tap",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Bài 4.29",
+      "error_tags": [
+        "sai_dau"
+      ],
+      "node_role": "practice_1"
+    },
+    "prompt": {
+      "text": "Tìm nguyên hàm $F(x)$ của $f(x) = 2\\cos x + \\dfrac{1}{\\sin^2 x}$ thỏa mãn $F\\left(\\dfrac{\\pi}{4}\\right) = -1$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "F(x) = \\;\\placeholder[s1]{}\\; + C \\;\\implies\\; C = \\;\\placeholder[s2]{}\\;",
+      "word_bank": [
+        "2\\sin x - \\cot x",
+        "2\\sin x + \\cot x",
+        "-\\sqrt{2}",
+        "\\sqrt{2} - 2"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "2\\sin x - \\cot x"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s2",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "-\\sqrt{2}"
+          ],
+          "tolerance": 0
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Nguyên hàm của $2\\cos x$ là $2\\sin x$, của $\\dfrac{1}{\\sin^2 x}$ là $-\\cot x$.",
+      "Thay $x = \\dfrac{\\pi}{4}$: $2 \\cdot \\dfrac{\\sqrt{2}}{2} - 1 + C = -1 \\Leftrightarrow \\sqrt{2} - 1 + C = -1$.",
+      "Suy ra $C = -\\sqrt{2}$."
+    ],
+    "solution": {
+      "text": "$F(x) = 2\\sin x - \\cot x + C$. Vì $F(\\pi/4) = \\sqrt{2} - 1 + C = -1$ nên $C = -\\sqrt{2}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Hoàn thành xuất sắc bài 4.29 SGK!",
+      "diagnostic_explanation": "Kiểm tra lại $\\cot(\\pi/4) = 1$ và $2\\sin(\\pi/4) = \\sqrt{2}$, hai số $-1$ triệt tiêu rất gọn."
+    }
+  },
+  {
+    "id": "v2_g12_c4_p1_6",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g12-c4",
+    "stage": 2,
+    "metadata": {
+      "id6": "2D4H1-2",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "thong_hieu",
+      "content_focus": "luyen_tap",
+      "xp_reward": 15,
+      "source": "Exambank 2D4H1-2",
+      "error_tags": [
+        "loi_tinh_toan"
+      ],
+      "node_role": "practice_1"
+    },
+    "prompt": {
+      "text": "Cho $F(x)$ là một nguyên hàm của $f(x) = 3x^2 - 2x + 1$, biết $F(0) = 2$. Tính $F(2)$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Ta có $F(x) = \\int (3x^2 - 2x + 1)\\,\\mathrm{d}x = x^3 - \\placeholder[t2]{} + x + C$."
+          },
+          {
+            "kind": "math",
+            "text": "Từ $F(0) = 2 \\Rightarrow C = \\placeholder[c]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Vậy $F(2) = 2^3 - 2^2 + 2 + 2 = \\placeholder[ans]{}$."
+          }
+        ],
+        "slots": {
+          "t2": {
+            "accepted": [
+              "x^2"
+            ],
+            "bank": [
+              "x^2",
+              "2x^2",
+              "2x",
+              "x"
+            ]
+          },
+          "c": {
+            "accepted": [
+              "2"
+            ],
+            "bank": [
+              "2",
+              "0",
+              "1",
+              "-2"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "8"
+            ],
+            "bank": [
+              "8",
+              "6",
+              "10",
+              "4"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Tìm họ nguyên hàm: $F(x) = x^3 - x^2 + x + C$.",
+      "Từ $F(0) = 2 \\Rightarrow C = 2$.",
+      "Thay $x = 2$: $8 - 4 + 2 + 2 = 8$."
+    ],
+    "solution": {
+      "text": "$F(x) = x^3 - x^2 + x + 2 \\Rightarrow F(2) = 2^3 - 2^2 + 2 + 2 = 8$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Nhanh và chắc tay! $F(2) = 8$.",
+      "diagnostic_explanation": "Mẹo kiểm tra nhanh bằng tích phân: $F(2) = F(0) + \\int_0^2 (3x^2-2x+1)\\,\\mathrm{d}x = 2 + 6 = 8$."
+    }
+  },
+  {
+    "id": "v2_g12_c4_p1_7",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g12-c4",
+    "stage": 2,
+    "metadata": {
+      "id6": "2D4V1-2",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "van_dung",
+      "content_focus": "van_dung",
+      "xp_reward": 20,
+      "source": "Exambank 2D4V1-2",
+      "error_tags": [
+        "sai_dau"
+      ],
+      "node_role": "practice_1"
+    },
+    "prompt": {
+      "text": "Cho $F(x)$ là một nguyên hàm của $f(x) = \\dfrac{x^2 + 1}{x}$ trên khoảng $(-\\infty; 0)$ thỏa mãn $F(-1) = 0$. Tính $F(-e)$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Tách $f(x) = x + \\dfrac{1}{x}$. Trên $(-\\infty; 0)$: $F(x) = \\dfrac{x^2}{2} + \\ln(\\placeholder[arg]{}) + C$."
+          },
+          {
+            "kind": "math",
+            "text": "Từ $F(-1) = 0$: $\\dfrac{1}{2} + 0 + C = 0 \\Rightarrow C = \\placeholder[c]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Vậy $F(-e) = \\dfrac{e^2}{2} + 1 - \\dfrac{1}{2} = \\placeholder[ans]{}$."
+          }
+        ],
+        "slots": {
+          "arg": {
+            "accepted": [
+              "-x"
+            ],
+            "bank": [
+              "-x",
+              "x",
+              "x^2",
+              "1"
+            ]
+          },
+          "c": {
+            "accepted": [
+              "-1/2",
+              "-\\dfrac{1}{2}"
+            ],
+            "bank": [
+              "-\\dfrac{1}{2}",
+              "\\dfrac{1}{2}",
+              "0",
+              "-1"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "\\dfrac{e^2 + 1}{2}"
+            ],
+            "bank": [
+              "\\dfrac{e^2 + 1}{2}",
+              "\\dfrac{e^2 - 1}{2}",
+              "\\dfrac{e^2}{2}",
+              "e^2 + 1"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Chia tách tử cho mẫu: $f(x) = x + \\dfrac{1}{x}$.",
+      "Trên $(-\\infty; 0)$, $|x| = -x$ nên $F(x) = \\dfrac{x^2}{2} + \\ln(-x) + C$.",
+      "$F(-1) = \\dfrac{1}{2} + 0 + C = 0 \\Rightarrow C = -\\dfrac{1}{2}$. Thay $x = -e$ có $\\ln(e) = 1$."
+    ],
+    "solution": {
+      "text": "$F(x) = \\dfrac{x^2}{2} + \\ln(-x) - \\dfrac{1}{2}$ (do $F(-1) = 0$). Vậy $F(-e) = \\dfrac{e^2}{2} + \\ln e - \\dfrac{1}{2} = \\dfrac{e^2 + 1}{2}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Đẳng cấp! Xử lý cực ngọt nhánh $x < 0$ với $\\ln(-x)$.",
+      "diagnostic_explanation": "Nhiều bạn bỏ cuộc vì thấy $\\ln(-e)$, nhưng vì $x < 0$ nên $\\ln|x| = \\ln(-x) = \\ln e = 1$!"
+    }
+  },
+  {
+    "id": "v2_g12_c4_p2_1",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-c4",
+    "stage": 2,
+    "metadata": {
+      "id6": "2D4N2-1",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "nhan_biet",
+      "content_focus": "luyen_tap",
+      "xp_reward": 10,
+      "source": "Exambank 2D4N2-1",
+      "error_tags": [
+        "loi_tinh_toan"
+      ],
+      "node_role": "practice_2"
+    },
+    "prompt": {
+      "text": "Hoàn thiện chuỗi biến đổi tính $I = \\int_0^2 (3x^2 + 1)\\,\\mathrm{d}x$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "I = \\Big[\\placeholder[s1]{} + x\\Big]\\Big|_0^2 = (8 + \\placeholder[s2]{}) - 0 = \\placeholder[s3]{}",
+      "word_bank": [
+        "2",
+        "1",
+        "3x^3",
+        "10",
+        "x^3",
+        "8"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "x^3"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s2",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "2"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s3",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "10"
+          ],
+          "tolerance": 0
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Nguyên hàm của $3x^2 + 1$ là $x^3 + x$.",
+      "Thay cận trên $x = 2$: $2^3 + 2 = 10$.",
+      "Thay cận dưới $x = 0$: $0$. Vậy $I = 10$."
+    ],
+    "solution": {
+      "text": "$I = \\left.(x^3 + x)\\right|_0^2 = (8 + 2) - 0 = 10$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Khởi động tích phân cực mượt!",
+      "diagnostic_explanation": "Nhớ lấy nguyên hàm của $1$ là $x$, đừng quên $+2$ ở cận trên."
+    }
+  },
+  {
+    "id": "v2_g12_c4_p2_2",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-c4",
+    "stage": 2,
+    "metadata": {
+      "id6": "2D4N2-2",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "nhan_biet",
+      "content_focus": "luyen_tap",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Bài 4.32b",
+      "error_tags": [
+        "sai_dau"
+      ],
+      "node_role": "practice_2"
+    },
+    "prompt": {
+      "text": "Hoàn thiện chuỗi biến đổi tính $I = \\int_0^{\\tfrac{\\pi}{2}} (\\cos x - \\sin x)\\,\\mathrm{d}x$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "I = \\Big[\\sin x + \\placeholder[s1]{}\\Big]\\Big|_0^{\\tfrac{\\pi}{2}} = 1 - \\placeholder[s2]{} = \\placeholder[s3]{}",
+      "word_bank": [
+        "2",
+        "1",
+        "0",
+        "\\cos x",
+        "-1",
+        "-\\cos x"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "\\cos x"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s2",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "1"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s3",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "0"
+          ],
+          "tolerance": 0
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Nguyên hàm của $\\cos x - \\sin x$ là $\\sin x + \\cos x$.",
+      "Tại $x = \\dfrac{\\pi}{2}$: $1 + 0 = 1$. Tại $x = 0$: $0 + 1 = 1$.",
+      "Lấy $1 - 1 = 0$."
+    ],
+    "solution": {
+      "text": "$I = \\left.(\\sin x + \\cos x)\\right|_0^{\\pi/2} = (1 + 0) - (0 + 1) = 0$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn bài 4.32b SGK! Diện tích dương và âm triệt tiêu đúng bằng $0$.",
+      "diagnostic_explanation": "Sai dấu khi tìm nguyên hàm $-\\sin x \\to +\\cos x$ dễ làm ra $2$ hoặc $-2$."
+    }
+  },
+  {
+    "id": "v2_g12_c4_p2_3",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-c4",
+    "stage": 2,
+    "metadata": {
+      "id6": "2D4H2-1",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "thong_hieu",
+      "content_focus": "luyen_tap",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Bài 4.32d",
+      "error_tags": [
+        "loi_tinh_toan"
+      ],
+      "node_role": "practice_2"
+    },
+    "prompt": {
+      "text": "Hoàn thiện chuỗi biến đổi tính $I = \\int_1^{16} \\dfrac{x - 1}{\\sqrt{x}}\\,\\mathrm{d}x$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "I = \\Big[\\dfrac{2}{3}x\\sqrt{x} - \\placeholder[s1]{}\\Big]\\Big|_1^{16} = 42 - \\placeholder[s2]{} = \\placeholder[s3]{}",
+      "word_bank": [
+        "36",
+        "\\sqrt{x}",
+        "0",
+        "6",
+        "42",
+        "2\\sqrt{x}"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "2\\sqrt{x}"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s2",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "6"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s3",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "36"
+          ],
+          "tolerance": 0
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Chia tách tử: $\\dfrac{x - 1}{\\sqrt{x}} = \\sqrt{x} - \\dfrac{1}{\\sqrt{x}} = x^{1/2} - x^{-1/2}$.",
+      "Nguyên hàm là $\\dfrac{2}{3}x\\sqrt{x} - 2\\sqrt{x}$.",
+      "Thay cận: $\\left(\\dfrac{2}{3}\\cdot 64 - 8\\right) - \\left(\\dfrac{2}{3} - 2\\right) = \\dfrac{126}{3} - 6 = 42 - 6 = 36$."
+    ],
+    "solution": {
+      "text": "$I = \\left.\\left(\\dfrac{2}{3}x^{3/2} - 2x^{1/2}\\right)\\right|_1^{16} = \\left(\\dfrac{128}{3} - 8\\right) - \\left(\\dfrac{2}{3} - 2\\right) = 42 - 6 = 36$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Số quá đẹp! $I = 36$ đúng bài 4.32d SGK.",
+      "diagnostic_explanation": "Nguyên hàm của $\\dfrac{1}{\\sqrt{x}}$ là $2\\sqrt{x}$ (nhiều bạn quên hệ số $2$)."
+    }
+  },
+  {
+    "id": "v2_g12_c4_p2_4",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-c4",
+    "stage": 2,
+    "metadata": {
+      "id6": "2D4H2-2",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "thong_hieu",
+      "content_focus": "luyen_tap",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Bài 4.32c",
+      "error_tags": [
+        "sai_dau"
+      ],
+      "node_role": "practice_2"
+    },
+    "prompt": {
+      "text": "Hoàn thiện chuỗi biến đổi tính $I = \\int_{\\tfrac{\\pi}{6}}^{\\tfrac{\\pi}{4}} \\dfrac{\\mathrm{d}x}{\\sin^2 x}$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "I = \\Big[\\placeholder[s1]{}\\Big]\\Big|_{\\tfrac{\\pi}{6}}^{\\tfrac{\\pi}{4}} = -1 + \\placeholder[s2]{} = \\placeholder[s3]{}",
+      "word_bank": [
+        "\\sqrt{3} - 1",
+        "\\sqrt{3}",
+        "-\\cot x",
+        "1 - \\sqrt{3}",
+        "-\\sqrt{3}",
+        "\\cot x"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "-\\cot x"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s2",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "\\sqrt{3}"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s3",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "\\sqrt{3} - 1"
+          ],
+          "tolerance": 0
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Nguyên hàm của $\\dfrac{1}{\\sin^2 x}$ là $-\\cot x$.",
+      "Ta có $\\cot\\left(\\dfrac{\\pi}{4}\\right) = 1$ và $\\cot\\left(\\dfrac{\\pi}{6}\\right) = \\sqrt{3}$.",
+      "Tính $(-1) - (-\\sqrt{3}) = \\sqrt{3} - 1$."
+    ],
+    "solution": {
+      "text": "$I = \\left.(-\\cot x)\\right|_{\\pi/6}^{\\pi/4} = -\\cot\\dfrac{\\pi}{4} + \\cot\\dfrac{\\pi}{6} = -1 + \\sqrt{3}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn bài 4.32c SGK! Hàm dương nên kết quả dương.",
+      "diagnostic_explanation": "Mẹo thử lại nhanh: vì $\\dfrac{1}{\\sin^2 x} > 0$ và cận dưới $<$ cận trên nên kết quả **bắt buộc dương**, loại ngay A và D!"
+    }
+  },
+  {
+    "id": "v2_g12_c4_p2_5",
+    "type": "spot_the_mistake",
+    "status": "published",
+    "topic_id": "g12-c4",
+    "stage": 2,
+    "metadata": {
+      "id6": "2D4H2-6",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "thong_hieu",
+      "content_focus": "bat_loi",
+      "xp_reward": 15,
+      "source": "Exambank 2D4H2-6",
+      "error_tags": [
+        "sai_dau"
+      ],
+      "node_role": "practice_2"
+    },
+    "prompt": {
+      "text": "Xét bài giải tính tích phân chứa trị tuyệt đối $I = \\int_0^3 |x - 2|\\,\\mathrm{d}x$. **Bài giải này sai từ bước nào?**",
+      "assets": []
+    },
+    "interaction_data": {
+      "solution_lines": [
+        {
+          "id": "L1",
+          "content": "Vì $x - 2$ đổi dấu tại $x = 2 \\in (0; 3)$ nên cần tách cận."
+        },
+        {
+          "id": "L2",
+          "content": "Bỏ dấu giá trị tuyệt đối: $I = \\int_0^3 (x - 2)\\,\\mathrm{d}x$"
+        },
+        {
+          "id": "L3",
+          "content": "$= \\left.\\left(\\dfrac{x^2}{2} - 2x\\right)\\right|_0^3 = \\dfrac{9}{2} - 6 = -\\dfrac{3}{2}$."
+        }
+      ],
+      "mistake_line_id": "L2",
+      "corrected_line": "$I = \\int_0^2 (2 - x)\\,\\mathrm{d}x + \\int_2^3 (x - 2)\\,\\mathrm{d}x = 2 + \\dfrac{1}{2} = \\dfrac{5}{2}$."
+    },
+    "socratic_hints": [
+      "Trên $[0; 2]$, $x - 2 \\le 0$ nên $|x - 2| = 2 - x$, không phải $x - 2$.",
+      "Thậm chí kết quả âm $-\\dfrac{3}{2}$ là dấu hiệu báo động đỏ vì $|x - 2| \\ge 0$!",
+      "Chạm vào dòng L2."
+    ],
+    "solution": {
+      "text": "Dòng L2 tự ý bỏ trị tuyệt đối. Phải tách tại $x = 2$: $I = \\int_0^2 (2-x)\\,\\mathrm{d}x + \\int_2^3 (x-2)\\,\\mathrm{d}x = 2 + \\dfrac{1}{2} = \\dfrac{5}{2}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Tinh ý lắm! Không bao giờ để $\\int |x-2|$ ra số âm.",
+      "diagnostic_explanation": "Gặp trị tuyệt đối luôn giải $A(x) = 0$ để tách cận theo đúng dấu của $A(x)$."
+    }
+  },
+  {
+    "id": "v2_g12_c4_p2_6",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-c4",
+    "stage": 2,
+    "metadata": {
+      "id6": "2D4H2-1",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "thong_hieu",
+      "content_focus": "luyen_tap",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Bài 4.32a",
+      "error_tags": [
+        "loi_tinh_toan"
+      ],
+      "node_role": "practice_2"
+    },
+    "prompt": {
+      "text": "Hoàn thiện chuỗi biến đổi tính $I = \\int_1^4 (x^3 - 2\\sqrt{x})\\,\\mathrm{d}x$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "I = \\Big[\\dfrac{x^4}{4} - \\placeholder[s1]{}\\,x\\sqrt{x}\\Big]\\Big|_1^4 = \\dfrac{255}{4} - \\placeholder[s2]{} = \\placeholder[s3]{}",
+      "word_bank": [
+        "\\dfrac{4}{3}",
+        "\\dfrac{28}{3}",
+        "\\dfrac{653}{12}",
+        "\\dfrac{2}{3}",
+        "\\dfrac{655}{12}",
+        "\\dfrac{32}{3}"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "\\dfrac{4}{3}"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s2",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "\\dfrac{28}{3}"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s3",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "\\dfrac{653}{12}"
+          ],
+          "tolerance": 0
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Tách thành $I = \\int_1^4 x^3\\,\\mathrm{d}x - 2\\int_1^4 x^{1/2}\\,\\mathrm{d}x$.",
+      "$\\int_1^4 x^3\\,\\mathrm{d}x = \\dfrac{4^4 - 1^4}{4} = \\dfrac{255}{4}$.",
+      "$2\\int_1^4 x^{1/2}\\,\\mathrm{d}x = \\dfrac{4}{3}(8 - 1) = \\dfrac{28}{3}$. Quy đồng $\\dfrac{765 - 112}{12} = \\dfrac{653}{12}$."
+    ],
+    "solution": {
+      "text": "$I = \\dfrac{255}{4} - \\dfrac{28}{3} = \\dfrac{765 - 112}{12} = \\dfrac{653}{12}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Tính phân số cực chuẩn! Đúng bài 4.32a SGK.",
+      "diagnostic_explanation": "Cẩn thận khi quy đồng mẫu $12$: $255 \\times 3 = 765$, $28 \\times 4 = 112$."
+    }
+  },
+  {
+    "id": "v2_g12_c4_p2_7",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-c4",
+    "stage": 2,
+    "metadata": {
+      "id6": "2D4V2-6",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "van_dung",
+      "content_focus": "van_dung",
+      "xp_reward": 20,
+      "source": "Exambank 2D4V2-6",
+      "error_tags": [
+        "sai_can"
+      ],
+      "node_role": "practice_2"
+    },
+    "prompt": {
+      "text": "Với $f(x) = \\begin{cases} 2x + 1 & (x \\ge 1) \\\\ 3x^2 & (x < 1) \\end{cases}$, hoàn thiện chuỗi tính $I = \\int_0^2 f(x)\\,\\mathrm{d}x$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "I = \\int_0^1 \\placeholder[s1]{}\\,\\mathrm{d}x + \\int_1^2 (2x + 1)\\,\\mathrm{d}x = 1 + \\placeholder[s2]{} = \\placeholder[s3]{}",
+      "word_bank": [
+        "4",
+        "2x + 1",
+        "6",
+        "7",
+        "5",
+        "3x^2"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "3x^2"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s2",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "4"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s3",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "5"
+          ],
+          "tolerance": 0
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Vì điểm rẽ nhánh $x = 1$ nằm trong $[0; 2]$, tách $I = \\int_0^1 f(x)\\,\\mathrm{d}x + \\int_1^2 f(x)\\,\\mathrm{d}x$.",
+      "Trên $[0; 1)$ dùng $3x^2$: $\\int_0^1 3x^2\\,\\mathrm{d}x = 1$.",
+      "Trên $[1; 2]$ dùng $2x + 1$: $\\left.(x^2 + x)\\right|_1^2 = 6 - 2 = 4$. Cộng lại: $1 + 4 = 5$."
+    ],
+    "solution": {
+      "text": "$I = \\int_0^1 3x^2\\,\\mathrm{d}x + \\int_1^2 (2x + 1)\\,\\mathrm{d}x = 1 + (6 - 2) = 5$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Tách nhánh quá mượt! $I = 5$.",
+      "diagnostic_explanation": "Kiểm tra tính liên tục tại $x = 1$: $2(1)+1 = 3 = 3(1)^2$ nên hàm liên tục và áp dụng tách cận hợp lệ."
+    }
+  },
+  {
+    "id": "v2_g12_c4_s2_1",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-c4",
+    "stage": 2,
+    "metadata": {
+      "id6": "2D4N3-1",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "nhan_biet",
+      "content_focus": "do_thi",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Bài 4.25 (Hình 4.32)",
+      "error_tags": [
+        "sai_dau"
+      ]
+    },
+    "prompt": {
+      "text": "Cho đồ thị $y = f(x)$ trên $[-2; 2]$ như hình vẽ. Biết $\\int_{-2}^{-1} f(x)\\,\\mathrm{d}x = \\int_1^2 f(x)\\,\\mathrm{d}x = -\\dfrac{22}{15}$ và $\\int_{-1}^1 f(x)\\,\\mathrm{d}x = \\dfrac{76}{15}$. Hoàn thiện chuỗi tính diện tích phần tô màu.",
+      "assets": [
+        "/arena_bank/v2/assets/g12c4_sgk425_sym.svg"
+      ]
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "S = \\placeholder[s1]{} + \\dfrac{76}{15} + \\dfrac{22}{15} = \\dfrac{1}{15} \\cdot \\placeholder[s2]{} = \\placeholder[s3]{}",
+      "word_bank": [
+        "\\dfrac{32}{15}",
+        "120",
+        "8",
+        "32",
+        "\\dfrac{22}{15}",
+        "-\\dfrac{22}{15}"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "\\dfrac{22}{15}"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s2",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "120"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s3",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "8"
+          ],
+          "tolerance": 0
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Hai miền $[-2; -1]$ và $[1; 2]$ nằm **dưới $Ox$**, nên diện tích mỗi miền là $+\\dfrac{22}{15}$.",
+      "Miền $[-1; 1]$ nằm **trên $Ox$**, nên diện tích là $\\dfrac{76}{15}$.",
+      "Cộng 3 diện tích dương: $\\dfrac{22}{15} + \\dfrac{76}{15} + \\dfrac{22}{15} = \\dfrac{120}{15} = 8$."
+    ],
+    "solution": {
+      "text": "$S = \\left|-\\dfrac{22}{15}\\right| + \\dfrac{76}{15} + \\left|-\\dfrac{22}{15}\\right| = \\dfrac{120}{15} = 8$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn bài 4.25 SGK! Đáp số $S = 8$ tròn trịa.",
+      "diagnostic_explanation": "C là bẫy nếu cộng đại số trực tiếp $\\dfrac{76}{15} - \\dfrac{44}{15} = \\dfrac{32}{15}$ (tích phân, không phải diện tích!)."
+    }
+  },
+  {
+    "id": "v2_g12_c4_s2_2",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-c4",
+    "stage": 2,
+    "metadata": {
+      "id6": "2D4H3-1",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "thong_hieu",
+      "content_focus": "do_thi",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Bài 4.24",
+      "error_tags": [
+        "sai_dau"
+      ]
+    },
+    "prompt": {
+      "text": "Quan sát hình vẽ. Hoàn thiện chuỗi tính diện tích hình phẳng giới hạn bởi $y = x^2 - 2x$, $y = -x^2 + 4x$ và $x = 0,\\; x = 3$.",
+      "assets": [
+        "/arena_bank/v2/assets/g12c4_two_parabolas.svg"
+      ]
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "S = \\int_0^3 (\\placeholder[s1]{} + 6x)\\,\\mathrm{d}x = \\Big[-\\dfrac{2x^3}{3} + \\placeholder[s2]{}\\Big]\\Big|_0^3 = \\placeholder[s3]{}",
+      "word_bank": [
+        "3x^2",
+        "-9",
+        "9",
+        "6x^2",
+        "2x^2",
+        "-2x^2"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "-2x^2"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s2",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "3x^2"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s3",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "9"
+          ],
+          "tolerance": 0
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Trên $[0; 3]$, parabol $y = -x^2 + 4x$ nằm **trên** $y = x^2 - 2x$.",
+      "Lấy trên trừ dưới: $(-x^2 + 4x) - (x^2 - 2x) = -2x^2 + 6x$.",
+      "Tính $S = \\int_0^3 (-2x^2 + 6x)\\,\\mathrm{d}x = \\left.\\left(-\\dfrac{2x^3}{3} + 3x^2\\right)\\right|_0^3 = -18 + 27 = 9$."
+    ],
+    "solution": {
+      "text": "$S = \\int_0^3 (-2x^2 + 6x)\\,\\mathrm{d}x = \\left.\\left(-\\dfrac{2x^3}{3} + 3x^2\\right)\\right|_0^3 = -18 + 27 = 9$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn bài 4.24 SGK! $S = 9$.",
+      "diagnostic_explanation": "Nếu lỡ lấy dưới trừ trên sẽ ra $-9$ — chỉ cần kiểm tra lại đồ thị nào nằm cao hơn."
+    }
+  },
+  {
+    "id": "v2_g12_c4_s2_3",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g12-c4",
+    "stage": 2,
+    "metadata": {
+      "id6": "2D4H3-1",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "thong_hieu",
+      "content_focus": "do_thi",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Bài 4.33",
+      "error_tags": [
+        "loi_tinh_toan"
+      ]
+    },
+    "prompt": {
+      "text": "Diện tích hình phẳng giới hạn bởi đồ thị $y = e^x$, đường thẳng $y = x$, $x = 0$ và $x = 1$ (như hình vẽ) bằng:",
+      "assets": [
+        "/arena_bank/v2/assets/g12c4_ex_vs_x.svg"
+      ]
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Trên $[0; 1]$, $e^x \\ge x$ nên $S = \\int_0^1 (e^x - x)\\,\\mathrm{d}x = \\Big[e^x - \\dfrac{x^2}{\\placeholder[d]{}}\\Big]\\Big|_0^1$."
+          },
+          {
+            "kind": "math",
+            "text": "Thế cận: $S = \\left(e - \\dfrac{1}{2}\\right) - \\placeholder[v0]{} = \\placeholder[ans]{}$."
+          }
+        ],
+        "slots": {
+          "d": {
+            "accepted": [
+              "2"
+            ],
+            "bank": [
+              "2",
+              "1",
+              "3",
+              "4"
+            ]
+          },
+          "v0": {
+            "accepted": [
+              "1"
+            ],
+            "bank": [
+              "1",
+              "0",
+              "e",
+              "-1"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "e - \\dfrac{3}{2}"
+            ],
+            "bank": [
+              "e - \\dfrac{3}{2}",
+              "e - \\dfrac{1}{2}",
+              "e + \\dfrac{1}{2}",
+              "e - 1"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Trên $[0; 1]$, đường cong $y = e^x$ nằm hoàn toàn phía trên $y = x$.",
+      "Ta có $S = \\int_0^1 (e^x - x)\\,\\mathrm{d}x = \\left.\\left(e^x - \\dfrac{x^2}{2}\\right)\\right|_0^1$.",
+      "Đừng quên $e^0 = 1$! Tính $\\left(e - \\dfrac{1}{2}\\right) - (1 - 0) = e - \\dfrac{3}{2}$."
+    ],
+    "solution": {
+      "text": "$S = \\left.\\left(e^x - \\dfrac{x^2}{2}\\right)\\right|_0^1 = \\left(e - \\dfrac{1}{2}\\right) - 1 = e - \\dfrac{3}{2}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn bài 4.33 SGK! Không sập bẫy $e^0 = 0$.",
+      "diagnostic_explanation": "Đáp án A là lỗi kinh điển quên trừ $e^0 = 1$ ở cận dưới."
+    }
+  },
+  {
+    "id": "v2_g12_c4_s2_4",
+    "type": "ordering_steps",
+    "status": "published",
+    "topic_id": "g12-c4",
+    "stage": 2,
+    "metadata": {
+      "id6": "2D4H3-1",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "thong_hieu",
+      "content_focus": "phuong_phap",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Quy trình tính diện tích",
+      "error_tags": [
+        "nham_cong_thuc"
+      ]
+    },
+    "prompt": {
+      "text": "Sắp xếp 4 bước chuẩn để tính diện tích hình phẳng giới hạn bởi $y = f(x)$, $y = g(x)$ và $x = a$, $x = b$ ($a < b$).",
+      "assets": []
+    },
+    "interaction_data": {
+      "steps": [
+        {
+          "id": "st3",
+          "content": "Tách tích phân theo từng khoảng không đổi dấu của $f(x) - g(x)$."
+        },
+        {
+          "id": "st1",
+          "content": "Giải phương trình hoành độ giao điểm $f(x) = g(x)$ để tìm các nghiệm thuộc $(a; b)$."
+        },
+        {
+          "id": "st4",
+          "content": "Tính từng tích phân con và lấy tổng các giá trị dương."
+        },
+        {
+          "id": "st2",
+          "content": "Thiết lập công thức $S = \\int_a^b |f(x) - g(x)|\\,\\mathrm{d}x$."
+        }
+      ],
+      "correct_order": [
+        "st2",
+        "st1",
+        "st3",
+        "st4"
+      ]
+    },
+    "socratic_hints": [
+      "Luôn bắt đầu bằng việc viết công thức gốc $S = \\int_a^b |f(x) - g(x)|\\,\\mathrm{d}x$.",
+      "Tiếp theo giải $f(x) = g(x)$ tìm các nghiệm nằm trong $(a; b)$ để tách cận.",
+      "Cuối cùng bỏ dấu $|\\cdot|$ trên từng khoảng rồi cộng tổng các phần dương."
+    ],
+    "solution": {
+      "text": "Thứ tự chuẩn: Viết công thức gốc $\\to$ Tìm giao điểm trong $(a; b)$ $\\to$ Tách cận $\\to$ Tính tổng các phần dương.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Quy trình rõ ràng, bài nào cũng xử gọn!",
+      "diagnostic_explanation": "Nếu nhảy cóc bỏ qua bước tìm giao điểm trong $(a; b)$, bạn rất dễ làm sai dấu."
+    }
+  },
+  {
+    "id": "v2_g12_c4_s2_5",
+    "type": "swipe_true_false",
+    "status": "published",
+    "topic_id": "g12-c4",
+    "stage": 2,
+    "metadata": {
+      "id6": "2D4H3-1",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "thong_hieu",
+      "content_focus": "do_thi",
+      "xp_reward": 15,
+      "source": "Exambank 2D4H3-1",
+      "error_tags": [
+        "sai_dau"
+      ]
+    },
+    "prompt": {
+      "text": "Quẹt **Đúng** hoặc **Sai** cho 4 nhận xét về diện tích hình phẳng.",
+      "assets": []
+    },
+    "interaction_data": {
+      "statements": [
+        {
+          "stmt_id": "t1",
+          "text": "Nếu $\\int_a^b f(x)\\,\\mathrm{d}x = 0$ thì diện tích giữa $y = f(x)$, $Ox$ trên $[a; b]$ bằng $0$.",
+          "is_true": false
+        },
+        {
+          "stmt_id": "t2",
+          "text": "Diện tích giữa $y = f(x)$ và $Ox$ luôn $\\ge \\left|\\int_a^b f(x)\\,\\mathrm{d}x\\right|$.",
+          "is_true": true
+        },
+        {
+          "stmt_id": "t3",
+          "text": "Nếu $f(x)$ là hàm lẻ thì diện tích giữa $y = f(x)$, $Ox$ trên $[-a; a]$ bằng $2\\int_0^a |f(x)|\\,\\mathrm{d}x$.",
+          "is_true": true
+        },
+        {
+          "stmt_id": "t4",
+          "text": "Khi chỉ cho $y = f(x)$ và $y = g(x)$ (không cho $x=a, b$), hai cận lấy từ nghiệm lớn nhất và nhỏ nhất của $f(x) = g(x)$.",
+          "is_true": true
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Phát biểu 1: ví dụ $f(x) = x$ trên $[-1; 1]$ có tích phân bằng $0$ nhưng diện tích bằng $1$!",
+      "Với hàm lẻ, đồ thị đối xứng qua $O$ nên $|f(x)|$ là **hàm chẵn**, gấp đôi từ $[0; a]$ là đúng.",
+      "Đáp án: S – Đ – Đ – Đ."
+    ],
+    "solution": {
+      "text": "Phát biểu 1 sai (phản ví dụ $y = x$ trên $[-1; 1]$). Ba phát biểu còn lại đều đúng.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Tư duy hình học rất sắc bén!",
+      "diagnostic_explanation": "Luôn nhớ bất đẳng thức tam giác: $\\int |f| \\ge \\left|\\int f\\right|$."
+    }
+  },
+  {
+    "id": "v2_g12_c4_s2_6",
+    "type": "spot_the_mistake",
+    "status": "published",
+    "topic_id": "g12-c4",
+    "stage": 2,
+    "metadata": {
+      "id6": "2D4V3-1",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "van_dung",
+      "content_focus": "bat_loi",
+      "xp_reward": 20,
+      "source": "Exambank 2D4V3-1",
+      "error_tags": [
+        "sai_dau"
+      ]
+    },
+    "prompt": {
+      "text": "Xét bài giải tính diện tích hình phẳng giới hạn bởi $y = x^3 - 4x$ và trục $Ox$ trên $[-2; 2]$. **Bài giải này sai từ bước nào?**",
+      "assets": []
+    },
+    "interaction_data": {
+      "solution_lines": [
+        {
+          "id": "L1",
+          "content": "Phương trình $x^3 - 4x = 0$ có 3 nghiệm $x = -2,\\; 0,\\; 2$."
+        },
+        {
+          "id": "L2",
+          "content": "Do hàm số lẻ và đối xứng qua $O$, ta có $S = \\int_{-2}^2 (x^3 - 4x)\\,\\mathrm{d}x = 0$."
+        },
+        {
+          "id": "L3",
+          "content": "Vậy diện tích hình phẳng bằng $0$."
+        }
+      ],
+      "mistake_line_id": "L2",
+      "corrected_line": "$S = \\int_{-2}^2 |x^3 - 4x|\\,\\mathrm{d}x = 2\\int_0^2 (4x - x^3)\\,\\mathrm{d}x = 8$."
+    },
+    "socratic_hints": [
+      "Hàm lẻ có **tích phân** đối xứng bằng $0$, nhưng **diện tích** thì phải nhân đôi phần dương!",
+      "Trên $[0; 2]$, $x^3 - 4x \\le 0$ nên $|x^3 - 4x| = 4x - x^3$.",
+      "Chạm vào dòng L2."
+    ],
+    "solution": {
+      "text": "Dòng L2 nhầm giữa tích phân hàm lẻ ($=0$) và diện tích ($= 2\\int_0^2 (4x - x^3)\\,\\mathrm{d}x = 8$).",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Cú lừa hàm lẻ không làm khó được bạn!",
+      "diagnostic_explanation": "Hai phần đối xứng qua $O$ cộng diện tích vào nhau chứ không triệt tiêu!"
+    }
+  },
+  {
+    "id": "v2_g12_c4_s2_7",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-c4",
+    "stage": 2,
+    "metadata": {
+      "id6": "2D4V3-1",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "van_dung",
+      "content_focus": "van_dung",
+      "xp_reward": 20,
+      "source": "Exambank 2D4V3-1",
+      "error_tags": [
+        "loi_tinh_toan"
+      ]
+    },
+    "prompt": {
+      "text": "Hoàn thiện chuỗi tính diện tích hình phẳng giới hạn bởi parabol $y = x^2 - 4x + 3$ và đường thẳng $y = x - 1$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "S = \\int_1^4 (-x^2 + \\placeholder[s1]{}x - 4)\\,\\mathrm{d}x = \\dfrac{1}{6} \\cdot \\placeholder[s2]{}^3 = \\placeholder[s3]{}",
+      "word_bank": [
+        "\\dfrac{9}{2}",
+        "9",
+        "5",
+        "4",
+        "3"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "5"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s2",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "3"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s3",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "\\dfrac{9}{2}"
+          ],
+          "tolerance": 0
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Giải giao điểm: $x^2 - 4x + 3 = x - 1 \\Leftrightarrow x^2 - 5x + 4 = 0 \\Leftrightarrow x = 1$ hoặc $x = 4$.",
+      "Trên $[1; 4]$, $x^2 - 5x + 4 \\le 0$ nên $S = \\int_1^4 (-x^2 + 5x - 4)\\,\\mathrm{d}x$.",
+      "Dùng công thức nhanh cho parabol: $S = \\dfrac{|a|(x_2 - x_1)^3}{6} = \\dfrac{1 \\cdot 3^3}{6} = \\dfrac{27}{6} = 4{,}5$."
+    ],
+    "solution": {
+      "text": "Giao điểm $x = 1, 4$. $S = \\int_1^4 (-x^2 + 5x - 4)\\,\\mathrm{d}x = \\dfrac{(4 - 1)^3}{6} = \\dfrac{9}{2} = 4{,}5$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Quá nhanh! Công thức $\\dfrac{|a|(x_2 - x_1)^3}{6}$ ăn tiền tuyệt đối.",
+      "diagnostic_explanation": "Kiểm tra lại hiệu $x^2 - 4x + 3 - (x - 1) = x^2 - 5x + 4$ và hiệu hai nghiệm $4 - 1 = 3$."
+    }
+  },
+  {
+    "id": "v2_g12_c4_p3_1",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g12-c4",
+    "stage": 3,
+    "metadata": {
+      "id6": "2D4N3-3",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "nhan_biet",
+      "content_focus": "luyen_tap",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Bài 4.26",
+      "error_tags": [
+        "nham_cong_thuc"
+      ],
+      "node_role": "practice_3"
+    },
+    "prompt": {
+      "text": "Cho hình phẳng $(S)$ giới hạn bởi $y = \\sqrt{1 - x^2}$, trục hoành và $x = -1$, $x = 1$. Thể tích khối tròn xoay khi quay $(S)$ quanh $Ox$ bằng:",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Áp dụng công thức tròn xoay: $V = \\pi \\int_{-1}^1 (\\sqrt{1 - x^2})^2\\,\\mathrm{d}x = \\pi \\int_{-1}^1 (\\placeholder[fn]{})\\,\\mathrm{d}x$."
+          },
+          {
+            "kind": "math",
+            "text": "Tính nguyên hàm & thế cận: $V = 2\\pi\\Big[x - \\dfrac{x^3}{3}\\Big]\\Big|_0^1 = 2\\pi\\cdot\\dfrac{\\placeholder[k]{}}{3} = \\placeholder[ans]{}$."
+          }
+        ],
+        "slots": {
+          "fn": {
+            "accepted": [
+              "1-x^2",
+              "1 - x^2"
+            ],
+            "bank": [
+              "1 - x^2",
+              "\\sqrt{1 - x^2}",
+              "1 + x^2",
+              "x^2 - 1"
+            ]
+          },
+          "k": {
+            "accepted": [
+              "2"
+            ],
+            "bank": [
+              "2",
+              "1",
+              "4",
+              "3"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "\\dfrac{4\\pi}{3}"
+            ],
+            "bank": [
+              "\\dfrac{4\\pi}{3}",
+              "\\dfrac{2\\pi}{3}",
+              "\\dfrac{4}{3}",
+              "\\dfrac{8\\pi}{3}"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Đường $y = \\sqrt{1 - x^2}$ là nửa đường tròn bán kính $R = 1$, quay quanh $Ox$ tạo **khối cầu** bán kính $1$!",
+      "Công thức nhanh: $V = \\dfrac{4}{3}\\pi R^3 = \\dfrac{4\\pi}{3}$.",
+      "Hoặc tính $V = \\pi\\int_{-1}^1 (1 - x^2)\\,\\mathrm{d}x = \\dfrac{4\\pi}{3}$."
+    ],
+    "solution": {
+      "text": "$V = \\pi\\int_{-1}^1 (1 - x^2)\\,\\mathrm{d}x = 2\\pi\\left(1 - \\dfrac{1}{3}\\right) = \\dfrac{4\\pi}{3}$ (cũng là thể tích hình cầu $R = 1$).",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Nhìn phát ra ngay khối cầu! Đúng bài 4.26 SGK.",
+      "diagnostic_explanation": "Nhớ $y = \\sqrt{R^2 - x^2}$ trên $[-R; R]$ luôn quay thành khối cầu $V = \\dfrac{4}{3}\\pi R^3$."
+    }
+  },
+  {
+    "id": "v2_g12_c4_p3_2",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g12-c4",
+    "stage": 3,
+    "metadata": {
+      "id6": "2D4H3-3",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "thong_hieu",
+      "content_focus": "do_thi",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Bài 4.34b",
+      "error_tags": [
+        "loi_tinh_toan"
+      ],
+      "node_role": "practice_3"
+    },
+    "prompt": {
+      "text": "Thể tích khối tròn xoay khi quay hình phẳng giới hạn bởi $y = \\sqrt{25 - x^2}$, $y = 0$, $x = 2$, $x = 4$ (như hình vẽ) quanh $Ox$ là:",
+      "assets": [
+        "/arena_bank/v2/assets/g12c4_semicircle_cap.svg"
+      ]
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Công thức tròn xoay: $V = \\pi \\int_2^4 (25 - x^2)\\,\\mathrm{d}x = \\pi\\Big[25x - \\dfrac{x^3}{\\placeholder[d]{}}\\Big]\\Big|_2^4$."
+          },
+          {
+            "kind": "math",
+            "text": "Thế cận: $V = \\pi\\Big(50 - \\dfrac{\\placeholder[n]{}}{3}\\Big) = \\placeholder[ans]{}$."
+          }
+        ],
+        "slots": {
+          "d": {
+            "accepted": [
+              "3"
+            ],
+            "bank": [
+              "3",
+              "2",
+              "4",
+              "1"
+            ]
+          },
+          "n": {
+            "accepted": [
+              "56"
+            ],
+            "bank": [
+              "56",
+              "64",
+              "8",
+              "48"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "\\dfrac{94\\pi}{3}"
+            ],
+            "bank": [
+              "\\dfrac{94\\pi}{3}",
+              "\\dfrac{94}{3}",
+              "\\dfrac{104\\pi}{3}",
+              "\\dfrac{86\\pi}{3}"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Bình phương mất căn: $V = \\pi\\int_2^4 (25 - x^2)\\,\\mathrm{d}x$.",
+      "Nguyên hàm là $25x - \\dfrac{x^3}{3}$.",
+      "Thay cận: $\\left(100 - \\dfrac{64}{3}\\right) - \\left(50 - \\dfrac{8}{3}\\right) = 50 - \\dfrac{56}{3} = \\dfrac{94}{3}$, nhân $\\pi$ được $\\dfrac{94\\pi}{3}$."
+    ],
+    "solution": {
+      "text": "$V = \\pi\\left.\\left(25x - \\dfrac{x^3}{3}\\right)\\right|_2^4 = \\pi\\left(50 - \\dfrac{56}{3}\\right) = \\dfrac{94\\pi}{3}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn bài 4.34b SGK! Mất căn và không quên $\\pi$.",
+      "diagnostic_explanation": "Bẫy B: tính đúng $\\dfrac{94}{3}$ nhưng quên nhân $\\pi$!"
+    }
+  },
+  {
+    "id": "v2_g12_c4_p3_3",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g12-c4",
+    "stage": 3,
+    "metadata": {
+      "id6": "2D4H3-3",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "thong_hieu",
+      "content_focus": "luyen_tap",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Bài 4.34a",
+      "error_tags": [
+        "loi_tinh_toan"
+      ],
+      "node_role": "practice_3"
+    },
+    "prompt": {
+      "text": "Thể tích khối tròn xoay sinh ra khi quay hình phẳng giới hạn bởi $y = 1 - x^2$, $y = 0$, $x = -1$, $x = 1$ quanh $Ox$ bằng:",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Khai triển $(1 - x^2)^2 = 1 - \\placeholder[mid]{} + x^4$."
+          },
+          {
+            "kind": "math",
+            "text": "Tính tích phân: $V = 2\\pi\\int_0^1 (1 - 2x^2 + x^4)\\,\\mathrm{d}x = 2\\pi\\left(1 - \\dfrac{2}{3} + \\dfrac{1}{5}\\right) = \\placeholder[ans]{}$."
+          }
+        ],
+        "slots": {
+          "mid": {
+            "accepted": [
+              "2x^2"
+            ],
+            "bank": [
+              "2x^2",
+              "x^2",
+              "4x^2",
+              "2x"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "\\dfrac{16\\pi}{15}"
+            ],
+            "bank": [
+              "\\dfrac{16\\pi}{15}",
+              "\\dfrac{8\\pi}{15}",
+              "\\dfrac{4\\pi}{3}",
+              "\\dfrac{16}{15}"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Khai triển bình phương: $(1 - x^2)^2 = 1 - 2x^2 + x^4$.",
+      "Do hàm chẵn, $V = 2\\pi\\int_0^1 (1 - 2x^2 + x^4)\\,\\mathrm{d}x$.",
+      "Tính $2\\pi\\left(1 - \\dfrac{2}{3} + \\dfrac{1}{5}\\right) = 2\\pi \\cdot \\dfrac{8}{15} = \\dfrac{16\\pi}{15}$."
+    ],
+    "solution": {
+      "text": "$V = \\pi\\int_{-1}^1 (1 - x^2)^2\\,\\mathrm{d}x = 2\\pi\\left(1 - \\dfrac{2}{3} + \\dfrac{1}{5}\\right) = \\dfrac{16\\pi}{15}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác bài 4.34a SGK!",
+      "diagnostic_explanation": "C quên nhân đôi khi rút cận $[-1;1] \\to [0;1]$; A quên bình phương $1 - x^2$; D thiếu $\\pi$."
+    }
+  },
+  {
+    "id": "v2_g12_c4_p3_4",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-c4",
+    "stage": 3,
+    "metadata": {
+      "id6": "2D4H3-4",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "thong_hieu",
+      "content_focus": "luyen_tap",
+      "xp_reward": 15,
+      "source": "Exambank 2D4H3-4",
+      "error_tags": [
+        "nham_cong_thuc"
+      ],
+      "node_role": "practice_3"
+    },
+    "prompt": {
+      "text": "Vật thể nằm giữa $x = 0$ và $x = 3$, thiết diện vuông góc $Ox$ là hình vuông cạnh $2x$. Hoàn thiện chuỗi tính thể tích $V$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "V = \\int_0^3 \\placeholder[s1]{}\\,\\mathrm{d}x = \\Big[\\dfrac{1}{3} \\cdot \\placeholder[s2]{} x^3\\Big]\\Big|_0^3 = \\placeholder[s3]{}",
+      "word_bank": [
+        "4",
+        "4x^2",
+        "18",
+        "36",
+        "2x^2",
+        "2"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "4x^2"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s2",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "4"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s3",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "36"
+          ],
+          "tolerance": 0
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Diện tích thiết diện hình vuông cạnh $2x$ là $S(x) = (2x)^2 = 4x^2$ (**không nhân $\\pi$**!).",
+      "Thể tích: $V = \\int_0^3 4x^2\\,\\mathrm{d}x$.",
+      "Tính $\\left.\\dfrac{4x^3}{3}\\right|_0^3 = \\dfrac{4 \\cdot 27}{3} = 36$."
+    ],
+    "solution": {
+      "text": "$S(x) = (2x)^2 = 4x^2 \\Rightarrow V = \\int_0^3 4x^2\\,\\mathrm{d}x = \\left.\\dfrac{4x^3}{3}\\right|_0^3 = 36$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Đúng chuẩn thiết diện hình vuông! $V = 36$.",
+      "diagnostic_explanation": "Lỗi hay gặp: quên bình phương số $2$ (thành $2x^2$) hoặc dư $\\pi$."
+    }
+  },
+  {
+    "id": "v2_g12_c4_p3_5",
+    "type": "spot_the_mistake",
+    "status": "published",
+    "topic_id": "g12-c4",
+    "stage": 3,
+    "metadata": {
+      "id6": "2D4H3-3",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "thong_hieu",
+      "content_focus": "bat_loi",
+      "xp_reward": 15,
+      "source": "Exambank 2D4H3-3",
+      "error_tags": [
+        "nham_cong_thuc"
+      ],
+      "node_role": "practice_3"
+    },
+    "prompt": {
+      "text": "Xét bài giải tính thể tích khối tròn xoay tạo bởi miền giữa $y = \\sqrt{x}$ và $y = x^2$ trên $[0; 1]$ quay quanh $Ox$. **Bài giải này sai từ bước nào?**",
+      "assets": []
+    },
+    "interaction_data": {
+      "solution_lines": [
+        {
+          "id": "L1",
+          "content": "Trên $[0; 1]$, ta có $\\sqrt{x} \\ge x^2 \\ge 0$."
+        },
+        {
+          "id": "L2",
+          "content": "Do đó $V = \\pi\\int_0^1 \\left(\\sqrt{x} - x^2\\right)^2\\,\\mathrm{d}x$."
+        },
+        {
+          "id": "L3",
+          "content": "Suy ra $V = \\pi\\int_0^1 \\left(x - 2x^{5/2} + x^4\\right)\\,\\mathrm{d}x$."
+        }
+      ],
+      "mistake_line_id": "L2",
+      "corrected_line": "$V = \\pi\\int_0^1 \\left[(\\sqrt{x})^2 - (x^2)^2\\right]\\mathrm{d}x = \\pi\\int_0^1 (x - x^4)\\,\\mathrm{d}x = \\dfrac{3\\pi}{10}$."
+    },
+    "socratic_hints": [
+      "Công thức vành khăn là **hiệu hai bình phương** $R^2 - r^2$, không phải bình phương của hiệu $(R - r)^2$!",
+      "Diện tích vành khăn = hình tròn lớn $\\pi f^2$ trừ hình tròn nhỏ $\\pi g^2$.",
+      "Chạm vào dòng L2."
+    ],
+    "solution": {
+      "text": "Dòng L2 sai công thức: phải là $\\pi\\int_0^1 (f^2 - g^2)\\,\\mathrm{d}x = \\pi\\int_0^1 (x - x^4)\\,\\mathrm{d}x = \\dfrac{3\\pi}{10}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Né gọn bẫy vành khăn $(f - g)^2 \\ne f^2 - g^2$!",
+      "diagnostic_explanation": "Luôn nhớ quy tắc \"tròn to trừ tròn nhỏ\": $\\pi(R^2 - r^2)$."
+    }
+  },
+  {
+    "id": "v2_g12_c4_p3_6",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g12-c4",
+    "stage": 3,
+    "metadata": {
+      "id6": "2D4V3-4",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "van_dung",
+      "content_focus": "van_dung",
+      "xp_reward": 20,
+      "source": "Exambank 2D4V3-4",
+      "error_tags": [
+        "nham_cong_thuc"
+      ],
+      "node_role": "practice_3"
+    },
+    "prompt": {
+      "text": "Một vật thể giới hạn giữa $x = 0$ và $x = 2$, thiết diện cắt bởi mặt phẳng vuông góc với $Ox$ tại $x$ là **tam giác đều** cạnh $a(x) = \\sqrt{3x + 1}$. Thể tích vật thể bằng:",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Diện tích tam giác đều cạnh $a(x) = \\sqrt{3x + 1}$: $S(x) = \\dfrac{\\sqrt{3}}{\\placeholder[d]{}} a(x)^2 = \\dfrac{\\sqrt{3}}{4}(3x + 1)$."
+          },
+          {
+            "kind": "math",
+            "text": "Thể tích: $V = \\dfrac{\\sqrt{3}}{4}\\int_0^2 (3x + 1)\\,\\mathrm{d}x = \\dfrac{\\sqrt{3}}{4}\\cdot\\placeholder[val]{} = \\placeholder[ans]{}$."
+          }
+        ],
+        "slots": {
+          "d": {
+            "accepted": [
+              "4"
+            ],
+            "bank": [
+              "4",
+              "2",
+              "3",
+              "8"
+            ]
+          },
+          "val": {
+            "accepted": [
+              "8"
+            ],
+            "bank": [
+              "8",
+              "6",
+              "4",
+              "10"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "2\\sqrt{3}"
+            ],
+            "bank": [
+              "2\\sqrt{3}",
+              "\\sqrt{3}",
+              "4\\sqrt{3}",
+              "2\\pi\\sqrt{3}"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Diện tích tam giác đều cạnh $a$ là $S = \\dfrac{a^2\\sqrt{3}}{4}$.",
+      "Thay $a^2 = 3x + 1$: $S(x) = \\dfrac{\\sqrt{3}}{4}(3x + 1)$.",
+      "Tính $V = \\dfrac{\\sqrt{3}}{4}\\left.\\left(\\dfrac{3x^2}{2} + x\\right)\\right|_0^2 = \\dfrac{\\sqrt{3}}{4}(6 + 2) = 2\\sqrt{3}$."
+    ],
+    "solution": {
+      "text": "$V = \\dfrac{\\sqrt{3}}{4}\\int_0^2 (3x + 1)\\,\\mathrm{d}x = \\dfrac{\\sqrt{3}}{4}(6 + 2) = 2\\sqrt{3}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn không cần chỉnh! Thuộc công thức $S_{\\triangle\\text{đều}} = \\dfrac{a^2\\sqrt{3}}{4}$.",
+      "diagnostic_explanation": "C bị thừa $\\pi$; B nhầm sang $S = \\dfrac{a^2\\sqrt{3}}{2}$."
+    }
+  },
+  {
+    "id": "v2_g12_c4_p3_7",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g12-c4",
+    "stage": 3,
+    "metadata": {
+      "id6": "2D4V3-3",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "van_dung",
+      "content_focus": "van_dung",
+      "xp_reward": 20,
+      "source": "Exambank 2D4V3-3",
+      "error_tags": [
+        "nham_cong_thuc"
+      ],
+      "node_role": "practice_3"
+    },
+    "prompt": {
+      "text": "Thể tích khối tròn xoay khi quay hình phẳng giới hạn bởi $y = 2x$ và $y = x^2$ quanh trục $Ox$ bằng:",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Giao điểm: $2x = x^2 \\Leftrightarrow x = 0$ hoặc $x = \\placeholder[x2]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Trên $[0; 2]$, $2x \\ge x^2 \\ge 0$ nên $V = \\pi\\int_0^2 (\\placeholder[diff]{})\\,\\mathrm{d}x$."
+          },
+          {
+            "kind": "math",
+            "text": "Thế cận: $V = \\pi\\left(\\dfrac{32}{3} - \\dfrac{32}{5}\\right) = \\placeholder[ans]{}$."
+          }
+        ],
+        "slots": {
+          "x2": {
+            "accepted": [
+              "2"
+            ],
+            "bank": [
+              "2",
+              "1",
+              "4",
+              "-2"
+            ]
+          },
+          "diff": {
+            "accepted": [
+              "4x^2-x^4",
+              "4x^2 - x^4"
+            ],
+            "bank": [
+              "4x^2 - x^4",
+              "(2x - x^2)^2",
+              "x^4 - 4x^2",
+              "2x - x^2"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "\\dfrac{64\\pi}{15}"
+            ],
+            "bank": [
+              "\\dfrac{64\\pi}{15}",
+              "\\dfrac{32\\pi}{15}",
+              "\\dfrac{16\\pi}{15}",
+              "\\dfrac{4\\pi}{3}"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Tìm giao điểm: $2x = x^2 \\Leftrightarrow x = 0$ hoặc $x = 2$. Trên $[0; 2]$, $2x \\ge x^2 \\ge 0$.",
+      "Áp dụng công thức vành khăn: $V = \\pi\\int_0^2 \\left[(2x)^2 - (x^2)^2\\right]\\mathrm{d}x = \\pi\\int_0^2 (4x^2 - x^4)\\,\\mathrm{d}x$.",
+      "Tính $\\pi\\left(\\dfrac{32}{3} - \\dfrac{32}{5}\\right) = \\dfrac{64\\pi}{15}$."
+    ],
+    "solution": {
+      "text": "$V = \\pi\\int_0^2 (4x^2 - x^4)\\,\\mathrm{d}x = \\pi\\left.\\left(\\dfrac{4x^3}{3} - \\dfrac{x^5}{5}\\right)\\right|_0^2 = \\pi\\left(\\dfrac{32}{3} - \\dfrac{32}{5}\\right) = \\dfrac{64\\pi}{15}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Xuất sắc! Vành khăn không còn là nỗi sợ.",
+      "diagnostic_explanation": "Nếu tính ra $\\dfrac{16\\pi}{15}$ (B) là do sập bẫy $(2x - x^2)^2$ thay vì $(2x)^2 - (x^2)^2$."
+    }
+  },
+  {
+    "id": "v2_g12_c4_s3_1",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g12-c4",
+    "stage": 3,
+    "metadata": {
+      "id6": "2D4H1-6",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "thong_hieu",
+      "content_focus": "thuc_te",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Bài 4.27",
+      "error_tags": [
+        "quen_hang_so_c"
+      ]
+    },
+    "prompt": {
+      "text": "Một vật chuyển động với gia tốc $a(t) = 3t^2 + t$ ($\\text{m/s}^2$). Biết vận tốc ban đầu của vật là $2\\text{ m/s}$. Tính vận tốc của vật (đơn vị m/s) sau $2$ giây.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Vận tốc: $v(t) = \\int (3t^2 + t)\\,\\mathrm{d}t = t^3 + \\dfrac{t^2}{\\placeholder[d]{}} + C$."
+          },
+          {
+            "kind": "math",
+            "text": "Vì $v(0) = 2 \\Rightarrow C = \\placeholder[c]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Sau $2$ giây: $v(2) = 8 + 2 + 2 = \\placeholder[ans]{}$ (m/s)."
+          }
+        ],
+        "slots": {
+          "d": {
+            "accepted": [
+              "2"
+            ],
+            "bank": [
+              "2",
+              "1",
+              "3",
+              "4"
+            ]
+          },
+          "c": {
+            "accepted": [
+              "2"
+            ],
+            "bank": [
+              "2",
+              "0",
+              "3",
+              "1"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "12"
+            ],
+            "bank": [
+              "12",
+              "10",
+              "14",
+              "16"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Vận tốc là một nguyên hàm của gia tốc: $v(t) = \\int (3t^2 + t)\\,\\mathrm{d}t = t^3 + \\dfrac{t^2}{2} + C$.",
+      "Từ $v(0) = 2 \\Rightarrow C = 2$.",
+      "Thay $t = 2$: $8 + 2 + 2 = 12\\text{ m/s}$."
+    ],
+    "solution": {
+      "text": "$v(t) = t^3 + \\dfrac{t^2}{2} + 2 \\Rightarrow v(2) = 8 + 2 + 2 = 12\\text{ (m/s)}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn bài 4.27 SGK! $v(2) = 12\\text{ m/s}$.",
+      "diagnostic_explanation": "Đừng quên cộng vận tốc ban đầu $v_0 = 2$ vào kết quả!"
+    }
+  },
+  {
+    "id": "v2_g12_c4_s3_2",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g12-c4",
+    "stage": 3,
+    "metadata": {
+      "id6": "2D4H1-6",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "thong_hieu",
+      "content_focus": "thuc_te",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Bài 4.30",
+      "error_tags": [
+        "sai_dau"
+      ]
+    },
+    "prompt": {
+      "text": "Một viên đạn được bắn thẳng đứng từ mặt đất với vận tốc ban đầu $30\\text{ m/s}$, gia tốc $a = -9{,}8\\text{ m/s}^2$. Tìm vận tốc (đơn vị m/s) của viên đạn ở thời điểm $2$ giây.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Vận tốc: $v(t) = \\int (-9{,}8)\\,\\mathrm{d}t = \\placeholder[v0]{} - 9{,}8t$ (do $v(0) = 30$)."
+          },
+          {
+            "kind": "math",
+            "text": "Tại $t = 2$ s: $v(2) = 30 - \\placeholder[s]{} = \\placeholder[ans]{}$ (m/s)."
+          }
+        ],
+        "slots": {
+          "v0": {
+            "accepted": [
+              "30"
+            ],
+            "bank": [
+              "30",
+              "20",
+              "9{,}8",
+              "0"
+            ]
+          },
+          "s": {
+            "accepted": [
+              "19,6",
+              "19.6",
+              "19{,}6"
+            ],
+            "bank": [
+              "19{,}6",
+              "9{,}8",
+              "20",
+              "18{,}6"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "10.4",
+              "10,4",
+              "10{,}4"
+            ],
+            "bank": [
+              "10{,}4",
+              "20{,}2",
+              "11{,}4",
+              "9{,}6"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "$v(t) = \\int (-9{,}8)\\,\\mathrm{d}t = -9{,}8t + C$.",
+      "Vì $v(0) = 30$ nên $v(t) = 30 - 9{,}8t$.",
+      "Thay $t = 2$: $30 - 19{,}6 = 10{,}4\\text{ m/s}$."
+    ],
+    "solution": {
+      "text": "$v(t) = 30 - 9{,}8t \\Rightarrow v(2) = 30 - 19{,}6 = 10{,}4\\text{ (m/s)}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác bài 4.30 SGK!",
+      "diagnostic_explanation": "Gia tốc trọng trường ngược chiều dương hướng lên nên mang dấu trừ $-9{,}8$."
+    }
+  },
+  {
+    "id": "v2_g12_c4_s3_3",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g12-c4",
+    "stage": 3,
+    "metadata": {
+      "id6": "2D4H2-6",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "thong_hieu",
+      "content_focus": "do_thi",
+      "xp_reward": 15,
+      "source": "Exambank 2D4H2-6",
+      "error_tags": [
+        "sai_dau"
+      ]
+    },
+    "prompt": {
+      "text": "Một chất điểm chuyển động trên trục thẳng có đồ thị vận tốc $v(t)$ trong $6$ giây đầu như hình vẽ. **Tổng quãng đường** (tính bằng mét) chất điểm đi được là:",
+      "assets": [
+        "/arena_bank/v2/assets/g12c4_vt_piecewise.svg"
+      ]
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Quãng đường là tổng diện tích **không âm**: $S = \\int_0^6 |v(t)|\\,\\mathrm{d}t = S_{\\text{trên}} + \\placeholder[abs]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Từ đồ thị: phần trên $Ot$ có diện tích $8$, phần dưới $Ot$ có diện tích $4$ nên $S = \\placeholder[ans]{}$ (m)."
+          }
+        ],
+        "slots": {
+          "abs": {
+            "accepted": [
+              "|S_{\\text{dưới}}|"
+            ],
+            "bank": [
+              "|S_{\\text{dưới}}|",
+              "-S_{\\text{dưới}}",
+              "0",
+              "S_{\\text{dưới}}"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "12"
+            ],
+            "bank": [
+              "12",
+              "4",
+              "8",
+              "16"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Đề hỏi **tổng quãng đường** $S = \\int_0^6 |v(t)|\\,\\mathrm{d}t$, không phải độ dịch chuyển!",
+      "Đoạn $[0; 4]$ đi tiến $8\\text{ m}$, đoạn $[4; 6]$ đi lùi $4\\text{ m}$.",
+      "Tổng quãng đường = $8 + 4 = 12\\text{ m}$."
+    ],
+    "solution": {
+      "text": "$S = \\int_0^6 |v(t)|\\,\\mathrm{d}t = 8 + |-4| = 12\\text{ (m)}$. (Còn độ dịch chuyển mới là $8 - 4 = 4\\text{ m}$.)",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Phân biệt cực chuẩn quãng đường ($12$) và độ dịch chuyển ($4$)!",
+      "diagnostic_explanation": "Khi vật quay đầu đi ngược lại ($v < 0$), quãng đường vẫn cộng thêm vào chứ không trừ đi."
+    }
+  },
+  {
+    "id": "v2_g12_c4_s3_4",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g12-c4",
+    "stage": 3,
+    "metadata": {
+      "id6": "2D4V2-6",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "van_dung",
+      "content_focus": "thuc_te",
+      "xp_reward": 20,
+      "source": "SGK KNTT 2026 - Bài 4.31",
+      "error_tags": [
+        "sai_can"
+      ]
+    },
+    "prompt": {
+      "text": "Cá hồi Thái Bình Dương bơi ngược dòng nước với vận tốc $v(t) = -\\dfrac{2t}{5} + 4$ (km/h), $t \\ge 0$ tính bằng giờ. Hỏi khoảng cách xa nhất mà cá có thể bơi được là bao nhiêu km?",
+      "assets": []
+    },
+    "interaction_data": {
+      "sub_steps": [
+        {
+          "step_type": "numeric_input",
+          "question": "Bước 1: Cá bơi đến khi kiệt sức ($v(t) = 0$). Tìm thời điểm $t$ (giờ) cá dừng lại.",
+          "correct_answer": "10",
+          "tolerance": 0,
+          "keypad_mode": "standard"
+        },
+        {
+          "step_type": "numeric_input",
+          "question": "Bước 2: Tính quãng đường xa nhất $S = \\int_0^{10} \\left(-\\dfrac{2t}{5} + 4\\right)\\mathrm{d}t$ (km).",
+          "correct_answer": "20",
+          "tolerance": 0,
+          "keypad_mode": "standard"
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Bước 1: giải $-\\dfrac{2t}{5} + 4 = 0 \\Leftrightarrow \\dfrac{2t}{5} = 4 \\Leftrightarrow t = 10$ giờ.",
+      "Bước 2: $S = \\left.\\left(-\\dfrac{t^2}{5} + 4t\\right)\\right|_0^{10} = -20 + 40 = 20\\text{ km}$.",
+      "Kết quả hai bước lần lượt là `10` và `20`."
+    ],
+    "solution": {
+      "text": "Thời điểm dừng: $v(t) = 0 \\Leftrightarrow t = 10$ (h). Quãng đường xa nhất: $S = \\int_0^{10} \\left(-\\dfrac{2t}{5} + 4\\right)\\mathrm{d}t = \\left.\\left(-\\dfrac{t^2}{5} + 4t\\right)\\right|_0^{10} = 20\\text{ (km)}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chinh phục gọn bài cá hồi 4.31 SGK!",
+      "diagnostic_explanation": "Kiểm tra nhanh bằng tam giác: đáy $10$ giờ, chiều cao $v(0) = 4$ km/h $\\Rightarrow S = \\dfrac{1}{2}\\cdot 10\\cdot 4 = 20\\text{ km}$."
+    }
+  },
+  {
+    "id": "v2_g12_c4_s3_5",
+    "type": "noise_filter_sufficiency",
+    "status": "published",
+    "topic_id": "g12-c4",
+    "stage": 3,
+    "metadata": {
+      "id6": "2D4V3-5",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "van_dung",
+      "content_focus": "thuc_te",
+      "xp_reward": 20,
+      "source": "SGK KNTT 2026 - Bài 4.35",
+      "error_tags": [
+        "nhieu_du_kien"
+      ]
+    },
+    "prompt": {
+      "text": "Để tính **thể tích đất sét làm thành bình gốm** như hình vẽ, hãy chạm chọn đúng **3 dữ kiện cần thiết** (loại bỏ dữ kiện nhiễu).",
+      "assets": [
+        "/arena_bank/v2/assets/g12c4_vase_thickness.svg"
+      ]
+    },
+    "interaction_data": {
+      "segments": [
+        {
+          "id": "d1",
+          "text": "Mặt trong bình quay từ $y = r(x) = \\dfrac{1}{175}x^2 + \\dfrac{3}{35}x + 5$.",
+          "is_essential": true
+        },
+        {
+          "id": "d2",
+          "text": "Lò gốm nung ở nhiệt độ $1100^\\circ\\text{C}$ trong $18$ giờ.",
+          "is_essential": false
+        },
+        {
+          "id": "d3",
+          "text": "Độ dài trục bình nằm trên đoạn $0 \\le x \\le 30$ (cm).",
+          "is_essential": true
+        },
+        {
+          "id": "d4",
+          "text": "Độ dày thành bình không đổi bằng $1\\text{ cm}$.",
+          "is_essential": true
+        },
+        {
+          "id": "d5",
+          "text": "Màu men xanh ngọc có giá $120\\,000$ đồng/lít.",
+          "is_essential": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Thể tích đất sét = thể tích khối ngoài trừ thể tích phần rỗng bên trong.",
+      "Ta chỉ cần: hàm mặt trong $r(x)$, độ dày $1\\text{ cm}$ để suy ra mặt ngoài $r(x) + 1$, và khoảng lấy tích phân $[0; 30]$.",
+      "Loại bỏ nhiệt độ nung và giá men."
+    ],
+    "solution": {
+      "text": "3 dữ kiện cốt lõi là: phương trình mặt trong $r(x)$, cận $0 \\le x \\le 30$ và độ dày $1\\text{ cm}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Lọc nhiễu chuẩn kỹ sư!",
+      "diagnostic_explanation": "Nhiệt độ lò và giá men không ảnh hưởng đến thể tích hình học của thành bình."
+    }
+  },
+  {
+    "id": "v2_g12_c4_s3_6",
+    "type": "mcq",
+    "status": "published",
+    "topic_id": "g12-c4",
+    "stage": 3,
+    "metadata": {
+      "id6": "2D4V3-5",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "van_dung",
+      "content_focus": "thuc_te",
+      "xp_reward": 20,
+      "source": "SGK KNTT 2026 - Bài 4.35",
+      "error_tags": [
+        "nham_cong_thuc"
+      ]
+    },
+    "prompt": {
+      "text": "Một bình gốm được tạo bằng cách quay quanh trục $Ox$ với bán kính trong $r(x)$ trên $[0; 30]$ và độ dày thành bình không đổi $1\\text{ cm}$. Biểu thức **đúng** tính thể tích đất sét làm thành bình là:",
+      "assets": []
+    },
+    "interaction_data": {
+      "layout": "list",
+      "options": [
+        {
+          "id": "A",
+          "text": "$V = \\pi\\int_0^{30} \\left[(r(x) + 1)^2 - r^2(x)\\right]\\mathrm{d}x$",
+          "is_true": true
+        },
+        {
+          "id": "B",
+          "text": "$V = \\pi\\int_0^{30} 1^2\\,\\mathrm{d}x$",
+          "is_true": false
+        },
+        {
+          "id": "C",
+          "text": "$V = \\pi\\int_0^{30} (r(x) + 1)^2\\,\\mathrm{d}x$",
+          "is_true": false
+        },
+        {
+          "id": "D",
+          "text": "$V = \\int_0^{30} \\left[(r(x) + 1)^2 - r^2(x)\\right]\\mathrm{d}x$",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Bán kính mặt ngoài là $R(x) = r(x) + 1$, mặt trong là $r(x)$.",
+      "Mặt cắt vuông góc trục $Ox$ là hình **vành khăn** có diện tích $\\pi\\left[R^2(x) - r^2(x)\\right]$.",
+      "Chọn đáp án A (có đủ $\\pi$ và hiệu bình phương)."
+    ],
+    "solution": {
+      "text": "$V = V_{\\text{ngoài}} - V_{\\text{trong}} = \\pi\\int_0^{30} \\left[(r(x) + 1)^2 - r^2(x)\\right]\\mathrm{d}x = \\pi\\int_0^{30} (2r(x) + 1)\\,\\mathrm{d}x$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Quá chuẩn! Bài 4.35 SGK được giải gọn trong 1 dòng.",
+      "diagnostic_explanation": "B nhầm thành $(R-r)^2$, C tính luôn cả ruột rỗng, D thiếu $\\pi$."
+    }
+  },
+  {
+    "id": "v2_g12_c4_s3_7",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-c4",
+    "stage": 3,
+    "metadata": {
+      "id6": "2D4V2-6",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "van_dung",
+      "content_focus": "thuc_te",
+      "xp_reward": 20,
+      "source": "Exambank 2D4V2-6",
+      "error_tags": [
+        "loi_tinh_toan"
+      ]
+    },
+    "prompt": {
+      "text": "Người ta bơm nước vào bể với lưu lượng $Q(t) = 3t^2 + 4t + 2$ (lít/phút). Hoàn thiện chuỗi tính lượng nước từ $t = 1$ đến $t = 3$ phút.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "\\Delta V = \\Big[t^3 + \\placeholder[s1]{} + 2t\\Big]\\Big|_1^3 = 51 - \\placeholder[s2]{} = \\placeholder[s3]{}",
+      "word_bank": [
+        "51",
+        "4t^2",
+        "5",
+        "2t^2",
+        "46",
+        "0"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "2t^2"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s2",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "5"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s3",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "46"
+          ],
+          "tolerance": 0
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Lượng nước bơm thêm từ $t = 1$ đến $t = 3$ là $\\int_1^3 Q(t)\\,\\mathrm{d}t$.",
+      "Nguyên hàm là $t^3 + 2t^2 + 2t$.",
+      "Tính $(27 + 18 + 6) - (1 + 2 + 2) = 51 - 5 = 46$ lít."
+    ],
+    "solution": {
+      "text": "$\\Delta V = \\int_1^3 (3t^2 + 4t + 2)\\,\\mathrm{d}t = \\left.(t^3 + 2t^2 + 2t)\\right|_1^3 = 51 - 5 = 46$ (lít).",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Đúng chuẩn bài toán lưu lượng! $46$ lít.",
+      "diagnostic_explanation": "Cận dưới là $t = 1$ (không phải $t = 0$), nhớ trừ đi giá trị $F(1) = 5$."
+    }
+  },
+  {
+    "id": "v2_g12_c4_s4_1",
+    "type": "counterexample_hunter",
+    "status": "published",
+    "topic_id": "g12-c4",
+    "stage": 4,
+    "metadata": {
+      "id6": "2D4V4-1",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "van_dung",
+      "content_focus": "phan_vi_du",
+      "xp_reward": 20,
+      "source": "SGK KNTT 2026 - Tổng hợp Chương IV",
+      "error_tags": [
+        "sai_dau"
+      ]
+    },
+    "prompt": {
+      "text": "Săn **1 phản ví dụ** bác bỏ mệnh đề: *\"Nếu $f$ liên tục trên $[a; b]$ và $\\int_a^b f(x)\\,\\mathrm{d}x = 0$ thì $f(x) = 0$ với mọi $x \\in [a; b]$.\"*",
+      "assets": []
+    },
+    "interaction_data": {
+      "false_claim": "Nếu $f$ liên tục trên $[a; b]$ và $\\int_a^b f(x)\\,\\mathrm{d}x = 0$ thì $f(x) = 0$ với mọi $x \\in [a; b]$.",
+      "candidates": [
+        {
+          "id": "c1",
+          "content": "$f(x) = x$ trên $[-1; 1]$",
+          "is_counterexample": true
+        },
+        {
+          "id": "c2",
+          "content": "$f(x) = x^2$ trên $[0; 1]$",
+          "is_counterexample": false
+        },
+        {
+          "id": "c3",
+          "content": "$f(x) = 0$ trên $[-2; 2]$",
+          "is_counterexample": false
+        },
+        {
+          "id": "c4",
+          "content": "$f(x) = e^x$ trên $[0; 1]$",
+          "is_counterexample": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Cần hàm $f$ **khác hàm $0$**, nhưng phần diện tích dương và âm triệt tiêu nhau.",
+      "Thử kiểm tra $\\int_{-1}^1 x\\,\\mathrm{d}x = \\left.\\dfrac{x^2}{2}\\right|_{-1}^1 = 0$.",
+      "Chọn $f(x) = x$ trên $[-1; 1]$."
+    ],
+    "solution": {
+      "text": "Với $f(x) = x$ trên $[-1; 1]$, ta có $\\int_{-1}^1 x\\,\\mathrm{d}x = 0$ nhưng $f(1) = 1 \\ne 0$. Mệnh đề sai!",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Săn phản ví dụ chuẩn không cần chỉnh!",
+      "diagnostic_explanation": "Các ứng viên $x^2, e^x$ có tích phân khác $0$, còn $f(x) = 0$ lại thỏa mãn kết luận."
+    }
+  },
+  {
+    "id": "v2_g12_c4_s4_2",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-c4",
+    "stage": 4,
+    "metadata": {
+      "id6": "2D4V2-1",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "van_dung",
+      "content_focus": "tham_so_m",
+      "xp_reward": 20,
+      "source": "Exambank 2D4V2-1",
+      "error_tags": [
+        "loi_tinh_toan"
+      ]
+    },
+    "prompt": {
+      "text": "Tìm giá trị dương của tham số $m$ ($m > 0$) sao cho $\\int_0^m (2x + 1)\\,\\mathrm{d}x = 6$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "\\Big[x^2 + \\placeholder[s1]{}\\Big]\\Big|_0^m = 6 \\iff m^2 + m - \\placeholder[s2]{} = 0 \\implies m = \\placeholder[s3]{}",
+      "word_bank": [
+        "x",
+        "2x",
+        "2",
+        "-3",
+        "3",
+        "6"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "x"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s2",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "6"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s3",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "2"
+          ],
+          "tolerance": 0
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Tính tích phân theo $m$: $\\left.(x^2 + x)\\right|_0^m = m^2 + m$.",
+      "Giải $m^2 + m - 6 = 0 \\Leftrightarrow (m + 3)(m - 2) = 0$.",
+      "Do điều kiện $m > 0$, chọn $m = 2$."
+    ],
+    "solution": {
+      "text": "$m^2 + m = 6 \\Leftrightarrow m = 2$ (nhận) hoặc $m = -3$ (loại vì $m > 0$). Vậy $m = 2$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Gọn đẹp! Tham số $m = 2$.",
+      "diagnostic_explanation": "Kiểm tra lại: $\\int_0^2 (2x + 1)\\,\\mathrm{d}x = 4 + 2 = 6$."
+    }
+  },
+  {
+    "id": "v2_g12_c4_s4_3",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g12-c4",
+    "stage": 4,
+    "metadata": {
+      "id6": "2D4V3-1",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "van_dung",
+      "content_focus": "tham_so_m",
+      "xp_reward": 20,
+      "source": "Exambank 2D4V3-1",
+      "error_tags": [
+        "sai_can"
+      ]
+    },
+    "prompt": {
+      "text": "Cho hình phẳng $(H)$ giới hạn bởi $y = x^2$, trục $Ox$, $x = 0$ và $x = 2$. Tìm tham số $m \\in (0; 2)$ sao cho đường thẳng $x = m$ chia $(H)$ thành **hai phần có diện tích bằng nhau**.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Tổng diện tích $(H)$: $S = \\int_0^2 x^2\\,\\mathrm{d}x = \\Big[\\dfrac{x^3}{3}\\Big]\\Big|_0^2 = \\placeholder[s]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Đường $x = m$ chia đôi $(H)$: $\\int_0^m x^2\\,\\mathrm{d}x = \\dfrac{S}{2} \\Leftrightarrow \\dfrac{m^3}{3} = \\placeholder[half]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Giải ra $m = \\placeholder[ans]{}$."
+          }
+        ],
+        "slots": {
+          "s": {
+            "accepted": [
+              "\\dfrac{8}{3}",
+              "8/3"
+            ],
+            "bank": [
+              "\\dfrac{8}{3}",
+              "\\dfrac{4}{3}",
+              "4",
+              "8"
+            ]
+          },
+          "half": {
+            "accepted": [
+              "\\dfrac{4}{3}",
+              "4/3"
+            ],
+            "bank": [
+              "\\dfrac{4}{3}",
+              "\\dfrac{8}{3}",
+              "2",
+              "4"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "\\sqrt[3]{4}"
+            ],
+            "bank": [
+              "\\sqrt[3]{4}",
+              "\\sqrt{2}",
+              "1",
+              "\\sqrt[3]{2}"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Tổng diện tích $S_{(H)} = \\int_0^2 x^2\\,\\mathrm{d}x = \\dfrac{8}{3}$.",
+      "Phần bên trái $x = m$ phải bằng một nửa: $\\int_0^m x^2\\,\\mathrm{d}x = \\dfrac{4}{3}$.",
+      "Giải $\\dfrac{m^3}{3} = \\dfrac{4}{3} \\Leftrightarrow m^3 = 4 \\Leftrightarrow m = \\sqrt[3]{4}$."
+    ],
+    "solution": {
+      "text": "$\\dfrac{m^3}{3} = \\dfrac{1}{2}\\cdot\\dfrac{8}{3} = \\dfrac{4}{3} \\Rightarrow m = \\sqrt[3]{4}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Tỉnh táo! Chia đôi diện tích không phải là lấy trung điểm $m = 1$.",
+      "diagnostic_explanation": "Vì đồ thị dốc lên bên phải, đường chia đôi diện tích luôn lệch về phía phải ($\\sqrt[3]{4} \\approx 1{,}59 > 1$)."
+    }
+  },
+  {
+    "id": "v2_g12_c4_s4_4",
+    "type": "spot_the_mistake",
+    "status": "published",
+    "topic_id": "g12-c4",
+    "stage": 4,
+    "metadata": {
+      "id6": "2D4V2-6",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "van_dung",
+      "content_focus": "bat_loi",
+      "xp_reward": 20,
+      "source": "Exambank 2D4V2-6",
+      "error_tags": [
+        "nham_dieu_kien"
+      ]
+    },
+    "prompt": {
+      "text": "Xét bài giải tính $I = \\int_{-1}^1 \\dfrac{1}{x^2}\\,\\mathrm{d}x$. **Bài giải này sai từ bước nào?**",
+      "assets": []
+    },
+    "interaction_data": {
+      "solution_lines": [
+        {
+          "id": "L1",
+          "content": "Một nguyên hàm của $f(x) = \\dfrac{1}{x^2}$ là $F(x) = -\\dfrac{1}{x}$."
+        },
+        {
+          "id": "L2",
+          "content": "Áp dụng Newton–Leibniz: $I = \\left.\\left(-\\dfrac{1}{x}\\right)\\right|_{-1}^1 = -1 - 1 = -2$."
+        },
+        {
+          "id": "L3",
+          "content": "Kết luận: $I = -2$."
+        }
+      ],
+      "mistake_line_id": "L2",
+      "corrected_line": "Không áp dụng được Newton–Leibniz vì $f(x) = \\dfrac{1}{x^2}$ **gián đoạn tại $x = 0 \\in [-1; 1]$**."
+    },
+    "socratic_hints": [
+      "Quan sát ngay dấu: $\\dfrac{1}{x^2} > 0$ nên không thể cho kết quả âm $-2$!",
+      "Điều kiện của công thức Newton–Leibniz là $f(x)$ phải **liên tục trên toàn đoạn $[a; b]$**.",
+      "Tại $x = 0 \\in [-1; 1]$, mẫu số bằng $0$! Chạm vào dòng L2."
+    ],
+    "solution": {
+      "text": "Dòng L2 vi phạm giả thiết liên tục của công thức Newton–Leibniz vì hàm gián đoạn tại $x = 0 \\in [-1; 1]$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Bắt trọn bẫy kinh điển gián đoạn trong đoạn lấy tích phân!",
+      "diagnostic_explanation": "Luôn kiểm tra tập xác định của $f(x)$ trước khi bấm máy hay thay cận!"
+    }
+  },
+  {
+    "id": "v2_g12_c4_s4_5",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-c4",
+    "stage": 4,
+    "metadata": {
+      "id6": "2D4C2-6",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "van_dung_cao",
+      "content_focus": "nang_cao",
+      "xp_reward": 30,
+      "source": "Exambank 2D4C2-6",
+      "error_tags": [
+        "nham_cong_thuc"
+      ]
+    },
+    "prompt": {
+      "text": "Cho $f(x)$ liên tục thỏa mãn $f(x) + f(2 - x) = 3(x - 1)^2 + 1$. Hoàn thiện chuỗi tính $\\int_0^2 f(x)\\,\\mathrm{d}x$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "2I = \\int_0^2 \\big[3(x - 1)^2 + \\placeholder[s1]{}\\big]\\,\\mathrm{d}x = 3 - (\\placeholder[s2]{}) \\implies I = \\placeholder[s3]{}",
+      "word_bank": [
+        "4",
+        "2",
+        "-1",
+        "1"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "1"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s2",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "-1"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s3",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "2"
+          ],
+          "tolerance": 0
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Lấy tích phân hai vế trên đoạn $[0; 2]$: $\\int_0^2 f(x)\\,\\mathrm{d}x + \\int_0^2 f(2 - x)\\,\\mathrm{d}x = \\int_0^2 \\left[3(x - 1)^2 + 1\\right]\\mathrm{d}x$.",
+      "Đặt $u = 2 - x$ suy ra $\\int_0^2 f(2 - x)\\,\\mathrm{d}x = \\int_0^2 f(x)\\,\\mathrm{d}x$, vậy vế trái là $2I$.",
+      "Vế phải: $\\left.\\left[(x - 1)^3 + x\\right]\\right|_0^2 = (1 + 2) - (-1 + 0) = 4 \\Rightarrow I = 2$."
+    ],
+    "solution": {
+      "text": "$2I = \\int_0^2 \\left[3(x - 1)^2 + 1\\right]\\mathrm{d}x = \\left.\\left[(x - 1)^3 + x\\right]\\right|_0^2 = 3 - (-1) = 4 \\Rightarrow I = 2$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Đỉnh cao đối xứng! $I = 2$ nhẹ như lông hồng.",
+      "diagnostic_explanation": "Nhớ mẹo: $\\int_a^b f(a + b - x)\\,\\mathrm{d}x = \\int_a^b f(x)\\,\\mathrm{d}x$, khỏi phải tìm công thức $f(x)$!"
+    }
+  },
+  {
+    "id": "v2_g12_c4_s4_6",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g12-c4",
+    "stage": 4,
+    "metadata": {
+      "id6": "2D4C3-3",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "van_dung_cao",
+      "content_focus": "nang_cao",
+      "xp_reward": 30,
+      "source": "SGK KNTT 2026 - Bài 4.19",
+      "error_tags": [
+        "nham_cong_thuc"
+      ]
+    },
+    "prompt": {
+      "text": "Cho tam giác vuông $OAB$ có cạnh $OA = a$ nằm trên trục $Ox$ và $\\widehat{AOB} = \\alpha$ với $0 < \\alpha \\le \\dfrac{\\pi}{4}$. Quay miền tam giác $OAB$ quanh $Ox$ tạo khối nón có thể tích $V$. Khẳng định nào **đúng**?",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Bán kính đáy khối nón là $R = AB = OA\\tan\\alpha = \\placeholder[r]{}$, chiều cao $h = a$."
+          },
+          {
+            "kind": "math",
+            "text": "Thể tích khối nón: $V = \\dfrac{1}{3}\\pi R^2 h = \\dfrac{1}{3}\\pi a^3 \\placeholder[t]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Do $0 < \\alpha \\le \\dfrac{\\pi}{4}$ nên $\\tan\\alpha \\le 1$, suy ra $V_{\\max}$ đạt tại $\\alpha = \\placeholder[ans]{}$."
+          }
+        ],
+        "slots": {
+          "r": {
+            "accepted": [
+              "a\\tan\\alpha"
+            ],
+            "bank": [
+              "a\\tan\\alpha",
+              "a\\sin\\alpha",
+              "a\\cos\\alpha",
+              "a"
+            ]
+          },
+          "t": {
+            "accepted": [
+              "\\tan^2\\alpha"
+            ],
+            "bank": [
+              "\\tan^2\\alpha",
+              "\\tan\\alpha",
+              "\\sin^2\\alpha",
+              "\\cos^2\\alpha"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "\\dfrac{\\pi}{4}"
+            ],
+            "bank": [
+              "\\dfrac{\\pi}{4}",
+              "\\dfrac{\\pi}{3}",
+              "\\dfrac{\\pi}{6}",
+              "\\dfrac{\\pi}{2}"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Bán kính đáy của khối nón là $R = AB = OA\\tan\\alpha = a\\tan\\alpha$, chiều cao $h = OA = a$.",
+      "Thể tích nón $V = \\dfrac{1}{3}\\pi R^2 h = \\dfrac{1}{3}\\pi a^3 \\tan^2\\alpha$.",
+      "Hàm $\\tan\\alpha$ đồng biến trên $\\left(0; \\dfrac{\\pi}{4}\\right]$ nên $V$ lớn nhất tại $\\alpha = \\dfrac{\\pi}{4}$."
+    ],
+    "solution": {
+      "text": "$V = \\dfrac{1}{3}\\pi R^2 h = \\dfrac{1}{3}\\pi a^3 \\tan^2\\alpha$. Do $0 < \\tan\\alpha \\le 1$, $V_{\\max} = \\dfrac{\\pi a^3}{3}$ tại $\\alpha = \\dfrac{\\pi}{4}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chốt gọn bài 4.19 SGK! Hình học + tích phân + tối ưu 3 trong 1.",
+      "diagnostic_explanation": "B quên bình phương $R = a\\tan\\alpha$; C thiếu $\\dfrac{1}{3}$ của khối nón."
+    }
+  },
+  {
+    "id": "v2_g12_c4_s4_7",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g12-c4",
+    "stage": 4,
+    "metadata": {
+      "id6": "2D4C1-4",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "van_dung_cao",
+      "content_focus": "tham_so_m",
+      "xp_reward": 30,
+      "source": "Exambank 2D4C1-6",
+      "error_tags": [
+        "loi_tinh_toan"
+      ]
+    },
+    "prompt": {
+      "text": "Tìm tham số $m$ để hàm số $F(x) = (x^2 + mx + 1)e^x$ là một nguyên hàm của $f(x) = (x^2 + 4x + 3)e^x$ trên $\\mathbb{R}$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Đạo hàm: $F'(x) = [x^2 + (m + \\placeholder[c1]{})x + (m + 1)]e^x$."
+          },
+          {
+            "kind": "math",
+            "text": "Đồng nhất với $f(x) = (x^2 + 4x + 3)e^x$: $m + 2 = 4$ và $m + 1 = 3 \\Leftrightarrow m = \\placeholder[ans]{}$."
+          }
+        ],
+        "slots": {
+          "c1": {
+            "accepted": [
+              "2"
+            ],
+            "bank": [
+              "2",
+              "1",
+              "3",
+              "4"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "2"
+            ],
+            "bank": [
+              "2",
+              "1",
+              "3",
+              "4"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Tính đạo hàm theo quy tắc tích: $F'(x) = (2x + m)e^x + (x^2 + mx + 1)e^x$.",
+      "Rút gọn: $F'(x) = \\left[x^2 + (m + 2)x + (m + 1)\\right]e^x$.",
+      "Đồng nhất hệ số với $x^2 + 4x + 3$: $m + 2 = 4$ và $m + 1 = 3 \\Rightarrow m = 2$."
+    ],
+    "solution": {
+      "text": "$F'(x) = \\left[x^2 + (m + 2)x + (m + 1)\\right]e^x = (x^2 + 4x + 3)e^x \\Leftrightarrow m = 2$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Về đích ngoạn mục! Bạn đã làm chủ hoàn toàn Chương IV!",
+      "diagnostic_explanation": "Đừng quên cả 2 phương trình $m + 2 = 4$ và $m + 1 = 3$ đều phải cùng cho một giá trị $m$."
+    }
+  }
+]

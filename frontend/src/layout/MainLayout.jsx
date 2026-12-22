@@ -32,6 +32,7 @@ import {
   Shield,
   Smartphone,
   Calendar,
+  Swords,
 } from 'lucide-react';
 import { useRole, TEACHER_EMAIL } from '../context/RoleContext';
 import WelcomeLandingModal from '../components/WelcomeLandingModal';
@@ -55,7 +56,7 @@ import {
 import { createFocusVisibilityHandler } from '../utils/syncThrottle';
 import './MainLayout.css';
 
-export const DEFAULT_GUEST_ALLOWED_PATHS = ['/exams', '/documents', '/forum', '/math-eng'];
+export const DEFAULT_GUEST_ALLOWED_PATHS = ['/exams', '/documents', '/forum', '/math-eng', '/arena'];
 
 export const getGuestAllowedPaths = () => {
   try {
@@ -108,6 +109,7 @@ const MOBILE_ROUTE_TITLES = {
   '/': 'Trang chủ',
   '/classes': 'Lớp học',
   '/assignments': 'Bài tập',
+  '/arena': 'Math Arena',
   '/exams': 'Thi thử',
   '/documents': 'Tài liệu',
   '/interactive': 'Học liệu',
@@ -542,6 +544,7 @@ const MainLayout = () => {
     { path: '/', icon: LayoutDashboard, label: 'Trang chủ' },
     { path: '/classes', icon: Users, label: 'Lớp học' },
     { path: '/assignments', icon: BookOpen, label: 'Bài tập' },
+    { path: '/arena', icon: Swords, label: 'Math Arena' },
     { path: '/exams', icon: FileText, label: 'Thi thử' },
     { path: '/documents', icon: Folder, label: 'Tài liệu' },
     { path: '/interactive', icon: MonitorPlay, label: 'Học liệu tương tác' },

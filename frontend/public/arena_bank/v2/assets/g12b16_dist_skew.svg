@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 215" width="420" height="215">
+<defs><marker id="aSK1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#0f766e" /></marker><marker id="aSK2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#9d5c63" /></marker></defs>
+<rect width="420" height="215" rx="8" fill="#ffffff" />
+<text x="210" y="20" text-anchor="middle" font-size="12.5" font-weight="600" fill="#475569" font-family="system-ui, -apple-system, 'Be Vietnam Pro', sans-serif">Khoảng cách giữa hai đường thẳng chéo nhau Δ₁ và Δ₂</text>
+<polygon points="52,174 338,174 388,124 102,124" fill="rgba(15, 118, 110, 0.15)" stroke="#0f766e" stroke-width="1.5" />
+<line x1="78" y1="158" x2="342" y2="140" stroke="#0f766e" stroke-width="2.6" marker-end="url(#aSK1)" />
+<text x="352" y="144" font-size="12.5" font-weight="700" fill="#0f766e" font-family="system-ui, -apple-system, 'Be Vietnam Pro', sans-serif">Δ₁ (u₁)</text>
+<line x1="120" y1="78" x2="338" y2="54" stroke="#9d5c63" stroke-width="2.6" marker-end="url(#aSK2)" />
+<text x="346" y="58" font-size="12.5" font-weight="700" fill="#9d5c63" font-family="system-ui, -apple-system, 'Be Vietnam Pro', sans-serif">Δ₂ (u₂)</text>
+<line x1="206" y1="69" x2="206" y2="149" stroke="#1e293b" stroke-width="2.2" stroke-dasharray="4 3" />
+<polyline points="206,136 220,136 220,149" fill="none" stroke="#1e293b" stroke-width="1.4" />
+<circle cx="152" cy="153" r="4" fill="#0f766e" stroke="#fff" stroke-width="1.2" />
+<circle cx="268" cy="62" r="4" fill="#9d5c63" stroke="#fff" stroke-width="1.2" />
+<text x="150" y="170" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f766e" font-family="system-ui, -apple-system, 'Be Vietnam Pro', sans-serif">A₁</text>
+<text x="272" y="50" text-anchor="middle" font-size="11.5" font-weight="700" fill="#9d5c63" font-family="system-ui, -apple-system, 'Be Vietnam Pro', sans-serif">A₂</text>
+<text x="196" y="114" text-anchor="end" font-size="11.5" font-weight="700" fill="#1e293b" font-family="system-ui, -apple-system, 'Be Vietnam Pro', sans-serif">d(Δ₁, Δ₂)</text>
+</svg>

@@ -1,0 +1,4030 @@
+[
+  {
+    "id": "v2_g11_c6_s1_1",
+    "type": "mcq",
+    "status": "published",
+    "topic_id": "g11-c6",
+    "stage": 1,
+    "metadata": {
+      "id6": "1D6N1-3",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Ôn tập chương VI",
+      "error_tags": [
+        "quen_dkxd"
+      ]
+    },
+    "prompt": {
+      "text": "Biểu thức nào dưới đây **xác định với MỌI $x \\in \\mathbb{R}$**?",
+      "assets": []
+    },
+    "interaction_data": {
+      "layout": "list",
+      "options": [
+        {
+          "id": "A",
+          "text": "$y = (x^2 + 1)^{\\pi}$",
+          "is_true": true
+        },
+        {
+          "id": "B",
+          "text": "$y = x^{\\tfrac{1}{2}}$",
+          "is_true": false
+        },
+        {
+          "id": "C",
+          "text": "$y = \\log_2(x^2)$",
+          "is_true": false
+        },
+        {
+          "id": "D",
+          "text": "$y = (x - 1)^{-2}$",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Kiểm tra xem cơ số $x^2 + 1$ có luôn dương nghiêm ngặt với mọi $x$ không.",
+      "$\\log_2(x^2)$ mất nghĩa tại $x = 0$; $(x-1)^{-2}$ mất nghĩa tại $x = 1$.",
+      "Chọn A."
+    ],
+    "solution": {
+      "text": "Vì $x^2 + 1 \\ge 1 > 0$ với mọi $x \\in \\mathbb{R}$ nên $(x^2+1)^{\\pi}$ xác định trên toàn $\\mathbb{R}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Mở màn quá chuẩn!",
+      "diagnostic_explanation": "Cẩn thận với điểm $x = 0$ ở $\\log_2(x^2)$ và $x = 1$ ở $(x-1)^{-2}$."
+    }
+  },
+  {
+    "id": "v2_g11_c6_s1_2",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g11-c6",
+    "stage": 1,
+    "metadata": {
+      "id6": "1D6N2-1",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Ôn tập chương VI",
+      "error_tags": [
+        "nham_cong_thuc"
+      ]
+    },
+    "prompt": {
+      "text": "Hoàn thiện 3 **đẳng thức đặc biệt** của lũy thừa và lôgarit ($0 < a \\ne 1,\\; b > 0$):",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "a^{\\log_a b} = \\placeholder[s1]{} \\; ; \\; \\log_a(a^k) = \\placeholder[s2]{} \\; ; \\; a^0 + \\log_a 1 = \\placeholder[s3]{}",
+      "word_bank": [
+        "b",
+        "k",
+        "1",
+        "0"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "accepted_answers": [
+            "b"
+          ]
+        },
+        {
+          "slot_id": "s2",
+          "accepted_answers": [
+            "k"
+          ]
+        },
+        {
+          "slot_id": "s3",
+          "accepted_answers": [
+            "1"
+          ]
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Lũy thừa và lôgarit cùng cơ số tự triệt tiêu nhau.",
+      "Tính $a^0 = 1$ và $\\log_a 1 = 0$.",
+      "Cộng lại: $1 + 0 = 1$."
+    ],
+    "solution": {
+      "text": "$a^{\\log_a b} = b$; $\\log_a(a^k) = k$; $a^0 + \\log_a 1 = 1 + 0 = 1$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! Ba đẳng thức triệt tiêu cực gọn.",
+      "diagnostic_explanation": "Tránh nhầm $\\log_a 1 = 1$ rồi cộng ra $2$."
+    }
+  },
+  {
+    "id": "v2_g11_c6_s1_3",
+    "type": "mcq",
+    "status": "published",
+    "topic_id": "g11-c6",
+    "stage": 1,
+    "metadata": {
+      "id6": "1D6N3-2",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Ôn tập chương VI",
+      "error_tags": [
+        "bay_ly_thuyet"
+      ]
+    },
+    "prompt": {
+      "text": "Đường thẳng nào là **tiệm cận đứng** của đồ thị hàm số $y = \\ln x$?",
+      "assets": []
+    },
+    "interaction_data": {
+      "layout": "list",
+      "options": [
+        {
+          "id": "A",
+          "text": "$x = 0$ (trục tung $Oy$)",
+          "is_true": true
+        },
+        {
+          "id": "B",
+          "text": "$y = 0$ (trục hoành $Ox$)",
+          "is_true": false
+        },
+        {
+          "id": "C",
+          "text": "$x = \\mathrm{e}$",
+          "is_true": false
+        },
+        {
+          "id": "D",
+          "text": "$x = 1$",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Hàm $y = \\ln x$ chỉ xác định bên phải trục $Oy$ ($x > 0$).",
+      "Khi $x \\to 0^+$, $\\ln x \\to -\\infty$.",
+      "Vậy tiệm cận đứng là $x = 0$."
+    ],
+    "solution": {
+      "text": "Đồ thị $y = \\ln x$ nhận trục tung $Oy$ ($x = 0$) làm tiệm cận đứng.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác!",
+      "diagnostic_explanation": "Đừng nhầm với tiệm cận ngang $y = 0$ của hàm số mũ $y = \\mathrm{e}^x$."
+    }
+  },
+  {
+    "id": "v2_g11_c6_s1_4",
+    "type": "mcq",
+    "status": "published",
+    "topic_id": "g11-c6",
+    "stage": 1,
+    "metadata": {
+      "id6": "1D6N4-1",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Ôn tập chương VI",
+      "error_tags": [
+        "bay_ly_thuyet"
+      ]
+    },
+    "prompt": {
+      "text": "Cặp phương trình nào dưới đây **đều có nghiệm duy nhất** trên $\\mathbb{R}$?",
+      "assets": []
+    },
+    "interaction_data": {
+      "layout": "list",
+      "options": [
+        {
+          "id": "A",
+          "text": "$\\mathrm{e}^x = 5$ và $\\ln x = -5$",
+          "is_true": true
+        },
+        {
+          "id": "B",
+          "text": "$\\mathrm{e}^x = -5$ và $\\ln x = 5$",
+          "is_true": false
+        },
+        {
+          "id": "C",
+          "text": "$2^x = 0$ và $\\log_2 x = 0$",
+          "is_true": false
+        },
+        {
+          "id": "D",
+          "text": "$3^x = -1$ và $\\log_3 x = 1$",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "PT mũ $a^x = b$ cần $b > 0$; PT lôgarit $\\log_a x = b$ đúng với **mọi** $b \\in \\mathbb{R}$.",
+      "Kiểm tra nhanh B, C, D đều chứa PT mũ có vế phải $\\le 0$.",
+      "Chọn A."
+    ],
+    "solution": {
+      "text": "$\\mathrm{e}^x = 5 \\iff x = \\ln 5$ và $\\ln x = -5 \\iff x = \\mathrm{e}^{-5}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Rất chắc tay!",
+      "diagnostic_explanation": "Mũ vế phải phải dương, log vế phải tùy ý."
+    }
+  },
+  {
+    "id": "v2_g11_c6_s1_5",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g11-c6",
+    "stage": 1,
+    "metadata": {
+      "id6": "1D6N3-3",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Ôn tập chương VI",
+      "error_tags": [
+        "sai_chieu_bpt"
+      ]
+    },
+    "prompt": {
+      "text": "Hoàn thiện kết luận **tính chất cơ số** cho hai hàm số $y = a^x$ và $y = \\log_a x$:",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "\\text{Nếu } a > 1: \\text{ hàm } \\placeholder[s1]{} \\quad ; \\quad \\text{Nếu } 0 < a < 1: \\text{ hàm } \\placeholder[s2]{}",
+      "word_bank": [
+        "đồng biến",
+        "nghịch biến",
+        "không âm",
+        "chẵn"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "accepted_answers": [
+            "đồng biến"
+          ]
+        },
+        {
+          "slot_id": "s2",
+          "accepted_answers": [
+            "nghịch biến"
+          ]
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Cả hàm mũ và hàm lôgarit có cùng quy tắc chiều biến thiên theo cơ số $a$.",
+      "$a > 1$ đi lên (đồng biến); $0 < a < 1$ đi xuống (nghịch biến).",
+      "Chọn đúng thứ tự."
+    ],
+    "solution": {
+      "text": "$a > 1$: đồng biến; $0 < a < 1$: nghịch biến trên TXĐ.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn không cần chỉnh!",
+      "diagnostic_explanation": "Hai hàm $a^x, \\log_a x$ không bao giờ là hàm chẵn hay lẻ."
+    }
+  },
+  {
+    "id": "v2_g11_c6_s1_6",
+    "type": "swipe_true_false",
+    "status": "published",
+    "topic_id": "g11-c6",
+    "stage": 1,
+    "metadata": {
+      "id6": "1D6N2-2",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Ôn tập chương VI",
+      "error_tags": [
+        "bay_ly_thuyet",
+        "nham_cong_thuc"
+      ]
+    },
+    "prompt": {
+      "text": "Quẹt Đúng hoặc Sai cho 4 mệnh đề tổng hợp cả Chương VI:",
+      "assets": []
+    },
+    "interaction_data": {
+      "statements": [
+        {
+          "stmt_id": "t1",
+          "text": "Với mọi $a > 0$, $\\sqrt[3]{a^2} = a^{\\tfrac{2}{3}}$.",
+          "is_true": true
+        },
+        {
+          "stmt_id": "t2",
+          "text": "Với mọi $a \\ne 0$, $\\log_5(a^2) = 2\\log_5 a$.",
+          "is_true": false
+        },
+        {
+          "stmt_id": "t3",
+          "text": "Đồ thị $y = 3^x$ và $y = \\log_3 x$ đối xứng nhau qua đường thẳng $y = x$.",
+          "is_true": true
+        },
+        {
+          "stmt_id": "t4",
+          "text": "Bất phương trình $\\left(\\dfrac{1}{2}\\right)^x < 0$ vô nghiệm trên $\\mathbb{R}$.",
+          "is_true": true
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Soi kỹ t2: nếu $a = -5$ thì $\\log_5(-5)$ vô nghĩa — thiếu dấu $|a|$!",
+      "Hàm mũ luôn dương nên không bao giờ $< 0$.",
+      "Kiểm tra t1, t3."
+    ],
+    "solution": {
+      "text": "t1 Đúng; t2 Sai (phải là $2\\log_5|a|$); t3 Đúng; t4 Đúng.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Xuất sắc! Không sập bẫy trị tuyệt đối ở t2.",
+      "diagnostic_explanation": "Mỗi khi thấy $a \\ne 0$ đi kèm $\\log(a^2)$ là phải nghĩ ngay đến $|a|$."
+    }
+  },
+  {
+    "id": "v2_g11_c6_s1_7",
+    "type": "bucket_sorting",
+    "status": "published",
+    "topic_id": "g11-c6",
+    "stage": 1,
+    "metadata": {
+      "id6": "1D6N3-2",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Ôn tập chương VI",
+      "error_tags": [
+        "bay_ly_thuyet"
+      ]
+    },
+    "prompt": {
+      "text": "Phân loại 4 phát biểu sau vào đúng giỏ **Đúng với hàm mũ** hay **Đúng với hàm lôgarit** ($0 < a \\ne 1$):",
+      "assets": []
+    },
+    "interaction_data": {
+      "buckets": [
+        {
+          "id": "exp",
+          "label": "Hàm mũ y = aˣ"
+        },
+        {
+          "id": "log",
+          "label": "Hàm lôgarit y = logₐx"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "content": "Có tập xác định là $\\mathbb{R}$",
+          "correct_bucket_id": "exp"
+        },
+        {
+          "id": "i2",
+          "content": "Có tập giá trị là $\\mathbb{R}$",
+          "correct_bucket_id": "log"
+        },
+        {
+          "id": "i3",
+          "content": "Đặt ẩn phụ $t$ luôn kèm điều kiện $t > 0$",
+          "correct_bucket_id": "exp"
+        },
+        {
+          "id": "i4",
+          "content": "Đặt ẩn phụ $t$ không cần chặn dấu $t$",
+          "correct_bucket_id": "log"
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Hàm mũ: TXĐ $\\mathbb{R}$, TGT $(0;+\\infty)$ ⇒ $t = a^x > 0$.",
+      "Hàm log: TXĐ $(0;+\\infty)$, TGT $\\mathbb{R}$ ⇒ $t = \\log_a x \\in \\mathbb{R}$.",
+      "Xếp đúng 2–2."
+    ],
+    "solution": {
+      "text": "Mũ: TXĐ $\\mathbb{R}$, $t > 0$. Lôgarit: TGT $\\mathbb{R}$, $t \\in \\mathbb{R}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Tổng hợp lý thuyết quá nét!",
+      "diagnostic_explanation": "Cặp mũ–log luôn đổi vai trò giữa đầu vào $x$ và đầu ra $y$."
+    }
+  },
+  {
+    "id": "v2_g11_c6_drill_1",
+    "type": "speed_match",
+    "status": "published",
+    "topic_id": "g11-c6",
+    "stage": 1,
+    "metadata": {
+      "id6": "1D6N2-2",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 12,
+      "source": "SGK KNTT 2026 - Ôn tập chương VI",
+      "error_tags": [
+        "nham_cong_thuc"
+      ],
+      "node_role": "drill"
+    },
+    "prompt": {
+      "text": "Ghép nhanh 4 công thức trọng tâm xuyên suốt Chương VI ($0 < a \\ne 1;\\; b, c > 0$):",
+      "assets": []
+    },
+    "interaction_data": {
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "$(a^m)^n$",
+          "right": "$a^{m\\cdot n}$"
+        },
+        {
+          "id": "p2",
+          "left": "$\\log_a(b^n)$",
+          "right": "$n\\log_a b$"
+        },
+        {
+          "id": "p3",
+          "left": "$\\log_{a^m} b$",
+          "right": "$\\dfrac{1}{m}\\log_a b$"
+        },
+        {
+          "id": "p4",
+          "left": "$\\log_a b \\cdot \\log_b c$",
+          "right": "$\\log_a c$"
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Phân biệt số mũ ở trên ($n$) và số mũ ở cơ số ($\\tfrac{1}{m}$).",
+      "Quy tắc dây chuyền $\\log_a b \\cdot \\log_b c = \\log_a c$.",
+      "Lũy thừa của lũy thừa là nhân số mũ."
+    ],
+    "solution": {
+      "text": "Bộ 4 công thức biến đổi hay dùng nhất Chương VI.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Phản xạ cực nhanh!",
+      "diagnostic_explanation": "Cẩn thận phân biệt $\\log_a(b^n) = n\\log_a b$ với $\\log_{a^m} b = \\dfrac{1}{m}\\log_a b$."
+    }
+  },
+  {
+    "id": "v2_g11_c6_drill_2",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g11-c6",
+    "stage": 1,
+    "metadata": {
+      "id6": "1D6N2-1",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 12,
+      "source": "SGK KNTT 2026 - Ôn tập chương VI",
+      "error_tags": [
+        "nham_cong_thuc"
+      ],
+      "node_role": "drill"
+    },
+    "prompt": {
+      "text": "Tính nhanh tổng hợp 4 giá trị đặc biệt:",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "\\ln\\mathrm{e} = \\placeholder[s1]{} \\; ; \\; \\log 10 = \\placeholder[s2]{} \\; ; \\; \\log_7 1 = \\placeholder[s3]{} \\; ; \\; 2^{-1} = \\placeholder[s4]{}",
+      "word_bank": [
+        "1",
+        "0",
+        "\\dfrac{1}{2}",
+        "-2"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "accepted_answers": [
+            "1"
+          ]
+        },
+        {
+          "slot_id": "s2",
+          "accepted_answers": [
+            "1"
+          ]
+        },
+        {
+          "slot_id": "s3",
+          "accepted_answers": [
+            "0"
+          ]
+        },
+        {
+          "slot_id": "s4",
+          "accepted_answers": [
+            "\\dfrac{1}{2}"
+          ]
+        }
+      ]
+    },
+    "socratic_hints": [
+      "$\\ln \\mathrm{e} = 1$, $\\log 10 = 1$, $\\log_7 1 = 0$.",
+      "$2^{-1} = \\dfrac{1}{2}$ (không phải $-2$).",
+      "Điền chuẩn cả 4 ô."
+    ],
+    "solution": {
+      "text": "$\\ln\\mathrm{e} = 1,\\; \\log 10 = 1,\\; \\log_7 1 = 0,\\; 2^{-1} = \\dfrac{1}{2}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác cả 4!",
+      "diagnostic_explanation": "Nhớ $2^{-1} = \\dfrac{1}{2}$, không bao giờ âm."
+    }
+  },
+  {
+    "id": "v2_g11_c6_drill_3",
+    "type": "elimination_drill",
+    "status": "published",
+    "topic_id": "g11-c6",
+    "stage": 1,
+    "metadata": {
+      "id6": "1D6N2-2",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 12,
+      "source": "SGK KNTT 2026 - Ôn tập chương VI",
+      "error_tags": [
+        "nham_cong_thuc"
+      ],
+      "node_role": "drill"
+    },
+    "prompt": {
+      "text": "Với $a, b > 0$ và $a \\ne 1$, hãy **gạch bỏ 2 công thức SAI hỗn hợp** (cả mũ lẫn log):",
+      "assets": []
+    },
+    "interaction_data": {
+      "layout": "text_list",
+      "time_limit_sec": 18,
+      "eliminate_count": 2,
+      "options": [
+        {
+          "id": "A",
+          "text": "$2^a + 2^b = 2^{a+b}$",
+          "is_obviously_wrong": true
+        },
+        {
+          "id": "B",
+          "text": "$2^a \\cdot 2^b = 2^{a+b}$",
+          "is_obviously_wrong": false
+        },
+        {
+          "id": "C",
+          "text": "$\\log_2(a + b) = \\log_2 a \\cdot \\log_2 b$",
+          "is_obviously_wrong": true
+        },
+        {
+          "id": "D",
+          "text": "$\\log_2(ab) = \\log_2 a + \\log_2 b$",
+          "is_obviously_wrong": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Chỉ phép **nhân** mới biến thành phép **cộng** số mũ / cộng log.",
+      "Phép cộng không gộp mũ và không tách log.",
+      "Gạch bỏ A và C."
+    ],
+    "solution": {
+      "text": "A và C sai; B và D đúng.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn không mắc bẫy!",
+      "diagnostic_explanation": "Cứ thấy cộng nằm sai chỗ (trên cơ số hoặc trong dấu log) là loại ngay."
+    }
+  },
+  {
+    "id": "v2_g11_c6_drill_4",
+    "type": "bucket_sorting",
+    "status": "published",
+    "topic_id": "g11-c6",
+    "stage": 1,
+    "metadata": {
+      "id6": "1D6N4-3",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 12,
+      "source": "SGK KNTT 2026 - Ôn tập chương VI",
+      "error_tags": [
+        "sai_chieu_bpt"
+      ],
+      "node_role": "drill"
+    },
+    "prompt": {
+      "text": "Phân loại 4 bất phương trình vào giỏ **Giữ chiều** hoặc **Đổi chiều** khi bỏ mũ/log:",
+      "assets": []
+    },
+    "interaction_data": {
+      "buckets": [
+        {
+          "id": "keep",
+          "label": "Giữ nguyên chiều"
+        },
+        {
+          "id": "flip",
+          "label": "Đổi chiều BPT"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "content": "$(1{,}5)^x > (1{,}5)^2$",
+          "correct_bucket_id": "keep"
+        },
+        {
+          "id": "i2",
+          "content": "$(0{,}9)^x \\le (0{,}9)^3$",
+          "correct_bucket_id": "flip"
+        },
+        {
+          "id": "i3",
+          "content": "$\\log_\\pi x > \\log_\\pi 5$",
+          "correct_bucket_id": "keep"
+        },
+        {
+          "id": "i4",
+          "content": "$\\log_{\\tfrac{2}{3}} x < \\log_{\\tfrac{2}{3}} 4$",
+          "correct_bucket_id": "flip"
+        }
+      ]
+    },
+    "socratic_hints": [
+      "So sánh cơ số với $1$: $1{,}5 > 1$ và $\\pi \\approx 3{,}14 > 1$.",
+      "Còn $0{,}9 < 1$ và $\\dfrac{2}{3} < 1$.",
+      "Xếp đúng 2–2."
+    ],
+    "solution": {
+      "text": "Giữ chiều: $1{,}5$ và $\\pi$. Đổi chiều: $0{,}9$ và $\\dfrac{2}{3}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác tuyệt đối!",
+      "diagnostic_explanation": "Nhớ $\\pi \\approx 3{,}14 > 1$ và $0{,}9 < 1$."
+    }
+  },
+  {
+    "id": "v2_g11_c6_drill_5",
+    "type": "speed_match",
+    "status": "published",
+    "topic_id": "g11-c6",
+    "stage": 1,
+    "metadata": {
+      "id6": "1D6N4-2",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 12,
+      "source": "SGK KNTT 2026 - Ôn tập chương VI",
+      "error_tags": [
+        "loi_tinh_toan"
+      ],
+      "node_role": "drill"
+    },
+    "prompt": {
+      "text": "Ghép nhanh 4 phương trình/bất phương trình với kết quả đúng:",
+      "assets": []
+    },
+    "interaction_data": {
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "$5^x = 125$",
+          "right": "$x = 3$"
+        },
+        {
+          "id": "p2",
+          "left": "$\\log_4 x = \\dfrac{1}{2}$",
+          "right": "$x = 2$"
+        },
+        {
+          "id": "p3",
+          "left": "$\\left(\\dfrac{1}{4}\\right)^x = 16$",
+          "right": "$x = -2$"
+        },
+        {
+          "id": "p4",
+          "left": "$\\ln x = 2$",
+          "right": "$x = \\mathrm{e}^2$"
+        }
+      ]
+    },
+    "socratic_hints": [
+      "$5^3 = 125$; $4^{1/2} = \\sqrt{4} = 2$.",
+      "$(1/4)^{-2} = 4^2 = 16$.",
+      "$\\ln x = 2 \\iff x = \\mathrm{e}^2$."
+    ],
+    "solution": {
+      "text": "Nghiệm đúng: $3$, $2$, $-2$, $\\mathrm{e}^2$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Ghép siêu tốc!",
+      "diagnostic_explanation": "Cẩn thận đừng nhầm $4^{1/2} = 2$ thành $4 \\cdot 1/2 = 2$ trùng ngẫu nhiên — ví dụ $9^{1/2} = 3$."
+    }
+  },
+  {
+    "id": "v2_g11_c6_drill_6",
+    "type": "elimination_drill",
+    "status": "published",
+    "topic_id": "g11-c6",
+    "stage": 1,
+    "metadata": {
+      "id6": "1D6N3-1",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 12,
+      "source": "SGK KNTT 2026 - Ôn tập chương VI",
+      "error_tags": [
+        "bay_ly_thuyet"
+      ],
+      "node_role": "drill"
+    },
+    "prompt": {
+      "text": "Hãy **gạch bỏ 2 khẳng định SAI** về hàm số và phương trình Chương VI:",
+      "assets": []
+    },
+    "interaction_data": {
+      "layout": "text_list",
+      "time_limit_sec": 18,
+      "eliminate_count": 2,
+      "options": [
+        {
+          "id": "A",
+          "text": "$y = x^3$ là hàm số mũ",
+          "is_obviously_wrong": true
+        },
+        {
+          "id": "B",
+          "text": "$y = 3^x$ là hàm số mũ",
+          "is_obviously_wrong": false
+        },
+        {
+          "id": "C",
+          "text": "$\\log_3 x = -2$ vô nghiệm",
+          "is_obviously_wrong": true
+        },
+        {
+          "id": "D",
+          "text": "$3^x = -2$ vô nghiệm",
+          "is_obviously_wrong": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Hàm mũ có biến $x$ nằm trên số mũ.",
+      "Phương trình $\\log_3 x = -2$ có nghiệm dương $x = 3^{-2} = \\dfrac{1}{9}$.",
+      "Gạch bỏ A và C."
+    ],
+    "solution": {
+      "text": "A sai ($x^3$ là hàm đa thức) và C sai ($x = 1/9$).",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác!",
+      "diagnostic_explanation": "Biến $x$ ở dưới là lũy thừa/đa thức; biến $x$ ở trên mới là hàm mũ."
+    }
+  },
+  {
+    "id": "v2_g11_c6_drill_7",
+    "type": "swipe_true_false",
+    "status": "published",
+    "topic_id": "g11-c6",
+    "stage": 1,
+    "metadata": {
+      "id6": "1D6N1-4",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 12,
+      "source": "SGK KNTT 2026 - Ôn tập chương VI",
+      "error_tags": [
+        "sai_chieu_bpt"
+      ],
+      "node_role": "drill"
+    },
+    "prompt": {
+      "text": "Quẹt Đúng hoặc Sai cho 4 phép so sánh nhanh:",
+      "assets": []
+    },
+    "interaction_data": {
+      "statements": [
+        {
+          "stmt_id": "t1",
+          "text": "$2^{\\pi} > 2^3$.",
+          "is_true": true
+        },
+        {
+          "stmt_id": "t2",
+          "text": "$\\left(\\dfrac{1}{2}\\right)^{\\pi} > \\left(\\dfrac{1}{2}\\right)^3$.",
+          "is_true": false
+        },
+        {
+          "stmt_id": "t3",
+          "text": "$\\log_2 5 > \\log_2 4 = 2$.",
+          "is_true": true
+        },
+        {
+          "stmt_id": "t4",
+          "text": "$\\log_{0{,}5} 5 > -2$.",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Nhớ $\\pi \\approx 3{,}14 > 3$.",
+      "Kiểm tra t4: $-2 = \\log_{0,5} 4$, mà $5 > 4$ và cơ số $0{,}5 < 1$ ⇒ $\\log_{0,5} 5 < -2$.",
+      "So sánh cẩn thận cơ số $< 1$."
+    ],
+    "solution": {
+      "text": "t1 Đúng; t2 Sai; t3 Đúng; t4 Sai ($\\log_{0,5} 5 < -2$).",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Tuyệt vời! Cả 4 phép so sánh đều chuẩn.",
+      "diagnostic_explanation": "So sánh với số nguyên trung gian giúp nhẩm cực nhanh."
+    }
+  },
+  {
+    "id": "v2_g11_c6_p1_1",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-c6",
+    "stage": 2,
+    "metadata": {
+      "id6": "1D6H1-1",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Ôn tập chương VI",
+      "error_tags": [
+        "loi_tinh_toan"
+      ],
+      "node_role": "practice_1"
+    },
+    "prompt": {
+      "text": "Tính giá trị biểu thức $A = 27^{\\tfrac{2}{3}} - 81^{\\tfrac{1}{4}} + 5^0$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Tính từng hạng tử: $27^{\\tfrac{2}{3}} = (3^3)^{\\tfrac{2}{3}} = \\placeholder[t1]{}$, $81^{\\tfrac{1}{4}} = \\placeholder[t2]{}$, $5^0 = 1$."
+          },
+          {
+            "kind": "math",
+            "text": "Vậy $A = 9 - 3 + 1 = \\placeholder[ans]{}$."
+          }
+        ],
+        "slots": {
+          "t1": {
+            "accepted": [
+              "9"
+            ],
+            "bank": [
+              "9",
+              "6",
+              "3",
+              "27"
+            ]
+          },
+          "t2": {
+            "accepted": [
+              "3"
+            ],
+            "bank": [
+              "3",
+              "9",
+              "27",
+              "4"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "7"
+            ],
+            "bank": [
+              "7",
+              "5",
+              "6",
+              "13"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Viết $27 = 3^3$ và $81 = 3^4$.",
+      "$27^{2/3} = 3^2 = 9$; $81^{1/4} = 3^1 = 3$; $5^0 = 1$.",
+      "Tính $9 - 3 + 1 = 7$."
+    ],
+    "solution": {
+      "text": "$A = 9 - 3 + 1 = 7$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Mượt mà!",
+      "diagnostic_explanation": "Cẩn thận đừng tính $5^0 = 0$."
+    }
+  },
+  {
+    "id": "v2_g11_c6_p1_2",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-c6",
+    "stage": 2,
+    "metadata": {
+      "id6": "1D6H1-1",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Ôn tập chương VI",
+      "error_tags": [
+        "sai_dau"
+      ],
+      "node_role": "practice_1"
+    },
+    "prompt": {
+      "text": "Tính giá trị biểu thức $B = \\left(\\dfrac{1}{8}\\right)^{-\\tfrac{2}{3}} \\cdot 4^{-1}$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Lật cơ số mũ âm: $\\left(\\dfrac{1}{8}\\right)^{-\\tfrac{2}{3}} = 8^{\\tfrac{2}{3}} = \\placeholder[t1]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Và $4^{-1} = \\dfrac{1}{4}$, suy ra $B = 4 \\cdot \\dfrac{1}{4} = \\placeholder[ans]{}$."
+          }
+        ],
+        "slots": {
+          "t1": {
+            "accepted": [
+              "4"
+            ],
+            "bank": [
+              "4",
+              "2",
+              "8",
+              "\\dfrac{1}{4}"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "1"
+            ],
+            "bank": [
+              "1",
+              "16",
+              "-1",
+              "0"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Đổi $(1/8)^{-2/3} = 8^{2/3} = (2^3)^{2/3} = 2^2 = 4$.",
+      "Đổi $4^{-1} = \\dfrac{1}{4}$.",
+      "Nhân hai số nghịch đảo được $1$."
+    ],
+    "solution": {
+      "text": "$B = 4 \\cdot \\dfrac{1}{4} = 1$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Rất đẹp!",
+      "diagnostic_explanation": "Tránh nhầm $4^{-1} = -4$."
+    }
+  },
+  {
+    "id": "v2_g11_c6_p1_3",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-c6",
+    "stage": 2,
+    "metadata": {
+      "id6": "1D6H1-2",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Ôn tập chương VI",
+      "error_tags": [
+        "loi_tinh_toan"
+      ],
+      "node_role": "practice_1"
+    },
+    "prompt": {
+      "text": "Với $x > 0$, rút gọn biểu thức $C = x^{\\tfrac{1}{2}} \\cdot \\sqrt[3]{x^2}$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Chuyển căn sang mũ: $\\sqrt[3]{x^2} = \\placeholder[s1]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Cộng số mũ: $\\dfrac{1}{2} + \\dfrac{2}{3} = \\dfrac{\\placeholder[num]{}}{6}$, vậy $C = x^{\\tfrac{7}{6}}$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "x^{\\tfrac{2}{3}}"
+            ],
+            "bank": [
+              "x^{\\tfrac{2}{3}}",
+              "x^{\\tfrac{3}{2}}",
+              "x^6",
+              "x^{\\tfrac{1}{3}}"
+            ]
+          },
+          "num": {
+            "accepted": [
+              "7"
+            ],
+            "bank": [
+              "7",
+              "3",
+              "5",
+              "6"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Áp dụng quy tắc \"trong tử, ngoài mẫu\" cho $\\sqrt[3]{x^2}$.",
+      "Quy đồng $\\dfrac{1}{2} + \\dfrac{2}{3} = \\dfrac{3 + 4}{6} = \\dfrac{7}{6}$.",
+      "Kết quả $x^{\\tfrac{7}{6}}$."
+    ],
+    "solution": {
+      "text": "$C = x^{\\tfrac{1}{2} + \\tfrac{2}{3}} = x^{\\tfrac{7}{6}}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác!",
+      "diagnostic_explanation": "Đừng cộng tử với tử, mẫu với mẫu thành $\\dfrac{3}{5}$."
+    }
+  },
+  {
+    "id": "v2_g11_c6_p1_4",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-c6",
+    "stage": 2,
+    "metadata": {
+      "id6": "1D6H1-2",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Ôn tập chương VI",
+      "error_tags": [
+        "sai_dau"
+      ],
+      "node_role": "practice_1"
+    },
+    "prompt": {
+      "text": "Với $a > 0$, rút gọn biểu thức $D = \\dfrac{a^{\\tfrac{3}{4}} \\cdot a^{\\tfrac{5}{4}}}{\\sqrt{a}}$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Tử số: $a^{\\tfrac{3}{4} + \\tfrac{5}{4}} = \\placeholder[num]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Chia cho $\\sqrt{a} = a^{\\tfrac{1}{2}}$: $D = a^{2 - \\tfrac{1}{2}} = \\placeholder[ans]{}$."
+          }
+        ],
+        "slots": {
+          "num": {
+            "accepted": [
+              "a^2"
+            ],
+            "bank": [
+              "a^2",
+              "a",
+              "a^8",
+              "a^{\\tfrac{15}{16}}"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "a^{\\tfrac{3}{2}}"
+            ],
+            "bank": [
+              "a^{\\tfrac{3}{2}}",
+              "a^{\\tfrac{5}{2}}",
+              "a^{\\tfrac{1}{2}}",
+              "a^4"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Cộng số mũ ở tử: $\\dfrac{3}{4} + \\dfrac{5}{4} = \\dfrac{8}{4} = 2$.",
+      "Trừ số mũ ở mẫu: $2 - \\dfrac{1}{2} = \\dfrac{3}{2}$.",
+      "Vậy $D = a^{\\tfrac{3}{2}}$."
+    ],
+    "solution": {
+      "text": "$D = \\dfrac{a^2}{a^{1/2}} = a^{\\tfrac{3}{2}}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Gọn gàng và chính xác!",
+      "diagnostic_explanation": "Cẩn thận lỗi cộng nhầm $2 + \\dfrac{1}{2} = \\dfrac{5}{2}$."
+    }
+  },
+  {
+    "id": "v2_g11_c6_p1_5",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-c6",
+    "stage": 2,
+    "metadata": {
+      "id6": "1D6H1-2",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Ôn tập chương VI",
+      "error_tags": [
+        "nham_cong_thuc"
+      ],
+      "node_role": "practice_1"
+    },
+    "prompt": {
+      "text": "Với $a > 0$, rút gọn biểu thức căn lồng $E = \\sqrt[3]{a^2 \\sqrt{a}}$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Bên trong căn bậc ba: $a^2 \\cdot a^{\\tfrac{1}{2}} = \\placeholder[s1]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Lấy căn bậc ba (nhân mũ với $\\dfrac{1}{3}$): $E = \\left(a^{\\tfrac{5}{2}}\\right)^{\\tfrac{1}{3}} = \\placeholder[ans]{}$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "a^{\\tfrac{5}{2}}"
+            ],
+            "bank": [
+              "a^{\\tfrac{5}{2}}",
+              "a^{\\tfrac{3}{2}}",
+              "a",
+              "a^{\\tfrac{2}{2}}"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "a^{\\tfrac{5}{6}}"
+            ],
+            "bank": [
+              "a^{\\tfrac{5}{6}}",
+              "a^{\\tfrac{15}{2}}",
+              "a^{\\tfrac{5}{5}}",
+              "a^{\\tfrac{2}{3}}"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Xử lý từ trong ra ngoài: $2 + \\dfrac{1}{2} = \\dfrac{5}{2}$.",
+      "Nhân $\\dfrac{5}{2} \\cdot \\dfrac{1}{3} = \\dfrac{5}{6}$.",
+      "Kết quả $E = a^{\\tfrac{5}{6}}$."
+    ],
+    "solution": {
+      "text": "$E = \\left(a^{\\tfrac{5}{2}}\\right)^{\\tfrac{1}{3}} = a^{\\tfrac{5}{6}}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Rất mượt!",
+      "diagnostic_explanation": "Không nhân trực tiếp bậc $2 \\cdot 3$ cho $a^2$ (vì $a^2$ chỉ nằm trong căn bậc 3)."
+    }
+  },
+  {
+    "id": "v2_g11_c6_p1_6",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-c6",
+    "stage": 2,
+    "metadata": {
+      "id6": "1D6H1-1",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Ôn tập chương VI",
+      "error_tags": [
+        "loi_tinh_toan"
+      ],
+      "node_role": "practice_1"
+    },
+    "prompt": {
+      "text": "Tính giá trị biểu thức $P = \\left(2^{\\tfrac{1}{2}} + 1\\right)\\left(2^{\\tfrac{1}{2}} - 1\\right) + 3^{-1}$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Dùng hằng đẳng thức: $\\left(2^{\\tfrac{1}{2}} + 1\\right)\\left(2^{\\tfrac{1}{2}} - 1\\right) = 2 - 1 = \\placeholder[t1]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Cộng thêm $3^{-1} = \\dfrac{1}{3}$: $P = 1 + \\dfrac{1}{3} = \\placeholder[ans]{}$."
+          }
+        ],
+        "slots": {
+          "t1": {
+            "accepted": [
+              "1"
+            ],
+            "bank": [
+              "1",
+              "3",
+              "2",
+              "0"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "\\dfrac{4}{3}"
+            ],
+            "bank": [
+              "\\dfrac{4}{3}",
+              "\\dfrac{2}{3}",
+              "-2",
+              "4"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "$(u+v)(u-v) = u^2 - v^2$, với $(2^{1/2})^2 = 2$.",
+      "Đổi $3^{-1} = \\dfrac{1}{3}$.",
+      "Cộng $1 + \\dfrac{1}{3} = \\dfrac{4}{3}$."
+    ],
+    "solution": {
+      "text": "$P = 1 + \\dfrac{1}{3} = \\dfrac{4}{3}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác!",
+      "diagnostic_explanation": "Đừng nhầm $3^{-1} = -3$."
+    }
+  },
+  {
+    "id": "v2_g11_c6_p1_7",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-c6",
+    "stage": 2,
+    "metadata": {
+      "id6": "1D6H1-4",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Ôn tập chương VI",
+      "error_tags": [
+        "nham_cong_thuc"
+      ],
+      "node_role": "practice_1"
+    },
+    "prompt": {
+      "text": "So sánh hai lũy thừa lớn $M = 27^{20}$ và $N = 81^{15}$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Đưa $M$ về cơ số $3$: $M = (3^3)^{20} = 3^p$ với $p = \\placeholder[p]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Đưa $N$ về cơ số $3$: $N = (3^4)^{15} = 3^q$ với $q = \\placeholder[q]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "So sánh hai kết quả: $M \\placeholder[ans]{} N$."
+          }
+        ],
+        "slots": {
+          "p": {
+            "accepted": [
+              "60"
+            ],
+            "bank": [
+              "60",
+              "23",
+              "40",
+              "80"
+            ]
+          },
+          "q": {
+            "accepted": [
+              "60"
+            ],
+            "bank": [
+              "60",
+              "19",
+              "45",
+              "75"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "="
+            ],
+            "bank": [
+              "=",
+              ">",
+              "<"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Nhẩm $27 = 3^3$ và $81 = 3^4$.",
+      "Nhân số mũ: $3 \\cdot 20$ và $4 \\cdot 15$.",
+      "Bất ngờ chưa: cả hai cùng bằng $3^{60}$!"
+    ],
+    "solution": {
+      "text": "$M = 3^{60} = N$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Quá tinh tế! Cả hai thực ra bằng nhau.",
+      "diagnostic_explanation": "Nhiều bạn vội đoán $81 > 27$ nên $N > M$ mà không nhân số mũ."
+    }
+  },
+  {
+    "id": "v2_g11_c6_p2_1",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-c6",
+    "stage": 2,
+    "metadata": {
+      "id6": "1D6H2-1",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Ôn tập chương VI",
+      "error_tags": [
+        "sai_dau"
+      ],
+      "node_role": "practice_2"
+    },
+    "prompt": {
+      "text": "Tính giá trị biểu thức $P = \\log_3 81 - \\log_2\\left(\\dfrac{1}{16}\\right) + \\log 1000$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Tính từng số hạng: $\\log_3 81 = \\placeholder[t1]{}$, $\\log_2\\left(\\dfrac{1}{16}\\right) = \\placeholder[t2]{}$, $\\log 1000 = 3$."
+          },
+          {
+            "kind": "math",
+            "text": "Thay vào biểu thức: $P = 4 - (-4) + 3 = \\placeholder[ans]{}$."
+          }
+        ],
+        "slots": {
+          "t1": {
+            "accepted": [
+              "4"
+            ],
+            "bank": [
+              "4",
+              "3",
+              "9",
+              "27"
+            ]
+          },
+          "t2": {
+            "accepted": [
+              "-4"
+            ],
+            "bank": [
+              "-4",
+              "4",
+              "-8",
+              "-2"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "11"
+            ],
+            "bank": [
+              "11",
+              "3",
+              "7",
+              "-3"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "$3^4 = 81$; $2^{-4} = \\dfrac{1}{16}$; $10^3 = 1000$.",
+      "Cẩn thận **trừ đi số âm**: $4 - (-4) = 8$.",
+      "Cộng thêm $3$ được $11$."
+    ],
+    "solution": {
+      "text": "$P = 4 - (-4) + 3 = 11$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác! Không dính bẫy hai dấu trừ liên tiếp.",
+      "diagnostic_explanation": "Sai lầm hay gặp là tính $4 - 4 + 3 = 3$."
+    }
+  },
+  {
+    "id": "v2_g11_c6_p2_2",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-c6",
+    "stage": 2,
+    "metadata": {
+      "id6": "1D6H2-1",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Ôn tập chương VI",
+      "error_tags": [
+        "nham_cong_thuc"
+      ],
+      "node_role": "practice_2"
+    },
+    "prompt": {
+      "text": "Tính giá trị biểu thức $Q = 3^{\\log_9 25}$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Đổi cơ số của số mũ: $\\log_9 25 = \\log_{3^2}(5^2) = \\placeholder[e]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Suy ra $Q = 3^{\\log_3 5} = \\placeholder[ans]{}$."
+          }
+        ],
+        "slots": {
+          "e": {
+            "accepted": [
+              "\\log_3 5"
+            ],
+            "bank": [
+              "\\log_3 5",
+              "2\\log_3 5",
+              "\\log_3 25",
+              "\\dfrac{1}{2}\\log_3 5"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "5"
+            ],
+            "bank": [
+              "5",
+              "25",
+              "3",
+              "\\sqrt{5}"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Viết $9 = 3^2$ và $25 = 5^2$.",
+      "$\\log_{3^2}(5^2) = \\dfrac{2}{2}\\log_3 5 = \\log_3 5$.",
+      "Dùng $3^{\\log_3 5} = 5$."
+    ],
+    "solution": {
+      "text": "$Q = 3^{\\log_3 5} = 5$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Triệt tiêu đẹp mắt!",
+      "diagnostic_explanation": "Không được gạch thẳng $3$ với $\\log_9$ mà ra $25$."
+    }
+  },
+  {
+    "id": "v2_g11_c6_p2_3",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-c6",
+    "stage": 2,
+    "metadata": {
+      "id6": "1D6H2-2",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Ôn tập chương VI",
+      "error_tags": [
+        "nham_cong_thuc"
+      ],
+      "node_role": "practice_2"
+    },
+    "prompt": {
+      "text": "Tính giá trị biểu thức $R = \\log_{27} 9 \\cdot \\log_4 8$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Tính riêng từng thừa số: $\\log_{27} 9 = \\log_{3^3}(3^2) = \\placeholder[t1]{}$; $\\log_4 8 = \\log_{2^2}(2^3) = \\placeholder[t2]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Nhân lại: $R = \\dfrac{2}{3} \\cdot \\dfrac{3}{2} = \\placeholder[ans]{}$."
+          }
+        ],
+        "slots": {
+          "t1": {
+            "accepted": [
+              "\\dfrac{2}{3}"
+            ],
+            "bank": [
+              "\\dfrac{2}{3}",
+              "\\dfrac{3}{2}",
+              "\\dfrac{1}{3}",
+              "2"
+            ]
+          },
+          "t2": {
+            "accepted": [
+              "\\dfrac{3}{2}"
+            ],
+            "bank": [
+              "\\dfrac{3}{2}",
+              "\\dfrac{2}{3}",
+              "2",
+              "4"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "1"
+            ],
+            "bank": [
+              "1",
+              "\\dfrac{4}{9}",
+              "\\dfrac{9}{4}",
+              "6"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Dùng $\\log_{a^k}(a^m) = \\dfrac{m}{k}$.",
+      "$\\log_{3^3}(3^2) = \\dfrac{2}{3}$ và $\\log_{2^2}(2^3) = \\dfrac{3}{2}$.",
+      "Nhân hai số nghịch đảo được $1$."
+    ],
+    "solution": {
+      "text": "$R = \\dfrac{2}{3} \\cdot \\dfrac{3}{2} = 1$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Quá gọn!",
+      "diagnostic_explanation": "Cẩn thận đừng đảo ngược tử và mẫu của $\\dfrac{m}{k}$."
+    }
+  },
+  {
+    "id": "v2_g11_c6_p2_4",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-c6",
+    "stage": 2,
+    "metadata": {
+      "id6": "1D6V2-3",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Ôn tập chương VI",
+      "error_tags": [
+        "nham_cong_thuc"
+      ],
+      "node_role": "practice_2"
+    },
+    "prompt": {
+      "text": "Đặt $a = \\log_2 3$. Biểu diễn $\\log_6 18$ theo $a$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Đổi sang cơ số $2$: $\\log_6 18 = \\dfrac{\\log_2(2 \\cdot 3^2)}{\\log_2(2 \\cdot 3)}$."
+          },
+          {
+            "kind": "math",
+            "text": "Tách tích thành tổng: $\\log_6 18 = \\dfrac{\\placeholder[n]{}}{\\placeholder[d]{}}$."
+          }
+        ],
+        "slots": {
+          "n": {
+            "accepted": [
+              "1 + 2a"
+            ],
+            "bank": [
+              "1 + 2a",
+              "2 + a",
+              "1 + a",
+              "2a"
+            ]
+          },
+          "d": {
+            "accepted": [
+              "1 + a"
+            ],
+            "bank": [
+              "1 + a",
+              "1 + 2a",
+              "2 + a",
+              "a"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Tách $18 = 2 \\cdot 3^2$ và $6 = 2 \\cdot 3$.",
+      "Tử: $\\log_2 2 + 2\\log_2 3 = 1 + 2a$.",
+      "Mẫu: $\\log_2 2 + \\log_2 3 = 1 + a$."
+    ],
+    "solution": {
+      "text": "$\\log_6 18 = \\dfrac{1 + 2a}{1 + a}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn bài tự luận!",
+      "diagnostic_explanation": "Đừng quên $\\log_2 2 = 1$ (không phải $0$ hay $2$)."
+    }
+  },
+  {
+    "id": "v2_g11_c6_p2_5",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-c6",
+    "stage": 2,
+    "metadata": {
+      "id6": "1D6V2-3",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Ôn tập chương VI",
+      "error_tags": [
+        "nham_cong_thuc"
+      ],
+      "node_role": "practice_2"
+    },
+    "prompt": {
+      "text": "Đặt $a = \\log_2 3$. Biểu diễn $\\log_{12} 6$ theo $a$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Đổi sang cơ số $2$: $\\log_{12} 6 = \\dfrac{\\log_2(2 \\cdot 3)}{\\log_2(2^2 \\cdot 3)}$."
+          },
+          {
+            "kind": "math",
+            "text": "Thay $\\log_2 3 = a$: $\\log_{12} 6 = \\dfrac{\\placeholder[n]{}}{\\placeholder[d]{}}$."
+          }
+        ],
+        "slots": {
+          "n": {
+            "accepted": [
+              "1 + a"
+            ],
+            "bank": [
+              "1 + a",
+              "2 + a",
+              "1 + 2a",
+              "a"
+            ]
+          },
+          "d": {
+            "accepted": [
+              "2 + a"
+            ],
+            "bank": [
+              "2 + a",
+              "1 + 2a",
+              "1 + a",
+              "2a"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Phân tích $6 = 2 \\cdot 3$ và $12 = 2^2 \\cdot 3$.",
+      "Tử: $1 + a$; mẫu: $2 + a$.",
+      "Kết quả $\\dfrac{1 + a}{2 + a}$."
+    ],
+    "solution": {
+      "text": "$\\log_{12} 6 = \\dfrac{1 + a}{2 + a}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Nhanh và chuẩn!",
+      "diagnostic_explanation": "Luôn đổi về cơ số mà đề đã cho ($2$)."
+    }
+  },
+  {
+    "id": "v2_g11_c6_p2_6",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-c6",
+    "stage": 2,
+    "metadata": {
+      "id6": "1D6H2-2",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Ôn tập chương VI",
+      "error_tags": [
+        "quen_dkxd"
+      ],
+      "node_role": "practice_2"
+    },
+    "prompt": {
+      "text": "Với $a$ là số thực **khác $0$** tùy ý, rút gọn biểu thức $T = \\log_3(9a^2)$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Tách tích: $T = \\log_3 9 + \\log_3(a^2) = \\placeholder[c]{} + \\log_3(|a|^2)$."
+          },
+          {
+            "kind": "math",
+            "text": "Hạ số mũ $2$ giữ dấu trị tuyệt đối: $T = 2 + \\placeholder[ans]{}$."
+          }
+        ],
+        "slots": {
+          "c": {
+            "accepted": [
+              "2"
+            ],
+            "bank": [
+              "2",
+              "3",
+              "9",
+              "1"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "2\\log_3|a|"
+            ],
+            "bank": [
+              "2\\log_3|a|",
+              "2\\log_3 a",
+              "\\log_3|a|",
+              "a^2"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "$\\log_3 9 = 2$.",
+      "Vì $a$ có thể âm ($a \\ne 0$), phải viết $\\log_3(a^2) = 2\\log_3|a|$.",
+      "Kết quả $2 + 2\\log_3|a|$."
+    ],
+    "solution": {
+      "text": "$T = 2 + 2\\log_3|a|$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Rất chắc! Né gọn bẫy bỏ mất trị tuyệt đối.",
+      "diagnostic_explanation": "Thử $a = -1$: $\\log_3(9) = 2 = 2 + 2\\log_3|-1|$."
+    }
+  },
+  {
+    "id": "v2_g11_c6_p2_7",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-c6",
+    "stage": 2,
+    "metadata": {
+      "id6": "1D6H2-1",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "Exambank 1D6H2-1",
+      "error_tags": [
+        "sai_dau"
+      ],
+      "node_role": "practice_2"
+    },
+    "prompt": {
+      "text": "Với $x > 0$, rút gọn biểu thức $K = 2\\ln\\sqrt{\\mathrm{e}x} - \\ln(\\mathrm{e}x^2)$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Đưa hệ số $2$ vào trong căn: $2\\ln\\sqrt{\\mathrm{e}x} = \\ln(\\mathrm{e}x) = \\placeholder[c]{} + \\ln x$."
+          },
+          {
+            "kind": "math",
+            "text": "Trừ tiếp $\\ln(\\mathrm{e}x^2) = 1 + 2\\ln x$: $K = (1 + \\ln x) - (1 + 2\\ln x) = \\placeholder[ans]{}$."
+          }
+        ],
+        "slots": {
+          "c": {
+            "accepted": [
+              "1"
+            ],
+            "bank": [
+              "1",
+              "0",
+              "2",
+              "\\mathrm{e}"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "-\\ln x"
+            ],
+            "bank": [
+              "-\\ln x",
+              "\\ln x",
+              "3\\ln x",
+              "2 - \\ln x"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Dùng $2\\ln\\sqrt{u} = \\ln((\\sqrt{u})^2) = \\ln u$.",
+      "Khai triển $\\ln(\\mathrm{e}x^2) = \\ln \\mathrm{e} + 2\\ln x = 1 + 2\\ln x$.",
+      "Trừ đi: $(1 - 1) + (1 - 2)\\ln x = -\\ln x$."
+    ],
+    "solution": {
+      "text": "$K = -\\ln x$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Rút gọn siêu đẹp!",
+      "diagnostic_explanation": "Cẩn thận phân phối dấu trừ vào cả $1$ và $2\\ln x$."
+    }
+  },
+  {
+    "id": "v2_g11_c6_s2_1",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-c6",
+    "stage": 2,
+    "metadata": {
+      "id6": "1D6H3-2",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Ôn tập chương VI",
+      "error_tags": [
+        "quen_dkxd"
+      ]
+    },
+    "prompt": {
+      "text": "Tìm tập xác định của hàm số $y = \\log_5(x^2 - 9)$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Điều kiện xác định: $x^2 - 9 > 0 \\iff (x - 3)(x + 3) > 0$."
+          },
+          {
+            "kind": "math",
+            "text": "Lấy khoảng ngoài hai nghiệm: $x < \\placeholder[l]{}$ hoặc $x > \\placeholder[r]{}$."
+          }
+        ],
+        "slots": {
+          "l": {
+            "accepted": [
+              "-3"
+            ],
+            "bank": [
+              "-3",
+              "3",
+              "-9",
+              "0"
+            ]
+          },
+          "r": {
+            "accepted": [
+              "3"
+            ],
+            "bank": [
+              "3",
+              "-3",
+              "9",
+              "0"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Nghiệm của $x^2 - 9 = 0$ là $-3$ và $3$.",
+      "Vì $a = 1 > 0$, lấy ngoài hai nghiệm.",
+      "TXĐ $(-\\infty; -3) \\cup (3; +\\infty)$."
+    ],
+    "solution": {
+      "text": "$\\mathscr{D} = (-\\infty; -3) \\cup (3; +\\infty)$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác!",
+      "diagnostic_explanation": "Đừng lấy đoạn giữa $(-3; 3)$."
+    }
+  },
+  {
+    "id": "v2_g11_c6_s2_2",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-c6",
+    "stage": 2,
+    "metadata": {
+      "id6": "1D6H3-2",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Ôn tập chương VI",
+      "error_tags": [
+        "quen_dkxd"
+      ]
+    },
+    "prompt": {
+      "text": "Tìm tập xác định của hàm số $y = \\dfrac{1}{\\ln(x - 2)}$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Điều kiện trong $\\ln$: $x - 2 > 0 \\iff x > 2$."
+          },
+          {
+            "kind": "math",
+            "text": "Điều kiện mẫu khác $0$: $\\ln(x - 2) \\ne 0 \\iff x - 2 \\ne 1 \\iff x \\ne \\placeholder[ex]{}$."
+          }
+        ],
+        "slots": {
+          "ex": {
+            "accepted": [
+              "3"
+            ],
+            "bank": [
+              "3",
+              "2",
+              "1",
+              "\\mathrm{e}"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Nhớ $\\ln u = 0 \\iff u = 1$.",
+      "Giải $x - 2 \\ne 1 \\iff x \\ne 3$.",
+      "Vậy $\\mathscr{D} = (2; +\\infty) \\setminus \\{3\\}$."
+    ],
+    "solution": {
+      "text": "$\\mathscr{D} = (2; +\\infty) \\setminus \\{3\\}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Né gọn bẫy $x = 3$!",
+      "diagnostic_explanation": "Nhiều bạn quên giải điều kiện mẫu khác $0$."
+    }
+  },
+  {
+    "id": "v2_g11_c6_s2_3",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-c6",
+    "stage": 2,
+    "metadata": {
+      "id6": "1D6H3-2",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Ôn tập chương VI",
+      "error_tags": [
+        "quen_dkxd"
+      ]
+    },
+    "prompt": {
+      "text": "Tìm tập xác định của hàm số $y = \\log_{x - 1}(5 - x)$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Điều kiện cơ số: $x - 1 > 0$ và $x - 1 \\ne 1 \\iff x > 1$ và $x \\ne \\placeholder[ex]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Điều kiện biểu thức trong log: $5 - x > 0 \\iff x < 5$."
+          },
+          {
+            "kind": "math",
+            "text": "Giao lại: $\\mathscr{D} = \\placeholder[ans]{}$."
+          }
+        ],
+        "slots": {
+          "ex": {
+            "accepted": [
+              "2"
+            ],
+            "bank": [
+              "2",
+              "1",
+              "0",
+              "5"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "(1; 5)\\setminus\\{2\\}"
+            ],
+            "bank": [
+              "(1; 5)\\setminus\\{2\\}",
+              "(1; 5)",
+              "(2; 5)",
+              "[1; 5]"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Chú ý: lần này điểm loại $x = 2$ **nằm TRONG** khoảng $(1; 5)$!",
+      "Nên phải viết loại trừ $\\setminus \\{2\\}$.",
+      "TXĐ $(1; 5) \\setminus \\{2\\}$."
+    ],
+    "solution": {
+      "text": "$\\mathscr{D} = (1; 5) \\setminus \\{2\\}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Quá sắc bén! Không sót điểm $x = 2$ nằm giữa $(1; 5)$.",
+      "diagnostic_explanation": "Luôn kiểm tra xem nghiệm cơ số $= 1$ có nằm trong khoảng giao không!"
+    }
+  },
+  {
+    "id": "v2_g11_c6_s2_4",
+    "type": "mcq",
+    "status": "published",
+    "topic_id": "g11-c6",
+    "stage": 2,
+    "metadata": {
+      "id6": "1D6V3-3",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Ôn tập chương VI",
+      "error_tags": [
+        "sai_chieu_bpt"
+      ]
+    },
+    "prompt": {
+      "text": "Quan sát đồ thị 3 hàm số mũ $y = a^x, y = b^x, y = c^x$. Nếu xét tại **$x = -1$** (phía **bên trái** trục $Oy$), đường cong nào nằm **cao nhất**?",
+      "assets": [
+        "/arena_bank/v2/assets/g11-b20_exp_3curves.svg"
+      ]
+    },
+    "interaction_data": {
+      "layout": "list",
+      "options": [
+        {
+          "id": "A",
+          "text": "Đường $y = c^x$",
+          "is_true": true
+        },
+        {
+          "id": "B",
+          "text": "Đường $y = b^x$",
+          "is_true": false
+        },
+        {
+          "id": "C",
+          "text": "Đường $y = a^x$",
+          "is_true": false
+        },
+        {
+          "id": "D",
+          "text": "Ba đường giao nhau tại $x = -1$",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Nhìn trên hình phía bên trái trục $Oy$ (tức $x < 0$).",
+      "Đường màu xanh ngọc $y = c^x$ tăng vọt lên trên khi đi sang trái!",
+      "Kiểm chứng: với $c = 0{,}5$, $c^{-1} = 2$ lớn hơn $a^{-1} < 1$ và $b^{-1} < 1$."
+    ],
+    "solution": {
+      "text": "Vì $0 < c < 1 < a < b$ nên tại $x = -1$: $c^{-1} > 1 > a^{-1} > b^{-1}$, đường $y = c^x$ cao nhất.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Đọc đồ thị cực chuẩn!",
+      "diagnostic_explanation": "Phía trái trục $Oy$ ($x < 0$), thứ tự chiều cao đảo ngược so với phía phải ($x > 0$)."
+    }
+  },
+  {
+    "id": "v2_g11_c6_s2_5",
+    "type": "mcq",
+    "status": "published",
+    "topic_id": "g11-c6",
+    "stage": 2,
+    "metadata": {
+      "id6": "1D6V3-3",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Ôn tập chương VI",
+      "error_tags": [
+        "sai_chieu_bpt"
+      ]
+    },
+    "prompt": {
+      "text": "Quan sát đồ thị 3 hàm lôgarit. Với mọi **$x > 1$**, giá trị của hàm số nào luôn **âm**?",
+      "assets": [
+        "/arena_bank/v2/assets/g11-b20_log_3curves.svg"
+      ]
+    },
+    "interaction_data": {
+      "layout": "list",
+      "options": [
+        {
+          "id": "A",
+          "text": "$y = \\log_c x$",
+          "is_true": true
+        },
+        {
+          "id": "B",
+          "text": "$y = \\log_a x$",
+          "is_true": false
+        },
+        {
+          "id": "C",
+          "text": "$y = \\log_b x$",
+          "is_true": false
+        },
+        {
+          "id": "D",
+          "text": "Cả ba hàm đều âm",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Tìm đường cong nằm **dưới trục hoành $Ox$** khi đi sang phải của điểm $x = 1$.",
+      "Đường màu xanh ngọc $y = \\log_c x$ (ứng với $0 < c < 1$) chui xuống dưới $Ox$.",
+      "Chọn A."
+    ],
+    "solution": {
+      "text": "Với $0 < c < 1$ và $x > 1$, $\\log_c x < 0$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác!",
+      "diagnostic_explanation": "Hai đường $y = \\log_a x$ và $y = \\log_b x$ đều nằm trên $Ox$ khi $x > 1$."
+    }
+  },
+  {
+    "id": "v2_g11_c6_s2_6",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-c6",
+    "stage": 2,
+    "metadata": {
+      "id6": "1D6H3-3",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Ôn tập chương VI",
+      "error_tags": [
+        "sai_chieu_bpt"
+      ]
+    },
+    "prompt": {
+      "text": "Tìm điều kiện của $a$ để hàm số $y = (3a - 2)^x$ **đồng biến** trên $\\mathbb{R}$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Điều kiện đồng biến: cơ số $3a - 2 \\placeholder[c]{} 1$."
+          },
+          {
+            "kind": "math",
+            "text": "Giải ra $3a > 3 \\iff a > \\placeholder[ans]{}$."
+          }
+        ],
+        "slots": {
+          "c": {
+            "accepted": [
+              ">"
+            ],
+            "bank": [
+              ">",
+              "\\ge",
+              "<",
+              "="
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "1"
+            ],
+            "bank": [
+              "1",
+              "\\dfrac{2}{3}",
+              "0",
+              "3"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Hàm mũ đồng biến khi cơ số $> 1$.",
+      "Chuyển $-2$ sang phải: $3a > 3$.",
+      "Chia $3$ được $a > 1$."
+    ],
+    "solution": {
+      "text": "$3a - 2 > 1 \\iff a > 1$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Nhanh gọn!",
+      "diagnostic_explanation": "Đừng giải nhầm $3a - 2 > 0$."
+    }
+  },
+  {
+    "id": "v2_g11_c6_s2_7",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-c6",
+    "stage": 2,
+    "metadata": {
+      "id6": "1D6H3-3",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Ôn tập chương VI",
+      "error_tags": [
+        "nham_cong_thuc"
+      ]
+    },
+    "prompt": {
+      "text": "Biết đồ thị hàm số $y = \\log_a x$ ($0 < a \\ne 1$) đi qua điểm $M(9; 2)$. Tìm cơ số $a$ và tính $\\log_a 27$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Thay $x = 9, y = 2$: $\\log_a 9 = 2 \\iff a^2 = 9$, vì $a > 0$ nên $a = \\placeholder[a]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Thay $a = 3$: $\\log_3 27 = \\placeholder[ans]{}$."
+          }
+        ],
+        "slots": {
+          "a": {
+            "accepted": [
+              "3"
+            ],
+            "bank": [
+              "3",
+              "-3",
+              "9",
+              "\\pm 3"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "3"
+            ],
+            "bank": [
+              "3",
+              "9",
+              "2",
+              "4"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Từ $\\log_a 9 = 2 \\iff a^2 = 9$, chọn $a > 0$ được $a = 3$.",
+      "Tính $\\log_3 27 = \\log_3(3^3) = 3$.",
+      "Kết quả $3$."
+    ],
+    "solution": {
+      "text": "$a = 3$ và $\\log_3 27 = 3$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác!",
+      "diagnostic_explanation": "Nhớ loại nghiệm âm $a = -3$."
+    }
+  },
+  {
+    "id": "v2_g11_c6_p3_1",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-c6",
+    "stage": 2,
+    "metadata": {
+      "id6": "1D6H4-2",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Ôn tập chương VI",
+      "error_tags": [
+        "loi_tinh_toan"
+      ],
+      "node_role": "practice_3"
+    },
+    "prompt": {
+      "text": "Giải phương trình mũ $2^{2x - 3} = 32$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Đưa về cùng cơ số $2$: $2^{2x - 3} = 2^k$ với $k = \\placeholder[k]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Giải $2x - 3 = 5 \\iff 2x = 8 \\iff x = \\placeholder[ans]{}$."
+          }
+        ],
+        "slots": {
+          "k": {
+            "accepted": [
+              "5"
+            ],
+            "bank": [
+              "5",
+              "4",
+              "6",
+              "16"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "4"
+            ],
+            "bank": [
+              "4",
+              "1",
+              "5",
+              "8"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Viết $32 = 2^5$.",
+      "Chuyển $-3$ sang phải: $2x = 8$.",
+      "Vậy $x = 4$."
+    ],
+    "solution": {
+      "text": "$x = 4$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Nhanh gọn!",
+      "diagnostic_explanation": "Kiểm tra $2^{2\\cdot 4 - 3} = 2^5 = 32$."
+    }
+  },
+  {
+    "id": "v2_g11_c6_p3_2",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-c6",
+    "stage": 2,
+    "metadata": {
+      "id6": "1D6H4-4",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Ôn tập chương VI",
+      "error_tags": [
+        "loi_tinh_toan"
+      ],
+      "node_role": "practice_3"
+    },
+    "prompt": {
+      "text": "Giải phương trình $25^x - 6 \\cdot 5^x + 5 = 0$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Đặt $t = 5^x$ ($t > 0$): $t^2 - 6t + 5 = 0 \\iff t = 1$ hoặc $t = \\placeholder[t2]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Trả biến $x$: $x = 0$ hoặc $x = \\placeholder[x2]{}$."
+          }
+        ],
+        "slots": {
+          "t2": {
+            "accepted": [
+              "5"
+            ],
+            "bank": [
+              "5",
+              "-5",
+              "6",
+              "1"
+            ]
+          },
+          "x2": {
+            "accepted": [
+              "1"
+            ],
+            "bank": [
+              "1",
+              "5",
+              "0",
+              "2"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Phân tích $(t - 1)(t - 5) = 0$.",
+      "Cả $t = 1$ và $t = 5$ đều dương.",
+      "Giải $5^x = 1 \\implies x = 0$; $5^x = 5 \\implies x = 1$."
+    ],
+    "solution": {
+      "text": "Nghiệm $x = 0$ và $x = 1$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác!",
+      "diagnostic_explanation": "Nhớ bước trả lại biến $x = \\log_5 t$."
+    }
+  },
+  {
+    "id": "v2_g11_c6_p3_3",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-c6",
+    "stage": 2,
+    "metadata": {
+      "id6": "1D6H4-4",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Ôn tập chương VI",
+      "error_tags": [
+        "quen_dkxd"
+      ],
+      "node_role": "practice_3"
+    },
+    "prompt": {
+      "text": "Giải phương trình $\\log_2(x + 3) + \\log_2(x - 1) = 5$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "ĐKXĐ: $x > 1$. Gộp tích: $(x + 3)(x - 1) = 2^5 = \\placeholder[r]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Rút gọn: $x^2 + 2x - 35 = 0 \\iff x = -7$ (loại) hoặc $x = \\placeholder[ans]{}$ (nhận)."
+          }
+        ],
+        "slots": {
+          "r": {
+            "accepted": [
+              "32"
+            ],
+            "bank": [
+              "32",
+              "10",
+              "25",
+              "16"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "5"
+            ],
+            "bank": [
+              "5",
+              "-7",
+              "7",
+              "-5"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Tính $2^5 = 32$, khai triển $x^2 + 2x - 3 = 32$.",
+      "Phân tích $(x + 7)(x - 5) = 0$.",
+      "Loại $x = -7$ vì ĐKXĐ $x > 1$."
+    ],
+    "solution": {
+      "text": "Nghiệm duy nhất $x = 5$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Rất chắc tay!",
+      "diagnostic_explanation": "Luôn loại nghiệm ngoại lai sau khi gộp log."
+    }
+  },
+  {
+    "id": "v2_g11_c6_p3_4",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-c6",
+    "stage": 2,
+    "metadata": {
+      "id6": "1D6H4-4",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Ôn tập chương VI",
+      "error_tags": [
+        "loi_tinh_toan"
+      ],
+      "node_role": "practice_3"
+    },
+    "prompt": {
+      "text": "Giải phương trình $\\log_3^2 x - 4\\log_3 x + 3 = 0$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "ĐKXĐ: $x > 0$. Đặt $t = \\log_3 x$: $t^2 - 4t + 3 = 0 \\iff t = 1$ hoặc $t = \\placeholder[t2]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Trả biến $x = 3^t$: $x = 3$ hoặc $x = \\placeholder[x2]{}$."
+          }
+        ],
+        "slots": {
+          "t2": {
+            "accepted": [
+              "3"
+            ],
+            "bank": [
+              "3",
+              "-3",
+              "4",
+              "2"
+            ]
+          },
+          "x2": {
+            "accepted": [
+              "27"
+            ],
+            "bank": [
+              "27",
+              "9",
+              "3",
+              "81"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Giải $(t - 1)(t - 3) = 0 \\implies t \\in \\{1; 3\\}$.",
+      "Tính $x = 3^1 = 3$ và $x = 3^3 = 27$.",
+      "Cả hai đều dương."
+    ],
+    "solution": {
+      "text": "Nghiệm $x = 3$ và $x = 27$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác!",
+      "diagnostic_explanation": "Đừng nhầm $3^3 = 9$."
+    }
+  },
+  {
+    "id": "v2_g11_c6_p3_5",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-c6",
+    "stage": 2,
+    "metadata": {
+      "id6": "1D6H4-5",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Ôn tập chương VI",
+      "error_tags": [
+        "sai_chieu_bpt"
+      ],
+      "node_role": "practice_3"
+    },
+    "prompt": {
+      "text": "Giải bất phương trình $\\left(\\dfrac{1}{5}\\right)^{x + 1} > \\dfrac{1}{125}$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Viết $\\dfrac{1}{125} = \\left(\\dfrac{1}{5}\\right)^k$ với $k = \\placeholder[k]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Cơ số $\\dfrac{1}{5} < 1$, **đổi chiều**: $x + 1 < 3 \\iff x < \\placeholder[ans]{}$."
+          }
+        ],
+        "slots": {
+          "k": {
+            "accepted": [
+              "3"
+            ],
+            "bank": [
+              "3",
+              "-3",
+              "5",
+              "2"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "2"
+            ],
+            "bank": [
+              "2",
+              "4",
+              "-2",
+              "3"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "$5^3 = 125 \\implies \\dfrac{1}{125} = \\left(\\dfrac{1}{5}\\right)^3$.",
+      "Đổi chiều bất phương trình được $x + 1 < 3$.",
+      "Giải ra $x < 2$."
+    ],
+    "solution": {
+      "text": "Tập nghiệm $(-\\infty; 2)$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác!",
+      "diagnostic_explanation": "Cơ số $1/5 \\in (0; 1)$ luôn đảo chiều."
+    }
+  },
+  {
+    "id": "v2_g11_c6_p3_6",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-c6",
+    "stage": 2,
+    "metadata": {
+      "id6": "1D6H4-5",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Ôn tập chương VI",
+      "error_tags": [
+        "quen_dkxd"
+      ],
+      "node_role": "practice_3"
+    },
+    "prompt": {
+      "text": "Giải bất phương trình $\\log_3(2x - 1) \\le 2$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "ĐKXĐ: $2x - 1 > 0 \\iff x > \\placeholder[l]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Vì cơ số $3 > 1$: $2x - 1 \\le 3^2 = 9 \\iff x \\le \\placeholder[r]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Tập nghiệm là $\\left(\\dfrac{1}{2}; 5\\right]$."
+          }
+        ],
+        "slots": {
+          "l": {
+            "accepted": [
+              "\\dfrac{1}{2}"
+            ],
+            "bank": [
+              "\\dfrac{1}{2}",
+              "0",
+              "1",
+              "-\\dfrac{1}{2}"
+            ]
+          },
+          "r": {
+            "accepted": [
+              "5"
+            ],
+            "bank": [
+              "5",
+              "4",
+              "3",
+              "9"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "ĐKXĐ: $x > \\dfrac{1}{2}$ (ngoặc tròn).",
+      "Giải $2x - 1 \\le 9 \\iff 2x \\le 10 \\iff x \\le 5$ (ngoặc vuông).",
+      "Kết hợp: $\\left(\\dfrac{1}{2}; 5\\right]$."
+    ],
+    "solution": {
+      "text": "Tập nghiệm $\\left(\\dfrac{1}{2}; 5\\right]$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác cả ngoặc tròn lẫn ngoặc vuông!",
+      "diagnostic_explanation": "Đừng lấy ngoặc vuông tại $\\dfrac{1}{2}$."
+    }
+  },
+  {
+    "id": "v2_g11_c6_p3_7",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-c6",
+    "stage": 2,
+    "metadata": {
+      "id6": "1D6H4-5",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Ôn tập chương VI",
+      "error_tags": [
+        "sai_chieu_bpt",
+        "quen_dkxd"
+      ],
+      "node_role": "practice_3"
+    },
+    "prompt": {
+      "text": "Giải bất phương trình $\\log_{\\tfrac{1}{2}}(x - 2) \\ge -1$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "ĐKXĐ: $x > 2$. Đổi $-1 = \\log_{\\tfrac{1}{2}}(\\placeholder[v]{})$."
+          },
+          {
+            "kind": "math",
+            "text": "Vì $0 < \\dfrac{1}{2} < 1$, **đổi chiều**: $x - 2 \\le 2 \\iff x \\le \\placeholder[r]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Kết hợp ĐKXĐ được tập nghiệm $(2; 4]$."
+          }
+        ],
+        "slots": {
+          "v": {
+            "accepted": [
+              "2"
+            ],
+            "bank": [
+              "2",
+              "\\dfrac{1}{2}",
+              "-2",
+              "1"
+            ]
+          },
+          "r": {
+            "accepted": [
+              "4"
+            ],
+            "bank": [
+              "4",
+              "2",
+              "3",
+              "0"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "$\\left(\\dfrac{1}{2}\\right)^{-1} = 2$.",
+      "Đổi chiều: $x - 2 \\le 2 \\iff x \\le 4$.",
+      "Giao $x > 2$ được $(2; 4]$."
+    ],
+    "solution": {
+      "text": "Tập nghiệm $(2; 4]$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Quá mượt! Đủ cả đổi chiều và chặn ĐKXĐ.",
+      "diagnostic_explanation": "Kiểm tra $x = 4$: $\\log_{1/2}(2) = -1$ (đúng dấu $=$)."
+    }
+  },
+  {
+    "id": "v2_g11_c6_s3_1",
+    "type": "spot_the_mistake",
+    "status": "published",
+    "topic_id": "g11-c6",
+    "stage": 3,
+    "metadata": {
+      "id6": "1D6H2-2",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 20,
+      "source": "SGK KNTT 2026 - Ôn tập chương VI",
+      "error_tags": [
+        "quen_dkxd"
+      ]
+    },
+    "prompt": {
+      "text": "Xét lời giải phương trình $\\log_3(x^2) = 2$ dưới đây. **Bài giải này sai từ bước nào?**",
+      "assets": []
+    },
+    "interaction_data": {
+      "solution_lines": [
+        {
+          "id": "L1",
+          "content": "Hạ số mũ $2$ ra ngoài: $2\\log_3 x = 2$."
+        },
+        {
+          "id": "L2",
+          "content": "Chia hai vế cho $2$: $\\log_3 x = 1$."
+        },
+        {
+          "id": "L3",
+          "content": "Suy ra nghiệm duy nhất $x = 3$."
+        }
+      ],
+      "mistake_line_id": "L1",
+      "corrected_line": "Phải giữ trị tuyệt đối: $2\\log_3|x| = 2 \\iff |x| = 3 \\iff x = \\pm 3$!"
+    },
+    "socratic_hints": [
+      "Thử $x = -3$ vào đề bài gốc: $\\log_3((-3)^2) = \\log_3 9 = 2$ (đúng!).",
+      "Ở bước nào nghiệm âm $-3$ bị biến mất?",
+      "L1 sai."
+    ],
+    "solution": {
+      "text": "L1 sai vì quên $|x|$. Đúng: $x = 3$ hoặc $x = -3$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Bắt gọn lỗi mất nghiệm âm!",
+      "diagnostic_explanation": "ĐKXĐ của $\\log_3(x^2)$ là $x \\ne 0$, không phải $x > 0$!"
+    }
+  },
+  {
+    "id": "v2_g11_c6_s3_2",
+    "type": "spot_the_mistake",
+    "status": "published",
+    "topic_id": "g11-c6",
+    "stage": 3,
+    "metadata": {
+      "id6": "1D6H4-5",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 20,
+      "source": "SGK KNTT 2026 - Ôn tập chương VI",
+      "error_tags": [
+        "quen_dkxd"
+      ]
+    },
+    "prompt": {
+      "text": "Xét lời giải bất phương trình $\\log_2(x - 3) < 1$ dưới đây. **Bài giải này sai từ bước nào?**",
+      "assets": []
+    },
+    "interaction_data": {
+      "solution_lines": [
+        {
+          "id": "L1",
+          "content": "Viết $1 = \\log_2 2$, ta có $\\log_2(x - 3) < \\log_2 2$."
+        },
+        {
+          "id": "L2",
+          "content": "Vì cơ số $2 > 1$, bỏ lôgarit được $x - 3 < 2 \\iff x < 5$."
+        },
+        {
+          "id": "L3",
+          "content": "Kết luận tập nghiệm là $(-\\infty; 5)$."
+        }
+      ],
+      "mistake_line_id": "L3",
+      "corrected_line": "Quên giao ĐKXĐ **$x > 3$**! Tập nghiệm đúng là $(3; 5)$!"
+    },
+    "socratic_hints": [
+      "Thử $x = 2$ (thuộc $(-\\infty; 5)$) vào đề: $\\log_2(-1)$ vô nghĩa!",
+      "L1 và L2 đúng, thiếu bước chặn dưới ở kết luận L3.",
+      "L3 sai."
+    ],
+    "solution": {
+      "text": "L3 sai vì quên ĐKXĐ $x > 3$. Đúng: $S = (3; 5)$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Tỉnh táo tuyệt đối!",
+      "diagnostic_explanation": "BPT lôgarit luôn phải có chặn dưới từ ĐKXĐ."
+    }
+  },
+  {
+    "id": "v2_g11_c6_s3_3",
+    "type": "spot_the_mistake",
+    "status": "published",
+    "topic_id": "g11-c6",
+    "stage": 3,
+    "metadata": {
+      "id6": "1D6H1-1",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 20,
+      "source": "SGK KNTT 2026 - Ôn tập chương VI",
+      "error_tags": [
+        "nham_cong_thuc"
+      ]
+    },
+    "prompt": {
+      "text": "Xét lời giải tính $S = 2^3 + 3^3$ dưới đây. **Bài giải này sai từ bước nào?**",
+      "assets": []
+    },
+    "interaction_data": {
+      "solution_lines": [
+        {
+          "id": "L1",
+          "content": "Nhận thấy hai lũy thừa có cùng số mũ $3$."
+        },
+        {
+          "id": "L2",
+          "content": "Gộp hai cơ số lại: $S = (2 + 3)^3 = 5^3$."
+        },
+        {
+          "id": "L3",
+          "content": "Kết luận $S = 125$."
+        }
+      ],
+      "mistake_line_id": "L2",
+      "corrected_line": "Không gộp cơ số qua phép cộng! Đúng: $S = 8 + 27 = 35$!"
+    },
+    "socratic_hints": [
+      "Tính trực tiếp $2^3 = 8$ và $3^3 = 27$.",
+      "Tính chất $a^n \\cdot b^n = (ab)^n$ chỉ đúng cho **phép nhân**.",
+      "L2 sai."
+    ],
+    "solution": {
+      "text": "L2 sai. Giá trị đúng là $8 + 27 = 35$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Bắt gọn bẫy gộp cơ số!",
+      "diagnostic_explanation": "Phép cộng không bao giờ gộp được lũy thừa."
+    }
+  },
+  {
+    "id": "v2_g11_c6_s3_4",
+    "type": "ordering_steps",
+    "status": "published",
+    "topic_id": "g11-c6",
+    "stage": 3,
+    "metadata": {
+      "id6": "1D6H4-4",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 20,
+      "source": "SGK KNTT 2026 - Ôn tập chương VI",
+      "error_tags": [
+        "quen_dkxd"
+      ]
+    },
+    "prompt": {
+      "text": "Sắp xếp đúng thứ tự **4 bước giải** phương trình mũ đặt ẩn phụ $4^x - 6\\cdot 2^x + 8 = 0$:",
+      "assets": []
+    },
+    "interaction_data": {
+      "steps": [
+        {
+          "id": "st3",
+          "content": "Giải $t^2 - 6t + 8 = 0$ được $t = 2$ hoặc $t = 4$ (đều nhận)."
+        },
+        {
+          "id": "st1",
+          "content": "Đặt $t = 2^x$ kèm điều kiện $t > 0$."
+        },
+        {
+          "id": "st4",
+          "content": "Trả lại biến $x = \\log_2 t$: thu được $x = 1$ và $x = 2$."
+        },
+        {
+          "id": "st2",
+          "content": "Thay $4^x = t^2$ để đưa về phương trình bậc hai theo $t$."
+        }
+      ],
+      "correct_order": [
+        "st1",
+        "st2",
+        "st3",
+        "st4"
+      ]
+    },
+    "socratic_hints": [
+      "Bước 1 luôn là đặt ẩn phụ kèm điều kiện $t > 0$.",
+      "Kế đến thay vào PT, giải $t$, rồi cuối cùng mới trả lại $x$.",
+      "Thứ tự st1 → st2 → st3 → st4."
+    ],
+    "solution": {
+      "text": "Đặt $t > 0$ → lập PT theo $t$ → giải $t$ → trả lại biến $x$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Quy trình chuẩn mực!",
+      "diagnostic_explanation": "Không bao giờ quên điều kiện $t > 0$ và bước trả lại biến $x$."
+    }
+  },
+  {
+    "id": "v2_g11_c6_s3_5",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-c6",
+    "stage": 3,
+    "metadata": {
+      "id6": "1D6V4-6",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "van_dung",
+      "content_focus": "toan_thuc_te",
+      "xp_reward": 20,
+      "source": "Exambank 1D6C3-5",
+      "error_tags": [
+        "loi_tinh_toan"
+      ]
+    },
+    "prompt": {
+      "text": "Gửi $200$ triệu đồng lãi kép $7\\%$/năm. Tính tổng số tiền nhận được sau đúng **$2$ năm**.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Áp dụng công thức: $A = 200 \\cdot (1 + 0{,}07)^2 = 200 \\cdot \\placeholder[sq]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Nhân ra kết quả: $A = \\placeholder[ans]{}$ (triệu đồng)."
+          }
+        ],
+        "slots": {
+          "sq": {
+            "accepted": [
+              "1{,}1449"
+            ],
+            "bank": [
+              "1{,}1449",
+              "1{,}14",
+              "1{,}49",
+              "1{,}0749"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "228{,}98"
+            ],
+            "bank": [
+              "228{,}98",
+              "228",
+              "214",
+              "249"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Khai triển $(1 + 0{,}07)^2 = 1 + 0{,}14 + 0{,}0049 = 1{,}1449$.",
+      "Nhân $200 \\cdot 1{,}1449 = 228{,}98$ triệu đồng.",
+      "Lãi kép nhiều hơn lãi đơn ($228$ triệu) đúng $0{,}98$ triệu."
+    ],
+    "solution": {
+      "text": "$A = 200 \\cdot 1{,}1449 = 228{,}98$ triệu đồng.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Tính nhẩm quá siêu!",
+      "diagnostic_explanation": "Cẩn thận quên số hạng $0{,}07^2 = 0{,}0049$."
+    }
+  },
+  {
+    "id": "v2_g11_c6_s3_6",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-c6",
+    "stage": 3,
+    "metadata": {
+      "id6": "1D6H2-5",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "van_dung",
+      "content_focus": "toan_thuc_te",
+      "xp_reward": 20,
+      "source": "SGK KNTT 2026 - Ôn tập chương VI",
+      "error_tags": [
+        "nham_cong_thuc"
+      ]
+    },
+    "prompt": {
+      "text": "Mức cường độ âm $L = 10\\log\\dfrac{I}{I_0}$ (dB). Nếu cường độ âm $I$ tăng gấp **$100$ lần**, mức cường độ âm tăng thêm bao nhiêu dB?",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Độ tăng: $L' - L = 10\\log(100) = 10 \\cdot \\placeholder[k]{} = \\placeholder[ans]{}$ (dB)."
+          }
+        ],
+        "slots": {
+          "k": {
+            "accepted": [
+              "2"
+            ],
+            "bank": [
+              "2",
+              "10",
+              "100",
+              "3"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "20"
+            ],
+            "bank": [
+              "20",
+              "100",
+              "2",
+              "30"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Dùng hiệu $L' - L = 10\\log\\dfrac{I'}{I} = 10\\log 100$.",
+      "$\\log 100 = \\log(10^2) = 2$.",
+      "Nhân với $10$ được $20$ dB."
+    ],
+    "solution": {
+      "text": "Tăng thêm $20$ dB.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Nhanh gọn, chính xác!",
+      "diagnostic_explanation": "Đừng quên nhân $10$ phía trước $\\log$."
+    }
+  },
+  {
+    "id": "v2_g11_c6_s3_7",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-c6",
+    "stage": 3,
+    "metadata": {
+      "id6": "1D6V4-6",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "van_dung",
+      "content_focus": "toan_thuc_te",
+      "xp_reward": 20,
+      "source": "SGK KNTT 2026 - Ôn tập chương VI",
+      "error_tags": [
+        "loi_tinh_toan"
+      ]
+    },
+    "prompt": {
+      "text": "Một mẫu chất phóng xạ ban đầu $120$ g có chu kỳ bán rã $10$ ngày, tuân theo $m(t) = 120 \\cdot \\left(\\dfrac{1}{2}\\right)^{\\tfrac{t}{10}}$. Hỏi sau bao nhiêu ngày khối lượng còn **$15$ g**?",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Chia hai vế cho $120$: $\\left(\\dfrac{1}{2}\\right)^{\\tfrac{t}{10}} = \\dfrac{15}{120} = \\dfrac{1}{\\placeholder[d]{}} = \\left(\\dfrac{1}{2}\\right)^3$."
+          },
+          {
+            "kind": "math",
+            "text": "Suy ra $\\dfrac{t}{10} = 3 \\iff t = \\placeholder[ans]{}$ (ngày)."
+          }
+        ],
+        "slots": {
+          "d": {
+            "accepted": [
+              "8"
+            ],
+            "bank": [
+              "8",
+              "4",
+              "16",
+              "6"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "30"
+            ],
+            "bank": [
+              "30",
+              "20",
+              "40",
+              "15"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Rút gọn $\\dfrac{15}{120} = \\dfrac{1}{8} = \\left(\\dfrac{1}{2}\\right)^3$.",
+      "Nhân $3 \\cdot 10 = 30$ ngày.",
+      "Kiểm tra: $120 \\to 60 \\to 30 \\to 15$."
+    ],
+    "solution": {
+      "text": "$t = 30$ ngày.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn thực tế Vật lý & Toán!",
+      "diagnostic_explanation": "Mỗi chu kỳ $10$ ngày khối lượng giảm một nửa."
+    }
+  },
+  {
+    "id": "v2_g11_c6_s4_1",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-c6",
+    "stage": 4,
+    "metadata": {
+      "id6": "1D6V3-2",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "van_dung_cao",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 30,
+      "source": "SGK KNTT 2026 - Ôn tập chương VI (tham số m)",
+      "error_tags": [
+        "quen_dkxd"
+      ]
+    },
+    "prompt": {
+      "text": "Có bao nhiêu **giá trị nguyên của tham số $m$** để hàm số $y = \\log_2(x^2 + 2mx + 9)$ có tập xác định $\\mathbb{R}$?",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Cần $x^2 + 2mx + 9 > 0\\; \\forall x \\in \\mathbb{R} \\iff \\Delta' = m^2 - 9 \\placeholder[c]{} 0$."
+          },
+          {
+            "kind": "math",
+            "text": "Giải ra $-3 < m < 3$. Các số nguyên là $\\{-2;-1;0;1;2\\}$, gồm $\\placeholder[ans]{}$ giá trị."
+          }
+        ],
+        "slots": {
+          "c": {
+            "accepted": [
+              "<"
+            ],
+            "bank": [
+              "<",
+              "\\le",
+              ">",
+              "\\ge"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "5"
+            ],
+            "bank": [
+              "5",
+              "7",
+              "6",
+              "4"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Dùng $\\Delta' < 0$ (nghiêm ngặt để biểu thức luôn $> 0$, không chạm $0$).",
+      "Giải $m^2 < 9 \\iff -3 < m < 3$.",
+      "Đếm $-2, -1, 0, 1, 2$ được $5$ số nguyên."
+    ],
+    "solution": {
+      "text": "Có **5** giá trị nguyên của $m$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn bài tham số $m$!",
+      "diagnostic_explanation": "Cẩn thận đừng lấy cả $-3$ và $3$."
+    }
+  },
+  {
+    "id": "v2_g11_c6_s4_2",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-c6",
+    "stage": 4,
+    "metadata": {
+      "id6": "1D6V4-1",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "van_dung_cao",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 30,
+      "source": "SGK KNTT 2026 - Ôn tập chương VI (tham số m)",
+      "error_tags": [
+        "quen_dkxd"
+      ]
+    },
+    "prompt": {
+      "text": "Tìm tất cả giá trị của **tham số $m$** để phương trình $2^{x^2} = m + 3$ có nghiệm thực.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Vì $x^2 \\ge 0$ nên $2^{x^2} \\ge 2^0 = \\placeholder[lo]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Phương trình có nghiệm khi $m + 3 \\ge 1 \\iff m \\ge \\placeholder[ans]{}$."
+          }
+        ],
+        "slots": {
+          "lo": {
+            "accepted": [
+              "1"
+            ],
+            "bank": [
+              "1",
+              "0",
+              "2",
+              "3"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "-2"
+            ],
+            "bank": [
+              "-2",
+              "-3",
+              "2",
+              "-1"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Đánh giá GTNN của $2^{x^2}$ đạt tại $x = 0$: $2^0 = 1$.",
+      "Nên $m + 3 \\ge 1$ (có dấu $=$!).",
+      "Giải ra $m \\ge -2$."
+    ],
+    "solution": {
+      "text": "$m \\ge -2$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Né gọn bẫy $m > -3$!",
+      "diagnostic_explanation": "Tại $m = -2$, phương trình có nghiệm $x = 0$."
+    }
+  },
+  {
+    "id": "v2_g11_c6_s4_3",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-c6",
+    "stage": 4,
+    "metadata": {
+      "id6": "1D6V4-4",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "van_dung_cao",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 30,
+      "source": "SGK KNTT 2026 - Ôn tập chương VI (tham số m)",
+      "error_tags": [
+        "quen_dkxd"
+      ]
+    },
+    "prompt": {
+      "text": "Tìm **tham số $m$** để phương trình $9^x - 2m \\cdot 3^x + 4 = 0$ có **hai nghiệm thực phân biệt**.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Đặt $t = 3^x$ ($t > 0$): cần $t^2 - 2mt + 4 = 0$ có hai nghiệm dương phân biệt."
+          },
+          {
+            "kind": "math",
+            "text": "Điều kiện Viète: $\\Delta' = m^2 - 4 > 0$, $S = 2m > 0$ và $P = 4 > 0$."
+          },
+          {
+            "kind": "math",
+            "text": "Giao các điều kiện được $m > \\placeholder[ans]{}$."
+          }
+        ],
+        "slots": {
+          "ans": {
+            "accepted": [
+              "2"
+            ],
+            "bank": [
+              "2",
+              "-2",
+              "4",
+              "0"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "$\\Delta' > 0 \\iff m < -2$ hoặc $m > 2$.",
+      "Giao thêm $S = 2m > 0 \\iff m > 0$.",
+      "Chỉ còn $m > 2$."
+    ],
+    "solution": {
+      "text": "$m > 2$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác! Luôn kèm điều kiện $S > 0, P > 0$.",
+      "diagnostic_explanation": "Đừng giữ nhánh $m < -2$ vì lúc đó cả hai nghiệm $t$ đều âm."
+    }
+  },
+  {
+    "id": "v2_g11_c6_s4_4",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-c6",
+    "stage": 4,
+    "metadata": {
+      "id6": "1D6V1-3",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "van_dung",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 25,
+      "source": "SGK KNTT 2026 - Ôn tập chương VI",
+      "error_tags": [
+        "bay_ly_thuyet"
+      ]
+    },
+    "prompt": {
+      "text": "Biết $25^x + 25^{-x} = 23$. Tính giá trị biểu thức $P = 5^x + 5^{-x}$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Bình phương: $P^2 = 25^x + 25^{-x} + 2 = 23 + 2 = \\placeholder[sq]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Vì $P > 0$ nên $P = \\placeholder[ans]{}$."
+          }
+        ],
+        "slots": {
+          "sq": {
+            "accepted": [
+              "25"
+            ],
+            "bank": [
+              "25",
+              "21",
+              "23",
+              "24"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "5"
+            ],
+            "bank": [
+              "5",
+              "\\pm 5",
+              "-5",
+              "25"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Dùng $(5^x + 5^{-x})^2 = 25^x + 25^{-x} + 2 \\cdot 5^x \\cdot 5^{-x}$.",
+      "Vì $5^x \\cdot 5^{-x} = 1$, được $P^2 = 25$.",
+      "Do $P > 0$, loại $-5$, nhận $5$."
+    ],
+    "solution": {
+      "text": "$P = 5$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Quá mượt!",
+      "diagnostic_explanation": "Không bao giờ chọn $\\pm 5$ khi biểu thức là tổng hai hàm mũ."
+    }
+  },
+  {
+    "id": "v2_g11_c6_s4_5",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-c6",
+    "stage": 4,
+    "metadata": {
+      "id6": "1D6C2-2",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "van_dung_cao",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 30,
+      "source": "SGK KNTT 2026 - Ôn tập chương VI",
+      "error_tags": [
+        "nham_cong_thuc"
+      ]
+    },
+    "prompt": {
+      "text": "Cho $x, y > 0$ thỏa mãn $\\log_2 x + \\log_2 y = 4$. Tìm **giá trị nhỏ nhất** của tổng $S = x + y$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Gộp tổng lôgarit: $\\log_2(xy) = 4 \\iff xy = 2^4 = \\placeholder[p]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Áp dụng bất đẳng thức AM–GM (Cô-si): $x + y \\ge 2\\sqrt{xy} = 2\\sqrt{16} = \\placeholder[ans]{}$."
+          }
+        ],
+        "slots": {
+          "p": {
+            "accepted": [
+              "16"
+            ],
+            "bank": [
+              "16",
+              "8",
+              "4",
+              "32"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "8"
+            ],
+            "bank": [
+              "8",
+              "16",
+              "4",
+              "32"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Dùng $\\log_2 x + \\log_2 y = \\log_2(xy) = 4 \\implies xy = 16$.",
+      "Vì $x, y > 0$, dùng AM–GM: $x + y \\ge 2\\sqrt{xy}$.",
+      "Dấu bằng xảy ra tại $x = y = 4$."
+    ],
+    "solution": {
+      "text": "GTNN của $x + y$ là $8$ (đạt khi $x = y = 4$).",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Phối hợp log & AM–GM tuyệt đẹp!",
+      "diagnostic_explanation": "Đừng quên nhân $2$ trước căn $\\sqrt{16}$ trong bất đẳng thức AM–GM."
+    }
+  },
+  {
+    "id": "v2_g11_c6_s4_6",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-c6",
+    "stage": 4,
+    "metadata": {
+      "id6": "1D6H4-4",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "van_dung",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 25,
+      "source": "SGK KNTT 2026 - Ôn tập chương VI",
+      "error_tags": [
+        "loi_tinh_toan"
+      ]
+    },
+    "prompt": {
+      "text": "Phương trình $\\log_2^2 x - 5\\log_2 x + 4 = 0$ có hai nghiệm $x_1, x_2$. Tính **tổng hai nghiệm** $x_1 + x_2$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Đặt $t = \\log_2 x$: $t^2 - 5t + 4 = 0 \\iff t = 1$ hoặc $t = \\placeholder[t2]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Trả biến $x = 2^t$: $x_1 = 2$, $x_2 = 16$. Vậy $x_1 + x_2 = \\placeholder[ans]{}$."
+          }
+        ],
+        "slots": {
+          "t2": {
+            "accepted": [
+              "4"
+            ],
+            "bank": [
+              "4",
+              "-4",
+              "5",
+              "2"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "18"
+            ],
+            "bank": [
+              "18",
+              "5",
+              "32",
+              "10"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Cẩn thận! Viète $t_1 + t_2 = 5$ cho ta **tích** $x_1 x_2 = 2^5 = 32$, KHÔNG phải tổng $x_1 + x_2$!",
+      "Giải cụ thể $t = 1 \\implies x_1 = 2$ và $t = 4 \\implies x_2 = 16$.",
+      "Cộng lại: $2 + 16 = 18$."
+    ],
+    "solution": {
+      "text": "$x_1 + x_2 = 2 + 16 = 18$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Né gọn bẫy Viète $t_1 + t_2 = 5$!",
+      "diagnostic_explanation": "Với phương trình ẩn phụ $t = \\log_a x$, muốn tính $x_1 + x_2$ phải giải rõ $x_1, x_2$."
+    }
+  },
+  {
+    "id": "v2_g11_c6_s4_7",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-c6",
+    "stage": 4,
+    "metadata": {
+      "id6": "1D6V2-2",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "van_dung_cao",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 30,
+      "source": "SGK KNTT 2026 - Ôn tập chương VI (Về đích)",
+      "error_tags": [
+        "sai_dau",
+        "nham_cong_thuc"
+      ]
+    },
+    "prompt": {
+      "text": "Cho hàm số $g(x) = \\log_3\\left(\\dfrac{x}{x + 1}\\right)$. Tính tổng $S = g(1) + g(2) + \\cdots + g(26)$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Gộp tổng thành tích: $S = \\log_3\\left(\\dfrac{1}{2} \\cdot \\dfrac{2}{3} \\cdot \\dfrac{3}{4} \\cdots \\dfrac{26}{27}\\right)$."
+          },
+          {
+            "kind": "math",
+            "text": "Giản ước dây chuyền còn $S = \\log_3\\Big(\\dfrac{1}{\\placeholder[d]{}}\\Big) = \\placeholder[ans]{}$."
+          }
+        ],
+        "slots": {
+          "d": {
+            "accepted": [
+              "27"
+            ],
+            "bank": [
+              "27",
+              "26",
+              "9",
+              "81"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "-3"
+            ],
+            "bank": [
+              "-3",
+              "3",
+              "-9",
+              "27"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Mẫu số trước triệt tiêu tử số sau: $2/2, 3/3, \\ldots, 26/26$.",
+      "Còn lại $\\dfrac{1}{27} = 3^{-3}$.",
+      "Vậy $\\log_3(3^{-3}) = -3$."
+    ],
+    "solution": {
+      "text": "$S = \\log_3\\left(\\dfrac{1}{27}\\right) = -3$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "CHÚC MỪNG HOÀN THÀNH TRỌN BỘ CHƯƠNG VI LỚP 11 (224 câu + 5 SVG)!",
+      "diagnostic_explanation": "Cẩn thận dấu âm của $\\log_3(1/27) = -3$."
+    }
+  }
+]

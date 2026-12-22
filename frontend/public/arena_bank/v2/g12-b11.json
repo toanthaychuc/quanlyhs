@@ -1,0 +1,5696 @@
+[
+  {
+    "id": "v2_g12_b11_s1_1",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b11",
+    "stage": 1,
+    "metadata": {
+      "id6": "2D4N1-1",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Định nghĩa Nguyên hàm",
+      "error_tags": [
+        "quen_hang_so_c"
+      ]
+    },
+    "prompt": {
+      "text": "Chạm chọn từ thích hợp để hoàn thiện định nghĩa **nguyên hàm** của hàm số $f(x)$ trên khoảng $K$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "\\text{Hàm } F(x) \\text{ là một nguyên hàm của } f(x) \\text{ nếu } \\;\\placeholder[s1]{}\\; \\text{; họ nguyên hàm là } \\;\\placeholder[s2]{}",
+      "word_bank": [
+        "F'(x) = f(x)",
+        "f'(x) = F(x)",
+        "F(x) + C",
+        "F(x) \\cdot C"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "F'(x) = f(x)"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s2",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "F(x) + C"
+          ],
+          "tolerance": 0
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Nguyên hàm là phép toán **ngược lại** của đạo hàm: đạo hàm của $F(x)$ phải trả về $f(x)$.",
+      "Vì đạo hàm của hằng số $C$ luôn bằng $0$ nên mọi hàm $F(x) + C$ đều có cùng đạo hàm.",
+      "Ô 1 chọn \"$F'(x) = f(x)$\", ô 2 chọn \"$F(x) + C$\"."
+    ],
+    "solution": {
+      "text": "Theo SGK Toán 12 (Bài 11): $F(x)$ là nguyên hàm của $f(x)$ trên $K$ nếu $F'(x) = f(x),\\; \\forall x \\in K$. Họ tất cả các nguyên hàm là $\\int f(x)\\,\\mathrm{d}x = F(x) + C$ ($C \\in \\mathbb{R}$).",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! Đã nắm chắc gốc rễ của Bài Nguyên hàm.",
+      "diagnostic_explanation": "Nhớ chiều mũi tên: $F(x) \\xrightarrow{\\text{đạo hàm}} f(x) \\xrightarrow{\\text{nguyên hàm}} F(x) + C$."
+    }
+  },
+  {
+    "id": "v2_g12_b11_s1_2",
+    "type": "mcq",
+    "status": "published",
+    "topic_id": "g12-b11",
+    "stage": 1,
+    "metadata": {
+      "id6": "2D4N1-1",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Minh họa hằng số C",
+      "error_tags": [
+        "quen_hang_so_c"
+      ]
+    },
+    "prompt": {
+      "text": "Quan sát 3 đường parabol $F(x) = x^2 + C$ ($C = -2;\\; 0;\\; 2$) như hình vẽ. Cả 3 đường đều là nguyên hàm của hàm số $f(x)$ nào?",
+      "assets": [
+        "/arena_bank/v2/assets/g12b11_family_quad.svg"
+      ]
+    },
+    "interaction_data": {
+      "layout": "list",
+      "options": [
+        {
+          "id": "A",
+          "text": "$f(x) = 2x$",
+          "is_true": true
+        },
+        {
+          "id": "B",
+          "text": "$f(x) = 2x + 2$",
+          "is_true": false
+        },
+        {
+          "id": "C",
+          "text": "$f(x) = \\dfrac{x^3}{3}$",
+          "is_true": false
+        },
+        {
+          "id": "D",
+          "text": "$f(x) = x^2$",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Hãy lấy đạo hàm của cả 3 hàm: $(x^2 - 2)'$, $(x^2)'$, $(x^2 + 2)'$.",
+      "Khi dịch chuyển đồ thị lên/xuống dọc theo trục $Oy$, hệ số góc tiếp tuyến tại cùng $x$ có đổi không?",
+      "Cả 3 hàm đều có đạo hàm bằng $2x$!"
+    ],
+    "solution": {
+      "text": "Với mọi hằng số $C$, ta có $(x^2 + C)' = 2x$. Vì thế cả họ parabol dịch chuyển dọc đều là nguyên hàm của $f(x) = 2x$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn trực quan! Đó chính là ý nghĩa hình học của hằng số $+C$.",
+      "diagnostic_explanation": "Cộng thêm hằng số $C$ chỉ dịch chuyển đồ thị lên/xuống nên đạo hàm không hề thay đổi."
+    }
+  },
+  {
+    "id": "v2_g12_b11_s1_3",
+    "type": "speed_match",
+    "status": "published",
+    "topic_id": "g12-b11",
+    "stage": 1,
+    "metadata": {
+      "id6": "2D4N1-1",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Bảng nguyên hàm cơ bản",
+      "error_tags": [
+        "nham_cong_thuc"
+      ]
+    },
+    "prompt": {
+      "text": "Ghép nhanh mỗi hàm số $f(x)$ với **họ nguyên hàm** $\\int f(x)\\,\\mathrm{d}x$ tương ứng.",
+      "assets": []
+    },
+    "interaction_data": {
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "$f(x) = 3x^2$",
+          "right": "$x^3 + C$"
+        },
+        {
+          "id": "p2",
+          "left": "$f(x) = 1$",
+          "right": "$x + C$"
+        },
+        {
+          "id": "p3",
+          "left": "$f(x) = e^x$",
+          "right": "$e^x + C$"
+        },
+        {
+          "id": "p4",
+          "left": "$f(x) = \\cos x$",
+          "right": "$\\sin x + C$"
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Cứ lấy đạo hàm vế phải để kiểm tra ngược lại vế trái cực nhanh!",
+      "Hàm nào có đạo hàm bằng **chính nó**? Đó là $e^x$.",
+      "$(\\sin x)' = \\cos x$ và $(x^3)' = 3x^2$."
+    ],
+    "solution": {
+      "text": "Kiểm tra bằng đạo hàm: $(x^3+C)' = 3x^2$; $(x+C)' = 1$; $(e^x+C)' = e^x$; $(\\sin x+C)' = \\cos x$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Khởi động quá mượt! Cứ đạo hàm ngược lại là chắc 100%.",
+      "diagnostic_explanation": "Mẹo bất bại: với bài nguyên hàm, luôn thử lấy đạo hàm đáp án để đối chiếu đề bài."
+    }
+  },
+  {
+    "id": "v2_g12_b11_s1_4",
+    "type": "mcq",
+    "status": "published",
+    "topic_id": "g12-b11",
+    "stage": 1,
+    "metadata": {
+      "id6": "2D4N1-1",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "Exambank 2D4N1-1",
+      "error_tags": [
+        "bay_ly_thuyet"
+      ]
+    },
+    "prompt": {
+      "text": "Cho hàm số $f(x) = 4x^3 - 1$. Hàm số nào dưới đây là **một nguyên hàm** của $f(x)$?",
+      "assets": []
+    },
+    "interaction_data": {
+      "layout": "list",
+      "options": [
+        {
+          "id": "A",
+          "text": "$F(x) = x^4 - x + 2026$",
+          "is_true": true
+        },
+        {
+          "id": "B",
+          "text": "$F(x) = 12x^2$",
+          "is_true": false
+        },
+        {
+          "id": "C",
+          "text": "$F(x) = 4x^4 - x$",
+          "is_true": false
+        },
+        {
+          "id": "D",
+          "text": "$F(x) = x^4 + x$",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Số $2026$ chỉ là một hằng số $C$, khi đạo hàm sẽ biến mất ($2026' = 0$).",
+      "Thử đạo hàm nhanh từng phương án A, B, C, D.",
+      "Phương án B là $f'(x)$ (bẫy lấy nhầm đạo hàm thay vì nguyên hàm!)."
+    ],
+    "solution": {
+      "text": "Ta có $(x^4 - x + 2026)' = 4x^3 - 1 = f(x)$, nên A là **một** nguyên hàm của $f(x)$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Không sập bẫy số $2026$ lẫn bẫy đạo hàm $12x^2$!",
+      "diagnostic_explanation": "Đề hỏi \"**một** nguyên hàm\" thì chỉ cần chọn đúng $C$ bất kỳ (như $C = 2026$)."
+    }
+  },
+  {
+    "id": "v2_g12_b11_s1_5",
+    "type": "bucket_sorting",
+    "status": "published",
+    "topic_id": "g12-b11",
+    "stage": 1,
+    "metadata": {
+      "id6": "2D4N1-1",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Tính chất nguyên hàm",
+      "error_tags": [
+        "bay_ly_thuyet"
+      ]
+    },
+    "prompt": {
+      "text": "Phân loại 4 công thức sau vào giỏ **Tính chất đúng** hoặc **Sai lầm kinh điển**.",
+      "assets": []
+    },
+    "interaction_data": {
+      "buckets": [
+        {
+          "id": "ok",
+          "label": "Tính chất đúng"
+        },
+        {
+          "id": "bad",
+          "label": "Sai lầm kinh điển"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "content": "$\\int [f(x)+g(x)]\\,\\mathrm{d}x = \\int f + \\int g$",
+          "correct_bucket_id": "ok"
+        },
+        {
+          "id": "i2",
+          "content": "$\\int k\\cdot f(x)\\,\\mathrm{d}x = k\\int f(x)\\,\\mathrm{d}x$",
+          "correct_bucket_id": "ok"
+        },
+        {
+          "id": "i3",
+          "content": "$\\int [f(x)\\cdot g(x)]\\,\\mathrm{d}x = \\int f \\cdot \\int g$",
+          "correct_bucket_id": "bad"
+        },
+        {
+          "id": "i4",
+          "content": "$\\int \\dfrac{f(x)}{g(x)}\\,\\mathrm{d}x = \\dfrac{\\int f}{\\int g}$",
+          "correct_bucket_id": "bad"
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Nguyên hàm chỉ có tính **tuyến tính**: tách được tổng, hiệu và đưa hằng số $k \\ne 0$ ra ngoài.",
+      "Đạo hàm của tích/thương không bằng tích/thương các đạo hàm — nguyên hàm cũng vậy!",
+      "Hai công thức tách tích và tách thương đều là sai lầm kinh điển."
+    ],
+    "solution": {
+      "text": "Nguyên hàm tách được tổng/hiệu và hằng số $k$ ($k \\ne 0$), nhưng **tuyệt đối không** tách được tích $\\int f\\cdot g$ hay thương $\\int \\dfrac{f}{g}$!",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn không cần chỉnh! Tránh được 2 lỗi sai phổ biến nhất chương IV.",
+      "diagnostic_explanation": "Muốn lấy nguyên hàm của tích hoặc thương, ta phải **nhân phá ngoặc** hoặc **chia tách tử** trước."
+    }
+  },
+  {
+    "id": "v2_g12_b11_s1_6",
+    "type": "mcq",
+    "status": "published",
+    "topic_id": "g12-b11",
+    "stage": 1,
+    "metadata": {
+      "id6": "2D4N1-1",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "Exambank 2D4N1-1",
+      "error_tags": [
+        "nham_cong_thuc"
+      ]
+    },
+    "prompt": {
+      "text": "Biết $\\int f(x)\\,\\mathrm{d}x = F(x) + C$. Khi đó khẳng định nào sau đây là **đúng**?",
+      "assets": []
+    },
+    "interaction_data": {
+      "layout": "list",
+      "options": [
+        {
+          "id": "A",
+          "text": "$\\left(\\int f(x)\\,\\mathrm{d}x\\right)' = f(x)$",
+          "is_true": true
+        },
+        {
+          "id": "B",
+          "text": "$\\left(\\int f(x)\\,\\mathrm{d}x\\right)' = F(x)$",
+          "is_true": false
+        },
+        {
+          "id": "C",
+          "text": "$\\int f'(x)\\,\\mathrm{d}x = f'(x) + C$",
+          "is_true": false
+        },
+        {
+          "id": "D",
+          "text": "$\\int 0\\,\\mathrm{d}x = 0$",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Lấy đạo hàm của dấu nguyên hàm sẽ triệt tiêu nhau và trả về hàm bên trong.",
+      "Kiểm tra câu D: $\\int 0\\,\\mathrm{d}x$ bằng $C$ (mọi hằng số đều có đạo hàm bằng $0$), không chỉ riêng số $0$!",
+      "Ta có $(F(x) + C)' = F'(x) = f(x)$."
+    ],
+    "solution": {
+      "text": "Vì $\\int f(x)\\,\\mathrm{d}x = F(x) + C$ nên lấy đạo hàm hai vế được $(F(x) + C)' = F'(x) = f(x)$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Nắm chắc ký hiệu rồi! Chú ý cả $\\int 0\\,\\mathrm{d}x = C$ nhé.",
+      "diagnostic_explanation": "Đạo hàm và nguyên hàm là 2 phép ngược nhau: $\\left(\\int f\\right)' = f$ và $\\int f' = f + C$."
+    }
+  },
+  {
+    "id": "v2_g12_b11_s1_7",
+    "type": "mcq",
+    "status": "published",
+    "topic_id": "g12-b11",
+    "stage": 1,
+    "metadata": {
+      "id6": "2D4N1-2",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "Exambank 2D4N1-2",
+      "error_tags": [
+        "nham_cong_thuc"
+      ]
+    },
+    "prompt": {
+      "text": "Họ tất cả các nguyên hàm của hàm số $f(x) = x^4$ là:",
+      "assets": []
+    },
+    "interaction_data": {
+      "layout": "list",
+      "options": [
+        {
+          "id": "A",
+          "text": "$\\dfrac{x^5}{5} + C$",
+          "is_true": true
+        },
+        {
+          "id": "B",
+          "text": "$4x^3 + C$",
+          "is_true": false
+        },
+        {
+          "id": "C",
+          "text": "$x^5 + C$",
+          "is_true": false
+        },
+        {
+          "id": "D",
+          "text": "$\\dfrac{x^4}{4} + C$",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Dùng công thức lũy thừa: $\\int x^n\\,\\mathrm{d}x = \\dfrac{x^{n+1}}{n+1} + C$.",
+      "Với $n = 4$, số mũ mới là $4 + 1 = 5$.",
+      "Đừng quên chia cho đúng số mũ mới là $5$!"
+    ],
+    "solution": {
+      "text": "$\\int x^4\\,\\mathrm{d}x = \\dfrac{x^{4+1}}{4+1} + C = \\dfrac{x^5}{5} + C$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác! Tăng mũ lên $1$ rồi chia cho chính số mũ mới.",
+      "diagnostic_explanation": "Bẫy B là lấy đạo hàm ($4x^3$); bẫy C là quên chia cho $5$."
+    }
+  },
+  {
+    "id": "v2_g12_b11_drill_1",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b11",
+    "stage": 1,
+    "metadata": {
+      "id6": "2D4N1-2",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Bảng nguyên hàm",
+      "error_tags": [
+        "nham_cong_thuc",
+        "quen_hang_so_c"
+      ],
+      "node_role": "drill"
+    },
+    "prompt": {
+      "text": "Điền công thức nguyên hàm cơ bản của $x^\\alpha$ ($\\alpha \\ne -1$) và $\\dfrac{1}{x}$ ($x \\ne 0$).",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "\\int x^\\alpha\\,\\mathrm{d}x = \\;\\placeholder[s1]{}\\; + C\\;; \\quad \\int \\dfrac{1}{x}\\,\\mathrm{d}x = \\;\\placeholder[s2]{}\\; + C",
+      "word_bank": [
+        "\\dfrac{x^{\\alpha+1}}{\\alpha+1}",
+        "\\alpha x^{\\alpha-1}",
+        "\\ln|x|",
+        "\\ln x"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "\\dfrac{x^{\\alpha+1}}{\\alpha+1}"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s2",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "\\ln|x|"
+          ],
+          "tolerance": 0
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Với $\\alpha \\ne -1$, tăng số mũ lên $1$ rồi chia cho số mũ mới.",
+      "Với $\\int \\dfrac{1}{x}\\,\\mathrm{d}x$ trên tập $x \\ne 0$, đừng bao giờ quên **dấu giá trị tuyệt đối**!",
+      "Ô 2 bắt buộc là $\\ln|x|$ (không phải $\\ln x$)."
+    ],
+    "solution": {
+      "text": "$\\int x^\\alpha\\,\\mathrm{d}x = \\dfrac{x^{\\alpha+1}}{\\alpha+1} + C$ ($\\alpha \\ne -1$) và $\\int \\dfrac{1}{x}\\,\\mathrm{d}x = \\ln|x| + C$ ($x \\ne 0$).",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chốt sổ công thức chuẩn! Không quên dấu giá trị tuyệt đối $|x|$.",
+      "diagnostic_explanation": "Nhớ mẹo: gặp $\\dfrac{1}{x}$ không nói $x > 0$ thì luôn phải có dấu $|x|$."
+    }
+  },
+  {
+    "id": "v2_g12_b11_drill_2",
+    "type": "speed_match",
+    "status": "published",
+    "topic_id": "g12-b11",
+    "stage": 1,
+    "metadata": {
+      "id6": "2D4N1-3",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Bảng nguyên hàm lượng giác",
+      "error_tags": [
+        "sai_dau",
+        "nham_cong_thuc"
+      ],
+      "node_role": "drill"
+    },
+    "prompt": {
+      "text": "Ghép siêu tốc 4 nguyên hàm **lượng giác** gốc (cẩn thận dấu trừ!).",
+      "assets": []
+    },
+    "interaction_data": {
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "$\\int \\sin x\\,\\mathrm{d}x$",
+          "right": "$-\\cos x + C$"
+        },
+        {
+          "id": "p2",
+          "left": "$\\int \\cos x\\,\\mathrm{d}x$",
+          "right": "$\\sin x + C$"
+        },
+        {
+          "id": "p3",
+          "left": "$\\int \\dfrac{1}{\\cos^2 x}\\,\\mathrm{d}x$",
+          "right": "$\\tan x + C$"
+        },
+        {
+          "id": "p4",
+          "left": "$\\int \\dfrac{1}{\\sin^2 x}\\,\\mathrm{d}x$",
+          "right": "$-\\cot x + C$"
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Mẹo nhớ dấu: kết quả nào bắt đầu bằng chữ **c** ($\\cos, \\cot$) thì mang **dấu trừ**!",
+      "Kiểm tra: $(-\\cos x)' = \\sin x$, $(-\\cot x)' = \\dfrac{1}{\\sin^2 x}$.",
+      "$(\\tan x)' = \\dfrac{1}{\\cos^2 x}$ và $(\\sin x)' = \\cos x$."
+    ],
+    "solution": {
+      "text": "$\\int \\sin x = -\\cos x + C$; $\\int \\cos x = \\sin x + C$; $\\int \\dfrac{1}{\\cos^2 x} = \\tan x + C$; $\\int \\dfrac{1}{\\sin^2 x} = -\\cot x + C$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Mẹo chữ \"c\" có dấu trừ quá lợi hại!",
+      "diagnostic_explanation": "Cứ nhớ: nguyên hàm ra $\\cos$ hay $\\cot$ đều thêm dấu $-$ phía trước."
+    }
+  },
+  {
+    "id": "v2_g12_b11_drill_3",
+    "type": "mcq",
+    "status": "published",
+    "topic_id": "g12-b11",
+    "stage": 1,
+    "metadata": {
+      "id6": "2D4N1-4",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Bảng nguyên hàm mũ",
+      "error_tags": [
+        "nham_cong_thuc"
+      ],
+      "node_role": "drill"
+    },
+    "prompt": {
+      "text": "Họ nguyên hàm của hàm số $f(x) = 3^x$ là:",
+      "assets": []
+    },
+    "interaction_data": {
+      "layout": "list",
+      "options": [
+        {
+          "id": "A",
+          "text": "$\\dfrac{3^x}{\\ln 3} + C$",
+          "is_true": true
+        },
+        {
+          "id": "B",
+          "text": "$3^x \\ln 3 + C$",
+          "is_true": false
+        },
+        {
+          "id": "C",
+          "text": "$\\dfrac{3^{x+1}}{x+1} + C$",
+          "is_true": false
+        },
+        {
+          "id": "D",
+          "text": "$3^x + C$",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Đạo hàm là **nhân** $\\ln a$: $(a^x)' = a^x \\ln a$.",
+      "Vậy nguyên hàm (ngược lại) phải là **chia** $\\ln a$!",
+      "Đừng nhầm $3^x$ (hàm mũ) với $x^3$ (hàm lũy thừa)."
+    ],
+    "solution": {
+      "text": "Với $a > 0,\\; a \\ne 1$: $\\int a^x\\,\\mathrm{d}x = \\dfrac{a^x}{\\ln a} + C$, suy ra $\\int 3^x\\,\\mathrm{d}x = \\dfrac{3^x}{\\ln 3} + C$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn! Đạo hàm nhân $\\ln 3$, nguyên hàm chia $\\ln 3$.",
+      "diagnostic_explanation": "Phương án B là đạo hàm của $3^x$, không phải nguyên hàm."
+    }
+  },
+  {
+    "id": "v2_g12_b11_drill_4",
+    "type": "bucket_sorting",
+    "status": "published",
+    "topic_id": "g12-b11",
+    "stage": 1,
+    "metadata": {
+      "id6": "2D4N1-2",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "Exambank 2D4N1",
+      "error_tags": [
+        "sai_dau",
+        "nham_cong_thuc"
+      ],
+      "node_role": "drill"
+    },
+    "prompt": {
+      "text": "Phân loại nhanh 4 nguyên hàm sau: kết quả có mang **dấu trừ ($-$)** phía trước hay không?",
+      "assets": []
+    },
+    "interaction_data": {
+      "buckets": [
+        {
+          "id": "neg",
+          "label": "Có dấu trừ (−)"
+        },
+        {
+          "id": "pos",
+          "label": "Không dấu trừ (+)"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "content": "$\\int \\sin x\\,\\mathrm{d}x$",
+          "correct_bucket_id": "neg"
+        },
+        {
+          "id": "i2",
+          "content": "$\\int \\dfrac{1}{x^2}\\,\\mathrm{d}x$",
+          "correct_bucket_id": "neg"
+        },
+        {
+          "id": "i3",
+          "content": "$\\int \\cos x\\,\\mathrm{d}x$",
+          "correct_bucket_id": "pos"
+        },
+        {
+          "id": "i4",
+          "content": "$\\int e^x\\,\\mathrm{d}x$",
+          "correct_bucket_id": "pos"
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Nhớ đạo hàm $\\left(-\\dfrac{1}{x}\\right)' = \\dfrac{1}{x^2}$!",
+      "$\\int \\sin x\\,\\mathrm{d}x = -\\cos x + C$.",
+      "Hai hàm $\\int \\cos x$ và $\\int e^x$ đều mang dấu cộng."
+    ],
+    "solution": {
+      "text": "Có dấu trừ: $\\int \\sin x = -\\cos x + C$ và $\\int \\dfrac{1}{x^2} = -\\dfrac{1}{x} + C$. Dương: $\\sin x + C$ và $e^x + C$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Phản xạ dấu quá bén! Nhớ nằm lòng $\\int \\dfrac{1}{x^2} = -\\dfrac{1}{x} + C$.",
+      "diagnostic_explanation": "Viết $\\dfrac{1}{x^2} = x^{-2} \\Rightarrow \\dfrac{x^{-1}}{-1} = -\\dfrac{1}{x}$ nên có dấu trừ."
+    }
+  },
+  {
+    "id": "v2_g12_b11_drill_5",
+    "type": "elimination_drill",
+    "status": "published",
+    "topic_id": "g12-b11",
+    "stage": 1,
+    "metadata": {
+      "id6": "2D4N1-2",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "Exambank 2D4N1-2",
+      "error_tags": [
+        "nham_cong_thuc",
+        "quen_hang_so_c"
+      ],
+      "node_role": "drill"
+    },
+    "prompt": {
+      "text": "Trong 15 giây, gạch bỏ **2 đáp án sai** khi hỏi họ nguyên hàm của $f(x) = 2x + 3$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "layout": "text_list",
+      "time_limit_sec": 15,
+      "eliminate_count": 2,
+      "options": [
+        {
+          "id": "A",
+          "text": "$x^2 + 3x + C$",
+          "is_obviously_wrong": false,
+          "reason": "Đúng."
+        },
+        {
+          "id": "B",
+          "text": "$2 + C$",
+          "is_obviously_wrong": true,
+          "reason": "Sai vì đó là đạo hàm $f'(x) = 2$."
+        },
+        {
+          "id": "C",
+          "text": "$x^2 + 3x - 7 + C$",
+          "is_obviously_wrong": false,
+          "reason": "Vẫn biểu diễn đúng cùng họ nguyên hàm (đổi hằng số $C$)."
+        },
+        {
+          "id": "D",
+          "text": "$2x^2 + 3x + C$",
+          "is_obviously_wrong": true,
+          "reason": "Sai vì quên chia $2$ cho số hạng $x^2$."
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Lấy đạo hàm từng đáp án: cái nào không ra $2x + 3$?",
+      "$(2x^2 + 3x)' = 4x + 3 \\ne 2x + 3$.",
+      "Số $2$ chỉ là đạo hàm của $2x + 3$."
+    ],
+    "solution": {
+      "text": "$\\int (2x + 3)\\,\\mathrm{d}x = x^2 + 3x + C$. B sai (đạo hàm) và D sai (quên chia hệ số $2$).",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Gạch nhiễu thần tốc! Nhận ra ngay bẫy quên chia $2$.",
+      "diagnostic_explanation": "Nhớ kiểm tra bằng cách đạo hàm nhẩm ngược lại: $(x^2 + 3x)' = 2x + 3$."
+    }
+  },
+  {
+    "id": "v2_g12_b11_drill_6",
+    "type": "mcq",
+    "status": "published",
+    "topic_id": "g12-b11",
+    "stage": 1,
+    "metadata": {
+      "id6": "2D4N1-4",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "Exambank 2D4N1-4",
+      "error_tags": [
+        "nham_cong_thuc"
+      ],
+      "node_role": "drill"
+    },
+    "prompt": {
+      "text": "Họ nguyên hàm của hàm số $f(x) = e^{2x}$ là:",
+      "assets": []
+    },
+    "interaction_data": {
+      "layout": "list",
+      "options": [
+        {
+          "id": "A",
+          "text": "$\\dfrac{1}{2}e^{2x} + C$",
+          "is_true": true
+        },
+        {
+          "id": "B",
+          "text": "$2e^{2x} + C$",
+          "is_true": false
+        },
+        {
+          "id": "C",
+          "text": "$e^{2x} + C$",
+          "is_true": false
+        },
+        {
+          "id": "D",
+          "text": "$\\dfrac{e^{2x+1}}{2x+1} + C$",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Với hàm hợp bậc nhất $e^{ax+b}$, nguyên hàm luôn nhân thêm $\\dfrac{1}{a}$.",
+      "Thử đạo hàm phương án A: $\\left(\\dfrac{1}{2}e^{2x}\\right)' = \\dfrac{1}{2}\\cdot 2e^{2x} = e^{2x}$.",
+      "Phương án B là đạo hàm của $e^{2x}$, không phải nguyên hàm!"
+    ],
+    "solution": {
+      "text": "$\\int e^{2x}\\,\\mathrm{d}x = \\dfrac{1}{2}e^{2x} + C$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn! Luôn nhớ chia cho hệ số $a = 2$.",
+      "diagnostic_explanation": "Công thức nhanh: $\\int e^{ax+b}\\,\\mathrm{d}x = \\dfrac{1}{a}e^{ax+b} + C$."
+    }
+  },
+  {
+    "id": "v2_g12_b11_drill_7",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b11",
+    "stage": 1,
+    "metadata": {
+      "id6": "2D4N1-2",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "Exambank 2D4N1-2",
+      "error_tags": [
+        "loi_tinh_toan"
+      ],
+      "node_role": "drill"
+    },
+    "prompt": {
+      "text": "Biết $F(x)$ là một nguyên hàm của $f(x) = 3x^2 + 1$ thỏa mãn $F(0) = 4$. Hoàn thiện chuỗi tìm $F(1)$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "F(x) = \\placeholder[s1]{} + x + C\\;; \\; F(0) = 4 \\implies C = \\placeholder[s2]{} \\implies F(1) = \\placeholder[s3]{}",
+      "word_bank": [
+        "5",
+        "3x^3",
+        "6",
+        "4",
+        "x^3",
+        "0"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "x^3"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s2",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "4"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s3",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "6"
+          ],
+          "tolerance": 0
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Tìm họ nguyên hàm: $F(x) = x^3 + x + C$.",
+      "Thay $x = 0$ vào $F(0) = 4$ để tìm $C = 4$.",
+      "Tính $F(1) = 1^3 + 1 + 4$."
+    ],
+    "solution": {
+      "text": "$F(x) = x^3 + x + C$. Từ $F(0) = C = 4 \\Rightarrow F(x) = x^3 + x + 4 \\Rightarrow F(1) = 1 + 1 + 4 = 6$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Gọn gàng! Tìm $C = 4$ rồi chốt $F(1) = 6$.",
+      "diagnostic_explanation": "Thay $x = 0$ vào $x^3 + x + C = 4$ được ngay $C = 4$."
+    }
+  },
+  {
+    "id": "v2_g12_b11_p1_1",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g12-b11",
+    "stage": 1,
+    "metadata": {
+      "id6": "2D4N1-2",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Hàm lũy thừa",
+      "error_tags": [
+        "nham_cong_thuc"
+      ],
+      "node_role": "practice_1"
+    },
+    "prompt": {
+      "text": "Với $x > 0$, họ nguyên hàm của hàm số $f(x) = \\sqrt{x}$ là:",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Đưa về lũy thừa: $\\sqrt{x} = x^{\\alpha}$ với $\\alpha = \\placeholder[e1]{}$ ($x > 0$)."
+          },
+          {
+            "kind": "math",
+            "text": "Áp dụng nguyên hàm lũy thừa: $\\int x^{\\tfrac{1}{2}}\\,\\mathrm{d}x = \\dfrac{x^{\\tfrac{3}{2}}}{\\placeholder[den]{}} + C = \\placeholder[ans]{} + C$."
+          }
+        ],
+        "slots": {
+          "e1": {
+            "accepted": [
+              "1/2",
+              "\\frac{1}{2}",
+              "\\tfrac{1}{2}"
+            ],
+            "bank": [
+              "\\tfrac{1}{2}",
+              "2",
+              "-\\tfrac{1}{2}",
+              "\\tfrac{3}{2}"
+            ]
+          },
+          "den": {
+            "accepted": [
+              "3/2",
+              "\\frac{3}{2}",
+              "\\tfrac{3}{2}"
+            ],
+            "bank": [
+              "\\tfrac{3}{2}",
+              "\\tfrac{2}{3}",
+              "\\tfrac{1}{2}",
+              "3"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "\\dfrac{2}{3}x\\sqrt{x}"
+            ],
+            "bank": [
+              "\\dfrac{2}{3}x\\sqrt{x}",
+              "\\dfrac{3}{2}x\\sqrt{x}",
+              "\\dfrac{1}{2\\sqrt{x}}",
+              "2\\sqrt{x}"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Viết lại căn dưới dạng lũy thừa: $\\sqrt{x} = x^{\\tfrac{1}{2}}$.",
+      "Cộng số mũ thêm $1$: $\\dfrac{1}{2} + 1 = \\dfrac{3}{2}$.",
+      "Chia cho $\\dfrac{3}{2}$ tức là **nhân** với $\\dfrac{2}{3}$!"
+    ],
+    "solution": {
+      "text": "$\\int \\sqrt{x}\\,\\mathrm{d}x = \\int x^{\\tfrac{1}{2}}\\,\\mathrm{d}x = \\dfrac{x^{\\tfrac{3}{2}}}{\\dfrac{3}{2}} + C = \\dfrac{2}{3}x\\sqrt{x} + C$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác! Nghịch đảo phân số $\\dfrac{3}{2} \\to \\dfrac{2}{3}$ rất mượt.",
+      "diagnostic_explanation": "B là đạo hàm của $\\sqrt{x}$; D là nguyên hàm của $\\dfrac{1}{\\sqrt{x}}$."
+    }
+  },
+  {
+    "id": "v2_g12_b11_p1_2",
+    "type": "mcq",
+    "status": "published",
+    "topic_id": "g12-b11",
+    "stage": 1,
+    "metadata": {
+      "id6": "2D4N1-2",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Đồ thị ln|x|",
+      "error_tags": [
+        "bay_ly_thuyet"
+      ],
+      "node_role": "practice_1"
+    },
+    "prompt": {
+      "text": "Quan sát đồ thị 2 nhánh đối xứng của $y = \\ln|x|$ trên $\\mathbb{R} \\setminus \\{0\\}$. Đâu là họ nguyên hàm **chính xác** của $f(x) = \\dfrac{1}{x}$ trên $\\mathbb{R} \\setminus \\{0\\}$?",
+      "assets": [
+        "/arena_bank/v2/assets/g12b11_ln_abs.svg"
+      ]
+    },
+    "interaction_data": {
+      "layout": "list",
+      "options": [
+        {
+          "id": "A",
+          "text": "$\\ln|x| + C$",
+          "is_true": true
+        },
+        {
+          "id": "B",
+          "text": "$\\ln x + C$",
+          "is_true": false
+        },
+        {
+          "id": "C",
+          "text": "$-\\dfrac{1}{x^2} + C$",
+          "is_true": false
+        },
+        {
+          "id": "D",
+          "text": "$\\dfrac{1}{x^2} + C$",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Với $x < 0$, $\\ln x$ không tồn tại nên phải dùng $\\ln(-x)$.",
+      "Kiểm tra đạo hàm khi $x < 0$: $(\\ln(-x))' = \\dfrac{-1}{-x} = \\dfrac{1}{x}$.",
+      "Gộp cả 2 nhánh $x > 0$ và $x < 0$ ta được $\\ln|x|$."
+    ],
+    "solution": {
+      "text": "Trên $\\mathbb{R} \\setminus \\{0\\}$, hàm $\\ln|x|$ xác định ở cả 2 nhánh âm/dương và luôn có đạo hàm bằng $\\dfrac{1}{x}$. Vậy $\\int \\dfrac{1}{x}\\,\\mathrm{d}x = \\ln|x| + C$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Nhìn 2 nhánh đối xứng là nhớ ngay dấu $|x|$ suốt đời!",
+      "diagnostic_explanation": "Chỉ được bỏ dấu trị tuyệt đối thành $\\ln x$ khi đề cho rõ $x > 0$."
+    }
+  },
+  {
+    "id": "v2_g12_b11_p1_3",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g12-b11",
+    "stage": 2,
+    "metadata": {
+      "id6": "2D4H1-2",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "thong_hieu",
+      "content_focus": "van_dung_nhanh",
+      "xp_reward": 15,
+      "source": "Exambank 2D4H1-2",
+      "error_tags": [
+        "nham_cong_thuc"
+      ],
+      "node_role": "practice_1"
+    },
+    "prompt": {
+      "text": "Họ nguyên hàm của hàm số $f(x) = (2x - 1)^3$ là:",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Áp dụng công thức mở rộng $\\int (ax + b)^n\\,\\mathrm{d}x = \\dfrac{1}{a}\\cdot\\dfrac{(ax + b)^{n+1}}{n+1} + C$ với $a = \\placeholder[a]{}$, $n = 3$."
+          },
+          {
+            "kind": "math",
+            "text": "Ta có $\\int (2x - 1)^3\\,\\mathrm{d}x = \\dfrac{1}{2}\\cdot\\dfrac{(2x - 1)^4}{\\placeholder[d]{}} + C = \\dfrac{(2x - 1)^4}{\\placeholder[ans]{}} + C$."
+          }
+        ],
+        "slots": {
+          "a": {
+            "accepted": [
+              "2"
+            ],
+            "bank": [
+              "2",
+              "1",
+              "3",
+              "-1"
+            ]
+          },
+          "d": {
+            "accepted": [
+              "4"
+            ],
+            "bank": [
+              "4",
+              "3",
+              "2",
+              "8"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "8"
+            ],
+            "bank": [
+              "8",
+              "4",
+              "6",
+              "2"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Áp dụng công thức hàm hợp bậc nhất: $\\int (ax+b)^n\\,\\mathrm{d}x = \\dfrac{1}{a}\\cdot\\dfrac{(ax+b)^{n+1}}{n+1} + C$.",
+      "Ở đây $a = 2$ và $n + 1 = 4$.",
+      "Mẫu số là $2 \\cdot 4 = 8$."
+    ],
+    "solution": {
+      "text": "$\\int (2x - 1)^3\\,\\mathrm{d}x = \\dfrac{1}{2}\\cdot\\dfrac{(2x-1)^4}{4} + C = \\dfrac{(2x-1)^4}{8} + C$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn đét! Không quên nhân thêm $\\dfrac{1}{2}$ ở mẫu.",
+      "diagnostic_explanation": "Đáp án B là lỗi kinh điển nhất: chia cho $4$ mà quên chia cho hệ số $a = 2$."
+    }
+  },
+  {
+    "id": "v2_g12_b11_p1_4",
+    "type": "ordering_steps",
+    "status": "published",
+    "topic_id": "g12-b11",
+    "stage": 2,
+    "metadata": {
+      "id6": "2D4H1-2",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "thong_hieu",
+      "content_focus": "van_dung_nhanh",
+      "xp_reward": 15,
+      "source": "Exambank 2D4H1-2",
+      "error_tags": [
+        "nham_cong_thuc"
+      ],
+      "node_role": "practice_1"
+    },
+    "prompt": {
+      "text": "Xếp gạch 4 bước tìm họ nguyên hàm của $f(x) = \\dfrac{x^2 + 1}{x^2}$ ($x \\ne 0$).",
+      "assets": []
+    },
+    "interaction_data": {
+      "steps": [
+        {
+          "id": "s3",
+          "content": "Áp dụng bảng nguyên hàm: $x - \\dfrac{1}{x} + C$."
+        },
+        {
+          "id": "s1",
+          "content": "Chia từng hạng tử của tử cho mẫu: $f(x) = \\dfrac{x^2}{x^2} + \\dfrac{1}{x^2}$."
+        },
+        {
+          "id": "s4",
+          "content": "Đạo hàm ngược kiểm tra: $\\left(x - \\dfrac{1}{x}\\right)' = 1 + \\dfrac{1}{x^2}$."
+        },
+        {
+          "id": "s2",
+          "content": "Rút gọn thành tổng quen thuộc: $f(x) = 1 + x^{-2}$."
+        }
+      ],
+      "correct_order": [
+        "s1",
+        "s2",
+        "s3",
+        "s4"
+      ]
+    },
+    "socratic_hints": [
+      "Không được tách nguyên hàm của thương — bước đầu luôn là **chia tử cho mẫu**.",
+      "Rút gọn $\\dfrac{x^2}{x^2} = 1$ và viết $\\dfrac{1}{x^2} = x^{-2}$ trước khi lấy nguyên hàm.",
+      "Bước cuối là đạo hàm ngược để chốt chắc đáp số."
+    ],
+    "solution": {
+      "text": "Thứ tự: (1) Chia tử cho mẫu $\\to$ (2) Rút gọn $1 + x^{-2}$ $\\to$ (3) Lấy nguyên hàm $x - \\dfrac{1}{x} + C$ $\\to$ (4) Kiểm tra ngược.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Xếp bước quá chuẩn! Gặp phân thức đơn thức ở mẫu cứ chia từng số hạng.",
+      "diagnostic_explanation": "Nhớ mẹo: $\\int \\dfrac{1}{x^2}\\,\\mathrm{d}x = -\\dfrac{1}{x} + C$, rất dễ bị nhầm dấu cộng."
+    }
+  },
+  {
+    "id": "v2_g12_b11_p1_5",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g12-b11",
+    "stage": 2,
+    "metadata": {
+      "id6": "2D4H1-2",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "thong_hieu",
+      "content_focus": "van_dung_nhanh",
+      "xp_reward": 15,
+      "source": "Exambank 2D4H1-2",
+      "error_tags": [
+        "sai_dau",
+        "nham_cong_thuc"
+      ],
+      "node_role": "practice_1"
+    },
+    "prompt": {
+      "text": "Họ nguyên hàm của hàm số $f(x) = \\dfrac{2x + 3}{x + 1}$ ($x \\ne -1$) là:",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Chia tách tử theo mẫu: $\\dfrac{2x + 3}{x + 1} = \\dfrac{2(x + 1) + 1}{x + 1} = \\placeholder[k]{} + \\dfrac{1}{x + 1}$."
+          },
+          {
+            "kind": "math",
+            "text": "Lấy nguyên hàm từng số hạng: $\\int f(x)\\,\\mathrm{d}x = \\placeholder[t1]{} + \\ln|x + 1| + C$."
+          }
+        ],
+        "slots": {
+          "k": {
+            "accepted": [
+              "2"
+            ],
+            "bank": [
+              "2",
+              "3",
+              "1",
+              "-1"
+            ]
+          },
+          "t1": {
+            "accepted": [
+              "2x"
+            ],
+            "bank": [
+              "2x",
+              "2",
+              "x^2",
+              "3x"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Tách tử theo mẫu: $2x + 3 = 2(x + 1) + 1$.",
+      "Chia xuống: $f(x) = 2 + \\dfrac{1}{x + 1}$.",
+      "Lấy nguyên hàm từng số hạng."
+    ],
+    "solution": {
+      "text": "$f(x) = \\dfrac{2(x+1)+1}{x+1} = 2 + \\dfrac{1}{x+1} \\Rightarrow \\int f(x)\\,\\mathrm{d}x = 2x + \\ln|x+1| + C$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Tách tử siêu gọn! $2x + \\ln|x+1| + C$.",
+      "diagnostic_explanation": "Không lấy số $3$ làm tử phần dư — phải trừ $2 \\cdot 1$ nên phần dư chỉ còn $1$."
+    }
+  },
+  {
+    "id": "v2_g12_b11_p1_6",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b11",
+    "stage": 2,
+    "metadata": {
+      "id6": "2D4H1-2",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "thong_hieu",
+      "content_focus": "van_dung_nhanh",
+      "xp_reward": 15,
+      "source": "Exambank 2D4H1-2",
+      "error_tags": [
+        "loi_tinh_toan"
+      ],
+      "node_role": "practice_1"
+    },
+    "prompt": {
+      "text": "Cho $F(x)$ là nguyên hàm của $f(x) = x(2x + 3)$ thỏa mãn $F(0) = 1$. Hoàn thiện chuỗi tính $F(3)$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "F(x) = \\placeholder[s1]{} x^3 + \\dfrac{3}{2}x^2 + 1 \\implies F(3) = 18 + \\placeholder[s2]{} + 1 = \\placeholder[s3]{}",
+      "word_bank": [
+        "\\dfrac{27}{2}",
+        "\\dfrac{9}{2}",
+        "\\dfrac{2}{3}",
+        "\\dfrac{63}{2}",
+        "2",
+        "\\dfrac{65}{2}"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "\\dfrac{2}{3}"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s2",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "\\dfrac{27}{2}"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s3",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "\\dfrac{65}{2}"
+          ],
+          "tolerance": 0
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Phải **nhân phá ngoặc** trước: $f(x) = 2x^2 + 3x$.",
+      "Lấy nguyên hàm: $F(x) = \\dfrac{2}{3}x^3 + \\dfrac{3}{2}x^2 + C$, với $F(0) = 1 \\Rightarrow C = 1$.",
+      "Thay $x = 3$: $F(3) = \\dfrac{2}{3}\\cdot 27 + \\dfrac{3}{2}\\cdot 9 + 1 = 18 + 13{,}5 + 1$."
+    ],
+    "solution": {
+      "text": "$f(x) = 2x^2 + 3x \\Rightarrow F(x) = \\dfrac{2}{3}x^3 + \\dfrac{3}{2}x^2 + 1$. Thay $x = 3$: $F(3) = 18 + \\dfrac{27}{2} + 1 = \\dfrac{65}{2} = 32{,}5$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn từng con số! Đáp số $\\dfrac{65}{2}$ (hay $32{,}5$).",
+      "diagnostic_explanation": "Nhớ phải nhân phá ngoặc $x(2x+3)$ thành tổng rồi mới lấy nguyên hàm."
+    }
+  },
+  {
+    "id": "v2_g12_b11_p1_7",
+    "type": "spot_the_mistake",
+    "status": "published",
+    "topic_id": "g12-b11",
+    "stage": 2,
+    "metadata": {
+      "id6": "2D4H1-2",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "thong_hieu",
+      "content_focus": "van_dung_nhanh",
+      "xp_reward": 15,
+      "source": "Exambank 2D4H1-2",
+      "error_tags": [
+        "nham_cong_thuc"
+      ],
+      "node_role": "practice_1"
+    },
+    "prompt": {
+      "text": "Xét bài giải tìm nguyên hàm $I = \\int \\dfrac{1}{(3x - 2)^2}\\,\\mathrm{d}x$. **Bài giải này sai từ bước nào?**",
+      "assets": []
+    },
+    "interaction_data": {
+      "solution_lines": [
+        {
+          "id": "l1",
+          "content": "Bước 1: Viết lại biểu thức dưới dạng lũy thừa âm $(3x - 2)^{-2}$."
+        },
+        {
+          "id": "l2",
+          "content": "Bước 2: Áp dụng $\\int u^{-2}\\,\\mathrm{d}u = -u^{-1}$ nên $I = -\\dfrac{1}{3x - 2} + C$."
+        },
+        {
+          "id": "l3",
+          "content": "Bước 3: Đổi điều kiện xác định $x \\ne \\dfrac{2}{3}$."
+        },
+        {
+          "id": "l4",
+          "content": "Bước 4: Chốt kết quả $I = -\\dfrac{1}{3x - 2} + C$."
+        }
+      ],
+      "mistake_line_id": "l2",
+      "corrected_line": "Phải nhân thêm $\\dfrac{1}{a} = \\dfrac{1}{3}$ nên kết quả đúng là $I = -\\dfrac{1}{3(3x - 2)} + C$."
+    },
+    "socratic_hints": [
+      "Với biểu thức trong ngoặc là $3x - 2$, hệ số của $x$ là $a = 3$.",
+      "Khi lấy nguyên hàm hàm hợp $(ax + b)^n$, luôn phải chia cho $a$.",
+      "Thử đạo hàm $-\\dfrac{1}{3x-2}$ sẽ ra $\\dfrac{3}{(3x-2)^2}$ (dư mất số $3$!)."
+    ],
+    "solution": {
+      "text": "Bước 2 sai vì quên nhân $\\dfrac{1}{3}$. Kết quả đúng là $-\\dfrac{1}{3(3x-2)} + C$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Soi lỗi chuẩn xác! Dư hệ số $3$ không qua nổi mắt bạn.",
+      "diagnostic_explanation": "Cứ đạo hàm ngược lại đáp án là phát hiện ngay hệ số $\\dfrac{1}{a}$ bị thiếu."
+    }
+  },
+  {
+    "id": "v2_g12_b11_p2_1",
+    "type": "mcq",
+    "status": "published",
+    "topic_id": "g12-b11",
+    "stage": 1,
+    "metadata": {
+      "id6": "2D4N1-3",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Hàm lượng giác",
+      "error_tags": [
+        "sai_dau"
+      ],
+      "node_role": "practice_2"
+    },
+    "prompt": {
+      "text": "Họ nguyên hàm của hàm số $f(x) = 2\\cos x - 3\\sin x$ là:",
+      "assets": []
+    },
+    "interaction_data": {
+      "layout": "list",
+      "options": [
+        {
+          "id": "A",
+          "text": "$2\\sin x + 3\\cos x + C$",
+          "is_true": true
+        },
+        {
+          "id": "B",
+          "text": "$2\\sin x - 3\\cos x + C$",
+          "is_true": false
+        },
+        {
+          "id": "C",
+          "text": "$-2\\sin x + 3\\cos x + C$",
+          "is_true": false
+        },
+        {
+          "id": "D",
+          "text": "$-2\\sin x - 3\\cos x + C$",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "$\\int \\cos x = \\sin x$ (dương) và $\\int \\sin x = -\\cos x$ (âm).",
+      "Hai dấu trừ gặp nhau ở $-3(-\\cos x)$ trở thành $+3\\cos x$.",
+      "Kiểm tra đạo hàm: $(2\\sin x + 3\\cos x)' = 2\\cos x - 3\\sin x$."
+    ],
+    "solution": {
+      "text": "$\\int (2\\cos x - 3\\sin x)\\,\\mathrm{d}x = 2\\sin x - 3(-\\cos x) + C = 2\\sin x + 3\\cos x + C$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn dấu tuyệt đối! Trừ với trừ thành cộng.",
+      "diagnostic_explanation": "Nhớ mẹo: gặp $-k\\sin x$ thì nguyên hàm là $+k\\cos x$."
+    }
+  },
+  {
+    "id": "v2_g12_b11_p2_2",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b11",
+    "stage": 1,
+    "metadata": {
+      "id6": "2D4N1-3",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Hàm lượng giác cơ bản",
+      "error_tags": [
+        "sai_dau",
+        "nham_cong_thuc"
+      ],
+      "node_role": "practice_2"
+    },
+    "prompt": {
+      "text": "Hoàn thiện nguyên hàm của $\\sin(ax + b)$ và $\\cos(ax + b)$ ($a \\ne 0$).",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "\\int \\sin(ax+b)\\,\\mathrm{d}x = \\;\\placeholder[s1]{}\\; + C\\;; \\quad \\int \\cos(ax+b)\\,\\mathrm{d}x = \\;\\placeholder[s2]{}\\; + C",
+      "word_bank": [
+        "-\\dfrac{1}{a}\\cos(ax+b)",
+        "\\dfrac{1}{a}\\cos(ax+b)",
+        "\\dfrac{1}{a}\\sin(ax+b)",
+        "-\\dfrac{1}{a}\\sin(ax+b)"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "-\\dfrac{1}{a}\\cos(ax+b)"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s2",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "\\dfrac{1}{a}\\sin(ax+b)"
+          ],
+          "tolerance": 0
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Cả 2 đều phải chia cho hệ số $a$ (tức nhân $\\dfrac{1}{a}$).",
+      "Nguyên hàm của $\\sin$ ra $-\\cos$; nguyên hàm của $\\cos$ ra $+\\sin$.",
+      "Ô 1 mang dấu trừ, ô 2 mang dấu cộng."
+    ],
+    "solution": {
+      "text": "$\\int \\sin(ax+b)\\,\\mathrm{d}x = -\\dfrac{1}{a}\\cos(ax+b) + C$ và $\\int \\cos(ax+b)\\,\\mathrm{d}x = \\dfrac{1}{a}\\sin(ax+b) + C$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chốt gọn công thức hàm hợp lượng giác!",
+      "diagnostic_explanation": "Luôn kiểm tra đủ 2 thứ: **dấu** và **hệ số $\\dfrac{1}{a}$**."
+    }
+  },
+  {
+    "id": "v2_g12_b11_p2_3",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g12-b11",
+    "stage": 2,
+    "metadata": {
+      "id6": "2D4H1-3",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "thong_hieu",
+      "content_focus": "van_dung_nhanh",
+      "xp_reward": 15,
+      "source": "Exambank 2D4H1-3",
+      "error_tags": [
+        "nham_cong_thuc"
+      ],
+      "node_role": "practice_2"
+    },
+    "prompt": {
+      "text": "Họ nguyên hàm của hàm số $f(x) = \\tan^2 x$ trên từng khoảng xác định là:",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Dùng hằng đẳng thức lượng giác: $\\tan^2 x = \\dfrac{1}{\\cos^2 x} - \\placeholder[k]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Lấy nguyên hàm từng số hạng: $\\int \\tan^2 x\\,\\mathrm{d}x = \\placeholder[t1]{} - x + C$."
+          }
+        ],
+        "slots": {
+          "k": {
+            "accepted": [
+              "1"
+            ],
+            "bank": [
+              "1",
+              "\\sin^2 x",
+              "2",
+              "\\cos^2 x"
+            ]
+          },
+          "t1": {
+            "accepted": [
+              "\\tan x"
+            ],
+            "bank": [
+              "\\tan x",
+              "-\\cot x",
+              "\\dfrac{\\tan^3 x}{3}",
+              "\\cot x"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Nhớ đẳng thức lượng giác: $1 + \\tan^2 x = \\dfrac{1}{\\cos^2 x}$.",
+      "Suy ra $\\tan^2 x = \\dfrac{1}{\\cos^2 x} - 1$.",
+      "Lấy nguyên hàm từng số hạng: $\\tan x - x + C$."
+    ],
+    "solution": {
+      "text": "$\\int \\tan^2 x\\,\\mathrm{d}x = \\int \\left(\\dfrac{1}{\\cos^2 x} - 1\\right)\\mathrm{d}x = \\tan x - x + C$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Mẹo biến đổi $\\tan^2 x = \\dfrac{1}{\\cos^2 x} - 1$ quá đẳng cấp!",
+      "diagnostic_explanation": "Phương án C là sai lầm kinh điển (tự coi $\\tan x$ như biến $x$ để tăng mũ!)."
+    }
+  },
+  {
+    "id": "v2_g12_b11_p2_4",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g12-b11",
+    "stage": 2,
+    "metadata": {
+      "id6": "2D4H1-3",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "thong_hieu",
+      "content_focus": "van_dung_nhanh",
+      "xp_reward": 15,
+      "source": "Exambank 2D4H1-3",
+      "error_tags": [
+        "nham_cong_thuc",
+        "sai_dau"
+      ],
+      "node_role": "practice_2"
+    },
+    "prompt": {
+      "text": "Họ nguyên hàm của hàm số $f(x) = \\cos^2 x$ là:",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Áp dụng công thức hạ bậc: $\\cos^2 x = \\dfrac{1 + \\placeholder[cb]{}}{2}$."
+          },
+          {
+            "kind": "math",
+            "text": "Suy ra $\\int \\cos^2 x\\,\\mathrm{d}x = \\dfrac{x}{2} + \\dfrac{\\sin 2x}{\\placeholder[den]{}} + C$."
+          }
+        ],
+        "slots": {
+          "cb": {
+            "accepted": [
+              "\\cos 2x"
+            ],
+            "bank": [
+              "\\cos 2x",
+              "-\\cos 2x",
+              "\\sin 2x",
+              "2\\cos x"
+            ]
+          },
+          "den": {
+            "accepted": [
+              "4"
+            ],
+            "bank": [
+              "4",
+              "2",
+              "8",
+              "1"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Dùng công thức hạ bậc: $\\cos^2 x = \\dfrac{1 + \\cos 2x}{2}$.",
+      "Tách ra: $\\dfrac{1}{2} + \\dfrac{1}{2}\\cos 2x$.",
+      "Khi lấy nguyên hàm $\\cos 2x$, nhớ nhân thêm $\\dfrac{1}{2}$ nên $\\dfrac{1}{2}\\cdot\\dfrac{1}{2} = \\dfrac{1}{4}$."
+    ],
+    "solution": {
+      "text": "$\\int \\cos^2 x\\,\\mathrm{d}x = \\int \\dfrac{1 + \\cos 2x}{2}\\,\\mathrm{d}x = \\dfrac{x}{2} + \\dfrac{\\sin 2x}{4} + C$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn! Hạ bậc xong chia $2$ thêm lần nữa là ra mẫu $4$.",
+      "diagnostic_explanation": "Với $\\sin^2 x$ mới mang dấu trừ: $\\dfrac{x}{2} - \\dfrac{\\sin 2x}{4} + C$."
+    }
+  },
+  {
+    "id": "v2_g12_b11_p2_5",
+    "type": "swipe_true_false",
+    "status": "published",
+    "topic_id": "g12-b11",
+    "stage": 2,
+    "metadata": {
+      "id6": "2D4H1-3",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "Exambank 2D4H1-3",
+      "error_tags": [
+        "sai_dau",
+        "nham_cong_thuc"
+      ],
+      "node_role": "practice_2"
+    },
+    "prompt": {
+      "text": "Quẹt **Đúng** hoặc **Sai** cho 4 công thức nguyên hàm lượng giác sau.",
+      "assets": []
+    },
+    "interaction_data": {
+      "scoring_rule": "thpt_2025",
+      "statements": [
+        {
+          "stmt_id": "a",
+          "text": "$\\int \\sin(3x)\\,\\mathrm{d}x = -\\dfrac{1}{3}\\cos(3x) + C$.",
+          "is_true": true,
+          "explanation": "Đạo hàm của $-\\dfrac{1}{3}\\cos 3x$ bằng $-\\dfrac{1}{3}(-3\\sin 3x) = \\sin 3x$."
+        },
+        {
+          "stmt_id": "b",
+          "text": "$\\int \\cot^2 x\\,\\mathrm{d}x = -\\cot x + x + C$.",
+          "is_true": false,
+          "explanation": "Sai dấu! $\\cot^2 x = \\dfrac{1}{\\sin^2 x} - 1 \\Rightarrow -\\cot x - x + C$."
+        },
+        {
+          "stmt_id": "c",
+          "text": "$\\int \\sin x \\cos x\\,\\mathrm{d}x = -\\dfrac{1}{4}\\cos 2x + C$.",
+          "is_true": true,
+          "explanation": "$\\sin x\\cos x = \\dfrac{1}{2}\\sin 2x \\Rightarrow \\dfrac{1}{2}\\left(-\\dfrac{1}{2}\\cos 2x\\right) = -\\dfrac{1}{4}\\cos 2x$."
+        },
+        {
+          "stmt_id": "d",
+          "text": "$\\int \\dfrac{1}{\\cos^2(2x)}\\,\\mathrm{d}x = \\tan(2x) + C$.",
+          "is_true": false,
+          "explanation": "Thiếu $\\dfrac{1}{2}$! Đúng phải là $\\dfrac{1}{2}\\tan(2x) + C$."
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Với $\\sin x\\cos x$, dùng công thức nhân đôi $\\sin 2x = 2\\sin x\\cos x$.",
+      "Với $\\cot^2 x = \\dfrac{1}{\\sin^2 x} - 1$, nguyên hàm của $-1$ là $-x$.",
+      "Đừng bỏ sót hệ số $\\dfrac{1}{2}$ ở hàm $\\dfrac{1}{\\cos^2(2x)}$."
+    ],
+    "solution": {
+      "text": "a, c ĐÚNG; b SAI (phải là $-\\cot x - x + C$); d SAI (thiếu hệ số $\\dfrac{1}{2}$).",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "4/4 câu lượng giác chuẩn không lệch!",
+      "diagnostic_explanation": "Cứ thử đạo hàm nhanh mỗi mệnh đề để soi dấu trừ và hệ số $\\dfrac{1}{a}$."
+    }
+  },
+  {
+    "id": "v2_g12_b11_p2_6",
+    "type": "elimination_drill",
+    "status": "published",
+    "topic_id": "g12-b11",
+    "stage": 2,
+    "metadata": {
+      "id6": "2D4H1-3",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "thong_hieu",
+      "content_focus": "van_dung_nhanh",
+      "xp_reward": 15,
+      "source": "Exambank 2D4H1-3",
+      "error_tags": [
+        "sai_dau",
+        "nham_cong_thuc"
+      ],
+      "node_role": "practice_2"
+    },
+    "prompt": {
+      "text": "Trong 15 giây, gạch bỏ **2 kết luận sai** khi tìm $F(x) = \\int \\sin 2x\\,\\mathrm{d}x$ biết $F(0) = 1$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "layout": "text_list",
+      "time_limit_sec": 15,
+      "eliminate_count": 2,
+      "options": [
+        {
+          "id": "A",
+          "text": "$F(x) = -\\dfrac{1}{2}\\cos 2x + \\dfrac{3}{2}$",
+          "is_obviously_wrong": false,
+          "reason": "Đúng vì $F(0) = -\\dfrac{1}{2} + \\dfrac{3}{2} = 1$."
+        },
+        {
+          "id": "B",
+          "text": "$F(x) = \\dfrac{1}{2}\\cos 2x + \\dfrac{1}{2}$",
+          "is_obviously_wrong": true,
+          "reason": "Sai dấu! Đạo hàm ra $-\\sin 2x$."
+        },
+        {
+          "id": "C",
+          "text": "$F(x) = -\\dfrac{1}{2}\\cos 2x + 1$",
+          "is_obviously_wrong": true,
+          "reason": "Sai hằng số $C$: $F(0) = \\dfrac{1}{2} \\ne 1$."
+        },
+        {
+          "id": "D",
+          "text": "$F'(0) = 0$",
+          "is_obviously_wrong": false,
+          "reason": "Đúng vì $\\sin 0 = 0$."
+        }
+      ]
+    },
+    "socratic_hints": [
+      "$F(x) = -\\dfrac{1}{2}\\cos 2x + C$, nhớ $\\cos 0 = 1$ (KHÔNG phải $0$!).",
+      "Thay $x = 0$: $-\\dfrac{1}{2}(1) + C = 1 \\Rightarrow C = \\dfrac{3}{2}$.",
+      "Gạch bỏ phương án sai dấu và phương án nhầm $\\cos 0 = 0$."
+    ],
+    "solution": {
+      "text": "$F(x) = -\\dfrac{1}{2}\\cos 2x + C$. Từ $F(0) = -\\dfrac{1}{2} + C = 1 \\Rightarrow C = \\dfrac{3}{2}$. Hai đáp án sai là **B** và **C**.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chặn đứng bẫy $\\cos 0 = 0$! Rất tỉnh táo.",
+      "diagnostic_explanation": "Rất nhiều bạn nhầm $\\cos 0 = 0$ nên chọn thẳng $C = 1$ (đáp án C)."
+    }
+  },
+  {
+    "id": "v2_g12_b11_p2_7",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b11",
+    "stage": 2,
+    "metadata": {
+      "id6": "2D4H1-3",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "thong_hieu",
+      "content_focus": "van_dung_nhanh",
+      "xp_reward": 15,
+      "source": "Exambank 2D4H1-3",
+      "error_tags": [
+        "loi_tinh_toan",
+        "sai_dau"
+      ],
+      "node_role": "practice_2"
+    },
+    "prompt": {
+      "text": "Biết $F(x)$ là nguyên hàm của $f(x) = \\cos x$ thỏa mãn $F(0) = 2$. Hoàn thiện chuỗi tính $F\\left(\\dfrac{\\pi}{2}\\right)$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "F(x) = \\placeholder[s1]{} + C\\;; \\; F(0) = 2 \\implies C = \\placeholder[s2]{} \\implies F\\!\\left(\\dfrac{\\pi}{2}\\right) = \\placeholder[s3]{}",
+      "word_bank": [
+        "\\sin x",
+        "2",
+        "-\\sin x",
+        "1",
+        "3"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "\\sin x"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s2",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "2"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s3",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "3"
+          ],
+          "tolerance": 0
+        }
+      ]
+    },
+    "socratic_hints": [
+      "$F(x) = \\sin x + C$.",
+      "Thay $x = 0$ (nhớ $\\sin 0 = 0$): $F(0) = C = 2$.",
+      "Thay $x = \\dfrac{\\pi}{2}$ (nhớ $\\sin \\dfrac{\\pi}{2} = 1$)."
+    ],
+    "solution": {
+      "text": "$F(x) = \\sin x + C$. Từ $F(0) = 0 + C = 2 \\Rightarrow F(x) = \\sin x + 2 \\Rightarrow F\\left(\\dfrac{\\pi}{2}\\right) = 1 + 2 = 3$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Nhanh gọn! $F\\left(\\dfrac{\\pi}{2}\\right) = 3$.",
+      "diagnostic_explanation": "Nhớ bảng giá trị đặc biệt: $\\sin 0 = 0$ và $\\sin \\dfrac{\\pi}{2} = 1$."
+    }
+  },
+  {
+    "id": "v2_g12_b11_s2_1",
+    "type": "speed_match",
+    "status": "published",
+    "topic_id": "g12-b11",
+    "stage": 2,
+    "metadata": {
+      "id6": "2D4H1-4",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Hàm mũ",
+      "error_tags": [
+        "nham_cong_thuc"
+      ]
+    },
+    "prompt": {
+      "text": "Ghép nhanh 4 hàm mũ với đúng họ nguyên hàm tương ứng.",
+      "assets": []
+    },
+    "interaction_data": {
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "$\\int e^{-x}\\,\\mathrm{d}x$",
+          "right": "$-e^{-x} + C$"
+        },
+        {
+          "id": "p2",
+          "left": "$\\int 2^x\\,\\mathrm{d}x$",
+          "right": "$\\dfrac{2^x}{\\ln 2} + C$"
+        },
+        {
+          "id": "p3",
+          "left": "$\\int e^{3x-1}\\,\\mathrm{d}x$",
+          "right": "$\\dfrac{1}{3}e^{3x-1} + C$"
+        },
+        {
+          "id": "p4",
+          "left": "$\\int 2^{3x}\\,\\mathrm{d}x$",
+          "right": "$\\dfrac{8^x}{\\ln 8} + C$"
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Mẹo cực hay: viết $2^{3x} = (2^3)^x = 8^x$!",
+      "Với $e^{-x}$, hệ số $a = -1$ nên mang dấu trừ.",
+      "Với $e^{3x-1}$, nhân thêm $\\dfrac{1}{3}$."
+    ],
+    "solution": {
+      "text": "Dùng $\\int e^{ax+b} = \\dfrac{1}{a}e^{ax+b}+C$ và $\\int a^x = \\dfrac{a^x}{\\ln a}+C$ (với $2^{3x} = 8^x$).",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Biến đổi $2^{3x} = 8^x$ quá tinh tế!",
+      "diagnostic_explanation": "Kiểm tra lại rằng $\\dfrac{8^x}{\\ln 8} = \\dfrac{2^{3x}}{3\\ln 2}$ — hoàn toàn giống nhau."
+    }
+  },
+  {
+    "id": "v2_g12_b11_s2_2",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g12-b11",
+    "stage": 2,
+    "metadata": {
+      "id6": "2D4H1-4",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "thong_hieu",
+      "content_focus": "van_dung_nhanh",
+      "xp_reward": 15,
+      "source": "Exambank 2D4H1-4",
+      "error_tags": [
+        "nham_cong_thuc"
+      ]
+    },
+    "prompt": {
+      "text": "Họ nguyên hàm của hàm số $f(x) = e^x(2 + e^{-x})$ là:",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Nhân phân phối: $f(x) = e^x(2 + e^{-x}) = 2e^x + \\placeholder[one]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Do đó $\\int f(x)\\,\\mathrm{d}x = \\placeholder[ans]{} + C$."
+          }
+        ],
+        "slots": {
+          "one": {
+            "accepted": [
+              "1"
+            ],
+            "bank": [
+              "1",
+              "e^{-x}",
+              "e^x",
+              "0"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "2e^x+x",
+              "2e^x + x"
+            ],
+            "bank": [
+              "2e^x + x",
+              "2e^x - e^{-x}",
+              "2e^x + 1",
+              "2e^x - x"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Đừng tách tích! Hãy **nhân $e^x$ vào trong ngoặc**.",
+      "Lưu ý $e^x \\cdot e^{-x} = e^0 = 1$.",
+      "Nguyên hàm của $2e^x + 1$ là $2e^x + x + C$."
+    ],
+    "solution": {
+      "text": "$f(x) = 2e^x + e^x \\cdot e^{-x} = 2e^x + 1 \\Rightarrow \\int f(x)\\,\\mathrm{d}x = 2e^x + x + C$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Nhân phân phối gọn đẹp! $e^x \\cdot e^{-x} = 1$.",
+      "diagnostic_explanation": "Bẫy D là tách tích trái phép; bẫy C là nhầm nguyên hàm của $1$ thành $1$."
+    }
+  },
+  {
+    "id": "v2_g12_b11_s2_3",
+    "type": "mcq",
+    "status": "published",
+    "topic_id": "g12-b11",
+    "stage": 2,
+    "metadata": {
+      "id6": "2D4H1-4",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Tìm C với hàm mũ",
+      "error_tags": [
+        "loi_tinh_toan"
+      ]
+    },
+    "prompt": {
+      "text": "Quan sát đồ thị nguyên hàm $F(x) = e^x + C$ đi qua điểm $A(0; 3)$. Công thức đúng của $F(x)$ là:",
+      "assets": [
+        "/arena_bank/v2/assets/g12b11_exp_shift.svg"
+      ]
+    },
+    "interaction_data": {
+      "layout": "list",
+      "options": [
+        {
+          "id": "A",
+          "text": "$F(x) = e^x + 2$",
+          "is_true": true
+        },
+        {
+          "id": "B",
+          "text": "$F(x) = e^x + 3$",
+          "is_true": false
+        },
+        {
+          "id": "C",
+          "text": "$F(x) = e^x + 1$",
+          "is_true": false
+        },
+        {
+          "id": "D",
+          "text": "$F(x) = 3e^x$",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Nhớ giá trị kinh điển: $e^0 = 1$ (KHÔNG phải $0$!).",
+      "Thay $x = 0$ vào $F(0) = e^0 + C = 3$.",
+      "Giải $1 + C = 3 \\Rightarrow C = 2$."
+    ],
+    "solution": {
+      "text": "Đồ thị qua $A(0; 3)$ nên $F(0) = e^0 + C = 3 \\Leftrightarrow 1 + C = 3 \\Leftrightarrow C = 2$. Vậy $F(x) = e^x + 2$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Không sập bẫy $e^0 = 0$! Đường tiệm cận ngang $y = 2$ khớp ngay trên hình.",
+      "diagnostic_explanation": "Mọi số mũ $0$ đều bằng $1$: $e^0 = 1$, nên $C = 3 - 1 = 2$."
+    }
+  },
+  {
+    "id": "v2_g12_b11_s2_4",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g12-b11",
+    "stage": 2,
+    "metadata": {
+      "id6": "2D4H1-4",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "thong_hieu",
+      "content_focus": "van_dung_nhanh",
+      "xp_reward": 15,
+      "source": "Exambank 2D4H1-4",
+      "error_tags": [
+        "loi_tinh_toan"
+      ]
+    },
+    "prompt": {
+      "text": "Biết $F(x)$ là nguyên hàm của $f(x) = 3e^{3x}$ thỏa mãn $F(0) = 5$. Tính $F(0) + \\text{hằng số } C$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Ta có $F(x) = \\int 3e^{3x}\\,\\mathrm{d}x = \\placeholder[fx]{} + C$."
+          },
+          {
+            "kind": "math",
+            "text": "Thay $x = 0$: $F(0) = \\placeholder[f0]{} + C = 5 \\Rightarrow C = \\placeholder[c]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Vậy $F(0) + C = 5 + \\placeholder[c2]{} = \\placeholder[ans]{}$."
+          }
+        ],
+        "slots": {
+          "fx": {
+            "accepted": [
+              "e^{3x}"
+            ],
+            "bank": [
+              "e^{3x}",
+              "3e^{3x}",
+              "9e^{3x}",
+              "e^x"
+            ]
+          },
+          "f0": {
+            "accepted": [
+              "1"
+            ],
+            "bank": [
+              "1",
+              "0",
+              "3",
+              "e"
+            ]
+          },
+          "c": {
+            "accepted": [
+              "4"
+            ],
+            "bank": [
+              "4",
+              "5",
+              "2",
+              "6"
+            ]
+          },
+          "c2": {
+            "accepted": [
+              "4"
+            ],
+            "bank": [
+              "4",
+              "5",
+              "2",
+              "6"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "9"
+            ],
+            "bank": [
+              "9",
+              "10",
+              "8",
+              "7"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Ta có $\\int 3e^{3x}\\,\\mathrm{d}x = e^{3x} + C$.",
+      "Thay $x = 0$: $F(0) = e^0 + C = 5 \\Rightarrow 1 + C = 5 \\Rightarrow C = 4$.",
+      "Tính $F(0) + C = 5 + 4$."
+    ],
+    "solution": {
+      "text": "$F(x) = e^{3x} + C$. Từ $F(0) = 1 + C = 5 \\Rightarrow C = 4$. Do đó $F(0) + C = 5 + 4 = 9$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! $C = 4$ nên tổng bằng $9$.",
+      "diagnostic_explanation": "Đừng nhầm $e^0 = 0$ rồi chọn $C = 5$."
+    }
+  },
+  {
+    "id": "v2_g12_b11_s2_5",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g12-b11",
+    "stage": 2,
+    "metadata": {
+      "id6": "2D4H1-4",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "thong_hieu",
+      "content_focus": "van_dung_nhanh",
+      "xp_reward": 15,
+      "source": "Exambank 2D4H1-4",
+      "error_tags": [
+        "nham_cong_thuc"
+      ]
+    },
+    "prompt": {
+      "text": "Họ nguyên hàm của hàm số $f(x) = 5^{2x+1}$ là:",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Áp dụng $\\int a^{mx+n}\\,\\mathrm{d}x = \\dfrac{1}{m} \\cdot \\dfrac{a^{mx+n}}{\\ln a} + C$ với $a = 5$, $m = \\placeholder[m]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Suy ra $\\int 5^{2x+1}\\,\\mathrm{d}x = \\dfrac{5^{2x+1}}{\\placeholder[den]{}} + C$."
+          }
+        ],
+        "slots": {
+          "m": {
+            "accepted": [
+              "2"
+            ],
+            "bank": [
+              "2",
+              "5",
+              "1",
+              "3"
+            ]
+          },
+          "den": {
+            "accepted": [
+              "2\\ln 5",
+              "2\\ln5"
+            ],
+            "bank": [
+              "2\\ln 5",
+              "\\ln 5",
+              "5\\ln 2",
+              "2x + 2"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Với $a^{px+q}$, nguyên hàm chia cho $p \\cdot \\ln a$.",
+      "Ở đây cơ số $a = 5$ và hệ số trước $x$ là $p = 2$.",
+      "Mẫu số là $2\\ln 5$."
+    ],
+    "solution": {
+      "text": "$\\int 5^{2x+1}\\,\\mathrm{d}x = \\dfrac{5^{2x+1}}{2\\ln 5} + C$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Quá chuẩn! Chia đủ cả $2$ lẫn $\\ln 5$.",
+      "diagnostic_explanation": "Kiểm tra ngược: $\\left(\\dfrac{5^{2x+1}}{2\\ln 5}\\right)' = \\dfrac{2\\ln 5 \\cdot 5^{2x+1}}{2\\ln 5} = 5^{2x+1}$."
+    }
+  },
+  {
+    "id": "v2_g12_b11_s2_6",
+    "type": "spot_the_mistake",
+    "status": "published",
+    "topic_id": "g12-b11",
+    "stage": 2,
+    "metadata": {
+      "id6": "2D4H1-4",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "thong_hieu",
+      "content_focus": "van_dung_nhanh",
+      "xp_reward": 15,
+      "source": "Exambank 2D4H1-4",
+      "error_tags": [
+        "loi_tinh_toan",
+        "nham_cong_thuc"
+      ]
+    },
+    "prompt": {
+      "text": "Xét bài giải tìm $F(x) = \\int 2e^{x}\\,\\mathrm{d}x$ đi qua $B(0; 5)$. **Bài giải này sai từ bước nào?**",
+      "assets": []
+    },
+    "interaction_data": {
+      "solution_lines": [
+        {
+          "id": "l1",
+          "content": "Bước 1: Ta có $F(x) = \\int 2e^x\\,\\mathrm{d}x = 2e^x + C$."
+        },
+        {
+          "id": "l2",
+          "content": "Bước 2: Vì đồ thị đi qua $B(0; 5)$ nên $F(0) = 5$."
+        },
+        {
+          "id": "l3",
+          "content": "Bước 3: Thay $x = 0$ được $2\\cdot 0 + C = 5 \\Rightarrow C = 5$."
+        },
+        {
+          "id": "l4",
+          "content": "Bước 4: Kết luận $F(x) = 2e^x + 5$."
+        }
+      ],
+      "mistake_line_id": "l3",
+      "corrected_line": "Thay $x = 0$ phải được $2e^0 + C = 5 \\Leftrightarrow 2\\cdot 1 + C = 5 \\Rightarrow C = 3$, nên $F(x) = 2e^x + 3$."
+    },
+    "socratic_hints": [
+      "Hãy kiểm tra phép tính $2e^0$ ở bước 3!",
+      "Bất kỳ số dương nào mũ $0$ đều bằng $1$ ($e^0 = 1$).",
+      "Sai ở dòng thay $e^0 = 0$."
+    ],
+    "solution": {
+      "text": "Bước 3 nhầm $e^0 = 0$. Thực tế $2e^0 = 2$, nên $C = 5 - 2 = 3$ và $F(x) = 2e^x + 3$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Bắt sống lỗi $e^0 = 0$! Học sinh rất hay vấp chỗ này.",
+      "diagnostic_explanation": "Thói quen tốt: luôn viết $e^0 = 1$ ra nháp trước khi tính $C$."
+    }
+  },
+  {
+    "id": "v2_g12_b11_s2_7",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g12-b11",
+    "stage": 2,
+    "metadata": {
+      "id6": "2D4H1-4",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "thong_hieu",
+      "content_focus": "van_dung_nhanh",
+      "xp_reward": 15,
+      "source": "Exambank 2D4H1-4",
+      "error_tags": [
+        "loi_tinh_toan"
+      ]
+    },
+    "prompt": {
+      "text": "Cho $F(x)$ là nguyên hàm của $f(x) = 2x + e^x$ thỏa mãn $F(0) = 3$. Tính $F(0) + \\text{giá trị } C$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Ta có $F(x) = \\int (2x + e^x)\\,\\mathrm{d}x = \\placeholder[t1]{} + e^x + C$."
+          },
+          {
+            "kind": "math",
+            "text": "Thay $x = 0$: $F(0) = \\placeholder[e0]{} + C = 3 \\Rightarrow C = \\placeholder[c]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Vậy $F(0) + C = 3 + \\placeholder[c2]{} = \\placeholder[ans]{}$."
+          }
+        ],
+        "slots": {
+          "t1": {
+            "accepted": [
+              "x^2"
+            ],
+            "bank": [
+              "x^2",
+              "2x^2",
+              "2",
+              "x"
+            ]
+          },
+          "e0": {
+            "accepted": [
+              "1"
+            ],
+            "bank": [
+              "1",
+              "0",
+              "2",
+              "e"
+            ]
+          },
+          "c": {
+            "accepted": [
+              "2"
+            ],
+            "bank": [
+              "2",
+              "3",
+              "1",
+              "4"
+            ]
+          },
+          "c2": {
+            "accepted": [
+              "2"
+            ],
+            "bank": [
+              "2",
+              "3",
+              "1",
+              "4"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "5"
+            ],
+            "bank": [
+              "5",
+              "6",
+              "4",
+              "3"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "$F(x) = x^2 + e^x + C$.",
+      "Thay $x = 0$: $0 + 1 + C = 3 \\Rightarrow C = 2$.",
+      "Tính $F(0) + C = 3 + 2$."
+    ],
+    "solution": {
+      "text": "$F(x) = x^2 + e^x + C$. Từ $F(0) = 1 + C = 3 \\Rightarrow C = 2$. Vậy $F(0) + C = 3 + 2 = 5$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác! $C = 2$ nên $F(0) + C = 5$.",
+      "diagnostic_explanation": "Chú ý cả $0^2 = 0$ lẫn $e^0 = 1$ khi thay $x = 0$."
+    }
+  },
+  {
+    "id": "v2_g12_b11_p3_1",
+    "type": "mcq",
+    "status": "published",
+    "topic_id": "g12-b11",
+    "stage": 2,
+    "metadata": {
+      "id6": "2D4H1-1",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Họ đường cong",
+      "error_tags": [
+        "quen_hang_so_c"
+      ],
+      "node_role": "practice_3"
+    },
+    "prompt": {
+      "text": "Quan sát 3 đường cong $F(x) = x^3 - 3x + C$ như hình vẽ. Đường cong nét liền đi qua điểm $M(1; 0)$ ứng với hằng số $C$ bằng:",
+      "assets": [
+        "/arena_bank/v2/assets/g12b11_family_cubic.svg"
+      ]
+    },
+    "interaction_data": {
+      "layout": "list",
+      "options": [
+        {
+          "id": "A",
+          "text": "$C = 2$",
+          "is_true": true
+        },
+        {
+          "id": "B",
+          "text": "$C = 0$",
+          "is_true": false
+        },
+        {
+          "id": "C",
+          "text": "$C = 4$",
+          "is_true": false
+        },
+        {
+          "id": "D",
+          "text": "$C = -2$",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Thay tọa độ $M(1; 0)$ vào $F(x) = x^3 - 3x + C$.",
+      "Ta được $1^3 - 3\\cdot 1 + C = 0$.",
+      "Giải $-2 + C = 0 \\Rightarrow C = 2$."
+    ],
+    "solution": {
+      "text": "Thay $M(1; 0)$: $F(1) = 1 - 3 + C = 0 \\Leftrightarrow C = 2$. Đúng là đường cong nằm giữa $C = 0$ và $C = 4$!",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Khớp hình tuyệt đối! $C = 2$ nằm chính giữa 2 đường nét đứt.",
+      "diagnostic_explanation": "Muốn chọn đúng 1 đường trong họ $F(x) + C$, chỉ cần thay tọa độ điểm đi qua để giải $C$."
+    }
+  },
+  {
+    "id": "v2_g12_b11_p3_2",
+    "type": "swipe_true_false",
+    "status": "published",
+    "topic_id": "g12-b11",
+    "stage": 2,
+    "metadata": {
+      "id6": "2D4H1-1",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "Exambank 2D4H1-1",
+      "error_tags": [
+        "bay_ly_thuyet",
+        "quen_hang_so_c"
+      ],
+      "node_role": "practice_3"
+    },
+    "prompt": {
+      "text": "Cho $F(x)$ và $G(x)$ là **hai nguyên hàm bất kỳ** của cùng một hàm $f(x)$ trên khoảng $K$. Quẹt **Đúng** hoặc **Sai**.",
+      "assets": []
+    },
+    "interaction_data": {
+      "scoring_rule": "thpt_2025",
+      "statements": [
+        {
+          "stmt_id": "a",
+          "text": "Hiệu $F(x) - G(x)$ luôn là một hằng số trên $K$.",
+          "is_true": true,
+          "explanation": "Vì $(F-G)' = F'-G' = f-f = 0$ trên khoảng liên tục $K$."
+        },
+        {
+          "stmt_id": "b",
+          "text": "Đồ thị của $F(x)$ và $G(x)$ có thể tịnh tiến theo phương $Oy$ để trùng nhau.",
+          "is_true": true,
+          "explanation": "Vì $G(x) = F(x) + C$ nên dịch dọc $C$ đơn vị là trùng khít."
+        },
+        {
+          "stmt_id": "c",
+          "text": "Nếu $F(x_0) = G(x_0)$ tại 1 điểm $x_0 \\in K$ thì $F(x) \\equiv G(x)$ trên $K$.",
+          "is_true": true,
+          "explanation": "Khi đó $C = F(x_0) - G(x_0) = 0$ nên $F(x) = G(x)$ với mọi $x \\in K$."
+        },
+        {
+          "stmt_id": "d",
+          "text": "Tích $F(x) \\cdot G(x)$ cũng là một nguyên hàm của $[f(x)]^2$.",
+          "is_true": false,
+          "explanation": "Sai! $(F\\cdot G)' = f\\cdot G + F\\cdot f \\ne f^2$."
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Vì cùng có đạo hàm là $f(x)$, $F(x)$ và $G(x)$ chỉ khác nhau một hằng số $C$.",
+      "Khi đã bằng nhau tại $1$ điểm trên khoảng liên tục $K$, hằng số $C$ bắt buộc bằng $0$.",
+      "Kiểm tra câu d bằng quy tắc đạo hàm của tích."
+    ],
+    "solution": {
+      "text": "a, b, c ĐÚNG; d SAI vì $(F\\cdot G)' = F'G + FG' \\ne f^2$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Hiểu sâu bản chất họ nguyên hàm rồi đấy!",
+      "diagnostic_explanation": "Hai nguyên hàm cùng khoảng liên tục luôn chỉ chênh nhau đúng 1 hằng số $C$."
+    }
+  },
+  {
+    "id": "v2_g12_b11_p3_3",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b11",
+    "stage": 2,
+    "metadata": {
+      "id6": "2D4H1-2",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "thong_hieu",
+      "content_focus": "van_dung_nhanh",
+      "xp_reward": 15,
+      "source": "Exambank 2D4H1-2",
+      "error_tags": [
+        "loi_tinh_toan"
+      ],
+      "node_role": "practice_3"
+    },
+    "prompt": {
+      "text": "Biết $F(x)$ là nguyên hàm của $f(x) = \\dfrac{2}{x}$ trên $(0; +\\infty)$ thỏa mãn $F(1) = 3$. Hoàn thiện chuỗi tính $F(e)$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "F(x) = \\placeholder[s1]{}\\ln x + 3 \\implies F(e) = 2 \\cdot \\placeholder[s2]{} + 3 = \\placeholder[s3]{}",
+      "word_bank": [
+        "5",
+        "1",
+        "\\dfrac{1}{2}",
+        "2",
+        "3",
+        "0"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "2"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s2",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "1"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s3",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "5"
+          ],
+          "tolerance": 0
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Trên $(0; +\\infty)$, $F(x) = 2\\ln x + C$.",
+      "Nhớ $\\ln 1 = 0$ nên $F(1) = C = 3$.",
+      "Nhớ $\\ln e = 1$ nên $F(e) = 2\\cdot 1 + 3$."
+    ],
+    "solution": {
+      "text": "$F(x) = 2\\ln x + C$. Từ $F(1) = 2\\ln 1 + C = 3 \\Rightarrow C = 3$. Vậy $F(e) = 2\\ln e + 3 = 2 + 3 = 5$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác! $F(e) = 5$.",
+      "diagnostic_explanation": "Nhớ 2 giá trị vàng: $\\ln 1 = 0$ và $\\ln e = 1$."
+    }
+  },
+  {
+    "id": "v2_g12_b11_p3_4",
+    "type": "spot_the_mistake",
+    "status": "published",
+    "topic_id": "g12-b11",
+    "stage": 2,
+    "metadata": {
+      "id6": "2D4H1-2",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "thong_hieu",
+      "content_focus": "van_dung_nhanh",
+      "xp_reward": 15,
+      "source": "Exambank 2D4H1-2",
+      "error_tags": [
+        "bay_ly_thuyet"
+      ],
+      "node_role": "practice_3"
+    },
+    "prompt": {
+      "text": "Xét bài giải tìm $F(x) = \\int \\dfrac{1}{x}\\,\\mathrm{d}x$ thỏa mãn $F(-1) = 2$. **Bài giải này sai từ bước nào?**",
+      "assets": []
+    },
+    "interaction_data": {
+      "solution_lines": [
+        {
+          "id": "l1",
+          "content": "Bước 1: Do điều kiện $x = -1 < 0$, ta xét nguyên hàm trên $(-\\infty; 0)$."
+        },
+        {
+          "id": "l2",
+          "content": "Bước 2: Viết $F(x) = \\ln|x| + C = \\ln(-x) + C$ với $x < 0$."
+        },
+        {
+          "id": "l3",
+          "content": "Bước 3: Thay $x = -1$ được $F(-1) = \\ln 1 + C = 2 \\Rightarrow C = 2$."
+        },
+        {
+          "id": "l4",
+          "content": "Bước 4: Kết luận $F(x) = \\ln x + 2$."
+        }
+      ],
+      "mistake_line_id": "l4",
+      "corrected_line": "Vì đang xét trên $(-\\infty; 0)$ ($x < 0$) nên phải kết luận $F(x) = \\ln(-x) + 2$ (hoặc $\\ln|x| + 2$)."
+    },
+    "socratic_hints": [
+      "Với $x < 0$ thì biểu thức $\\ln x$ có xác định không?",
+      "Cả 3 bước đầu đều tính rất đúng trên khoảng $(-\\infty; 0)$.",
+      "Nhìn lại dòng kết luận cuối cùng!"
+    ],
+    "solution": {
+      "text": "Bước 4 sai khi tự ý viết $\\ln x$ thay vì $\\ln(-x)$ (hay $\\ln|x|$) trong khi đang xét $x < 0$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Tỉnh táo đến tận dòng cuối! Không để mất điểm đáng tiếc ở bước kết luận.",
+      "diagnostic_explanation": "Với $x < 0$, luôn giữ $\\ln(-x)$ hoặc $\\ln|x|$!"
+    }
+  },
+  {
+    "id": "v2_g12_b11_p3_5",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g12-b11",
+    "stage": 2,
+    "metadata": {
+      "id6": "2D4H1-2",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "thong_hieu",
+      "content_focus": "van_dung_nhanh",
+      "xp_reward": 15,
+      "source": "Exambank 2D4H1-2",
+      "error_tags": [
+        "loi_tinh_toan"
+      ],
+      "node_role": "practice_3"
+    },
+    "prompt": {
+      "text": "Biết $F(x)$ là nguyên hàm của $f(x) = 4x^3 - 2x$ và đồ thị $F(x)$ đi qua $M(1; 5)$. Tính $F(-1)$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Ta có $F(x) = \\int (4x^3 - 2x)\\,\\mathrm{d}x = \\placeholder[t1]{} - x^2 + C$."
+          },
+          {
+            "kind": "math",
+            "text": "Vì $F(1) = 5$: $1 - 1 + C = 5 \\Rightarrow C = \\placeholder[c]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Thay $x = -1$: $F(-1) = (-1)^4 - (-1)^2 + \\placeholder[c2]{} = \\placeholder[ans]{}$."
+          }
+        ],
+        "slots": {
+          "t1": {
+            "accepted": [
+              "x^4"
+            ],
+            "bank": [
+              "x^4",
+              "4x^4",
+              "12x^2",
+              "x^3"
+            ]
+          },
+          "c": {
+            "accepted": [
+              "5"
+            ],
+            "bank": [
+              "5",
+              "4",
+              "6",
+              "0"
+            ]
+          },
+          "c2": {
+            "accepted": [
+              "5"
+            ],
+            "bank": [
+              "5",
+              "4",
+              "6",
+              "0"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "5"
+            ],
+            "bank": [
+              "5",
+              "-5",
+              "7",
+              "3"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Tìm $F(x) = x^4 - x^2 + C$.",
+      "Nhận xét siêu nhanh: $F(x) = x^4 - x^2 + C$ là **hàm số chẵn** ($F(-x) = F(x)$)!",
+      "Suy ra $F(-1) = F(1) = 5$ không cần tìm $C$!"
+    ],
+    "solution": {
+      "text": "$F(x) = x^4 - x^2 + C$ là hàm chẵn nên $F(-1) = F(1) = 5$. (Hoặc tìm $C = 5$ rồi tính $F(-1) = 1 - 1 + 5 = 5$.)",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Nhận diện tính chẵn lẻ quá nhanh! $F(-1) = F(1) = 5$.",
+      "diagnostic_explanation": "Nguyên hàm của hàm lẻ ($4x^3 - 2x$) luôn là hàm chẵn ($x^4 - x^2 + C$)."
+    }
+  },
+  {
+    "id": "v2_g12_b11_p3_6",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g12-b11",
+    "stage": 3,
+    "metadata": {
+      "id6": "2D4V1-2",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "van_dung",
+      "content_focus": "van_dung_nhanh",
+      "xp_reward": 20,
+      "source": "Exambank 2D4V1-2",
+      "error_tags": [
+        "nham_cong_thuc"
+      ],
+      "node_role": "practice_3"
+    },
+    "prompt": {
+      "text": "Biết $F(x) = \\int \\dfrac{1}{x(x+1)}\\,\\mathrm{d}x$ trên $(0; +\\infty)$ thỏa mãn $F(1) = 0$. Khi đó $F(2)$ bằng:",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Tách phân thức: $\\dfrac{1}{x(x+1)} = \\dfrac{1}{x} - \\dfrac{\\placeholder[n]{}}{x + 1}$."
+          },
+          {
+            "kind": "math",
+            "text": "Trên $(0; +\\infty)$: $F(x) = \\ln x - \\ln(x+1) + C = \\ln\\dfrac{x}{x+1} + C$."
+          },
+          {
+            "kind": "math",
+            "text": "Từ $F(1) = 0$: $\\ln\\dfrac{1}{2} + C = 0 \\Rightarrow C = \\placeholder[c]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Vậy $F(2) = \\ln\\dfrac{2}{3} + \\ln 2 = \\placeholder[ans]{}$."
+          }
+        ],
+        "slots": {
+          "n": {
+            "accepted": [
+              "1"
+            ],
+            "bank": [
+              "1",
+              "x",
+              "-1",
+              "2"
+            ]
+          },
+          "c": {
+            "accepted": [
+              "\\ln 2",
+              "\\ln2"
+            ],
+            "bank": [
+              "\\ln 2",
+              "-\\ln 2",
+              "0",
+              "\\ln 3"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "\\ln \\dfrac{4}{3}",
+              "\\ln\\dfrac{4}{3}"
+            ],
+            "bank": [
+              "\\ln \\dfrac{4}{3}",
+              "\\ln \\dfrac{2}{3}",
+              "\\ln \\dfrac{3}{4}",
+              "\\ln \\dfrac{3}{2}"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Phân tích phân thức đơn giản: $\\dfrac{1}{x(x+1)} = \\dfrac{1}{x} - \\dfrac{1}{x+1}$.",
+      "Lấy nguyên hàm trên $(0; +\\infty)$: $F(x) = \\ln x - \\ln(x+1) + C = \\ln \\dfrac{x}{x+1} + C$.",
+      "Thay $F(1) = \\ln \\dfrac{1}{2} + C = 0 \\Rightarrow C = \\ln 2$, rồi tính $F(2) = \\ln \\dfrac{2}{3} + \\ln 2$."
+    ],
+    "solution": {
+      "text": "$F(x) = \\ln\\dfrac{x}{x+1} + C$. Từ $F(1) = 0 \\Rightarrow C = \\ln 2$. Vậy $F(2) = \\ln\\dfrac{2}{3} + \\ln 2 = \\ln\\dfrac{4}{3}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Kỹ thuật tách $\\dfrac{1}{x(x+1)} = \\dfrac{1}{x} - \\dfrac{1}{x+1}$ quá mượt!",
+      "diagnostic_explanation": "Nhớ tính chất cộng lôgarit: $\\ln\\dfrac{2}{3} + \\ln 2 = \\ln\\left(\\dfrac{2}{3}\\cdot 2\\right) = \\ln\\dfrac{4}{3}$."
+    }
+  },
+  {
+    "id": "v2_g12_b11_p3_7",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g12-b11",
+    "stage": 3,
+    "metadata": {
+      "id6": "2D4V1-2",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "van_dung",
+      "content_focus": "van_dung_nhanh",
+      "xp_reward": 20,
+      "source": "Exambank 2D4V1-2",
+      "error_tags": [
+        "loi_tinh_toan"
+      ],
+      "node_role": "practice_3"
+    },
+    "prompt": {
+      "text": "Cho $F(x)$ là nguyên hàm của $f(x) = \\dfrac{1}{x^2 - 1}$ trên $(1; +\\infty)$ có dạng $\\dfrac{1}{2}\\ln\\dfrac{x-1}{x+1} + C$. Biết $F(2) = 0$, tính giá trị $e^{2F(3)}$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Từ $F(2) = 0$: $\\dfrac{1}{2}\\ln\\dfrac{1}{3} + C = 0 \\Rightarrow C = \\dfrac{1}{2}\\ln \\placeholder[k]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Do đó $2F(3) = \\ln\\dfrac{3-1}{3+1} + \\ln 3 = \\ln\\dfrac{\\placeholder[num]{}}{\\placeholder[den]{}}$."
+          },
+          {
+            "kind": "math",
+            "text": "Suy ra $e^{2F(3)} = \\placeholder[ans]{}$ (nhập phân số tối giản hoặc thập phân)."
+          }
+        ],
+        "slots": {
+          "k": {
+            "accepted": [
+              "3"
+            ],
+            "bank": [
+              "3",
+              "2",
+              "4",
+              "1"
+            ]
+          },
+          "num": {
+            "accepted": [
+              "3"
+            ],
+            "bank": [
+              "3",
+              "2",
+              "4",
+              "1"
+            ]
+          },
+          "den": {
+            "accepted": [
+              "2"
+            ],
+            "bank": [
+              "2",
+              "3",
+              "4",
+              "1"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "3/2",
+              "1.5",
+              "1,5"
+            ],
+            "bank": [
+              "3/2",
+              "2/3",
+              "3",
+              "1/2"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Thay $x = 2$: $\\dfrac{1}{2}\\ln\\dfrac{1}{3} + C = 0 \\Rightarrow C = \\dfrac{1}{2}\\ln 3$.",
+      "Thay $x = 3$: $F(3) = \\dfrac{1}{2}\\ln\\dfrac{2}{4} + \\dfrac{1}{2}\\ln 3 = \\dfrac{1}{2}\\ln\\dfrac{3}{2}$.",
+      "Suy ra $2F(3) = \\ln\\dfrac{3}{2} \\Rightarrow e^{2F(3)} = \\dfrac{3}{2} = 1{,}5$."
+    ],
+    "solution": {
+      "text": "$C = \\dfrac{1}{2}\\ln 3$. Khi đó $2F(3) = \\ln\\dfrac{1}{2} + \\ln 3 = \\ln\\dfrac{3}{2} \\Rightarrow e^{2F(3)} = \\dfrac{3}{2} = 1{,}5$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Biến đổi mũ – lôgarit quá thanh lịch! Đáp số $\\dfrac{3}{2}$.",
+      "diagnostic_explanation": "Nhớ $e^{\\ln A} = A$ và $\\ln\\dfrac{1}{2} + \\ln 3 = \\ln\\dfrac{3}{2}$."
+    }
+  },
+  {
+    "id": "v2_g12_b11_s3_1",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g12-b11",
+    "stage": 3,
+    "metadata": {
+      "id6": "2D4V1-6",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "van_dung",
+      "content_focus": "toan_thuc_te",
+      "xp_reward": 20,
+      "source": "SGK KNTT 2026 - Vận tốc & Quãng đường",
+      "error_tags": [
+        "loi_tinh_toan",
+        "nham_cong_thuc"
+      ]
+    },
+    "prompt": {
+      "text": "Một xe chuyển động thẳng có đồ thị vận tốc $v(t) = 2t + 4$ (m/s) như hình vẽ. Giải 3 nấc để tìm quãng đường đi được sau $3$ giây đầu (biết $s(0) = 0$).",
+      "assets": [
+        "/arena_bank/v2/assets/g12b11_velocity_linear.svg"
+      ]
+    },
+    "interaction_data": {
+      "sub_steps": [
+        {
+          "step_type": "mcq",
+          "question": "Bước 1: Hàm quãng đường $s(t)$ là một nguyên hàm của $v(t)$, vậy $s(t)$ bằng:",
+          "options": [
+            "$t^2 + 4t + C$",
+            "$2t^2 + 4t + C$",
+            "$2 + C$",
+            "$t^2 + 4 + C$"
+          ],
+          "correct_index": 0
+        },
+        {
+          "step_type": "mcq",
+          "question": "Bước 2: Vì xuất phát tại $t = 0$ ($s(0) = 0$), hằng số $C$ bằng:",
+          "options": [
+            "$4$",
+            "$0$",
+            "$-4$",
+            "$3$"
+          ],
+          "correct_index": 1
+        },
+        {
+          "step_type": "numeric_input",
+          "question": "Bước 3: Quãng đường xe đi được sau $t = 3$ giây là bao nhiêu mét?",
+          "correct_answer": "21",
+          "tolerance": 0.01,
+          "keypad_mode": "standard"
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Nhớ quan hệ Vật lí: $s'(t) = v(t)$ nên $s(t) = \\int v(t)\\,\\mathrm{d}t$.",
+      "Từ $s(0) = 0 \\Rightarrow C = 0$.",
+      "Thay $t = 3$: $s(3) = 3^2 + 4\\cdot 3$ (hoặc tính diện tích hình thang dưới đồ thị!)."
+    ],
+    "solution": {
+      "text": "$s(t) = \\int (2t + 4)\\,\\mathrm{d}t = t^2 + 4t + C$. Vì $s(0) = 0 \\Rightarrow C = 0$. Do đó $s(3) = 9 + 12 = 21$ (m).",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Khớp cả đại số lẫn diện tích hình thang $\\dfrac{(4+10)\\cdot 3}{2} = 21$ m!",
+      "diagnostic_explanation": "Quan hệ vàng: $s(t) \\xrightarrow{\\text{đạo hàm}} v(t) \\xrightarrow{\\text{đạo hàm}} a(t)$ (và ngược lại là nguyên hàm)."
+    }
+  },
+  {
+    "id": "v2_g12_b11_s3_2",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g12-b11",
+    "stage": 3,
+    "metadata": {
+      "id6": "2D4V1-6",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "van_dung",
+      "content_focus": "toan_thuc_te",
+      "xp_reward": 20,
+      "source": "SGK KNTT 2026 - Bài toán phanh xe",
+      "error_tags": [
+        "sai_dau",
+        "loi_tinh_toan"
+      ]
+    },
+    "prompt": {
+      "text": "Một ô tô đang chạy thì đạp phanh với vận tốc $v(t) = 20 - 4t$ (m/s) cho tới khi dừng hẳn ($t = 5$ s) như đồ thị. Tính quãng đường ô tô đi thêm được kể từ lúc đạp phanh (đơn vị: mét).",
+      "assets": [
+        "/arena_bank/v2/assets/g12b11_decel_graph.svg"
+      ]
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Hàm quãng đường: $s(t) = \\int (20 - 4t)\\,\\mathrm{d}t = 20t - \\placeholder[a]{}t^2$ (với $s(0) = 0$)."
+          },
+          {
+            "kind": "math",
+            "text": "Xe dừng lúc $t = 5$ s nên $s(5) = 20\\cdot 5 - 2\\cdot 5^2 = 100 - \\placeholder[b]{} = \\placeholder[ans]{}$ (m)."
+          }
+        ],
+        "slots": {
+          "a": {
+            "accepted": [
+              "2"
+            ],
+            "bank": [
+              "2",
+              "4",
+              "1",
+              "8"
+            ]
+          },
+          "b": {
+            "accepted": [
+              "50"
+            ],
+            "bank": [
+              "50",
+              "25",
+              "100",
+              "20"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "50"
+            ],
+            "bank": [
+              "50",
+              "75",
+              "100",
+              "40"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Tìm $s(t) = \\int (20 - 4t)\\,\\mathrm{d}t = 20t - 2t^2 + C$, chọn $s(0) = 0 \\Rightarrow C = 0$.",
+      "Xe dừng khi $v(t) = 0 \\Leftrightarrow t = 5$ giây (đúng như hình vẽ).",
+      "Tính $s(5) = 20\\cdot 5 - 2\\cdot 25$ (hoặc diện tích tam giác $\\dfrac{1}{2}\\cdot 5\\cdot 20$)."
+    ],
+    "solution": {
+      "text": "$s(t) = 20t - 2t^2$. Xe dừng lúc $t = 5$ s nên quãng đường phanh là $s(5) = 100 - 50 = 50$ (m).",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác tuyệt đối! $s(5) = 50$ m.",
+      "diagnostic_explanation": "Nhớ dừng tại đúng thời điểm $v(t) = 0$ ($t = 5$), không thay $t$ lớn hơn $5$."
+    }
+  },
+  {
+    "id": "v2_g12_b11_s3_3",
+    "type": "noise_filter_sufficiency",
+    "status": "published",
+    "topic_id": "g12-b11",
+    "stage": 3,
+    "metadata": {
+      "id6": "2D4V1-6",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "van_dung",
+      "content_focus": "toan_thuc_te",
+      "xp_reward": 20,
+      "source": "Exambank 2D4V1-6",
+      "error_tags": [
+        "bay_ly_thuyet"
+      ]
+    },
+    "prompt": {
+      "text": "Chạm chọn **đúng các dữ kiện thực sự cần** để tìm tổng chi phí sản xuất $C(x)$ khi biết chi phí biên $C'(x)$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "noise_filter",
+      "segments": [
+        {
+          "id": "seg1",
+          "text": "Hàm chi phí biên $C'(x) = 3x^2 - 4x + 5$ (triệu đồng/sp)",
+          "is_essential": true
+        },
+        {
+          "id": "seg2",
+          "text": "Chi phí cố định ban đầu $C(0) = 100$ (triệu đồng)",
+          "is_essential": true
+        },
+        {
+          "id": "seg3",
+          "text": "Xưởng có $45$ công nhân và mở cửa $8$ giờ mỗi ngày",
+          "is_essential": false
+        },
+        {
+          "id": "seg4",
+          "text": "Giá bán buôn mỗi thùng hàng màu trắng là $250\\,000$ đồng",
+          "is_essential": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Ta có $C(x) = \\int C'(x)\\,\\mathrm{d}x + C_0$.",
+      "Cần đúng 2 thứ: công thức đạo hàm $C'(x)$ và điều kiện ban đầu $C(0)$ để chốt hằng số.",
+      "Số công nhân, giờ làm và giá bán buôn đều là thông tin nhiễu."
+    ],
+    "solution": {
+      "text": "Chỉ cần $C'(x)$ và $C(0) = 100$: ta suy ra ngay $C(x) = x^3 - 2x^2 + 5x + 100$ (triệu đồng).",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Lọc nhiễu siêu nhạy! Đọc đề kinh tế dài không còn ngán.",
+      "diagnostic_explanation": "Chi phí biên $C'(x)$ luôn cần thêm **chi phí cố định $C(0)$** để xác định duy nhất $C(x)$."
+    }
+  },
+  {
+    "id": "v2_g12_b11_s3_4",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g12-b11",
+    "stage": 3,
+    "metadata": {
+      "id6": "2D4V1-6",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "van_dung",
+      "content_focus": "toan_thuc_te",
+      "xp_reward": 20,
+      "source": "Exambank 2D4V1-6",
+      "error_tags": [
+        "loi_tinh_toan"
+      ]
+    },
+    "prompt": {
+      "text": "Một chất điểm chuyển động có gia tốc $a(t) = 6t + 2$ ($\\text{m/s}^2$). Biết vận tốc ban đầu $v(0) = 3$ (m/s). Tính vận tốc của chất điểm tại thời điểm $t = 2$ giây.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Ta có $v(t) = \\int (6t + 2)\\,\\mathrm{d}t = \\placeholder[a]{}t^2 + 2t + C$."
+          },
+          {
+            "kind": "math",
+            "text": "Vì $v(0) = 3 \\Rightarrow C = \\placeholder[c]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Tại $t = 2$ s: $v(2) = 3\\cdot 2^2 + 2\\cdot 2 + 3 = \\placeholder[ans]{}$ (m/s)."
+          }
+        ],
+        "slots": {
+          "a": {
+            "accepted": [
+              "3"
+            ],
+            "bank": [
+              "3",
+              "6",
+              "2",
+              "1"
+            ]
+          },
+          "c": {
+            "accepted": [
+              "3"
+            ],
+            "bank": [
+              "3",
+              "2",
+              "0",
+              "6"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "19"
+            ],
+            "bank": [
+              "19",
+              "16",
+              "15",
+              "21"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Vận tốc là nguyên hàm của gia tốc: $v(t) = \\int (6t + 2)\\,\\mathrm{d}t$.",
+      "Tìm $v(t) = 3t^2 + 2t + C$; từ $v(0) = 3 \\Rightarrow C = 3$.",
+      "Thay $t = 2$: $v(2) = 3\\cdot 4 + 2\\cdot 2 + 3$."
+    ],
+    "solution": {
+      "text": "$v(t) = 3t^2 + 2t + 3$. Tại $t = 2$ giây: $v(2) = 12 + 4 + 3 = 19$ (m/s).",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Mượt mà! Gia tốc $\\xrightarrow{\\text{nguyên hàm}}$ vận tốc = $19$ m/s.",
+      "diagnostic_explanation": "Đừng quên cộng vận tốc ban đầu $v(0) = 3$!"
+    }
+  },
+  {
+    "id": "v2_g12_b11_s3_5",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g12-b11",
+    "stage": 3,
+    "metadata": {
+      "id6": "2D4V1-6",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "van_dung",
+      "content_focus": "toan_thuc_te",
+      "xp_reward": 20,
+      "source": "Exambank 2D4V1-6",
+      "error_tags": [
+        "loi_tinh_toan"
+      ]
+    },
+    "prompt": {
+      "text": "Một bể nước ban đầu chứa $15$ lít. Người ta bơm nước vào với tốc độ $V'(t) = 4t + 6$ (lít/phút). Hỏi sau $3$ phút trong bể có bao nhiêu lít nước?",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Lượng nước trong bể: $V(t) = \\int (4t + 6)\\,\\mathrm{d}t = \\placeholder[a]{}t^2 + 6t + C$."
+          },
+          {
+            "kind": "math",
+            "text": "Ban đầu $V(0) = 15 \\Rightarrow C = \\placeholder[c]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Sau $3$ phút: $V(3) = 2\\cdot 3^2 + 6\\cdot 3 + 15 = \\placeholder[ans]{}$ (lít)."
+          }
+        ],
+        "slots": {
+          "a": {
+            "accepted": [
+              "2"
+            ],
+            "bank": [
+              "2",
+              "4",
+              "1",
+              "6"
+            ]
+          },
+          "c": {
+            "accepted": [
+              "15"
+            ],
+            "bank": [
+              "15",
+              "6",
+              "0",
+              "4"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "51"
+            ],
+            "bank": [
+              "51",
+              "36",
+              "45",
+              "48"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "$V(t) = \\int (4t + 6)\\,\\mathrm{d}t = 2t^2 + 6t + C$.",
+      "Vì ban đầu bể đã có $15$ lít ($V(0) = 15$) nên $C = 15$.",
+      "Thay $t = 3$: $V(3) = 2\\cdot 9 + 6\\cdot 3 + 15$."
+    ],
+    "solution": {
+      "text": "$V(t) = 2t^2 + 6t + 15$. Sau $3$ phút: $V(3) = 18 + 18 + 15 = 51$ (lít).",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn! Không quên $15$ lít nước có sẵn trong bể.",
+      "diagnostic_explanation": "Rất nhiều bạn chỉ tính phần bơm thêm ($36$ lít) mà quên cộng $15$ lít ban đầu."
+    }
+  },
+  {
+    "id": "v2_g12_b11_s3_6",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g12-b11",
+    "stage": 3,
+    "metadata": {
+      "id6": "2D4V1-6",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "van_dung",
+      "content_focus": "toan_thuc_te",
+      "xp_reward": 20,
+      "source": "SGK KNTT 2026 - Tăng trưởng vi khuẩn",
+      "error_tags": [
+        "nham_cong_thuc"
+      ]
+    },
+    "prompt": {
+      "text": "Số lượng vi khuẩn $N(t)$ tăng với tốc độ $N'(t) = 1000 e^{0{,}2t}$ (con/giờ). Biết ban đầu có $N(0) = 5000$ con. Công thức đúng của $N(t)$ là:",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Ta có $N(t) = \\int 1000 e^{0{,}2t}\\,\\mathrm{d}t = \\dfrac{1000}{\\placeholder[d]{}} e^{0{,}2t} + C = 5000 e^{0{,}2t} + C$."
+          },
+          {
+            "kind": "math",
+            "text": "Vì $N(0) = 5000$: $5000 \\cdot 1 + C = 5000 \\Rightarrow C = \\placeholder[c]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Vậy công thức đúng là $N(t) = \\placeholder[ans]{}$."
+          }
+        ],
+        "slots": {
+          "d": {
+            "accepted": [
+              "0,2",
+              "0.2",
+              "0{,}2"
+            ],
+            "bank": [
+              "0{,}2",
+              "2",
+              "5",
+              "1000"
+            ]
+          },
+          "c": {
+            "accepted": [
+              "0"
+            ],
+            "bank": [
+              "0",
+              "5000",
+              "4000",
+              "1000"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "5000e^{0{,}2t}",
+              "5000 e^{0{,}2t}"
+            ],
+            "bank": [
+              "5000e^{0{,}2t}",
+              "5000e^{0{,}2t} + 5000",
+              "200e^{0{,}2t} + 4800",
+              "1000e^{0{,}2t} + 4000"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "$\\int 1000 e^{0{,}2t}\\,\\mathrm{d}t = \\dfrac{1000}{0{,}2} e^{0{,}2t} + C = 5000 e^{0{,}2t} + C$.",
+      "Thay $t = 0$: $5000 \\cdot e^0 + C = 5000$.",
+      "Giải ra $C = 0$ (rất đẹp!)."
+    ],
+    "solution": {
+      "text": "$N(t) = \\dfrac{1000}{0{,}2}e^{0{,}2t} + C = 5000e^{0{,}2t} + C$. Từ $N(0) = 5000 \\Rightarrow C = 0$. Vậy $N(t) = 5000e^{0{,}2t}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Tối giản cực đẹp! $C = 0$ vì $5000e^0$ đã bằng đúng $5000$.",
+      "diagnostic_explanation": "Nhớ chia cho $0{,}2$ (tức nhân $5$): $\\dfrac{1000}{0{,}2} = 5000$, không phải nhân $0{,}2$."
+    }
+  },
+  {
+    "id": "v2_g12_b11_s3_7",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g12-b11",
+    "stage": 3,
+    "metadata": {
+      "id6": "2D4V1-6",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "van_dung",
+      "content_focus": "toan_thuc_te",
+      "xp_reward": 20,
+      "source": "Exambank 2D4V1-6",
+      "error_tags": [
+        "loi_tinh_toan"
+      ]
+    },
+    "prompt": {
+      "text": "Một cây cao $1$ m được trồng lúc $t = 0$, tốc độ phát triển chiều cao là $h'(t) = \\dfrac{1}{t + 1}$ (m/năm). Chiều cao cây đạt đúng $1 + \\ln 4$ (m) sau bao nhiêu năm?",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Chiều cao cây: $h(t) = \\int \\dfrac{1}{t + 1}\\,\\mathrm{d}t = \\ln(t + 1) + C$ ($t \\ge 0$)."
+          },
+          {
+            "kind": "math",
+            "text": "Vì $h(0) = 1$: $\\ln 1 + C = 1 \\Rightarrow C = \\placeholder[c]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Giải $h(t) = 1 + \\ln 4 \\Leftrightarrow \\ln(t + 1) = \\ln 4 \\Leftrightarrow t = \\placeholder[ans]{}$ (năm)."
+          }
+        ],
+        "slots": {
+          "c": {
+            "accepted": [
+              "1"
+            ],
+            "bank": [
+              "1",
+              "0",
+              "2",
+              "4"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "3"
+            ],
+            "bank": [
+              "3",
+              "4",
+              "2",
+              "5"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Với $t \\ge 0$, $h(t) = \\ln(t + 1) + C$.",
+      "Vì $h(0) = 1$ nên $\\ln 1 + C = 1 \\Rightarrow C = 1$.",
+      "Giải $\\ln(t + 1) + 1 = 1 + \\ln 4 \\Leftrightarrow t + 1 = 4$."
+    ],
+    "solution": {
+      "text": "$h(t) = \\ln(t+1) + 1$. Cho $h(t) = 1 + \\ln 4 \\Leftrightarrow \\ln(t+1) = \\ln 4 \\Leftrightarrow t + 1 = 4 \\Leftrightarrow t = 3$ (năm).",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Rất thực tế, rất đẹp! Sau đúng $3$ năm.",
+      "diagnostic_explanation": "Nhớ cộng thêm chiều cao ban đầu $h(0) = 1$ m trước khi giải phương trình."
+    }
+  },
+  {
+    "id": "v2_g12_b11_s4_1",
+    "type": "counterexample_hunter",
+    "status": "published",
+    "topic_id": "g12-b11",
+    "stage": 4,
+    "metadata": {
+      "id6": "2D4C1-1",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "van_dung_cao",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 30,
+      "source": "SGK KNTT 2026 - Tư duy phản biện",
+      "error_tags": [
+        "bay_ly_thuyet"
+      ]
+    },
+    "prompt": {
+      "text": "Chọn **1 phản ví dụ** để bác bỏ mệnh đề sai kinh điển sau:",
+      "assets": []
+    },
+    "interaction_data": {
+      "false_claim": "Mọi hàm số $F(x)$ thỏa mãn $F'(x) = \\dfrac{1}{x^2}$ với mọi $x \\ne 0$ đều chỉ có dạng $-\\dfrac{1}{x} + C$ với **cùng 1 hằng số $C$** trên cả $\\mathbb{R}\\setminus\\{0\\}$.",
+      "candidates": [
+        {
+          "id": "c1",
+          "content": "$F(x) = -\\dfrac{1}{x} + 1$ với $x > 0$ và $F(x) = -\\dfrac{1}{x} + 5$ với $x < 0$",
+          "is_counterexample": true
+        },
+        {
+          "id": "c2",
+          "content": "$F(x) = -\\dfrac{1}{x} + 2026$ với mọi $x \\ne 0$",
+          "is_counterexample": false
+        },
+        {
+          "id": "c3",
+          "content": "$F(x) = \\dfrac{1}{x}$ với mọi $x \\ne 0$",
+          "is_counterexample": false
+        },
+        {
+          "id": "c4",
+          "content": "$F(x) = \\ln|x|$ với mọi $x \\ne 0$",
+          "is_counterexample": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Tập $\\mathbb{R}\\setminus\\{0\\} = (-\\infty; 0) \\cup (0; +\\infty)$ bị **đứt đoạn** thành 2 khoảng rời nhau!",
+      "Mỗi khoảng rời nhau có thể nhận một hằng số $C_1, C_2$ hoàn toàn độc lập.",
+      "Hãy chọn hàm có $C_1 \\ne C_2$ ở hai phía $x > 0$ và $x < 0$."
+    ],
+    "solution": {
+      "text": "Vì $\\mathbb{R}\\setminus\\{0\\}$ gồm 2 khoảng rời nhau, hàm $F(x) = -\\dfrac{1}{x} + 1$ ($x>0$) và $-\\dfrac{1}{x} + 5$ ($x<0$) vẫn có $F'(x) = \\dfrac{1}{x^2}$ với mọi $x \\ne 0$ dù $C_1 \\ne C_2$!",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Tư duy giải tích xuất sắc! Hiểu đúng chữ \"trên **khoảng** $K$\".",
+      "diagnostic_explanation": "Hai nguyên hàm chỉ chắc chắn lệch nhau đúng 1 hằng số khi xét trên **một khoảng liên tục**."
+    }
+  },
+  {
+    "id": "v2_g12_b11_s4_2",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g12-b11",
+    "stage": 4,
+    "metadata": {
+      "id6": "2D4C1-1",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "van_dung_cao",
+      "content_focus": "van_dung_nhanh",
+      "xp_reward": 30,
+      "source": "Exambank 2D4V1-3",
+      "error_tags": [
+        "loi_tinh_toan"
+      ]
+    },
+    "prompt": {
+      "text": "Tìm giá trị của tham số $m$ để hàm số $F(x) = (m - 1)x^3 + 3x^2 - 2x + 5$ là một nguyên hàm của $f(x) = 6x^2 + 6x - 2$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Ta có $F'(x) = \\placeholder[k]{}(m - 1)x^2 + 6x - 2$."
+          },
+          {
+            "kind": "math",
+            "text": "Để $F'(x) \\equiv f(x)$ thì $3(m - 1) = \\placeholder[rhs]{} \\Leftrightarrow m = \\placeholder[ans]{}$."
+          }
+        ],
+        "slots": {
+          "k": {
+            "accepted": [
+              "3"
+            ],
+            "bank": [
+              "3",
+              "2",
+              "1",
+              "6"
+            ]
+          },
+          "rhs": {
+            "accepted": [
+              "6"
+            ],
+            "bank": [
+              "6",
+              "3",
+              "2",
+              "5"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "3"
+            ],
+            "bank": [
+              "3",
+              "2",
+              "1",
+              "4"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Điều kiện là $F'(x) = f(x)$ với mọi $x \\in \\mathbb{R}$.",
+      "Tính $F'(x) = 3(m - 1)x^2 + 6x - 2$.",
+      "Đồng nhất hệ số trước $x^2$: $3(m - 1) = 6 \\Rightarrow m = 3$."
+    ],
+    "solution": {
+      "text": "$F'(x) = 3(m-1)x^2 + 6x - 2 \\equiv 6x^2 + 6x - 2 \\Leftrightarrow 3(m-1) = 6 \\Leftrightarrow m = 3$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Đồng nhất hệ số siêu gọn! $m = 3$.",
+      "diagnostic_explanation": "Luôn kiểm tra khớp cả hệ số bậc 1 ($6 = 6$) và tự do ($-2 = -2$)."
+    }
+  },
+  {
+    "id": "v2_g12_b11_s4_3",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g12-b11",
+    "stage": 4,
+    "metadata": {
+      "id6": "2D4C1-2",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "van_dung_cao",
+      "content_focus": "van_dung_nhanh",
+      "xp_reward": 30,
+      "source": "Exambank 2D4C1",
+      "error_tags": [
+        "bay_ly_thuyet",
+        "loi_tinh_toan"
+      ]
+    },
+    "prompt": {
+      "text": "Cho $F(x)$ là nguyên hàm của $f(x) = \\dfrac{2}{x}$ trên $\\mathbb{R}\\setminus\\{0\\}$ thỏa mãn $F(1) = 3$ và $F(-e) = 4$. Tính tổng $F(e) + F(-1)$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Trên $(0; +\\infty)$: $F(x) = 2\\ln x + C_1$. Từ $F(1) = 3 \\Rightarrow C_1 = \\placeholder[c1]{}$, nên $F(e) = \\placeholder[fe]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Trên $(-\\infty; 0)$: $F(x) = 2\\ln(-x) + C_2$. Từ $F(-e) = 4 \\Rightarrow C_2 = \\placeholder[c2]{}$, nên $F(-1) = 2$."
+          },
+          {
+            "kind": "math",
+            "text": "Vậy $F(e) + F(-1) = 5 + 2 = \\placeholder[ans]{}$."
+          }
+        ],
+        "slots": {
+          "c1": {
+            "accepted": [
+              "3"
+            ],
+            "bank": [
+              "3",
+              "1",
+              "2",
+              "4"
+            ]
+          },
+          "fe": {
+            "accepted": [
+              "5"
+            ],
+            "bank": [
+              "5",
+              "3",
+              "2",
+              "7"
+            ]
+          },
+          "c2": {
+            "accepted": [
+              "2"
+            ],
+            "bank": [
+              "2",
+              "4",
+              "1",
+              "3"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "7"
+            ],
+            "bank": [
+              "7",
+              "6",
+              "5",
+              "8"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Nhớ bẫy 2 nhánh rời nhau! Với $x > 0$: $F(x) = 2\\ln x + C_1$; với $x < 0$: $F(x) = 2\\ln(-x) + C_2$.",
+      "Từ $F(1) = 3 \\Rightarrow C_1 = 3 \\Rightarrow F(e) = 2 + 3 = 5$.",
+      "Từ $F(-e) = 2\\ln e + C_2 = 4 \\Rightarrow C_2 = 2 \\Rightarrow F(-1) = 2$."
+    ],
+    "solution": {
+      "text": "Trên $(0;+\\infty)$: $C_1 = 3 \\Rightarrow F(e) = 5$. Trên $(-\\infty;0)$: $2 + C_2 = 4 \\Rightarrow C_2 = 2 \\Rightarrow F(-1) = 2$. Tổng $F(e) + F(-1) = 5 + 2 = 7$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Bậc thầy 2 nhánh! $C_1 = 3,\\; C_2 = 2$ nên tổng bằng $7$.",
+      "diagnostic_explanation": "Nếu dùng chung 1 hằng số $C$ sẽ tính sai ngay — phải tách $C_1$ ($x>0$) và $C_2$ ($x<0$)!"
+    }
+  },
+  {
+    "id": "v2_g12_b11_s4_4",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g12-b11",
+    "stage": 4,
+    "metadata": {
+      "id6": "2D4C1-3",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "van_dung_cao",
+      "content_focus": "van_dung_nhanh",
+      "xp_reward": 30,
+      "source": "Exambank 2D4V1-3",
+      "error_tags": [
+        "nham_cong_thuc",
+        "sai_dau"
+      ]
+    },
+    "prompt": {
+      "text": "Tìm **tổng** $a + b$ biết $F(x) = (ax + b)\\sin x + \\cos x$ là một nguyên hàm của $f(x) = (2x + 1)\\cos x + \\sin x$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Đạo hàm: $F'(x) = (ax + b)\\cos x + (a - \\placeholder[k]{})\\sin x$."
+          },
+          {
+            "kind": "math",
+            "text": "Đồng nhất với $f(x) = (2x + 1)\\cos x + \\sin x$: $a = \\placeholder[a]{}$, $b = \\placeholder[b]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Vậy tổng $a + b = \\placeholder[ans]{}$."
+          }
+        ],
+        "slots": {
+          "k": {
+            "accepted": [
+              "1"
+            ],
+            "bank": [
+              "1",
+              "2",
+              "b",
+              "0"
+            ]
+          },
+          "a": {
+            "accepted": [
+              "2"
+            ],
+            "bank": [
+              "2",
+              "1",
+              "3",
+              "0"
+            ]
+          },
+          "b": {
+            "accepted": [
+              "1"
+            ],
+            "bank": [
+              "1",
+              "2",
+              "0",
+              "-1"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "3"
+            ],
+            "bank": [
+              "3",
+              "2",
+              "4",
+              "1"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Lấy đạo hàm $F'(x) = a\\sin x + (ax + b)\\cos x - \\sin x = (ax + b)\\cos x + (a - 1)\\sin x$.",
+      "Đồng nhất với $(2x + 1)\\cos x + \\sin x$.",
+      "Thu được $a = 2$ và $b = 1$ (kiểm tra lại $a - 1 = 1$ khớp ngay!)."
+    ],
+    "solution": {
+      "text": "$F'(x) = (ax+b)\\cos x + (a-1)\\sin x \\equiv (2x+1)\\cos x + \\sin x \\Rightarrow a = 2,\\; b = 1$. Do đó $a + b = 3$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Xử gọn dạng nguyên hàm tích bằng đạo hàm ngược!",
+      "diagnostic_explanation": "Nhớ quy tắc tích: $[(ax+b)\\sin x]' = a\\sin x + (ax+b)\\cos x$."
+    }
+  },
+  {
+    "id": "v2_g12_b11_s4_5",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g12-b11",
+    "stage": 4,
+    "metadata": {
+      "id6": "2D4C1-4",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "van_dung_cao",
+      "content_focus": "van_dung_nhanh",
+      "xp_reward": 30,
+      "source": "Exambank 2D4C1",
+      "error_tags": [
+        "loi_tinh_toan"
+      ]
+    },
+    "prompt": {
+      "text": "Tìm tham số $m$ sao cho hàm $F(x) = (x^2 + mx + 1)e^x$ là một nguyên hàm của $f(x) = (x^2 + 5x + 4)e^x$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Áp dụng $(uv)'$: $F'(x) = [x^2 + (m + \\placeholder[c1]{})x + (m + \\placeholder[c2]{})]e^x$."
+          },
+          {
+            "kind": "math",
+            "text": "Đồng nhất với $f(x) = (x^2 + 5x + 4)e^x$: $m + 2 = 5$ và $m + 1 = 4 \\Leftrightarrow m = \\placeholder[ans]{}$."
+          }
+        ],
+        "slots": {
+          "c1": {
+            "accepted": [
+              "2"
+            ],
+            "bank": [
+              "2",
+              "1",
+              "3",
+              "4"
+            ]
+          },
+          "c2": {
+            "accepted": [
+              "1"
+            ],
+            "bank": [
+              "1",
+              "2",
+              "3",
+              "4"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "3"
+            ],
+            "bank": [
+              "3",
+              "2",
+              "4",
+              "5"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Áp dụng công thức nhanh $[P(x)e^x]' = [P(x) + P'(x)]e^x$.",
+      "Với $P(x) = x^2 + mx + 1$, ta có $P'(x) = 2x + m$.",
+      "Cộng lại: $x^2 + (m + 2)x + (m + 1) = x^2 + 5x + 4 \\Rightarrow m = 3$."
+    ],
+    "solution": {
+      "text": "$F'(x) = [x^2 + (m+2)x + (m+1)]e^x \\equiv (x^2 + 5x + 4)e^x \\Leftrightarrow m + 2 = 5$ và $m + 1 = 4 \\Leftrightarrow m = 3$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Mẹo $[P(x)e^x]' = [P + P']e^x$ giải trong 5 giây!",
+      "diagnostic_explanation": "Đừng quên cộng thêm $P'(x)$ khi đạo hàm $P(x)e^x$."
+    }
+  },
+  {
+    "id": "v2_g12_b11_s4_6",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g12-b11",
+    "stage": 4,
+    "metadata": {
+      "id6": "2D4C1-6",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "van_dung_cao",
+      "content_focus": "toan_thuc_te",
+      "xp_reward": 30,
+      "source": "Exambank 2D4C1-6",
+      "error_tags": [
+        "loi_tinh_toan"
+      ]
+    },
+    "prompt": {
+      "text": "Một quả bóng lăn lên dốc từ gốc $s(0) = 0$ với gia tốc $a(t) = -4$ ($\\text{m/s}^2$) và vận tốc đầu $v(0) = 12$ (m/s). Giải 3 nấc để tìm **độ cao quãng đường xa nhất** trên dốc trước khi lăn ngược lại.",
+      "assets": []
+    },
+    "interaction_data": {
+      "sub_steps": [
+        {
+          "step_type": "mcq",
+          "question": "Bước 1: Hàm vận tốc $v(t)$ là:",
+          "options": [
+            "$v(t) = 12 - 4t$",
+            "$v(t) = 12 + 4t$",
+            "$v(t) = -4t$",
+            "$v(t) = 12 - 2t^2$"
+          ],
+          "correct_index": 0
+        },
+        {
+          "step_type": "mcq",
+          "question": "Bước 2: Bóng dừng tạm thời (đổi chiều) tại thời điểm:",
+          "options": [
+            "$t = 2$ s",
+            "$t = 3$ s",
+            "$t = 4$ s",
+            "$t = 6$ s"
+          ],
+          "correct_index": 1
+        },
+        {
+          "step_type": "numeric_input",
+          "question": "Bước 3: Quãng đường xa nhất bóng lên được là bao nhiêu mét?",
+          "correct_answer": "18",
+          "tolerance": 0.01,
+          "keypad_mode": "standard"
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Từ $a(t) = -4$ và $v(0) = 12 \\Rightarrow v(t) = 12 - 4t$.",
+      "Bóng lên cao nhất khi $v(t) = 0 \\Leftrightarrow t = 3$ giây.",
+      "$s(t) = 12t - 2t^2 \\Rightarrow s(3) = 36 - 18$."
+    ],
+    "solution": {
+      "text": "$v(t) = 12 - 4t = 0 \\Leftrightarrow t = 3$ s. Khi đó $s(t) = 12t - 2t^2 \\Rightarrow s(3) = 36 - 18 = 18$ (m).",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Tích hợp Vật lí – Nguyên hàm hai lần quá đỉnh!",
+      "diagnostic_explanation": "Nhớ $a(t) \\to v(t) \\to s(t)$ phải lấy nguyên hàm **2 lần** và tìm 2 hằng số $C_1, C_2$."
+    }
+  },
+  {
+    "id": "v2_g12_b11_s4_7",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g12-b11",
+    "stage": 4,
+    "metadata": {
+      "id6": "2D4C1-2",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "van_dung_cao",
+      "content_focus": "van_dung_nhanh",
+      "xp_reward": 30,
+      "source": "Exambank 2D4C1",
+      "error_tags": [
+        "loi_tinh_toan",
+        "bay_ly_thuyet"
+      ]
+    },
+    "prompt": {
+      "text": "Hàm số $f(x) = \\begin{cases} 2x & (x \\ge 1) \\\\ 2 & (x < 1) \\end{cases}$ liên tục trên $\\mathbb{R}$. Biết $F(x)$ là nguyên hàm của $f(x)$ trên $\\mathbb{R}$ thỏa mãn $F(0) = 1$. Tính $F(2)$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Với $x < 1$: $F(x) = 2x + C_1$. Từ $F(0) = 1 \\Rightarrow C_1 = 1$, nên $F(1) = \\placeholder[f1]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Với $x \\ge 1$: $F(x) = x^2 + C_2$. Liên tục tại $x = 1$: $1 + C_2 = 3 \\Rightarrow C_2 = \\placeholder[c2]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Vậy $F(2) = 2^2 + \\placeholder[c2b]{} = \\placeholder[ans]{}$."
+          }
+        ],
+        "slots": {
+          "f1": {
+            "accepted": [
+              "3"
+            ],
+            "bank": [
+              "3",
+              "2",
+              "1",
+              "4"
+            ]
+          },
+          "c2": {
+            "accepted": [
+              "2"
+            ],
+            "bank": [
+              "2",
+              "3",
+              "1",
+              "0"
+            ]
+          },
+          "c2b": {
+            "accepted": [
+              "2"
+            ],
+            "bank": [
+              "2",
+              "3",
+              "1",
+              "0"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "6"
+            ],
+            "bank": [
+              "6",
+              "5",
+              "4",
+              "7"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Trên $(-\\infty; 1)$: $F(x) = 2x + C_1$. Từ $F(0) = 1 \\Rightarrow C_1 = 1 \\Rightarrow F(1) = 3$.",
+      "Trên $[1; +\\infty)$: $F(x) = x^2 + C_2$. Vì $F(x)$ **liên tục tại $x = 1$** nên $1^2 + C_2 = F(1) = 3 \\Rightarrow C_2 = 2$.",
+      "Thay $x = 2$ vào nhánh $x \\ge 1$: $F(2) = 2^2 + 2$."
+    ],
+    "solution": {
+      "text": "Nhánh $x < 1$: $F(x) = 2x + 1$ (vì $F(0)=1$). Liên tục tại $x = 1$ cho $F(1) = 3$. Nhánh $x \\ge 1$: $F(x) = x^2 + C_2$ với $1 + C_2 = 3 \\Rightarrow C_2 = 2$. Vậy $F(2) = 4 + 2 = 6$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Về đích ngoạn mục! Nối mượt 2 nhánh nguyên hàm nhờ tính liên tục tại $x = 1$.",
+      "diagnostic_explanation": "Mấu chốt hàm từng khúc: nguyên hàm $F(x)$ **bắt buộc phải liên tục** tại điểm nối $x = 1$!"
+    }
+  },
+  {
+    "id": "v2_g12_b11_p5_1",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b11",
+    "stage": 1,
+    "prompt": {
+      "text": "Tìm nguyên hàm từng bước: $\\displaystyle\\int (5x^4 - 3)\\,\\mathrm{d}x$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "\\int (5x^4 - 3)\\,\\mathrm{d}x = 5\\cdot \\placeholder[s1]{} - \\placeholder[s2]{} + C = x^5 - 3x + C",
+      "word_bank": [
+        "\\dfrac{x^4}{4}",
+        "3",
+        "\\dfrac{x^5}{5}",
+        "3x"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "\\dfrac{x^5}{5}"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s2",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "3x"
+          ],
+          "tolerance": 0
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Áp dụng $\\int x^\\alpha\\,\\mathrm{d}x = \\dfrac{x^{\\alpha+1}}{\\alpha+1} + C$ cho $x^4$: được $\\dfrac{x^5}{5}$.",
+      "Áp dụng $\\int 1\\,\\mathrm{d}x = x + C$ cho $-3$: được $-3x$.",
+      "Rút gọn $5\\cdot\\dfrac{x^5}{5} = x^5$."
+    ],
+    "solution": {
+      "text": "$\\int (5x^4 - 3)\\,\\mathrm{d}x = 5\\cdot\\dfrac{x^5}{5} - 3x + C = x^5 - 3x + C$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Khởi động quá mượt! Đạo hàm lại thấy đúng $5x^4 - 3$.",
+      "diagnostic_explanation": "Nhớ tăng số mũ lên $1$ rồi chia cho số mũ mới ($4 \\to 5$)."
+    },
+    "metadata": {
+      "id6": "2D4N1-1",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "nhan_biet",
+      "content_focus": "cong_thuc",
+      "node_role": "practice_5",
+      "xp_reward": 10,
+      "source": "Bảng nguyên hàm chuẩn - Nhóm 1",
+      "error_tags": [
+        "nham_cong_thuc"
+      ]
+    }
+  },
+  {
+    "id": "v2_g12_b11_p5_2",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b11",
+    "stage": 1,
+    "prompt": {
+      "text": "Tìm nguyên hàm từng bước: $\\displaystyle\\int (x^3 + 2x^2 - 1)\\,\\mathrm{d}x$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "\\int (x^3 + 2x^2 - 1)\\,\\mathrm{d}x = \\placeholder[s1]{} + 2\\cdot \\placeholder[s2]{} - \\placeholder[s3]{} + C",
+      "word_bank": [
+        "x",
+        "1",
+        "\\dfrac{x^4}{4}",
+        "\\dfrac{x^3}{3}",
+        "\\dfrac{x^2}{2}"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "\\dfrac{x^4}{4}"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s2",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "\\dfrac{x^3}{3}"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s3",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "x"
+          ],
+          "tolerance": 0
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Nguyên hàm của $x^3$ là $\\dfrac{x^4}{4}$.",
+      "Nguyên hàm của $x^2$ là $\\dfrac{x^3}{3}$ (nhân thêm $2$).",
+      "Nguyên hàm của $-1$ là $-x$."
+    ],
+    "solution": {
+      "text": "$\\dfrac{x^4}{4} + \\dfrac{2x^3}{3} - x + C$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chốt gọn đa thức bậc 3!",
+      "diagnostic_explanation": "Kiểm tra lại bằng cách đạo hàm từng hạng tử."
+    },
+    "metadata": {
+      "id6": "2D4N1-1",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "nhan_biet",
+      "content_focus": "cong_thuc",
+      "node_role": "practice_5",
+      "xp_reward": 10,
+      "source": "Bảng nguyên hàm chuẩn - Nhóm 1",
+      "error_tags": [
+        "loi_tinh_toan"
+      ]
+    }
+  },
+  {
+    "id": "v2_g12_b11_p5_3",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b11",
+    "stage": 1,
+    "prompt": {
+      "text": "Tìm nguyên hàm từng bước: $\\displaystyle\\int \\sqrt{x}\\,\\mathrm{d}x$ (với $x > 0$).",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "\\int \\sqrt{x}\\,\\mathrm{d}x = \\int x^{\\alpha}\\,\\mathrm{d}x\\;(\\alpha = \\placeholder[s1]{}) = \\dfrac{x^{\\tfrac{3}{2}}}{\\placeholder[s2]{}} + C = \\placeholder[s3]{}\\,x\\sqrt{x} + C",
+      "word_bank": [
+        "\\tfrac{3}{2}",
+        "\\tfrac{1}{2}",
+        "\\dfrac{3}{2}",
+        "\\dfrac{2}{3}",
+        "2"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "\\tfrac{1}{2}"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s2",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "\\tfrac{3}{2}"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s3",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "\\dfrac{2}{3}"
+          ],
+          "tolerance": 0
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Viết lại căn bậc hai dưới dạng lũy thừa: $\\sqrt{x} = x^{\\tfrac{1}{2}}$.",
+      "Tăng số mũ lên $1$: $\\dfrac{1}{2} + 1 = \\dfrac{3}{2}$, rồi chia cho $\\dfrac{3}{2}$.",
+      "Chia cho $\\dfrac{3}{2}$ chính là nhân nghịch đảo $\\dfrac{2}{3}$."
+    ],
+    "solution": {
+      "text": "$\\int x^{\\tfrac{1}{2}}\\,\\mathrm{d}x = \\dfrac{x^{\\tfrac{3}{2}}}{\\tfrac{3}{2}} + C = \\dfrac{2}{3}x\\sqrt{x} + C$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Nhớ luôn kết quả đẹp $\\dfrac{2}{3}x\\sqrt{x} + C$ nhé!",
+      "diagnostic_explanation": "Bẫy phổ biến: chia cho $\\dfrac{3}{2}$ nhưng quên nghịch đảo thành $\\dfrac{2}{3}$."
+    },
+    "metadata": {
+      "id6": "2D4N1-1",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "nhan_biet",
+      "content_focus": "cong_thuc",
+      "node_role": "practice_5",
+      "xp_reward": 10,
+      "source": "Bảng nguyên hàm chuẩn - Nhóm 1",
+      "error_tags": [
+        "nham_cong_thuc"
+      ]
+    }
+  },
+  {
+    "id": "v2_g12_b11_p5_4",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b11",
+    "stage": 1,
+    "prompt": {
+      "text": "Tìm nguyên hàm từng bước: $\\displaystyle\\int \\dfrac{3}{x^2}\\,\\mathrm{d}x$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "\\int \\dfrac{3}{x^2}\\,\\mathrm{d}x = 3\\int \\dfrac{1}{x^2}\\,\\mathrm{d}x = 3\\cdot\\big(\\placeholder[s1]{}\\big) + C = \\placeholder[s2]{} + C",
+      "word_bank": [
+        "-\\dfrac{3}{x}",
+        "\\dfrac{1}{x}",
+        "\\ln(x^2)",
+        "-\\dfrac{1}{x}"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "-\\dfrac{1}{x}"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s2",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "-\\dfrac{3}{x}"
+          ],
+          "tolerance": 0
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Nhớ công thức dòng 3 trong bảng: $\\int \\dfrac{1}{x^2}\\,\\mathrm{d}x = -\\dfrac{1}{x} + C$ (**có dấu trừ**!).",
+      "Nhân hệ số $3$ vào được $-\\dfrac{3}{x} + C$.",
+      "Đạo hàm kiểm chứng: $\\left(-\\dfrac{3}{x}\\right)' = +\\dfrac{3}{x^2}$."
+    ],
+    "solution": {
+      "text": "$\\int \\dfrac{3}{x^2}\\,\\mathrm{d}x = -\\dfrac{3}{x} + C$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Không sập bẫy $\\ln(x^2)$ hay quên dấu trừ!",
+      "diagnostic_explanation": "Chỉ có $\\dfrac{1}{x}$ mới ra $\\ln|x|$; còn $\\dfrac{1}{x^2}$ ra $-\\dfrac{1}{x}$."
+    },
+    "metadata": {
+      "id6": "2D4N1-1",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "nhan_biet",
+      "content_focus": "cong_thuc",
+      "node_role": "practice_5",
+      "xp_reward": 10,
+      "source": "Bảng nguyên hàm chuẩn - Nhóm 1",
+      "error_tags": [
+        "sai_dau"
+      ]
+    }
+  },
+  {
+    "id": "v2_g12_b11_p5_5",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b11",
+    "stage": 1,
+    "prompt": {
+      "text": "Tìm nguyên hàm từng bước: $\\displaystyle\\int \\left(2x - \\dfrac{5}{x^2}\\right)\\,\\mathrm{d}x$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "\\int \\left(2x - \\dfrac{5}{x^2}\\right)\\,\\mathrm{d}x = \\placeholder[s1]{} - 5\\cdot\\big(\\placeholder[s2]{}\\big) + C = x^2 + \\placeholder[s3]{} + C",
+      "word_bank": [
+        "\\dfrac{5}{x}",
+        "\\dfrac{1}{x}",
+        "x^2",
+        "2x^2",
+        "-\\dfrac{5}{x}",
+        "-\\dfrac{1}{x}"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "x^2"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s2",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "-\\dfrac{1}{x}"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s3",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "\\dfrac{5}{x}"
+          ],
+          "tolerance": 0
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Nguyên hàm của $2x$ là $x^2$.",
+      "Nguyên hàm của $\\dfrac{1}{x^2}$ là $-\\dfrac{1}{x}$.",
+      "Chú ý trừ của số âm: $-5\\cdot\\left(-\\dfrac{1}{x}\\right) = +\\dfrac{5}{x}$."
+    ],
+    "solution": {
+      "text": "$x^2 + \\dfrac{5}{x} + C$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Xử lý dấu kép $-5\\cdot\\left(-\\dfrac{1}{x}\\right) = +\\dfrac{5}{x}$ quá chuẩn!",
+      "diagnostic_explanation": "Đạo hàm lại: $2x - \\dfrac{5}{x^2}$ khớp 100%."
+    },
+    "metadata": {
+      "id6": "2D4H1-2",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "thong_hieu",
+      "content_focus": "cong_thuc",
+      "node_role": "practice_5",
+      "xp_reward": 15,
+      "source": "Bảng nguyên hàm chuẩn - Nhóm 1",
+      "error_tags": [
+        "sai_dau"
+      ]
+    }
+  },
+  {
+    "id": "v2_g12_b11_p5_6",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b11",
+    "stage": 1,
+    "prompt": {
+      "text": "Tìm nguyên hàm từng bước: $\\displaystyle\\int 3^x\\,\\mathrm{d}x$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "\\int 3^x\\,\\mathrm{d}x = \\dfrac{\\placeholder[s1]{}}{\\placeholder[s2]{}} + C",
+      "word_bank": [
+        "3",
+        "3^x",
+        "\\ln 3",
+        "3^{x+1}"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "3^x"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s2",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "\\ln 3"
+          ],
+          "tolerance": 0
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Áp dụng công thức dòng 4: $\\int a^x\\,\\mathrm{d}x = \\dfrac{a^x}{\\ln a} + C$.",
+      "Với $a = 3$: **chia** cho $\\ln 3$ (khác với đạo hàm là nhân $\\ln 3$!).",
+      "Điền `3^x` lên tử và `\\ln 3` xuống mẫu."
+    ],
+    "solution": {
+      "text": "$\\int 3^x\\,\\mathrm{d}x = \\dfrac{3^x}{\\ln 3} + C$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Phân biệt cực nét đạo hàm (nhân $\\ln 3$) vs nguyên hàm (chia $\\ln 3$)!",
+      "diagnostic_explanation": "Tuyệt đối không dùng công thức lũy thừa để ra $\\dfrac{3^{x+1}}{x+1}$."
+    },
+    "metadata": {
+      "id6": "2D4H1-2",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "thong_hieu",
+      "content_focus": "cong_thuc",
+      "node_role": "practice_5",
+      "xp_reward": 15,
+      "source": "Bảng nguyên hàm chuẩn - Nhóm 1",
+      "error_tags": [
+        "nham_cong_thuc"
+      ]
+    }
+  },
+  {
+    "id": "v2_g12_b11_p5_7",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b11",
+    "stage": 1,
+    "prompt": {
+      "text": "Tìm nguyên hàm từng bước: $\\displaystyle\\int (4e^x - 2^x)\\,\\mathrm{d}x$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "\\int (4e^x - 2^x)\\,\\mathrm{d}x = 4\\cdot \\placeholder[s1]{} - \\dfrac{2^x}{\\placeholder[s2]{}} + C",
+      "word_bank": [
+        "e^x",
+        "\\ln 2",
+        "\\dfrac{e^{x+1}}{x+1}",
+        "2"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "e^x"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s2",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "\\ln 2"
+          ],
+          "tolerance": 0
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Nguyên hàm của $e^x$ vẫn chính là $e^x$.",
+      "Nguyên hàm của $2^x$ là $\\dfrac{2^x}{\\ln 2}$.",
+      "Ghép lại: $4e^x - \\dfrac{2^x}{\\ln 2} + C$."
+    ],
+    "solution": {
+      "text": "$4e^x - \\dfrac{2^x}{\\ln 2} + C$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chốt đẹp nhóm 1 (5 công thức cơ bản đầu bảng)!",
+      "diagnostic_explanation": "Vì $\\ln e = 1$ nên $e^x$ giữ nguyên, còn $2^x$ bắt buộc chia $\\ln 2$."
+    },
+    "metadata": {
+      "id6": "2D4H1-2",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "thong_hieu",
+      "content_focus": "cong_thuc",
+      "node_role": "practice_5",
+      "xp_reward": 15,
+      "source": "Bảng nguyên hàm chuẩn - Nhóm 1",
+      "error_tags": [
+        "nham_cong_thuc"
+      ]
+    }
+  },
+  {
+    "id": "v2_g12_b11_p6_1",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b11",
+    "stage": 1,
+    "prompt": {
+      "text": "Tìm nguyên hàm từng bước: $\\displaystyle\\int \\dfrac{4}{x}\\,\\mathrm{d}x$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "\\int \\dfrac{4}{x}\\,\\mathrm{d}x = 4\\int \\dfrac{1}{x}\\,\\mathrm{d}x = 4\\,\\placeholder[s1]{} + C",
+      "word_bank": [
+        "\\dfrac{1}{x^2}",
+        "\\ln|x|",
+        "\\ln x",
+        "-\\dfrac{1}{x^2}"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "\\ln|x|"
+          ],
+          "tolerance": 0
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Áp dụng công thức dòng 6: $\\int \\dfrac{1}{x}\\,\\mathrm{d}x = \\ln|x| + C$.",
+      "Khi đề KHÔNG cho $x > 0$, bắt buộc giữ **dấu giá trị tuyệt đối $|x|$**!",
+      "Chọn `\\ln|x|`."
+    ],
+    "solution": {
+      "text": "$\\int \\dfrac{4}{x}\\,\\mathrm{d}x = 4\\ln|x| + C$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Giữ dấu $|x|$ cực chuẩn — không bao giờ mất điểm!",
+      "diagnostic_explanation": "Thiếu $|x|$ sẽ sai khi xét trên khoảng $x < 0$."
+    },
+    "metadata": {
+      "id6": "2D4N1-1",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "nhan_biet",
+      "content_focus": "cong_thuc",
+      "node_role": "practice_6",
+      "xp_reward": 10,
+      "source": "Bảng nguyên hàm chuẩn - Nhóm 2",
+      "error_tags": [
+        "nham_cong_thuc"
+      ]
+    }
+  },
+  {
+    "id": "v2_g12_b11_p6_2",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b11",
+    "stage": 1,
+    "prompt": {
+      "text": "Tìm nguyên hàm từng bước: $\\displaystyle\\int \\left(\\dfrac{2}{x} + \\dfrac{3}{x^2}\\right)\\,\\mathrm{d}x$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "\\int \\left(\\dfrac{2}{x} + \\dfrac{3}{x^2}\\right)\\,\\mathrm{d}x = 2\\,\\placeholder[s1]{} + 3\\cdot\\big(\\placeholder[s2]{}\\big) + C = 2\\ln|x| - \\dfrac{3}{x} + C",
+      "word_bank": [
+        "\\ln|x|",
+        "-\\dfrac{1}{x}",
+        "\\ln x",
+        "\\dfrac{1}{x}"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "\\ln|x|"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s2",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "-\\dfrac{1}{x}"
+          ],
+          "tolerance": 0
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Phân biệt rõ dòng 6 ($\\dfrac{1}{x} \\to \\ln|x|$) và dòng 3 ($\\dfrac{1}{x^2} \\to -\\dfrac{1}{x}$).",
+      "Điền `\\ln|x|` và `-\\dfrac{1}{x}`.",
+      "Đạo hàm kiểm lại: $\\dfrac{2}{x} + \\dfrac{3}{x^2}$."
+    ],
+    "solution": {
+      "text": "$2\\ln|x| - \\dfrac{3}{x} + C$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Không bao giờ nhầm giữa $\\dfrac{1}{x}$ và $\\dfrac{1}{x^2}$ nữa!",
+      "diagnostic_explanation": "Cả hai đi cùng nhau rất hay xuất hiện trong đề thi."
+    },
+    "metadata": {
+      "id6": "2D4N1-1",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "nhan_biet",
+      "content_focus": "cong_thuc",
+      "node_role": "practice_6",
+      "xp_reward": 10,
+      "source": "Bảng nguyên hàm chuẩn - Nhóm 2",
+      "error_tags": [
+        "sai_dau"
+      ]
+    }
+  },
+  {
+    "id": "v2_g12_b11_p6_3",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b11",
+    "stage": 1,
+    "prompt": {
+      "text": "Tìm nguyên hàm từng bước: $\\displaystyle\\int (3\\cos x - 2\\sin x)\\,\\mathrm{d}x$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "\\int (3\\cos x - 2\\sin x)\\,\\mathrm{d}x = 3\\,\\placeholder[s1]{} - 2\\cdot\\big(\\placeholder[s2]{}\\big) + C = 3\\sin x + \\placeholder[s3]{} + C",
+      "word_bank": [
+        "-\\cos x",
+        "\\sin x",
+        "-\\sin x",
+        "-2\\cos x",
+        "\\cos x",
+        "2\\cos x"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "\\sin x"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s2",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "-\\cos x"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s3",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "2\\cos x"
+          ],
+          "tolerance": 0
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Nguyên hàm của $\\cos x$ là **$+\\sin x$** (dấu cộng).",
+      "Nguyên hàm của $\\sin x$ là **$-\\cos x$** (dấu trừ).",
+      "Nhân dấu: $-2(-\\cos x) = +2\\cos x$."
+    ],
+    "solution": {
+      "text": "$3\\sin x + 2\\cos x + C$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Mẹo: đạo hàm ngược $(\\sin x)' = \\cos x$, $(\\cos x)' = -\\sin x$!",
+      "diagnostic_explanation": "Rất nhiều bạn sai dấu thành $-3\\sin x - 2\\cos x$."
+    },
+    "metadata": {
+      "id6": "2D4N1-1",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "nhan_biet",
+      "content_focus": "cong_thuc",
+      "node_role": "practice_6",
+      "xp_reward": 10,
+      "source": "Bảng nguyên hàm chuẩn - Nhóm 2",
+      "error_tags": [
+        "sai_dau"
+      ]
+    }
+  },
+  {
+    "id": "v2_g12_b11_p6_4",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b11",
+    "stage": 1,
+    "prompt": {
+      "text": "Tìm nguyên hàm từng bước: $\\displaystyle\\int (5\\sin x + \\cos x)\\,\\mathrm{d}x$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "\\int (5\\sin x + \\cos x)\\,\\mathrm{d}x = 5\\cdot\\big(\\placeholder[s1]{}\\big) + \\placeholder[s2]{} + C",
+      "word_bank": [
+        "\\cos x",
+        "-\\sin x",
+        "-\\cos x",
+        "\\sin x"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "-\\cos x"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s2",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "\\sin x"
+          ],
+          "tolerance": 0
+        }
+      ]
+    },
+    "socratic_hints": [
+      "$\\int \\sin x\\,\\mathrm{d}x = -\\cos x + C$.",
+      "$\\int \\cos x\\,\\mathrm{d}x = \\sin x + C$.",
+      "Ghép lại: $-5\\cos x + \\sin x + C$."
+    ],
+    "solution": {
+      "text": "$-5\\cos x + \\sin x + C$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chốt gọn dấu lượng giác!",
+      "diagnostic_explanation": "Đạo hàm lại $(-5\\cos x + \\sin x)' = 5\\sin x + \\cos x$."
+    },
+    "metadata": {
+      "id6": "2D4N1-1",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "nhan_biet",
+      "content_focus": "cong_thuc",
+      "node_role": "practice_6",
+      "xp_reward": 10,
+      "source": "Bảng nguyên hàm chuẩn - Nhóm 2",
+      "error_tags": [
+        "sai_dau"
+      ]
+    }
+  },
+  {
+    "id": "v2_g12_b11_p6_5",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b11",
+    "stage": 1,
+    "prompt": {
+      "text": "Tìm nguyên hàm từng bước: $\\displaystyle\\int \\dfrac{2}{\\cos^2 x}\\,\\mathrm{d}x$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "\\int \\dfrac{2}{\\cos^2 x}\\,\\mathrm{d}x = 2\\int \\dfrac{1}{\\cos^2 x}\\,\\mathrm{d}x = \\placeholder[s1]{} + C",
+      "word_bank": [
+        "-2\\cot x",
+        "2\\tan x",
+        "-2\\tan x",
+        "2\\cot x"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "2\\tan x"
+          ],
+          "tolerance": 0
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Nhớ công thức dòng 9: $(\\tan x)' = \\dfrac{1}{\\cos^2 x}$.",
+      "Do đó $\\int \\dfrac{1}{\\cos^2 x}\\,\\mathrm{d}x = \\tan x + C$ (dấu cộng!).",
+      "Nhân thêm $2$ được $2\\tan x + C$."
+    ],
+    "solution": {
+      "text": "$2\\tan x + C$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn dòng 9 trong bảng nguyên hàm!",
+      "diagnostic_explanation": "Đừng nhầm sang $\\cot x$ hoặc thêm dấu trừ."
+    },
+    "metadata": {
+      "id6": "2D4H1-2",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "thong_hieu",
+      "content_focus": "cong_thuc",
+      "node_role": "practice_6",
+      "xp_reward": 15,
+      "source": "Bảng nguyên hàm chuẩn - Nhóm 2",
+      "error_tags": [
+        "nham_cong_thuc"
+      ]
+    }
+  },
+  {
+    "id": "v2_g12_b11_p6_6",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b11",
+    "stage": 1,
+    "prompt": {
+      "text": "Tìm nguyên hàm từng bước: $\\displaystyle\\int \\dfrac{3}{\\sin^2 x}\\,\\mathrm{d}x$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "\\int \\dfrac{3}{\\sin^2 x}\\,\\mathrm{d}x = 3\\cdot\\big(\\placeholder[s1]{}\\big) + C = \\placeholder[s2]{} + C",
+      "word_bank": [
+        "-\\cot x",
+        "-3\\cot x",
+        "\\cot x",
+        "3\\tan x"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "-\\cot x"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s2",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "-3\\cot x"
+          ],
+          "tolerance": 0
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Nhớ công thức dòng 10: $(\\cot x)' = -\\dfrac{1}{\\sin^2 x}$.",
+      "Suy ra $\\int \\dfrac{1}{\\sin^2 x}\\,\\mathrm{d}x = -\\cot x + C$ (**có dấu trừ**!).",
+      "Nhân thêm $3$: $-3\\cot x + C$."
+    ],
+    "solution": {
+      "text": "$-3\\cot x + C$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Nhớ rất chắc dấu trừ của $-\\cot x$!",
+      "diagnostic_explanation": "Mẹo: đạo hàm hàm có chữ \"co-\" ($\\cos, \\cot$) đều có **dấu trừ**!"
+    },
+    "metadata": {
+      "id6": "2D4H1-2",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "thong_hieu",
+      "content_focus": "cong_thuc",
+      "node_role": "practice_6",
+      "xp_reward": 15,
+      "source": "Bảng nguyên hàm chuẩn - Nhóm 2",
+      "error_tags": [
+        "sai_dau"
+      ]
+    }
+  },
+  {
+    "id": "v2_g12_b11_p6_7",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b11",
+    "stage": 1,
+    "prompt": {
+      "text": "Tìm nguyên hàm từng bước: $\\displaystyle\\int \\left(\\dfrac{1}{\\cos^2 x} - \\dfrac{1}{\\sin^2 x}\\right)\\,\\mathrm{d}x$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "\\int \\left(\\dfrac{1}{\\cos^2 x} - \\dfrac{1}{\\sin^2 x}\\right)\\,\\mathrm{d}x = \\placeholder[s1]{} - \\big(\\placeholder[s2]{}\\big) + C = \\tan x + \\placeholder[s3]{} + C",
+      "word_bank": [
+        "-\\cot x",
+        "\\cot x",
+        "-\\tan x",
+        "\\tan x"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "\\tan x"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s2",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "-\\cot x"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s3",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "\\cot x"
+          ],
+          "tolerance": 0
+        }
+      ]
+    },
+    "socratic_hints": [
+      "$\\int \\dfrac{1}{\\cos^2 x}\\,\\mathrm{d}x = \\tan x$.",
+      "$\\int \\dfrac{1}{\\sin^2 x}\\,\\mathrm{d}x = -\\cot x$.",
+      "Trừ của trừ thành cộng: $-(-\\cot x) = +\\cot x$."
+    ],
+    "solution": {
+      "text": "$\\tan x + \\cot x + C$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chốt đẹp trọn bộ 10 công thức cơ bản cột trái!",
+      "diagnostic_explanation": "Đạo hàm lại $(\\tan x + \\cot x)' = \\dfrac{1}{\\cos^2 x} - \\dfrac{1}{\\sin^2 x}$."
+    },
+    "metadata": {
+      "id6": "2D4H1-2",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "thong_hieu",
+      "content_focus": "cong_thuc",
+      "node_role": "practice_6",
+      "xp_reward": 15,
+      "source": "Bảng nguyên hàm chuẩn - Nhóm 2",
+      "error_tags": [
+        "sai_dau"
+      ]
+    }
+  },
+  {
+    "id": "v2_g12_b11_p7_1",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b11",
+    "stage": 2,
+    "prompt": {
+      "text": "Tìm nguyên hàm hàm hợp từng bước: $\\displaystyle\\int (2x - 1)^4\\,\\mathrm{d}x$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "\\int (2x - 1)^4\\,\\mathrm{d}x = \\dfrac{1}{\\placeholder[s1]{}}\\cdot \\dfrac{(2x - 1)^5}{\\placeholder[s2]{}} + C = \\dfrac{(2x - 1)^5}{\\placeholder[s3]{}} + C",
+      "word_bank": [
+        "2",
+        "10",
+        "5",
+        "4"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "2"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s2",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "5"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s3",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "10"
+          ],
+          "tolerance": 0
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Với $ax + b = 2x - 1$ có $a = 2$, luôn nhân thêm hệ số **$\\dfrac{1}{a} = \\dfrac{1}{2}$** phía trước!",
+      "Tăng số mũ $4 \\to 5$ và chia cho $5$.",
+      "Nhân mẫu số: $2 \\cdot 5 = 10$."
+    ],
+    "solution": {
+      "text": "$\\dfrac{1}{2}\\cdot\\dfrac{(2x - 1)^5}{5} + C = \\dfrac{(2x - 1)^5}{10} + C$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Quy tắc vàng: hàm hợp $ax + b$ luôn chia thêm cho $a$!",
+      "diagnostic_explanation": "Lỗi phổ biến nhất là quên nhân $\\dfrac{1}{2}$."
+    },
+    "metadata": {
+      "id6": "2D4N1-2",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "nhan_biet",
+      "content_focus": "cong_thuc",
+      "node_role": "practice_7",
+      "xp_reward": 10,
+      "source": "Bảng nguyên hàm mở rộng - Dòng 2",
+      "error_tags": [
+        "nham_cong_thuc"
+      ]
+    }
+  },
+  {
+    "id": "v2_g12_b11_p7_2",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b11",
+    "stage": 2,
+    "prompt": {
+      "text": "Tìm nguyên hàm hàm hợp từng bước: $\\displaystyle\\int \\dfrac{\\mathrm{d}x}{(3x + 2)^2}$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "\\int \\dfrac{\\mathrm{d}x}{(3x + 2)^2} = \\placeholder[s1]{}\\cdot \\dfrac{1}{3x + 2} + C",
+      "word_bank": [
+        "\\dfrac{1}{3}",
+        "-1",
+        "-3",
+        "-\\dfrac{1}{3}"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "-\\dfrac{1}{3}"
+          ],
+          "tolerance": 0
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Công thức dòng 3 mở rộng: $\\int \\dfrac{\\mathrm{d}x}{(ax+b)^2} = -\\dfrac{1}{a}\\cdot\\dfrac{1}{ax+b} + C$.",
+      "Với $a = 3$, hệ số phía trước là **$-\\dfrac{1}{3}$**.",
+      "Chọn `-\\dfrac{1}{3}`."
+    ],
+    "solution": {
+      "text": "$-\\dfrac{1}{3}\\cdot\\dfrac{1}{3x + 2} + C$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Đủ cả dấu trừ lẫn hệ số $\\dfrac{1}{3}$!",
+      "diagnostic_explanation": "Rất nhiều bạn nhớ dấu trừ nhưng quên $\\dfrac{1}{a} = \\dfrac{1}{3}$."
+    },
+    "metadata": {
+      "id6": "2D4N1-2",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "nhan_biet",
+      "content_focus": "cong_thuc",
+      "node_role": "practice_7",
+      "xp_reward": 10,
+      "source": "Bảng nguyên hàm mở rộng - Dòng 3",
+      "error_tags": [
+        "sai_dau"
+      ]
+    }
+  },
+  {
+    "id": "v2_g12_b11_p7_3",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b11",
+    "stage": 2,
+    "prompt": {
+      "text": "Tìm nguyên hàm hàm hợp từng bước: $\\displaystyle\\int 2^{3x - 1}\\,\\mathrm{d}x$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "\\int 2^{3x - 1}\\,\\mathrm{d}x = \\dfrac{1}{\\placeholder[s1]{}}\\cdot \\dfrac{2^{3x - 1}}{\\placeholder[s2]{}} + C",
+      "word_bank": [
+        "2",
+        "\\ln 3",
+        "3",
+        "\\ln 2"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "3"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s2",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "\\ln 2"
+          ],
+          "tolerance": 0
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Công thức dòng 4 mở rộng: $\\int a^{mx+n}\\,\\mathrm{d}x = \\dfrac{1}{m}\\cdot\\dfrac{a^{mx+n}}{\\ln a} + C$.",
+      "Ở đây hệ số trước $x$ là $m = 3$ (chia cho $3$); cơ số là $a = 2$ (chia cho $\\ln 2$).",
+      "Điền `3` và `\\ln 2`."
+    ],
+    "solution": {
+      "text": "$\\dfrac{1}{3}\\cdot\\dfrac{2^{3x - 1}}{\\ln 2} + C$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Không nhầm vai trò giữa $m = 3$ và cơ số $a = 2$!",
+      "diagnostic_explanation": "Đừng nhầm $\\ln 2$ thành $\\ln 3$."
+    },
+    "metadata": {
+      "id6": "2D4H1-2",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "thong_hieu",
+      "content_focus": "cong_thuc",
+      "node_role": "practice_7",
+      "xp_reward": 15,
+      "source": "Bảng nguyên hàm mở rộng - Dòng 4",
+      "error_tags": [
+        "nham_cong_thuc"
+      ]
+    }
+  },
+  {
+    "id": "v2_g12_b11_p7_4",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b11",
+    "stage": 2,
+    "prompt": {
+      "text": "Tìm nguyên hàm hàm hợp từng bước: $\\displaystyle\\int e^{5x - 2}\\,\\mathrm{d}x$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "\\int e^{5x - 2}\\,\\mathrm{d}x = \\placeholder[s1]{}\\,e^{5x - 2} + C",
+      "word_bank": [
+        "\\dfrac{1}{5x - 2}",
+        "\\dfrac{1}{5}",
+        "5",
+        "-\\dfrac{1}{2}"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "\\dfrac{1}{5}"
+          ],
+          "tolerance": 0
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Công thức dòng 5 mở rộng: $\\int e^{ax+b}\\,\\mathrm{d}x = \\dfrac{1}{a}e^{ax+b} + C$.",
+      "Hệ số trước $x$ là $a = 5$ $\\implies$ nhân thêm $\\dfrac{1}{5}$.",
+      "Số $-2$ giữ nguyên trong số mũ."
+    ],
+    "solution": {
+      "text": "$\\dfrac{1}{5}e^{5x - 2} + C$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn không cần chỉnh!",
+      "diagnostic_explanation": "Đạo hàm lại ra đúng $5\\cdot\\dfrac{1}{5}e^{5x-2} = e^{5x-2}$."
+    },
+    "metadata": {
+      "id6": "2D4H1-2",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "thong_hieu",
+      "content_focus": "cong_thuc",
+      "node_role": "practice_7",
+      "xp_reward": 15,
+      "source": "Bảng nguyên hàm mở rộng - Dòng 5",
+      "error_tags": [
+        "nham_cong_thuc"
+      ]
+    }
+  },
+  {
+    "id": "v2_g12_b11_p7_5",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b11",
+    "stage": 2,
+    "prompt": {
+      "text": "Tìm nguyên hàm hàm hợp từng bước: $\\displaystyle\\int \\dfrac{1}{4x - 1}\\,\\mathrm{d}x$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "\\int \\dfrac{1}{4x - 1}\\,\\mathrm{d}x = \\dfrac{1}{\\placeholder[s1]{}}\\,\\placeholder[s2]{} + C",
+      "word_bank": [
+        "4",
+        "\\ln|4x - 1|",
+        "-1",
+        "\\ln(4x - 1)"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "4"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s2",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "\\ln|4x - 1|"
+          ],
+          "tolerance": 0
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Công thức dòng 6 mở rộng: $\\int \\dfrac{1}{ax+b}\\,\\mathrm{d}x = \\dfrac{1}{a}\\ln|ax+b| + C$.",
+      "Với $a = 4$, đặt $\\dfrac{1}{4}$ ra ngoài.",
+      "Giữ dấu giá trị tuyệt đối: $\\ln|4x - 1|$."
+    ],
+    "solution": {
+      "text": "$\\dfrac{1}{4}\\ln|4x - 1| + C$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Cả $\\dfrac{1}{4}$ lẫn $|4x - 1|$ đều chuẩn 100%!",
+      "diagnostic_explanation": "Rất nhiều bạn quên nhân $\\dfrac{1}{4}$ hoặc quên dấu giá trị tuyệt đối."
+    },
+    "metadata": {
+      "id6": "2D4H1-2",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "thong_hieu",
+      "content_focus": "cong_thuc",
+      "node_role": "practice_7",
+      "xp_reward": 15,
+      "source": "Bảng nguyên hàm mở rộng - Dòng 6",
+      "error_tags": [
+        "nham_cong_thuc"
+      ]
+    }
+  },
+  {
+    "id": "v2_g12_b11_p7_6",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b11",
+    "stage": 2,
+    "prompt": {
+      "text": "Tìm nguyên hàm hàm hợp từng bước: $\\displaystyle\\int \\big(\\cos(2x + 1) + \\sin(3x - 2)\\big)\\,\\mathrm{d}x$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "\\int \\big(\\cos(2x+1) + \\sin(3x-2)\\big)\\,\\mathrm{d}x = \\placeholder[s1]{}\\sin(2x+1) + \\big(\\placeholder[s2]{}\\big)\\cos(3x-2) + C",
+      "word_bank": [
+        "-\\dfrac{1}{3}",
+        "-\\dfrac{1}{2}",
+        "\\dfrac{1}{3}",
+        "\\dfrac{1}{2}"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "\\dfrac{1}{2}"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s2",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "-\\dfrac{1}{3}"
+          ],
+          "tolerance": 0
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Dòng 7 mở rộng: $\\int \\cos(2x+1)\\,\\mathrm{d}x = +\\dfrac{1}{2}\\sin(2x+1) + C$.",
+      "Dòng 8 mở rộng: $\\int \\sin(3x-2)\\,\\mathrm{d}x = -\\dfrac{1}{3}\\cos(3x-2) + C$.",
+      "Điền `\\dfrac{1}{2}` và `-\\dfrac{1}{3}`."
+    ],
+    "solution": {
+      "text": "$\\dfrac{1}{2}\\sin(2x + 1) - \\dfrac{1}{3}\\cos(3x - 2) + C$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Xử lý gọn cả dòng 7 lẫn dòng 8 mở rộng!",
+      "diagnostic_explanation": "Kiểm tra dấu trừ trước $\\cos(3x - 2)$ nhé."
+    },
+    "metadata": {
+      "id6": "2D4H1-2",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "thong_hieu",
+      "content_focus": "cong_thuc",
+      "node_role": "practice_7",
+      "xp_reward": 15,
+      "source": "Bảng nguyên hàm mở rộng - Dòng 7 & 8",
+      "error_tags": [
+        "sai_dau"
+      ]
+    }
+  },
+  {
+    "id": "v2_g12_b11_p7_7",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b11",
+    "stage": 2,
+    "prompt": {
+      "text": "Tìm nguyên hàm hàm hợp từng bước: $\\displaystyle\\int \\left(\\dfrac{1}{\\cos^2(2x)} - \\dfrac{1}{\\sin^2(3x + 1)}\\right)\\,\\mathrm{d}x$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "\\int \\left(\\dfrac{1}{\\cos^2(2x)} - \\dfrac{1}{\\sin^2(3x+1)}\\right)\\,\\mathrm{d}x = \\placeholder[s1]{}\\tan(2x) + \\placeholder[s2]{}\\cot(3x+1) + C",
+      "word_bank": [
+        "\\dfrac{1}{2}",
+        "-\\dfrac{1}{2}",
+        "-\\dfrac{1}{3}",
+        "\\dfrac{1}{3}"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "\\dfrac{1}{2}"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s2",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "\\dfrac{1}{3}"
+          ],
+          "tolerance": 0
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Dòng 9 mở rộng: $\\int \\dfrac{\\mathrm{d}x}{\\cos^2(2x)} = \\dfrac{1}{2}\\tan(2x)$.",
+      "Dòng 10 mở rộng: $\\int \\dfrac{\\mathrm{d}x}{\\sin^2(3x+1)} = -\\dfrac{1}{3}\\cot(3x+1)$.",
+      "Trừ của trừ thành cộng: $-\\left(-\\dfrac{1}{3}\\cot(3x+1)\\right) = +\\dfrac{1}{3}\\cot(3x+1)$."
+    ],
+    "solution": {
+      "text": "$\\dfrac{1}{2}\\tan(2x) + \\dfrac{1}{3}\\cot(3x + 1) + C$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "XUẤT SẮC! Đã chinh phục trọn bộ **10 dòng cơ bản & 9 dòng mở rộng**!",
+      "diagnostic_explanation": "Nhớ dấu trừ kép $-(-\\cot) = +\\cot$."
+    },
+    "metadata": {
+      "id6": "2D4V1-2",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "van_dung",
+      "content_focus": "cong_thuc",
+      "node_role": "practice_7",
+      "xp_reward": 20,
+      "source": "Bảng nguyên hàm mở rộng - Dòng 9 & 10",
+      "error_tags": [
+        "sai_dau"
+      ]
+    }
+  }
+]

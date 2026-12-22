@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 160" width="440" height="160">
+  <rect width="440" height="160" rx="12" fill="#ffffff" stroke="#e5d5d7" stroke-width="1.5"/>
+  <text x="220" y="28" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="700" fill="#4b3f40">THANG ĐO ĐỘ pH CỦA DUNG DỊCH</text>
+
+  <!-- Color bar from pH 0 to 14 (x = 30 to 410, width = 380) -->
+  <defs>
+    <linearGradient id="phGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#dc2626"/>
+      <stop offset="30%" stop-color="#f59e0b"/>
+      <stop offset="50%" stop-color="#10b981"/>
+      <stop offset="75%" stop-color="#0ea5e9"/>
+      <stop offset="100%" stop-color="#4f46e5"/>
+    </linearGradient>
+  </defs>
+  <rect x="30" y="68" width="380" height="22" rx="11" fill="url(#phGrad)"/>
+
+  <!-- Ticks 0, 2, 4, 7, 10, 14 -->
+  <g stroke="#4b3f40" stroke-width="1.4" font-family="sans-serif" font-size="11" fill="#4b3f40" text-anchor="middle">
+    <line x1="30" y1="90" x2="30" y2="98"/><text x="30" y="112" stroke="none">0</text>
+    <line x1="84.3" y1="90" x2="84.3" y2="98"/><text x="84.3" y="112" stroke="none">2</text>
+    <line x1="138.6" y1="90" x2="138.6" y2="98"/><text x="138.6" y="112" stroke="none">4</text>
+    <line x1="220" y1="62" x2="220" y2="98" stroke-width="2"/><text x="220" y="112" stroke="none" font-weight="700">7</text>
+    <line x1="301.4" y1="90" x2="301.4" y2="98"/><text x="301.4" y="112" stroke="none">10</text>
+    <line x1="410" y1="90" x2="410" y2="98"/><text x="410" y="112" stroke="none">14</text>
+  </g>
+
+  <!-- Markers: Chanh ~2.4, Giấm ~3.0, Nước tinh khiết 7.0 -->
+  <g font-family="sans-serif" font-size="10.5" text-anchor="middle">
+    <circle cx="95.1" cy="79" r="5" fill="#ffffff" stroke="#9d5c63" stroke-width="2"/>
+    <text x="82" y="54" fill="#9d5c63" font-weight="700">Chanh (2,4)</text>
+    <line x1="95.1" y1="58" x2="95.1" y2="73" stroke="#9d5c63" stroke-width="1.2"/>
+
+    <circle cx="111.4" cy="79" r="5" fill="#ffffff" stroke="#b45309" stroke-width="2"/>
+    <text x="139" y="54" fill="#b45309" font-weight="700">Giấm (3)</text>
+    <line x1="111.4" y1="58" x2="111.4" y2="73" stroke="#b45309" stroke-width="1.2"/>
+
+    <text x="220" y="54" fill="#0f766e" font-weight="700">Trung tính</text>
+  </g>
+
+  <text x="125" y="138" text-anchor="middle" font-family="sans-serif" font-size="11.5" font-weight="600" fill="#dc2626">← Môi trường axit</text>
+  <text x="315" y="138" text-anchor="middle" font-family="sans-serif" font-size="11.5" font-weight="600" fill="#2563eb">Môi trường bazơ →</text>
+</svg>

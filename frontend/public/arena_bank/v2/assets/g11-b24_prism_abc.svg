@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 270" width="360" height="270">
+  <rect width="360" height="270" rx="12" fill="#ffffff" stroke="#e5d5d7" stroke-width="1.5"/>
+  <!-- Right triangular prism ABC.A'B'C' -->
+  <!-- Coordinates:
+       A  = (82,  196)  [left]
+       B  = (176, 232)  [front]
+       C  = (278, 196)  [right]
+       A' = (82,  66)
+       B' = (176, 102)
+       C' = (278, 66)
+  -->
+  <!-- Right angle mark at A for AA' perp base -->
+  <g stroke="#0f766e" stroke-width="1.3" fill="none">
+    <polyline points="82,182 95,187 95,201"/>
+    <polyline points="82,182 96,182 96,196"/>
+  </g>
+  <!-- Hidden bottom edge AC -->
+  <g stroke="#7a6c6d" stroke-width="1.6" stroke-dasharray="5 4">
+    <line x1="82" y1="196" x2="278" y2="196"/>   <!-- AC -->
+  </g>
+  <!-- Visible edges -->
+  <g stroke="#4b3f40" stroke-width="2" stroke-linejoin="round" fill="none">
+    <!-- Bottom front -->
+    <line x1="82" y1="196" x2="176" y2="232"/>   <!-- AB -->
+    <line x1="176" y1="232" x2="278" y2="196"/>  <!-- BC -->
+    <!-- Vertical edges -->
+    <line x1="82" y1="196" x2="82" y2="66"/>     <!-- AA' -->
+    <line x1="176" y1="232" x2="176" y2="102"/>  <!-- BB' -->
+    <line x1="278" y1="196" x2="278" y2="66"/>   <!-- CC' -->
+    <!-- Top face -->
+    <polygon points="82,66 176,102 278,66"/>
+  </g>
+  <!-- Vertices -->
+  <g fill="#4b3f40">
+    <circle cx="82" cy="196" r="3"/>
+    <circle cx="176" cy="232" r="3"/>
+    <circle cx="278" cy="196" r="3"/>
+    <circle cx="82" cy="66" r="3"/>
+    <circle cx="176" cy="102" r="3"/>
+    <circle cx="278" cy="66" r="3"/>
+  </g>
+  <!-- Labels -->
+  <g font-family="serif" font-style="italic" font-size="14.5" font-weight="700" fill="#4b3f40">
+    <text x="64" y="201">A</text>
+    <text x="171" y="251">B</text>
+    <text x="287" y="201">C</text>
+    <text x="60" y="68">A'</text>
+    <text x="171" y="92">B'</text>
+    <text x="286" y="68">C'</text>
+  </g>
+</svg>

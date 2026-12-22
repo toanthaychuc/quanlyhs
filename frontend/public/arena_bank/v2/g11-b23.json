@@ -1,0 +1,3206 @@
+[
+  {
+    "id": "v2_g11_b23_s1_1",
+    "type": "mcq",
+    "status": "published",
+    "topic_id": "g11-b23",
+    "stage": 1,
+    "metadata": {
+      "id6": "1H8N2-1",
+      "grade": 11,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Bài 23",
+      "error_tags": [
+        "bay_ly_thuyet"
+      ]
+    },
+    "prompt": {
+      "text": "Đường thẳng $d$ được gọi là **vuông góc với mặt phẳng $(P)$** nếu $d$ vuông góc với:",
+      "assets": []
+    },
+    "interaction_data": {
+      "layout": "list",
+      "options": [
+        {
+          "id": "A",
+          "text": "Mọi đường thẳng nằm trong $(P)$",
+          "is_true": true
+        },
+        {
+          "id": "B",
+          "text": "Một đường thẳng bất kỳ nằm trong $(P)$",
+          "is_true": false
+        },
+        {
+          "id": "C",
+          "text": "Hai đường thẳng song song nằm trong $(P)$",
+          "is_true": false
+        },
+        {
+          "id": "D",
+          "text": "Ít nhất ba đường thẳng song song nằm trong $(P)$",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Theo định nghĩa, $d \\perp (P)$ đòi hỏi $d$ phải vuông góc với **tất cả** các đường thẳng nằm trong $(P)$.",
+      "Vuông góc với 1 đường hoặc vô số đường song song vẫn chưa đủ vì đường $d$ có thể nghiêng về một phía.",
+      "Chọn đáp án có từ khóa \"mọi đường thẳng\"."
+    ],
+    "solution": {
+      "text": "Theo định nghĩa SGK: $d \\perp (P) \\iff d \\perp a,\\; \\forall a \\subset (P)$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác! Từ định nghĩa này, chỉ cần chứng minh $d \\perp (P)$ là ta suy ra được $d$ vuông góc với mọi đường trong $(P)$.",
+      "diagnostic_explanation": "Cẩn thận phân biệt **định nghĩa** (\"mọi đường\") với **dấu hiệu nhận biết** (\"hai đường cắt nhau\")."
+    }
+  },
+  {
+    "id": "v2_g11_b23_s1_2",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g11-b23",
+    "stage": 1,
+    "metadata": {
+      "id6": "1H8N2-1",
+      "grade": 11,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Bài 23",
+      "error_tags": [
+        "nham_cong_thuc"
+      ]
+    },
+    "prompt": {
+      "text": "Hoàn thiện **điều kiện đủ (dấu hiệu nhận biết)** để đường thẳng $d$ vuông góc với mặt phẳng $(P)$:",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "\\text{Nếu } d \\perp a,\\; d \\perp b,\\; a, b \\subset (P) \\text{ và } a, b \\text{ } \\placeholder[s1]{} \\text{ thì } \\placeholder[s2]{}",
+      "word_bank": [
+        "cắt nhau",
+        "song song",
+        "d \\perp (P)",
+        "d \\parallel (P)"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "accepted_answers": [
+            "cắt nhau"
+          ]
+        },
+        {
+          "slot_id": "s2",
+          "accepted_answers": [
+            "d \\perp (P)"
+          ]
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Hai đường thẳng $a, b$ nằm trong $(P)$ có được song song không? Không!",
+      "Chúng bắt buộc phải **cắt nhau** (tức tạo thành một bộ khung 2 phương độc lập của mặt phẳng).",
+      "Khi đó kết luận được $d \\perp (P)$."
+    ],
+    "solution": {
+      "text": "Nếu đường thẳng $d$ vuông góc với **hai đường thẳng cắt nhau** cùng nằm trong $(P)$ thì $d \\perp (P)$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Thuộc nằm lòng! Đây là định lý được dùng nhiều nhất trong cả Chương VII.",
+      "diagnostic_explanation": "Rất nhiều học sinh quên kiểm tra điều kiện \"$a, b$ cắt nhau\" khi chứng minh $d \\perp (P)$!"
+    }
+  },
+  {
+    "id": "v2_g11_b23_s1_3",
+    "type": "mcq",
+    "status": "published",
+    "topic_id": "g11-b23",
+    "stage": 1,
+    "metadata": {
+      "id6": "1H8N2-1",
+      "grade": 11,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "Exambank 1H8N2-1",
+      "error_tags": [
+        "bay_ly_thuyet"
+      ]
+    },
+    "prompt": {
+      "text": "Cho điểm $O$ và đường thẳng $d$. Có bao nhiêu **mặt phẳng đi qua $O$ và vuông góc với $d$**?",
+      "assets": []
+    },
+    "interaction_data": {
+      "layout": "grid2",
+      "options": [
+        {
+          "id": "A",
+          "text": "Duy nhất $1$",
+          "is_true": true
+        },
+        {
+          "id": "B",
+          "text": "$0$",
+          "is_true": false
+        },
+        {
+          "id": "C",
+          "text": "$2$",
+          "is_true": false
+        },
+        {
+          "id": "D",
+          "text": "Vô số",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Hình dung một cây bút chì thẳng đứng ($d$) và một điểm $O$ trong phòng.",
+      "Mọi đường thẳng đi qua $O$ và vuông góc với $d$ đều nằm gọn trong đúng một mặt phẳng nằm ngang.",
+      "Số mặt phẳng đó là duy nhất $1$."
+    ],
+    "solution": {
+      "text": "Có **duy nhất một** mặt phẳng đi qua điểm $O$ cho trước và vuông góc với đường thẳng $d$ cho trước.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! Tương tự, cũng có duy nhất một đường thẳng đi qua $O$ và vuông góc với mặt phẳng $(P)$.",
+      "diagnostic_explanation": "Đừng nhầm với câu hỏi \"có bao nhiêu **đường thẳng** qua $O$ và vuông góc với $d$\" (câu đó mới là vô số!)."
+    }
+  },
+  {
+    "id": "v2_g11_b23_s1_4",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g11-b23",
+    "stage": 1,
+    "metadata": {
+      "id6": "1H8N2-1",
+      "grade": 11,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Bài 23",
+      "error_tags": [
+        "nham_cong_thuc"
+      ]
+    },
+    "prompt": {
+      "text": "Hoàn thiện định nghĩa **mặt phẳng trung trực** của đoạn thẳng $AB$:",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "\\text{Là mặt phẳng đi qua } \\placeholder[s1]{} \\text{ của } AB \\text{ và } \\placeholder[s2]{} \\text{ với đường thẳng } AB.",
+      "word_bank": [
+        "trung điểm",
+        "vuông góc",
+        "đầu mút",
+        "song song"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "accepted_answers": [
+            "trung điểm"
+          ]
+        },
+        {
+          "slot_id": "s2",
+          "accepted_answers": [
+            "vuông góc"
+          ]
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Mặt phẳng trung trực là tập hợp các điểm $M$ trong không gian thỏa mãn $MA = MB$.",
+      "Nó phải đi qua trung điểm $I$ của $AB$ và vuông góc với $AB$.",
+      "Điền `trung điểm` và `vuông góc`."
+    ],
+    "solution": {
+      "text": "Mặt phẳng trung trực của đoạn $AB$ đi qua trung điểm của $AB$ và vuông góc với $AB$. Mọi điểm trên đó đều cách đều $A$ và $B$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Tuyệt vời! Nắm chắc tính chất $MA = MB \\iff M$ thuộc mặt phẳng trung trực của $AB$.",
+      "diagnostic_explanation": "Phân biệt: trong mặt phẳng là **đường** trung trực, còn trong không gian là **mặt phẳng** trung trực."
+    }
+  },
+  {
+    "id": "v2_g11_b23_s1_5",
+    "type": "speed_match",
+    "status": "published",
+    "topic_id": "g11-b23",
+    "stage": 1,
+    "metadata": {
+      "id6": "1H8N2-1",
+      "grade": 11,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Bài 23",
+      "error_tags": [
+        "bay_ly_thuyet"
+      ]
+    },
+    "prompt": {
+      "text": "Ghép mỗi giả thiết **song song – vuông góc** với **kết luận đúng** tương ứng trong không gian:",
+      "assets": []
+    },
+    "interaction_data": {
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "$a \\parallel b$ và $a \\perp (P)$",
+          "right": "$b \\perp (P)$"
+        },
+        {
+          "id": "p2",
+          "left": "$a \\perp (P)$ và $b \\perp (P)$ ($a \\ne b$)",
+          "right": "$a \\parallel b$"
+        },
+        {
+          "id": "p3",
+          "left": "$(P) \\parallel (Q)$ và $d \\perp (P)$",
+          "right": "$d \\perp (Q)$"
+        },
+        {
+          "id": "p4",
+          "left": "$d \\perp (P)$ và $d \\perp (Q)$ ($(P) \\ne (Q)$)",
+          "right": "$(P) \\parallel (Q)$"
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Ở chương trước hai đường cùng vuông góc 1 đường thì không chắc song song, nhưng cùng vuông góc 1 **mặt phẳng** thì chắc chắn song song!",
+      "Tương tự, hai mặt phẳng phân biệt cùng vuông góc 1 đường thẳng thì song song với nhau.",
+      "Ghép đúng 4 cặp đối xứng."
+    ],
+    "solution": {
+      "text": "Cả 4 tính chất liên hệ song song và vuông góc giữa đường thẳng với mặt phẳng đều đúng tuyệt đối trong SGK.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Phản xạ tính chất quá chuẩn!",
+      "diagnostic_explanation": "Lưu ý sự khác biệt: cùng $\\perp$ một **đường** chưa chắc song song, nhưng cùng $\\perp$ một **mặt phẳng** thì luôn song song!"
+    }
+  },
+  {
+    "id": "v2_g11_b23_s1_6",
+    "type": "swipe_true_false",
+    "status": "published",
+    "topic_id": "g11-b23",
+    "stage": 1,
+    "metadata": {
+      "id6": "1H8H2-1",
+      "grade": 11,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "Exambank 1H8H2-1",
+      "error_tags": [
+        "bay_ly_thuyet"
+      ]
+    },
+    "prompt": {
+      "text": "Quẹt Đúng / Sai cho các mệnh đề sau trong không gian:",
+      "assets": []
+    },
+    "interaction_data": {
+      "statements": [
+        {
+          "stmt_id": "t1",
+          "text": "Qua một điểm cho trước có duy nhất một đường thẳng vuông góc với một mặt phẳng cho trước.",
+          "is_true": true
+        },
+        {
+          "stmt_id": "t2",
+          "text": "Hai đường thẳng phân biệt cùng vuông góc với một mặt phẳng thì song song với nhau.",
+          "is_true": true
+        },
+        {
+          "stmt_id": "t3",
+          "text": "Nếu đường thẳng $a$ song song với $(P)$ và $b \\perp (P)$ thì $a \\perp b$.",
+          "is_true": true
+        },
+        {
+          "stmt_id": "t4",
+          "text": "Nếu $a \\perp b$ và $b \\subset (P)$ thì $a \\perp (P)$.",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Xét T3: vì $a \\parallel (P)$, có đường $a' \\subset (P)$ song song với $a$. Do $b \\perp (P)$ nên $b \\perp a' \\implies b \\perp a$!",
+      "Xét T4: $a$ mới vuông góc với đúng **1** đường $b \\subset (P)$ — chưa đủ kết luận $a \\perp (P)$!",
+      "Ba ý đầu đúng, ý cuối sai."
+    ],
+    "solution": {
+      "text": "T1, T2, T3 đúng; T4 sai vì chỉ vuông góc với 1 đường thẳng nằm trong $(P)$ không đủ để vuông góc với mặt phẳng $(P)$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác! Ý T3 ($a \\parallel (P), b \\perp (P) \\implies a \\perp b$) rất hay xuất hiện trong đề thi.",
+      "diagnostic_explanation": "Nhớ luôn cần **hai đường thẳng cắt nhau** trong $(P)$ mới suy ra được $a \\perp (P)$."
+    }
+  },
+  {
+    "id": "v2_g11_b23_s1_7",
+    "type": "bucket_sorting",
+    "status": "published",
+    "topic_id": "g11-b23",
+    "stage": 1,
+    "metadata": {
+      "id6": "1H8H2-1",
+      "grade": 11,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Bài 23",
+      "error_tags": [
+        "bay_ly_thuyet"
+      ]
+    },
+    "prompt": {
+      "text": "Phân loại các mệnh đề sau vào đúng nhóm **Luôn đúng** hoặc **Chưa chắc đúng**:",
+      "assets": []
+    },
+    "interaction_data": {
+      "buckets": [
+        {
+          "id": "always",
+          "label": "Luôn đúng"
+        },
+        {
+          "id": "maybe",
+          "label": "Chưa chắc đúng"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "content": "$d \\perp (P)$ và $a \\subset (P) \\implies d \\perp a$",
+          "correct_bucket_id": "always"
+        },
+        {
+          "id": "i2",
+          "content": "$d \\perp a,\\; d \\perp b$ ($a, b \\subset (P)$ cắt nhau) $\\implies d \\perp (P)$",
+          "correct_bucket_id": "always"
+        },
+        {
+          "id": "i3",
+          "content": "$d \\perp a,\\; d \\perp b$ ($a, b \\subset (P)$ song song) $\\implies d \\perp (P)$",
+          "correct_bucket_id": "maybe"
+        },
+        {
+          "id": "i4",
+          "content": "$a \\perp b$ và $b \\perp (P) \\implies a \\subset (P)$",
+          "correct_bucket_id": "maybe"
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Ở ý i3, $a \\parallel b$ chỉ là một phương duy nhất nên $d$ vẫn có thể xiên so với $(P)$.",
+      "Ở ý i4, $a$ có thể **song song** với $(P)$ chứ không nhất thiết nằm trong $(P)$!",
+      "i1, i2 luôn đúng; i3, i4 chưa chắc đúng."
+    ],
+    "solution": {
+      "text": "i1, i2 là định nghĩa & định lý cơ bản (luôn đúng). i3 thiếu điều kiện cắt nhau; i4 bỏ sót trường hợp $a \\parallel (P)$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Rất tỉnh táo! Đã né gọn cả 2 cái bẫy kinh điển nhất của Bài 23.",
+      "diagnostic_explanation": "Kiểm tra đủ hai trường hợp $a \\subset (P)$ **hoặc** $a \\parallel (P)$ mỗi khi $a \\perp b$ và $b \\perp (P)$."
+    }
+  },
+  {
+    "id": "v2_g11_b23_drill_1",
+    "type": "speed_match",
+    "status": "published",
+    "topic_id": "g11-b23",
+    "stage": 1,
+    "metadata": {
+      "id6": "1H8N2-2",
+      "grade": 11,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Bài 23",
+      "error_tags": [
+        "nham_hinh_chieu"
+      ],
+      "node_role": "drill"
+    },
+    "prompt": {
+      "text": "Quan sát hình chóp $S.ABCD$ đáy **hình vuông**, **$SA \\perp (ABCD)$**. Ghép mỗi đường thẳng với **mặt phẳng mà nó vuông góc**:",
+      "assets": [
+        "/arena_bank/v2/assets/g11-b22_pyramid_sabcd.svg"
+      ]
+    },
+    "interaction_data": {
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "$BC$",
+          "right": "$(SAB)$"
+        },
+        {
+          "id": "p2",
+          "left": "$CD$",
+          "right": "$(SAD)$"
+        },
+        {
+          "id": "p3",
+          "left": "$BD$",
+          "right": "$(SAC)$"
+        },
+        {
+          "id": "p4",
+          "left": "$SA$",
+          "right": "$(ABCD)$"
+        }
+      ]
+    },
+    "socratic_hints": [
+      "$BC$ vuông góc $AB$ (hình vuông) và $SA$ ($SA \\perp$ đáy) nên $BC \\perp (SAB)$.",
+      "Tương tự, $CD \\perp AD$ và $CD \\perp SA \\implies CD \\perp (SAD)$.",
+      "Đường chéo $BD \\perp AC$ và $BD \\perp SA \\implies BD \\perp (SAC)$."
+    ],
+    "solution": {
+      "text": "Bộ ba kinh điển của chóp $S.ABCD$ đáy vuông ($SA \\perp$ đáy): $BC \\perp (SAB)$, $CD \\perp (SAD)$, $BD \\perp (SAC)$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Nhìn phát ra ngay! Thuộc bộ ba này là làm Bài 23–26 cực kỳ nhanh.",
+      "diagnostic_explanation": "Chú ý: $BD \\perp (SAC)$ chỉ đúng khi hai đường chéo vuông góc (đáy hình vuông hoặc hình thoi)!"
+    }
+  },
+  {
+    "id": "v2_g11_b23_drill_2",
+    "type": "speed_match",
+    "status": "published",
+    "topic_id": "g11-b23",
+    "stage": 1,
+    "metadata": {
+      "id6": "1H8N2-2",
+      "grade": 11,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Bài 23",
+      "error_tags": [
+        "nham_hinh_chieu"
+      ],
+      "node_role": "drill"
+    },
+    "prompt": {
+      "text": "Quan sát **hình lập phương $ABCD.A'B'C'D'$**. Ghép mỗi đường thẳng với **mặt phẳng vuông góc** với nó:",
+      "assets": [
+        "/arena_bank/v2/assets/g11-b22_cube.svg"
+      ]
+    },
+    "interaction_data": {
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "$AA'$",
+          "right": "$(ABCD)$"
+        },
+        {
+          "id": "p2",
+          "left": "$AB$",
+          "right": "$(BCC'B')$"
+        },
+        {
+          "id": "p3",
+          "left": "$AD$",
+          "right": "$(ABB'A')$"
+        },
+        {
+          "id": "p4",
+          "left": "$BD$",
+          "right": "$(ACC'A')$"
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Mỗi cạnh của hình lập phương đều vuông góc với hai mặt phẳng chứa hai đầu mút của nó.",
+      "Ví dụ $AB$ vuông góc $BC$ và $BB'$ nên $AB \\perp (BCC'B')$.",
+      "Hai đường chéo đáy $BD \\perp AC$ và $BD \\perp AA'$ nên $BD \\perp (ACC'A')$."
+    ],
+    "solution": {
+      "text": "$AA' \\perp (ABCD)$, $AB \\perp (BCC'B')$, $AD \\perp (ABB'A')$, $BD \\perp (ACC'A')$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Cực mượt! Hình lập phương toàn các góc vuông gọn gàng.",
+      "diagnostic_explanation": "Tương tự, $AC \\perp (BDD'B')$ cũng luôn đúng trong hình lập phương."
+    }
+  },
+  {
+    "id": "v2_g11_b23_drill_3",
+    "type": "mcq",
+    "status": "published",
+    "topic_id": "g11-b23",
+    "stage": 1,
+    "metadata": {
+      "id6": "1H8N2-2",
+      "grade": 11,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "Exambank 1H8N2-2",
+      "error_tags": [
+        "bay_ly_thuyet"
+      ],
+      "node_role": "drill"
+    },
+    "prompt": {
+      "text": "Cho hình chóp $S.ABCD$ đáy là **hình chữ nhật** (với $AB \\ne AD$) và $SA \\perp (ABCD)$. Khẳng định nào sau đây là **SAI**?",
+      "assets": [
+        "/arena_bank/v2/assets/g11-b22_pyramid_sabcd.svg"
+      ]
+    },
+    "interaction_data": {
+      "layout": "grid2",
+      "options": [
+        {
+          "id": "A",
+          "text": "$BD \\perp (SAC)$",
+          "is_true": true
+        },
+        {
+          "id": "B",
+          "text": "$BC \\perp (SAB)$",
+          "is_true": false
+        },
+        {
+          "id": "C",
+          "text": "$CD \\perp (SAD)$",
+          "is_true": false
+        },
+        {
+          "id": "D",
+          "text": "$SA \\perp BD$",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Vì $AB \\ne AD$, đáy chỉ là hình chữ nhật thường chứ không phải hình vuông.",
+      "Trong hình chữ nhật không vuông, hai đường chéo $BD$ và $AC$ có vuông góc với nhau không?",
+      "Không! Nên $BD \\perp (SAC)$ là sai."
+    ],
+    "solution": {
+      "text": "Vì $ABCD$ là hình chữ nhật ($AB \\ne AD$), $BD$ không vuông góc với $AC$ nên $BD$ không vuông góc với $(SAC)$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Tỉnh táo tuyệt đối! Phân biệt ngay đáy hình vuông với hình chữ nhật.",
+      "diagnostic_explanation": "Đừng giữ phản xạ tự động $BD \\perp (SAC)$ khi đề chỉ cho đáy là hình chữ nhật!"
+    }
+  },
+  {
+    "id": "v2_g11_b23_drill_4",
+    "type": "elimination_drill",
+    "status": "published",
+    "topic_id": "g11-b23",
+    "stage": 1,
+    "metadata": {
+      "id6": "1H8N2-2",
+      "grade": 11,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "Exambank 1H8N2-2",
+      "error_tags": [
+        "nham_hinh_chieu"
+      ],
+      "node_role": "drill"
+    },
+    "prompt": {
+      "text": "Trong hình chóp $S.ABCD$ đáy **hình vuông**, $SA \\perp (ABCD)$. Chạm để **loại 2 mặt phẳng chắc chắn KHÔNG vuông góc với $BD$**:",
+      "assets": [
+        "/arena_bank/v2/assets/g11-b22_pyramid_sabcd.svg"
+      ]
+    },
+    "interaction_data": {
+      "layout": "text_list",
+      "time_limit_sec": 18,
+      "eliminate_count": 2,
+      "options": [
+        {
+          "id": "A",
+          "text": "$(SAC)$",
+          "is_obviously_wrong": false
+        },
+        {
+          "id": "B",
+          "text": "$(ABCD)$ ($BD$ nằm ngay trong mặt đáy)",
+          "is_obviously_wrong": true
+        },
+        {
+          "id": "C",
+          "text": "$(SBD)$ ($BD$ nằm ngay trong $(SBD)$)",
+          "is_obviously_wrong": true
+        },
+        {
+          "id": "D",
+          "text": "$(SAO)$ (với $O$ là tâm đáy)",
+          "is_obviously_wrong": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Một đường thẳng không thể vuông góc với mặt phẳng chứa chính nó!",
+      "Loại ngay $(ABCD)$ và $(SBD)$ vì cả hai đều chứa $BD$.",
+      "Hai mặt còn lại $(SAC)$ và $(SAO)$ đều là cùng một mặt phẳng vuông góc với $BD$."
+    ],
+    "solution": {
+      "text": "Vì $BD \\subset (ABCD)$ và $BD \\subset (SBD)$ nên hai mặt phẳng này không thể vuông góc với $BD$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Phản xạ loại trừ siêu nhanh!",
+      "diagnostic_explanation": "Mẹo nhìn nhanh: hễ tên mặt phẳng chứa đủ cả hai chữ cái của đường thẳng ($B$ và $D$) thì loại ngay."
+    }
+  },
+  {
+    "id": "v2_g11_b23_drill_5",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g11-b23",
+    "stage": 1,
+    "metadata": {
+      "id6": "1H8N2-2",
+      "grade": 11,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "Exambank 1H8N2-2",
+      "error_tags": [
+        "nham_cong_thuc"
+      ],
+      "node_role": "drill"
+    },
+    "prompt": {
+      "text": "Cho hình chóp $S.ABCD$ đáy hình chữ nhật, $SA \\perp (ABCD)$. Điền mặt phẳng đúng để **kết luận hai tam giác mặt bên vuông**:",
+      "assets": [
+        "/arena_bank/v2/assets/g11-b22_pyramid_sabcd.svg"
+      ]
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "BC \\perp \\placeholder[p1]{} \\implies \\triangle SBC \\text{ vuông tại } B \\quad ; \\quad CD \\perp \\placeholder[p2]{} \\implies \\triangle SCD \\text{ vuông tại } D",
+      "word_bank": [
+        "(SAB)",
+        "(SAD)",
+        "(SAC)",
+        "(SBD)"
+      ],
+      "slots": [
+        {
+          "slot_id": "p1",
+          "accepted_answers": [
+            "(SAB)"
+          ]
+        },
+        {
+          "slot_id": "p2",
+          "accepted_answers": [
+            "(SAD)"
+          ]
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Để suy ra $BC \\perp SB$ (tức $\\triangle SBC$ vuông tại $B$), cần $BC$ vuông góc mặt phẳng chứa $SB$.",
+      "Đó là $(SAB)$ vì $BC \\perp AB$ và $BC \\perp SA$.",
+      "Tương tự, $CD \\perp (SAD) \\implies CD \\perp SD$."
+    ],
+    "solution": {
+      "text": "$BC \\perp (SAB) \\implies BC \\perp SB$ ($\\triangle SBC$ vuông tại $B$); $CD \\perp (SAD) \\implies CD \\perp SD$ ($\\triangle SCD$ vuông tại $D$).",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! Cả 4 mặt bên của hình chóp này đều là tam giác vuông.",
+      "diagnostic_explanation": "Nhớ kiểm tra 2 đường cắt nhau: $BC \\perp AB, BC \\perp SA$ và $CD \\perp AD, CD \\perp SA$."
+    }
+  },
+  {
+    "id": "v2_g11_b23_drill_6",
+    "type": "swipe_true_false",
+    "status": "published",
+    "topic_id": "g11-b23",
+    "stage": 1,
+    "metadata": {
+      "id6": "1H8H2-2",
+      "grade": 11,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "Exambank 1H8H2-2",
+      "error_tags": [
+        "nham_hinh_chieu"
+      ],
+      "node_role": "drill"
+    },
+    "prompt": {
+      "text": "Cho **hình chóp tứ giác đều $S.ABCD$** tâm $O$ ($SO \\perp (ABCD)$). Quẹt Đúng / Sai cho các khẳng định sau:",
+      "assets": [
+        "/arena_bank/v2/assets/g11-b24_pyramid_so.svg"
+      ]
+    },
+    "interaction_data": {
+      "statements": [
+        {
+          "stmt_id": "t1",
+          "text": "$BD \\perp (SAC)$.",
+          "is_true": true
+        },
+        {
+          "stmt_id": "t2",
+          "text": "$AC \\perp (SBD)$.",
+          "is_true": true
+        },
+        {
+          "stmt_id": "t3",
+          "text": "$BC \\perp (SAB)$.",
+          "is_true": false
+        },
+        {
+          "stmt_id": "t4",
+          "text": "$BD \\perp SC$ và $AC \\perp SD$.",
+          "is_true": true
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Đáy hình vuông nên $BD \\perp AC$ và $SO \\perp (ABCD) \\implies BD \\perp SO$, vậy $BD \\perp (SAC)$ và tương tự $AC \\perp (SBD)$.",
+      "Từ đó suy ngay ra $BD \\perp SC$ (vì $SC \\subset (SAC)$) và $AC \\perp SD$ (vì $SD \\subset (SBD)$).",
+      "Riêng T3 sai vì $SA$ không vuông góc với đáy, nên $BC$ không vuông góc với $(SAB)$!"
+    ],
+    "solution": {
+      "text": "T1, T2, T4 đúng; T3 sai vì trong chóp đều chân đường cao là $O$, $BC$ không vuông góc với $SA$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Rất chắc tay! Đã tách biệt rõ chóp đều ($SO \\perp$ đáy) với chóp $SA \\perp$ đáy.",
+      "diagnostic_explanation": "Trong chóp đều $S.ABCD$, mặt bên $\\triangle SBC$ là tam giác **cân** tại $S$, KHÔNG vuông tại $B$!"
+    }
+  },
+  {
+    "id": "v2_g11_b23_drill_7",
+    "type": "mcq",
+    "status": "published",
+    "topic_id": "g11-b23",
+    "stage": 1,
+    "metadata": {
+      "id6": "1H8N2-2",
+      "grade": 11,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Bài 23",
+      "error_tags": [
+        "nham_hinh_chieu"
+      ],
+      "node_role": "drill"
+    },
+    "prompt": {
+      "text": "Cho **lăng trụ đứng $ABC.A'B'C'$** có đáy $\\triangle ABC$ vuông tại $B$. Cạnh bên $BC$ vuông góc với mặt phẳng nào dưới đây?",
+      "assets": [
+        "/arena_bank/v2/assets/g11-b24_prism_abc.svg"
+      ]
+    },
+    "interaction_data": {
+      "layout": "grid2",
+      "options": [
+        {
+          "id": "A",
+          "text": "$(ABB'A')$",
+          "is_true": true
+        },
+        {
+          "id": "B",
+          "text": "$(ACC'A')$",
+          "is_true": false
+        },
+        {
+          "id": "C",
+          "text": "$(ABC)$",
+          "is_true": false
+        },
+        {
+          "id": "D",
+          "text": "$(BCC'B')$",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Lăng trụ đứng có $BB' \\perp (ABC)$ nên $BC \\perp BB'$.",
+      "Lại có $\\triangle ABC$ vuông tại $B$ nên $BC \\perp AB$.",
+      "Hai đường $AB$ và $BB'$ cắt nhau tạo nên mặt phẳng $(ABB'A')$."
+    ],
+    "solution": {
+      "text": "Vì $BC \\perp AB$ và $BC \\perp BB'$ nên $BC \\perp (ABB'A')$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! Tương tự $AB \\perp (BCC'B')$.",
+      "diagnostic_explanation": "Đừng chọn $(ABC)$ hay $(BCC'B')$ vì cả hai mặt phẳng đó đều chứa $BC$!"
+    }
+  },
+  {
+    "id": "v2_g11_b23_p1_1",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b23",
+    "stage": 2,
+    "metadata": {
+      "id6": "1H8H2-2",
+      "grade": 11,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Bài 23",
+      "error_tags": [
+        "nham_hinh_chieu"
+      ],
+      "node_role": "practice_1"
+    },
+    "prompt": {
+      "text": "Cho hình chóp $S.ABCD$ đáy là **hình chữ nhật**, $SA \\perp (ABCD)$. Hoàn thiện chứng minh **$BC \\perp (SAB)$**:",
+      "assets": [
+        "/arena_bank/v2/assets/g11-b22_pyramid_sabcd.svg"
+      ]
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Vì $ABCD$ là hình chữ nhật nên $BC \\perp \\placeholder[s1]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Vì $SA \\perp (ABCD)$ và $BC \\subset (ABCD)$ nên $BC \\perp \\placeholder[s2]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Mà $AB$ và $SA$ cắt nhau tại $A$ trong $(SAB)$, suy ra $BC \\perp \\placeholder[s3]{}$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "AB"
+            ],
+            "bank": [
+              "AB",
+              "AC",
+              "AD",
+              "BD"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "SA"
+            ],
+            "bank": [
+              "SA",
+              "SB",
+              "SC",
+              "SD"
+            ]
+          },
+          "s3": {
+            "accepted": [
+              "(SAB)"
+            ],
+            "bank": [
+              "(SAB)",
+              "(SAD)",
+              "(SAC)",
+              "(SCD)"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Tìm hai đường thẳng cắt nhau cùng nằm trong $(SAB)$ mà cùng vuông góc với $BC$.",
+      "Trong đáy chữ nhật: $BC \\perp AB$; từ giả thiết đường cao: $BC \\perp SA$.",
+      "Kết luận $BC \\perp (SAB)$."
+    ],
+    "solution": {
+      "text": "$BC \\perp AB$, $BC \\perp SA$, $AB \\cap SA = \\{A\\} \\implies BC \\perp (SAB)$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Mẫu mực! Cứ đủ 3 dòng này là đạt trọn điểm tự luận.",
+      "diagnostic_explanation": "Nhớ luôn nêu rõ câu \"$AB$ và $SA$ cắt nhau tại $A$ trong $(SAB)$\" để không bị trừ điểm trình bày."
+    }
+  },
+  {
+    "id": "v2_g11_b23_p1_2",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b23",
+    "stage": 2,
+    "metadata": {
+      "id6": "1H8H2-2",
+      "grade": 11,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Bài 23",
+      "error_tags": [
+        "nham_hinh_chieu"
+      ],
+      "node_role": "practice_1"
+    },
+    "prompt": {
+      "text": "Cho hình chóp $S.ABCD$ đáy là **hình vuông** cạnh $a$, $SA \\perp (ABCD)$. Hoàn thiện chứng minh **$BD \\perp (SAC)$**:",
+      "assets": [
+        "/arena_bank/v2/assets/g11-b22_pyramid_sabcd.svg"
+      ]
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Vì đáy $ABCD$ là hình vuông nên hai đường chéo vuông góc: $BD \\perp \\placeholder[s1]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Vì $SA \\perp (ABCD)$ nên $BD \\perp \\placeholder[s2]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Do $AC$ và $SA$ cắt nhau trong $(SAC)$ nên $BD \\perp (SAC)$, suy ra $BD \\perp \\placeholder[s3]{}$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "AC"
+            ],
+            "bank": [
+              "AC",
+              "AB",
+              "AD",
+              "CD"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "SA"
+            ],
+            "bank": [
+              "SA",
+              "SB",
+              "SC",
+              "SD"
+            ]
+          },
+          "s3": {
+            "accepted": [
+              "SC"
+            ],
+            "bank": [
+              "SC",
+              "SB",
+              "SD",
+              "CD"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Trong hình vuông, đường chéo $BD$ vuông góc với đường chéo $AC$.",
+      "Lại có $SA \\perp (ABCD) \\implies SA \\perp BD$.",
+      "Vậy $BD \\perp (SAC)$, kéo theo $BD \\perp SC$ (vì $SC \\subset (SAC)$)."
+    ],
+    "solution": {
+      "text": "$BD \\perp AC$ và $BD \\perp SA \\implies BD \\perp (SAC) \\implies BD \\perp SC$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Quá gọn! Chỉ 3 dòng là xong cả việc chứng minh $BD \\perp SC$.",
+      "diagnostic_explanation": "Tính chất này cực kỳ hữu ích khi làm bài góc và khoảng cách sau này."
+    }
+  },
+  {
+    "id": "v2_g11_b23_p1_3",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b23",
+    "stage": 2,
+    "metadata": {
+      "id6": "1H8H2-2",
+      "grade": 11,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "Exambank 1H8H2-2",
+      "error_tags": [
+        "nham_hinh_chieu"
+      ],
+      "node_role": "practice_1"
+    },
+    "prompt": {
+      "text": "Cho hình chóp $S.ABC$ có $SA \\perp (ABC)$ và **$\\triangle ABC$ nhọn**. Kẻ đường cao $AH \\perp BC$ ($H \\in BC$). Hoàn thiện chứng minh **$BC \\perp SH$**:",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Ta có $BC \\perp AH$ (theo cách dựng) và $BC \\perp \\placeholder[s1]{}$ (vì $SA \\perp (ABC)$)."
+          },
+          {
+            "kind": "math",
+            "text": "Vì $AH, SA$ cắt nhau tại $A$ nên $BC \\perp \\placeholder[s2]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Mà $SH \\subset (SAH)$, suy ra $BC \\perp \\placeholder[s3]{}$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "SA"
+            ],
+            "bank": [
+              "SA",
+              "SB",
+              "SC",
+              "AB"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "(SAH)"
+            ],
+            "bank": [
+              "(SAH)",
+              "(SAB)",
+              "(SAC)",
+              "(ABC)"
+            ]
+          },
+          "s3": {
+            "accepted": [
+              "SH"
+            ],
+            "bank": [
+              "SH",
+              "SB",
+              "SC",
+              "AB"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Chọn mặt phẳng phụ $(SAH)$ chứa cả $SA$ và $AH$.",
+      "Vì $BC \\perp AH$ và $BC \\perp SA$ nên $BC \\perp (SAH)$.",
+      "Mọi đường trong $(SAH)$ đều vuông góc với $BC$, đặc biệt là $SH$!"
+    ],
+    "solution": {
+      "text": "$BC \\perp AH$ và $BC \\perp SA \\implies BC \\perp (SAH) \\implies BC \\perp SH$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác! Muốn chứng minh $a \\perp b$, hãy nhốt $b$ vào mặt phẳng vuông góc với $a$.",
+      "diagnostic_explanation": "Đây chính là phương pháp mẫu chứng minh hai đường thẳng vuông góc bằng đường $\\perp$ mặt."
+    }
+  },
+  {
+    "id": "v2_g11_b23_p1_4",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b23",
+    "stage": 2,
+    "metadata": {
+      "id6": "1H8H2-2",
+      "grade": 11,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Bài 23",
+      "error_tags": [
+        "nham_hinh_chieu"
+      ],
+      "node_role": "practice_1"
+    },
+    "prompt": {
+      "text": "Cho **tứ diện $ABCD$** có $AB = AC$ và $DB = DC$. Gọi $M$ là **trung điểm $BC$**. Hoàn thiện chứng minh **$BC \\perp AD$**:",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Vì $\\triangle ABC$ cân tại $A$ nên trung tuyến $AM \\perp \\placeholder[s1]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Vì $\\triangle DBC$ cân tại $D$ nên trung tuyến $DM \\perp BC$. Do $AM \\cap DM = \\{M\\}$ nên $BC \\perp \\placeholder[s2]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Mà $AD \\subset (ADM)$, suy ra $BC \\perp \\placeholder[s3]{}$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "BC"
+            ],
+            "bank": [
+              "BC",
+              "AB",
+              "AC",
+              "AD"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "(ADM)"
+            ],
+            "bank": [
+              "(ADM)",
+              "(ABC)",
+              "(DBC)",
+              "(ABD)"
+            ]
+          },
+          "s3": {
+            "accepted": [
+              "AD"
+            ],
+            "bank": [
+              "AD",
+              "AB",
+              "AC",
+              "BD"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Trong tam giác cân, đường trung tuyến xuất phát từ đỉnh cân cũng là đường cao!",
+      "Cả hai đường $AM$ và $DM$ đều vuông góc với $BC$ và cắt nhau tại $M$.",
+      "Nên $BC \\perp (ADM) \\implies BC \\perp AD$."
+    ],
+    "solution": {
+      "text": "$AM \\perp BC$ và $DM \\perp BC \\implies BC \\perp (ADM) \\implies BC \\perp AD$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Tuyệt đẹp! Một bài toán không hề có sẵn giả thiết vuông góc nào mà vẫn suy ra $BC \\perp AD$.",
+      "diagnostic_explanation": "Nhớ cặp hai tam giác cân chung đáy $BC$: luôn kẻ trung tuyến về trung điểm $M$ của cạnh đáy chung!"
+    }
+  },
+  {
+    "id": "v2_g11_b23_p1_5",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b23",
+    "stage": 2,
+    "metadata": {
+      "id6": "1H8H2-2",
+      "grade": 11,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "Exambank 1H8H2-2",
+      "error_tags": [
+        "nham_hinh_chieu"
+      ],
+      "node_role": "practice_1"
+    },
+    "prompt": {
+      "text": "Cho **hình chóp tứ giác đều $S.ABCD$** tâm $O$. Hoàn thiện chứng minh **$AC \\perp (SBD)$**:",
+      "assets": [
+        "/arena_bank/v2/assets/g11-b24_pyramid_so.svg"
+      ]
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Vì đáy $ABCD$ là hình vuông nên $AC \\perp \\placeholder[s1]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Vì $S.ABCD$ là chóp đều nên $SO \\perp (ABCD)$, kéo theo $AC \\perp \\placeholder[s2]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Do $BD$ và $SO$ cắt nhau tại $O$ trong $(SBD)$ nên $AC \\perp \\placeholder[s3]{}$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "BD"
+            ],
+            "bank": [
+              "BD",
+              "AB",
+              "AD",
+              "CD"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "SO"
+            ],
+            "bank": [
+              "SO",
+              "SB",
+              "SD",
+              "SA"
+            ]
+          },
+          "s3": {
+            "accepted": [
+              "(SBD)"
+            ],
+            "bank": [
+              "(SBD)",
+              "(SAC)",
+              "(SAB)",
+              "(SAD)"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Mặt phẳng $(SBD)$ chứa hai đường cắt nhau tại $O$ là $BD$ và $SO$.",
+      "Đáy hình vuông cho $AC \\perp BD$; đường cao $SO \\perp (ABCD)$ cho $AC \\perp SO$.",
+      "Vậy $AC \\perp (SBD)$."
+    ],
+    "solution": {
+      "text": "$AC \\perp BD$ và $AC \\perp SO \\implies AC \\perp (SBD)$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! Rất mạch lạc và dễ nhớ.",
+      "diagnostic_explanation": "Trong chóp đều, phải dùng $SO \\perp (ABCD)$ chứ không phải $SA$!"
+    }
+  },
+  {
+    "id": "v2_g11_b23_p1_6",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b23",
+    "stage": 2,
+    "metadata": {
+      "id6": "1H8H2-2",
+      "grade": 11,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "Exambank 1H8H2-2",
+      "error_tags": [
+        "nham_hinh_chieu"
+      ],
+      "node_role": "practice_1"
+    },
+    "prompt": {
+      "text": "Cho hình chóp $S.ABCD$ đáy là **hình thang vuông tại $A$ và $D$**, $SA \\perp (ABCD)$. Hoàn thiện chứng minh **$CD \\perp (SAD)$**:",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Vì hình thang $ABCD$ vuông tại $D$ nên $CD \\perp \\placeholder[s1]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Vì $SA \\perp (ABCD)$ nên $CD \\perp \\placeholder[s2]{}$, suy ra $CD \\perp (SAD)$."
+          },
+          {
+            "kind": "math",
+            "text": "Do đó tam giác $SCD$ là tam giác vuông tại $\\placeholder[s3]{}$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "AD"
+            ],
+            "bank": [
+              "AD",
+              "AB",
+              "BC",
+              "AC"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "SA"
+            ],
+            "bank": [
+              "SA",
+              "SB",
+              "SC",
+              "SD"
+            ]
+          },
+          "s3": {
+            "accepted": [
+              "D"
+            ],
+            "bank": [
+              "D",
+              "C",
+              "S",
+              "A"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Hình thang vuông tại $A$ và $D$ nghĩa là hai đáy là $AB \\parallel CD$ và cạnh bên $AD \\perp AB, AD \\perp CD$.",
+      "Nên $CD \\perp AD$ và $CD \\perp SA \\implies CD \\perp (SAD)$.",
+      "Suy ra $CD \\perp SD$, tức $\\triangle SCD$ vuông tại $D$!"
+    ],
+    "solution": {
+      "text": "$CD \\perp AD$ và $CD \\perp SA \\implies CD \\perp (SAD) \\implies CD \\perp SD$, nên $\\triangle SCD$ vuông tại $D$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác! Hình thang vuông tại $A, D$ có ngay $CD \\perp (SAD)$.",
+      "diagnostic_explanation": "Lưu ý cạnh bên $BC$ thì KHÔNG vuông góc với $AB$ nên $BC$ không vuông góc với $(SAB)$!"
+    }
+  },
+  {
+    "id": "v2_g11_b23_p1_7",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b23",
+    "stage": 2,
+    "metadata": {
+      "id6": "1H8V2-2",
+      "grade": 11,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "van_dung",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Bài 23",
+      "error_tags": [
+        "nham_hinh_chieu"
+      ],
+      "node_role": "practice_1"
+    },
+    "prompt": {
+      "text": "Cho hình chóp $S.ABCD$ đáy là **hình vuông**, $SA \\perp (ABCD)$. Kẻ **$AH \\perp SB$** ($H \\in SB$). Hoàn thiện chứng minh **$AH \\perp (SBC)$**:",
+      "assets": [
+        "/arena_bank/v2/assets/g11-b22_pyramid_sabcd.svg"
+      ]
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Ta có $BC \\perp AB$ và $BC \\perp SA$ nên $BC \\perp \\placeholder[s1]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Mà $AH \\subset (SAB)$ nên $BC \\perp \\placeholder[s2]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Lại có $AH \\perp SB$ (giả thiết), mà $SB \\cap BC = \\{B\\}$ nên $AH \\perp \\placeholder[s3]{}$, kéo theo $AH \\perp SC$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "(SAB)"
+            ],
+            "bank": [
+              "(SAB)",
+              "(SAD)",
+              "(SAC)",
+              "(SBC)"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "AH"
+            ],
+            "bank": [
+              "AH",
+              "AC",
+              "AD",
+              "SC"
+            ]
+          },
+          "s3": {
+            "accepted": [
+              "(SBC)"
+            ],
+            "bank": [
+              "(SBC)",
+              "(SCD)",
+              "(SAC)",
+              "(SBD)"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Bước đầu: $BC \\perp (SAB)$ chứa $AH$, nên tự động suy ra $AH \\perp BC$!",
+      "Bước hai: ghép thêm $AH \\perp SB$ (theo cách dựng).",
+      "Hai đường $SB, BC$ cắt nhau tại $B$ trong $(SBC) \\implies AH \\perp (SBC)$."
+    ],
+    "solution": {
+      "text": "$BC \\perp (SAB) \\implies AH \\perp BC$. Kết hợp $AH \\perp SB \\implies AH \\perp (SBC) \\implies AH \\perp SC$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Kỹ thuật kinh điển số 1 của cả học kỳ II! Dùng lại xuyên suốt Bài 24, 25, 26.",
+      "diagnostic_explanation": "Luôn nhớ: dựng $AH \\perp SB$ trong mặt phẳng $(SAB)$ là tự có luôn $AH \\perp (SBC)$."
+    }
+  },
+  {
+    "id": "v2_g11_b23_s2_1",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b23",
+    "stage": 2,
+    "metadata": {
+      "id6": "1H8H2-2",
+      "grade": 11,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Bài 23",
+      "error_tags": [
+        "nham_hinh_chieu"
+      ]
+    },
+    "prompt": {
+      "text": "Cho **hình lập phương $ABCD.A'B'C'D'$**. Hoàn thiện chứng minh **$B'D' \\perp (ACC'A')$**:",
+      "assets": [
+        "/arena_bank/v2/assets/g11-b22_cube.svg"
+      ]
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Vì mặt trên $A'B'C'D'$ là hình vuông nên $B'D' \\perp \\placeholder[s1]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Vì $AA' \\perp (A'B'C'D')$ nên $B'D' \\perp \\placeholder[s2]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Mà $A'C' \\cap AA' = \\{A'\\}$ trong $(ACC'A')$, suy ra $B'D' \\perp \\placeholder[s3]{}$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "A'C'"
+            ],
+            "bank": [
+              "A'C'",
+              "A'B'",
+              "A'D'",
+              "AB"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "AA'"
+            ],
+            "bank": [
+              "AA'",
+              "AB",
+              "AD",
+              "B'C"
+            ]
+          },
+          "s3": {
+            "accepted": [
+              "(ACC'A')"
+            ],
+            "bank": [
+              "(ACC'A')",
+              "(ABB'A')",
+              "(BDD'B')",
+              "(ABCD)"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Trong mặt trên $A'B'C'D'$, đường chéo $B'D'$ vuông góc với $A'C'$.",
+      "Cạnh đứng $AA'$ vuông góc với cả mặt phẳng $(A'B'C'D')$, nên $AA' \\perp B'D'$.",
+      "Hai đường $A'C'$ và $AA'$ cắt nhau tạo nên $(ACC'A')$."
+    ],
+    "solution": {
+      "text": "$B'D' \\perp A'C'$ và $B'D' \\perp AA' \\implies B'D' \\perp (ACC'A')$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! Cặp chéo $(ACC'A')$ và $B'D'$ luôn vuông góc trong hình lập phương.",
+      "diagnostic_explanation": "Tương tự, $BD \\perp (ACC'A')$ vì $BD \\parallel B'D'$."
+    }
+  },
+  {
+    "id": "v2_g11_b23_s2_2",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b23",
+    "stage": 2,
+    "metadata": {
+      "id6": "1H8V2-2",
+      "grade": 11,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "van_dung",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "Exambank 1H8V2-2",
+      "error_tags": [
+        "nham_hinh_chieu"
+      ]
+    },
+    "prompt": {
+      "text": "Cho **hình lập phương $ABCD.A'B'C'D'$**. Hoàn thiện chứng minh **$A'D \\perp (ABC'D')$**:",
+      "assets": [
+        "/arena_bank/v2/assets/g11-b22_cube.svg"
+      ]
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Vì mặt bên $ADD'A'$ là hình vuông nên hai đường chéo vuông góc: $A'D \\perp \\placeholder[s1]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Vì $AB \\perp (ADD'A')$ mà $A'D \\subset (ADD'A')$ nên $A'D \\perp \\placeholder[s2]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Do $AD' \\cap AB = \\{A\\}$ trong $(ABC'D')$, suy ra $A'D \\perp \\placeholder[s3]{}$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "AD'"
+            ],
+            "bank": [
+              "AD'",
+              "AA'",
+              "AD",
+              "CD"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "AB"
+            ],
+            "bank": [
+              "AB",
+              "AC",
+              "BC",
+              "BD"
+            ]
+          },
+          "s3": {
+            "accepted": [
+              "(ABC'D')"
+            ],
+            "bank": [
+              "(ABC'D')",
+              "(ACC'A')",
+              "(BDD'B')",
+              "(A'BCD')"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Trong mặt vuông $ADD'A'$, hai đường chéo là $A'D$ và $AD'$ vuông góc với nhau.",
+      "Cạnh $AB$ vuông góc với toàn bộ mặt $(ADD'A')$ nên $AB \\perp A'D$.",
+      "Vậy $A'D \\perp (ABC'D')$."
+    ],
+    "solution": {
+      "text": "$A'D \\perp AD'$ và $A'D \\perp AB \\implies A'D \\perp (ABC'D')$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Quá đẹp! Kéo theo $A'D \\perp AC'$ và $A'D \\perp BC'$ luôn.",
+      "diagnostic_explanation": "Để ý $AB$ vuông góc với $(ADD'A')$ — đây là chìa khóa mở bài rất nhanh."
+    }
+  },
+  {
+    "id": "v2_g11_b23_s2_3",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b23",
+    "stage": 2,
+    "metadata": {
+      "id6": "1H8V2-2",
+      "grade": 11,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "van_dung",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "Exambank 1H8V2-2",
+      "error_tags": [
+        "nham_hinh_chieu"
+      ]
+    },
+    "prompt": {
+      "text": "Cho **hình lập phương $ABCD.A'B'C'D'$**. Hoàn thiện chứng minh đường chéo **$B'C \\perp (ABC'D')$** và suy ra **$B'C \\perp AC'$**:",
+      "assets": [
+        "/arena_bank/v2/assets/g11-b22_cube.svg"
+      ]
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Vì $BCC'B'$ là hình vuông nên $B'C \\perp \\placeholder[s1]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Vì $AB \\perp (BCC'B')$ nên $B'C \\perp \\placeholder[s2]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Do đó $B'C \\perp (ABC'D')$, kéo theo $B'C \\perp \\placeholder[s3]{}$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "BC'"
+            ],
+            "bank": [
+              "BC'",
+              "BB'",
+              "BC",
+              "CD"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "AB"
+            ],
+            "bank": [
+              "AB",
+              "AC",
+              "AD",
+              "BD"
+            ]
+          },
+          "s3": {
+            "accepted": [
+              "AC'"
+            ],
+            "bank": [
+              "AC'",
+              "AD",
+              "BD",
+              "B'D'"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Trong mặt vuông $BCC'B'$, hai đường chéo là $B'C$ và $BC'$ vuông góc.",
+      "Cạnh $AB \\perp (BCC'B')$ nên $AB \\perp B'C$.",
+      "Suy ra $B'C \\perp (ABC'D')$, mà $AC' \\subset (ABC'D')$ nên $B'C \\perp AC'$."
+    ],
+    "solution": {
+      "text": "$B'C \\perp BC'$ và $B'C \\perp AB \\implies B'C \\perp (ABC'D') \\implies B'C \\perp AC'$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! Rất nhiều bài chứng minh vuông góc trong lập phương giải gọn theo đúng cặp này.",
+      "diagnostic_explanation": "Nhớ cặp hai đường vuông góc: $B'C \\parallel A'D$, nên đây cũng là hệ quả của bài trước!"
+    }
+  },
+  {
+    "id": "v2_g11_b23_s2_4",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b23",
+    "stage": 2,
+    "metadata": {
+      "id6": "1H8H2-2",
+      "grade": 11,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Bài 23",
+      "error_tags": [
+        "nham_hinh_chieu"
+      ]
+    },
+    "prompt": {
+      "text": "Cho **lăng trụ đứng $ABC.A'B'C'$** có đáy $\\triangle ABC$ **đều**. Gọi $M$ là **trung điểm $BC$**. Hoàn thiện chứng minh **$AM \\perp (BCC'B')$**:",
+      "assets": [
+        "/arena_bank/v2/assets/g11-b24_prism_abc.svg"
+      ]
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Vì $\\triangle ABC$ đều và $M$ là trung điểm $BC$ nên $AM \\perp \\placeholder[s1]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Vì $ABC.A'B'C'$ là lăng trụ đứng nên $BB' \\perp (ABC)$, suy ra $AM \\perp \\placeholder[s2]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Do $BC \\cap BB' = \\{B\\}$ nên $AM \\perp \\placeholder[s3]{}$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "BC"
+            ],
+            "bank": [
+              "BC",
+              "AB",
+              "AC",
+              "BB'"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "BB'"
+            ],
+            "bank": [
+              "BB'",
+              "AB",
+              "AC",
+              "BC'"
+            ]
+          },
+          "s3": {
+            "accepted": [
+              "(BCC'B')"
+            ],
+            "bank": [
+              "(BCC'B')",
+              "(ABB'A')",
+              "(ACC'A')",
+              "(ABC)"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Trong tam giác đều, đường trung tuyến $AM$ đồng thời là đường cao: $AM \\perp BC$.",
+      "Cạnh bên $BB'$ vuông góc với toàn bộ mặt đáy $(ABC)$ nên $BB' \\perp AM$.",
+      "Vậy $AM \\perp (BCC'B')$."
+    ],
+    "solution": {
+      "text": "$AM \\perp BC$ và $AM \\perp BB' \\implies AM \\perp (BCC'B')$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn mực! Nhờ tính chất này mà dựng chân đường cao vào mặt bên lăng trụ đều dễ như ăn bánh.",
+      "diagnostic_explanation": "Kiểm tra $BC$ và $BB'$ cùng nằm trong $(BCC'B')$ và cắt nhau tại $B$."
+    }
+  },
+  {
+    "id": "v2_g11_b23_s2_5",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b23",
+    "stage": 2,
+    "metadata": {
+      "id6": "1H8H2-2",
+      "grade": 11,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "Exambank 1H8H2-2",
+      "error_tags": [
+        "bay_ly_thuyet"
+      ]
+    },
+    "prompt": {
+      "text": "Cho **hình lập phương $ABCD.A'B'C'D'$**. Xác định **mặt phẳng trung trực** của đường chéo **$BD$**:",
+      "assets": [
+        "/arena_bank/v2/assets/g11-b22_cube.svg"
+      ]
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Gọi $O = AC \\cap BD$. Vì $ABCD$ là hình vuông nên $O$ là \\placeholder[s1]{} của đoạn $BD$."
+          },
+          {
+            "kind": "math",
+            "text": "Ta có $BD \\perp AC$ và $BD \\perp AA'$ nên $BD \\perp \\placeholder[s2]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Vì mặt phẳng đó đi qua trung điểm $O$ và vuông góc với $BD$, nên nó chính là mặt phẳng trung trực cần tìm."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "trung điểm"
+            ],
+            "bank": [
+              "trung điểm",
+              "trọng tâm",
+              "trực tâm",
+              "đầu mút"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "(ACC'A')"
+            ],
+            "bank": [
+              "(ACC'A')",
+              "(BDD'B')",
+              "(ABB'A')",
+              "(ABCD)"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Mặt phẳng trung trực cần thỏa mãn 2 điều kiện: qua trung điểm và vuông góc.",
+      "Hai đường chéo hình vuông cắt nhau tại trung điểm $O$ của mỗi đường.",
+      "Và $BD \\perp (ACC'A')$ nên $(ACC'A')$ là mặt phẳng trung trực của $BD$!"
+    ],
+    "solution": {
+      "text": "Vì $O \\in (ACC'A')$ là trung điểm $BD$ và $BD \\perp (ACC'A')$ nên $(ACC'A')$ là mặt phẳng trung trực của $BD$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Quá tinh tế! Đã kết nối trọn vẹn khái niệm mặt phẳng trung trực với hình lập phương.",
+      "diagnostic_explanation": "Mọi đỉnh $A, C, A', C'$ đều cách đều $B$ và $D$!"
+    }
+  },
+  {
+    "id": "v2_g11_b23_s2_6",
+    "type": "ordering_steps",
+    "status": "published",
+    "topic_id": "g11-b23",
+    "stage": 2,
+    "metadata": {
+      "id6": "1H8H2-2",
+      "grade": 11,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Bài 23",
+      "error_tags": [
+        "nham_thu_tu"
+      ]
+    },
+    "prompt": {
+      "text": "Sắp xếp đúng **quy trình 4 bước** để chứng minh hai đường thẳng $a$ và $b$ vuông góc trong không gian bằng phương pháp đường vuông góc với mặt phẳng:",
+      "assets": []
+    },
+    "interaction_data": {
+      "steps": [
+        {
+          "id": "s3",
+          "content": "Chứng minh $a$ vuông góc với hai đường thẳng cắt nhau trong $(P)$, suy ra $a \\perp (P)$."
+        },
+        {
+          "id": "s1",
+          "content": "Chọn một mặt phẳng $(P)$ chứa đường thẳng $b$ (dễ chứng minh vuông góc với $a$)."
+        },
+        {
+          "id": "s4",
+          "content": "Vì $b \\subset (P)$ và $a \\perp (P)$, kết luận $a \\perp b$."
+        },
+        {
+          "id": "s2",
+          "content": "Tìm hai đường thẳng cắt nhau $u, v \\subset (P)$ sao cho $a \\perp u$ và $a \\perp v$."
+        }
+      ],
+      "correct_order": [
+        "s1",
+        "s2",
+        "s3",
+        "s4"
+      ]
+    },
+    "socratic_hints": [
+      "Bước đầu là chọn mặt phẳng $(P)$ chứa $b$.",
+      "Tiếp theo tìm hai đường cắt nhau $u, v$ trong $(P)$ mà $a$ vuông góc.",
+      "Chứng minh $a \\perp (P)$ rồi mới kết luận $a \\perp b$."
+    ],
+    "solution": {
+      "text": "Thứ tự chuẩn: Chọn $(P) \\supset b$ $\\to$ Tìm $u, v \\subset (P)$ cắt nhau vuông góc $a$ $\\to$ Suy ra $a \\perp (P)$ $\\to$ Kết luận $a \\perp b$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Thuộc lòng 4 bước này là mở khóa toàn bộ bài chứng minh vuông góc lớp 11.",
+      "diagnostic_explanation": "Không được suy ra $a \\perp b$ trước khi hoàn tất chứng minh $a \\perp (P)$."
+    }
+  },
+  {
+    "id": "v2_g11_b23_s2_7",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b23",
+    "stage": 2,
+    "metadata": {
+      "id6": "1H8V2-2",
+      "grade": 11,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "van_dung",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "Exambank 1H8V2-2",
+      "error_tags": [
+        "nham_hinh_chieu"
+      ]
+    },
+    "prompt": {
+      "text": "Cho **tứ diện đều $ABCD$**. Gọi $M$ là **trung điểm $CD$**. Chứng minh **$CD \\perp AB$** và tính góc **$(AB, CD)$**:",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Vì $\\triangle ACD$ và $\\triangle BCD$ đều nên $AM \\perp CD$ và $BM \\perp \\placeholder[s1]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Do $AM \\cap BM = \\{M\\}$ nên $CD \\perp \\placeholder[s2]{}$, kéo theo $CD \\perp AB$."
+          },
+          {
+            "kind": "math",
+            "text": "Vậy góc giữa hai cạnh đối diện của tứ diện đều là $(AB, CD) = \\placeholder[ans]{}$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "CD"
+            ],
+            "bank": [
+              "CD",
+              "AB",
+              "AC",
+              "BD"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "(ABM)"
+            ],
+            "bank": [
+              "(ABM)",
+              "(ACD)",
+              "(BCD)",
+              "(ABC)"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "90^\\circ"
+            ],
+            "bank": [
+              "90^\\circ",
+              "60^\\circ",
+              "45^\\circ",
+              "30^\\circ"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Tam giác đều cũng là tam giác cân, nên trung tuyến $AM$ và $BM$ đều vuông góc với cạnh đáy chung $CD$.",
+      "Vậy $CD \\perp (ABM)$ chứa cạnh $AB$.",
+      "Nên $CD \\perp AB$, tức góc bằng $90^\\circ$!"
+    ],
+    "solution": {
+      "text": "$AM \\perp CD, BM \\perp CD \\implies CD \\perp (ABM) \\implies CD \\perp AB \\implies (AB, CD) = 90^\\circ$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Kinh điển! Mọi cặp cạnh đối của tứ diện đều luôn vuông góc với nhau.",
+      "diagnostic_explanation": "Một câu nhớ cả đời: trong tứ diện đều, $AB \\perp CD$, $AC \\perp BD$, $AD \\perp BC$!"
+    }
+  },
+  {
+    "id": "v2_g11_b23_s3_1",
+    "type": "spot_the_mistake",
+    "status": "published",
+    "topic_id": "g11-b23",
+    "stage": 3,
+    "metadata": {
+      "id6": "1H8H2-1",
+      "grade": 11,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "Exambank 1H8H2-1",
+      "error_tags": [
+        "bay_ly_thuyet"
+      ]
+    },
+    "prompt": {
+      "text": "Xét lời giải chứng minh đường thẳng **$a \\perp (P)$**. **Bài giải này sai từ bước nào?**",
+      "assets": []
+    },
+    "interaction_data": {
+      "solution_lines": [
+        {
+          "id": "L1",
+          "content": "Ta có đường thẳng $a$ nằm ngoài mặt phẳng $(P)$."
+        },
+        {
+          "id": "L2",
+          "content": "Trong $(P)$, tồn tại hai đường thẳng $b_1$ và $b_2$ sao cho $a \\perp b_1$ và $a \\perp b_2$."
+        },
+        {
+          "id": "L3",
+          "content": "Suy ra đường thẳng $a$ vuông góc với mặt phẳng $(P)$."
+        },
+        {
+          "id": "L4",
+          "content": "Do đó $a$ vuông góc với mọi đường thẳng nằm trong $(P)$."
+        }
+      ],
+      "mistake_line_id": "L3",
+      "corrected_line": "Thiếu điều kiện $b_1$ và $b_2$ **cắt nhau**! Nếu $b_1 \\parallel b_2$ thì không suy ra được $a \\perp (P)$."
+    },
+    "socratic_hints": [
+      "Dòng 1 và dòng 2 mới nêu giả thiết $a$ vuông góc với 2 đường $b_1, b_2$ trong $(P)$.",
+      "Hai đường $b_1, b_2$ đó đã có điều kiện **cắt nhau** chưa?",
+      "Chưa! Nên suy luận ở dòng 3 bị sai."
+    ],
+    "solution": {
+      "text": "Sai từ dòng 3: thiếu điều kiện $b_1, b_2$ cắt nhau nên không thể áp dụng dấu hiệu nhận biết $a \\perp (P)$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Bắt lỗi chuẩn không cần chỉnh! Quên chữ \"cắt nhau\" là lỗi mất điểm nhiều nhất.",
+      "diagnostic_explanation": "Mỗi khi viết \"$a \\perp (P)$\", luôn tự nhắc đủ 3 vế: vuông góc $b_1$, vuông góc $b_2$, và $b_1, b_2$ **cắt nhau**!"
+    }
+  },
+  {
+    "id": "v2_g11_b23_s3_2",
+    "type": "spot_the_mistake",
+    "status": "published",
+    "topic_id": "g11-b23",
+    "stage": 3,
+    "metadata": {
+      "id6": "1H8H2-2",
+      "grade": 11,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "Exambank 1H8H2-2",
+      "error_tags": [
+        "bay_ly_thuyet"
+      ]
+    },
+    "prompt": {
+      "text": "Cho hình chóp $S.ABCD$ đáy hình chữ nhật, biết **$SA \\perp AB$**. **Bài giải này sai từ bước nào?**",
+      "assets": []
+    },
+    "interaction_data": {
+      "solution_lines": [
+        {
+          "id": "L1",
+          "content": "Trong mặt phẳng $(ABCD)$, ta có cạnh $AB \\subset (ABCD)$."
+        },
+        {
+          "id": "L2",
+          "content": "Theo giả thiết, $SA \\perp AB$ nên $SA \\perp (ABCD)$."
+        },
+        {
+          "id": "L3",
+          "content": "Vì $SA \\perp (ABCD)$ nên $SA \\perp BC$."
+        },
+        {
+          "id": "L4",
+          "content": "Mà $BC \\perp AB$ nên $BC \\perp (SAB)$."
+        }
+      ],
+      "mistake_line_id": "L2",
+      "corrected_line": "Chỉ có $SA \\perp AB$ chưa đủ để kết luận $SA \\perp (ABCD)$! Cần thêm $SA \\perp AD$ (hoặc $SA \\perp AC$)."
+    },
+    "socratic_hints": [
+      "Chỉ một mình $SA \\perp AB$ có buộc $SA$ đứng thẳng với đáy không? Không, $SA$ vẫn có thể đổ nghiêng sang phía $D$!",
+      "Dòng 2 nhảy vội sang $SA \\perp (ABCD)$ khi mới có 1 đường vuông góc.",
+      "Chạm vào dòng 2."
+    ],
+    "solution": {
+      "text": "Sai từ dòng 2: cần $SA$ vuông góc với 2 đường thẳng cắt nhau trong $(ABCD)$ (ví dụ $AB$ và $AD$) mới suy ra được $SA \\perp (ABCD)$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Mắt tinh như diều hâu! Nhiều bài tự luận ngầm mắc đúng lỗi này.",
+      "diagnostic_explanation": "Thử quay cánh cửa quanh bản lề $AB$: nó luôn vuông góc $AB$ nhưng chỉ vuông góc mặt sàn ở đúng 1 vị trí duy nhất!"
+    }
+  },
+  {
+    "id": "v2_g11_b23_s3_3",
+    "type": "counterexample_hunter",
+    "status": "published",
+    "topic_id": "g11-b23",
+    "stage": 3,
+    "metadata": {
+      "id6": "1H8H2-1",
+      "grade": 11,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "Exambank 1H8H2-1",
+      "error_tags": [
+        "bay_ly_thuyet"
+      ]
+    },
+    "prompt": {
+      "text": "Trong **hình lập phương $ABCD.A'B'C'D'$**, chọn **phản ví dụ** bác bỏ khẳng định sai sau:",
+      "assets": []
+    },
+    "interaction_data": {
+      "false_claim": "Trong không gian, qua điểm $A$ có **duy nhất một** đường thẳng vuông góc với đường thẳng $AA'$.",
+      "candidates": [
+        {
+          "id": "c1",
+          "content": "Hai đường thẳng $AB$ và $AD$ đều qua $A$ và vuông góc với $AA'$",
+          "is_counterexample": true
+        },
+        {
+          "id": "c2",
+          "content": "Chỉ có đường thẳng $AB$ qua $A$ và vuông góc với $AA'$",
+          "is_counterexample": false
+        },
+        {
+          "id": "c3",
+          "content": "Đường thẳng $B'C'$ vuông góc với $AA'$",
+          "is_counterexample": false
+        },
+        {
+          "id": "c4",
+          "content": "Đường thẳng $CC'$ song song với $AA'$",
+          "is_counterexample": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Cần chỉ ra **ít nhất hai** đường thẳng phân biệt cùng đi qua $A$ và vuông góc với $AA'$.",
+      "Trong hình lập phương, cả $AB$ lẫn $AD$ (và $AC$ nữa!) đều đi qua $A$ và vuông góc với $AA'$.",
+      "Chọn phương án có cặp $AB$ và $AD$."
+    ],
+    "solution": {
+      "text": "Cả $AB$ và $AD$ đều đi qua $A$ và vuông góc với $AA'$ (mọi đường trong $(ABCD)$ qua $A$ đều $\\perp AA'$), bác bỏ tính duy nhất.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Phản ví dụ quá chuẩn! Trong không gian có **vô số** đường thẳng qua $A$ vuông góc với $AA'$.",
+      "diagnostic_explanation": "Chỉ có **duy nhất một** đường thẳng qua $A$ vuông góc với **mặt phẳng** $(ABCD)$, không phải với đường thẳng!"
+    }
+  },
+  {
+    "id": "v2_g11_b23_s3_4",
+    "type": "noise_filter_sufficiency",
+    "status": "published",
+    "topic_id": "g11-b23",
+    "stage": 3,
+    "metadata": {
+      "id6": "1H8H2-2",
+      "grade": 11,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "Exambank 1H8H2-2",
+      "error_tags": [
+        "bay_ly_thuyet"
+      ]
+    },
+    "prompt": {
+      "text": "Để chứng minh **$BC \\perp (SAB)$** trong hình chóp $S.ABCD$, hãy chọn **đúng các dữ kiện cốt lõi (cần thiết)** và bỏ qua dữ kiện nhiễu:",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "noise_filter",
+      "segments": [
+        {
+          "id": "d1",
+          "text": "$SA \\perp (ABCD)$",
+          "is_essential": true
+        },
+        {
+          "id": "d2",
+          "text": "Đáy $ABCD$ là hình chữ nhật (có $BC \\perp AB$)",
+          "is_essential": true
+        },
+        {
+          "id": "d3",
+          "text": "Chiều cao $SA = 2a$",
+          "is_essential": false
+        },
+        {
+          "id": "d4",
+          "text": "Đường chéo $AC = a\\sqrt{5}$",
+          "is_essential": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Để chứng minh vuông góc, ta chỉ cần quan hệ vuông góc — độ dài cụ thể có cần không?",
+      "Cần $SA \\perp (ABCD)$ (để có $BC \\perp SA$) và đáy hình chữ nhật (để có $BC \\perp AB$).",
+      "Hai độ dài $SA = 2a$ và $AC = a\\sqrt{5}$ là dữ kiện nhiễu."
+    ],
+    "solution": {
+      "text": "Chỉ cần $SA \\perp (ABCD)$ và $BC \\perp AB$ là đủ kết luận $BC \\perp (SAB)$ bất kể độ dài các cạnh bằng bao nhiêu.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Lọc nhiễu chuẩn xác! Chứng minh vuông góc dựa trên vị trí hình học, không phụ thuộc số đo cạnh.",
+      "diagnostic_explanation": "Luôn tách bạch dữ kiện **định tính** (vuông góc, song song) và dữ kiện **định lượng** (độ dài, góc)."
+    }
+  },
+  {
+    "id": "v2_g11_b23_s3_5",
+    "type": "mcq",
+    "status": "published",
+    "topic_id": "g11-b23",
+    "stage": 3,
+    "metadata": {
+      "id6": "1H8H2-3",
+      "grade": 11,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Bài 23",
+      "error_tags": [
+        "bay_ly_thuyet"
+      ]
+    },
+    "prompt": {
+      "text": "Một người thợ muốn kiểm tra **cột đèn đường** có **thẳng đứng (vuông góc mặt sân phẳng)** hay không bằng một chiếc thước ê-ke. Người thợ cần đặt thước ê-ke kiểm tra ít nhất bao nhiêu lần?",
+      "assets": []
+    },
+    "interaction_data": {
+      "layout": "list",
+      "options": [
+        {
+          "id": "A",
+          "text": "$2$ lần theo hai hướng cắt nhau trên mặt sân",
+          "is_true": true
+        },
+        {
+          "id": "B",
+          "text": "$1$ lần ở mặt trước cột đèn",
+          "is_true": false
+        },
+        {
+          "id": "C",
+          "text": "$2$ lần ở hai phía đối diện song song nhau",
+          "is_true": false
+        },
+        {
+          "id": "D",
+          "text": "$1$ lần nhưng phải dùng thước thật dài",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Đây chính là ứng dụng đời thực của định lý dấu hiệu nhận biết $d \\perp (P)$!",
+      "Kiểm tra $1$ hướng hoặc $2$ hướng song song thì cột vẫn có thể bị nghiêng sang bên hông.",
+      "Phải đo theo $2$ phương **cắt nhau** (ví dụ vuông góc với nhau)."
+    ],
+    "solution": {
+      "text": "Để cột đèn vuông góc mặt sân, cần kiểm tra vuông góc với hai đường thẳng **cắt nhau** nằm trên mặt sân.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Quá thực tế! Các bác thợ xây dùng đúng định lý toán 11 khi dựng cột nhà.",
+      "diagnostic_explanation": "Hai phía đối diện song song vẫn để sót độ nghiêng theo phương còn lại."
+    }
+  },
+  {
+    "id": "v2_g11_b23_s3_6",
+    "type": "mcq",
+    "status": "published",
+    "topic_id": "g11-b23",
+    "stage": 3,
+    "metadata": {
+      "id6": "1H8H2-3",
+      "grade": 11,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "Exambank 1H8H2-3",
+      "error_tags": [
+        "bay_ly_thuyet"
+      ]
+    },
+    "prompt": {
+      "text": "Một cánh cửa ra vào quay quanh **bản lề thẳng đứng**. Dù mở cánh cửa ở góc bao nhiêu độ, cạnh đáy của cánh cửa luôn trượt sát trên mặt sàn nằm ngang. Đó là minh họa cho tính chất nào?",
+      "assets": []
+    },
+    "interaction_data": {
+      "layout": "list",
+      "options": [
+        {
+          "id": "A",
+          "text": "Nếu $d \\perp (P)$ thì $d$ vuông góc với mọi đường thẳng nằm trong $(P)$",
+          "is_true": true
+        },
+        {
+          "id": "B",
+          "text": "Hai mặt phẳng cùng vuông góc với một đường thẳng thì song song",
+          "is_true": false
+        },
+        {
+          "id": "C",
+          "text": "Hai đường thẳng phân biệt cùng vuông góc với $(P)$ thì song song",
+          "is_true": false
+        },
+        {
+          "id": "D",
+          "text": "Mặt phẳng trung trực của đoạn thẳng đi qua trung điểm đoạn thẳng đó",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Trục bản lề là đường thẳng $d$ cố định, mặt sàn là $(P)$ và cạnh đáy cánh cửa quét qua vô số đường $a \\subset (P)$.",
+      "Khi $d \\perp (P)$, $d$ vuông góc với **mọi** vị trí của cạnh đáy cánh cửa.",
+      "Chọn đáp án A."
+    ],
+    "solution": {
+      "text": "Trục bản lề vuông góc với mặt sàn nên vuông góc với mọi vị trí của cạnh dưới cánh cửa.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Trực quan tuyệt vời! Mỗi lần mở cửa là thấy ngay định nghĩa $d \\perp (P)$.",
+      "diagnostic_explanation": "Hãy nhớ hình ảnh cánh cửa này khi ôn khái niệm $d \\perp (P)$."
+    }
+  },
+  {
+    "id": "v2_g11_b23_s3_7",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b23",
+    "stage": 3,
+    "metadata": {
+      "id6": "1H8V2-3",
+      "grade": 11,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "van_dung",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "Exambank 1H8V2-3",
+      "error_tags": [
+        "sai_tinh_toan"
+      ]
+    },
+    "prompt": {
+      "text": "Một **cột anten thẳng đứng** $SA$ cao **$6\\text{ m}$** cắm vuông góc với mặt sân phẳng $(ABCD)$. Hai dây cáp neo $SB, SC$ neo xuống hai điểm $B, C$ trên sân cách chân cột $A$ lần lượt **$8\\text{ m}$** và **$6\\text{ m}$**. Tính độ dài hai dây cáp $SB$ và $SC$:",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Vì $SA \\perp (ABCD)$ nên $SA \\perp AB$ và $SA \\perp AC$ (cả hai tam giác $SAB, SAC$ đều vuông tại $\\placeholder[v]{}$)."
+          },
+          {
+            "kind": "math",
+            "text": "Tính $SB = \\sqrt{6^2 + 8^2} = \\placeholder[sb]{}\\text{ (m)}$ và $SC = \\sqrt{6^2 + 6^2} = \\placeholder[sc]{}\\text{ (m)}$."
+          }
+        ],
+        "slots": {
+          "v": {
+            "accepted": [
+              "A"
+            ],
+            "bank": [
+              "A",
+              "B",
+              "C",
+              "S"
+            ]
+          },
+          "sb": {
+            "accepted": [
+              "10"
+            ],
+            "bank": [
+              "10",
+              "14",
+              "8",
+              "6\\sqrt{2}"
+            ]
+          },
+          "sc": {
+            "accepted": [
+              "6\\sqrt{2}"
+            ],
+            "bank": [
+              "6\\sqrt{2}",
+              "12",
+              "8",
+              "6\\sqrt{3}"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Vì cột $SA$ vuông góc với mặt sân, $SA$ vuông góc với mọi tia nối từ $A$ đến điểm neo trên sân ($AB, AC$).",
+      "Dùng Pythagore: $\\sqrt{36 + 64} = \\sqrt{100} = 10\\text{ m}$.",
+      "Và $\\sqrt{36 + 36} = 6\\sqrt{2}\\text{ m}$."
+    ],
+    "solution": {
+      "text": "$\\triangle SAB, \\triangle SAC$ vuông tại $A$ nên $SB = 10\\text{ m}$ và $SC = 6\\sqrt{2}\\text{ m}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! Cột thẳng đứng giúp áp dụng Pythagore ngay cho mọi dây neo.",
+      "diagnostic_explanation": "Nhớ góc vuông nằm tại chân cột $A$!"
+    }
+  },
+  {
+    "id": "v2_g11_b23_s4_1",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b23",
+    "stage": 4,
+    "metadata": {
+      "id6": "1H8C2-2",
+      "grade": 11,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "van_dung_cao",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "Exambank 1H8C2-2",
+      "error_tags": [
+        "nham_hinh_chieu"
+      ]
+    },
+    "prompt": {
+      "text": "Cho **hình lập phương $ABCD.A'B'C'D'$**. Hoàn thiện chứng minh đường chéo không gian **$A'C \\perp (AB'D')$**:",
+      "assets": [
+        "/arena_bank/v2/assets/g11-b22_cube.svg"
+      ]
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Vì $B'D' \\perp (ACC'A')$ nên $A'C \\perp \\placeholder[s1]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Tương tự, $AB' \\perp A'B$ và $AB' \\perp BC$ nên $AB' \\perp (A'BCD')$, suy ra $A'C \\perp \\placeholder[s2]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Do $B'D'$ và $AB'$ cắt nhau tại $B'$ trong $(AB'D')$ nên $A'C \\perp \\placeholder[s3]{}$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "B'D'"
+            ],
+            "bank": [
+              "B'D'",
+              "A'B'",
+              "AD'",
+              "AC'"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "AB'"
+            ],
+            "bank": [
+              "AB'",
+              "AA'",
+              "AD",
+              "BC"
+            ]
+          },
+          "s3": {
+            "accepted": [
+              "(AB'D')"
+            ],
+            "bank": [
+              "(AB'D')",
+              "(ACC'A')",
+              "(BDD'B')",
+              "(ABCD)"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Tam giác $AB'D'$ là tam giác đều được tạo bởi ba đường chéo mặt của hình lập phương!",
+      "Đường chéo $A'C$ vuông góc với từng cặp đường trong mặt phẳng đó: $B'D'$ và $AB'$.",
+      "Kết luận $A'C \\perp (AB'D')$."
+    ],
+    "solution": {
+      "text": "$A'C \\perp B'D'$ và $A'C \\perp AB' \\implies A'C \\perp (AB'D')$ (đường chéo đi qua tâm tam giác đều $AB'D'$).",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Tuyệt đỉnh! Bài chứng minh đẹp bậc nhất của hình lập phương.",
+      "diagnostic_explanation": "Tương tự, $A'C$ cũng vuông góc với mặt phẳng $(BDC')$ song song với $(AB'D')$!"
+    }
+  },
+  {
+    "id": "v2_g11_b23_s4_2",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b23",
+    "stage": 4,
+    "metadata": {
+      "id6": "1H8C2-2",
+      "grade": 11,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "van_dung_cao",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Bài 23",
+      "error_tags": [
+        "nham_hinh_chieu"
+      ]
+    },
+    "prompt": {
+      "text": "Cho **tứ diện $OABC$** có $OA, OB, OC$ **đôi một vuông góc**. Gọi $H$ là **trực tâm của $\\triangle ABC$**. Hoàn thiện chứng minh **$OH \\perp (ABC)$**:",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Vì $OA \\perp OB$ và $OA \\perp OC$ nên $OA \\perp (OBC)$, kéo theo $OA \\perp \\placeholder[s1]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Lại có $BC \\perp AH$ ($H$ là trực tâm) và $BC \\perp OA$, nên $BC \\perp (OAH)$, suy ra $BC \\perp \\placeholder[s2]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Chứng minh tương tự có $AB \\perp OH$. Do $BC \\cap AB = \\{B\\}$ nên $OH \\perp \\placeholder[s3]{}$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "BC"
+            ],
+            "bank": [
+              "BC",
+              "AB",
+              "AC",
+              "AH"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "OH"
+            ],
+            "bank": [
+              "OH",
+              "OB",
+              "OC",
+              "AB"
+            ]
+          },
+          "s3": {
+            "accepted": [
+              "(ABC)"
+            ],
+            "bank": [
+              "(ABC)",
+              "(OBC)",
+              "(OAC)",
+              "(OAB)"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Nhìn từng cạnh đôi một vuông góc: $OA \\perp (OBC) \\implies OA \\perp BC$.",
+      "Ghép thêm $AH \\perp BC$ ($H$ là trực tâm) suy ra $BC \\perp (OAH) \\implies BC \\perp OH$!",
+      "Tương tự $AB \\perp OH$, kết luận $OH \\perp (ABC)$."
+    ],
+    "solution": {
+      "text": "$OA \\perp (OBC) \\implies BC \\perp OA$. Kết hợp $BC \\perp AH \\implies BC \\perp (OAH) \\implies BC \\perp OH$. Tương tự $AB \\perp OH \\implies OH \\perp (ABC)$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Kinh điển tuyệt đối! Chân đường cao của tứ diện vuông luôn là **trực tâm** của tam giác đáy.",
+      "diagnostic_explanation": "Và còn nhớ luôn hệ thức nổi tiếng: $\\dfrac{1}{OH^2} = \\dfrac{1}{OA^2} + \\dfrac{1}{OB^2} + \\dfrac{1}{OC^2}$!"
+    }
+  },
+  {
+    "id": "v2_g11_b23_s4_3",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b23",
+    "stage": 4,
+    "metadata": {
+      "id6": "1H8C2-2",
+      "grade": 11,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "van_dung_cao",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "Exambank 1H8C2-2",
+      "error_tags": [
+        "nham_hinh_chieu"
+      ]
+    },
+    "prompt": {
+      "text": "Cho hình chóp $S.ABCD$ đáy vuông, $SA \\perp (ABCD)$. Kẻ **$AM \\perp SB$** ($M \\in SB$) và **$AN \\perp SD$** ($N \\in SD$). Hoàn thiện chứng minh **$SC \\perp (AMN)$**:",
+      "assets": [
+        "/arena_bank/v2/assets/g11-b22_pyramid_sabcd.svg"
+      ]
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Chứng minh được $AM \\perp (SBC)$ nên $AM \\perp \\placeholder[s1]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Tương tự, $CD \\perp (SAD) \\implies AN \\perp CD$; ghép $AN \\perp SD$ được $AN \\perp (SCD)$, suy ra $AN \\perp \\placeholder[s2]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Vì $AM \\cap AN = \\{A\\}$ trong $(AMN)$ nên $SC \\perp \\placeholder[s3]{}$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "SC"
+            ],
+            "bank": [
+              "SC",
+              "SD",
+              "BD",
+              "AC"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "SC"
+            ],
+            "bank": [
+              "SC",
+              "SB",
+              "AB",
+              "BC"
+            ]
+          },
+          "s3": {
+            "accepted": [
+              "(AMN)"
+            ],
+            "bank": [
+              "(AMN)",
+              "(SBD)",
+              "(SAC)",
+              "(SBC)"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Dùng lại bài $AM \\perp (SBC)$ ở Chặng 3: tự động suy ra $SC \\perp AM$!",
+      "Hoàn toàn đối xứng ở mặt bên $(SAD)$: $AN \\perp (SCD)$ nên tự động suy ra $SC \\perp AN$!",
+      "Ghép hai đường $AM, AN$ cắt nhau tại $A$ là có $SC \\perp (AMN)$ ngay."
+    ],
+    "solution": {
+      "text": "$AM \\perp (SBC) \\implies SC \\perp AM$; $AN \\perp (SCD) \\implies SC \\perp AN \\implies SC \\perp (AMN)$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Quá mượt! Đây chính là mặt phẳng $(AMN)$ cắt chóp $S.ABCD$ vuông góc với cạnh bên $SC$.",
+      "diagnostic_explanation": "Mẹo: nếu kẻ thêm $AK \\perp SC$ thì bốn điểm $A, M, K, N$ đồng phẳng và nằm trong mặt phẳng vuông góc với $SC$!"
+    }
+  },
+  {
+    "id": "v2_g11_b23_s4_4",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b23",
+    "stage": 4,
+    "metadata": {
+      "id6": "1H8V2-2",
+      "grade": 11,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "van_dung",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "Exambank 1H8V2-2",
+      "error_tags": [
+        "sai_tinh_toan"
+      ]
+    },
+    "prompt": {
+      "text": "Cho hình chóp $S.ABCD$ đáy vuông cạnh $a$, $SA \\perp (ABCD)$ và **$SA = ma$** ($m > 0$). Kẻ $AH \\perp SB$ ($H \\in SB$, biết $AH \\perp (SBC)$). Tìm **$m$** để **$AH = \\dfrac{a\\sqrt{3}}{2}$**.",
+      "assets": [
+        "/arena_bank/v2/assets/g11-b22_pyramid_sabcd.svg"
+      ]
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Hệ thức lượng trong $\\triangle SAB$ vuông tại $A$: $\\dfrac{1}{AH^2} = \\dfrac{1}{SA^2} + \\dfrac{1}{AB^2}$."
+          },
+          {
+            "kind": "math",
+            "text": "Thay $AH = \\dfrac{a\\sqrt{3}}{2}$ và $AB = a$: $\\dfrac{4}{3a^2} = \\dfrac{1}{m^2 a^2} + \\dfrac{1}{a^2} \\iff \\dfrac{1}{m^2} = \\placeholder[k]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Do $m > 0$, suy ra $m = \\placeholder[ans]{}$."
+          }
+        ],
+        "slots": {
+          "k": {
+            "accepted": [
+              "\\dfrac{1}{3}"
+            ],
+            "bank": [
+              "\\dfrac{1}{3}",
+              "\\dfrac{2}{3}",
+              "\\dfrac{4}{3}",
+              "3"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "\\sqrt{3}"
+            ],
+            "bank": [
+              "\\sqrt{3}",
+              "\\dfrac{\\sqrt{3}}{3}",
+              "3",
+              "1"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Nghịch đảo $AH^2 = \\dfrac{3a^2}{4}$ được $\\dfrac{1}{AH^2} = \\dfrac{4}{3a^2}$.",
+      "Trừ đi $\\dfrac{1}{a^2}$: $\\dfrac{4}{3} - 1 = \\dfrac{1}{3}$.",
+      "Vậy $m^2 = 3 \\implies m = \\sqrt{3}$."
+    ],
+    "solution": {
+      "text": "$\\dfrac{1}{m^2} = \\dfrac{4}{3} - 1 = \\dfrac{1}{3} \\implies m = \\sqrt{3}$ (do $m > 0$).",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! Rất sạch sẽ và nhanh gọn.",
+      "diagnostic_explanation": "Kiểm chứng lại: với $SA = a\\sqrt{3}, AB = a$ thì $SB = 2a$ và $AH = \\dfrac{SA\\cdot AB}{SB} = \\dfrac{a\\sqrt{3}}{2}$!"
+    }
+  },
+  {
+    "id": "v2_g11_b23_s4_5",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b23",
+    "stage": 4,
+    "metadata": {
+      "id6": "1H8V2-2",
+      "grade": 11,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "van_dung",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "Exambank 1H8V2-2",
+      "error_tags": [
+        "bay_ly_thuyet"
+      ]
+    },
+    "prompt": {
+      "text": "Cho **hình hộp chữ nhật** $ABCD.A'B'C'D'$ có $AB = a$, **$AD = ma$** ($m > 0$). Tìm **$m$** để **$BD \\perp (ACC'A')$**.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Ta đã có sẵn $BD \\perp AA'$ (do hình hộp chữ nhật). Vậy $BD \\perp (ACC'A') \\iff BD \\perp \\placeholder[s1]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Hình chữ nhật $ABCD$ có hai đường chéo vuông góc khi và chỉ khi nó là \\placeholder[s2]{}, suy ra $m = \\placeholder[ans]{}$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "AC"
+            ],
+            "bank": [
+              "AC",
+              "AB",
+              "AD",
+              "CD"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "hình vuông"
+            ],
+            "bank": [
+              "hình vuông",
+              "hình thoi",
+              "hình bình hành",
+              "hình thang cân"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "1"
+            ],
+            "bank": [
+              "1",
+              "\\sqrt{2}",
+              "2",
+              "\\dfrac{1}{2}"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Trong hình hộp chữ nhật, cạnh đứng $AA'$ luôn vuông góc với đáy nên $BD \\perp AA'$ sẵn rồi!",
+      "Chỉ còn thiếu điều kiện $BD \\perp AC$.",
+      "Hình chữ nhật có hai đường chéo vuông góc chính là hình vuông: $AD = AB \\implies m = 1$."
+    ],
+    "solution": {
+      "text": "$BD \\perp (ACC'A') \\iff BD \\perp AC \\iff ABCD$ là hình vuông $\\iff m = 1$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Tuyệt vời! Hiểu rõ bản chất thì không cần tính một dòng nào rườm rà.",
+      "diagnostic_explanation": "Lưu ý chọn **hình vuông** (không phải hình thoi vì giả thiết đã có sẵn góc vuông tại các đỉnh)."
+    }
+  },
+  {
+    "id": "v2_g11_b23_s4_6",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b23",
+    "stage": 4,
+    "metadata": {
+      "id6": "1H8C2-2",
+      "grade": 11,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "van_dung_cao",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "Exambank 1H8C2-2",
+      "error_tags": [
+        "sai_tinh_toan"
+      ]
+    },
+    "prompt": {
+      "text": "Cho hình chóp $S.ABCD$ đáy là **hình thang vuông tại $A$ và $B$**, $AB = BC = a$, **$AD = ma$** ($m > 0$) và $SA \\perp (ABCD)$. Tìm **$m$** để **$CD \\perp (SAC)$**.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Vì $SA \\perp (ABCD)$ nên $SA \\perp CD$ sẵn. Do đó $CD \\perp (SAC) \\iff CD \\perp \\placeholder[s1]{}$, tức $\\triangle ACD$ vuông tại $C$."
+          },
+          {
+            "kind": "math",
+            "text": "Vì $\\triangle ABC$ vuông cân tại $B$ ($AB = BC = a$) nên $AC = a\\sqrt{2}$ và $\\widehat{BAC} = 45^\\circ \\implies \\widehat{CAD} = 45^\\circ$."
+          },
+          {
+            "kind": "math",
+            "text": "Trong $\\triangle ACD$ vuông cân tại $C$: $AD = AC\\sqrt{2} = 2a \\implies m = \\placeholder[ans]{}$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "AC"
+            ],
+            "bank": [
+              "AC",
+              "AB",
+              "AD",
+              "BC"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "2"
+            ],
+            "bank": [
+              "2",
+              "\\sqrt{2}",
+              "3",
+              "1"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Chỉ cần $CD \\perp AC$ là đủ suy ra $CD \\perp (SAC)$ (do $SA \\perp CD$ sẵn).",
+      "Kẻ đường vuông góc từ $C$ xuống $AD$ cắt tại $K$: $AK = BC = a, CK = AB = a \\implies AC = a\\sqrt{2}$ và $\\widehat{CAD} = 45^\\circ$.",
+      "Để $\\triangle ACD$ vuông tại $C$, nó phải vuông cân tại $C$: $AD = 2AK = 2a \\implies m = 2$."
+    ],
+    "solution": {
+      "text": "$CD \\perp (SAC) \\iff CD \\perp AC \\iff \\triangle ACD$ vuông cân tại $C \\iff AD = 2a \\iff m = 2$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Quá đẹp! Hình thang vuông đặc biệt $AB = BC = a, AD = 2a$ là mẫu vàng của đề thi THPT.",
+      "diagnostic_explanation": "Ghi nhớ ngay bộ kích thước vàng này: $CD = a\\sqrt{2} = AC$ và $CD \\perp (SAC)$!"
+    }
+  },
+  {
+    "id": "v2_g11_b23_s4_7",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b23",
+    "stage": 4,
+    "metadata": {
+      "id6": "1H8C2-2",
+      "grade": 11,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "van_dung_cao",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "Exambank 1H8C2-2",
+      "error_tags": [
+        "nham_hinh_chieu"
+      ]
+    },
+    "prompt": {
+      "text": "Cho hình chóp $S.ABC$ đáy $\\triangle ABC$ **vuông tại $B$**, $SA \\perp (ABC)$. Kẻ **$AH \\perp SB$** ($H \\in SB$) và **$AK \\perp SC$** ($K \\in SC$). Hoàn thiện chứng minh **$SC \\perp (AHK)$**:",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Vì $BC \\perp AB$ và $BC \\perp SA$ nên $BC \\perp (SAB)$, kéo theo $BC \\perp \\placeholder[s1]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Kết hợp $AH \\perp SB$ (giả thiết), suy ra $AH \\perp \\placeholder[s2]{}$, do đó $AH \\perp SC$."
+          },
+          {
+            "kind": "math",
+            "text": "Ghép thêm $AK \\perp SC$ (giả thiết) và $AH \\cap AK = \\{A\\}$ nên $SC \\perp \\placeholder[s3]{}$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "AH"
+            ],
+            "bank": [
+              "AH",
+              "AC",
+              "AK",
+              "SC"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "(SBC)"
+            ],
+            "bank": [
+              "(SBC)",
+              "(SAC)",
+              "(SAB)",
+              "(ABC)"
+            ]
+          },
+          "s3": {
+            "accepted": [
+              "(AHK)"
+            ],
+            "bank": [
+              "(AHK)",
+              "(SBC)",
+              "(SAC)",
+              "(ABK)"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Bước 1: $BC \\perp (SAB) \\implies BC \\perp AH$.",
+      "Bước 2: ghép với $AH \\perp SB \\implies AH \\perp (SBC) \\implies AH \\perp SC$.",
+      "Bước 3: ghép với $AK \\perp SC \\implies SC \\perp (AHK)$."
+    ],
+    "solution": {
+      "text": "$BC \\perp (SAB) \\implies AH \\perp BC$. Thêm $AH \\perp SB \\implies AH \\perp (SBC) \\implies SC \\perp AH$. Thêm $SC \\perp AK \\implies SC \\perp (AHK)$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Hoàn thành rực rỡ! Bạn đã làm chủ trọn vẹn Bài 23 — Đường thẳng vuông góc với mặt phẳng.",
+      "diagnostic_explanation": "Hệ quả tuyệt đẹp: $HK \\perp SC$ và $\\triangle AHK$ vuông tại $H$ (vì $AH \\perp (SBC)$ chứa $HK$)!"
+    }
+  }
+]

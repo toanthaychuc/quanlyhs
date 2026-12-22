@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, Suspense, lazy } from 'react';
 import { HashRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 import { RoleProvider } from './context/RoleContext';
 import LogoIntroSplash from './components/LogoIntroSplash';
@@ -15,6 +15,8 @@ import Forum from './pages/Forum';
 import Forms from './pages/Forms';
 import Leaderboard from './pages/Leaderboard';
 import MyRank from './pages/MyRank';
+
+const MathArena = lazy(() => import('./pages/MathArena'));
 
 class ErrorBoundary extends React.Component {
   constructor(props) {
@@ -200,6 +202,14 @@ function App() {
                 <Route index element={<Dashboard />} />
                 <Route path="classes" element={<Classes />} />
                 <Route path="assignments" element={<Assignments />} />
+                <Route
+                  path="arena"
+                  element={
+                    <Suspense fallback={<div style={{ padding: '2rem', color: 'var(--text-secondary)' }}>Đang tải Math Arena...</div>}>
+                      <MathArena />
+                    </Suspense>
+                  }
+                />
                 <Route path="documents" element={<Documents />} />
                 <Route path="interactive" element={<InteractiveMaterials />} />
                 <Route path="formulas" element={<Formulas />} />

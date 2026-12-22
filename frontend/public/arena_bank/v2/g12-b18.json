@@ -1,0 +1,3708 @@
+[
+  {
+    "id": "v2_g12_b18_s1_1",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b18",
+    "stage": 1,
+    "prompt": {
+      "text": "Hoàn thiện công thức định nghĩa **xác suất của biến cố $A$ với điều kiện $B$** (khi $P(B) > 0$).",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "P(A|B) = \\dfrac{\\placeholder[s1]{}}{\\placeholder[s2]{}}",
+      "word_bank": [
+        "P(AB)",
+        "P(A\\cup B)",
+        "P(A)",
+        "P(B)"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "accepted_answers": [
+            "P(AB)"
+          ]
+        },
+        {
+          "slot_id": "s2",
+          "accepted_answers": [
+            "P(B)"
+          ]
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Đọc kỹ ký hiệu $P(A|B)$: điều kiện đã xảy ra là **$B$** (viết sau gạch đứng).",
+      "Xác suất của điều kiện $B$ luôn nằm ở **mẫu số**.",
+      "Trên tử là xác suất cả hai cùng xảy ra: $P(AB)$."
+    ],
+    "solution": {
+      "text": "$P(A|B) = \\dfrac{P(AB)}{P(B)}$ (với $P(B) > 0$)."
+    },
+    "feedback": {
+      "correct_message": "Chốt chuẩn định nghĩa gốc của cả Chương VI!",
+      "diagnostic_explanation": "Mẹo nhớ: \"Cái đứng sau gạch $|$ thì chui xuống mẫu số!\""
+    },
+    "metadata": {
+      "id6": "2D6N1-2",
+      "grade": 12,
+      "subject_code": "2D6",
+      "chapter_num": 6,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "node_role": null,
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Mục 1",
+      "error_tags": [
+        "nham_cong_thuc"
+      ]
+    }
+  },
+  {
+    "id": "v2_g12_b18_s1_2",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b18",
+    "stage": 1,
+    "prompt": {
+      "text": "Từ định nghĩa xác suất có điều kiện, hoàn thiện **công thức nhân xác suất** cho hai biến cố bất kỳ ($P(A) > 0,\\; P(B) > 0$).",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "P(AB) = P(B)\\cdot \\placeholder[s1]{} = P(A)\\cdot \\placeholder[s2]{}",
+      "word_bank": [
+        "P(B|A)",
+        "P(B)",
+        "P(A|B)",
+        "P(A)"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "accepted_answers": [
+            "P(A|B)"
+          ]
+        },
+        {
+          "slot_id": "s2",
+          "accepted_answers": [
+            "P(B|A)"
+          ]
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Nhân chéo $P(B)$ lên trong $P(A|B) = \\dfrac{P(AB)}{P(B)}$ được $P(AB) = P(B)\\cdot P(A|B)$.",
+      "Tương tự khi đổi vai trò $A$ và $B$: $P(AB) = P(A)\\cdot P(B|A)$.",
+      "Chú ý hai biểu thức này **chỉ bằng $P(A)\\cdot P(B)$ khi $A, B$ độc lập**!"
+    ],
+    "solution": {
+      "text": "$P(AB) = P(B)\\cdot P(A|B) = P(A)\\cdot P(B|A)$."
+    },
+    "feedback": {
+      "correct_message": "Nắm chắc công thức nhân xác suất!",
+      "diagnostic_explanation": "Đừng nhầm vế sau với $P(A)\\cdot P(B)$ (chỉ đúng khi độc lập)."
+    },
+    "metadata": {
+      "id6": "2D6N1-2",
+      "grade": 12,
+      "subject_code": "2D6",
+      "chapter_num": 6,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "node_role": null,
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Mục 2",
+      "error_tags": [
+        "nham_cong_thuc"
+      ]
+    }
+  },
+  {
+    "id": "v2_g12_b18_s1_3",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b18",
+    "stage": 1,
+    "prompt": {
+      "text": "Với mọi biến cố $A$ và biến cố $B$ có $P(B) > 0$, hoàn thiện công thức xác suất **biến cố đối có điều kiện**.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "P(\\bar{A}|B) = \\placeholder[s1]{} - \\placeholder[s2]{}",
+      "word_bank": [
+        "1",
+        "P(B)",
+        "P(A|B)",
+        "P(B|A)"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "accepted_answers": [
+            "1"
+          ]
+        },
+        {
+          "slot_id": "s2",
+          "accepted_answers": [
+            "P(A|B)"
+          ]
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Trong không gian điều kiện $B$, hai biến cố $A$ và $\\bar{A}$ vẫn xung khắc và bổ sung cho nhau.",
+      "Nên $P(A|B) + P(\\bar{A}|B) = 1$.",
+      "Suy ra $P(\\bar{A}|B) = 1 - P(A|B)$."
+    ],
+    "solution": {
+      "text": "$P(\\bar{A}|B) = 1 - P(A|B)$."
+    },
+    "feedback": {
+      "correct_message": "Cực kỳ hữu ích khi làm sơ đồ hình cây!",
+      "diagnostic_explanation": "Chú ý chỉ lấy đối ở biến cố **trước** gạch đứng ($A \\to \\bar{A}$), giữ nguyên điều kiện $B$."
+    },
+    "metadata": {
+      "id6": "2D6N1-2",
+      "grade": 12,
+      "subject_code": "2D6",
+      "chapter_num": 6,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "node_role": null,
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Mục 1",
+      "error_tags": [
+        "nham_cong_thuc"
+      ]
+    }
+  },
+  {
+    "id": "v2_g12_b18_s1_4",
+    "type": "swipe_true_false",
+    "status": "published",
+    "topic_id": "g12-b18",
+    "stage": 1,
+    "prompt": {
+      "text": "Quẹt **Đúng** hoặc **Sai** cho 4 phát biểu về xác suất có điều kiện.",
+      "assets": []
+    },
+    "interaction_data": {
+      "statements": [
+        {
+          "stmt_id": "t1",
+          "text": "Công thức $P(A|B) = \\dfrac{P(AB)}{P(B)}$ chỉ xác định khi $P(B) > 0$.",
+          "is_true": true
+        },
+        {
+          "stmt_id": "t2",
+          "text": "Với mọi hai biến cố $A, B$ bất kỳ, ta luôn có $P(A|B) = P(B|A)$.",
+          "is_true": false
+        },
+        {
+          "stmt_id": "t3",
+          "text": "Nếu $A$ và $B$ độc lập ($P(B) > 0$) thì $P(A|B) = P(A)$.",
+          "is_true": true
+        },
+        {
+          "stmt_id": "t4",
+          "text": "Tổng $P(A|B) + P(\\bar{A}|B)$ luôn bằng $1$ (khi $P(B) > 0$).",
+          "is_true": true
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Vì $P(B)$ nằm dưới mẫu số nên bắt buộc $P(B) > 0$.",
+      "$P(A|B)$ và $P(B|A)$ có mẫu số khác nhau nên nói chung **KHÔNG bằng nhau**!",
+      "Độc lập nghĩa là biết $B$ không ảnh hưởng tới $A$: $P(A|B) = P(A)$."
+    ],
+    "solution": {
+      "text": "t1 Đúng; t2 Sai ($P(A|B) \\ne P(B|A)$ nói chung); t3 Đúng; t4 Đúng."
+    },
+    "feedback": {
+      "correct_message": "Hiểu bản chất sâu sắc cả 4 tính chất!",
+      "diagnostic_explanation": "Lỗi phổ biến nhất cả chương là tưởng $P(A|B) = P(B|A)$."
+    },
+    "metadata": {
+      "id6": "2D6N1-2",
+      "grade": 12,
+      "subject_code": "2D6",
+      "chapter_num": 6,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "node_role": null,
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Mục 1",
+      "error_tags": [
+        "nham_dieu_kien"
+      ]
+    }
+  },
+  {
+    "id": "v2_g12_b18_s1_5",
+    "type": "mcq",
+    "status": "published",
+    "topic_id": "g12-b18",
+    "stage": 1,
+    "prompt": {
+      "text": "Gieo một con xúc xắc cân đối đồng chất. Biết rằng kết quả rơi vào **mặt chẵn** ($\\{2; 4; 6\\}$), xác suất để số chấm xuất hiện bằng **$6$** là:",
+      "assets": []
+    },
+    "interaction_data": {
+      "layout": "list",
+      "options": [
+        {
+          "id": "A",
+          "text": "$\\dfrac{1}{3}$",
+          "is_true": true
+        },
+        {
+          "id": "B",
+          "text": "$\\dfrac{1}{6}$",
+          "is_true": false
+        },
+        {
+          "id": "C",
+          "text": "$\\dfrac{1}{2}$",
+          "is_true": false
+        },
+        {
+          "id": "D",
+          "text": "$\\dfrac{2}{3}$",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Khi đã biết ra số chẵn, không gian mẫu thu gọn chỉ còn $3$ kết quả: $\\{2; 4; 6\\}$.",
+      "Trong $3$ kết quả đó chỉ có **$1$** kết quả thuận lợi là số $6$.",
+      "Vậy xác suất bằng $\\dfrac{1}{3}$."
+    ],
+    "solution": {
+      "text": "Không gian mẫu thu gọn: $\\{2; 4; 6\\}$ ($3$ phần tử) $\\Rightarrow P(6 \\mid \\text{chẵn}) = \\dfrac{1}{3}$."
+    },
+    "feedback": {
+      "correct_message": "Trực quan không gian mẫu thu gọn quá chuẩn!",
+      "diagnostic_explanation": "B là xác suất ban đầu khi chưa biết điều kiện \"số chẵn\"."
+    },
+    "metadata": {
+      "id6": "2D6N1-2",
+      "grade": 12,
+      "subject_code": "2D6",
+      "chapter_num": 6,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "node_role": null,
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Ví dụ 1",
+      "error_tags": [
+        "nham_mau_so"
+      ]
+    }
+  },
+  {
+    "id": "v2_g12_b18_s1_6",
+    "type": "mcq",
+    "status": "published",
+    "topic_id": "g12-b18",
+    "stage": 1,
+    "prompt": {
+      "text": "Trong một khảo sát, gọi $A$: \"học sinh thích bơi\", $B$: \"học sinh là nữ\". Ký hiệu **$P(A|B)$** biểu thị xác suất nào?",
+      "assets": []
+    },
+    "interaction_data": {
+      "layout": "list",
+      "options": [
+        {
+          "id": "A",
+          "text": "Chọn ngẫu nhiên một học sinh **nữ**, xác suất bạn đó thích bơi",
+          "is_true": true
+        },
+        {
+          "id": "B",
+          "text": "Chọn ngẫu nhiên một bạn **thích bơi**, xác suất bạn đó là nữ",
+          "is_true": false
+        },
+        {
+          "id": "C",
+          "text": "Chọn ngẫu nhiên một bạn bất kỳ, xác suất vừa là nữ vừa thích bơi",
+          "is_true": false
+        },
+        {
+          "id": "D",
+          "text": "Chọn ngẫu nhiên một bạn bất kỳ, xác suất là nữ hoặc thích bơi",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Biến cố đứng sau dấu gạch đứng $|$ là **tập hợp đã biết chắc** (phạm vi chọn).",
+      "Ở đây là $B$ (\"là nữ\"), nên ta chọn trong nhóm **học sinh nữ**.",
+      "Rồi xét tỷ lệ thỏa biến cố $A$ (\"thích bơi\")."
+    ],
+    "solution": {
+      "text": "$P(A|B)$ là xác suất thích bơi **trong nhóm học sinh nữ**. (B là $P(B|A)$, C là $P(AB)$, D là $P(A\\cup B)$.)"
+    },
+    "feedback": {
+      "correct_message": "Dịch ngôn ngữ đời thường sang ký hiệu chuẩn đét!",
+      "diagnostic_explanation": "Rất dễ nhầm giữa $P(A|B)$ và $P(B|A)$ khi đọc đề có chữ."
+    },
+    "metadata": {
+      "id6": "2D6H1-2",
+      "grade": 12,
+      "subject_code": "2D6",
+      "chapter_num": 6,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "node_role": null,
+      "xp_reward": 15,
+      "source": "Exambank 2D6N1-1",
+      "error_tags": [
+        "nham_cong_thuc"
+      ]
+    }
+  },
+  {
+    "id": "v2_g12_b18_s1_7",
+    "type": "bucket_sorting",
+    "status": "published",
+    "topic_id": "g12-b18",
+    "stage": 1,
+    "prompt": {
+      "text": "Phân loại 4 đẳng thức xác suất sau (giả sử $P(A) > 0,\\; P(B) > 0$).",
+      "assets": []
+    },
+    "interaction_data": {
+      "buckets": [
+        {
+          "id": "always",
+          "label": "Đúng với mọi A, B"
+        },
+        {
+          "id": "indep",
+          "label": "Chỉ đúng khi độc lập"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "content": "$P(AB) = P(B)\\cdot P(A|B)$",
+          "correct_bucket_id": "always"
+        },
+        {
+          "id": "i2",
+          "content": "$P(A|B) = P(A)$",
+          "correct_bucket_id": "indep"
+        },
+        {
+          "id": "i3",
+          "content": "$P(\\bar{A}|B) = 1 - P(A|B)$",
+          "correct_bucket_id": "always"
+        },
+        {
+          "id": "i4",
+          "content": "$P(AB) = P(A)\\cdot P(B)$",
+          "correct_bucket_id": "indep"
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Hai đẳng thức chứa $P(A|B)$ định nghĩa gốc luôn đúng cho mọi cặp biến cố.",
+      "Hai đẳng thức mất điều kiện ($P(A|B)=P(A)$ và $P(AB)=P(A)P(B)$) chỉ đúng khi **độc lập**.",
+      "Xếp đúng 2 thẻ vào mỗi rổ."
+    ],
+    "solution": {
+      "text": "Luôn đúng: $P(AB)=P(B)P(A|B)$, $P(\\bar{A}|B)=1-P(A|B)$. Chỉ khi độc lập: $P(A|B)=P(A)$, $P(AB)=P(A)P(B)$."
+    },
+    "feedback": {
+      "correct_message": "Phân biệt rạch ròi tổng quát vs độc lập!",
+      "diagnostic_explanation": "Đề thi rất hay gài $P(AB) = P(A)P(B)$ khi đề KHÔNG cho độc lập."
+    },
+    "metadata": {
+      "id6": "2D6H1-2",
+      "grade": 12,
+      "subject_code": "2D6",
+      "chapter_num": 6,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "node_role": null,
+      "xp_reward": 15,
+      "source": "Exambank 2D6H1-1",
+      "error_tags": [
+        "nham_dieu_kien"
+      ]
+    }
+  },
+  {
+    "id": "v2_g12_b18_drill_1",
+    "type": "speed_match",
+    "status": "published",
+    "topic_id": "g12-b18",
+    "stage": 1,
+    "prompt": {
+      "text": "Ghép nhanh 4 ký hiệu xác suất có điều kiện với công thức đúng.",
+      "assets": []
+    },
+    "interaction_data": {
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "$P(A|B)$",
+          "right": "$\\dfrac{P(AB)}{P(B)}$"
+        },
+        {
+          "id": "p2",
+          "left": "$P(B|A)$",
+          "right": "$\\dfrac{P(AB)}{P(A)}$"
+        },
+        {
+          "id": "p3",
+          "left": "$P(AB)$",
+          "right": "$P(B)\\cdot P(A|B)$"
+        },
+        {
+          "id": "p4",
+          "left": "$P(\\bar{A}|B)$",
+          "right": "$1 - P(A|B)$"
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Biến cố sau dấu $|$ luôn đứng ở mẫu số.",
+      "Quy tắc nhân đưa $P(B)$ lên nhân với $P(A|B)$.",
+      "Xác suất biến cố đối lấy $1$ trừ đi."
+    ],
+    "solution": {
+      "text": "Đã ghép đủ 4 công thức cốt lõi của Bài 18."
+    },
+    "feedback": {
+      "correct_message": "Phản xạ tốc độ ánh sáng!",
+      "diagnostic_explanation": "Xem kỹ cặp $P(A|B)$ vs $P(B|A)$ để không đảo mẫu số."
+    },
+    "metadata": {
+      "id6": "2D6N1-2",
+      "grade": 12,
+      "subject_code": "2D6",
+      "chapter_num": 6,
+      "difficulty": "nhan_biet",
+      "content_focus": "cong_thuc",
+      "node_role": "drill",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Bài 18",
+      "error_tags": [
+        "nham_cong_thuc"
+      ]
+    }
+  },
+  {
+    "id": "v2_g12_b18_drill_2",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b18",
+    "stage": 1,
+    "prompt": {
+      "text": "Cho $P(AB) = 0{,}2$ và $P(B) = 0{,}5$. Tính $P(A|B)$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "P(A|B) = \\dfrac{\\placeholder[s1]{}}{\\placeholder[s2]{}} = \\placeholder[s3]{}",
+      "word_bank": [
+        "0{,}2",
+        "0{,}3",
+        "0{,}1",
+        "2{,}5",
+        "0{,}4",
+        "0{,}5"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "accepted_answers": [
+            "0{,}2"
+          ]
+        },
+        {
+          "slot_id": "s2",
+          "accepted_answers": [
+            "0{,}5"
+          ]
+        },
+        {
+          "slot_id": "s3",
+          "accepted_answers": [
+            "0{,}4"
+          ]
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Áp dụng trực tiếp $P(A|B) = \\dfrac{P(AB)}{P(B)}$.",
+      "Thay $P(AB) = 0{,}2$ lên tử và $P(B) = 0{,}5$ xuống mẫu.",
+      "$\\dfrac{0{,}2}{0{,}5} = \\dfrac{2}{5} = 0{,}4$."
+    ],
+    "solution": {
+      "text": "$P(A|B) = \\dfrac{0{,}2}{0{,}5} = 0{,}4$."
+    },
+    "feedback": {
+      "correct_message": "Nhẩm 1 giây trúng phóc!",
+      "diagnostic_explanation": "Xác suất luôn $\\le 1$, nếu chia ngược thành $2{,}5$ là biết sai ngay!"
+    },
+    "metadata": {
+      "id6": "2D6N1-2",
+      "grade": 12,
+      "subject_code": "2D6",
+      "chapter_num": 6,
+      "difficulty": "nhan_biet",
+      "content_focus": "cong_thuc",
+      "node_role": "drill",
+      "xp_reward": 10,
+      "source": "Exambank 2D6N1-2",
+      "error_tags": [
+        "nham_mau_so"
+      ]
+    }
+  },
+  {
+    "id": "v2_g12_b18_drill_3",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b18",
+    "stage": 1,
+    "prompt": {
+      "text": "Cho $P(AB) = 0{,}18$, $P(A) = 0{,}6$, $P(B) = 0{,}45$. Tính **$P(B|A)$** (chú ý thứ tự!).",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "P(B|A) = \\dfrac{0{,}18}{\\placeholder[s1]{}} = \\placeholder[s2]{}",
+      "word_bank": [
+        "0{,}3",
+        "0{,}45",
+        "0{,}4",
+        "0{,}6"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "accepted_answers": [
+            "0{,}6"
+          ]
+        },
+        {
+          "slot_id": "s2",
+          "accepted_answers": [
+            "0{,}3"
+          ]
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Trong $P(B|A)$, biến cố đứng **sau gạch đứng** là $A$.",
+      "Nên chia cho $P(A) = 0{,}6$ (đừng chia nhầm $P(B) = 0{,}45$!).",
+      "$\\dfrac{0{,}18}{0{,}6} = 0{,}3$."
+    ],
+    "solution": {
+      "text": "$P(B|A) = \\dfrac{P(AB)}{P(A)} = \\dfrac{0{,}18}{0{,}6} = 0{,}3$."
+    },
+    "feedback": {
+      "correct_message": "Không sập bẫy đảo mẫu số!",
+      "diagnostic_explanation": "Chia cho $0{,}45$ sẽ tính nhầm sang $P(A|B) = 0{,}4$."
+    },
+    "metadata": {
+      "id6": "2D6N1-2",
+      "grade": 12,
+      "subject_code": "2D6",
+      "chapter_num": 6,
+      "difficulty": "nhan_biet",
+      "content_focus": "cong_thuc",
+      "node_role": "drill",
+      "xp_reward": 10,
+      "source": "Exambank 2D6N1-2",
+      "error_tags": [
+        "nham_mau_so"
+      ]
+    }
+  },
+  {
+    "id": "v2_g12_b18_drill_4",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b18",
+    "stage": 1,
+    "prompt": {
+      "text": "Cho $P(B) = 0{,}4$ và $P(A|B) = 0{,}75$. Tính $P(AB)$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "P(AB) = P(B)\\cdot P(A|B) = 0{,}4\\cdot \\placeholder[s1]{} = \\placeholder[s2]{}",
+      "word_bank": [
+        "0{,}75",
+        "0{,}25",
+        "0{,}1",
+        "0{,}3"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "accepted_answers": [
+            "0{,}75"
+          ]
+        },
+        {
+          "slot_id": "s2",
+          "accepted_answers": [
+            "0{,}3"
+          ]
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Áp dụng quy tắc nhân: $P(AB) = P(B)\\cdot P(A|B)$.",
+      "Đổi nhanh $0{,}75 = \\dfrac{3}{4}$.",
+      "$0{,}4 \\times \\dfrac{3}{4} = 0{,}3$."
+    ],
+    "solution": {
+      "text": "$P(AB) = 0{,}4 \\times 0{,}75 = 0{,}3$."
+    },
+    "feedback": {
+      "correct_message": "Tính nhẩm quá mượt!",
+      "diagnostic_explanation": "Đừng nhầm $P(A|B) = 0{,}75$ với $P(\\bar{A}|B) = 0{,}25$."
+    },
+    "metadata": {
+      "id6": "2D6N1-2",
+      "grade": 12,
+      "subject_code": "2D6",
+      "chapter_num": 6,
+      "difficulty": "nhan_biet",
+      "content_focus": "cong_thuc",
+      "node_role": "drill",
+      "xp_reward": 10,
+      "source": "Exambank 2D6N1-2",
+      "error_tags": [
+        "loi_tinh_toan"
+      ]
+    }
+  },
+  {
+    "id": "v2_g12_b18_drill_5",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b18",
+    "stage": 1,
+    "prompt": {
+      "text": "Cho $P(A|B) = 0{,}35$ ($P(B) > 0$). Tính $P(\\bar{A}|B)$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "P(\\bar{A}|B) = 1 - \\placeholder[s1]{} = \\placeholder[s2]{}",
+      "word_bank": [
+        "0{,}55",
+        "0{,}35",
+        "0{,}65",
+        "0{,}7"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "accepted_answers": [
+            "0{,}35"
+          ]
+        },
+        {
+          "slot_id": "s2",
+          "accepted_answers": [
+            "0{,}65"
+          ]
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Biến cố đối trong cùng điều kiện $B$: $P(\\bar{A}|B) = 1 - P(A|B)$.",
+      "Thực hiện phép trừ: $1 - 0{,}35 = 0{,}65$.",
+      "Kiểm tra cộng lại: $0{,}35 + 0{,}65 = 1$."
+    ],
+    "solution": {
+      "text": "$P(\\bar{A}|B) = 1 - 0{,}35 = 0{,}65$."
+    },
+    "feedback": {
+      "correct_message": "Gọn đẹp!",
+      "diagnostic_explanation": "Cẩn thận phép trừ thập phân: $1 - 0{,}35 = 0{,}65$ (không phải $0{,}75$)."
+    },
+    "metadata": {
+      "id6": "2D6H1-2",
+      "grade": 12,
+      "subject_code": "2D6",
+      "chapter_num": 6,
+      "difficulty": "thong_hieu",
+      "content_focus": "cong_thuc",
+      "node_role": "drill",
+      "xp_reward": 15,
+      "source": "Exambank 2D6H1-1",
+      "error_tags": [
+        "loi_tinh_toan"
+      ]
+    }
+  },
+  {
+    "id": "v2_g12_b18_drill_6",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b18",
+    "stage": 1,
+    "prompt": {
+      "text": "Cho hai biến cố **độc lập** $A, B$ với $P(A) = 0{,}6$ và $P(B) = 0{,}5$. Tính $P(A|B)$ và $P(AB)$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "P(A|B) = P(A) = \\placeholder[s1]{},\\qquad P(AB) = 0{,}6\\cdot 0{,}5 = \\placeholder[s2]{}",
+      "word_bank": [
+        "0{,}6",
+        "0{,}3",
+        "0{,}5",
+        "0{,}11"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "accepted_answers": [
+            "0{,}6"
+          ]
+        },
+        {
+          "slot_id": "s2",
+          "accepted_answers": [
+            "0{,}3"
+          ]
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Vì $A, B$ độc lập nên việc $B$ xảy ra không làm thay đổi xác suất của $A$: $P(A|B) = P(A) = 0{,}6$.",
+      "Với hai biến cố độc lập: $P(AB) = P(A)\\cdot P(B) = 0{,}6 \\cdot 0{,}5 = 0{,}3$.",
+      "Điền `0,6` và `0,3`."
+    ],
+    "solution": {
+      "text": "$P(A|B) = 0{,}6$ và $P(AB) = 0{,}6 \\cdot 0{,}5 = 0{,}3$."
+    },
+    "feedback": {
+      "correct_message": "Chốt gọn tính chất độc lập!",
+      "diagnostic_explanation": "Đừng nhầm $P(A|B)$ với $P(B) = 0{,}5$."
+    },
+    "metadata": {
+      "id6": "2D6H1-2",
+      "grade": 12,
+      "subject_code": "2D6",
+      "chapter_num": 6,
+      "difficulty": "thong_hieu",
+      "content_focus": "cong_thuc",
+      "node_role": "drill",
+      "xp_reward": 15,
+      "source": "Exambank 2D6H1-1",
+      "error_tags": [
+        "nham_dieu_kien"
+      ]
+    }
+  },
+  {
+    "id": "v2_g12_b18_drill_7",
+    "type": "elimination_drill",
+    "status": "published",
+    "topic_id": "g12-b18",
+    "stage": 1,
+    "prompt": {
+      "text": "Trong 18 giây, gạch bỏ **2 công thức SAI** (với $P(A), P(B) > 0$).",
+      "assets": []
+    },
+    "interaction_data": {
+      "layout": "text_list",
+      "time_limit_sec": 18,
+      "eliminate_count": 2,
+      "options": [
+        {
+          "id": "A",
+          "text": "$P(A|B) = \\dfrac{P(AB)}{P(B)}$",
+          "is_obviously_wrong": false
+        },
+        {
+          "id": "B",
+          "text": "$P(A|B) = \\dfrac{P(A)}{P(B)}$",
+          "is_obviously_wrong": true
+        },
+        {
+          "id": "C",
+          "text": "$P(A|B) = P(B|A)$ với mọi biến cố $A, B$",
+          "is_obviously_wrong": true
+        },
+        {
+          "id": "D",
+          "text": "$P(AB) = P(A)\\cdot P(B|A)$",
+          "is_obviously_wrong": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Trên tử của $P(A|B)$ phải là xác suất **giao $P(AB)$**, không phải $P(A)$.",
+      "$P(A|B)$ và $P(B|A)$ nói chung khác nhau vì mẫu số khác nhau.",
+      "Gạch bỏ B và C."
+    ],
+    "solution": {
+      "text": "B sai (tử phải là $P(AB)$); C sai (mẫu số $P(B)$ và $P(A)$ khác nhau)."
+    },
+    "feedback": {
+      "correct_message": "Quét sạch công thức giả mạo!",
+      "diagnostic_explanation": "Hai công thức B và C là hai lỗi sai kinh điển nhất của Bài 18."
+    },
+    "metadata": {
+      "id6": "2D6H1-2",
+      "grade": 12,
+      "subject_code": "2D6",
+      "chapter_num": 6,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "node_role": "drill",
+      "xp_reward": 15,
+      "source": "Exambank 2D6H1-1",
+      "error_tags": [
+        "nham_cong_thuc"
+      ]
+    }
+  },
+  {
+    "id": "v2_g12_b18_p1_1",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b18",
+    "stage": 2,
+    "prompt": {
+      "text": "Cho $P(A) = 0{,}5$, $P(B) = 0{,}4$ và $P(AB) = 0{,}1$. Tính đồng thời $P(A|B)$ và $P(B|A)$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "P(A|B) = \\dfrac{0{,}1}{0{,}4} = \\placeholder[s1]{},\\qquad P(B|A) = \\dfrac{0{,}1}{0{,}5} = \\placeholder[s2]{}",
+      "word_bank": [
+        "\\dfrac{1}{4}",
+        "\\dfrac{4}{5}",
+        "\\dfrac{1}{5}"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "accepted_answers": [
+            "\\dfrac{1}{4}"
+          ]
+        },
+        {
+          "slot_id": "s2",
+          "accepted_answers": [
+            "\\dfrac{1}{5}"
+          ]
+        }
+      ]
+    },
+    "socratic_hints": [
+      "$P(A|B) = \\dfrac{P(AB)}{P(B)} = \\dfrac{0{,}1}{0{,}4} = \\dfrac{1}{4}$.",
+      "$P(B|A) = \\dfrac{P(AB)}{P(A)} = \\dfrac{0{,}1}{0{,}5} = \\dfrac{1}{5}$.",
+      "Thấy rõ $P(A|B) \\ne P(B|A)$!"
+    ],
+    "solution": {
+      "text": "$P(A|B) = \\dfrac{1}{4} = 0{,}25$ và $P(B|A) = \\dfrac{1}{5} = 0{,}2$."
+    },
+    "feedback": {
+      "correct_message": "Phân biệt cực nét hai chiều điều kiện!",
+      "diagnostic_explanation": "Luôn kiểm tra biến cố đứng sau gạch $|$ để đặt đúng mẫu số."
+    },
+    "metadata": {
+      "id6": "2D6N1-2",
+      "grade": 12,
+      "subject_code": "2D6",
+      "chapter_num": 6,
+      "difficulty": "nhan_biet",
+      "content_focus": "tinh_toan",
+      "node_role": "practice_1",
+      "xp_reward": 10,
+      "source": "Exambank 2D6N1-2",
+      "error_tags": [
+        "nham_mau_so"
+      ]
+    }
+  },
+  {
+    "id": "v2_g12_b18_p1_2",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b18",
+    "stage": 2,
+    "prompt": {
+      "text": "Gieo 1 con xúc xắc cân đối. Biết số chấm **lớn hơn hoặc bằng $3$**, tính xác suất để số chấm là **số lẻ**.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "n(B) = |\\{3;4;5;6\\}| = \\placeholder[s1]{},\\; n(AB) = |\\{3;5\\}| = 2 \\implies P(A|B) = \\dfrac{2}{4} = \\placeholder[s2]{}",
+      "word_bank": [
+        "4",
+        "3",
+        "\\dfrac{1}{3}",
+        "\\dfrac{1}{2}"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "accepted_answers": [
+            "4"
+          ]
+        },
+        {
+          "slot_id": "s2",
+          "accepted_answers": [
+            "\\dfrac{1}{2}"
+          ]
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Không gian mẫu thu gọn $B = \\{3; 4; 5; 6\\}$ có $4$ phần tử.",
+      "Các số lẻ trong $B$ là $\\{3; 5\\}$ có $2$ phần tử.",
+      "Rút gọn $\\dfrac{2}{4} = \\dfrac{1}{2}$."
+    ],
+    "solution": {
+      "text": "$P(A|B) = \\dfrac{n(AB)}{n(B)} = \\dfrac{2}{4} = \\dfrac{1}{2}$."
+    },
+    "feedback": {
+      "correct_message": "Mẹo đếm $\\dfrac{n(AB)}{n(B)}$ cực nhanh!",
+      "diagnostic_explanation": "Đừng nhầm điều kiện \"lớn hơn hoặc bằng $3$\" thành \"lớn hơn $3$\" ($3$ phần tử)."
+    },
+    "metadata": {
+      "id6": "2D6N1-2",
+      "grade": 12,
+      "subject_code": "2D6",
+      "chapter_num": 6,
+      "difficulty": "nhan_biet",
+      "content_focus": "tinh_toan",
+      "node_role": "practice_1",
+      "xp_reward": 10,
+      "source": "Exambank 2D6N1-2",
+      "error_tags": [
+        "nham_mau_so"
+      ]
+    }
+  },
+  {
+    "id": "v2_g12_b18_p1_3",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b18",
+    "stage": 2,
+    "prompt": {
+      "text": "Chọn ngẫu nhiên 1 số tự nhiên từ tập $\\{1; 2; \\dots; 10\\}$. Biết số được chọn **chia hết cho $2$**, tính xác suất nó **chia hết cho $4$**.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "n(B) = |\\{2;4;6;8;10\\}| = \\placeholder[s1]{},\\; n(AB) = |\\{4;8\\}| = \\placeholder[s2]{} \\implies P(A|B) = \\dfrac{2}{5}",
+      "word_bank": [
+        "2",
+        "5",
+        "4",
+        "10"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "accepted_answers": [
+            "5"
+          ]
+        },
+        {
+          "slot_id": "s2",
+          "accepted_answers": [
+            "2"
+          ]
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Từ $1$ đến $10$, có $5$ số chẵn: $\\{2; 4; 6; 8; 10\\}$.",
+      "Trong $5$ số đó, chỉ có $2$ số chia hết cho $4$ là $\\{4; 8\\}$.",
+      "Vậy $P(A|B) = \\dfrac{2}{5}$."
+    ],
+    "solution": {
+      "text": "$n(B) = 5,\\; n(AB) = 2 \\Rightarrow P(A|B) = \\dfrac{2}{5}$."
+    },
+    "feedback": {
+      "correct_message": "Gọn nhẹ và chính xác!",
+      "diagnostic_explanation": "Mẫu số thu gọn chỉ là $5$ (số chẵn), không phải $10$."
+    },
+    "metadata": {
+      "id6": "2D6H1-2",
+      "grade": 12,
+      "subject_code": "2D6",
+      "chapter_num": 6,
+      "difficulty": "thong_hieu",
+      "content_focus": "tinh_toan",
+      "node_role": "practice_1",
+      "xp_reward": 15,
+      "source": "Exambank 2D6H1-2",
+      "error_tags": [
+        "nham_mau_so"
+      ]
+    }
+  },
+  {
+    "id": "v2_g12_b18_p1_4",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b18",
+    "stage": 2,
+    "prompt": {
+      "text": "Cho $P(A) = 0{,}6$, $P(B) = 0{,}5$ và $P(A\\cup B) = 0{,}8$. Tính $P(AB)$ rồi suy ra $P(A|B)$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "P(AB) = 0{,}6 + 0{,}5 - 0{,}8 = \\placeholder[s1]{} \\implies P(A|B) = \\dfrac{0{,}3}{\\placeholder[s2]{}} = \\placeholder[s3]{}",
+      "word_bank": [
+        "0{,}6",
+        "0{,}5",
+        "0{,}3",
+        "0{,}1"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "accepted_answers": [
+            "0{,}3"
+          ]
+        },
+        {
+          "slot_id": "s2",
+          "accepted_answers": [
+            "0{,}5"
+          ]
+        },
+        {
+          "slot_id": "s3",
+          "accepted_answers": [
+            "0{,}6"
+          ]
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Dùng công thức cộng: $P(AB) = P(A) + P(B) - P(A\\cup B) = 0{,}6 + 0{,}5 - 0{,}8 = 0{,}3$.",
+      "Chia cho $P(B) = 0{,}5$ để tìm $P(A|B)$.",
+      "$P(A|B) = \\dfrac{0{,}3}{0{,}5} = 0{,}6$."
+    ],
+    "solution": {
+      "text": "$P(AB) = 0{,}3 \\Rightarrow P(A|B) = \\dfrac{0{,}3}{0{,}5} = 0{,}6$ (hóa ra $A, B$ độc lập!)."
+    },
+    "feedback": {
+      "correct_message": "Kết nối mượt công thức cộng và điều kiện!",
+      "diagnostic_explanation": "Cẩn thận chia đúng mẫu số $P(B) = 0{,}5$."
+    },
+    "metadata": {
+      "id6": "2D6H1-2",
+      "grade": 12,
+      "subject_code": "2D6",
+      "chapter_num": 6,
+      "difficulty": "thong_hieu",
+      "content_focus": "tinh_toan",
+      "node_role": "practice_1",
+      "xp_reward": 15,
+      "source": "Exambank 2D6H1-2",
+      "error_tags": [
+        "nham_cong_thuc"
+      ]
+    }
+  },
+  {
+    "id": "v2_g12_b18_p1_5",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b18",
+    "stage": 2,
+    "prompt": {
+      "text": "Tung $2$ đồng xu cân đối. Biết có **ít nhất $1$ đồng ra mặt Sấp ($S$)**, tính xác suất để **cả $2$ đồng đều ra mặt Sấp**.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "B = \\{SS; SN; NS\\} \\implies n(B) = \\placeholder[s1]{} \\implies P(SS|B) = \\dfrac{1}{\\placeholder[s2]{}}",
+      "word_bank": [
+        "2",
+        "3"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "accepted_answers": [
+            "3"
+          ]
+        },
+        {
+          "slot_id": "s2",
+          "accepted_answers": [
+            "3"
+          ]
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Không gian mẫu ban đầu: $\\{SS; SN; NS; NN\\}$ ($4$ kết quả).",
+      "Loại bỏ $NN$ (không có mặt Sấp nào), còn lại $3$ kết quả đồng khả năng: $\\{SS; SN; NS\\}$.",
+      "Trong đó chỉ có $1$ kết quả là $SS \\implies P = \\dfrac{1}{3}$."
+    ],
+    "solution": {
+      "text": "$B = \\{SS; SN; NS\\}$ ($3$ phần tử) $\\Rightarrow P(SS|B) = \\dfrac{1}{3}$."
+    },
+    "feedback": {
+      "correct_message": "Né gọn bẫy trực giác $\\dfrac{1}{2}$!",
+      "diagnostic_explanation": "Rất nhiều người đoán $\\dfrac{1}{2}$, nhưng thực tế phải liệt kê đủ $SN$ và $NS$ nên là $\\dfrac{1}{3}$."
+    },
+    "metadata": {
+      "id6": "2D6H1-2",
+      "grade": 12,
+      "subject_code": "2D6",
+      "chapter_num": 6,
+      "difficulty": "thong_hieu",
+      "content_focus": "tinh_toan",
+      "node_role": "practice_1",
+      "xp_reward": 15,
+      "source": "Exambank 2D6H1-2",
+      "error_tags": [
+        "nham_mau_so"
+      ]
+    }
+  },
+  {
+    "id": "v2_g12_b18_p1_6",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b18",
+    "stage": 2,
+    "prompt": {
+      "text": "Rút ngẫu nhiên $1$ lá từ bộ bài tây $52$ lá. Biết lá rút ra là **chất Cơ** ($13$ lá), tính xác suất đó là **lá hình** ($J, Q, K$).",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "n(\\text{Cơ}) = \\placeholder[s1]{},\\; n(\\text{Hình Cơ}) = 3 \\implies P = \\dfrac{\\placeholder[s2]{}}{13}",
+      "word_bank": [
+        "13",
+        "52",
+        "12",
+        "3"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "accepted_answers": [
+            "13"
+          ]
+        },
+        {
+          "slot_id": "s2",
+          "accepted_answers": [
+            "3"
+          ]
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Khi đã biết là lá Cơ, không gian mẫu thu gọn còn $13$ lá chất Cơ.",
+      "Trong $13$ lá Cơ có $3$ lá hình: $J\\heartsuit, Q\\heartsuit, K\\heartsuit$.",
+      "Vậy $P = \\dfrac{3}{13}$."
+    ],
+    "solution": {
+      "text": "$n(\\text{Cơ}) = 13,\\; n(\\{J\\heartsuit, Q\\heartsuit, K\\heartsuit\\}) = 3 \\Rightarrow P = \\dfrac{3}{13}$."
+    },
+    "feedback": {
+      "correct_message": "Chính xác tuyệt đối!",
+      "diagnostic_explanation": "Đừng lấy $12$ (cả 4 chất) hay $52$ (toàn bộ bộ bài) khi đã có điều kiện chất Cơ."
+    },
+    "metadata": {
+      "id6": "2D6H1-2",
+      "grade": 12,
+      "subject_code": "2D6",
+      "chapter_num": 6,
+      "difficulty": "thong_hieu",
+      "content_focus": "tinh_toan",
+      "node_role": "practice_1",
+      "xp_reward": 15,
+      "source": "Exambank 2D6H1-2",
+      "error_tags": [
+        "nham_mau_so"
+      ]
+    }
+  },
+  {
+    "id": "v2_g12_b18_p1_7",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g12-b18",
+    "stage": 2,
+    "prompt": {
+      "text": "Cho $P(A) = 0{,}7$, $P(B) = 0{,}4$ và $P(A|B) = 0{,}5$. Giá trị của $P(A\\cup B)$ bằng:",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Theo quy tắc nhân: $P(AB) = P(B)\\cdot P(A|B) = 0{,}4\\cdot 0{,}5 = \\placeholder[pab]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Công thức cộng: $P(A\\cup B) = P(A) + P(B) - P(AB) = 0{,}7 + 0{,}4 - 0{,}2 = \\placeholder[ans]{}$."
+          }
+        ],
+        "slots": {
+          "pab": {
+            "accepted": [
+              "0,2",
+              "0.2",
+              "0{,}2"
+            ],
+            "bank": [
+              "0{,}2",
+              "0{,}35",
+              "0{,}9",
+              "0{,}1"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "0,9",
+              "0.9",
+              "0{,}9"
+            ],
+            "bank": [
+              "0{,}9",
+              "1{,}1",
+              "0{,}8",
+              "0{,}6"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Tìm $P(AB)$ bằng quy tắc nhân: $P(AB) = P(B)\\cdot P(A|B) = 0{,}4 \\cdot 0{,}5 = 0{,}2$.",
+      "Áp dụng công thức cộng: $P(A\\cup B) = P(A) + P(B) - P(AB)$.",
+      "Thay số: $0{,}7 + 0{,}4 - 0{,}2 = 0{,}9$."
+    ],
+    "solution": {
+      "text": "$P(AB) = 0{,}4\\cdot 0{,}5 = 0{,}2 \\Rightarrow P(A\\cup B) = 0{,}7 + 0{,}4 - 0{,}2 = 0{,}9$."
+    },
+    "feedback": {
+      "correct_message": "Phối hợp nhịp nhàng quy tắc nhân và quy tắc cộng!",
+      "diagnostic_explanation": "C là sai vì giả định $A, B$ độc lập ($0{,}7\\cdot 0{,}4 = 0{,}28$)."
+    },
+    "metadata": {
+      "id6": "2D6V1-2",
+      "grade": 12,
+      "subject_code": "2D6",
+      "chapter_num": 6,
+      "difficulty": "van_dung",
+      "content_focus": "tinh_toan",
+      "node_role": "practice_1",
+      "xp_reward": 20,
+      "source": "Exambank 2D6V1-2",
+      "error_tags": [
+        "loi_tinh_toan"
+      ]
+    }
+  },
+  {
+    "id": "v2_g12_b18_p2_1",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b18",
+    "stage": 2,
+    "prompt": {
+      "text": "Dựa vào bảng khảo sát $100$ học sinh, chọn ngẫu nhiên $1$ học sinh **nữ**. Tính xác suất bạn đó **thích Toán**.",
+      "assets": [
+        "/arena_bank/v2/assets/g12b18_table_2x2.svg"
+      ]
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "P(\\text{Thích Toán}|\\text{Nữ}) = \\dfrac{\\placeholder[s1]{}}{\\placeholder[s2]{}} = \\placeholder[s3]{}",
+      "word_bank": [
+        "35",
+        "50",
+        "\\dfrac{7}{10}",
+        "100",
+        "65",
+        "\\dfrac{35}{65}"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "accepted_answers": [
+            "35"
+          ]
+        },
+        {
+          "slot_id": "s2",
+          "accepted_answers": [
+            "50"
+          ]
+        },
+        {
+          "slot_id": "s3",
+          "accepted_answers": [
+            "\\dfrac{7}{10}"
+          ]
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Vì chọn trong nhóm học sinh **Nữ**, ta nhìn vào đúng dòng Nữ: tổng là $50$ bạn.",
+      "Trong $50$ bạn nữ đó, có $35$ bạn thích Toán.",
+      "Rút gọn: $\\dfrac{35}{50} = \\dfrac{7}{10}$."
+    ],
+    "solution": {
+      "text": "$P(\\text{Thích Toán}|\\text{Nữ}) = \\dfrac{35}{50} = \\dfrac{7}{10} = 0{,}7$."
+    },
+    "feedback": {
+      "correct_message": "Đọc bảng 2×2 chuẩn không cần chỉnh!",
+      "diagnostic_explanation": "Mẫu số là tổng dòng Nữ ($50$), KHÔNG phải tổng cột Thích Toán ($65$) hay toàn bộ ($100$)."
+    },
+    "metadata": {
+      "id6": "2D6N1-2",
+      "grade": 12,
+      "subject_code": "2D6",
+      "chapter_num": 6,
+      "difficulty": "nhan_biet",
+      "content_focus": "bang_cay",
+      "node_role": "practice_2",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Mục 1",
+      "error_tags": [
+        "nham_mau_so"
+      ]
+    }
+  },
+  {
+    "id": "v2_g12_b18_p2_2",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b18",
+    "stage": 2,
+    "prompt": {
+      "text": "Một lớp có $80$ học sinh: $30$ nam cận thị, $10$ nam không cận, $20$ nữ cận thị, $20$ nữ không cận. Biết học sinh được chọn **bị cận thị**, tính xác suất đó là **học sinh nam**.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "n(\\text{Cận}) = 30 + \\placeholder[s1]{} = 50 \\implies P(\\text{Nam}|\\text{Cận}) = \\dfrac{30}{50} = \\placeholder[s2]{}",
+      "word_bank": [
+        "\\dfrac{3}{5}",
+        "20",
+        "\\dfrac{3}{4}",
+        "10"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "accepted_answers": [
+            "20"
+          ]
+        },
+        {
+          "slot_id": "s2",
+          "accepted_answers": [
+            "\\dfrac{3}{5}"
+          ]
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Tổng số học sinh bị cận thị (cả nam lẫn nữ): $30 + 20 = 50$.",
+      "Số học sinh nam bị cận thị: $30$.",
+      "Rút gọn: $\\dfrac{30}{50} = \\dfrac{3}{5}$."
+    ],
+    "solution": {
+      "text": "$P(\\text{Nam}|\\text{Cận}) = \\dfrac{30}{30 + 20} = \\dfrac{30}{50} = \\dfrac{3}{5}$."
+    },
+    "feedback": {
+      "correct_message": "Tính đúng chiều ngược lại cực mượt!",
+      "diagnostic_explanation": "Lấy $\\dfrac{30}{40} = \\dfrac{3}{4}$ là tính nhầm sang $P(\\text{Cận}|\\text{Nam})$."
+    },
+    "metadata": {
+      "id6": "2D6N1-2",
+      "grade": 12,
+      "subject_code": "2D6",
+      "chapter_num": 6,
+      "difficulty": "nhan_biet",
+      "content_focus": "bang_cay",
+      "node_role": "practice_2",
+      "xp_reward": 10,
+      "source": "Exambank 2D6N1-2",
+      "error_tags": [
+        "nham_mau_so"
+      ]
+    }
+  },
+  {
+    "id": "v2_g12_b18_p2_3",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b18",
+    "stage": 2,
+    "prompt": {
+      "text": "Kiểm tra $100$ sản phẩm: Máy A làm $60$ sp (có $3$ lỗi), Máy B làm $40$ sp (có $4$ lỗi). Tính xác suất sản phẩm bị lỗi **biết rằng do Máy B sản xuất**.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "P(\\text{Lỗi}|\\text{Máy B}) = \\dfrac{\\placeholder[s1]{}}{\\placeholder[s2]{}} = \\placeholder[s3]{}",
+      "word_bank": [
+        "0{,}1",
+        "100",
+        "4",
+        "40",
+        "0{,}04",
+        "7"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "accepted_answers": [
+            "4"
+          ]
+        },
+        {
+          "slot_id": "s2",
+          "accepted_answers": [
+            "40"
+          ]
+        },
+        {
+          "slot_id": "s3",
+          "accepted_answers": [
+            "0{,}1"
+          ]
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Điều kiện \"do Máy B sản xuất\" thu gọn mẫu số còn $40$ sản phẩm.",
+      "Trong $40$ sp của Máy B có $4$ sp lỗi.",
+      "$\\dfrac{4}{40} = \\dfrac{1}{10} = 0{,}1$ ($10\\%$)."
+    ],
+    "solution": {
+      "text": "$P(\\text{Lỗi}|\\text{Máy B}) = \\dfrac{4}{40} = 0{,}1$."
+    },
+    "feedback": {
+      "correct_message": "Chính xác tuyệt đối! Tỷ lệ lỗi của Máy B là $10\\%$.",
+      "diagnostic_explanation": "So sánh với Máy A: $\\dfrac{3}{60} = 5\\%$, nên Máy B có tỷ lệ lỗi gấp đôi Máy A."
+    },
+    "metadata": {
+      "id6": "2D6H1-2",
+      "grade": 12,
+      "subject_code": "2D6",
+      "chapter_num": 6,
+      "difficulty": "thong_hieu",
+      "content_focus": "bang_cay",
+      "node_role": "practice_2",
+      "xp_reward": 15,
+      "source": "Exambank 2D6H1-2",
+      "error_tags": [
+        "nham_mau_so"
+      ]
+    }
+  },
+  {
+    "id": "v2_g12_b18_p2_4",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b18",
+    "stage": 2,
+    "prompt": {
+      "text": "Quan sát sơ đồ hình cây xác suất $2$ bước. Tính xác suất nhánh **$A \\cap B$**.",
+      "assets": [
+        "/arena_bank/v2/assets/g12b18_tree_basic.svg"
+      ]
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "P(A\\cap B) = P(A)\\cdot P(B|A) = 0{,}6\\cdot \\placeholder[s1]{} = \\placeholder[s2]{}",
+      "word_bank": [
+        "0{,}42",
+        "0{,}5",
+        "0{,}3",
+        "0{,}7"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "accepted_answers": [
+            "0{,}7"
+          ]
+        },
+        {
+          "slot_id": "s2",
+          "accepted_answers": [
+            "0{,}42"
+          ]
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Đi theo nhánh trên cùng: từ gốc đến $A$ là $0{,}6$, từ $A$ đến $B$ là $0{,}7$.",
+      "Nhân xác suất dọc theo nhánh: $0{,}6 \\times 0{,}7 = 0{,}42$.",
+      "Điền `0,7` và `0,42`."
+    ],
+    "solution": {
+      "text": "$P(A\\cap B) = 0{,}6 \\times 0{,}7 = 0{,}42$."
+    },
+    "feedback": {
+      "correct_message": "Quy tắc nhân trên sơ đồ cây quá trực quan!",
+      "diagnostic_explanation": "Nhớ nhìn đúng nhánh con của $A$ ($0{,}7$), đừng lấy nhánh của $\\bar{A}$ ($0{,}5$)."
+    },
+    "metadata": {
+      "id6": "2D6H1-2",
+      "grade": 12,
+      "subject_code": "2D6",
+      "chapter_num": 6,
+      "difficulty": "thong_hieu",
+      "content_focus": "bang_cay",
+      "node_role": "practice_2",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Mục 2",
+      "error_tags": [
+        "loi_tinh_toan"
+      ]
+    }
+  },
+  {
+    "id": "v2_g12_b18_p2_5",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b18",
+    "stage": 2,
+    "prompt": {
+      "text": "Vẫn trên sơ đồ hình cây gồm $P(A) = 0{,}6$, $P(\\bar{A}) = 0{,}4$, $P(B|A) = 0{,}7$, $P(B|\\bar{A}) = 0{,}5$. Tính xác suất nhánh **$\\bar{A}\\cap B$**.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "P(\\bar{A}\\cap B) = P(\\bar{A})\\cdot P(B|\\bar{A}) = \\placeholder[s1]{}\\cdot 0{,}5 = \\placeholder[s2]{}",
+      "word_bank": [
+        "0{,}4",
+        "0{,}6",
+        "0{,}3",
+        "0{,}2"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "accepted_answers": [
+            "0{,}4"
+          ]
+        },
+        {
+          "slot_id": "s2",
+          "accepted_answers": [
+            "0{,}2"
+          ]
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Nhánh dưới bắt đầu từ $\\bar{A}$ với $P(\\bar{A}) = 0{,}4$.",
+      "Rồi rẽ lên nhánh $B$ với $P(B|\\bar{A}) = 0{,}5$.",
+      "Nhân lại: $0{,}4 \\times 0{,}5 = 0{,}2$."
+    ],
+    "solution": {
+      "text": "$P(\\bar{A}\\cap B) = 0{,}4 \\times 0{,}5 = 0{,}2$."
+    },
+    "feedback": {
+      "correct_message": "Đi đúng nhánh dưới chuẩn đét!",
+      "diagnostic_explanation": "Bật mí cho Bài 19: $P(B) = 0{,}42 + 0{,}2 = 0{,}62$!"
+    },
+    "metadata": {
+      "id6": "2D6H1-2",
+      "grade": 12,
+      "subject_code": "2D6",
+      "chapter_num": 6,
+      "difficulty": "thong_hieu",
+      "content_focus": "bang_cay",
+      "node_role": "practice_2",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Mục 2",
+      "error_tags": [
+        "loi_tinh_toan"
+      ]
+    }
+  },
+  {
+    "id": "v2_g12_b18_p2_6",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b18",
+    "stage": 2,
+    "prompt": {
+      "text": "Khảo sát $60$ thí sinh: $40$ tự học (có $32$ đỗ), $20$ học nhóm (có $18$ đỗ). Tính $P(\\text{Đỗ}|\\text{Tự học})$ và $P(\\text{Đỗ}|\\text{Học nhóm})$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "P(\\text{Đỗ}|\\text{Tự học}) = \\dfrac{32}{40} = \\placeholder[s1]{},\\qquad P(\\text{Đỗ}|\\text{Học nhóm}) = \\dfrac{18}{20} = \\placeholder[s2]{}",
+      "word_bank": [
+        "0{,}9",
+        "0{,}8",
+        "0{,}3",
+        "0{,}64"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "accepted_answers": [
+            "0{,}8"
+          ]
+        },
+        {
+          "slot_id": "s2",
+          "accepted_answers": [
+            "0{,}9"
+          ]
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Nhóm tự học: $\\dfrac{32}{40} = \\dfrac{4}{5} = 0{,}8$ ($80\\%$).",
+      "Nhóm học nhóm: $\\dfrac{18}{20} = \\dfrac{9}{10} = 0{,}9$ ($90\\%$).",
+      "Học nhóm cho tỷ lệ đỗ cao hơn!"
+    ],
+    "solution": {
+      "text": "$P(\\text{Đỗ}|\\text{Tự học}) = 0{,}8$; $P(\\text{Đỗ}|\\text{Học nhóm}) = 0{,}9$."
+    },
+    "feedback": {
+      "correct_message": "Số liệu rõ ràng, so sánh thực tế cực hay!",
+      "diagnostic_explanation": "Đừng chia $32$ hay $18$ cho tổng $60$ vì đề hỏi riêng từng nhóm."
+    },
+    "metadata": {
+      "id6": "2D6H1-2",
+      "grade": 12,
+      "subject_code": "2D6",
+      "chapter_num": 6,
+      "difficulty": "thong_hieu",
+      "content_focus": "bang_cay",
+      "node_role": "practice_2",
+      "xp_reward": 15,
+      "source": "Exambank 2D6H1-2",
+      "error_tags": [
+        "nham_mau_so"
+      ]
+    }
+  },
+  {
+    "id": "v2_g12_b18_p2_7",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g12-b18",
+    "stage": 2,
+    "prompt": {
+      "text": "Trong một lớp gồm $50$ HS: $20$ nam (có $8$ cận thị) và $30$ nữ (có $12$ cận thị). Hai biến cố $A$: \"bị cận thị\" và $B$: \"là nam\" có **độc lập** không?",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Xác suất cận thị chung: $P(A) = \\dfrac{8 + 12}{50} = \\placeholder[pa]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Xác suất cận thị biết là nam: $P(A|B) = \\dfrac{8}{20} = \\placeholder[pab]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Vì $P(A|B) = P(A)$ nên $A$ và $B$ là hai biến cố $\\placeholder[ans]{}$."
+          }
+        ],
+        "slots": {
+          "pa": {
+            "accepted": [
+              "0,4",
+              "0.4",
+              "0{,}4",
+              "2/5"
+            ],
+            "bank": [
+              "0{,}4",
+              "0{,}24",
+              "0{,}6",
+              "0{,}5"
+            ]
+          },
+          "pab": {
+            "accepted": [
+              "0,4",
+              "0.4",
+              "0{,}4",
+              "2/5"
+            ],
+            "bank": [
+              "0{,}4",
+              "0{,}16",
+              "0{,}6",
+              "0{,}25"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "độc lập"
+            ],
+            "bank": [
+              "độc lập",
+              "phụ thuộc",
+              "xung khắc"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Tính $P(A) = \\dfrac{8 + 12}{50} = \\dfrac{20}{50} = 0{,}4$.",
+      "Tính $P(A|B) = \\dfrac{8}{20} = 0{,}4$.",
+      "So sánh: $P(A|B) = P(A) = 0{,}4 \\implies A$ và $B$ **độc lập**!"
+    ],
+    "solution": {
+      "text": "$P(A) = \\dfrac{20}{50} = 0{,}4$ và $P(A|B) = \\dfrac{8}{20} = 0{,}4$. Bằng nhau nên **độc lập**."
+    },
+    "feedback": {
+      "correct_message": "Tư duy thống kê cực chuẩn: không nhìn số lượng tuyệt đối ($12 > 8$) mà nhìn **tỷ lệ**!",
+      "diagnostic_explanation": "B là bẫy trực giác phổ biến nhất khi đọc bảng 2×2."
+    },
+    "metadata": {
+      "id6": "2D6V1-2",
+      "grade": 12,
+      "subject_code": "2D6",
+      "chapter_num": 6,
+      "difficulty": "van_dung",
+      "content_focus": "bang_cay",
+      "node_role": "practice_2",
+      "xp_reward": 20,
+      "source": "Exambank 2D6V1-2",
+      "error_tags": [
+        "nham_dieu_kien"
+      ]
+    }
+  },
+  {
+    "id": "v2_g12_b18_s2_1",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b18",
+    "stage": 2,
+    "prompt": {
+      "text": "Hộp có $4$ bi đỏ và $6$ bi xanh ($10$ bi). Lấy lần lượt $2$ bi **không hoàn lại**. Tính xác suất cả $2$ bi đều **đỏ**.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "P(D_1 D_2) = \\dfrac{4}{10}\\cdot \\dfrac{\\placeholder[s1]{}}{\\placeholder[s2]{}} = \\placeholder[s3]{}",
+      "word_bank": [
+        "\\dfrac{4}{25}",
+        "\\dfrac{2}{15}",
+        "4",
+        "3",
+        "9",
+        "10"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "accepted_answers": [
+            "3"
+          ]
+        },
+        {
+          "slot_id": "s2",
+          "accepted_answers": [
+            "9"
+          ]
+        },
+        {
+          "slot_id": "s3",
+          "accepted_answers": [
+            "\\dfrac{2}{15}"
+          ]
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Lần 1 lấy được bi đỏ: $P(D_1) = \\dfrac{4}{10}$.",
+      "Vì **không hoàn lại**, trong hộp chỉ còn **$9$ bi** và **$3$ bi đỏ**!",
+      "$P(D_1 D_2) = \\dfrac{4}{10}\\cdot\\dfrac{3}{9} = \\dfrac{12}{90} = \\dfrac{2}{15}$."
+    ],
+    "solution": {
+      "text": "$P(D_1 D_2) = \\dfrac{4}{10}\\cdot\\dfrac{3}{9} = \\dfrac{2}{15}$."
+    },
+    "feedback": {
+      "correct_message": "Né gọn bẫy không trừ $1$!",
+      "diagnostic_explanation": "Nếu viết $\\dfrac{4}{10}\\cdot\\dfrac{4}{10}$ là nhầm sang bài toán **có hoàn lại**."
+    },
+    "metadata": {
+      "id6": "2D6N1-2",
+      "grade": 12,
+      "subject_code": "2D6",
+      "chapter_num": 6,
+      "difficulty": "nhan_biet",
+      "content_focus": "quy_tac_nhan",
+      "node_role": null,
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Mục 2",
+      "error_tags": [
+        "nham_mau_so"
+      ]
+    }
+  },
+  {
+    "id": "v2_g12_b18_s2_2",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b18",
+    "stage": 2,
+    "prompt": {
+      "text": "Hộp có $5$ bi trắng và $3$ bi đen ($8$ bi). Lấy lần lượt $2$ bi **không hoàn lại**. Tính xác suất **lần 1 trắng và lần 2 đen**.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "P(T_1 D_2) = \\dfrac{5}{8}\\cdot \\dfrac{3}{\\placeholder[s1]{}} = \\placeholder[s2]{}",
+      "word_bank": [
+        "7",
+        "8",
+        "\\dfrac{15}{56}",
+        "\\dfrac{15}{64}"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "accepted_answers": [
+            "7"
+          ]
+        },
+        {
+          "slot_id": "s2",
+          "accepted_answers": [
+            "\\dfrac{15}{56}"
+          ]
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Lần 1 bốc bi trắng: $\\dfrac{5}{8}$.",
+      "Lần 2 hộp còn $7$ bi, nhưng số bi **đen** vẫn nguyên **$3$** (chưa bốc bi đen nào!).",
+      "$\\dfrac{5}{8}\\cdot\\dfrac{3}{7} = \\dfrac{15}{56}$."
+    ],
+    "solution": {
+      "text": "$P(T_1 D_2) = \\dfrac{5}{8}\\cdot\\dfrac{3}{7} = \\dfrac{15}{56}$."
+    },
+    "feedback": {
+      "correct_message": "Chính xác tuyệt đối!",
+      "diagnostic_explanation": "Chỉ giảm mẫu số ($8 \\to 7$), giữ nguyên tử số bi đen ($3$)."
+    },
+    "metadata": {
+      "id6": "2D6N1-2",
+      "grade": 12,
+      "subject_code": "2D6",
+      "chapter_num": 6,
+      "difficulty": "nhan_biet",
+      "content_focus": "quy_tac_nhan",
+      "node_role": null,
+      "xp_reward": 10,
+      "source": "Exambank 2D6N1-3",
+      "error_tags": [
+        "nham_mau_so"
+      ]
+    }
+  },
+  {
+    "id": "v2_g12_b18_s2_3",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b18",
+    "stage": 2,
+    "prompt": {
+      "text": "Rút lần lượt $2$ lá bài tây **không hoàn lại** từ bộ $52$ lá (có $4$ lá Át). Tính xác suất **cả $2$ lá đều là Át**.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "P(A_1 A_2) = \\dfrac{4}{52}\\cdot \\dfrac{\\placeholder[s1]{}}{\\placeholder[s2]{}} = \\dfrac{1}{221}",
+      "word_bank": [
+        "51",
+        "52",
+        "4",
+        "3"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "accepted_answers": [
+            "3"
+          ]
+        },
+        {
+          "slot_id": "s2",
+          "accepted_answers": [
+            "51"
+          ]
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Lần 1 rút được lá Át: $\\dfrac{4}{52} = \\dfrac{1}{13}$.",
+      "Còn lại $51$ lá và $3$ lá Át: $P(A_2|A_1) = \\dfrac{3}{51} = \\dfrac{1}{17}$.",
+      "Nhân lại: $\\dfrac{1}{13}\\cdot\\dfrac{1}{17} = \\dfrac{1}{221}$."
+    ],
+    "solution": {
+      "text": "$P(A_1 A_2) = \\dfrac{4}{52}\\cdot\\dfrac{3}{51} = \\dfrac{1}{13}\\cdot\\dfrac{1}{17} = \\dfrac{1}{221}$."
+    },
+    "feedback": {
+      "correct_message": "Rút gọn trước khi nhân cực thông minh!",
+      "diagnostic_explanation": "Mẹo: rút gọn $\\dfrac{4}{52} = \\dfrac{1}{13}$ và $\\dfrac{3}{51} = \\dfrac{1}{17}$ nhẩm cực nhanh."
+    },
+    "metadata": {
+      "id6": "2D6H1-2",
+      "grade": 12,
+      "subject_code": "2D6",
+      "chapter_num": 6,
+      "difficulty": "thong_hieu",
+      "content_focus": "quy_tac_nhan",
+      "node_role": null,
+      "xp_reward": 15,
+      "source": "Exambank 2D6H1-3",
+      "error_tags": [
+        "nham_mau_so"
+      ]
+    }
+  },
+  {
+    "id": "v2_g12_b18_s2_4",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b18",
+    "stage": 2,
+    "prompt": {
+      "text": "Một lô $10$ sản phẩm có $7$ chính phẩm và $3$ phế phẩm. Lấy kiểm tra lần lượt $2$ sản phẩm **không hoàn lại**. Tính xác suất cả $2$ đều là **chính phẩm**.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "P = \\dfrac{7}{10}\\cdot \\dfrac{\\placeholder[s1]{}}{\\placeholder[s2]{}} = \\placeholder[s3]{}",
+      "word_bank": [
+        "\\dfrac{7}{15}",
+        "10",
+        "6",
+        "7",
+        "\\dfrac{49}{100}",
+        "9"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "accepted_answers": [
+            "6"
+          ]
+        },
+        {
+          "slot_id": "s2",
+          "accepted_answers": [
+            "9"
+          ]
+        },
+        {
+          "slot_id": "s3",
+          "accepted_answers": [
+            "\\dfrac{7}{15}"
+          ]
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Lần 1 chính phẩm: $\\dfrac{7}{10}$.",
+      "Lần 2 còn $6$ chính phẩm trong $9$ sp: $\\dfrac{6}{9} = \\dfrac{2}{3}$.",
+      "Nhân lại: $\\dfrac{7}{10}\\cdot\\dfrac{2}{3} = \\dfrac{7}{15}$."
+    ],
+    "solution": {
+      "text": "$P = \\dfrac{7}{10}\\cdot\\dfrac{6}{9} = \\dfrac{42}{90} = \\dfrac{7}{15}$."
+    },
+    "feedback": {
+      "correct_message": "Số đẹp gọn ghẽ $\\dfrac{7}{15}$!",
+      "diagnostic_explanation": "Đừng quên rút gọn $\\dfrac{42}{90} = \\dfrac{7}{15}$."
+    },
+    "metadata": {
+      "id6": "2D6H1-2",
+      "grade": 12,
+      "subject_code": "2D6",
+      "chapter_num": 6,
+      "difficulty": "thong_hieu",
+      "content_focus": "quy_tac_nhan",
+      "node_role": null,
+      "xp_reward": 15,
+      "source": "Exambank 2D6H1-3",
+      "error_tags": [
+        "loi_tinh_toan"
+      ]
+    }
+  },
+  {
+    "id": "v2_g12_b18_s2_5",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b18",
+    "stage": 2,
+    "prompt": {
+      "text": "Cho $P(A) = 0{,}6$, $P(B|A) = 0{,}5$ và $P(B|\\bar{A}) = 0{,}2$. Tính $P(AB)$, $P(\\bar{A}B)$ rồi suy ra $P(B)$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "P(AB) = \\placeholder[s1]{},\\; P(\\bar{A}B) = 0{,}4\\cdot 0{,}2 = \\placeholder[s2]{} \\implies P(B) = \\placeholder[s3]{}",
+      "word_bank": [
+        "0{,}12",
+        "0{,}5",
+        "0{,}38",
+        "0{,}7",
+        "0{,}08",
+        "0{,}3"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "accepted_answers": [
+            "0{,}3"
+          ]
+        },
+        {
+          "slot_id": "s2",
+          "accepted_answers": [
+            "0{,}08"
+          ]
+        },
+        {
+          "slot_id": "s3",
+          "accepted_answers": [
+            "0{,}38"
+          ]
+        }
+      ]
+    },
+    "socratic_hints": [
+      "$P(AB) = P(A)\\cdot P(B|A) = 0{,}6 \\cdot 0{,}5 = 0{,}3$.",
+      "$P(\\bar{A}) = 1 - 0{,}6 = 0{,}4 \\implies P(\\bar{A}B) = 0{,}4 \\cdot 0{,}2 = 0{,}08$.",
+      "Cộng hai nhánh xung khắc: $P(B) = 0{,}3 + 0{,}08 = 0{,}38$."
+    ],
+    "solution": {
+      "text": "$P(B) = P(AB) + P(\\bar{A}B) = 0{,}3 + 0{,}08 = 0{,}38$."
+    },
+    "feedback": {
+      "correct_message": "Bạn vừa tự xây dựng xong **công thức xác suất toàn phần** của Bài 19!",
+      "diagnostic_explanation": "Nhớ $P(\\bar{A}) = 1 - 0{,}6 = 0{,}4$ khi tính nhánh thứ hai."
+    },
+    "metadata": {
+      "id6": "2D6H1-2",
+      "grade": 12,
+      "subject_code": "2D6",
+      "chapter_num": 6,
+      "difficulty": "thong_hieu",
+      "content_focus": "quy_tac_nhan",
+      "node_role": null,
+      "xp_reward": 15,
+      "source": "Exambank 2D6H1-3",
+      "error_tags": [
+        "loi_tinh_toan"
+      ]
+    }
+  },
+  {
+    "id": "v2_g12_b18_s2_6",
+    "type": "mcq",
+    "status": "published",
+    "topic_id": "g12-b18",
+    "stage": 2,
+    "prompt": {
+      "text": "Hộp có $4$ bi đỏ và $5$ bi vàng ($9$ bi). Rút liên tiếp $2$ bi không hoàn lại. Biết **viên thứ $1$ màu đỏ**, xác suất để **viên thứ $2$ màu vàng** là:",
+      "assets": []
+    },
+    "interaction_data": {
+      "layout": "list",
+      "options": [
+        {
+          "id": "A",
+          "text": "$\\dfrac{5}{8}$",
+          "is_true": true
+        },
+        {
+          "id": "B",
+          "text": "$\\dfrac{5}{9}$",
+          "is_true": false
+        },
+        {
+          "id": "C",
+          "text": "$\\dfrac{20}{72}$",
+          "is_true": false
+        },
+        {
+          "id": "D",
+          "text": "$\\dfrac{4}{8}$",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Đề hỏi xác suất **có điều kiện** $P(V_2 | D_1)$ (KHÔNG phải $P(D_1 V_2)$!).",
+      "Sau khi rút $1$ bi đỏ, hộp còn $8$ bi gồm $3$ đỏ và $5$ vàng.",
+      "Vậy $P(V_2 | D_1) = \\dfrac{5}{8}$."
+    ],
+    "solution": {
+      "text": "Sau khi lấy 1 bi đỏ, còn $8$ bi (có $5$ vàng) $\\Rightarrow P(V_2|D_1) = \\dfrac{5}{8}$."
+    },
+    "feedback": {
+      "correct_message": "Tỉnh táo phân biệt $P(V_2|D_1)$ vs $P(D_1 V_2)$!",
+      "diagnostic_explanation": "C là $P(D_1 V_2) = \\dfrac{4}{9}\\cdot\\dfrac{5}{8}$, còn B quên trừ mẫu số."
+    },
+    "metadata": {
+      "id6": "2D6V1-2",
+      "grade": 12,
+      "subject_code": "2D6",
+      "chapter_num": 6,
+      "difficulty": "van_dung",
+      "content_focus": "quy_tac_nhan",
+      "node_role": null,
+      "xp_reward": 20,
+      "source": "Exambank 2D6V1-3",
+      "error_tags": [
+        "nham_mau_so"
+      ]
+    }
+  },
+  {
+    "id": "v2_g12_b18_s2_7",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g12-b18",
+    "stage": 2,
+    "prompt": {
+      "text": "Hộp có $3$ bi đỏ và $5$ bi xanh ($8$ bi). Rút lần lượt **$3$ bi không hoàn lại**. Xác suất để **cả $3$ bi đều đỏ** bằng:",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Áp dụng quy tắc nhân không hoàn lại: $P(D_1 D_2 D_3) = \\dfrac{3}{8}\\cdot\\dfrac{\\placeholder[n2]{}}{7}\\cdot\\dfrac{\\placeholder[n3]{}}{6}$."
+          },
+          {
+            "kind": "math",
+            "text": "Rút gọn kết quả: $P = \\placeholder[ans]{}$."
+          }
+        ],
+        "slots": {
+          "n2": {
+            "accepted": [
+              "2"
+            ],
+            "bank": [
+              "2",
+              "3",
+              "1",
+              "5"
+            ]
+          },
+          "n3": {
+            "accepted": [
+              "1"
+            ],
+            "bank": [
+              "1",
+              "2",
+              "3",
+              "4"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "\\dfrac{1}{56}",
+              "1/56"
+            ],
+            "bank": [
+              "\\dfrac{1}{56}",
+              "\\dfrac{27}{512}",
+              "\\dfrac{3}{56}",
+              "\\dfrac{1}{28}"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Quy tắc nhân mở rộng 3 bước: $P(D_1 D_2 D_3) = P(D_1)\\cdot P(D_2|D_1)\\cdot P(D_3|D_1 D_2)$.",
+      "Thay số: $\\dfrac{3}{8}\\cdot\\dfrac{2}{7}\\cdot\\dfrac{1}{6} = \\dfrac{6}{336}$.",
+      "Rút gọn chia $6$: $\\dfrac{1}{56}$."
+    ],
+    "solution": {
+      "text": "$P = \\dfrac{3}{8}\\cdot\\dfrac{2}{7}\\cdot\\dfrac{1}{6} = \\dfrac{1}{56}$ (đúng bằng $\\dfrac{1}{C_8^3}$!)."
+    },
+    "feedback": {
+      "correct_message": "Khớp hoàn toàn với cách đếm tổ hợp $\\dfrac{1}{C_8^3} = \\dfrac{1}{56}$!",
+      "diagnostic_explanation": "B là nhầm sang có hoàn lại $\\left(\\dfrac{3}{8}\\right)^3$."
+    },
+    "metadata": {
+      "id6": "2D6V1-2",
+      "grade": 12,
+      "subject_code": "2D6",
+      "chapter_num": 6,
+      "difficulty": "van_dung",
+      "content_focus": "quy_tac_nhan",
+      "node_role": null,
+      "xp_reward": 20,
+      "source": "Exambank 2D6V1-3",
+      "error_tags": [
+        "nham_mau_so"
+      ]
+    }
+  },
+  {
+    "id": "v2_g12_b18_p3_1",
+    "type": "ordering_steps",
+    "status": "published",
+    "topic_id": "g12-b18",
+    "stage": 3,
+    "prompt": {
+      "text": "Sắp xếp **4 bước** chuẩn để tính $P(A|B)$ khi đề cho $P(A)$, $P(B)$ và $P(A\\cup B)$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "steps": [
+        {
+          "id": "st3",
+          "content": "Áp dụng định nghĩa $P(A|B) = \\dfrac{P(AB)}{P(B)}$."
+        },
+        {
+          "id": "st1",
+          "content": "Kiểm tra điều kiện $P(B) > 0$."
+        },
+        {
+          "id": "st4",
+          "content": "Thay số và rút gọn kết quả (đảm bảo $0 \\le P(A|B) \\le 1$)."
+        },
+        {
+          "id": "st2",
+          "content": "Tính xác suất giao $P(AB) = P(A) + P(B) - P(A\\cup B)$."
+        }
+      ],
+      "correct_order": [
+        "st1",
+        "st2",
+        "st3",
+        "st4"
+      ]
+    },
+    "socratic_hints": [
+      "Luôn đảm bảo $P(B) > 0$ trước khi chia.",
+      "Dùng công thức cộng để rút ra $P(AB)$.",
+      "Sau đó áp dụng định nghĩa $P(A|B)$ và rút gọn."
+    ],
+    "solution": {
+      "text": "Thứ tự: Kiểm tra $P(B)>0$ $\\to$ Tính $P(AB)$ $\\to$ Viết $P(A|B)=\\dfrac{P(AB)}{P(B)}$ $\\to$ Thay số rút gọn."
+    },
+    "feedback": {
+      "correct_message": "Quy trình chặt chẽ 100%!",
+      "diagnostic_explanation": "Luôn kiểm tra lại kết quả cuối không vượt quá $1$."
+    },
+    "metadata": {
+      "id6": "2D6H1-2",
+      "grade": 12,
+      "subject_code": "2D6",
+      "chapter_num": 6,
+      "difficulty": "thong_hieu",
+      "content_focus": "phuong_phap",
+      "node_role": "practice_3",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Bài 18",
+      "error_tags": [
+        "nham_cong_thuc"
+      ]
+    }
+  },
+  {
+    "id": "v2_g12_b18_p3_2",
+    "type": "spot_the_mistake",
+    "status": "published",
+    "topic_id": "g12-b18",
+    "stage": 3,
+    "prompt": {
+      "text": "Xét bài giải tính $P(A|B)$ biết $P(A) = 0{,}5$, $P(B) = 0{,}4$, $P(AB) = 0{,}2$. **Bài giải này sai từ bước nào?**",
+      "assets": []
+    },
+    "interaction_data": {
+      "solution_lines": [
+        {
+          "id": "L1",
+          "content": "Vì $P(B) = 0{,}4 > 0$ nên $P(A|B)$ xác định."
+        },
+        {
+          "id": "L2",
+          "content": "Ta có $P(A|B) = \\dfrac{P(AB)}{P(A)} = \\dfrac{0{,}2}{0{,}5} = 0{,}4$."
+        },
+        {
+          "id": "L3",
+          "content": "Kết luận $P(A|B) = 0{,}4$."
+        }
+      ],
+      "mistake_line_id": "L2",
+      "corrected_line": "Mẫu số phải là **$P(B) = 0{,}4$**: $P(A|B) = \\dfrac{0{,}2}{0{,}4} = 0{,}5$!"
+    },
+    "socratic_hints": [
+      "Trong $P(A|B)$, biến cố điều kiện đứng **sau gạch đứng** là $B$.",
+      "Dòng L2 đã chia nhầm cho $P(A)$.",
+      "Chạm vào dòng L2."
+    ],
+    "solution": {
+      "text": "Dòng L2 chia nhầm mẫu số $P(A)$ thay vì $P(B)$. Đáp án đúng là $0{,}5$."
+    },
+    "feedback": {
+      "correct_message": "Bắt bài lỗi đảo mẫu số cực chuẩn!",
+      "diagnostic_explanation": "Mẹo: che $P(A|B)$ bên trái, chữ $B$ nằm cuối thì chui xuống đáy phân số."
+    },
+    "metadata": {
+      "id6": "2D6H1-2",
+      "grade": 12,
+      "subject_code": "2D6",
+      "chapter_num": 6,
+      "difficulty": "thong_hieu",
+      "content_focus": "bat_loi",
+      "node_role": "practice_3",
+      "xp_reward": 15,
+      "source": "Exambank 2D6H1-2",
+      "error_tags": [
+        "nham_mau_so"
+      ]
+    }
+  },
+  {
+    "id": "v2_g12_b18_p3_3",
+    "type": "spot_the_mistake",
+    "status": "published",
+    "topic_id": "g12-b18",
+    "stage": 3,
+    "prompt": {
+      "text": "Xét bài giải tính xác suất rút $2$ bi đỏ liên tiếp **không hoàn lại** từ hộp $4$ đỏ, $6$ xanh. **Bài giải này sai từ bước nào?**",
+      "assets": []
+    },
+    "interaction_data": {
+      "solution_lines": [
+        {
+          "id": "L1",
+          "content": "Xác suất lần 1 rút được bi đỏ là $P(D_1) = \\dfrac{4}{10} = \\dfrac{2}{5}$."
+        },
+        {
+          "id": "L2",
+          "content": "Xác suất lần 2 rút được bi đỏ là $P(D_2 | D_1) = \\dfrac{4}{10}$."
+        },
+        {
+          "id": "L3",
+          "content": "Vậy $P(D_1 D_2) = \\dfrac{4}{25}$."
+        }
+      ],
+      "mistake_line_id": "L2",
+      "corrected_line": "Vì **không hoàn lại**, lần 2 chỉ còn $3$ đỏ trong $9$ bi: $P(D_2|D_1) = \\dfrac{3}{9} = \\dfrac{1}{3}$."
+    },
+    "socratic_hints": [
+      "Đề ghi rõ **không hoàn lại** — sau lần 1 đã lấy mất $1$ bi đỏ ra ngoài!",
+      "Nên số bi đỏ còn lại là $3$ và tổng số bi còn lại là $9$.",
+      "Chạm vào dòng L2."
+    ],
+    "solution": {
+      "text": "Dòng L2 giải như bài toán có hoàn lại. Kết quả đúng: $\\dfrac{4}{10}\\cdot\\dfrac{3}{9} = \\dfrac{2}{15}$."
+    },
+    "feedback": {
+      "correct_message": "Soi cực nhanh lỗi có/không hoàn lại!",
+      "diagnostic_explanation": "Luôn gạch chân từ khóa \"có hoàn lại\" hoặc \"không hoàn lại\" trong đề."
+    },
+    "metadata": {
+      "id6": "2D6H1-2",
+      "grade": 12,
+      "subject_code": "2D6",
+      "chapter_num": 6,
+      "difficulty": "thong_hieu",
+      "content_focus": "bat_loi",
+      "node_role": "practice_3",
+      "xp_reward": 15,
+      "source": "Exambank 2D6H1-3",
+      "error_tags": [
+        "nham_mau_so"
+      ]
+    }
+  },
+  {
+    "id": "v2_g12_b18_p3_4",
+    "type": "spot_the_mistake",
+    "status": "published",
+    "topic_id": "g12-b18",
+    "stage": 3,
+    "prompt": {
+      "text": "Một lớp có $60$ HS ($36$ nữ). Có $18$ nữ đeo kính và $6$ nam đeo kính. Khi tính $P(\\text{Đeo kính}|\\text{Nữ})$, **bài giải này sai từ bước nào?**",
+      "assets": []
+    },
+    "interaction_data": {
+      "solution_lines": [
+        {
+          "id": "L1",
+          "content": "Gọi $A$: \"đeo kính\", $B$: \"là nữ\". Cần tính $P(A|B)$."
+        },
+        {
+          "id": "L2",
+          "content": "Tính ngược lại: $P(B|A) = \\dfrac{18}{18 + 6} = \\dfrac{18}{24} = 0{,}75$."
+        },
+        {
+          "id": "L3",
+          "content": "Vì $P(A|B) = P(B|A)$ nên kết luận $P(A|B) = 0{,}75$."
+        }
+      ],
+      "mistake_line_id": "L3",
+      "corrected_line": "$P(A|B) \\ne P(B|A)$! Phải tính đúng $P(A|B) = \\dfrac{18}{36} = 0{,}5$."
+    },
+    "socratic_hints": [
+      "Dòng L2 tính $P(B|A) = 0{,}75$ hoàn toàn đúng (nhưng chưa phải thứ đề hỏi!).",
+      "Sai lầm nghiêm trọng nằm ở dòng L3: đánh đồng $P(A|B) = P(B|A)$.",
+      "Chạm vào dòng L3."
+    ],
+    "solution": {
+      "text": "Dòng L3 sai bản chất. Đáp án đúng là $P(\\text{Đeo kính}|\\text{Nữ}) = \\dfrac{18}{36} = 0{,}5$."
+    },
+    "feedback": {
+      "correct_message": "Phát hiện gọn bẫy hoán đổi điều kiện!",
+      "diagnostic_explanation": "Trong thực tế, tỷ lệ nữ trong số người đeo kính ($75\\%$) khác hẳn tỷ lệ đeo kính trong số nữ ($50\\%$)."
+    },
+    "metadata": {
+      "id6": "2D6V1-2",
+      "grade": 12,
+      "subject_code": "2D6",
+      "chapter_num": 6,
+      "difficulty": "van_dung",
+      "content_focus": "bat_loi",
+      "node_role": "practice_3",
+      "xp_reward": 20,
+      "source": "Exambank 2D6V1-2",
+      "error_tags": [
+        "nham_cong_thuc"
+      ]
+    }
+  },
+  {
+    "id": "v2_g12_b18_p3_5",
+    "type": "counterexample_hunter",
+    "status": "published",
+    "topic_id": "g12-b18",
+    "stage": 3,
+    "prompt": {
+      "text": "Săn **1 phản ví dụ** bác bỏ mệnh đề bên dưới.",
+      "assets": []
+    },
+    "interaction_data": {
+      "false_claim": "Với mọi hai biến cố $A, B$ có $P(A) > 0,\\; P(B) > 0$, ta luôn có $P(A|B) = P(B|A)$.",
+      "candidates": [
+        {
+          "id": "c1",
+          "content": "$P(A) = 0{,}8,\\; P(B) = 0{,}4,\\; P(AB) = 0{,}2$",
+          "is_counterexample": true
+        },
+        {
+          "id": "c2",
+          "content": "$P(A) = 0{,}5,\\; P(B) = 0{,}5,\\; P(AB) = 0{,}25$",
+          "is_counterexample": false
+        },
+        {
+          "id": "c3",
+          "content": "$P(A) = 0{,}6,\\; P(B) = 0{,}6,\\; P(AB) = 0{,}3$",
+          "is_counterexample": false
+        },
+        {
+          "id": "c4",
+          "content": "$A = B$ với $P(A) = 0{,}7$",
+          "is_counterexample": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Cần tìm cặp có $P(A) \\ne P(B)$ (khi $P(AB) > 0$).",
+      "Thử c1: $P(A|B) = \\dfrac{0{,}2}{0{,}4} = 0{,}5$, còn $P(B|A) = \\dfrac{0{,}2}{0{,}8} = 0{,}25 \\ne 0{,}5$.",
+      "Chọn c1."
+    ],
+    "solution": {
+      "text": "Với $P(A)=0{,}8, P(B)=0{,}4, P(AB)=0{,}2$: $P(A|B)=0{,}5 \\ne 0{,}25=P(B|A)$."
+    },
+    "feedback": {
+      "correct_message": "Bác bỏ cực sắc bén!",
+      "diagnostic_explanation": "3 trường hợp còn lại đều có $P(A) = P(B)$ nên vô tình cho $P(A|B) = P(B|A)$."
+    },
+    "metadata": {
+      "id6": "2D6V1-2",
+      "grade": 12,
+      "subject_code": "2D6",
+      "chapter_num": 6,
+      "difficulty": "van_dung",
+      "content_focus": "phan_vi_du",
+      "node_role": "practice_3",
+      "xp_reward": 20,
+      "source": "Exambank 2D6V1-1",
+      "error_tags": [
+        "nham_dieu_kien"
+      ]
+    }
+  },
+  {
+    "id": "v2_g12_b18_p3_6",
+    "type": "elimination_drill",
+    "status": "published",
+    "topic_id": "g12-b18",
+    "stage": 3,
+    "prompt": {
+      "text": "Trong 18 giây, gạch bỏ **2 phát biểu SAI** về xác suất có điều kiện.",
+      "assets": []
+    },
+    "interaction_data": {
+      "layout": "text_list",
+      "time_limit_sec": 18,
+      "eliminate_count": 2,
+      "options": [
+        {
+          "id": "A",
+          "text": "Nếu $A \\subset B$ ($P(B)>0$) thì $P(B|A) = 1$ (với $P(A)>0$).",
+          "is_obviously_wrong": false
+        },
+        {
+          "id": "B",
+          "text": "Có thể xảy ra trường hợp $P(A|B) > 1$ khi $P(B)$ rất nhỏ.",
+          "is_obviously_wrong": true
+        },
+        {
+          "id": "C",
+          "text": "Nếu $A, B$ xung khắc và $P(B)>0$ thì $P(A|B) = 0$.",
+          "is_obviously_wrong": false
+        },
+        {
+          "id": "D",
+          "text": "Nếu $A, B$ xung khắc ($P(A), P(B)>0$) thì $A$ và $B$ độc lập.",
+          "is_obviously_wrong": true
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Xác suất có điều kiện vẫn là xác suất nên luôn nằm trong $[0; 1]$ (không bao giờ $> 1$).",
+      "Xung khắc nghĩa là $P(AB) = 0 \\implies P(A|B) = 0 \\ne P(A) > 0$, nên **KHÔNG độc lập**!",
+      "Gạch bỏ B và D."
+    ],
+    "solution": {
+      "text": "B sai ($0 \\le P(A|B) \\le 1$); D sai (xung khắc với xác suất dương thì đối lập hẳn với độc lập!)."
+    },
+    "feedback": {
+      "correct_message": "Tỉnh táo tuyệt đối giữa \"xung khắc\" và \"độc lập\"!",
+      "diagnostic_explanation": "Nhớ: xung khắc ($AB = \\varnothing$) $\\Rightarrow P(AB) = 0 \\ne P(A)P(B)$."
+    },
+    "metadata": {
+      "id6": "2D6V1-2",
+      "grade": 12,
+      "subject_code": "2D6",
+      "chapter_num": 6,
+      "difficulty": "van_dung",
+      "content_focus": "phan_xa",
+      "node_role": "practice_3",
+      "xp_reward": 20,
+      "source": "Exambank 2D6V1-1",
+      "error_tags": [
+        "nham_dieu_kien"
+      ]
+    }
+  },
+  {
+    "id": "v2_g12_b18_p3_7",
+    "type": "noise_filter_sufficiency",
+    "status": "published",
+    "topic_id": "g12-b18",
+    "stage": 3,
+    "prompt": {
+      "text": "Để tính xác suất $P(A|B)$ theo định nghĩa, chạm chọn đúng **3 dữ kiện cần thiết**.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "noise_filter",
+      "segments": [
+        {
+          "id": "d1",
+          "text": "Xác suất giao $P(AB)$",
+          "is_essential": true
+        },
+        {
+          "id": "d2",
+          "text": "Xác suất biến cố điều kiện $P(B)$",
+          "is_essential": true
+        },
+        {
+          "id": "d3",
+          "text": "Xác suất $P(A)$ (khi đã biết $P(AB)$)",
+          "is_essential": false
+        },
+        {
+          "id": "d4",
+          "text": "Điều kiện $P(B) > 0$",
+          "is_essential": true
+        },
+        {
+          "id": "d5",
+          "text": "Tổng số phần tử của không gian mẫu $n(\\Omega)$",
+          "is_essential": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Nhìn thẳng vào công thức: $P(A|B) = \\dfrac{P(AB)}{P(B)}$ với $P(B) > 0$.",
+      "Khi đã có sẵn hai xác suất $P(AB)$ và $P(B)$ thì không cần $P(A)$ hay $n(\\Omega)$.",
+      "Chọn d1, d2, d4."
+    ],
+    "solution": {
+      "text": "Chỉ cần $P(AB)$, $P(B)$ và điều kiện $P(B) > 0$."
+    },
+    "feedback": {
+      "correct_message": "Lọc nhiễu siêu chuẩn!",
+      "diagnostic_explanation": "$P(A)$ chỉ cần khi tính $P(B|A)$ hoặc tìm $P(AB)$ qua $P(A\\cup B)$."
+    },
+    "metadata": {
+      "id6": "2D6V1-2",
+      "grade": 12,
+      "subject_code": "2D6",
+      "chapter_num": 6,
+      "difficulty": "van_dung",
+      "content_focus": "phuong_phap",
+      "node_role": "practice_3",
+      "xp_reward": 20,
+      "source": "Exambank 2D6V1-2",
+      "error_tags": [
+        "nhieu_du_kien"
+      ]
+    }
+  },
+  {
+    "id": "v2_g12_b18_s3_1",
+    "type": "mcq",
+    "status": "published",
+    "topic_id": "g12-b18",
+    "stage": 3,
+    "prompt": {
+      "text": "Một lớp có $40$ học sinh, trong đó $25$ bạn học CLB Tiếng Anh và $15$ bạn học **cả Tiếng Anh lẫn Tin học**. Chọn ngẫu nhiên $1$ bạn từ nhóm **học CLB Tiếng Anh**. Xác suất bạn đó cũng học Tin học là:",
+      "assets": []
+    },
+    "interaction_data": {
+      "layout": "list",
+      "options": [
+        {
+          "id": "A",
+          "text": "$\\dfrac{3}{5}$",
+          "is_true": true
+        },
+        {
+          "id": "B",
+          "text": "$\\dfrac{3}{8}$",
+          "is_true": false
+        },
+        {
+          "id": "C",
+          "text": "$\\dfrac{5}{8}$",
+          "is_true": false
+        },
+        {
+          "id": "D",
+          "text": "$\\dfrac{2}{5}$",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Vì chọn trong nhóm học CLB Tiếng Anh nên mẫu số là $25$.",
+      "Số bạn học cả hai môn là $15$.",
+      "Rút gọn: $\\dfrac{15}{25} = \\dfrac{3}{5}$."
+    ],
+    "solution": {
+      "text": "$P(\\text{Tin}|\\text{Anh}) = \\dfrac{15}{25} = \\dfrac{3}{5}$."
+    },
+    "feedback": {
+      "correct_message": "Chuẩn thực tế! B là tỷ lệ tính trên cả lớp ($40$).",
+      "diagnostic_explanation": "Luôn đọc kỹ \"chọn ngẫu nhiên từ nhóm nào\" để đặt đúng mẫu số."
+    },
+    "metadata": {
+      "id6": "2D6H1-2",
+      "grade": 12,
+      "subject_code": "2D6",
+      "chapter_num": 6,
+      "difficulty": "thong_hieu",
+      "content_focus": "thuc_te",
+      "node_role": null,
+      "xp_reward": 15,
+      "source": "Exambank 2D6H1-4",
+      "error_tags": [
+        "nham_mau_so"
+      ]
+    }
+  },
+  {
+    "id": "v2_g12_b18_s3_2",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b18",
+    "stage": 3,
+    "prompt": {
+      "text": "Một dây chuyền kiểm tra chất lượng qua $2$ vòng: $80\\%$ sản phẩm vượt qua vòng $1$; trong số đã qua vòng $1$, có $90\\%$ vượt qua tiếp vòng $2$. Tính tỷ lệ sản phẩm **đạt cả $2$ vòng**.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "P(V_1 \\cap V_2) = 0{,}8\\cdot \\placeholder[s1]{} = \\placeholder[s2]{}",
+      "word_bank": [
+        "0{,}72",
+        "0{,}85",
+        "0{,}1",
+        "0{,}9"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "accepted_answers": [
+            "0{,}9"
+          ]
+        },
+        {
+          "slot_id": "s2",
+          "accepted_answers": [
+            "0{,}72"
+          ]
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Áp dụng quy tắc nhân: $P(V_1 V_2) = P(V_1)\\cdot P(V_2|V_1)$.",
+      "Đổi sang số thập phân: $0{,}8 \\times 0{,}9 = 0{,}72$.",
+      "Tức $72\\%$ sản phẩm vượt qua cả 2 vòng kiểm tra."
+    ],
+    "solution": {
+      "text": "$P(V_1 V_2) = 0{,}8 \\times 0{,}9 = 0{,}72$ ($72\\%$)."
+    },
+    "feedback": {
+      "correct_message": "Nhanh gọn, chính xác!",
+      "diagnostic_explanation": "Đừng lấy trung bình cộng $0{,}85$ — hai bước liên tiếp phải **nhân** xác suất!"
+    },
+    "metadata": {
+      "id6": "2D6H1-2",
+      "grade": 12,
+      "subject_code": "2D6",
+      "chapter_num": 6,
+      "difficulty": "thong_hieu",
+      "content_focus": "thuc_te",
+      "node_role": null,
+      "xp_reward": 15,
+      "source": "Exambank 2D6H1-4",
+      "error_tags": [
+        "loi_tinh_toan"
+      ]
+    }
+  },
+  {
+    "id": "v2_g12_b18_s3_3",
+    "type": "mcq",
+    "status": "published",
+    "topic_id": "g12-b18",
+    "stage": 3,
+    "prompt": {
+      "text": "Xác suất hôm nay trời mưa là $0{,}3$. Nếu trời mưa thì xác suất đường kẹt xe là $0{,}8$. Xác suất hôm nay **vừa trời mưa vừa kẹt xe** bằng:",
+      "assets": []
+    },
+    "interaction_data": {
+      "layout": "list",
+      "options": [
+        {
+          "id": "A",
+          "text": "$0{,}24$",
+          "is_true": true
+        },
+        {
+          "id": "B",
+          "text": "$0{,}5$",
+          "is_true": false
+        },
+        {
+          "id": "C",
+          "text": "$0{,}06$",
+          "is_true": false
+        },
+        {
+          "id": "D",
+          "text": "$0{,}8$",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Gọi $M$: trời mưa ($P(M) = 0{,}3$); $K$: kẹt xe ($P(K|M) = 0{,}8$).",
+      "Cần tính $P(MK) = P(M)\\cdot P(K|M)$.",
+      "Thay số: $0{,}3 \\times 0{,}8 = 0{,}24$."
+    ],
+    "solution": {
+      "text": "$P(MK) = 0{,}3 \\times 0{,}8 = 0{,}24$."
+    },
+    "feedback": {
+      "correct_message": "Gọn đẹp $24\\%$!",
+      "diagnostic_explanation": "C là $P(\\text{mưa và KHÔNG kẹt xe}) = 0{,}3 \\times 0{,}2 = 0{,}06$."
+    },
+    "metadata": {
+      "id6": "2D6V1-2",
+      "grade": 12,
+      "subject_code": "2D6",
+      "chapter_num": 6,
+      "difficulty": "van_dung",
+      "content_focus": "thuc_te",
+      "node_role": null,
+      "xp_reward": 20,
+      "source": "Exambank 2D6V1-4",
+      "error_tags": [
+        "loi_tinh_toan"
+      ]
+    }
+  },
+  {
+    "id": "v2_g12_b18_s3_4",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b18",
+    "stage": 3,
+    "prompt": {
+      "text": "Một học sinh làm $2$ câu trắc nghiệm liên tiếp: xác suất làm đúng câu $1$ là $0{,}6$; nếu đúng câu $1$ thì xác suất đúng câu $2$ là $0{,}7$. Tính $P(\\text{đúng cả 2})$ và $P(\\text{đúng câu 1, sai câu 2})$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "P(D_1 D_2) = 0{,}6\\cdot 0{,}7 = \\placeholder[s1]{},\\qquad P(D_1 S_2) = 0{,}6\\cdot \\placeholder[s2]{} = \\placeholder[s3]{}",
+      "word_bank": [
+        "0{,}3",
+        "0{,}24",
+        "0{,}28",
+        "0{,}42",
+        "0{,}7",
+        "0{,}18"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "accepted_answers": [
+            "0{,}42"
+          ]
+        },
+        {
+          "slot_id": "s2",
+          "accepted_answers": [
+            "0{,}3"
+          ]
+        },
+        {
+          "slot_id": "s3",
+          "accepted_answers": [
+            "0{,}18"
+          ]
+        }
+      ]
+    },
+    "socratic_hints": [
+      "$P(D_1 D_2) = 0{,}6 \\cdot 0{,}7 = 0{,}42$.",
+      "Nếu đã đúng câu $1$, xác suất **sai** câu $2$ là $1 - 0{,}7 = 0{,}3$.",
+      "$P(D_1 S_2) = 0{,}6 \\cdot 0{,}3 = 0{,}18$."
+    ],
+    "solution": {
+      "text": "$P(D_1 D_2) = 0{,}42$ và $P(D_1 S_2) = 0{,}18$. (Cộng lại đúng bằng $P(D_1) = 0{,}6$!)"
+    },
+    "feedback": {
+      "correct_message": "Cộng lại $0{,}42 + 0{,}18 = 0{,}6 = P(D_1)$ chuẩn không lệch li nào!",
+      "diagnostic_explanation": "Nhớ kiểm tra tổng hai nhánh xuất phát từ $D_1$ luôn bằng $P(D_1)$."
+    },
+    "metadata": {
+      "id6": "2D6V1-2",
+      "grade": 12,
+      "subject_code": "2D6",
+      "chapter_num": 6,
+      "difficulty": "van_dung",
+      "content_focus": "thuc_te",
+      "node_role": null,
+      "xp_reward": 20,
+      "source": "Exambank 2D6V1-4",
+      "error_tags": [
+        "loi_tinh_toan"
+      ]
+    }
+  },
+  {
+    "id": "v2_g12_b18_s3_5",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g12-b18",
+    "stage": 3,
+    "prompt": {
+      "text": "Một hộp thư chứa **$1\\,000$ email**, trong đó **$30\\%$** là email quảng cáo. Bộ lọc thông minh phát hiện chính xác **$80\\%$** số email quảng cáo (đánh dấu vào mục Spam).",
+      "assets": []
+    },
+    "interaction_data": {
+      "sub_steps": [
+        {
+          "step_type": "mcq",
+          "question": "Bước 1: Gọi $Q$ là biến cố \"email quảng cáo\" và $S$ là biến cố \"bị đánh dấu Spam\". Con số $80\\%$ tương ứng với:",
+          "options": [
+            "$P(S|Q) = 0{,}8$",
+            "$P(Q|S) = 0{,}8$",
+            "$P(QS) = 0{,}8$",
+            "$P(S) = 0{,}8$"
+          ],
+          "correct_index": 0
+        },
+        {
+          "step_type": "mcq",
+          "question": "Bước 2: Xác suất $P(Q\\cap S)$ (một email ngẫu nhiên vừa là quảng cáo vừa bị lọc vào Spam) bằng:",
+          "options": [
+            "$0{,}24$",
+            "$0{,}50$",
+            "$0{,}06$",
+            "$0{,}30$"
+          ],
+          "correct_index": 0
+        },
+        {
+          "step_type": "numeric_input",
+          "question": "Bước 3: Số email quảng cáo dự kiến bị đưa vào mục Spam trong $1\\,000$ email là bao nhiêu?",
+          "correct_answer": "240",
+          "tolerance": 0.01,
+          "keypad_mode": "standard"
+        }
+      ]
+    },
+    "socratic_hints": [
+      "\"Trong số email quảng cáo có $80\\%$ bị đánh dấu Spam\" chính là $P(S|Q) = 0{,}8$.",
+      "Quy tắc nhân: $P(QS) = P(Q)\\cdot P(S|Q) = 0{,}3 \\times 0{,}8 = 0{,}24$.",
+      "Nhân với tổng $1\\,000$ email: $1\\,000 \\times 0{,}24 = 240$ email."
+    ],
+    "solution": {
+      "text": "$P(S|Q) = 0{,}8 \\Rightarrow P(QS) = 0{,}3 \\times 0{,}8 = 0{,}24 \\Rightarrow 1\\,000 \\times 0{,}24 = 240$ email."
+    },
+    "feedback": {
+      "correct_message": "Ứng dụng AI lọc Spam cực kỳ gần gũi và chuẩn xác!",
+      "diagnostic_explanation": "Để ý sự khác nhau giữa $P(S|Q)$ (tỷ lệ bắt trúng) và $P(Q|S)$ (độ chính xác khi báo Spam — học ở Bài 19!)."
+    },
+    "metadata": {
+      "id6": "2D6V1-2",
+      "grade": 12,
+      "subject_code": "2D6",
+      "chapter_num": 6,
+      "difficulty": "van_dung",
+      "content_focus": "thuc_te",
+      "node_role": null,
+      "xp_reward": 20,
+      "source": "Exambank 2D6V1-4",
+      "error_tags": [
+        "loi_tinh_toan"
+      ]
+    }
+  },
+  {
+    "id": "v2_g12_b18_s3_6",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g12-b18",
+    "stage": 3,
+    "prompt": {
+      "text": "Một xạ thủ bắn $2$ phát: xác suất trúng phát $1$ là $0{,}7$; nếu trúng phát $1$ thì trúng phát $2$ là $0{,}8$; nếu **trượt** phát $1$ thì trúng phát $2$ là $0{,}5$. Xác suất **trượt phát $1$ và trúng phát $2$** là:",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Xác suất trượt phát $1$: $P(\\bar{A}_1) = 1 - 0{,}7 = \\placeholder[p1]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Nhân với xác suất trúng phát $2$ khi trượt phát $1$: $P(\\bar{A}_1 A_2) = 0{,}3\\cdot 0{,}5 = \\placeholder[ans]{}$."
+          }
+        ],
+        "slots": {
+          "p1": {
+            "accepted": [
+              "0,3",
+              "0.3",
+              "0{,}3"
+            ],
+            "bank": [
+              "0{,}3",
+              "0{,}7",
+              "0{,}5",
+              "0{,}2"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "0,15",
+              "0.15",
+              "0{,}15"
+            ],
+            "bank": [
+              "0{,}15",
+              "0{,}35",
+              "0{,}56",
+              "0{,}24"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Xác suất **trượt** phát $1$: $P(\\bar{A}_1) = 1 - 0{,}7 = 0{,}3$.",
+      "Biết trượt phát $1$, xác suất trúng phát $2$: $P(A_2|\\bar{A}_1) = 0{,}5$.",
+      "Nhân lại: $0{,}3 \\times 0{,}5 = 0{,}15$."
+    ],
+    "solution": {
+      "text": "$P(\\bar{A}_1 A_2) = (1 - 0{,}7)\\cdot 0{,}5 = 0{,}3 \\times 0{,}5 = 0{,}15$."
+    },
+    "feedback": {
+      "correct_message": "Chốt gọn nhánh bắn bia!",
+      "diagnostic_explanation": "C là trúng cả 2 phát ($0{,}56$); D ($0{,}24$) là lấy nhầm $0{,}3\\cdot 0{,}8$ thay vì $0{,}3\\cdot 0{,}5$."
+    },
+    "metadata": {
+      "id6": "2D6V1-2",
+      "grade": 12,
+      "subject_code": "2D6",
+      "chapter_num": 6,
+      "difficulty": "van_dung",
+      "content_focus": "thuc_te",
+      "node_role": null,
+      "xp_reward": 20,
+      "source": "Exambank 2D6V1-4",
+      "error_tags": [
+        "loi_tinh_toan"
+      ]
+    }
+  },
+  {
+    "id": "v2_g12_b18_s3_7",
+    "type": "noise_filter_sufficiency",
+    "status": "published",
+    "topic_id": "g12-b18",
+    "stage": 3,
+    "prompt": {
+      "text": "Để tính xác suất chọn trúng $1$ bạn **thích bóng chuyền trong nhóm học sinh nữ** của lớp, chọn đúng **2 dữ kiện cần thiết** (bằng cách loại dữ kiện thừa).",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "noise_filter",
+      "segments": [
+        {
+          "id": "d1",
+          "text": "Số học sinh nữ thích bóng chuyền",
+          "is_essential": true
+        },
+        {
+          "id": "d2",
+          "text": "Tổng số học sinh nữ của lớp",
+          "is_essential": true
+        },
+        {
+          "id": "d3",
+          "text": "Số học sinh nam thích bóng đá",
+          "is_essential": false
+        },
+        {
+          "id": "d4",
+          "text": "Chiều cao trung bình của lớp",
+          "is_essential": false
+        },
+        {
+          "id": "d5",
+          "text": "Số buổi tập bóng chuyền mỗi tuần",
+          "is_essential": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Cần tính $P(\\text{Bóng chuyền}|\\text{Nữ}) = \\dfrac{n(\\text{Nữ thích BC})}{n(\\text{Nữ})}$.",
+      "Chỉ cần $2$ con số về nhóm nữ.",
+      "Loại bỏ 3 dữ kiện nhiễu còn lại."
+    ],
+    "solution": {
+      "text": "Chỉ cần số bạn nữ thích bóng chuyền và tổng số học sinh nữ."
+    },
+    "feedback": {
+      "correct_message": "Lọc gọn dữ kiện nhiễu thực tế!",
+      "diagnostic_explanation": "Khi đề đã cho phạm vi \"nhóm nữ\", mọi số liệu về nhóm nam đều thừa."
+    },
+    "metadata": {
+      "id6": "2D6V1-2",
+      "grade": 12,
+      "subject_code": "2D6",
+      "chapter_num": 6,
+      "difficulty": "van_dung",
+      "content_focus": "thuc_te",
+      "node_role": null,
+      "xp_reward": 20,
+      "source": "Exambank 2D6V1-4",
+      "error_tags": [
+        "nhieu_du_kien"
+      ]
+    }
+  },
+  {
+    "id": "v2_g12_b18_s4_1",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b18",
+    "stage": 4,
+    "prompt": {
+      "text": "Gieo $2$ con xúc xắc cân đối. Biết **tổng số chấm bằng $8$**, tính xác suất để có **ít nhất $1$ con ra mặt $6$**.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "B = \\{(2;6),(3;5),(4;4),(5;3),(6;2)\\} \\implies n(B) = \\placeholder[s1]{} \\implies P = \\dfrac{\\placeholder[s2]{}}{5}",
+      "word_bank": [
+        "2",
+        "1",
+        "4",
+        "5"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "accepted_answers": [
+            "5"
+          ]
+        },
+        {
+          "slot_id": "s2",
+          "accepted_answers": [
+            "2"
+          ]
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Liệt kê đủ các cặp $(x; y)$ có tổng $x + y = 8$: $(2;6), (3;5), (4;4), (5;3), (6;2)$ — có **$5$** cặp.",
+      "Các cặp có mặt $6$: $(2;6)$ và $(6;2)$ — có **$2$** cặp (phân biệt thứ tự 2 con xúc xắc!).",
+      "Vậy $P = \\dfrac{2}{5}$."
+    ],
+    "solution": {
+      "text": "$n(B) = 5$, $n(AB) = |\\{(2;6),(6;2)\\}| = 2 \\Rightarrow P = \\dfrac{2}{5}$."
+    },
+    "feedback": {
+      "correct_message": "Phân biệt chính xác $(2;6)$ và $(6;2)$!",
+      "diagnostic_explanation": "Không gian mẫu thu gọn gồm $5$ cặp đồng khả năng, đừng quên đếm cả hai thứ tự."
+    },
+    "metadata": {
+      "id6": "2D6V1-2",
+      "grade": 12,
+      "subject_code": "2D6",
+      "chapter_num": 6,
+      "difficulty": "van_dung",
+      "content_focus": "nang_cao",
+      "node_role": null,
+      "xp_reward": 20,
+      "source": "Exambank 2D6V1-2",
+      "error_tags": [
+        "nham_mau_so"
+      ]
+    }
+  },
+  {
+    "id": "v2_g12_b18_s4_2",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b18",
+    "stage": 4,
+    "prompt": {
+      "text": "Cho $P(A) = 0{,}6$, $P(B) = 0{,}5$ và $P(\\bar{A}\\cap\\bar{B}) = 0{,}2$. Tính $P(A\\cup B)$, $P(AB)$ rồi suy ra $P(A|B)$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "P(A\\cup B) = 1 - 0{,}2 = \\placeholder[s1]{} \\implies P(AB) = \\placeholder[s2]{} \\implies P(A|B) = \\dfrac{0{,}3}{0{,}5} = \\placeholder[s3]{}",
+      "word_bank": [
+        "0{,}8",
+        "0{,}1",
+        "0{,}3",
+        "0{,}5",
+        "0{,}6",
+        "0{,}2"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "accepted_answers": [
+            "0{,}8"
+          ]
+        },
+        {
+          "slot_id": "s2",
+          "accepted_answers": [
+            "0{,}3"
+          ]
+        },
+        {
+          "slot_id": "s3",
+          "accepted_answers": [
+            "0{,}6"
+          ]
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Theo luật De Morgan: $\\overline{A\\cup B} = \\bar{A}\\cap\\bar{B} \\implies P(A\\cup B) = 1 - 0{,}2 = 0{,}8$.",
+      "Dùng công thức cộng: $P(AB) = 0{,}6 + 0{,}5 - 0{,}8 = 0{,}3$.",
+      "Cuối cùng: $P(A|B) = \\dfrac{0{,}3}{0{,}5} = 0{,}6$."
+    ],
+    "solution": {
+      "text": "$P(A\\cup B) = 0{,}8 \\Rightarrow P(AB) = 0{,}3 \\Rightarrow P(A|B) = \\dfrac{0{,}3}{0{,}5} = 0{,}6$."
+    },
+    "feedback": {
+      "correct_message": "Áp dụng luật De Morgan quá mượt!",
+      "diagnostic_explanation": "Nhớ rằng \"không $A$ và không $B$\" là biến cố đối của \"$A$ hoặc $B$\"."
+    },
+    "metadata": {
+      "id6": "2D6V1-2",
+      "grade": 12,
+      "subject_code": "2D6",
+      "chapter_num": 6,
+      "difficulty": "van_dung",
+      "content_focus": "nang_cao",
+      "node_role": null,
+      "xp_reward": 20,
+      "source": "Exambank 2D6V1-2",
+      "error_tags": [
+        "nham_cong_thuc"
+      ]
+    }
+  },
+  {
+    "id": "v2_g12_b18_s4_3",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b18",
+    "stage": 4,
+    "prompt": {
+      "text": "Cho hai biến cố **độc lập** $A, B$ có $P(A) = m$, $P(B) = 0{,}5$ và $P(A\\cup B) = 0{,}75$. Tìm tham số $m$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "m + 0{,}5 - \\placeholder[s1]{}m = 0{,}75 \\iff 0{,}5m = \\placeholder[s2]{} \\implies m = \\placeholder[s3]{}",
+      "word_bank": [
+        "0{,}25",
+        "0{,}5"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "accepted_answers": [
+            "0{,}5"
+          ]
+        },
+        {
+          "slot_id": "s2",
+          "accepted_answers": [
+            "0{,}25"
+          ]
+        },
+        {
+          "slot_id": "s3",
+          "accepted_answers": [
+            "0{,}5"
+          ]
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Vì $A, B$ độc lập nên $P(AB) = P(A)\\cdot P(B) = 0{,}5m$.",
+      "Thay vào công thức cộng: $m + 0{,}5 - 0{,}5m = 0{,}75$.",
+      "Rút gọn: $0{,}5m = 0{,}25 \\iff m = 0{,}5$."
+    ],
+    "solution": {
+      "text": "$0{,}5m + 0{,}5 = 0{,}75 \\iff m = 0{,}5$."
+    },
+    "feedback": {
+      "correct_message": "Chốt gọn tham số $m$!",
+      "diagnostic_explanation": "Kiểm tra lại: $0{,}5 + 0{,}5 - 0{,}25 = 0{,}75$ chính xác tuyệt đối!"
+    },
+    "metadata": {
+      "id6": "2D6V1-2",
+      "grade": 12,
+      "subject_code": "2D6",
+      "chapter_num": 6,
+      "difficulty": "van_dung",
+      "content_focus": "tham_so_m",
+      "node_role": null,
+      "xp_reward": 20,
+      "source": "Exambank 2D6V1-1",
+      "error_tags": [
+        "loi_tinh_toan"
+      ]
+    }
+  },
+  {
+    "id": "v2_g12_b18_s4_4",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g12-b18",
+    "stage": 4,
+    "prompt": {
+      "text": "Một gia đình có $2$ người con (giả sử sinh trai, gái đồng khả năng). Biết rằng trong $2$ con có **ít nhất $1$ bé gái**, xác suất để **cả $2$ đều là bé gái** bằng:",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Không gian mẫu thu gọn khi có ít nhất $1$ gái: $\\Omega_B = \\{GG, GT, TG\\}$ ($n(\\Omega_B) = \\placeholder[nb]{}$)."
+          },
+          {
+            "kind": "math",
+            "text": "Chỉ có $1$ trường hợp cả $2$ đều gái ($GG$), vậy $P = \\placeholder[ans]{}$."
+          }
+        ],
+        "slots": {
+          "nb": {
+            "accepted": [
+              "3"
+            ],
+            "bank": [
+              "3",
+              "4",
+              "2",
+              "1"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "\\dfrac{1}{3}",
+              "1/3"
+            ],
+            "bank": [
+              "\\dfrac{1}{3}",
+              "\\dfrac{1}{2}",
+              "\\dfrac{1}{4}",
+              "\\dfrac{2}{3}"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Không gian mẫu theo thứ tự sinh (con cả, con út): $\\{(T,T), (T,G), (G,T), (G,G)\\}$.",
+      "Biết có ít nhất 1 bé gái nên loại $(T,T)$, chỉ còn **$3$ trường hợp**: $\\{(T,G), (G,T), (G,G)\\}$.",
+      "Chỉ có $1$ trường hợp cả 2 đều là gái: $\\dfrac{1}{3}$."
+    ],
+    "solution": {
+      "text": "$n(B) = 3$, $n(AB) = 1 \\Rightarrow P = \\dfrac{1}{3}$."
+    },
+    "feedback": {
+      "correct_message": "Bài toán nghịch lý \"hai người con\" kinh điển thế giới!",
+      "diagnostic_explanation": "B là bẫy trực giác phổ biến nhất (nếu nói \"con **cả** là gái\" thì mới là $\\dfrac{1}{2}$)."
+    },
+    "metadata": {
+      "id6": "2D6V1-2",
+      "grade": 12,
+      "subject_code": "2D6",
+      "chapter_num": 6,
+      "difficulty": "van_dung",
+      "content_focus": "nang_cao",
+      "node_role": null,
+      "xp_reward": 20,
+      "source": "Exambank 2D6V1-4",
+      "error_tags": [
+        "nham_mau_so"
+      ]
+    }
+  },
+  {
+    "id": "v2_g12_b18_s4_5",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g12-b18",
+    "stage": 4,
+    "prompt": {
+      "text": "Một hộp có $6$ bi đỏ và $4$ bi xanh. Lấy lần lượt $2$ bi **không hoàn lại**. Xác suất để **viên bi thứ $2$ màu đỏ** là bao nhiêu **phần trăm** (%)? (chỉ nhập số nguyên)",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Theo công thức toàn phần: $P(D_2) = P(D_1)\\cdot P(D_2|D_1) + P(X_1)\\cdot P(D_2|X_1)$."
+          },
+          {
+            "kind": "math",
+            "text": "Thay số: $P(D_2) = \\dfrac{6}{10}\\cdot\\dfrac{\\placeholder[n1]{}}{9} + \\dfrac{4}{10}\\cdot\\dfrac{\\placeholder[n2]{}}{9} = \\dfrac{54}{90}$."
+          },
+          {
+            "kind": "math",
+            "text": "Đổi sang phần trăm: $P(D_2) = 0{,}6 = \\placeholder[ans]{}\\%$."
+          }
+        ],
+        "slots": {
+          "n1": {
+            "accepted": [
+              "5"
+            ],
+            "bank": [
+              "5",
+              "6",
+              "4",
+              "3"
+            ]
+          },
+          "n2": {
+            "accepted": [
+              "6"
+            ],
+            "bank": [
+              "6",
+              "5",
+              "4",
+              "3"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "60"
+            ],
+            "bank": [
+              "60",
+              "50",
+              "40",
+              "66"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Chia 2 trường hợp xung khắc theo viên bi thứ 1: (Đỏ 1, Đỏ 2) hoặc (Xanh 1, Đỏ 2).",
+      "$P(D_2) = \\dfrac{6}{10}\\cdot\\dfrac{5}{9} + \\dfrac{4}{10}\\cdot\\dfrac{6}{9} = \\dfrac{30 + 24}{90} = \\dfrac{54}{90}$.",
+      "Rút gọn $\\dfrac{54}{90} = \\dfrac{3}{5} = 60\\%$."
+    ],
+    "solution": {
+      "text": "$P(D_2) = \\dfrac{6}{10}\\cdot\\dfrac{5}{9} + \\dfrac{4}{10}\\cdot\\dfrac{6}{9} = \\dfrac{54}{90} = 0{,}6 = 60\\%$."
+    },
+    "feedback": {
+      "correct_message": "Tuyệt đẹp! Xác suất rút bi đỏ ở lần 2 vẫn **đúng bằng lần 1** ($60\\%$)!",
+      "diagnostic_explanation": "Kết quả bất biến: nếu không biết màu viên 1 thì xác suất viên 2 đỏ vẫn bằng $\\dfrac{6}{10} = 60\\%$."
+    },
+    "metadata": {
+      "id6": "2D6C1-2",
+      "grade": 12,
+      "subject_code": "2D6",
+      "chapter_num": 6,
+      "difficulty": "van_dung_cao",
+      "content_focus": "nang_cao",
+      "node_role": null,
+      "xp_reward": 30,
+      "source": "Exambank 2D6C1-3",
+      "error_tags": [
+        "loi_tinh_toan"
+      ]
+    }
+  },
+  {
+    "id": "v2_g12_b18_s4_6",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b18",
+    "stage": 4,
+    "prompt": {
+      "text": "Cho $P(B) = 0{,}4$, $P(A|B) = m$, $P(A|\\bar{B}) = 0{,}2$ và biết $P(A) = 0{,}32$. Tìm tham số $m$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "0{,}4m + \\placeholder[s1]{}\\cdot 0{,}2 = 0{,}32 \\iff 0{,}4m = \\placeholder[s2]{} \\implies m = \\placeholder[s3]{}",
+      "word_bank": [
+        "0{,}5",
+        "0{,}12",
+        "0{,}6",
+        "0{,}4",
+        "0{,}2",
+        "0{,}3"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "accepted_answers": [
+            "0{,}6"
+          ]
+        },
+        {
+          "slot_id": "s2",
+          "accepted_answers": [
+            "0{,}2"
+          ]
+        },
+        {
+          "slot_id": "s3",
+          "accepted_answers": [
+            "0{,}5"
+          ]
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Tách $P(A) = P(AB) + P(A\\bar{B}) = P(B)\\cdot P(A|B) + P(\\bar{B})\\cdot P(A|\\bar{B})$.",
+      "Chú ý $P(\\bar{B}) = 1 - 0{,}4 = 0{,}6$.",
+      "Giải: $0{,}4m + 0{,}12 = 0{,}32 \\iff 0{,}4m = 0{,}2 \\iff m = 0{,}5$."
+    ],
+    "solution": {
+      "text": "$0{,}4m + 0{,}6\\cdot 0{,}2 = 0{,}32 \\iff 0{,}4m = 0{,}2 \\iff m = 0{,}5$."
+    },
+    "feedback": {
+      "correct_message": "Đỉnh cao vận dụng cao! Đã sẵn sàng sang Bài 19 (Bayes)!",
+      "diagnostic_explanation": "Nhớ tính $P(\\bar{B}) = 1 - 0{,}4 = 0{,}6$ cho nhánh thứ hai."
+    },
+    "metadata": {
+      "id6": "2D6C1-2",
+      "grade": 12,
+      "subject_code": "2D6",
+      "chapter_num": 6,
+      "difficulty": "van_dung_cao",
+      "content_focus": "tham_so_m",
+      "node_role": null,
+      "xp_reward": 30,
+      "source": "Exambank 2D6C1-2",
+      "error_tags": [
+        "loi_tinh_toan"
+      ]
+    }
+  },
+  {
+    "id": "v2_g12_b18_s4_7",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b18",
+    "stage": 4,
+    "prompt": {
+      "text": "Bài **Về đích**: Một lớp có $100$ HS ($60$ nam, $40$ nữ). Biết có $24$ nam và $16$ nữ đạt học sinh giỏi Toán. So sánh $P(\\text{Giỏi}|\\text{Nam})$ và $P(\\text{Giỏi})$ để kiểm chứng tính độc lập.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "P(\\text{Giỏi}|\\text{Nam}) = \\dfrac{24}{\\placeholder[s1]{}} = 0{,}4,\\; P(\\text{Giỏi}) = \\dfrac{\\placeholder[s2]{}}{100} = 0{,}4 \\implies \\text{Hai biến cố } \\placeholder[s3]{}",
+      "word_bank": [
+        "\\text{xung khắc}",
+        "100",
+        "\\text{độc lập}",
+        "60",
+        "40",
+        "24"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "accepted_answers": [
+            "60"
+          ]
+        },
+        {
+          "slot_id": "s2",
+          "accepted_answers": [
+            "40"
+          ]
+        },
+        {
+          "slot_id": "s3",
+          "accepted_answers": [
+            "\\text{độc lập}"
+          ]
+        }
+      ]
+    },
+    "socratic_hints": [
+      "$P(\\text{Giỏi}|\\text{Nam}) = \\dfrac{24}{60} = 0{,}4$.",
+      "Tổng số HS giỏi Toán: $24 + 16 = 40 \\implies P(\\text{Giỏi}) = \\dfrac{40}{100} = 0{,}4$.",
+      "Vì $P(\\text{Giỏi}|\\text{Nam}) = P(\\text{Giỏi})$ nên hai biến cố **độc lập**."
+    ],
+    "solution": {
+      "text": "$P(\\text{Giỏi}|\\text{Nam}) = P(\\text{Giỏi}) = 0{,}4$ nên hai biến cố **độc lập** (thành tích giỏi Toán không phụ thuộc giới tính!)."
+    },
+    "feedback": {
+      "correct_message": "Về đích ngoạn mục! Đã làm chủ trọn vẹn Bài 18 — Xác suất có điều kiện!",
+      "diagnostic_explanation": "Xung khắc là $P(AB) = 0$, còn ở đây $P(AB) = 0{,}24 = 0{,}6\\cdot 0{,}4$ nên là độc lập."
+    },
+    "metadata": {
+      "id6": "2D6C1-2",
+      "grade": 12,
+      "subject_code": "2D6",
+      "chapter_num": 6,
+      "difficulty": "van_dung_cao",
+      "content_focus": "nang_cao",
+      "node_role": null,
+      "xp_reward": 30,
+      "source": "Exambank 2D6C1-4",
+      "error_tags": [
+        "nham_dieu_kien"
+      ]
+    }
+  }
+]

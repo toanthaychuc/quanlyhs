@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 225" width="420" height="225">
+<defs><marker id="aS" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#1e293b" /></marker><marker id="aRay" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#9d5c63" /></marker></defs>
+<rect width="420" height="225" rx="8" fill="#ffffff" />
+<text x="210" y="20" text-anchor="middle" font-size="12.5" font-weight="600" fill="#475569" font-family="system-ui, -apple-system, 'Be Vietnam Pro', sans-serif">Cột cao 6 m và bóng A' theo hướng S60°E</text>
+<line x1="168" y1="158" x2="168" y2="42" stroke="#1e293b" stroke-width="1.6" marker-end="url(#aS)" />
+<line x1="168" y1="158" x2="368" y2="158" stroke="#1e293b" stroke-width="1.6" marker-end="url(#aS)" />
+<line x1="168" y1="158" x2="88" y2="210" stroke="#1e293b" stroke-width="1.6" marker-end="url(#aS)" />
+<text x="176" y="46" font-size="12.5" fill="#1e293b" font-family="Georgia, 'Times New Roman', serif" font-style="italic">z</text>
+<text x="374" y="162" font-size="12.5" fill="#1e293b" font-family="Georgia, 'Times New Roman', serif" font-style="italic">y (E)</text>
+<text x="64" y="216" font-size="12.5" fill="#1e293b" font-family="Georgia, 'Times New Roman', serif" font-style="italic">x (S)</text>
+<line x1="168" y1="158" x2="168" y2="76" stroke="#0f766e" stroke-width="4" />
+<line x1="168" y1="158" x2="254" y2="188" stroke="#475569" stroke-width="2" stroke-dasharray="4 3" />
+<line x1="145" y1="53" x2="276" y2="210" stroke="#9d5c63" stroke-width="2.2" marker-end="url(#aRay)" />
+<circle cx="168" cy="76" r="4.5" fill="#0f766e" stroke="#fff" stroke-width="1.4" />
+<circle cx="254" cy="188" r="4.5" fill="#9d5c63" stroke="#fff" stroke-width="1.4" />
+<text x="180" y="79" font-size="11.5" font-weight="700" fill="#0f766e" font-family="system-ui, -apple-system, 'Be Vietnam Pro', sans-serif">A(0; 0; 6)</text>
+<text x="266" y="191" font-size="11.5" font-weight="700" fill="#9d5c63" font-family="system-ui, -apple-system, 'Be Vietnam Pro', sans-serif">A'(3/2; 3√3/2; 0)</text>
+<text x="200" y="182" font-size="10.5" font-weight="700" fill="#475569" font-family="system-ui, -apple-system, 'Be Vietnam Pro', sans-serif">3 m</text>
+<text x="166" y="196" font-size="10.5" font-weight="700" fill="#1e293b" font-family="system-ui, -apple-system, 'Be Vietnam Pro', sans-serif">60°</text>
+<text x="220" y="114" font-size="11" font-weight="700" fill="#9d5c63" font-family="system-ui, -apple-system, 'Be Vietnam Pro', sans-serif">tia nắng</text>
+</svg>

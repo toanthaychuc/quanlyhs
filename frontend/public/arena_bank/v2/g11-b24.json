@@ -1,0 +1,3807 @@
+[
+  {
+    "id": "v2_g11_b24_s1_1",
+    "type": "mcq",
+    "status": "published",
+    "topic_id": "g11-b24",
+    "stage": 1,
+    "metadata": {
+      "id6": "1H8N3-1",
+      "grade": 11,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Bài 24",
+      "error_tags": [
+        "bay_ly_thuyet"
+      ]
+    },
+    "prompt": {
+      "text": "Số đo góc giữa đường thẳng $d$ và mặt phẳng $(P)$ luôn thuộc đoạn nào dưới đây?",
+      "assets": []
+    },
+    "interaction_data": {
+      "layout": "list",
+      "options": [
+        {
+          "id": "A",
+          "text": "$[0^\\circ;\\; 90^\\circ]$",
+          "is_true": true
+        },
+        {
+          "id": "B",
+          "text": "$[0^\\circ;\\; 180^\\circ]$",
+          "is_true": false
+        },
+        {
+          "id": "C",
+          "text": "$(0^\\circ;\\; 90^\\circ)$",
+          "is_true": false
+        },
+        {
+          "id": "D",
+          "text": "$(0^\\circ;\\; 180^\\circ)$",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Góc giữa đường thẳng và mặt phẳng có thể bằng $0^\\circ$ hoặc $90^\\circ$ không?",
+      "Khi $d \\parallel (P)$ hoặc $d \\subset (P)$ thì góc bằng $0^\\circ$; khi $d \\perp (P)$ thì góc bằng $90^\\circ$.",
+      "Nó không bao giờ vượt quá $90^\\circ$, nên đáp án là $[0^\\circ;\\; 90^\\circ]$."
+    ],
+    "solution": {
+      "text": "Theo định nghĩa SGK: $0^\\circ \\le (d, (P)) \\le 90^\\circ$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác! Góc giữa đường thẳng và mặt phẳng luôn nhọn, bằng $0^\\circ$ hoặc vuông.",
+      "diagnostic_explanation": "Cẩn thận đừng nhầm với khoảng mở $(0^\\circ; 90^\\circ)$ hoặc đoạn $[0^\\circ; 180^\\circ]$."
+    }
+  },
+  {
+    "id": "v2_g11_b24_s1_2",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g11-b24",
+    "stage": 1,
+    "metadata": {
+      "id6": "1H8N3-1",
+      "grade": 11,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Bài 24",
+      "error_tags": [
+        "nham_cong_thuc"
+      ]
+    },
+    "prompt": {
+      "text": "Hoàn thiện định nghĩa **góc giữa đường thẳng $d$ và mặt phẳng $(P)$** (khi $d$ không vuông góc với $(P)$):",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "\\text{Nếu } d \\perp (P) \\text{ thì } (d, (P)) = \\placeholder[s1]{} \\quad ; \\quad \\text{Nếu } d \\text{ không vuông góc } (P) \\text{ thì } (d, (P)) = \\placeholder[s2]{}",
+      "word_bank": [
+        "90^\\circ",
+        "(d, d')",
+        "0^\\circ",
+        "180^\\circ - (d, d')"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "accepted_answers": [
+            "90^\\circ"
+          ]
+        },
+        {
+          "slot_id": "s2",
+          "accepted_answers": [
+            "(d, d')"
+          ]
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Khi $d \\perp (P)$, đường thẳng tạo với mặt phẳng góc lớn nhất bằng $90^\\circ$.",
+      "Trong trường hợp còn lại, góc giữa $d$ và $(P)$ là góc giữa $d$ và hình chiếu vuông góc $d'$ của nó trên $(P)$.",
+      "Chọn `90°` và `(d, d')`."
+    ],
+    "solution": {
+      "text": "Nếu $d \\perp (P)$ thì $(d,(P)) = 90^\\circ$; nếu không, $(d,(P)) = (d, d')$ với $d'$ là hình chiếu vuông góc của $d$ lên $(P)$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Tuyệt vời! Nắm chắc $d'$ là hình chiếu vuông góc thì làm bài nào cũng trôi.",
+      "diagnostic_explanation": "Nhớ rằng hình chiếu vuông góc $d'$ xác định duy nhất khi $d$ không vuông góc với $(P)$."
+    }
+  },
+  {
+    "id": "v2_g11_b24_s1_3",
+    "type": "mcq",
+    "status": "published",
+    "topic_id": "g11-b24",
+    "stage": 1,
+    "metadata": {
+      "id6": "1H8N3-1",
+      "grade": 11,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Bài 24",
+      "error_tags": [
+        "bay_ly_thuyet"
+      ]
+    },
+    "prompt": {
+      "text": "Nếu đường thẳng $d$ **không vuông góc** với mặt phẳng $(P)$, phép chiếu vuông góc của $d$ lên $(P)$ là:",
+      "assets": []
+    },
+    "interaction_data": {
+      "layout": "list",
+      "options": [
+        {
+          "id": "A",
+          "text": "Một đường thẳng nằm trong $(P)$",
+          "is_true": true
+        },
+        {
+          "id": "B",
+          "text": "Một điểm duy nhất thuộc $(P)$",
+          "is_true": false
+        },
+        {
+          "id": "C",
+          "text": "Một tia nằm trong $(P)$",
+          "is_true": false
+        },
+        {
+          "id": "D",
+          "text": "Một đoạn thẳng có độ dài bằng nửa $d$",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Chỉ khi nào $d \\perp (P)$ thì mọi điểm trên $d$ mới chiếu về cùng một điểm?",
+      "Khi $d$ không vuông góc với $(P)$, mặt phẳng chứa $d$ và vuông góc với $(P)$ cắt $(P)$ theo một giao tuyến duy nhất.",
+      "Giao tuyến đó là một đường thẳng nằm trong $(P)$."
+    ],
+    "solution": {
+      "text": "Hình chiếu vuông góc của đường thẳng $d$ (không vuông góc $(P)$) lên $(P)$ là một đường thẳng $d' \\subset (P)$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn! Chỉ khi $d \\perp (P)$ thì hình chiếu mới suy biến thành 1 điểm.",
+      "diagnostic_explanation": "Đừng nhầm trường hợp $d \\perp (P)$ (chiếu ra 1 điểm) với trường hợp $d$ không vuông góc."
+    }
+  },
+  {
+    "id": "v2_g11_b24_s1_4",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g11-b24",
+    "stage": 1,
+    "metadata": {
+      "id6": "1H8N3-1",
+      "grade": 11,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Bài 24",
+      "error_tags": [
+        "nham_cong_thuc"
+      ]
+    },
+    "prompt": {
+      "text": "Cho đường thẳng $a$ nằm trong $(P)$ và đường thẳng $b$ không nằm trong $(P)$, không vuông góc với $(P)$, có hình chiếu vuông góc trên $(P)$ là $b'$. Hoàn thiện **Định lí ba đường vuông góc**:",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "a \\perp b \\iff \\placeholder[s1]{} \\qquad \\text{(với } a \\subset (P)\\text{, } b' \\text{ là hình chiếu của } b \\text{ lên } (P)\\text{)}",
+      "word_bank": [
+        "a \\perp b'",
+        "a \\parallel b'",
+        "a \\perp (P)",
+        "b \\perp (P)"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "accepted_answers": [
+            "a \\perp b'"
+          ]
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Định lí ba đường vuông góc nối mối quan hệ vuông góc của đường xiên $b$ với hình chiếu $b'$ của nó.",
+      "Một đường $a \\subset (P)$ vuông góc với đường xiên $b$ khi và chỉ khi nó vuông góc với hình chiếu $b'$.",
+      "Điền `a ⊥ b'`."
+    ],
+    "solution": {
+      "text": "Định lí ba đường vuông góc: Với $a \\subset (P)$ và $b'$ là hình chiếu vuông góc của $b$ lên $(P)$ thì $a \\perp b \\iff a \\perp b'$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! Định lí ba đường vuông góc là vũ khí siêu mạnh trong hình không gian 11.",
+      "diagnostic_explanation": "Nhớ đúng điều kiện: $a$ phải nằm trong mặt phẳng chiếu $(P)$!"
+    }
+  },
+  {
+    "id": "v2_g11_b24_s1_5",
+    "type": "speed_match",
+    "status": "published",
+    "topic_id": "g11-b24",
+    "stage": 1,
+    "metadata": {
+      "id6": "1H8N3-1",
+      "grade": 11,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Bài 24",
+      "error_tags": [
+        "bay_ly_thuyet"
+      ]
+    },
+    "prompt": {
+      "text": "Ghép nhanh **vị trí tương đối** của đường thẳng $d$ và mặt phẳng $(P)$ với **kết quả chiếu / góc** tương ứng:",
+      "assets": []
+    },
+    "interaction_data": {
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "$d \\subset (P)$",
+          "right": "$(d, (P)) = 0^\\circ$"
+        },
+        {
+          "id": "p2",
+          "left": "$d \\parallel (P)$",
+          "right": "Chiếu ra đường thẳng $d' \\parallel d$"
+        },
+        {
+          "id": "p3",
+          "left": "$d \\perp (P)$",
+          "right": "Chiếu ra đúng 1 điểm"
+        },
+        {
+          "id": "p4",
+          "left": "$d$ cắt $(P)$ tại $O$, không $\\perp$",
+          "right": "$(d, (P)) = (d, d') \\in (0^\\circ; 90^\\circ)$"
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Xét từng vị trí: nằm trong, song song, vuông góc, cắt xiên.",
+      "Khi $d \\parallel (P)$ thì $d' \\parallel d$ nên góc cũng bằng $0^\\circ$.",
+      "Khi $d \\perp (P)$ thì toàn bộ đường thẳng $d$ dồn vào đúng giao điểm."
+    ],
+    "solution": {
+      "text": "Nắm trọn 4 trường hợp cơ bản của phép chiếu vuông góc và góc đường – mặt.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Phản xạ lý thuyết cực nhanh!",
+      "diagnostic_explanation": "Lưu ý phân biệt $d \\parallel (P)$ (chiếu ra $d' \\parallel d$) và $d \\perp (P)$ (chiếu ra 1 điểm)."
+    }
+  },
+  {
+    "id": "v2_g11_b24_s1_6",
+    "type": "swipe_true_false",
+    "status": "published",
+    "topic_id": "g11-b24",
+    "stage": 1,
+    "metadata": {
+      "id6": "1H8H3-1",
+      "grade": 11,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "Exambank 1H8H3-1",
+      "error_tags": [
+        "bay_ly_thuyet"
+      ]
+    },
+    "prompt": {
+      "text": "Quẹt Đúng / Sai cho các nhận định sau về **phép chiếu vuông góc** lên mặt phẳng $(P)$:",
+      "assets": []
+    },
+    "interaction_data": {
+      "statements": [
+        {
+          "stmt_id": "t1",
+          "text": "Phép chiếu vuông góc bảo toàn thứ tự ba điểm thẳng hàng (nếu không cùng vuông góc $(P)$).",
+          "is_true": true
+        },
+        {
+          "stmt_id": "t2",
+          "text": "Độ dài hình chiếu vuông góc $A'B'$ của đoạn $AB$ lên $(P)$ luôn nhỏ hơn hoặc bằng $AB$.",
+          "is_true": true
+        },
+        {
+          "stmt_id": "t3",
+          "text": "Hình chiếu vuông góc của hai đường thẳng song song lên $(P)$ luôn là hai đường thẳng song song.",
+          "is_true": false
+        },
+        {
+          "stmt_id": "t4",
+          "text": "Hình chiếu vuông góc của một tam giác lên $(P)$ có thể suy biến thành một đoạn thẳng.",
+          "is_true": true
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Nghĩ xem hai đường thẳng song song cùng vuông góc với $(P)$ thì chiếu ra gì?",
+      "Chúng chiếu ra hai điểm phân biệt! Và một tam giác nằm trong mặt phẳng vuông góc với $(P)$ sẽ chiếu ra đoạn thẳng.",
+      "Câu 3 sai, 3 câu còn lại đúng."
+    ],
+    "solution": {
+      "text": "T1, T2, T4 đúng; T3 sai vì nếu cả hai đường cùng vuông góc với $(P)$ thì hình chiếu là hai điểm phân biệt (hoặc hai đường trùng nhau nếu cùng thuộc mặt phẳng vuông góc $(P)$).",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Rất tỉnh táo trước bẫy \"luôn song song\"!",
+      "diagnostic_explanation": "Trong không gian, phải kiểm tra trường hợp suy biến (cùng vuông góc $(P)$ hoặc cùng nằm trong mặt phẳng vuông góc $(P)$)."
+    }
+  },
+  {
+    "id": "v2_g11_b24_s1_7",
+    "type": "bucket_sorting",
+    "status": "published",
+    "topic_id": "g11-b24",
+    "stage": 1,
+    "metadata": {
+      "id6": "1H8H3-1",
+      "grade": 11,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Bài 24",
+      "error_tags": [
+        "bay_ly_thuyet"
+      ]
+    },
+    "prompt": {
+      "text": "Phân loại các kết quả sau vào đúng nhóm **Đúng** hoặc **Sai** khi chiếu vuông góc đoạn thẳng $AB$ (dài $a$) lên $(P)$:",
+      "assets": []
+    },
+    "interaction_data": {
+      "buckets": [
+        {
+          "id": "true_b",
+          "label": "Có thể xảy ra"
+        },
+        {
+          "id": "false_b",
+          "label": "Không thể xảy ra"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "content": "$A'B' = a$",
+          "correct_bucket_id": "true_b"
+        },
+        {
+          "id": "i2",
+          "content": "$A'B' = 0$",
+          "correct_bucket_id": "true_b"
+        },
+        {
+          "id": "i3",
+          "content": "$A'B' = \\dfrac{a}{2}$",
+          "correct_bucket_id": "true_b"
+        },
+        {
+          "id": "i4",
+          "content": "$A'B' = a\\sqrt{2}$",
+          "correct_bucket_id": "false_b"
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Độ dài hình chiếu liên hệ với $AB$ qua công thức $A'B' = AB \\cdot \\cos\\varphi$.",
+      "Vì $0 \\le \\cos\\varphi \\le 1$ nên $0 \\le A'B' \\le a$.",
+      "So sánh $\\sqrt{2} \\approx 1{,}41 > 1$ nên không thể xảy ra."
+    ],
+    "solution": {
+      "text": "Ta luôn có $A'B' = AB\\cos\\varphi \\le AB = a$, nên $A'B' = a\\sqrt{2}$ không thể xảy ra.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác! Hình chiếu không bao giờ dài hơn đoạn gốc.",
+      "diagnostic_explanation": "Kiểm tra $0 \\le \\cos\\varphi \\le 1$ là loại ngay giá trị lớn hơn $a$."
+    }
+  },
+  {
+    "id": "v2_g11_b24_drill_1",
+    "type": "speed_match",
+    "status": "published",
+    "topic_id": "g11-b24",
+    "stage": 1,
+    "metadata": {
+      "id6": "1H8N3-2",
+      "grade": 11,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Bài 24",
+      "error_tags": [
+        "nham_hinh_chieu"
+      ],
+      "node_role": "drill"
+    },
+    "prompt": {
+      "text": "Quan sát hình chóp $S.ABCD$ có **$SA \\perp (ABCD)$**. Ghép mỗi cạnh bên với **hình chiếu vuông góc** của nó lên mặt đáy $(ABCD)$:",
+      "assets": [
+        "/arena_bank/v2/assets/g11-b22_pyramid_sabcd.svg"
+      ]
+    },
+    "interaction_data": {
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "Cạnh $SB$",
+          "right": "Đoạn $AB$"
+        },
+        {
+          "id": "p2",
+          "left": "Cạnh $SC$",
+          "right": "Đoạn $AC$"
+        },
+        {
+          "id": "p3",
+          "left": "Cạnh $SD$",
+          "right": "Đoạn $AD$"
+        },
+        {
+          "id": "p4",
+          "left": "Cạnh $SA$",
+          "right": "Điểm $A$"
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Vì $SA \\perp (ABCD)$ nên hình chiếu vuông góc của $S$ lên $(ABCD)$ chính là chân đường cao $A$.",
+      "Các điểm $B, C, D$ nằm sẵn trên $(ABCD)$ nên hình chiếu của chúng là chính nó.",
+      "Nối $A$ với $B, C, D$ ta được $AB, AC, AD$."
+    ],
+    "solution": {
+      "text": "Khi $SA \\perp (ABCD)$: $S \\mapsto A$, $B \\mapsto B$, $C \\mapsto C$, $D \\mapsto D$, nên $SB \\mapsto AB$, $SC \\mapsto AC$, $SD \\mapsto AD$, $SA \\mapsto A$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Nhìn hình cực chuẩn! Xác định chân đường cao $A$ là xong cả bài.",
+      "diagnostic_explanation": "Luôn hỏi câu đầu tiên: \"Điểm nào trên đường thẳng đã nằm sẵn trong mặt phẳng?\" và \"Chân đường cao từ đỉnh còn lại ở đâu?\""
+    }
+  },
+  {
+    "id": "v2_g11_b24_drill_2",
+    "type": "speed_match",
+    "status": "published",
+    "topic_id": "g11-b24",
+    "stage": 1,
+    "metadata": {
+      "id6": "1H8N3-2",
+      "grade": 11,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Bài 24",
+      "error_tags": [
+        "nham_hinh_chieu"
+      ],
+      "node_role": "drill"
+    },
+    "prompt": {
+      "text": "Quan sát **hình lập phương $ABCD.A'B'C'D'$**. Ghép mỗi đoạn thẳng với **hình chiếu vuông góc** của nó lên mặt đáy $(ABCD)$:",
+      "assets": [
+        "/arena_bank/v2/assets/g11-b22_cube.svg"
+      ]
+    },
+    "interaction_data": {
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "$A'C$",
+          "right": "$AC$"
+        },
+        {
+          "id": "p2",
+          "left": "$B'D$",
+          "right": "$BD$"
+        },
+        {
+          "id": "p3",
+          "left": "$A'B$",
+          "right": "$AB$"
+        },
+        {
+          "id": "p4",
+          "left": "$C'D$",
+          "right": "$CD$"
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Trong hình lập phương, mọi cạnh bên $AA', BB', CC', DD'$ đều vuông góc với đáy $(ABCD)$.",
+      "Do đó hình chiếu của $A', B', C', D'$ lên $(ABCD)$ lần lượt là $A, B, C, D$.",
+      "Chỉ cần bỏ dấu phẩy ở đỉnh trên!"
+    ],
+    "solution": {
+      "text": "Chiếu xuống đáy $(ABCD)$: $A' \\mapsto A$, $B' \\mapsto B$, $C' \\mapsto C$, $D' \\mapsto D$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Rất nhanh! Với hình lập phương, chiếu xuống đáy chỉ cần hạ dấu phẩy.",
+      "diagnostic_explanation": "Áp dụng tương tự cho mọi hình hộp chữ nhật và lăng trụ đứng."
+    }
+  },
+  {
+    "id": "v2_g11_b24_drill_3",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g11-b24",
+    "stage": 1,
+    "metadata": {
+      "id6": "1H8H3-2",
+      "grade": 11,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Bài 24",
+      "error_tags": [
+        "nham_cong_thuc"
+      ],
+      "node_role": "drill"
+    },
+    "prompt": {
+      "text": "Điền tỉ số lượng giác đúng để hoàn thiện **mẹo tính nhanh góc $\\varphi = (SB, (ABCD))$** trong tam giác $SAB$ vuông tại $A$ ($SA \\perp (ABCD)$):",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "\\tan\\varphi = \\dfrac{\\placeholder[s1]{}}{\\placeholder[s2]{}} \\quad ; \\quad \\sin\\varphi = \\dfrac{\\placeholder[s3]{}}{SB}",
+      "word_bank": [
+        "SA",
+        "AB",
+        "SB",
+        "AD"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "accepted_answers": [
+            "SA"
+          ]
+        },
+        {
+          "slot_id": "s2",
+          "accepted_answers": [
+            "AB"
+          ]
+        },
+        {
+          "slot_id": "s3",
+          "accepted_answers": [
+            "SA"
+          ]
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Trong $\\triangle SAB$ vuông tại $A$, góc $\\varphi = \\widehat{SBA}$.",
+      "Cạnh **đối** của góc $B$ là đường cao $SA$; cạnh **kề** là hình chiếu $AB$; cạnh **huyền** là đường xiên $SB$.",
+      "Nhớ thần chú: $\\tan\\varphi = \\dfrac{\\text{đường cao}}{\\text{hình chiếu}}$, $\\sin\\varphi = \\dfrac{\\text{đường cao}}{\\text{đường xiên}}$."
+    ],
+    "solution": {
+      "text": "$\\tan\\widehat{SBA} = \\dfrac{SA}{AB}$ và $\\sin\\widehat{SBA} = \\dfrac{SA}{SB}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Thuộc lòng cặp công thức vàng $\\tan = \\dfrac{\\text{cao}}{\\text{chiếu}}$, $\\sin = \\dfrac{\\text{cao}}{\\text{xiên}}$!",
+      "diagnostic_explanation": "Đừng lộn cạnh đối và cạnh kề trong tam giác vuông tại chân đường cao."
+    }
+  },
+  {
+    "id": "v2_g11_b24_drill_4",
+    "type": "mcq",
+    "status": "published",
+    "topic_id": "g11-b24",
+    "stage": 1,
+    "metadata": {
+      "id6": "1H8N3-2",
+      "grade": 11,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "Exambank 1H8N3-2",
+      "error_tags": [
+        "nham_hinh_chieu"
+      ],
+      "node_role": "drill"
+    },
+    "prompt": {
+      "text": "Cho hình chóp $S.ABCD$ đáy là **hình vuông**, $SA \\perp (ABCD)$. Góc giữa đường thẳng **$SC$** và mặt phẳng **$(ABCD)$** là góc nào?",
+      "assets": [
+        "/arena_bank/v2/assets/g11-b22_pyramid_sabcd.svg"
+      ]
+    },
+    "interaction_data": {
+      "layout": "grid2",
+      "options": [
+        {
+          "id": "A",
+          "text": "$\\widehat{SCA}$",
+          "is_true": true
+        },
+        {
+          "id": "B",
+          "text": "$\\widehat{ASC}$",
+          "is_true": false
+        },
+        {
+          "id": "C",
+          "text": "$\\widehat{SCB}$",
+          "is_true": false
+        },
+        {
+          "id": "D",
+          "text": "$\\widehat{CSD}$",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Giao điểm của $SC$ với $(ABCD)$ là điểm $C$ — nên **đỉnh của góc phải nằm ở giữa là chữ $C$**!",
+      "Chân đường cao từ $S$ xuống $(ABCD)$ là $A$.",
+      "Vậy góc là $\\widehat{SCA}$."
+    ],
+    "solution": {
+      "text": "Hình chiếu của $SC$ lên $(ABCD)$ là $AC$ nên $(SC, (ABCD)) = (SC, AC) = \\widehat{SCA}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Đỉnh góc nằm ngay tại giao điểm $C$ — chuẩn xác!",
+      "diagnostic_explanation": "Mẹo không bao giờ sai: đỉnh của góc $(d, (P))$ luôn là **giao điểm** của $d$ và $(P)$."
+    }
+  },
+  {
+    "id": "v2_g11_b24_drill_5",
+    "type": "elimination_drill",
+    "status": "published",
+    "topic_id": "g11-b24",
+    "stage": 1,
+    "metadata": {
+      "id6": "1H8N3-2",
+      "grade": 11,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "Exambank 1H8N3-2",
+      "error_tags": [
+        "nham_hinh_chieu"
+      ],
+      "node_role": "drill"
+    },
+    "prompt": {
+      "text": "Cho hình chóp đều $S.ABCD$ tâm $O$ ($SO \\perp (ABCD)$). Chạm để **loại 2 góc chắc chắn SAI** đỉnh khi tìm $(SD, (ABCD))$:",
+      "assets": [
+        "/arena_bank/v2/assets/g11-b24_pyramid_so.svg"
+      ]
+    },
+    "interaction_data": {
+      "layout": "text_list",
+      "time_limit_sec": 18,
+      "eliminate_count": 2,
+      "options": [
+        {
+          "id": "A",
+          "text": "$\\widehat{SDO}$",
+          "is_obviously_wrong": false
+        },
+        {
+          "id": "B",
+          "text": "$\\widehat{DSO}$ (đỉnh $S$ không nằm trên đáy)",
+          "is_obviously_wrong": true
+        },
+        {
+          "id": "C",
+          "text": "$\\widehat{SDA}$",
+          "is_obviously_wrong": false
+        },
+        {
+          "id": "D",
+          "text": "$\\widehat{OSD}$ (đỉnh $S$ nằm ngoài đáy)",
+          "is_obviously_wrong": true
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Giao điểm của $SD$ với đáy là $D$, loại ngay góc có đỉnh khác $D$.",
+      "Vì $SO \\perp (ABCD)$ nên hình chiếu của $S$ là $O$, không phải $A$ hay $C$.",
+      "Góc đúng là $\\widehat{SDO}$."
+    ],
+    "solution": {
+      "text": "Vì $SO \\perp (ABCD)$ nên $OD$ là hình chiếu của $SD$ lên $(ABCD)$, do đó $(SD, (ABCD)) = \\widehat{SDO}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác! Trong chóp đều, nhớ chân đường cao là tâm $O$ chứ không phải $A$.",
+      "diagnostic_explanation": "Quan sát kỹ giả thiết: chóp đều có $SO \\perp (ABCD)$ nên hình chiếu của $S$ là $O$."
+    }
+  },
+  {
+    "id": "v2_g11_b24_drill_6",
+    "type": "swipe_true_false",
+    "status": "published",
+    "topic_id": "g11-b24",
+    "stage": 1,
+    "metadata": {
+      "id6": "1H8H3-2",
+      "grade": 11,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "Exambank 1H8H3-2",
+      "error_tags": [
+        "nham_hinh_chieu"
+      ],
+      "node_role": "drill"
+    },
+    "prompt": {
+      "text": "Cho hình chóp $S.ABCD$ có đáy **hình chữ nhật** và $SA \\perp (ABCD)$. Quẹt Đúng / Sai cho các khẳng định về hình chiếu:",
+      "assets": [
+        "/arena_bank/v2/assets/g11-b22_pyramid_sabcd.svg"
+      ]
+    },
+    "interaction_data": {
+      "statements": [
+        {
+          "stmt_id": "t1",
+          "text": "Hình chiếu vuông góc của $SC$ lên mặt phẳng $(SAB)$ là $SB$.",
+          "is_true": true
+        },
+        {
+          "stmt_id": "t2",
+          "text": "Hình chiếu vuông góc của $SC$ lên mặt phẳng $(SAD)$ là $SD$.",
+          "is_true": true
+        },
+        {
+          "stmt_id": "t3",
+          "text": "Hình chiếu vuông góc của $SB$ lên mặt phẳng $(SAD)$ là $SD$.",
+          "is_true": false
+        },
+        {
+          "stmt_id": "t4",
+          "text": "Góc giữa $SC$ và $(SAB)$ là $\\widehat{CSB}$.",
+          "is_true": true
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Kiểm tra $BC \\perp (SAB)$: có $BC \\perp AB$ (hình chữ nhật) và $BC \\perp SA$ (do $SA \\perp$ đáy) $\\implies BC \\perp (SAB)$!",
+      "Vậy hình chiếu của $C$ lên $(SAB)$ là $B$, nên $SC \\mapsto SB$. Tương tự $CD \\perp (SAD)$ nên $SC \\mapsto SD$.",
+      "Còn $BA \\perp (SAD)$ nên $SB$ chiếu lên $(SAD)$ phải là $SA$, không phải $SD$!"
+    ],
+    "solution": {
+      "text": "T1, T2, T4 đúng; T3 sai vì $BA \\perp (SAD)$ nên hình chiếu của $SB$ lên $(SAD)$ là $SA$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Siêu chắc tay! Nhìn ra $BC \\perp (SAB)$ và $CD \\perp (SAD)$ là làm chủ cả dạng mặt bên.",
+      "diagnostic_explanation": "Khi chiếu lên mặt bên $(SAB)$, nhớ kiểm tra cạnh đáy nào vuông góc với $AB$ và $SA$."
+    }
+  },
+  {
+    "id": "v2_g11_b24_drill_7",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g11-b24",
+    "stage": 1,
+    "metadata": {
+      "id6": "1H8N3-1",
+      "grade": 11,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Bài 24",
+      "error_tags": [
+        "nham_cong_thuc"
+      ],
+      "node_role": "drill"
+    },
+    "prompt": {
+      "text": "Biết đường thẳng $\\Delta$ vuông góc với mặt phẳng $(P)$ và đường thẳng $d$ cắt $(P)$ tạo với $\\Delta$ góc **$(d, \\Delta) = 35^\\circ$**. Điền vào công thức tìm góc $(d, (P))$:",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "(d, (P)) = \\placeholder[s1]{} - (d, \\Delta) = 90^\\circ - 35^\\circ = \\placeholder[s2]{}",
+      "word_bank": [
+        "90^\\circ",
+        "180^\\circ",
+        "55^\\circ",
+        "145^\\circ"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "accepted_answers": [
+            "90^\\circ"
+          ]
+        },
+        {
+          "slot_id": "s2",
+          "accepted_answers": [
+            "55^\\circ"
+          ]
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Trong tam giác vuông tạo bởi giao điểm $O$, điểm $M \\in d$ và hình chiếu $H$ của $M$ trên $(P)$: đoạn $MH \\parallel \\Delta$.",
+      "Hai góc nhọn $\\widehat{MOH}$ và $\\widehat{OMH}$ phụ nhau (tổng bằng $90^\\circ$).",
+      "Vậy $(d, (P)) = 90^\\circ - 35^\\circ = 55^\\circ$."
+    ],
+    "solution": {
+      "text": "Vì $\\Delta \\perp (P)$ nên đường thẳng $d$ hợp với $(P)$ góc phụ với $(d, \\Delta)$: $(d,(P)) = 90^\\circ - 35^\\circ = 55^\\circ$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Tuyệt vời! Đây là góc phụ rất hay gặp khi đề bài cho sẵn đường vuông góc.",
+      "diagnostic_explanation": "Chú ý: dùng $90^\\circ - (d, \\Delta)$, KHÔNG phải $180^\\circ - (d, \\Delta)$!"
+    }
+  },
+  {
+    "id": "v2_g11_b24_p1_1",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b24",
+    "stage": 2,
+    "metadata": {
+      "id6": "1H8H3-1",
+      "grade": 11,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Bài 24",
+      "error_tags": [
+        "nham_cong_thuc"
+      ],
+      "node_role": "practice_1"
+    },
+    "prompt": {
+      "text": "Đoạn thẳng $AB$ có độ dài **$AB = 12$** tạo với mặt phẳng $(P)$ một góc **$60^\\circ$**. Gọi $A'B'$ là hình chiếu vuông góc của $AB$ lên $(P)$. Tính độ dài **$A'B'$**.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Công thức liên hệ độ dài hình chiếu: $A'B' = AB \\cdot \\placeholder[fn]{}(AB, (P))$."
+          },
+          {
+            "kind": "math",
+            "text": "Thay số: $A'B' = 12 \\cdot \\cos 60^\\circ = 12 \\cdot \\placeholder[val]{} = \\placeholder[ans]{}$."
+          }
+        ],
+        "slots": {
+          "fn": {
+            "accepted": [
+              "\\cos"
+            ],
+            "bank": [
+              "\\cos",
+              "\\sin",
+              "\\tan",
+              "\\cot"
+            ]
+          },
+          "val": {
+            "accepted": [
+              "\\dfrac{1}{2}"
+            ],
+            "bank": [
+              "\\dfrac{1}{2}",
+              "\\dfrac{\\sqrt{3}}{2}",
+              "\\dfrac{\\sqrt{2}}{2}",
+              "\\sqrt{3}"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "6"
+            ],
+            "bank": [
+              "6",
+              "6\\sqrt{3}",
+              "6\\sqrt{2}",
+              "12"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Kẻ $AK \\parallel A'B'$ cắt $BB'$ tại $K$ thì $\\triangle AKB$ vuông tại $K$ có $\\widehat{BAK} = 60^\\circ$.",
+      "Cạnh kề $AK = A'B' = AB \\cdot \\cos 60^\\circ$.",
+      "Nhớ $\\cos 60^\\circ = \\dfrac{1}{2}$ nên $A'B' = 6$."
+    ],
+    "solution": {
+      "text": "$A'B' = AB \\cdot \\cos 60^\\circ = 12 \\cdot \\dfrac{1}{2} = 6$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Rất gọn gàng! Nhớ mãi công thức hình chiếu dùng $\\cos$.",
+      "diagnostic_explanation": "Đừng nhầm $\\sin 60^\\circ$ (đó là khoảng cách chênh lệch độ cao giữa $A$ và $B$!)."
+    }
+  },
+  {
+    "id": "v2_g11_b24_p1_2",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b24",
+    "stage": 2,
+    "metadata": {
+      "id6": "1H8H3-1",
+      "grade": 11,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "Exambank 1H8H3-1",
+      "error_tags": [
+        "nham_cong_thuc"
+      ],
+      "node_role": "practice_1"
+    },
+    "prompt": {
+      "text": "Đoạn thẳng $MN$ có độ dài hình chiếu lên $(P)$ là **$M'N' = 5\\sqrt{3}$** và góc tạo bởi $MN$ với $(P)$ bằng **$30^\\circ$**. Tính độ dài đoạn **$MN$**.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Từ $M'N' = MN \\cdot \\cos 30^\\circ$, suy ra $MN = \\dfrac{M'N'}{\\cos 30^\\circ} = \\dfrac{5\\sqrt{3}}{\\placeholder[c]{}}$."
+          },
+          {
+            "kind": "math",
+            "text": "Rút gọn ta được $MN = \\placeholder[ans]{}$."
+          }
+        ],
+        "slots": {
+          "c": {
+            "accepted": [
+              "\\dfrac{\\sqrt{3}}{2}"
+            ],
+            "bank": [
+              "\\dfrac{\\sqrt{3}}{2}",
+              "\\dfrac{1}{2}",
+              "\\dfrac{\\sqrt{2}}{2}",
+              "\\dfrac{1}{\\sqrt{3}}"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "10"
+            ],
+            "bank": [
+              "10",
+              "7{,}5",
+              "10\\sqrt{3}",
+              "5"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Lần này đề cho hình chiếu $M'N'$, hỏi đoạn gốc $MN$ nên phải **chia** cho $\\cos 30^\\circ$!",
+      "$\\cos 30^\\circ = \\dfrac{\\sqrt{3}}{2}$.",
+      "$\\dfrac{5\\sqrt{3}}{\\tfrac{\\sqrt{3}}{2}} = 5\\sqrt{3} \\cdot \\dfrac{2}{\\sqrt{3}} = 10$."
+    ],
+    "solution": {
+      "text": "$MN = \\dfrac{5\\sqrt{3}}{\\tfrac{\\sqrt{3}}{2}} = 10$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! Chia cho $\\cos 30^\\circ$ được đoạn gốc dài hơn hình chiếu.",
+      "diagnostic_explanation": "Tự kiểm tra nhanh: $MN = 10 > 5\\sqrt{3} \\approx 8{,}66$ — hoàn toàn hợp lý!"
+    }
+  },
+  {
+    "id": "v2_g11_b24_p1_3",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b24",
+    "stage": 2,
+    "metadata": {
+      "id6": "1H8H3-1",
+      "grade": 11,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Bài 24",
+      "error_tags": [
+        "nham_hinh_chieu"
+      ],
+      "node_role": "practice_1"
+    },
+    "prompt": {
+      "text": "Cho hình chóp $S.ABCD$ đáy là **hình vuông** cạnh $a$, $SA \\perp (ABCD)$. Dùng **định lí ba đường vuông góc**, chứng minh **$SB \\perp BC$** và **$SD \\perp CD$**.",
+      "assets": [
+        "/arena_bank/v2/assets/g11-b22_pyramid_sabcd.svg"
+      ]
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Vì $SA \\perp (ABCD)$ nên hình chiếu vuông góc của $SB$ lên $(ABCD)$ là $\\placeholder[proj]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Mà $ABCD$ là hình vuông nên $BC \\perp \\placeholder[side]{}$ tại $B$."
+          },
+          {
+            "kind": "math",
+            "text": "Theo định lí ba đường vuông góc, suy ra $BC \\perp \\placeholder[res]{}$."
+          }
+        ],
+        "slots": {
+          "proj": {
+            "accepted": [
+              "AB"
+            ],
+            "bank": [
+              "AB",
+              "AC",
+              "AD",
+              "BD"
+            ]
+          },
+          "side": {
+            "accepted": [
+              "AB"
+            ],
+            "bank": [
+              "AB",
+              "AC",
+              "AD",
+              "BD"
+            ]
+          },
+          "res": {
+            "accepted": [
+              "SB"
+            ],
+            "bank": [
+              "SB",
+              "SC",
+              "SD",
+              "BD"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Xét mặt phẳng chiếu là đáy $(ABCD)$ và đường thẳng $BC \\subset (ABCD)$.",
+      "Hình chiếu của $SB$ lên đáy là $AB$.",
+      "Vì $BC \\perp AB$ nên theo định lí ba đường vuông góc, $BC \\perp SB$!"
+    ],
+    "solution": {
+      "text": "Vì $AB$ là hình chiếu của $SB$ lên $(ABCD)$ và $BC \\perp AB$ nên $BC \\perp SB$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Rất mượt! Nhờ đó hai mặt bên $\\triangle SBC$ và $\\triangle SCD$ đều là tam giác vuông.",
+      "diagnostic_explanation": "Tương tự, vì $AD$ là hình chiếu của $SD$ và $CD \\perp AD$ nên $CD \\perp SD$."
+    }
+  },
+  {
+    "id": "v2_g11_b24_p1_4",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b24",
+    "stage": 2,
+    "metadata": {
+      "id6": "1H8H3-1",
+      "grade": 11,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "Exambank 1H8H3-1",
+      "error_tags": [
+        "nham_hinh_chieu"
+      ],
+      "node_role": "practice_1"
+    },
+    "prompt": {
+      "text": "Cho hình chóp $S.ABC$ có $SA \\perp (ABC)$ và **$\\triangle ABC$ nhọn**. Gọi $H$ là trực tâm của $\\triangle ABC$, $E$ là giao điểm của $CH$ và $AB$. Hoàn thiện chứng minh **$CH \\perp SE$**:",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Vì $SA \\perp (ABC)$ nên hình chiếu vuông góc của $SE$ lên $(ABC)$ là $\\placeholder[proj]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Vì $H$ là trực tâm $\\triangle ABC$ nên đường cao $CH \\perp \\placeholder[base]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Theo định lí ba đường vuông góc, suy ra $CH \\perp \\placeholder[res]{}$."
+          }
+        ],
+        "slots": {
+          "proj": {
+            "accepted": [
+              "AE"
+            ],
+            "bank": [
+              "AE",
+              "BE",
+              "CE",
+              "AH"
+            ]
+          },
+          "base": {
+            "accepted": [
+              "AB"
+            ],
+            "bank": [
+              "AB",
+              "BC",
+              "AC",
+              "SB"
+            ]
+          },
+          "res": {
+            "accepted": [
+              "SE"
+            ],
+            "bank": [
+              "SE",
+              "SB",
+              "SC",
+              "SA"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Điểm $E$ nằm trên cạnh $AB \\subset (ABC)$ nên $E$ là chính hình chiếu của nó; $S$ chiếu xuống $A$.",
+      "Vậy hình chiếu của $SE$ lên $(ABC)$ là đường thẳng $AE$ (trùng với $AB$).",
+      "Vì $CH \\perp AB$ nên $CH \\perp SE$ theo định lí ba đường vuông góc!"
+    ],
+    "solution": {
+      "text": "Vì $AE$ (chính là $AB$) là hình chiếu của $SE$ lên $(ABC)$ và $CH \\perp AB$ nên $CH \\perp SE$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác! Định lí ba đường vuông góc giải bài trực tâm chỉ trong 3 dòng.",
+      "diagnostic_explanation": "Để ý $E \\in AB$ nên đường thẳng $AE$ trùng với $AB$."
+    }
+  },
+  {
+    "id": "v2_g11_b24_p1_5",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b24",
+    "stage": 2,
+    "metadata": {
+      "id6": "1H8H3-1",
+      "grade": 11,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "Exambank 1H8H3-1",
+      "error_tags": [
+        "nham_hinh_chieu"
+      ],
+      "node_role": "practice_1"
+    },
+    "prompt": {
+      "text": "Cho hình chóp $S.ABCD$ đáy là **hình vuông** cạnh $a$, tâm $O$, $SA \\perp (ABCD)$. Hoàn thiện chứng minh **$BD \\perp SC$**:",
+      "assets": [
+        "/arena_bank/v2/assets/g11-b22_pyramid_sabcd.svg"
+      ]
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Vì $SA \\perp (ABCD)$, hình chiếu vuông góc của $SC$ lên $(ABCD)$ là $\\placeholder[proj]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Vì đáy $ABCD$ là hình vuông nên hai đường chéo thỏa mãn $BD \\perp \\placeholder[diag]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Theo định lí ba đường vuông góc, suy ra $BD \\perp \\placeholder[res]{}$."
+          }
+        ],
+        "slots": {
+          "proj": {
+            "accepted": [
+              "AC"
+            ],
+            "bank": [
+              "AC",
+              "AB",
+              "AD",
+              "BD"
+            ]
+          },
+          "diag": {
+            "accepted": [
+              "AC"
+            ],
+            "bank": [
+              "AC",
+              "AB",
+              "BC",
+              "CD"
+            ]
+          },
+          "res": {
+            "accepted": [
+              "SC"
+            ],
+            "bank": [
+              "SC",
+              "SB",
+              "SD",
+              "SO"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Chỉ cần tìm hình chiếu của đường xiên $SC$ lên đáy $(ABCD)$: đó là $AC$.",
+      "Trong hình vuông, hai đường chéo $BD$ và $AC$ vuông góc với nhau.",
+      "Vậy $BD \\perp SC$ theo định lí ba đường vuông góc!"
+    ],
+    "solution": {
+      "text": "Hình chiếu của $SC$ lên $(ABCD)$ là $AC$ và $BD \\perp AC \\implies BD \\perp SC$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Quá đẹp! Tính chất $BD \\perp SC$ này dùng rất nhiều ở các bài nâng cao sau.",
+      "diagnostic_explanation": "Nếu đáy chỉ là hình chữ nhật (không vuông) thì $BD$ KHÔNG vuông góc với $AC$, nên không suy ra được $BD \\perp SC$!"
+    }
+  },
+  {
+    "id": "v2_g11_b24_p1_6",
+    "type": "ordering_steps",
+    "status": "published",
+    "topic_id": "g11-b24",
+    "stage": 2,
+    "metadata": {
+      "id6": "1H8H3-2",
+      "grade": 11,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Bài 24",
+      "error_tags": [
+        "nham_thu_tu"
+      ],
+      "node_role": "practice_1"
+    },
+    "prompt": {
+      "text": "Sắp xếp đúng **quy trình 4 bước** để tìm và tính góc giữa đường thẳng $d$ và mặt phẳng $(P)$ (trường hợp $d$ cắt $(P)$ không vuông góc):",
+      "assets": []
+    },
+    "interaction_data": {
+      "steps": [
+        {
+          "id": "s3",
+          "content": "Kết luận $OH$ là hình chiếu của $d$ lên $(P)$ nên $(d, (P)) = \\widehat{MOH}$."
+        },
+        {
+          "id": "s1",
+          "content": "Tìm giao điểm $O = d \\cap (P)$."
+        },
+        {
+          "id": "s4",
+          "content": "Dùng tỉ số lượng giác $\\tan$ hoặc $\\sin$ trong $\\triangle MOH$ vuông tại $H$ để tính $\\widehat{MOH}$."
+        },
+        {
+          "id": "s2",
+          "content": "Chọn điểm $M \\in d$ ($M \\ne O$) và xác định chân đường cao $H$ từ $M$ xuống $(P)$."
+        }
+      ],
+      "correct_order": [
+        "s1",
+        "s2",
+        "s3",
+        "s4"
+      ]
+    },
+    "socratic_hints": [
+      "Bước đầu tiên luôn là xác định giao điểm $O$ giữa đường và mặt.",
+      "Tiếp theo hạ đường vuông góc $MH \\perp (P)$ để dựng hình chiếu $OH$.",
+      "Sau khi chỉ rõ góc $\\widehat{MOH}$ mới bắt đầu tính toán trong $\\triangle MOH$ vuông tại $H$."
+    ],
+    "solution": {
+      "text": "Thứ tự chuẩn SGK: Tìm giao điểm $O$ $\\to$ Dựng $MH \\perp (P)$ $\\to$ Chỉ ra góc $\\widehat{MOH}$ $\\to$ Tính bằng lượng giác.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Thuộc lòng 4 bước này thì không bao giờ chọn sai góc!",
+      "diagnostic_explanation": "Đừng nhảy vào tính lượng giác trước khi chứng minh $MH \\perp (P)$."
+    }
+  },
+  {
+    "id": "v2_g11_b24_p1_7",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b24",
+    "stage": 2,
+    "metadata": {
+      "id6": "1H8H3-1",
+      "grade": 11,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "van_dung",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "Exambank 1H8H3-1",
+      "error_tags": [
+        "sai_tinh_toan"
+      ],
+      "node_role": "practice_1"
+    },
+    "prompt": {
+      "text": "Cho **hình hộp chữ nhật** $ABCD.A'B'C'D'$ có $AB = 3a$, $AD = 4a$, $AA' = 5a$. Tính độ dài hình chiếu của đường chéo **$A'C$** lên mặt đáy $(ABCD)$ và $\\tan(A'C, (ABCD))$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Vì $AA' \\perp (ABCD)$, hình chiếu của $A'C$ lên $(ABCD)$ là $AC = \\sqrt{(3a)^2 + (4a)^2} = \\placeholder[ac]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Do đó $\\tan(A'C, (ABCD)) = \\dfrac{AA'}{AC} = \\dfrac{5a}{5a} = \\placeholder[t]{}$, suy ra góc bằng $\\placeholder[ans]{}$."
+          }
+        ],
+        "slots": {
+          "ac": {
+            "accepted": [
+              "5a"
+            ],
+            "bank": [
+              "5a",
+              "7a",
+              "a\\sqrt{7}",
+              "25a"
+            ]
+          },
+          "t": {
+            "accepted": [
+              "1"
+            ],
+            "bank": [
+              "1",
+              "\\sqrt{3}",
+              "\\dfrac{1}{\\sqrt{3}}",
+              "\\dfrac{1}{2}"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "45^\\circ"
+            ],
+            "bank": [
+              "45^\\circ",
+              "30^\\circ",
+              "60^\\circ",
+              "90^\\circ"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Dùng Pythagore trong hình chữ nhật $ABCD$: $AC = \\sqrt{3^2 + 4^2}\\,a = 5a$.",
+      "Xét $\\triangle A'AC$ vuông tại $A$ có hai cạnh góc vuông $AA' = 5a$ và $AC = 5a$.",
+      "Tam giác vuông cân tại $A$ nên $\\tan = 1 \\implies$ góc $45^\\circ$."
+    ],
+    "solution": {
+      "text": "$AC = 5a \\implies \\tan\\widehat{A'CA} = \\dfrac{AA'}{AC} = 1 \\implies (A'C, (ABCD)) = 45^\\circ$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Quá chuẩn! Bộ số Pythagore $3 - 4 - 5$ gặp rất nhiều.",
+      "diagnostic_explanation": "Nhớ lấy $AA'$ chia cho đường chéo đáy $AC$, không phải chia cho cạnh $AB$ hay $AD$!"
+    }
+  },
+  {
+    "id": "v2_g11_b24_s2_1",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b24",
+    "stage": 2,
+    "metadata": {
+      "id6": "1H8H3-2",
+      "grade": 11,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Bài 24",
+      "error_tags": [
+        "nham_hinh_chieu"
+      ]
+    },
+    "prompt": {
+      "text": "Cho hình chóp $S.ABCD$ đáy vuông cạnh $a$, $SA \\perp (ABCD)$ và **$SA = a$**. Tính góc **$(SB, (ABCD))$**.",
+      "assets": [
+        "/arena_bank/v2/assets/g11-b22_pyramid_sabcd.svg"
+      ]
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Vì $SA \\perp (ABCD)$ nên hình chiếu của $SB$ lên $(ABCD)$ là $AB$, suy ra $(SB, (ABCD)) = \\placeholder[ang]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Trong $\\triangle SAB$ vuông tại $A$: $\\tan\\widehat{SBA} = \\dfrac{SA}{AB} = \\dfrac{a}{a} = \\placeholder[t]{} \\implies$ góc bằng $\\placeholder[ans]{}$."
+          }
+        ],
+        "slots": {
+          "ang": {
+            "accepted": [
+              "\\widehat{SBA}"
+            ],
+            "bank": [
+              "\\widehat{SBA}",
+              "\\widehat{ASB}",
+              "\\widehat{SAB}",
+              "\\widehat{SCA}"
+            ]
+          },
+          "t": {
+            "accepted": [
+              "1"
+            ],
+            "bank": [
+              "1",
+              "\\sqrt{3}",
+              "\\dfrac{1}{2}",
+              "\\sqrt{2}"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "45^\\circ"
+            ],
+            "bank": [
+              "45^\\circ",
+              "30^\\circ",
+              "60^\\circ",
+              "90^\\circ"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Giao điểm của $SB$ và đáy là $B$, chân đường cao là $A$.",
+      "Nên góc là $\\widehat{SBA}$.",
+      "Vì $SA = AB = a$ nên $\\triangle SAB$ vuông cân tại $A \\implies \\widehat{SBA} = 45^\\circ$."
+    ],
+    "solution": {
+      "text": "$(SB, (ABCD)) = \\widehat{SBA} = 45^\\circ$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Mở màn cực ngọt! Đúng đỉnh $B$, đúng $\\tan = 1$.",
+      "diagnostic_explanation": "Đừng nhầm với góc vuông tại chân đường cao $\\widehat{SAB} = 90^\\circ$."
+    }
+  },
+  {
+    "id": "v2_g11_b24_s2_2",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b24",
+    "stage": 2,
+    "metadata": {
+      "id6": "1H8H3-2",
+      "grade": 11,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "Exambank 1H8H3-2",
+      "error_tags": [
+        "sai_tinh_toan"
+      ]
+    },
+    "prompt": {
+      "text": "Cho hình chóp $S.ABCD$ đáy vuông cạnh $a$, $SA \\perp (ABCD)$ và **$SA = a\\sqrt{6}$**. Tính góc **$(SC, (ABCD))$**.",
+      "assets": [
+        "/arena_bank/v2/assets/g11-b22_pyramid_sabcd.svg"
+      ]
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Vì $SA \\perp (ABCD)$ nên $(SC, (ABCD)) = \\widehat{SCA}$. Đáy vuông cạnh $a$ có $AC = \\placeholder[ac]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Ta có $\\tan\\widehat{SCA} = \\dfrac{SA}{AC} = \\dfrac{a\\sqrt{6}}{a\\sqrt{2}} = \\placeholder[t]{} \\implies (SC, (ABCD)) = \\placeholder[ans]{}$."
+          }
+        ],
+        "slots": {
+          "ac": {
+            "accepted": [
+              "a\\sqrt{2}"
+            ],
+            "bank": [
+              "a\\sqrt{2}",
+              "a",
+              "2a",
+              "a\\sqrt{3}"
+            ]
+          },
+          "t": {
+            "accepted": [
+              "\\sqrt{3}"
+            ],
+            "bank": [
+              "\\sqrt{3}",
+              "\\sqrt{2}",
+              "1",
+              "\\dfrac{\\sqrt{3}}{3}"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "60^\\circ"
+            ],
+            "bank": [
+              "60^\\circ",
+              "30^\\circ",
+              "45^\\circ",
+              "90^\\circ"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Đường chéo hình vuông cạnh $a$ là $AC = a\\sqrt{2}$.",
+      "Rút gọn $\\dfrac{\\sqrt{6}}{\\sqrt{2}} = \\sqrt{3}$.",
+      "$\\tan 60^\\circ = \\sqrt{3}$."
+    ],
+    "solution": {
+      "text": "$AC = a\\sqrt{2} \\implies \\tan\\widehat{SCA} = \\dfrac{a\\sqrt{6}}{a\\sqrt{2}} = \\sqrt{3} \\implies \\widehat{SCA} = 60^\\circ$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác! Nhớ đường chéo hình vuông luôn có nhân tử $\\sqrt{2}$.",
+      "diagnostic_explanation": "Sai lầm hay gặp nhất là lấy $SA / AB$ thay vì $SA / AC$!"
+    }
+  },
+  {
+    "id": "v2_g11_b24_s2_3",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b24",
+    "stage": 2,
+    "metadata": {
+      "id6": "1H8H3-2",
+      "grade": 11,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "Exambank 1H8H3-2",
+      "error_tags": [
+        "sai_tinh_toan"
+      ]
+    },
+    "prompt": {
+      "text": "Cho hình chóp $S.ABCD$ đáy **hình chữ nhật** có $AB = a$, $AD = a\\sqrt{3}$, $SA \\perp (ABCD)$ và **$SA = \\dfrac{2a}{\\sqrt{3}}$**. Tính góc **$(SC, (ABCD))$**.",
+      "assets": [
+        "/arena_bank/v2/assets/g11-b22_pyramid_sabcd.svg"
+      ]
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Tính đường chéo đáy: $AC = \\sqrt{AB^2 + AD^2} = \\sqrt{a^2 + 3a^2} = \\placeholder[ac]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Tính $\\tan\\widehat{SCA} = \\dfrac{SA}{AC} = \\dfrac{\\tfrac{2a}{\\sqrt{3}}}{2a} = \\placeholder[t]{} \\implies (SC, (ABCD)) = \\placeholder[ans]{}$."
+          }
+        ],
+        "slots": {
+          "ac": {
+            "accepted": [
+              "2a"
+            ],
+            "bank": [
+              "2a",
+              "a\\sqrt{2}",
+              "a\\sqrt{3}",
+              "4a"
+            ]
+          },
+          "t": {
+            "accepted": [
+              "\\dfrac{\\sqrt{3}}{3}"
+            ],
+            "bank": [
+              "\\dfrac{\\sqrt{3}}{3}",
+              "\\sqrt{3}",
+              "1",
+              "\\dfrac{1}{2}"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "30^\\circ"
+            ],
+            "bank": [
+              "30^\\circ",
+              "45^\\circ",
+              "60^\\circ",
+              "90^\\circ"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Dùng Pythagore trong $\\triangle ABC$ vuông tại $B$ ($BC = AD = a\\sqrt{3}$): $AC = \\sqrt{a^2 + 3a^2} = 2a$.",
+      "Chia $SA$ cho $AC$: $\\dfrac{2a/\\sqrt{3}}{2a} = \\dfrac{1}{\\sqrt{3}} = \\dfrac{\\sqrt{3}}{3}$.",
+      "$\\tan 30^\\circ = \\dfrac{\\sqrt{3}}{3}$."
+    ],
+    "solution": {
+      "text": "$AC = 2a \\implies \\tan\\widehat{SCA} = \\dfrac{1}{\\sqrt{3}} = \\dfrac{\\sqrt{3}}{3} \\implies (SC, (ABCD)) = 30^\\circ$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! Rút gọn đẹp thành góc $30^\\circ$.",
+      "diagnostic_explanation": "Nhớ $\\tan 30^\\circ = \\dfrac{1}{\\sqrt{3}} < \\tan 60^\\circ = \\sqrt{3}$ để không đảo ngược $30^\\circ$ với $60^\\circ$."
+    }
+  },
+  {
+    "id": "v2_g11_b24_s2_4",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b24",
+    "stage": 2,
+    "metadata": {
+      "id6": "1H8H3-2",
+      "grade": 11,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Bài 24",
+      "error_tags": [
+        "nham_hinh_chieu"
+      ]
+    },
+    "prompt": {
+      "text": "Cho **hình chóp tứ giác đều $S.ABCD$** tâm $O$ có cạnh đáy bằng $a$ và **cạnh bên $SA = a$**. Tính góc **$(SB, (ABCD))$**.",
+      "assets": [
+        "/arena_bank/v2/assets/g11-b24_pyramid_so.svg"
+      ]
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Vì $SO \\perp (ABCD)$, hình chiếu của $SB$ lên $(ABCD)$ là $OB = \\dfrac{BD}{2} = \\placeholder[ob]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Trong $\\triangle SOB$ vuông tại $O$: $\\cos\\widehat{SBO} = \\dfrac{OB}{SB} = \\dfrac{\\tfrac{a\\sqrt{2}}{2}}{a} = \\placeholder[c]{} \\implies$ góc bằng $\\placeholder[ans]{}$."
+          }
+        ],
+        "slots": {
+          "ob": {
+            "accepted": [
+              "\\dfrac{a\\sqrt{2}}{2}"
+            ],
+            "bank": [
+              "\\dfrac{a\\sqrt{2}}{2}",
+              "a\\sqrt{2}",
+              "\\dfrac{a}{2}",
+              "a"
+            ]
+          },
+          "c": {
+            "accepted": [
+              "\\dfrac{\\sqrt{2}}{2}"
+            ],
+            "bank": [
+              "\\dfrac{\\sqrt{2}}{2}",
+              "\\dfrac{1}{2}",
+              "\\dfrac{\\sqrt{3}}{2}",
+              "1"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "45^\\circ"
+            ],
+            "bank": [
+              "45^\\circ",
+              "30^\\circ",
+              "60^\\circ",
+              "90^\\circ"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Trong hình chóp tứ giác đều, $SO \\perp (ABCD)$ và đáy là hình vuông nên $OB = \\dfrac{BD}{2} = \\dfrac{a\\sqrt{2}}{2}$.",
+      "Đề cho cạnh bên $SB = SA = a$ (cạnh huyền của $\\triangle SOB$) nên dùng $\\cos\\widehat{SBO} = \\dfrac{OB}{SB}$.",
+      "$\\cos\\widehat{SBO} = \\dfrac{\\sqrt{2}}{2} \\implies \\widehat{SBO} = 45^\\circ$."
+    ],
+    "solution": {
+      "text": "$OB = \\dfrac{a\\sqrt{2}}{2}$, $SB = a \\implies \\cos\\widehat{SBO} = \\dfrac{\\sqrt{2}}{2} \\implies (SB,(ABCD)) = 45^\\circ$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Tuyệt đỉnh! Đề cho cạnh bên nên dùng $\\cos$ là nhanh nhất.",
+      "diagnostic_explanation": "Trong chóp đều có tất cả các cạnh bằng $a$, góc giữa cạnh bên và mặt đáy luôn là $45^\\circ$!"
+    }
+  },
+  {
+    "id": "v2_g11_b24_s2_5",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b24",
+    "stage": 2,
+    "metadata": {
+      "id6": "1H8H3-2",
+      "grade": 11,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "Exambank 1H8H3-2",
+      "error_tags": [
+        "sai_tinh_toan"
+      ]
+    },
+    "prompt": {
+      "text": "Cho **hình chóp tứ giác đều $S.ABCD$** tâm $O$ có cạnh đáy $a$ và **chiều cao $SO = \\dfrac{a\\sqrt{6}}{2}$**. Tính góc **$(SC, (ABCD))$**.",
+      "assets": [
+        "/arena_bank/v2/assets/g11-b24_pyramid_so.svg"
+      ]
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Nửa đường chéo đáy: $OC = \\dfrac{AC}{2} = \\placeholder[oc]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Ta có $\\tan\\widehat{SCO} = \\dfrac{SO}{OC} = \\dfrac{\\tfrac{a\\sqrt{6}}{2}}{\\tfrac{a\\sqrt{2}}{2}} = \\placeholder[t]{} \\implies (SC, (ABCD)) = \\placeholder[ans]{}$."
+          }
+        ],
+        "slots": {
+          "oc": {
+            "accepted": [
+              "\\dfrac{a\\sqrt{2}}{2}"
+            ],
+            "bank": [
+              "\\dfrac{a\\sqrt{2}}{2}",
+              "a\\sqrt{2}",
+              "\\dfrac{a}{2}",
+              "\\dfrac{a\\sqrt{3}}{2}"
+            ]
+          },
+          "t": {
+            "accepted": [
+              "\\sqrt{3}"
+            ],
+            "bank": [
+              "\\sqrt{3}",
+              "\\dfrac{\\sqrt{3}}{3}",
+              "1",
+              "\\sqrt{2}"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "60^\\circ"
+            ],
+            "bank": [
+              "60^\\circ",
+              "30^\\circ",
+              "45^\\circ",
+              "75^\\circ"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Đáy hình vuông cạnh $a$ có $AC = a\\sqrt{2}$ nên $OC = \\dfrac{a\\sqrt{2}}{2}$.",
+      "Chia $SO$ cho $OC$, phần $\\dfrac{a}{2}$ triệt tiêu còn $\\dfrac{\\sqrt{6}}{\\sqrt{2}} = \\sqrt{3}$.",
+      "$\\tan\\widehat{SCO} = \\sqrt{3} \\implies \\widehat{SCO} = 60^\\circ$."
+    ],
+    "solution": {
+      "text": "$OC = \\dfrac{a\\sqrt{2}}{2} \\implies \\tan\\widehat{SCO} = \\sqrt{3} \\implies (SC,(ABCD)) = 60^\\circ$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác! Triệt tiêu gọn gàng hai mẫu số $2$.",
+      "diagnostic_explanation": "Đừng quên chia đôi $AC$ để lấy $OC$ nhé!"
+    }
+  },
+  {
+    "id": "v2_g11_b24_s2_6",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b24",
+    "stage": 2,
+    "metadata": {
+      "id6": "1H8H3-2",
+      "grade": 11,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "Exambank 1H8H3-2",
+      "error_tags": [
+        "nham_cong_thuc"
+      ]
+    },
+    "prompt": {
+      "text": "Cho hình chóp $S.ABC$ có đáy $\\triangle ABC$ vuông tại $B$, $AB = a$, $AC = 2a$, $SA \\perp (ABC)$ và **$SA = a\\sqrt{3}$**. Tính góc **$(SB, (ABC))$** và **$(SC, (ABC))$**.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Ta có $\\tan(SB, (ABC)) = \\dfrac{SA}{AB} = \\dfrac{a\\sqrt{3}}{a} = \\sqrt{3} \\implies (SB, (ABC)) = \\placeholder[g1]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Và $\\tan(SC, (ABC)) = \\dfrac{SA}{AC} = \\dfrac{a\\sqrt{3}}{2a} = \\placeholder[t2]{}$."
+          }
+        ],
+        "slots": {
+          "g1": {
+            "accepted": [
+              "60^\\circ"
+            ],
+            "bank": [
+              "60^\\circ",
+              "30^\\circ",
+              "45^\\circ",
+              "90^\\circ"
+            ]
+          },
+          "t2": {
+            "accepted": [
+              "\\dfrac{\\sqrt{3}}{2}"
+            ],
+            "bank": [
+              "\\dfrac{\\sqrt{3}}{2}",
+              "\\dfrac{2\\sqrt{3}}{3}",
+              "\\sqrt{3}",
+              "\\dfrac{1}{2}"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Vì $SA \\perp (ABC)$, hình chiếu của $SB$ là $AB$ và hình chiếu của $SC$ là $AC$.",
+      "Với $SB$: $\\tan = \\dfrac{a\\sqrt{3}}{a} = \\sqrt{3} \\implies 60^\\circ$.",
+      "Với $SC$: $\\tan = \\dfrac{a\\sqrt{3}}{2a} = \\dfrac{\\sqrt{3}}{2}$."
+    ],
+    "solution": {
+      "text": "$(SB,(ABC)) = 60^\\circ$ và $\\tan(SC,(ABC)) = \\dfrac{\\sqrt{3}}{2}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! Cạnh đáy dài hơn ($AC > AB$) thì góc nghiêng nhỏ hơn.",
+      "diagnostic_explanation": "So sánh trực quan: càng đi xa chân đường cao $A$, góc với đáy càng nhỏ."
+    }
+  },
+  {
+    "id": "v2_g11_b24_s2_7",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b24",
+    "stage": 2,
+    "metadata": {
+      "id6": "1H8H3-2",
+      "grade": 11,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "van_dung",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Bài 24",
+      "error_tags": [
+        "nham_hinh_chieu"
+      ]
+    },
+    "prompt": {
+      "text": "Cho **tứ diện đều $ABCD$** cạnh $a$. Gọi $G$ là trọng tâm tam giác đều $BCD$ (biết $AG \\perp (BCD)$). Tính **$\\cos(AB, (BCD))$**.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Vì $AG \\perp (BCD)$ nên $(AB, (BCD)) = \\widehat{ABG}$. Trong $\\triangle BCD$ đều cạnh $a$, đường cao $BM = \\dfrac{a\\sqrt{3}}{2}$ nên $BG = \\dfrac{2}{3}BM = \\placeholder[bg]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Do đó $\\cos\\widehat{ABG} = \\dfrac{BG}{AB} = \\dfrac{\\tfrac{a\\sqrt{3}}{3}}{a} = \\placeholder[ans]{}$."
+          }
+        ],
+        "slots": {
+          "bg": {
+            "accepted": [
+              "\\dfrac{a\\sqrt{3}}{3}"
+            ],
+            "bank": [
+              "\\dfrac{a\\sqrt{3}}{3}",
+              "\\dfrac{a\\sqrt{3}}{2}",
+              "\\dfrac{a\\sqrt{3}}{6}",
+              "\\dfrac{2a\\sqrt{3}}{3}"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "\\dfrac{\\sqrt{3}}{3}"
+            ],
+            "bank": [
+              "\\dfrac{\\sqrt{3}}{3}",
+              "\\dfrac{\\sqrt{6}}{3}",
+              "\\dfrac{1}{3}",
+              "\\dfrac{\\sqrt{2}}{2}"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Trọng tâm $G$ cách đỉnh $B$ một khoảng bằng $\\dfrac{2}{3}$ độ dài đường trung tuyến $BM$.",
+      "Tính $BG = \\dfrac{2}{3} \\cdot \\dfrac{a\\sqrt{3}}{2} = \\dfrac{a\\sqrt{3}}{3}$.",
+      "Chia $BG$ cho cạnh huyền $AB = a$ được $\\cos(AB,(BCD)) = \\dfrac{\\sqrt{3}}{3}$."
+    ],
+    "solution": {
+      "text": "$BG = \\dfrac{a\\sqrt{3}}{3}$, $AB = a \\implies \\cos(AB,(BCD)) = \\dfrac{\\sqrt{3}}{3}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Tuyệt vời! Con số $\\dfrac{\\sqrt{3}}{3}$ rất hay ra thi tốt nghiệp.",
+      "diagnostic_explanation": "Đừng nhầm với $\\sin(AB,(BCD)) = \\dfrac{AG}{AB} = \\dfrac{\\sqrt{6}}{3}$!"
+    }
+  },
+  {
+    "id": "v2_g11_b24_lp_1",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b24",
+    "stage": 3,
+    "metadata": {
+      "id6": "1H8V3-2",
+      "grade": 11,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "van_dung",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Bài 24",
+      "error_tags": [
+        "nham_hinh_chieu"
+      ],
+      "node_role": "leapfrog"
+    },
+    "prompt": {
+      "text": "Cho hình chóp $S.ABCD$ đáy là **hình vuông** cạnh $a$, $SA \\perp (ABCD)$ và **$SA = a\\sqrt{2}$**. Tính góc **$(SC, (SAB))$**.",
+      "assets": [
+        "/arena_bank/v2/assets/g11-b22_pyramid_sabcd.svg"
+      ]
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Vì $BC \\perp AB$ và $BC \\perp SA$ nên $BC \\perp (SAB)$. Do đó hình chiếu của $SC$ lên $(SAB)$ là $\\placeholder[proj]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Tính $SB = \\sqrt{SA^2 + AB^2} = \\sqrt{2a^2 + a^2} = \\placeholder[sb]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Trong $\\triangle SBC$ vuông tại $B$: $\\tan\\widehat{CSB} = \\dfrac{BC}{SB} = \\dfrac{a}{a\\sqrt{3}} = \\placeholder[t]{} \\implies$ góc bằng $\\placeholder[ans]{}$."
+          }
+        ],
+        "slots": {
+          "proj": {
+            "accepted": [
+              "SB"
+            ],
+            "bank": [
+              "SB",
+              "SA",
+              "AB",
+              "SD"
+            ]
+          },
+          "sb": {
+            "accepted": [
+              "a\\sqrt{3}"
+            ],
+            "bank": [
+              "a\\sqrt{3}",
+              "a\\sqrt{2}",
+              "2a",
+              "a"
+            ]
+          },
+          "t": {
+            "accepted": [
+              "\\dfrac{\\sqrt{3}}{3}"
+            ],
+            "bank": [
+              "\\dfrac{\\sqrt{3}}{3}",
+              "\\sqrt{3}",
+              "1",
+              "\\dfrac{1}{2}"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "30^\\circ"
+            ],
+            "bank": [
+              "30^\\circ",
+              "45^\\circ",
+              "60^\\circ",
+              "90^\\circ"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Điểm $S$ đã nằm trong $(SAB)$; cần tìm hình chiếu của $C$ lên $(SAB)$, đó chính là $B$ vì $BC \\perp (SAB)$.",
+      "Tính $SB = \\sqrt{2a^2 + a^2} = a\\sqrt{3}$.",
+      "Trong $\\triangle SBC$ vuông tại $B$, $\\tan\\widehat{CSB} = \\dfrac{BC}{SB} = \\dfrac{1}{\\sqrt{3}} \\implies 30^\\circ$."
+    ],
+    "solution": {
+      "text": "$BC \\perp (SAB) \\implies (SC, (SAB)) = \\widehat{CSB}$. Có $SB = a\\sqrt{3}$, $BC = a \\implies \\widehat{CSB} = 30^\\circ$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn bài mẫu SGK! Tìm ra $BC \\perp (SAB)$ là chìa khóa vàng.",
+      "diagnostic_explanation": "Đỉnh góc nằm ở giao điểm $S$ ($\\widehat{CSB}$), không phải ở $C$!"
+    }
+  },
+  {
+    "id": "v2_g11_b24_lp_2",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b24",
+    "stage": 3,
+    "metadata": {
+      "id6": "1H8V3-2",
+      "grade": 11,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "van_dung",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "Exambank 1H8V3-2",
+      "error_tags": [
+        "nham_hinh_chieu"
+      ],
+      "node_role": "leapfrog"
+    },
+    "prompt": {
+      "text": "Cho hình chóp $S.ABCD$ đáy là **hình chữ nhật** có $AB = a$, $BC = a\\sqrt{2}$, $SA \\perp (ABCD)$ và **$SA = a$**. Tính góc **$(SC, (SAD))$**.",
+      "assets": [
+        "/arena_bank/v2/assets/g11-b22_pyramid_sabcd.svg"
+      ]
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Vì $CD \\perp AD$ và $CD \\perp SA$ nên $CD \\perp (SAD)$, suy ra $(SC, (SAD)) = \\placeholder[ang]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Tính $SD = \\sqrt{SA^2 + AD^2} = \\sqrt{a^2 + 2a^2} = \\placeholder[sd]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Ta có $\\tan\\widehat{CSD} = \\dfrac{CD}{SD} = \\dfrac{a}{a\\sqrt{3}} = \\dfrac{\\sqrt{3}}{3} \\implies (SC, (SAD)) = \\placeholder[ans]{}$."
+          }
+        ],
+        "slots": {
+          "ang": {
+            "accepted": [
+              "\\widehat{CSD}"
+            ],
+            "bank": [
+              "\\widehat{CSD}",
+              "\\widehat{CSB}",
+              "\\widehat{SCD}",
+              "\\widehat{SCA}"
+            ]
+          },
+          "sd": {
+            "accepted": [
+              "a\\sqrt{3}"
+            ],
+            "bank": [
+              "a\\sqrt{3}",
+              "a\\sqrt{2}",
+              "2a",
+              "a"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "30^\\circ"
+            ],
+            "bank": [
+              "30^\\circ",
+              "45^\\circ",
+              "60^\\circ",
+              "90^\\circ"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Vì đáy hình chữ nhật, $CD = AB = a$ và $AD = BC = a\\sqrt{2}$.",
+      "Chân đường cao từ $C$ xuống $(SAD)$ là $D$, nên góc là $\\widehat{CSD}$.",
+      "Trong $\\triangle SCD$ vuông tại $D$, $SD = a\\sqrt{3}$, $CD = a \\implies \\tan = \\dfrac{1}{\\sqrt{3}} \\implies 30^\\circ$."
+    ],
+    "solution": {
+      "text": "$CD \\perp (SAD) \\implies (SC,(SAD)) = \\widehat{CSD}$. Có $SD = a\\sqrt{3}$, $CD = a \\implies \\widehat{CSD} = 30^\\circ$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! Cẩn thận không lấy nhầm $BC$ làm đường cao xuống $(SAD)$.",
+      "diagnostic_explanation": "Chân đường cao từ $C$ đến $(SAD)$ là $D$ (vì $CD \\perp AD$ và $CD \\perp SA$)."
+    }
+  },
+  {
+    "id": "v2_g11_b24_lp_3",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b24",
+    "stage": 3,
+    "metadata": {
+      "id6": "1H8V3-2",
+      "grade": 11,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "van_dung",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "Exambank 1H8V3-2",
+      "error_tags": [
+        "nham_hinh_chieu"
+      ],
+      "node_role": "leapfrog"
+    },
+    "prompt": {
+      "text": "Cho hình chóp $S.ABCD$ đáy là **hình vuông** cạnh $a$, tâm $O$, $SA \\perp (ABCD)$ và **$SA = a$**. Tính góc **$(SB, (SAC))$**.",
+      "assets": [
+        "/arena_bank/v2/assets/g11-b22_pyramid_sabcd.svg"
+      ]
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Vì $BO \\perp AC$ và $BO \\perp SA$ nên $BO \\perp \\placeholder[pl]{}$. Do đó hình chiếu của $SB$ lên $(SAC)$ là $SO$."
+          },
+          {
+            "kind": "math",
+            "text": "Ta có $BO = \\dfrac{a\\sqrt{2}}{2}$ và $SB = \\sqrt{SA^2 + AB^2} = \\placeholder[sb]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Trong $\\triangle SOB$ vuông tại $O$: $\\sin\\widehat{BSO} = \\dfrac{BO}{SB} = \\dfrac{\\tfrac{a\\sqrt{2}}{2}}{a\\sqrt{2}} = \\placeholder[s]{} \\implies$ góc bằng $\\placeholder[ans]{}$."
+          }
+        ],
+        "slots": {
+          "pl": {
+            "accepted": [
+              "(SAC)"
+            ],
+            "bank": [
+              "(SAC)",
+              "(SAB)",
+              "(SAD)",
+              "(ABCD)"
+            ]
+          },
+          "sb": {
+            "accepted": [
+              "a\\sqrt{2}"
+            ],
+            "bank": [
+              "a\\sqrt{2}",
+              "a\\sqrt{3}",
+              "a",
+              "2a"
+            ]
+          },
+          "s": {
+            "accepted": [
+              "\\dfrac{1}{2}"
+            ],
+            "bank": [
+              "\\dfrac{1}{2}",
+              "\\dfrac{\\sqrt{2}}{2}",
+              "\\dfrac{\\sqrt{3}}{2}",
+              "1"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "30^\\circ"
+            ],
+            "bank": [
+              "30^\\circ",
+              "45^\\circ",
+              "60^\\circ",
+              "90^\\circ"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Mặt phẳng $(SAC)$ chứa $SA$ và đường chéo $AC$. Trong đáy vuông, $BO \\perp AC$!",
+      "Nên $BO \\perp (SAC)$! Từ đó hình chiếu của $SB$ lên $(SAC)$ là $SO$, góc cần tìm là $\\widehat{BSO}$.",
+      "Dùng $\\sin\\widehat{BSO} = \\dfrac{BO}{SB} = \\dfrac{a\\sqrt{2}/2}{a\\sqrt{2}} = \\dfrac{1}{2} \\implies 30^\\circ$."
+    ],
+    "solution": {
+      "text": "$BO \\perp (SAC) \\implies (SB,(SAC)) = \\widehat{BSO}$. Có $\\sin\\widehat{BSO} = \\dfrac{BO}{SB} = \\dfrac{1}{2} \\implies 30^\\circ$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Đỉnh cao! Câu này dùng đúng mẹo $BO \\perp (SAC)$ kinh điển.",
+      "diagnostic_explanation": "Khi dùng $\\sin$, nhớ mẫu số là cạnh huyền $SB$ (không phải $SO$)!"
+    }
+  },
+  {
+    "id": "v2_g11_b24_lp_4",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b24",
+    "stage": 3,
+    "metadata": {
+      "id6": "1H8H3-2",
+      "grade": 11,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Bài 24",
+      "error_tags": [
+        "nham_hinh_chieu"
+      ],
+      "node_role": "leapfrog"
+    },
+    "prompt": {
+      "text": "Cho **hình lập phương $ABCD.A'B'C'D'$** cạnh $a$. Tính **$\\sin(AC', (ABCD))$**.",
+      "assets": [
+        "/arena_bank/v2/assets/g11-b22_cube.svg"
+      ]
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Vì $CC' \\perp (ABCD)$, hình chiếu của $AC'$ lên $(ABCD)$ là $\\placeholder[proj]{}$, nên góc cần tìm là $\\widehat{C'AC}$."
+          },
+          {
+            "kind": "math",
+            "text": "Đường chéo hình lập phương $AC' = \\placeholder[d]{}$, cạnh đứng $CC' = a$."
+          },
+          {
+            "kind": "math",
+            "text": "Vậy $\\sin\\widehat{C'AC} = \\dfrac{CC'}{AC'} = \\placeholder[ans]{}$."
+          }
+        ],
+        "slots": {
+          "proj": {
+            "accepted": [
+              "AC"
+            ],
+            "bank": [
+              "AC",
+              "AB",
+              "AD",
+              "A'C"
+            ]
+          },
+          "d": {
+            "accepted": [
+              "a\\sqrt{3}"
+            ],
+            "bank": [
+              "a\\sqrt{3}",
+              "a\\sqrt{2}",
+              "2a",
+              "3a"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "\\dfrac{\\sqrt{3}}{3}"
+            ],
+            "bank": [
+              "\\dfrac{\\sqrt{3}}{3}",
+              "\\dfrac{\\sqrt{6}}{3}",
+              "\\dfrac{\\sqrt{2}}{2}",
+              "\\dfrac{1}{3}"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Trong hình lập phương, $CC' \\perp (ABCD)$ nên hình chiếu của $C'$ là $C$.",
+      "Độ dài đường chéo không gian của hình lập phương cạnh $a$ là $AC' = a\\sqrt{3}$.",
+      "$\\sin\\widehat{C'AC} = \\dfrac{a}{a\\sqrt{3}} = \\dfrac{\\sqrt{3}}{3}$."
+    ],
+    "solution": {
+      "text": "$AC' = a\\sqrt{3} \\implies \\sin(AC',(ABCD)) = \\dfrac{CC'}{AC'} = \\dfrac{a}{a\\sqrt{3}} = \\dfrac{\\sqrt{3}}{3}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác! Con số $\\dfrac{\\sqrt{3}}{3}$ đúng là góc của đường chéo lập phương với mọi mặt.",
+      "diagnostic_explanation": "Nhớ phân biệt đường chéo mặt ($a\\sqrt{2}$) với đường chéo không gian ($a\\sqrt{3}$)."
+    }
+  },
+  {
+    "id": "v2_g11_b24_lp_5",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b24",
+    "stage": 3,
+    "metadata": {
+      "id6": "1H8V3-2",
+      "grade": 11,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "van_dung",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "Exambank 1H8V3-2",
+      "error_tags": [
+        "nham_hinh_chieu"
+      ],
+      "node_role": "leapfrog"
+    },
+    "prompt": {
+      "text": "Cho **hình lập phương $ABCD.A'B'C'D'$** cạnh $a$. Tính góc **$(A'B, (ACC'A'))$**.",
+      "assets": [
+        "/arena_bank/v2/assets/g11-b22_cube.svg"
+      ]
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Gọi $O$ là tâm đáy $ABCD$. Vì $BO \\perp AC$ và $BO \\perp AA'$ nên $BO \\perp (ACC'A')$. Hình chiếu của $A'B$ lên $(ACC'A')$ là $\\placeholder[proj]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Ta có $BO = \\dfrac{a\\sqrt{2}}{2}$ và đường chéo mặt $A'B = \\placeholder[ab]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Trong $\\triangle A'OB$ vuông tại $O$: $\\sin\\widehat{BA'O} = \\dfrac{BO}{A'B} = \\dfrac{1}{2} \\implies$ góc bằng $\\placeholder[ans]{}$."
+          }
+        ],
+        "slots": {
+          "proj": {
+            "accepted": [
+              "A'O"
+            ],
+            "bank": [
+              "A'O",
+              "A'C",
+              "AC",
+              "AO"
+            ]
+          },
+          "ab": {
+            "accepted": [
+              "a\\sqrt{2}"
+            ],
+            "bank": [
+              "a\\sqrt{2}",
+              "a\\sqrt{3}",
+              "a",
+              "2a"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "30^\\circ"
+            ],
+            "bank": [
+              "30^\\circ",
+              "45^\\circ",
+              "60^\\circ",
+              "90^\\circ"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Nhìn mặt chéo $(ACC'A')$: đoạn $BO$ vuông góc với cả $AC$ lẫn $AA'$, nên $BO \\perp (ACC'A')$!",
+      "Điểm $A'$ đã nằm trên $(ACC'A')$, $B$ chiếu về $O$, nên hình chiếu là $A'O$.",
+      "$\\sin\\widehat{BA'O} = \\dfrac{a\\sqrt{2}/2}{a\\sqrt{2}} = \\dfrac{1}{2} \\implies 30^\\circ$."
+    ],
+    "solution": {
+      "text": "$BO \\perp (ACC'A') \\implies (A'B, (ACC'A')) = \\widehat{BA'O}$. Có $\\sin\\widehat{BA'O} = \\dfrac{1}{2} \\implies 30^\\circ$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Quá đẹp! Bất ngờ khi góc bằng đúng $30^\\circ$ phải không?",
+      "diagnostic_explanation": "Để ý $BO = \\dfrac{1}{2}BD = \\dfrac{a\\sqrt{2}}{2}$ chỉ bằng một nửa $A'B = a\\sqrt{2}$."
+    }
+  },
+  {
+    "id": "v2_g11_b24_lp_6",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b24",
+    "stage": 3,
+    "metadata": {
+      "id6": "1H8V3-2",
+      "grade": 11,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "van_dung",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "Exambank 1H8V3-2",
+      "error_tags": [
+        "nham_hinh_chieu"
+      ],
+      "node_role": "leapfrog"
+    },
+    "prompt": {
+      "text": "Cho **lăng trụ đứng $ABC.A'B'C'$** có đáy $\\triangle ABC$ vuông cân tại $B$, $AB = BC = a$ và **$AA' = a\\sqrt{2}$**. Tính góc **$(A'C, (ABC))$**.",
+      "assets": [
+        "/arena_bank/v2/assets/g11-b24_prism_abc.svg"
+      ]
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Vì $AA' \\perp (ABC)$, hình chiếu của $A'C$ lên $(ABC)$ là $AC$. Tam giác $ABC$ vuông cân tại $B$ có $AC = \\placeholder[ac]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Trong $\\triangle A'AC$ vuông tại $A$: $\\tan\\widehat{A'CA} = \\dfrac{AA'}{AC} = \\dfrac{a\\sqrt{2}}{a\\sqrt{2}} = \\placeholder[t]{} \\implies$ góc bằng $\\placeholder[ans]{}$."
+          }
+        ],
+        "slots": {
+          "ac": {
+            "accepted": [
+              "a\\sqrt{2}"
+            ],
+            "bank": [
+              "a\\sqrt{2}",
+              "a",
+              "2a",
+              "a\\sqrt{3}"
+            ]
+          },
+          "t": {
+            "accepted": [
+              "1"
+            ],
+            "bank": [
+              "1",
+              "\\sqrt{2}",
+              "\\sqrt{3}",
+              "\\dfrac{1}{2}"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "45^\\circ"
+            ],
+            "bank": [
+              "45^\\circ",
+              "30^\\circ",
+              "60^\\circ",
+              "90^\\circ"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Trong lăng trụ đứng, cạnh bên $AA' \\perp (ABC)$.",
+      "Tính cạnh huyền đáy $AC = \\sqrt{a^2 + a^2} = a\\sqrt{2}$.",
+      "$\\tan\\widehat{A'CA} = \\dfrac{a\\sqrt{2}}{a\\sqrt{2}} = 1 \\implies 45^\\circ$."
+    ],
+    "solution": {
+      "text": "$AC = a\\sqrt{2}$, $AA' = a\\sqrt{2} \\implies \\tan\\widehat{A'CA} = 1 \\implies (A'C,(ABC)) = 45^\\circ$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! Rất nhanh và sạch sẽ.",
+      "diagnostic_explanation": "Chú ý góc vuông của đáy là tại $B$ nên $AC$ là cạnh huyền bằng $a\\sqrt{2}$."
+    }
+  },
+  {
+    "id": "v2_g11_b24_lp_7",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b24",
+    "stage": 3,
+    "metadata": {
+      "id6": "1H8V3-2",
+      "grade": 11,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "van_dung",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "Exambank 1H8V3-2",
+      "error_tags": [
+        "nham_hinh_chieu"
+      ],
+      "node_role": "leapfrog"
+    },
+    "prompt": {
+      "text": "Cho **lăng trụ đứng $ABC.A'B'C'$** có đáy là **tam giác đều cạnh $a$**, **$AA' = \\dfrac{a\\sqrt{3}}{2}$**. Gọi $M$ là trung điểm $BC$. Tính góc **$(A'M, (BCC'B'))$**.",
+      "assets": [
+        "/arena_bank/v2/assets/g11-b24_prism_abc.svg"
+      ]
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Vì $\\triangle ABC$ đều và $M$ là trung điểm $BC$ nên $AM \\perp BC$. Lại có $AM \\perp BB'$ nên $AM \\perp (BCC'B')$. Kéo dài đối xứng: $A'M' \\perp (BCC'B')$ với $M'$ là trung điểm $\\placeholder[mp]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Ta có $A'M' = \\dfrac{a\\sqrt{3}}{2}$ và $MM' = AA' = \\dfrac{a\\sqrt{3}}{2}$."
+          },
+          {
+            "kind": "math",
+            "text": "Trong $\\triangle A'M'M$ vuông tại $M'$: $\\tan\\widehat{A'MM'} = \\dfrac{A'M'}{MM'} = \\placeholder[t]{} \\implies$ góc bằng $\\placeholder[ans]{}$."
+          }
+        ],
+        "slots": {
+          "mp": {
+            "accepted": [
+              "B'C'"
+            ],
+            "bank": [
+              "B'C'",
+              "A'B'",
+              "A'C'",
+              "BC"
+            ]
+          },
+          "t": {
+            "accepted": [
+              "1"
+            ],
+            "bank": [
+              "1",
+              "\\sqrt{3}",
+              "\\dfrac{1}{\\sqrt{3}}",
+              "\\dfrac{1}{2}"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "45^\\circ"
+            ],
+            "bank": [
+              "45^\\circ",
+              "30^\\circ",
+              "60^\\circ",
+              "90^\\circ"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Ở đáy trên $(A'B'C')$, gọi $M'$ là trung điểm $B'C'$ thì $A'M' \\perp (BCC'B')$!",
+      "Vậy hình chiếu của $A'M$ lên $(BCC'B')$ chính là đoạn $MM'$ (song song và bằng $AA'$).",
+      "Vì $A'M' = MM' = \\dfrac{a\\sqrt{3}}{2}$ nên tam giác $A'M'M$ vuông cân $\\implies 45^\\circ$."
+    ],
+    "solution": {
+      "text": "$A'M' \\perp (BCC'B')$ với $M'$ là trung điểm $B'C'$. Có $A'M' = MM' = \\dfrac{a\\sqrt{3}}{2} \\implies \\widehat{A'MM'} = 45^\\circ$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Xuất sắc! Đã xử lý gọn bài mặt bên của lăng trụ đều.",
+      "diagnostic_explanation": "Nhớ hạ đường vuông góc từ $A'$ (đỉnh không nằm trên $(BCC'B')$) vào mặt phẳng đó."
+    }
+  },
+  {
+    "id": "v2_g11_b24_s3_1",
+    "type": "spot_the_mistake",
+    "status": "published",
+    "topic_id": "g11-b24",
+    "stage": 3,
+    "metadata": {
+      "id6": "1H8H3-2",
+      "grade": 11,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "Exambank 1H8H3-2",
+      "error_tags": [
+        "nham_hinh_chieu"
+      ]
+    },
+    "prompt": {
+      "text": "Xét lời giải tính góc $(SB, (ABCD))$ cho hình chóp $S.ABCD$ đáy vuông cạnh $a$, $SA \\perp (ABCD)$, $SA = a\\sqrt{3}$. **Bài giải này sai từ bước nào?**",
+      "assets": []
+    },
+    "interaction_data": {
+      "solution_lines": [
+        {
+          "id": "L1",
+          "content": "Vì $SA \\perp (ABCD)$ nên hình chiếu của $SB$ lên $(ABCD)$ là $AB$."
+        },
+        {
+          "id": "L2",
+          "content": "Do đó góc giữa $SB$ và $(ABCD)$ là góc $\\widehat{ASB}$."
+        },
+        {
+          "id": "L3",
+          "content": "Trong tam giác $SAB$ vuông tại $A$, $\\tan\\widehat{ASB} = \\dfrac{AB}{SA} = \\dfrac{1}{\\sqrt{3}}$."
+        },
+        {
+          "id": "L4",
+          "content": "Vậy $(SB, (ABCD)) = 30^\\circ$."
+        }
+      ],
+      "mistake_line_id": "L2",
+      "corrected_line": "Do đó góc giữa $SB$ và $(ABCD)$ là góc $\\widehat{SBA}$ (đỉnh $B$ là giao điểm của $SB$ với đáy), và $\\tan\\widehat{SBA} = \\dfrac{SA}{AB} = \\sqrt{3} \\implies 60^\\circ$."
+    },
+    "socratic_hints": [
+      "Dòng 1 xác định hình chiếu $AB$ là đúng.",
+      "Kiểm tra xem $SB$ cắt $(ABCD)$ tại $B$ hay tại $S$?",
+      "Góc giữa $SB$ và $AB$ phải có đỉnh ở $B$, tức $\\widehat{SBA}$ (đáp án đúng là $60^\\circ$)!"
+    ],
+    "solution": {
+      "text": "Sai từ dòng 2: góc giữa $SB$ và $AB$ là $\\widehat{SBA} = 60^\\circ$, không phải $\\widehat{ASB} = 30^\\circ$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Bắt lỗi quá nhạy! Nhầm đỉnh $S$ thay vì giao điểm $B$ là lỗi kinh điển nhất.",
+      "diagnostic_explanation": "Luôn kiểm tra chữ cái nằm giữa ký hiệu góc $\\widehat{...}$ phải là giao điểm của đường và mặt!"
+    }
+  },
+  {
+    "id": "v2_g11_b24_s3_2",
+    "type": "spot_the_mistake",
+    "status": "published",
+    "topic_id": "g11-b24",
+    "stage": 3,
+    "metadata": {
+      "id6": "1H8V3-2",
+      "grade": 11,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "van_dung",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "Exambank 1H8V3-2",
+      "error_tags": [
+        "nham_cong_thuc"
+      ]
+    },
+    "prompt": {
+      "text": "Xét lời giải tính góc $(SC, (ABCD))$ cho hình chóp $S.ABCD$ đáy vuông cạnh $a$, $SA \\perp (ABCD)$, $SA = a$. **Bài giải này sai từ bước nào?**",
+      "assets": []
+    },
+    "interaction_data": {
+      "solution_lines": [
+        {
+          "id": "L1",
+          "content": "Vì $SA \\perp (ABCD)$ nên $(SC, (ABCD)) = \\widehat{SCA}$."
+        },
+        {
+          "id": "L2",
+          "content": "Đáy $ABCD$ là hình vuông cạnh $a$ nên $AC = a\\sqrt{2}$."
+        },
+        {
+          "id": "L3",
+          "content": "Trong tam giác $SAC$ vuông tại $A$, ta có $\\sin\\widehat{SCA} = \\dfrac{SA}{AC} = \\dfrac{1}{\\sqrt{2}}$."
+        },
+        {
+          "id": "L4",
+          "content": "Vậy $(SC, (ABCD)) = 45^\\circ$."
+        }
+      ],
+      "mistake_line_id": "L3",
+      "corrected_line": "Trong tam giác $SAC$ vuông tại $A$, $AC$ là cạnh kề nên phải dùng $\\tan\\widehat{SCA} = \\dfrac{SA}{AC} = \\dfrac{1}{\\sqrt{2}}$ (hoặc $\\sin\\widehat{SCA} = \\dfrac{SA}{SC} = \\dfrac{1}{\\sqrt{3}}$)."
+    },
+    "socratic_hints": [
+      "Dòng 1 và dòng 2 hoàn toàn đúng.",
+      "Trong $\\triangle SAC$ vuông tại $A$, cạnh nào là cạnh huyền: $AC$ hay $SC$?",
+      "$AC$ là cạnh **kề** góc $C$, nên $\\dfrac{SA}{AC}$ là $\\tan$, không phải $\\sin$!"
+    ],
+    "solution": {
+      "text": "Sai từ dòng 3: $\\dfrac{\\text{đối}}{\\text{kề}} = \\tan$, không phải $\\sin$. Giá trị đúng là $\\tan\\widehat{SCA} = \\dfrac{\\sqrt{2}}{2} \\approx 35{,}3^\\circ$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Tuyệt vời! Tránh ngay cái bẫy $\\dfrac{\\text{cao}}{\\text{chiếu}}$ gán nhầm cho $\\sin$.",
+      "diagnostic_explanation": "Nhớ câu thần chú: $\\tan = \\dfrac{\\text{cao}}{\\text{chiếu}}$, $\\sin = \\dfrac{\\text{cao}}{\\text{xiên}}$."
+    }
+  },
+  {
+    "id": "v2_g11_b24_s3_3",
+    "type": "counterexample_hunter",
+    "status": "published",
+    "topic_id": "g11-b24",
+    "stage": 3,
+    "metadata": {
+      "id6": "1H8H3-1",
+      "grade": 11,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "Exambank 1H8H3-1",
+      "error_tags": [
+        "bay_ly_thuyet"
+      ]
+    },
+    "prompt": {
+      "text": "Trong **hình chóp tứ giác đều $S.ABCD$**, chọn **phản ví dụ** bác bỏ khẳng định sai sau:",
+      "assets": [
+        "/arena_bank/v2/assets/g11-b24_pyramid_so.svg"
+      ]
+    },
+    "interaction_data": {
+      "false_claim": "Nếu hai đường thẳng $a$ và $b$ cùng tạo với mặt phẳng $(P)$ một góc bằng nhau (khác $0^\\circ$ và $90^\\circ$) thì $a \\parallel b$.",
+      "candidates": [
+        {
+          "id": "c1",
+          "content": "$a = SA,\\; b = SB$ (với đáy $(ABCD)$)",
+          "is_counterexample": true
+        },
+        {
+          "id": "c2",
+          "content": "$a = AB,\\; b = CD$ (với đáy $(ABCD)$)",
+          "is_counterexample": false
+        },
+        {
+          "id": "c3",
+          "content": "$a = SA,\\; b = SO$ (với đáy $(ABCD)$)",
+          "is_counterexample": false
+        },
+        {
+          "id": "c4",
+          "content": "$a = AD,\\; b = BC$ (với đáy $(ABCD)$)",
+          "is_counterexample": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Cần tìm hai đường cắt nhau (hoặc chéo nhau) nhưng cùng nghiêng một góc bằng nhau so với $(ABCD)$.",
+      "Trong hình chóp đều, các cạnh bên $SA, SB, SC, SD$ đều nghiêng cùng một góc với mặt đáy!",
+      "Nhưng $SA$ và $SB$ cắt nhau tại $S$ (không song song)."
+    ],
+    "solution": {
+      "text": "Trong chóp đều $S.ABCD$, $(SA,(ABCD)) = (SB,(ABCD)) = \\widehat{SAO} \\in (0^\\circ; 90^\\circ)$ nhưng $SA$ cắt $SB$ tại $S$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Phản ví dụ quá chuẩn! Tập hợp các đường cùng tạo góc $\\alpha$ với $(P)$ qua 1 điểm là cả một mặt nón!",
+      "diagnostic_explanation": "Hai đường $AB, CD$ thì lại có góc $0^\\circ$ (bị loại bởi điều kiện khác $0^\\circ$)."
+    }
+  },
+  {
+    "id": "v2_g11_b24_s3_4",
+    "type": "noise_filter_sufficiency",
+    "status": "published",
+    "topic_id": "g11-b24",
+    "stage": 3,
+    "metadata": {
+      "id6": "1H8H3-2",
+      "grade": 11,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "Exambank 1H8H3-2",
+      "error_tags": [
+        "bay_ly_thuyet"
+      ]
+    },
+    "prompt": {
+      "text": "Để tính góc **$(SC, (ABCD))$** trong hình chóp $S.ABCD$ có $SA \\perp (ABCD)$, hãy chọn **đúng các dữ kiện cốt lõi (cần thiết)** và bỏ qua dữ kiện nhiễu:",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "noise_filter",
+      "segments": [
+        {
+          "id": "d1",
+          "text": "Chiều cao $SA = a\\sqrt{6}$",
+          "is_essential": true
+        },
+        {
+          "id": "d2",
+          "text": "Đáy $ABCD$ là hình chữ nhật có $AB = a$, $BC = a$",
+          "is_essential": true
+        },
+        {
+          "id": "d3",
+          "text": "Thể tích khối chóp $V = \\dfrac{a^3\\sqrt{6}}{3}$",
+          "is_essential": false
+        },
+        {
+          "id": "d4",
+          "text": "Độ dài cạnh bên $SD = a\\sqrt{7}$",
+          "is_essential": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Muốn tính $\\tan(SC,(ABCD)) = \\dfrac{SA}{AC}$, bạn chỉ cần $SA$ và $AC$.",
+      "Đã có $AB = a, BC = a$ nên tính được ngay $AC = a\\sqrt{2}$!",
+      "Thể tích $V$ và cạnh $SD$ là dữ kiện nhiễu không cần thiết."
+    ],
+    "solution": {
+      "text": "Chỉ cần $SA$ và hai cạnh đáy $AB, BC$ là tính ngay được $AC = a\\sqrt{2}$ và $\\tan\\widehat{SCA} = \\dfrac{SA}{AC} = \\sqrt{3}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Lọc nhiễu rất chuẩn! Đừng bị ngợp bởi các con số thừa trong đề dài.",
+      "diagnostic_explanation": "Luôn viết công thức mục tiêu ($\\tan = SA/AC$) ra trước để biết đúng thứ mình cần."
+    }
+  },
+  {
+    "id": "v2_g11_b24_s3_5",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b24",
+    "stage": 3,
+    "metadata": {
+      "id6": "1H8V3-3",
+      "grade": 11,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "van_dung",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Bài 24",
+      "error_tags": [
+        "nham_cong_thuc"
+      ]
+    },
+    "prompt": {
+      "text": "Một **cột cờ thẳng đứng** cao **$10\\text{ m}$** cắm trên sân phẳng nằm ngang. Tia nắng mặt trời chiếu xiên tạo với mặt sân một góc **$45^\\circ$**. Tính độ dài **bóng của cột cờ** trên mặt sân.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Gọi $AB = 10\\text{ m}$ là cột cờ ($AB \\perp$ sân), $AC$ là bóng trên sân thì góc tạo bởi tia nắng $BC$ với sân là $\\widehat{ACB} = 45^\\circ$."
+          },
+          {
+            "kind": "math",
+            "text": "Ta có $\\tan 45^\\circ = \\dfrac{AB}{AC} \\implies AC = \\dfrac{10}{\\placeholder[t]{}} = \\placeholder[ans]{}\\text{ (m)}$."
+          }
+        ],
+        "slots": {
+          "t": {
+            "accepted": [
+              "1"
+            ],
+            "bank": [
+              "1",
+              "\\sqrt{3}",
+              "\\dfrac{1}{\\sqrt{3}}",
+              "\\dfrac{1}{2}"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "10"
+            ],
+            "bank": [
+              "10",
+              "10\\sqrt{3}",
+              "5\\sqrt{2}",
+              "10\\sqrt{2}"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Bóng cột cờ $AC$ chính là hình chiếu vuông góc của đoạn tia nắng $BC$ lên mặt sân!",
+      "Trong tam giác vuông $ABC$ tại $A$, góc nắng $45^\\circ$ nằm tại đỉnh $C$.",
+      "$\\tan 45^\\circ = 1 \\implies AC = AB = 10\\text{ m}$."
+    ],
+    "solution": {
+      "text": "$AC = \\dfrac{AB}{\\tan 45^\\circ} = \\dfrac{10}{1} = 10\\text{ m}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Đời thực và hình học khớp nhau tuyệt đẹp!",
+      "diagnostic_explanation": "Lưu ý góc chiếu sáng luôn tính với **mặt sân ngang**, không phải với thân cột cờ."
+    }
+  },
+  {
+    "id": "v2_g11_b24_s3_6",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b24",
+    "stage": 3,
+    "metadata": {
+      "id6": "1H8V3-3",
+      "grade": 11,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "van_dung",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "Exambank 1H8V3-3",
+      "error_tags": [
+        "sai_tinh_toan"
+      ]
+    },
+    "prompt": {
+      "text": "Một **dây cáp treo** căng thẳng dài **$200\\text{ m}$** nối từ đỉnh trụ tháp cao xuống mặt đất (bỏ qua độ võng). Biết dây cáp nghiêng với mặt đất góc **$30^\\circ$**. Tính **chiều cao cột trụ** và **khoảng cách từ chân trụ đến điểm neo**.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Chiều cao trụ: $h = 200 \\cdot \\sin 30^\\circ = 200 \\cdot \\placeholder[s1]{} = \\placeholder[h]{}\\text{ (m)}$."
+          },
+          {
+            "kind": "math",
+            "text": "Khoảng cách trên mặt đất (hình chiếu): $d = 200 \\cdot \\cos 30^\\circ = \\placeholder[d]{}\\text{ (m)}$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "\\dfrac{1}{2}"
+            ],
+            "bank": [
+              "\\dfrac{1}{2}",
+              "\\dfrac{\\sqrt{3}}{2}",
+              "\\dfrac{\\sqrt{2}}{2}",
+              "\\dfrac{1}{\\sqrt{3}}"
+            ]
+          },
+          "h": {
+            "accepted": [
+              "100"
+            ],
+            "bank": [
+              "100",
+              "100\\sqrt{3}",
+              "50",
+              "100\\sqrt{2}"
+            ]
+          },
+          "d": {
+            "accepted": [
+              "100\\sqrt{3}"
+            ],
+            "bank": [
+              "100\\sqrt{3}",
+              "100",
+              "200\\sqrt{3}",
+              "50\\sqrt{3}"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Dây cáp là cạnh huyền $200\\text{ m}$, chiều cao $h$ là cạnh đối góc $30^\\circ$.",
+      "$\\sin 30^\\circ = \\dfrac{1}{2} \\implies h = 100\\text{ m}$.",
+      "Hình chiếu trên mặt đất là cạnh kề: $d = 200 \\cos 30^\\circ = 100\\sqrt{3}\\text{ m}$."
+    ],
+    "solution": {
+      "text": "$h = 200\\sin 30^\\circ = 100\\text{ m}$ và $d = 200\\cos 30^\\circ = 100\\sqrt{3}\\text{ m}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! Áp dụng nhanh cả $\\sin$ lẫn $\\cos$ trên cùng 1 bài.",
+      "diagnostic_explanation": "Kiểm tra lại bằng Pythagore: $100^2 + (100\\sqrt{3})^2 = 40000 = 200^2$!"
+    }
+  },
+  {
+    "id": "v2_g11_b24_s3_7",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b24",
+    "stage": 3,
+    "metadata": {
+      "id6": "1H8V3-3",
+      "grade": 11,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "van_dung",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "Exambank 1H8V3-3",
+      "error_tags": [
+        "sai_tinh_toan"
+      ]
+    },
+    "prompt": {
+      "text": "Một **mái dốc xe lăn** có chiều dài hình chiếu bằng trên mặt đất là **$6\\text{ m}$** và độ cao đầu dốc là **$2\\sqrt{3}\\text{ m}$**. Tính **góc nghiêng $\\alpha$** của mái dốc với mặt đất và **độ dài thực của mái dốc**.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Ta có $\\tan\\alpha = \\dfrac{2\\sqrt{3}}{6} = \\placeholder[t]{} \\implies \\alpha = \\placeholder[ang]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Chiều dài thực của mái dốc: $L = \\dfrac{6}{\\cos 30^\\circ} = \\placeholder[len]{}\\text{ (m)}$."
+          }
+        ],
+        "slots": {
+          "t": {
+            "accepted": [
+              "\\dfrac{\\sqrt{3}}{3}"
+            ],
+            "bank": [
+              "\\dfrac{\\sqrt{3}}{3}",
+              "\\sqrt{3}",
+              "\\dfrac{1}{2}",
+              "\\dfrac{\\sqrt{2}}{2}"
+            ]
+          },
+          "ang": {
+            "accepted": [
+              "30^\\circ"
+            ],
+            "bank": [
+              "30^\\circ",
+              "45^\\circ",
+              "60^\\circ",
+              "15^\\circ"
+            ]
+          },
+          "len": {
+            "accepted": [
+              "4\\sqrt{3}"
+            ],
+            "bank": [
+              "4\\sqrt{3}",
+              "3\\sqrt{3}",
+              "12",
+              "6\\sqrt{3}"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Rút gọn $\\dfrac{2\\sqrt{3}}{6} = \\dfrac{\\sqrt{3}}{3} = \\tan 30^\\circ$.",
+      "Tính $L = \\dfrac{6}{\\cos 30^\\circ} = \\dfrac{6}{\\tfrac{\\sqrt{3}}{2}} = \\dfrac{12}{\\sqrt{3}} = 4\\sqrt{3}\\text{ m}$.",
+      "Có thể kiểm nhanh $L = 2h = 2 \\cdot 2\\sqrt{3} = 4\\sqrt{3}\\text{ m}$ (cạnh đối góc $30^\\circ$ bằng nửa cạnh huyền!)."
+    ],
+    "solution": {
+      "text": "$\\tan\\alpha = \\dfrac{\\sqrt{3}}{3} \\implies \\alpha = 30^\\circ$ và $L = 4\\sqrt{3}\\text{ m}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Tuyệt vời! Độ dài thực luôn lớn hơn hình chiếu ($4\\sqrt{3} \\approx 6{,}93 > 6$).",
+      "diagnostic_explanation": "Đừng quên trục căn thức $\\dfrac{12}{\\sqrt{3}} = 4\\sqrt{3}$."
+    }
+  },
+  {
+    "id": "v2_g11_b24_s4_1",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b24",
+    "stage": 4,
+    "metadata": {
+      "id6": "1H8V3-2",
+      "grade": 11,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "van_dung",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "Exambank 1H8V3-2",
+      "error_tags": [
+        "sai_tinh_toan"
+      ]
+    },
+    "prompt": {
+      "text": "Cho hình chóp $S.ABCD$ đáy vuông cạnh $a$, $SA \\perp (ABCD)$ và **$SA = ma$** ($m > 0$). Tìm **$m$** để góc **$(SC, (ABCD)) = 30^\\circ$**.",
+      "assets": [
+        "/arena_bank/v2/assets/g11-b22_pyramid_sabcd.svg"
+      ]
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Vì $SA \\perp (ABCD)$ nên $(SC, (ABCD)) = \\widehat{SCA}$. Ta có $AC = a\\sqrt{2}$."
+          },
+          {
+            "kind": "math",
+            "text": "Theo đề: $\\tan 30^\\circ = \\dfrac{SA}{AC} = \\dfrac{m}{\\sqrt{2}} = \\dfrac{1}{\\sqrt{3}} \\implies m = \\placeholder[ans]{}$."
+          }
+        ],
+        "slots": {
+          "ans": {
+            "accepted": [
+              "\\dfrac{\\sqrt{6}}{3}"
+            ],
+            "bank": [
+              "\\dfrac{\\sqrt{6}}{3}",
+              "\\sqrt{6}",
+              "\\dfrac{\\sqrt{2}}{2}",
+              "\\dfrac{\\sqrt{3}}{3}"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Thiết lập phương trình lượng giác $\\dfrac{ma}{a\\sqrt{2}} = \\tan 30^\\circ = \\dfrac{1}{\\sqrt{3}}$.",
+      "Nhân chéo: $m = \\dfrac{\\sqrt{2}}{\\sqrt{3}}$.",
+      "Trục căn thức mẫu: $m = \\dfrac{\\sqrt{6}}{3}$."
+    ],
+    "solution": {
+      "text": "$\\dfrac{m}{\\sqrt{2}} = \\dfrac{1}{\\sqrt{3}} \\implies m = \\dfrac{\\sqrt{2}}{\\sqrt{3}} = \\dfrac{\\sqrt{6}}{3}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Gọn gàng chuẩn mực! Câu tham số $m$ này cực dễ ăn điểm nếu bình tĩnh trục căn.",
+      "diagnostic_explanation": "Trục căn thức cẩn thận: $\\dfrac{\\sqrt{2}}{\\sqrt{3}} = \\dfrac{\\sqrt{2}\\cdot\\sqrt{3}}{3} = \\dfrac{\\sqrt{6}}{3}$."
+    }
+  },
+  {
+    "id": "v2_g11_b24_s4_2",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b24",
+    "stage": 4,
+    "metadata": {
+      "id6": "1H8V3-2",
+      "grade": 11,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "van_dung",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "Exambank 1H8V3-2",
+      "error_tags": [
+        "sai_tinh_toan"
+      ]
+    },
+    "prompt": {
+      "text": "Cho hình chóp $S.ABCD$ đáy vuông cạnh $a$, $SA \\perp (ABCD)$ và **$SA = ma$** ($m > 0$). Tìm **$m$** để góc **$(SC, (SAB)) = 30^\\circ$**.",
+      "assets": [
+        "/arena_bank/v2/assets/g11-b22_pyramid_sabcd.svg"
+      ]
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Vì $BC \\perp (SAB)$ nên $(SC, (SAB)) = \\widehat{CSB}$. Có $\\tan 30^\\circ = \\dfrac{BC}{SB} = \\dfrac{a}{SB} = \\dfrac{1}{\\sqrt{3}} \\implies SB = \\placeholder[sb]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Từ $SA^2 + AB^2 = SB^2 \\iff (m^2 + 1)a^2 = 3a^2 \\implies m = \\placeholder[ans]{}$ (do $m > 0$)."
+          }
+        ],
+        "slots": {
+          "sb": {
+            "accepted": [
+              "a\\sqrt{3}"
+            ],
+            "bank": [
+              "a\\sqrt{3}",
+              "a\\sqrt{2}",
+              "2a",
+              "\\dfrac{a}{\\sqrt{3}}"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "\\sqrt{2}"
+            ],
+            "bank": [
+              "\\sqrt{2}",
+              "\\sqrt{3}",
+              "2",
+              "1"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Từ $\\tan\\widehat{CSB} = \\dfrac{BC}{SB} = \\dfrac{1}{\\sqrt{3}}$ và $BC = a$, suy ngược ra $SB = a\\sqrt{3}$.",
+      "Áp dụng Pythagore trong $\\triangle SAB$ vuông tại $A$: $SA^2 = SB^2 - AB^2 = 3a^2 - a^2 = 2a^2$.",
+      "Do $m > 0$ nên $m = \\sqrt{2}$."
+    ],
+    "solution": {
+      "text": "$SB = a\\sqrt{3} \\implies SA^2 = 3a^2 - a^2 = 2a^2 \\implies m = \\sqrt{2}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! Làm ngược từ góc ra $SB$ rồi Pythagore tìm $SA$ cực kỳ mượt.",
+      "diagnostic_explanation": "Đừng quên trừ $AB^2$ trước khi lấy căn để ra $SA$!"
+    }
+  },
+  {
+    "id": "v2_g11_b24_s4_3",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b24",
+    "stage": 4,
+    "metadata": {
+      "id6": "1H8C3-2",
+      "grade": 11,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "van_dung_cao",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "Exambank 1H8C3-2",
+      "error_tags": [
+        "sai_tinh_toan"
+      ]
+    },
+    "prompt": {
+      "text": "Cho **hình hộp chữ nhật** $ABCD.A'B'C'D'$ có $AB = a$, $AD = a\\sqrt{3}$ và **$AA' = ma$** ($m > 0$). Tìm **$m$** để góc **$(A'C, (ABCD)) = 60^\\circ$**.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Đường chéo đáy $AC = \\sqrt{a^2 + 3a^2} = \\placeholder[ac]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Có $\\tan 60^\\circ = \\dfrac{AA'}{AC} = \\dfrac{ma}{2a} = \\sqrt{3} \\implies m = \\placeholder[ans]{}$."
+          }
+        ],
+        "slots": {
+          "ac": {
+            "accepted": [
+              "2a"
+            ],
+            "bank": [
+              "2a",
+              "a\\sqrt{2}",
+              "a\\sqrt{3}",
+              "4a"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "2\\sqrt{3}"
+            ],
+            "bank": [
+              "2\\sqrt{3}",
+              "\\sqrt{3}",
+              "\\dfrac{2\\sqrt{3}}{3}",
+              "6"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Dùng Pythagore trong $\\triangle ABC$: $AC = \\sqrt{1 + 3}\\,a = 2a$.",
+      "Thay vào $\\tan 60^\\circ = \\sqrt{3}$: $\\dfrac{m}{2} = \\sqrt{3}$.",
+      "Nhân $2$ sang vế phải được $m = 2\\sqrt{3}$."
+    ],
+    "solution": {
+      "text": "$AC = 2a \\implies \\dfrac{m}{2} = \\sqrt{3} \\implies m = 2\\sqrt{3}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác! Quá sạch sẽ.",
+      "diagnostic_explanation": "Kiểm tra lại: $AA' = 2a\\sqrt{3}$, $AC = 2a$, tỉ số đúng bằng $\\sqrt{3} = \\tan 60^\\circ$!"
+    }
+  },
+  {
+    "id": "v2_g11_b24_s4_4",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b24",
+    "stage": 4,
+    "metadata": {
+      "id6": "1H8C3-2",
+      "grade": 11,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "van_dung_cao",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "Exambank 1H8C3-2",
+      "error_tags": [
+        "nham_hinh_chieu"
+      ]
+    },
+    "prompt": {
+      "text": "Cho **hình chóp $S.ABCD$** có đáy $ABCD$ là hình vuông cạnh $a$, **mặt bên $\\triangle SAB$ đều và nằm trong mặt phẳng vuông góc với đáy** (tức gọi $H$ là trung điểm $AB$ thì $SH \\perp (ABCD)$). Tính **$\\tan(SC, (ABCD))$**.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Vì $\\triangle SAB$ đều cạnh $a$ nên chiều cao $SH = \\placeholder[sh]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Trong $\\triangle HBC$ vuông tại $B$ ($HB = \\dfrac{a}{2}$, $BC = a$): $HC = \\sqrt{\\dfrac{a^2}{4} + a^2} = \\placeholder[hc]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Do đó $\\tan\\widehat{SCH} = \\dfrac{SH}{HC} = \\dfrac{\\tfrac{a\\sqrt{3}}{2}}{\\tfrac{a\\sqrt{5}}{2}} = \\placeholder[ans]{}$."
+          }
+        ],
+        "slots": {
+          "sh": {
+            "accepted": [
+              "\\dfrac{a\\sqrt{3}}{2}"
+            ],
+            "bank": [
+              "\\dfrac{a\\sqrt{3}}{2}",
+              "a\\sqrt{3}",
+              "\\dfrac{a\\sqrt{2}}{2}",
+              "a"
+            ]
+          },
+          "hc": {
+            "accepted": [
+              "\\dfrac{a\\sqrt{5}}{2}"
+            ],
+            "bank": [
+              "\\dfrac{a\\sqrt{5}}{2}",
+              "\\dfrac{a\\sqrt{3}}{2}",
+              "a\\sqrt{5}",
+              "\\dfrac{3a}{2}"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "\\dfrac{\\sqrt{15}}{5}"
+            ],
+            "bank": [
+              "\\dfrac{\\sqrt{15}}{5}",
+              "\\dfrac{\\sqrt{5}}{3}",
+              "\\sqrt{15}",
+              "\\dfrac{\\sqrt{3}}{2}"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Điểm khác biệt: chân đường cao là **trung điểm $H$ của $AB$** chứ không phải $A$!",
+      "Tính $SH = \\dfrac{a\\sqrt{3}}{2}$ và $HC = \\sqrt{\\left(\\dfrac{a}{2}\\right)^2 + a^2} = \\dfrac{a\\sqrt{5}}{2}$.",
+      "Trục căn thức $\\dfrac{\\sqrt{3}}{\\sqrt{5}} = \\dfrac{\\sqrt{15}}{5}$."
+    ],
+    "solution": {
+      "text": "$SH = \\dfrac{a\\sqrt{3}}{2}$, $HC = \\dfrac{a\\sqrt{5}}{2} \\implies \\tan(SC,(ABCD)) = \\dfrac{\\sqrt{3}}{\\sqrt{5}} = \\dfrac{\\sqrt{15}}{5}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Đẳng cấp! Bài chân đường cao ở trung điểm cạnh đáy là dạng tủ đề thi THPT.",
+      "diagnostic_explanation": "Sai lầm hay gặp nhất là cứ theo thói quen lấy hình chiếu là $AC$ thay vì $HC$!"
+    }
+  },
+  {
+    "id": "v2_g11_b24_s4_5",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b24",
+    "stage": 4,
+    "metadata": {
+      "id6": "1H8C3-2",
+      "grade": 11,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "van_dung_cao",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "Exambank 1H8C3-2",
+      "error_tags": [
+        "nham_hinh_chieu"
+      ]
+    },
+    "prompt": {
+      "text": "Cho hình chóp $S.ABCD$ đáy vuông cạnh $a$, $SA \\perp (ABCD)$ và **$SA = a$**. Gọi $H$ là hình chiếu của $A$ lên $SB$ (biết $AH \\perp (SBC)$). Tính **$\\sin(AC, (SBC))$**.",
+      "assets": [
+        "/arena_bank/v2/assets/g11-b22_pyramid_sabcd.svg"
+      ]
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Vì $AH \\perp (SBC)$, hình chiếu của $AC$ lên $(SBC)$ là $HC$, nên $(AC, (SBC)) = \\widehat{ACH}$."
+          },
+          {
+            "kind": "math",
+            "text": "Trong $\\triangle SAB$ vuông cân tại $A$ ($SA = AB = a$), đường cao $AH = \\placeholder[ah]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Với $AC = a\\sqrt{2}$, suy ra $\\sin\\widehat{ACH} = \\dfrac{AH}{AC} = \\dfrac{\\tfrac{a\\sqrt{2}}{2}}{a\\sqrt{2}} = \\placeholder[s]{} \\implies$ góc bằng $\\placeholder[ans]{}$."
+          }
+        ],
+        "slots": {
+          "ah": {
+            "accepted": [
+              "\\dfrac{a\\sqrt{2}}{2}"
+            ],
+            "bank": [
+              "\\dfrac{a\\sqrt{2}}{2}",
+              "a\\sqrt{2}",
+              "\\dfrac{a}{2}",
+              "\\dfrac{a\\sqrt{3}}{2}"
+            ]
+          },
+          "s": {
+            "accepted": [
+              "\\dfrac{1}{2}"
+            ],
+            "bank": [
+              "\\dfrac{1}{2}",
+              "\\dfrac{\\sqrt{2}}{2}",
+              "\\dfrac{\\sqrt{3}}{2}",
+              "1"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "30^\\circ"
+            ],
+            "bank": [
+              "30^\\circ",
+              "45^\\circ",
+              "60^\\circ",
+              "90^\\circ"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Điểm $C$ đã nằm trên $(SBC)$; kẻ $AH \\perp SB$ thì do $BC \\perp (SAB)$ suy ra $BC \\perp AH \\implies AH \\perp (SBC)$!",
+      "Trong $\\triangle SAB$ vuông cân cạnh $a$, đường cao bằng nửa cạnh huyền: $AH = \\dfrac{a\\sqrt{2}}{2}$.",
+      "Dùng $\\sin\\widehat{ACH} = \\dfrac{AH}{AC} = \\dfrac{a\\sqrt{2}/2}{a\\sqrt{2}} = \\dfrac{1}{2} \\implies 30^\\circ$."
+    ],
+    "solution": {
+      "text": "$AH \\perp (SBC)$, $AH = \\dfrac{a\\sqrt{2}}{2}$, $AC = a\\sqrt{2} \\implies \\sin\\widehat{ACH} = \\dfrac{1}{2} \\implies (AC,(SBC)) = 30^\\circ$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Quá đẹp! Bắt nhịp dựng chân đường cao phụ $H$ quá mượt.",
+      "diagnostic_explanation": "Kỹ thuật kinh điển: để hạ vuông góc từ $A$ lên $(SBC)$, chỉ cần hạ $AH \\perp SB$!"
+    }
+  },
+  {
+    "id": "v2_g11_b24_s4_6",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b24",
+    "stage": 4,
+    "metadata": {
+      "id6": "1H8C3-2",
+      "grade": 11,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "van_dung_cao",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "Exambank 1H8C3-2",
+      "error_tags": [
+        "nham_hinh_chieu"
+      ]
+    },
+    "prompt": {
+      "text": "Cho **hình chóp tứ giác đều $S.ABCD$** tâm $O$ có tất cả các cạnh đều bằng $a$. Tính góc giữa đường thẳng **$SA$** và **mặt phẳng $(SBD)$**.",
+      "assets": [
+        "/arena_bank/v2/assets/g11-b24_pyramid_so.svg"
+      ]
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Vì $AO \\perp BD$ và $AO \\perp SO$ nên $AO \\perp \\placeholder[pl]{}$. Do đó $(SA, (SBD)) = \\widehat{ASO}$."
+          },
+          {
+            "kind": "math",
+            "text": "Ta có $AO = \\dfrac{a\\sqrt{2}}{2}$ và $SA = a$."
+          },
+          {
+            "kind": "math",
+            "text": "Trong $\\triangle SAO$ vuông tại $O$: $\\sin\\widehat{ASO} = \\dfrac{AO}{SA} = \\placeholder[s]{} \\implies (SA, (SBD)) = \\placeholder[ans]{}$."
+          }
+        ],
+        "slots": {
+          "pl": {
+            "accepted": [
+              "(SBD)"
+            ],
+            "bank": [
+              "(SBD)",
+              "(SAC)",
+              "(SBC)",
+              "(ABCD)"
+            ]
+          },
+          "s": {
+            "accepted": [
+              "\\dfrac{\\sqrt{2}}{2}"
+            ],
+            "bank": [
+              "\\dfrac{\\sqrt{2}}{2}",
+              "\\dfrac{1}{2}",
+              "\\dfrac{\\sqrt{3}}{2}",
+              "1"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "45^\\circ"
+            ],
+            "bank": [
+              "45^\\circ",
+              "30^\\circ",
+              "60^\\circ",
+              "90^\\circ"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Trong hình chóp đều, $SO \\perp (ABCD)$ nên $SO \\perp AO$; đáy vuông nên $BD \\perp AO$.",
+      "Suy ra $AO \\perp (SBD)$! Điểm $S$ nằm sẵn trên $(SBD)$ nên hình chiếu của $SA$ là $SO$.",
+      "$\\sin\\widehat{ASO} = \\dfrac{a\\sqrt{2}/2}{a} = \\dfrac{\\sqrt{2}}{2} \\implies 45^\\circ$."
+    ],
+    "solution": {
+      "text": "$AO \\perp (SBD) \\implies (SA,(SBD)) = \\widehat{ASO}$. Có $\\sin\\widehat{ASO} = \\dfrac{\\sqrt{2}}{2} \\implies 45^\\circ$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! Cặp $(SA, (ABCD))$ và $(SA, (SBD))$ đều bằng $45^\\circ$ vì $\\triangle SAO$ vuông cân tại $O$.",
+      "diagnostic_explanation": "Dù mặt phẳng hỏi là $(SBD)$, chỉ cần phát hiện $AO \\perp (SBD)$ là bài toán trở về tam giác $SAO$ ngay!"
+    }
+  },
+  {
+    "id": "v2_g11_b24_s4_7",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b24",
+    "stage": 4,
+    "metadata": {
+      "id6": "1H8C3-2",
+      "grade": 11,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "van_dung_cao",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "Exambank 1H8C3-2",
+      "error_tags": [
+        "sai_tinh_toan"
+      ]
+    },
+    "prompt": {
+      "text": "Cho hình chóp $S.ABCD$ đáy vuông cạnh $a$, $SA \\perp (ABCD)$ và **$SA = ma$** ($m > 0$). Tìm **$m$** để góc giữa đường thẳng **$SB$** và mặt phẳng **$(SAC)$** bằng **$30^\\circ$**.",
+      "assets": [
+        "/arena_bank/v2/assets/g11-b22_pyramid_sabcd.svg"
+      ]
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Vì $BO \\perp (SAC)$ nên $(SB, (SAC)) = \\widehat{BSO}$. Ta có $BO = \\dfrac{a\\sqrt{2}}{2}$."
+          },
+          {
+            "kind": "math",
+            "text": "Từ $\\sin 30^\\circ = \\dfrac{BO}{SB} = \\dfrac{1}{2} \\implies SB = 2\\cdot BO = \\placeholder[sb]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Suy ra $SA = \\sqrt{SB^2 - AB^2} = \\sqrt{2a^2 - a^2} = a \\implies m = \\placeholder[ans]{}$."
+          }
+        ],
+        "slots": {
+          "sb": {
+            "accepted": [
+              "a\\sqrt{2}"
+            ],
+            "bank": [
+              "a\\sqrt{2}",
+              "2a",
+              "a\\sqrt{3}",
+              "a"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "1"
+            ],
+            "bank": [
+              "1",
+              "\\sqrt{2}",
+              "\\sqrt{3}",
+              "\\dfrac{1}{2}"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Nhớ lại $BO \\perp (SAC)$ nên $\\sin\\widehat{BSO} = \\dfrac{BO}{SB}$.",
+      "Thay $\\sin 30^\\circ = \\dfrac{1}{2}$ suy ra $SB = 2BO = a\\sqrt{2}$.",
+      "Pythagore trong $\\triangle SAB$ vuông tại $A$: $SA^2 = 2a^2 - a^2 = a^2 \\implies m = 1$."
+    ],
+    "solution": {
+      "text": "$SB = 2BO = a\\sqrt{2} \\implies SA = \\sqrt{2a^2 - a^2} = a \\implies m = 1$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Về đích rực rỡ! Bạn đã chinh phục trọn vẹn Bài 24 (7 chặng × 7 câu, 100% hình học tổng hợp).",
+      "diagnostic_explanation": "Tự kiểm chứng lại với $m = 1$: bài 5.3 ở chặng 5 chính là chiều thuận cho ra đúng $30^\\circ$!"
+    }
+  }
+]

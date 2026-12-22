@@ -48,6 +48,7 @@ export const GUEST_MENU_OPTIONS = [
   { path: '/', label: 'Dashboard' },
   { path: '/classes', label: 'Lớp học' },
   { path: '/assignments', label: 'Bài tập' },
+  { path: '/arena', label: 'Math Arena' },
   { path: '/forms', label: 'Biểu mẫu' },
   { path: '/leaderboard', label: 'Xếp hạng' },
   { path: '/my-rank', label: 'Huy hiệu' },
@@ -72,7 +73,7 @@ const SettingsModal = ({ isOpen, onClose, initialTab = 'general', onOpenLandingS
   const [fontScale, setFontScale] = useState(100);
   const [mascotBreed, setMascotBreed] = useState(DEFAULT_MASCOT_BREED);
   const [latexPreamble, setLatexPreamble] = useState(DEFAULT_LATEX_PREAMBLE);
-  const [guestAllowed, setGuestAllowed] = useState(['/exams', '/documents', '/forum']);
+  const [guestAllowed, setGuestAllowed] = useState(['/exams', '/documents', '/forum', '/math-eng', '/arena']);
   const [saveSuccess, setSaveSuccess] = useState(false);
 
   // Cloud Sync state
@@ -96,13 +97,13 @@ const SettingsModal = ({ isOpen, onClose, initialTab = 'general', onOpenLandingS
             if (Array.isArray(parsed) && parsed.length > 0) {
               setGuestAllowed(parsed);
             } else {
-              setGuestAllowed(['/exams', '/documents', '/forum']);
+              setGuestAllowed(['/exams', '/documents', '/forum', '/math-eng', '/arena']);
             }
           } catch {
-            setGuestAllowed(['/exams', '/documents', '/forum']);
+            setGuestAllowed(['/exams', '/documents', '/forum', '/math-eng', '/arena']);
           }
         } else {
-          setGuestAllowed(['/exams', '/documents', '/forum']);
+          setGuestAllowed(['/exams', '/documents', '/forum', '/math-eng', '/arena']);
         }
 
         // Tải cấu hình phân quyền & LaTeX Preamble mới nhất từ Cloud nếu có

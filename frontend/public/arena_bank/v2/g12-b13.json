@@ -1,0 +1,4072 @@
+[
+  {
+    "id": "v2_g12_b13_s1_1",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b13",
+    "stage": 1,
+    "metadata": {
+      "id6": "2D4N3-1",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Diện tích hình phẳng",
+      "error_tags": [
+        "sai_dau"
+      ]
+    },
+    "prompt": {
+      "text": "Hoàn thiện công thức **diện tích hình phẳng** giới hạn bởi $y = f(x)$, $y = g(x)$ và $x = a,\\; x = b$ ($a < b$).",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "S = \\int_a^b \\;\\placeholder[s1]{}\\;\\,\\mathrm{d}x\\;; \\quad \\text{nếu } f(x) \\ge g(x) \\text{ thì } S = \\int_a^b \\;\\placeholder[s2]{}\\;\\,\\mathrm{d}x",
+      "word_bank": [
+        "|f(x) - g(x)|",
+        "f(x) - g(x)",
+        "f(x) + g(x)",
+        "g(x) - f(x)"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "|f(x) - g(x)|"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s2",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "f(x) - g(x)"
+          ],
+          "tolerance": 0
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Diện tích luôn **không âm** nên công thức tổng quát phải có dấu **giá trị tuyệt đối**.",
+      "Khi biết đường $f(x)$ luôn nằm **trên** đường $g(x)$, ta phá trị tuyệt đối thành \"trên trừ dưới\".",
+      "Ô 1: $|f(x) - g(x)|$, ô 2: $f(x) - g(x)$."
+    ],
+    "solution": {
+      "text": "Tổng quát: $S = \\int_a^b |f(x) - g(x)|\\,\\mathrm{d}x$. Nếu $f(x) \\ge g(x)$ trên $[a; b]$ thì $S = \\int_a^b [f(x) - g(x)]\\,\\mathrm{d}x$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác! Cứ nhớ khẩu quyết **đường trên trừ đường dưới**.",
+      "diagnostic_explanation": "Nếu chưa biết đường nào nằm trên, bắt buộc phải giữ dấu $|f(x) - g(x)|$."
+    }
+  },
+  {
+    "id": "v2_g12_b13_s1_2",
+    "type": "mcq",
+    "status": "published",
+    "topic_id": "g12-b13",
+    "stage": 1,
+    "metadata": {
+      "id6": "2D4N3-1",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Đọc hình phẳng",
+      "error_tags": [
+        "sai_dau"
+      ]
+    },
+    "prompt": {
+      "text": "Quan sát miền tô màu $S$ giới hạn bởi $y = f(x)$ (nằm trên) và $y = g(x)$ (nằm dưới) trên $[a; b]$. Công thức đúng là:",
+      "assets": [
+        "/arena_bank/v2/assets/g12b13_two_curves.svg"
+      ]
+    },
+    "interaction_data": {
+      "layout": "list",
+      "options": [
+        {
+          "id": "A",
+          "text": "$S = \\int_a^b [f(x) - g(x)]\\,\\mathrm{d}x$",
+          "is_true": true
+        },
+        {
+          "id": "B",
+          "text": "$S = \\int_a^b [g(x) - f(x)]\\,\\mathrm{d}x$",
+          "is_true": false
+        },
+        {
+          "id": "C",
+          "text": "$S = \\pi\\int_a^b [f(x) - g(x)]\\,\\mathrm{d}x$",
+          "is_true": false
+        },
+        {
+          "id": "D",
+          "text": "$S = \\int_a^b [f(x) + g(x)]\\,\\mathrm{d}x$",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Tính **diện tích** (2D) không bao giờ có hệ số $\\pi$ ở công thức gốc!",
+      "Đường nào nằm cao hơn thì đứng trước dấu trừ.",
+      "Trên hình, $y = f(x)$ nằm phía trên $y = g(x)$."
+    ],
+    "solution": {
+      "text": "Vì $f(x) \\ge g(x)$ trên $[a; b]$ nên $S = \\int_a^b [f(x) - g(x)]\\,\\mathrm{d}x$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Nhìn phát chuẩn luôn! Trên trừ dưới, không có $\\pi$.",
+      "diagnostic_explanation": "Phương án C bị nhầm sang thể tích; phương án B sẽ ra số âm."
+    }
+  },
+  {
+    "id": "v2_g12_b13_s1_3",
+    "type": "speed_match",
+    "status": "published",
+    "topic_id": "g12-b13",
+    "stage": 1,
+    "metadata": {
+      "id6": "2D4N3-3",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - 4 công thức gốc",
+      "error_tags": [
+        "nham_cong_thuc"
+      ]
+    },
+    "prompt": {
+      "text": "Ghép nhanh **4 công thức hình học** kinh điển của Bài 13.",
+      "assets": []
+    },
+    "interaction_data": {
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "Diện tích với trục $Ox$",
+          "right": "$\\int_a^b |f(x)|\\,\\mathrm{d}x$"
+        },
+        {
+          "id": "p2",
+          "left": "Diện tích giữa $2$ đường",
+          "right": "$\\int_a^b |f(x) - g(x)|\\,\\mathrm{d}x$"
+        },
+        {
+          "id": "p3",
+          "left": "Thể tích theo thiết diện $S(x)$",
+          "right": "$\\int_a^b S(x)\\,\\mathrm{d}x$"
+        },
+        {
+          "id": "p4",
+          "left": "Khối tròn xoay quanh $Ox$",
+          "right": "$\\pi\\int_a^b f^2(x)\\,\\mathrm{d}x$"
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Chỉ công thức **khối tròn xoay** mới có $\\pi$ và bình phương $f^2(x)$!",
+      "Thể tích theo diện tích mặt cắt $S(x)$ thì **không** nhân thêm $\\pi$.",
+      "Hai công thức diện tích luôn có dấu giá trị tuyệt đối."
+    ],
+    "solution": {
+      "text": "4 công thức gốc SGK: diện tích 1 đường ($\\int |f|$), 2 đường ($\\int |f-g|$), thiết diện ($\\int S(x)$) và tròn xoay ($\\pi\\int f^2(x)$).",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Nằm lòng trọn bộ 4 công thức trụ cột của Bài 13!",
+      "diagnostic_explanation": "Sai lầm phổ biến nhất là nhân thêm $\\pi$ vào $V = \\int_a^b S(x)\\,\\mathrm{d}x$."
+    }
+  },
+  {
+    "id": "v2_g12_b13_s1_4",
+    "type": "mcq",
+    "status": "published",
+    "topic_id": "g12-b13",
+    "stage": 1,
+    "metadata": {
+      "id6": "2D4N3-3",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "Exambank 2D4N3-3",
+      "error_tags": [
+        "nham_cong_thuc"
+      ]
+    },
+    "prompt": {
+      "text": "Thể tích khối tròn xoay khi quay hình phẳng giới hạn bởi $y = f(x)$, $Ox$, $x = a$, $x = b$ ($a < b$) quanh trục **$Ox$** là:",
+      "assets": []
+    },
+    "interaction_data": {
+      "layout": "list",
+      "options": [
+        {
+          "id": "A",
+          "text": "$V = \\pi\\int_a^b f^2(x)\\,\\mathrm{d}x$",
+          "is_true": true
+        },
+        {
+          "id": "B",
+          "text": "$V = \\int_a^b f^2(x)\\,\\mathrm{d}x$",
+          "is_true": false
+        },
+        {
+          "id": "C",
+          "text": "$V = \\pi\\int_a^b |f(x)|\\,\\mathrm{d}x$",
+          "is_true": false
+        },
+        {
+          "id": "D",
+          "text": "$V = \\pi^2\\int_a^b f^2(x)\\,\\mathrm{d}x$",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Mỗi lát cắt vuông góc với $Ox$ là một **hình tròn** bán kính $R = |f(x)|$.",
+      "Diện tích hình tròn là $S(x) = \\pi R^2 = \\pi f^2(x)$.",
+      "Thay $S(x)$ vào $V = \\int_a^b S(x)\\,\\mathrm{d}x$."
+    ],
+    "solution": {
+      "text": "$V = \\int_a^b \\pi f^2(x)\\,\\mathrm{d}x = \\pi\\int_a^b f^2(x)\\,\\mathrm{d}x$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Hiểu bản chất từ diện tích lát cắt $\\pi R^2$ là không bao giờ quên!",
+      "diagnostic_explanation": "B thiếu $\\pi$, C thiếu bình phương, D thừa $\\pi$."
+    }
+  },
+  {
+    "id": "v2_g12_b13_s1_5",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b13",
+    "stage": 1,
+    "metadata": {
+      "id6": "2D4N3-4",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "Exambank 2D4N3-4",
+      "error_tags": [
+        "nham_cong_thuc"
+      ]
+    },
+    "prompt": {
+      "text": "Một vật thể giới hạn giữa $x = 1$ và $x = 4$, biết diện tích thiết diện cắt bởi mặt phẳng vuông góc với $Ox$ là $S(x) = 3x^2$. Hoàn thiện từng bước tính thể tích vật thể.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "V = \\int_1^4 \\placeholder[s1]{}\\,\\mathrm{d}x = \\Big[\\placeholder[s2]{}\\Big]\\Big|_1^4 = 4^3 - 1^3 = \\placeholder[s3]{}",
+      "word_bank": [
+        "\\pi\\cdot 3x^2",
+        "64",
+        "x^3",
+        "63",
+        "3x^2",
+        "3x^3"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "3x^2"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s2",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "x^3"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s3",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "63"
+          ],
+          "tolerance": 0
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Công thức thiết diện **KHÔNG có $\\pi$**: $V = \\int_1^4 S(x)\\,\\mathrm{d}x$.",
+      "Nguyên hàm của $3x^2$ là $x^3$.",
+      "Thế cận: $4^3 - 1^3 = 64 - 1 = 63$."
+    ],
+    "solution": {
+      "text": "$V = \\int_1^4 3x^2\\,\\mathrm{d}x = 4^3 - 1^3 = 63$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Không sập bẫy $63\\pi$! Rất tỉnh táo.",
+      "diagnostic_explanation": "Khi đề cho sẵn $S(x)$, tuyệt đối **không** nhân thêm $\\pi$ hay bình phương $S(x)$."
+    }
+  },
+  {
+    "id": "v2_g12_b13_s1_6",
+    "type": "mcq",
+    "status": "published",
+    "topic_id": "g12-b13",
+    "stage": 1,
+    "metadata": {
+      "id6": "2D4N3-1",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "Exambank 2D4N3-1",
+      "error_tags": [
+        "sai_dau"
+      ]
+    },
+    "prompt": {
+      "text": "Nếu đồ thị $y = f(x)$ nằm **hoàn toàn dưới trục $Ox$** trên đoạn $[a; b]$, diện tích hình phẳng giữa đồ thị, $Ox$ và $x = a, x = b$ là:",
+      "assets": []
+    },
+    "interaction_data": {
+      "layout": "list",
+      "options": [
+        {
+          "id": "A",
+          "text": "$S = -\\int_a^b f(x)\\,\\mathrm{d}x$",
+          "is_true": true
+        },
+        {
+          "id": "B",
+          "text": "$S = \\int_a^b f(x)\\,\\mathrm{d}x$",
+          "is_true": false
+        },
+        {
+          "id": "C",
+          "text": "$S = \\pi\\int_a^b f(x)\\,\\mathrm{d}x$",
+          "is_true": false
+        },
+        {
+          "id": "D",
+          "text": "$S = 0$",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Vì $f(x) \\le 0$ trên $[a; b]$ nên $|f(x)| = -f(x)$.",
+      "Thêm dấu trừ phía trước tích phân để diện tích luôn dương!",
+      "Công thức đúng là $S = -\\int_a^b f(x)\\,\\mathrm{d}x$."
+    ],
+    "solution": {
+      "text": "Do $f(x) \\le 0$ trên $[a; b]$ nên $S = \\int_a^b |f(x)|\\,\\mathrm{d}x = -\\int_a^b f(x)\\,\\mathrm{d}x$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn dấu! Phá $|f(x)| = -f(x)$ khi nằm dưới $Ox$.",
+      "diagnostic_explanation": "Diện tích luôn $\\ge 0$, không thể bằng tích phân âm $\\int_a^b f(x)\\,\\mathrm{d}x$."
+    }
+  },
+  {
+    "id": "v2_g12_b13_s1_7",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b13",
+    "stage": 1,
+    "metadata": {
+      "id6": "2D4N3-1",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "nhan_biet",
+      "content_focus": "van_dung_nhanh",
+      "xp_reward": 10,
+      "source": "Exambank 2D4N3-1",
+      "error_tags": [
+        "loi_tinh_toan"
+      ]
+    },
+    "prompt": {
+      "text": "Hoàn thiện chuỗi tính diện tích hình phẳng giới hạn bởi $y = x^2$, trục $Ox$ và $x = 0,\\; x = 3$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "S = \\int_0^3 x^2\\,\\mathrm{d}x = \\Big[\\placeholder[s1]{}\\Big]\\Big|_0^3 = \\dfrac{1}{3} \\cdot \\placeholder[s2]{} = \\placeholder[s3]{}",
+      "word_bank": [
+        "\\dfrac{x^3}{3}",
+        "9",
+        "x^3",
+        "27"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "\\dfrac{x^3}{3}"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s2",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "27"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s3",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "9"
+          ],
+          "tolerance": 0
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Vì $x^2 \\ge 0$ nên $S = \\int_0^3 x^2\\,\\mathrm{d}x$.",
+      "Nguyên hàm là $\\dfrac{x^3}{3}$.",
+      "Thay cận: $\\dfrac{27}{3} - 0 = 9$."
+    ],
+    "solution": {
+      "text": "$S = \\int_0^3 x^2\\,\\mathrm{d}x = \\left.\\dfrac{x^3}{3}\\right|_0^3 = \\dfrac{27}{3} = 9$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Nhanh gọn! $S = 9$.",
+      "diagnostic_explanation": "Đừng quên chia $3$ khi lấy nguyên hàm của $x^2$."
+    }
+  },
+  {
+    "id": "v2_g12_b13_drill_1",
+    "type": "bucket_sorting",
+    "status": "published",
+    "topic_id": "g12-b13",
+    "stage": 1,
+    "metadata": {
+      "id6": "2D4N3-3",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Phân biệt có π và không π",
+      "error_tags": [
+        "nham_cong_thuc"
+      ],
+      "node_role": "drill"
+    },
+    "prompt": {
+      "text": "Kéo nhanh 4 bài toán vào đúng giỏ: **Có $\\pi$** hay **Không có $\\pi$** ở công thức gốc.",
+      "assets": []
+    },
+    "interaction_data": {
+      "buckets": [
+        {
+          "id": "pi",
+          "label": "Có π ở công thức gốc"
+        },
+        {
+          "id": "nopi",
+          "label": "Không có π ở gốc"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "content": "Quay $y = f(x)$ quanh $Ox$",
+          "correct_bucket_id": "pi"
+        },
+        {
+          "id": "i2",
+          "content": "Thiết diện hình tròn $R = f(x)$",
+          "correct_bucket_id": "pi"
+        },
+        {
+          "id": "i3",
+          "content": "Thiết diện hình vuông cạnh $a(x)$",
+          "correct_bucket_id": "nopi"
+        },
+        {
+          "id": "i4",
+          "content": "Diện tích giữa $y = f(x)$ và $y = g(x)$",
+          "correct_bucket_id": "nopi"
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Cứ có **hình tròn** (tròn xoay hoặc thiết diện tròn) thì mới xuất hiện $\\pi$.",
+      "Hình vuông cạnh $a(x)$ có diện tích $a^2(x)$ — không có $\\pi$!",
+      "Diện tích giữa 2 đường phẳng không có $\\pi$."
+    ],
+    "solution": {
+      "text": "Có $\\pi$: tròn xoay quanh $Ox$ và thiết diện hình tròn ($\\pi R^2$). Không $\\pi$: thiết diện vuông ($a^2$) và diện tích phẳng.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Phản xạ $\\pi$ chuẩn không trượt phát nào!",
+      "diagnostic_explanation": "Luôn hỏi: \"lát cắt này là hình gì?\" trước khi đặt $\\pi$."
+    }
+  },
+  {
+    "id": "v2_g12_b13_drill_2",
+    "type": "elimination_drill",
+    "status": "published",
+    "topic_id": "g12-b13",
+    "stage": 1,
+    "metadata": {
+      "id6": "2D4N3-3",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "Exambank 2D4N3-3",
+      "error_tags": [
+        "nham_cong_thuc"
+      ],
+      "node_role": "drill"
+    },
+    "prompt": {
+      "text": "Trong 15 giây, gạch bỏ **2 công thức sai** cho thể tích khi quay miền giữa $y = f(x)$ (trên) và $y = g(x) \\ge 0$ (dưới) quanh $Ox$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "layout": "text_list",
+      "time_limit_sec": 15,
+      "eliminate_count": 2,
+      "options": [
+        {
+          "id": "A",
+          "text": "$V = \\pi\\int_a^b [f^2(x) - g^2(x)]\\,\\mathrm{d}x$",
+          "is_obviously_wrong": false,
+          "reason": "Đúng (thể tích ngoài trừ thể tích trong)."
+        },
+        {
+          "id": "B",
+          "text": "$V = \\pi\\int_a^b [f(x) - g(x)]^2\\,\\mathrm{d}x$",
+          "is_obviously_wrong": true,
+          "reason": "Sai kinh điển! $(f - g)^2 \\ne f^2 - g^2$!"
+        },
+        {
+          "id": "C",
+          "text": "$V = \\pi\\int_a^b f^2(x)\\,\\mathrm{d}x - \\pi\\int_a^b g^2(x)\\,\\mathrm{d}x$",
+          "is_obviously_wrong": false,
+          "reason": "Hoàn toàn đúng (tương đương A)."
+        },
+        {
+          "id": "D",
+          "text": "$V = \\int_a^b [f^2(x) - g^2(x)]\\,\\mathrm{d}x$",
+          "is_obviously_wrong": true,
+          "reason": "Sai vì thiếu hệ số $\\pi$."
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Thể tích hình vành khăn = **(thể tích khối ngoài) $-$ (thể tích khối trong)**.",
+      "Bẫy nguy hiểm nhất chương: **$(f - g)^2 \\ne f^2 - g^2$**!",
+      "Đừng quên hệ số $\\pi$ ở công thức tròn xoay."
+    ],
+    "solution": {
+      "text": "Đúng phải là $\\pi\\int_a^b (f^2 - g^2)\\,\\mathrm{d}x$. Hai công thức sai là **B** (bình phương cả hiệu) và **D** (thiếu $\\pi$).",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Né gọn bẫy $(f-g)^2$ — sai lầm số 1 của đề thi THPT!",
+      "diagnostic_explanation": "Khắc cốt ghi tâm: **hiệu hai bình phương** $f^2 - g^2$, KHÔNG phải bình phương của hiệu $(f - g)^2$."
+    }
+  },
+  {
+    "id": "v2_g12_b13_drill_3",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b13",
+    "stage": 1,
+    "metadata": {
+      "id6": "2D4N3-1",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "Exambank 2D4N3-1",
+      "error_tags": [
+        "sai_can_tich_phan"
+      ],
+      "node_role": "drill"
+    },
+    "prompt": {
+      "text": "Tính từng bước diện tích hình phẳng giới hạn bởi $y = 2x$, trục $Ox$ và hai đường $x = 0,\\; x = 4$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "S = \\int_0^4 2x\\,\\mathrm{d}x = \\Big[\\placeholder[s1]{}\\Big]\\Big|_0^4 = \\placeholder[s2]{} - 0 = \\placeholder[s3]{}",
+      "word_bank": [
+        "x^2",
+        "4^2",
+        "8",
+        "2x^2",
+        "16",
+        "32"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "x^2"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s2",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "4^2"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s3",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "16"
+          ],
+          "tolerance": 0
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Trên $[0; 4]$, $2x \\ge 0$ nên bỏ được trị tuyệt đối.",
+      "Nguyên hàm của $2x$ là $x^2$.",
+      "Thế cận: $4^2 - 0^2 = 16$."
+    ],
+    "solution": {
+      "text": "$S = \\int_0^4 2x\\,\\mathrm{d}x = \\left. x^2 \\right|_0^4 = 16$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Nhẩm 2 giây ra ngay $16$!",
+      "diagnostic_explanation": "Diện tích tam giác là $\\dfrac{1}{2}\\cdot \\text{đáy}\\cdot \\text{cao} = \\dfrac{1}{2}\\cdot 4\\cdot 8 = 16$."
+    }
+  },
+  {
+    "id": "v2_g12_b13_drill_4",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b13",
+    "stage": 1,
+    "metadata": {
+      "id6": "2D4N3-3",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "Exambank 2D4N3-3",
+      "error_tags": [
+        "nham_cong_thuc"
+      ],
+      "node_role": "drill"
+    },
+    "prompt": {
+      "text": "Quay hình chữ nhật dưới $y = 2$ trên $[0; 3]$ quanh trục $Ox$ thu được khối **trụ**. Hoàn thiện từng bước tính thể tích.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "V = \\placeholder[s1]{}\\int_0^3 2^2\\,\\mathrm{d}x = \\pi\\Big[\\placeholder[s2]{}\\Big]\\Big|_0^3 = \\placeholder[s3]{}",
+      "word_bank": [
+        "6\\pi",
+        "2\\pi",
+        "4x",
+        "\\pi",
+        "12\\pi",
+        "2x"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "\\pi"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s2",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "4x"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s3",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "12\\pi"
+          ],
+          "tolerance": 0
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Thể tích tròn xoay luôn có hệ số **$\\pi$** và bình phương hàm số $2^2 = 4$.",
+      "Nguyên hàm của $4$ là $4x$.",
+      "Thế cận: $\\pi(4\\cdot 3 - 0) = 12\\pi$."
+    ],
+    "solution": {
+      "text": "$V = \\pi\\int_0^3 2^2\\,\\mathrm{d}x = 4\\pi\\cdot 3 = 12\\pi$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Đúng cả công thức trụ lẫn tích phân!",
+      "diagnostic_explanation": "Đừng quên bình phương $R = 2 \\to R^2 = 4$ và giữ $\\pi$."
+    }
+  },
+  {
+    "id": "v2_g12_b13_drill_5",
+    "type": "speed_match",
+    "status": "published",
+    "topic_id": "g12-b13",
+    "stage": 1,
+    "metadata": {
+      "id6": "2D4N3-4",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Diện tích thiết diện",
+      "error_tags": [
+        "nham_cong_thuc"
+      ],
+      "node_role": "drill"
+    },
+    "prompt": {
+      "text": "Ghép nhanh **loại thiết diện** với công thức diện tích $S(x)$ tương ứng.",
+      "assets": []
+    },
+    "interaction_data": {
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "Hình vuông cạnh $a$",
+          "right": "$a^2$"
+        },
+        {
+          "id": "p2",
+          "left": "Tam giác đều cạnh $a$",
+          "right": "$\\dfrac{a^2\\sqrt{3}}{4}$"
+        },
+        {
+          "id": "p3",
+          "left": "Hình tròn đường kính $d$",
+          "right": "$\\dfrac{\\pi d^2}{4}$"
+        },
+        {
+          "id": "p4",
+          "left": "Nửa hình tròn bán kính $R$",
+          "right": "$\\dfrac{\\pi R^2}{2}$"
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Với đường kính $d$, bán kính là $R = \\dfrac{d}{2}$ nên $R^2 = \\dfrac{d^2}{4}$.",
+      "Nửa hình tròn chia $2$ từ $\\pi R^2$.",
+      "Tam giác đều cạnh $a$ luôn là $\\dfrac{a^2\\sqrt{3}}{4}$."
+    ],
+    "solution": {
+      "text": "4 công thức thiết diện thường gặp nhất: vuông ($a^2$), tam giác đều ($\\dfrac{a^2\\sqrt{3}}{4}$), tròn đường kính $d$ ($\\dfrac{\\pi d^2}{4}$), nửa tròn ($\\dfrac{\\pi R^2}{2}$).",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn không cần chỉnh! Cẩn thận nhất là đề cho **đường kính** $d$.",
+      "diagnostic_explanation": "Luôn đọc kỹ đề cho **bán kính** hay **đường kính** để không lệch hệ số $\\dfrac{1}{4}$."
+    }
+  },
+  {
+    "id": "v2_g12_b13_drill_6",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b13",
+    "stage": 1,
+    "metadata": {
+      "id6": "2D4N3-1",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "Exambank 2D4N3-1",
+      "error_tags": [
+        "sai_dau"
+      ],
+      "node_role": "drill"
+    },
+    "prompt": {
+      "text": "Tính từng bước diện tích hình phẳng giới hạn bởi $y = -x^2$, trục $Ox$ và hai đường $x = -1,\\; x = 1$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "S = \\int_{-1}^1 |-x^2|\\,\\mathrm{d}x = \\int_{-1}^1 \\placeholder[s1]{}\\,\\mathrm{d}x = \\Big[\\placeholder[s2]{}\\Big]\\Big|_{-1}^1 = \\placeholder[s3]{}",
+      "word_bank": [
+        "-\\dfrac{x^3}{3}",
+        "x^2",
+        "-x^2",
+        "0",
+        "\\dfrac{x^3}{3}",
+        "\\dfrac{2}{3}"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "x^2"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s2",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "\\dfrac{x^3}{3}"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s3",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "\\dfrac{2}{3}"
+          ],
+          "tolerance": 0
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Diện tích luôn không âm: $|-x^2| = x^2$.",
+      "Nguyên hàm của $x^2$ là $\\dfrac{x^3}{3}$.",
+      "Thế cận: $\\dfrac{1}{3} - \\left(-\\dfrac{1}{3}\\right) = \\dfrac{2}{3}$."
+    ],
+    "solution": {
+      "text": "$S = \\int_{-1}^1 x^2\\,\\mathrm{d}x = 2\\cdot\\dfrac{1}{3} = \\dfrac{2}{3}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác! Luôn lấy trị tuyệt đối khi đường cong ở dưới $Ox$.",
+      "diagnostic_explanation": "Đáp án B âm là sai ngay vì diện tích không thể âm."
+    }
+  },
+  {
+    "id": "v2_g12_b13_drill_7",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b13",
+    "stage": 1,
+    "metadata": {
+      "id6": "2D4N3-4",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "nhan_biet",
+      "content_focus": "van_dung_nhanh",
+      "xp_reward": 10,
+      "source": "Exambank 2D4N3-4",
+      "error_tags": [
+        "loi_tinh_toan"
+      ],
+      "node_role": "drill"
+    },
+    "prompt": {
+      "text": "Vật thể giới hạn giữa $x = 0$ và $x = 4$ có thiết diện $S(x) = 2x + 1$. Hoàn thiện chuỗi tính thể tích $V$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "V = \\int_0^4 (2x + 1)\\,\\mathrm{d}x = \\Big[\\placeholder[s1]{} + x\\Big]\\Big|_0^4 = 16 + \\placeholder[s2]{} = \\placeholder[s3]{}",
+      "word_bank": [
+        "2x^2",
+        "20\\pi",
+        "4",
+        "x^2",
+        "1",
+        "20"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "x^2"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s2",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "4"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s3",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "20"
+          ],
+          "tolerance": 0
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Không nhân $\\pi$: $V = \\int_0^4 (2x + 1)\\,\\mathrm{d}x$.",
+      "Nguyên hàm là $x^2 + x$.",
+      "Thay $x = 4$: $16 + 4 = 20$."
+    ],
+    "solution": {
+      "text": "$V = \\left.(x^2 + x)\\right|_0^4 = 16 + 4 = 20$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chốt gọn Chặng 2! $V = 20$.",
+      "diagnostic_explanation": "Nhớ $V = \\int S(x)\\,\\mathrm{d}x$ không chứa $\\pi$."
+    }
+  },
+  {
+    "id": "v2_g12_b13_p1_1",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b13",
+    "stage": 1,
+    "metadata": {
+      "id6": "2D4N3-1",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "Exambank 2D4N3-1",
+      "error_tags": [
+        "loi_tinh_toan"
+      ],
+      "node_role": "practice_1"
+    },
+    "prompt": {
+      "text": "Tính từng bước diện tích hình phẳng giới hạn bởi $y = 2x - x^2$ và trục $Ox$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "S = \\int_0^2 (2x - x^2)\\,\\mathrm{d}x = \\Big[\\placeholder[s1]{} - \\dfrac{x^3}{3}\\Big]\\Big|_0^2 = 4 - \\placeholder[s2]{} = \\placeholder[s3]{}",
+      "word_bank": [
+        "x^2",
+        "\\dfrac{4}{3}",
+        "\\dfrac{8}{3}",
+        "2x^2"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "x^2"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s2",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "\\dfrac{8}{3}"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s3",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "\\dfrac{4}{3}"
+          ],
+          "tolerance": 0
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Giao với $Ox$: $2x - x^2 = 0 \\iff x = 0$ hoặc $x = 2$.",
+      "Nguyên hàm: $x^2 - \\dfrac{x^3}{3}$.",
+      "Thế cận: $\\left(4 - \\dfrac{8}{3}\\right) - 0 = \\dfrac{4}{3}$."
+    ],
+    "solution": {
+      "text": "$S = \\int_0^2 (2x - x^2)\\,\\mathrm{d}x = 4 - \\dfrac{8}{3} = \\dfrac{4}{3}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Mượt mà! Mẹo parabol: $\\dfrac{1}{6}|a|(x_2 - x_1)^3 = \\dfrac{1}{6}\\cdot 1\\cdot 8 = \\dfrac{4}{3}$.",
+      "diagnostic_explanation": "Nhớ công thức nhanh diện tích parabol cắt $Ox$: $S = \\dfrac{|a|\\cdot (\\Delta x)^3}{6}$."
+    }
+  },
+  {
+    "id": "v2_g12_b13_p1_2",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b13",
+    "stage": 1,
+    "metadata": {
+      "id6": "2D4N3-1",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "nhan_biet",
+      "content_focus": "van_dung_nhanh",
+      "xp_reward": 10,
+      "source": "Exambank 2D4N3-1",
+      "error_tags": [
+        "loi_tinh_toan"
+      ],
+      "node_role": "practice_1"
+    },
+    "prompt": {
+      "text": "Hoàn thiện chuỗi tính diện tích hình phẳng giới hạn bởi $y = e^x$, trục $Ox$, $x = 0$ và $x = \\ln 4$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "S = \\Big[\\placeholder[s1]{}\\Big]\\Big|_0^{\\ln 4} = 4 - \\placeholder[s2]{} = \\placeholder[s3]{}",
+      "word_bank": [
+        "xe^x",
+        "4",
+        "e^x",
+        "1",
+        "3",
+        "0"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "e^x"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s2",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "1"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s3",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "3"
+          ],
+          "tolerance": 0
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Vì $e^x > 0$ nên $S = \\int_0^{\\ln 4} e^x\\,\\mathrm{d}x$.",
+      "Thay cận: $e^{\\ln 4} - e^0 = 4 - 1$.",
+      "Kết quả là $3$."
+    ],
+    "solution": {
+      "text": "$S = \\left. e^x \\right|_0^{\\ln 4} = 4 - 1 = 3$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác! $e^0 = 1$ nên $4 - 1 = 3$.",
+      "diagnostic_explanation": "Nhớ $e^{\\ln 4} = 4$ và $e^0 = 1$."
+    }
+  },
+  {
+    "id": "v2_g12_b13_p1_3",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b13",
+    "stage": 2,
+    "metadata": {
+      "id6": "2D4H3-1",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "thong_hieu",
+      "content_focus": "van_dung_nhanh",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Giữa parabol & đường thẳng",
+      "error_tags": [
+        "loi_tinh_toan"
+      ],
+      "node_role": "practice_1"
+    },
+    "prompt": {
+      "text": "Quan sát hình phẳng giới hạn bởi $y = x^2$ và $y = x + 2$. Hoàn thiện chuỗi tính diện tích $S$.",
+      "assets": [
+        "/arena_bank/v2/assets/g12b13_parabola_line.svg"
+      ]
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "S = \\int_{-1}^2 (\\placeholder[s1]{} - x^2)\\,\\mathrm{d}x = \\dfrac{1}{6} \\cdot \\placeholder[s2]{}^3 = \\placeholder[s3]{}",
+      "word_bank": [
+        "x + 2",
+        "3",
+        "9",
+        "2",
+        "x - 2",
+        "\\dfrac{9}{2}"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "x + 2"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s2",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "3"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s3",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "\\dfrac{9}{2}"
+          ],
+          "tolerance": 0
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Hoành độ giao điểm: $x^2 = x + 2 \\Leftrightarrow x = -1$ hoặc $x = 2$.",
+      "Trên hình, đường $y = x + 2$ nằm **trên** parabol $y = x^2$.",
+      "Tính $\\int_{-1}^2 (x + 2 - x^2)\\,\\mathrm{d}x$ (hoặc công thức nhanh $\\dfrac{(2-(-1))^3}{6} = \\dfrac{27}{6}$)."
+    ],
+    "solution": {
+      "text": "$S = \\int_{-1}^2 (x+2-x^2)\\,\\mathrm{d}x = \\dfrac{3^3}{6} = \\dfrac{9}{2} = 4{,}5$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Siêu gọn! Công thức $\\dfrac{|a|\\cdot (x_2 - x_1)^3}{6}$ cho ngay $\\dfrac{9}{2}$.",
+      "diagnostic_explanation": "Nhớ đường thẳng nằm trên nên lấy $(x + 2) - x^2$."
+    }
+  },
+  {
+    "id": "v2_g12_b13_p1_4",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b13",
+    "stage": 2,
+    "metadata": {
+      "id6": "2D4H3-1",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "thong_hieu",
+      "content_focus": "van_dung_nhanh",
+      "xp_reward": 15,
+      "source": "Exambank 2D4H3-1",
+      "error_tags": [
+        "sai_dau"
+      ],
+      "node_role": "practice_1"
+    },
+    "prompt": {
+      "text": "Quan sát 2 miền đối xứng giới hạn bởi $y = x^3$ và $y = x$ trên $[-1; 1]$. Hoàn thiện chuỗi tính tổng diện tích $S$.",
+      "assets": [
+        "/arena_bank/v2/assets/g12b13_cubic_cut.svg"
+      ]
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "S = \\placeholder[s1]{} \\int_0^1 (x - x^3)\\,\\mathrm{d}x = 2\\Big(\\dfrac{1}{2} - \\placeholder[s2]{}\\Big) = \\placeholder[s3]{}",
+      "word_bank": [
+        "2",
+        "1",
+        "\\dfrac{1}{2}",
+        "\\dfrac{1}{3}",
+        "\\dfrac{1}{4}"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "2"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s2",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "\\dfrac{1}{4}"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s3",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "\\dfrac{1}{2}"
+          ],
+          "tolerance": 0
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Chú ý 2 đường cắt nhau tại $3$ điểm: $x = -1,\\; 0,\\; 1$!",
+      "Nếu bỏ trị tuyệt đối và tính $\\int_{-1}^1 (x - x^3)$ sẽ ra $0$ (SAI!).",
+      "Do đối xứng: $S = 2\\int_0^1 (x - x^3)\\,\\mathrm{d}x = 2\\left(\\dfrac{1}{2} - \\dfrac{1}{4}\\right)$."
+    ],
+    "solution": {
+      "text": "$S = 2\\int_0^1 (x - x^3)\\,\\mathrm{d}x = 2\\left(\\dfrac{1}{2} - \\dfrac{1}{4}\\right) = \\dfrac{1}{2} = 0{,}5$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn không dính bẫy triệt tiêu! $S = \\dfrac{1}{2}$.",
+      "diagnostic_explanation": "Khi 2 đường cắt nhau tại 3 điểm, bắt buộc tách cận tại nghiệm ở giữa ($x = 0$)."
+    }
+  },
+  {
+    "id": "v2_g12_b13_p1_5",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b13",
+    "stage": 2,
+    "metadata": {
+      "id6": "2D4H3-1",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "thong_hieu",
+      "content_focus": "van_dung_nhanh",
+      "xp_reward": 15,
+      "source": "Exambank 2D4H3-1",
+      "error_tags": [
+        "loi_tinh_toan"
+      ],
+      "node_role": "practice_1"
+    },
+    "prompt": {
+      "text": "Tính từng bước diện tích hình phẳng giới hạn bởi $y = \\sin x$, trục $Ox$ và hai đường $x = 0,\\; x = \\pi$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "S = \\int_0^\\pi \\sin x\\,\\mathrm{d}x = \\Big[\\placeholder[s1]{}\\Big]\\Big|_0^\\pi = -\\cos\\pi - (-\\cos 0) = \\placeholder[s2]{} + 1 = \\placeholder[s3]{}",
+      "word_bank": [
+        "-1",
+        "\\cos x",
+        "-\\cos x",
+        "1",
+        "2",
+        "0"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "-\\cos x"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s2",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "1"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s3",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "2"
+          ],
+          "tolerance": 0
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Nguyên hàm của $\\sin x$ là **$-\\cos x$** (đừng quên dấu trừ!).",
+      "Chú ý $\\cos\\pi = -1$ nên $-\\cos\\pi = +1$; $\\cos 0 = 1$ nên $-(-\\cos 0) = +1$.",
+      "Tổng: $1 + 1 = 2$."
+    ],
+    "solution": {
+      "text": "$S = \\left. -\\cos x \\right|_0^\\pi = -(-1) - (-1) = 2$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Con số quá đẹp! Một vòm sóng $\\sin x$ có diện tích đúng bằng $2$.",
+      "diagnostic_explanation": "Cẩn thận $\\cos\\pi = -1$ và $\\cos 0 = 1$, nên $-\\cos\\pi + \\cos 0 = 1 + 1 = 2$."
+    }
+  },
+  {
+    "id": "v2_g12_b13_p1_6",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b13",
+    "stage": 2,
+    "metadata": {
+      "id6": "2D4H3-1",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "thong_hieu",
+      "content_focus": "van_dung_nhanh",
+      "xp_reward": 15,
+      "source": "Exambank 2D4H3-1",
+      "error_tags": [
+        "nham_cong_thuc"
+      ],
+      "node_role": "practice_1"
+    },
+    "prompt": {
+      "text": "Tính từng bước diện tích hình phẳng giới hạn bởi $y = \\dfrac{1}{x}$, $y = 0$, $x = 1$ và $x = e^2$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "S = \\int_1^{e^2} \\dfrac{1}{x}\\,\\mathrm{d}x = \\Big[\\placeholder[s1]{}\\Big]\\Big|_1^{e^2} = \\ln(e^2) - \\ln 1 = \\placeholder[s2]{} - 0 = \\placeholder[s3]{}",
+      "word_bank": [
+        "-\\dfrac{1}{x^2}",
+        "2",
+        "\\ln x",
+        "e^2",
+        "1"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "\\ln x"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s2",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "2"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s3",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "2"
+          ],
+          "tolerance": 0
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Trên $[1; e^2]$, $x > 0$ và nguyên hàm của $\\dfrac{1}{x}$ là $\\ln x$.",
+      "$\\ln(e^2) = 2$ và $\\ln 1 = 0$.",
+      "Hiệu: $2 - 0 = 2$."
+    ],
+    "solution": {
+      "text": "$S = \\left.\\ln x\\right|_1^{e^2} = \\ln(e^2) - \\ln 1 = 2 - 0 = 2$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Mượt mà! $\\ln(e^2) = 2$.",
+      "diagnostic_explanation": "Nhớ tính chất $\\ln(e^k) = k$ và $\\ln 1 = 0$."
+    }
+  },
+  {
+    "id": "v2_g12_b13_p1_7",
+    "type": "ordering_steps",
+    "status": "published",
+    "topic_id": "g12-b13",
+    "stage": 2,
+    "metadata": {
+      "id6": "2D4H3-1",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Quy trình tính diện tích",
+      "error_tags": [
+        "sai_can_tich_phan"
+      ],
+      "node_role": "practice_1"
+    },
+    "prompt": {
+      "text": "Sắp xếp 4 bước chuẩn để tính diện tích giữa 2 đường $y = f(x)$ và $y = g(x)$ (khi chưa cho sẵn cận $a, b$).",
+      "assets": []
+    },
+    "interaction_data": {
+      "steps": [
+        {
+          "id": "s3",
+          "content": "Thiết lập $S = \\int_{x_1}^{x_n} |f(x) - g(x)|\\,\\mathrm{d}x$ và tách cận tại các nghiệm ở giữa."
+        },
+        {
+          "id": "s1",
+          "content": "Giải phương trình hoành độ giao điểm $f(x) = g(x)$ để tìm các nghiệm."
+        },
+        {
+          "id": "s4",
+          "content": "Bỏ dấu giá trị tuyệt đối trên từng khoảng nhỏ rồi tính tổng."
+        },
+        {
+          "id": "s2",
+          "content": "Sắp xếp các nghiệm tìm được theo thứ tự tăng dần $x_1 < x_2 < \\dots < x_n$."
+        }
+      ],
+      "correct_order": [
+        "s1",
+        "s2",
+        "s3",
+        "s4"
+      ]
+    },
+    "socratic_hints": [
+      "Khi chưa có cận $a, b$, luôn mở màn bằng phương trình hoành độ giao điểm!",
+      "Xếp nghiệm tăng dần trước khi đặt vào cận tích phân.",
+      "Tách cận tại các nghiệm giữa rồi mới phá trị tuyệt đối."
+    ],
+    "solution": {
+      "text": "Quy trình 4 bước: Giao điểm $\\to$ Xếp tăng dần $\\to$ Tách cận $|f-g|$ $\\to$ Phá dấu & tính tổng.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Quy trình chuẩn SGK 100%!",
+      "diagnostic_explanation": "Ghi nhớ: không bao giờ bỏ sót nghiệm giao điểm nằm giữa $[x_{\\min}; x_{\\max}]$."
+    }
+  },
+  {
+    "id": "v2_g12_b13_p2_1",
+    "type": "mcq",
+    "status": "published",
+    "topic_id": "g12-b13",
+    "stage": 1,
+    "metadata": {
+      "id6": "2D4N3-4",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Minh họa thiết diện",
+      "error_tags": [
+        "nham_cong_thuc"
+      ],
+      "node_role": "practice_2"
+    },
+    "prompt": {
+      "text": "Quan sát hình minh họa cắt vật thể bởi mặt phẳng vuông góc với $Ox$ tại $x \\in [a; b]$ thu được **hình vuông cạnh $a(x)$**. Thể tích vật thể là:",
+      "assets": [
+        "/arena_bank/v2/assets/g12b13_cross_section.svg"
+      ]
+    },
+    "interaction_data": {
+      "layout": "list",
+      "options": [
+        {
+          "id": "A",
+          "text": "$V = \\int_a^b [a(x)]^2\\,\\mathrm{d}x$",
+          "is_true": true
+        },
+        {
+          "id": "B",
+          "text": "$V = \\pi\\int_a^b [a(x)]^2\\,\\mathrm{d}x$",
+          "is_true": false
+        },
+        {
+          "id": "C",
+          "text": "$V = \\int_a^b 4a(x)\\,\\mathrm{d}x$",
+          "is_true": false
+        },
+        {
+          "id": "D",
+          "text": "$V = \\int_a^b a(x)\\,\\mathrm{d}x$",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Diện tích hình vuông cạnh $a(x)$ là $S(x) = [a(x)]^2$.",
+      "Thay vào $V = \\int_a^b S(x)\\,\\mathrm{d}x$ (**không có $\\pi$**!).",
+      "Đáp án C là chu vi $4a(x)$, không phải diện tích."
+    ],
+    "solution": {
+      "text": "Diện tích mặt cắt vuông là $S(x) = [a(x)]^2$, suy ra $V = \\int_a^b [a(x)]^2\\,\\mathrm{d}x$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn trực quan! Thiết diện vuông thì **bình phương cạnh**, không có $\\pi$.",
+      "diagnostic_explanation": "B là bẫy nhân thừa $\\pi$; D quên bình phương."
+    }
+  },
+  {
+    "id": "v2_g12_b13_p2_2",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b13",
+    "stage": 1,
+    "metadata": {
+      "id6": "2D4N3-4",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "nhan_biet",
+      "content_focus": "van_dung_nhanh",
+      "xp_reward": 10,
+      "source": "Exambank 2D4N3-4",
+      "error_tags": [
+        "loi_tinh_toan"
+      ],
+      "node_role": "practice_2"
+    },
+    "prompt": {
+      "text": "Vật thể giới hạn bởi $x = 0$ và $x = 3$, thiết diện là hình vuông cạnh $x$. Hoàn thiện chuỗi tính thể tích $V$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "V = \\int_0^3 \\placeholder[s1]{}\\,\\mathrm{d}x = \\Big[\\placeholder[s2]{}\\Big]\\Big|_0^3 = \\placeholder[s3]{}",
+      "word_bank": [
+        "\\dfrac{x^2}{2}",
+        "\\pi x^2",
+        "9",
+        "\\dfrac{x^3}{3}",
+        "x^2",
+        "9\\pi"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "x^2"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s2",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "\\dfrac{x^3}{3}"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s3",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "9"
+          ],
+          "tolerance": 0
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Diện tích thiết diện $S(x) = x^2$.",
+      "Tính $V = \\int_0^3 x^2\\,\\mathrm{d}x = \\left.\\dfrac{x^3}{3}\\right|_0^3$.",
+      "Kết quả là $9$ (chính là hình chóp vuông đáy $3\\times 3$, cao $3$!)."
+    ],
+    "solution": {
+      "text": "$V = \\int_0^3 x^2\\,\\mathrm{d}x = \\dfrac{27}{3} = 9$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Đúng bằng thể tích hình chóp $\\dfrac{1}{3}\\cdot 9\\cdot 3 = 9$!",
+      "diagnostic_explanation": "Nhớ tính $S(x) = x^2$ trước khi lấy tích phân."
+    }
+  },
+  {
+    "id": "v2_g12_b13_p2_3",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b13",
+    "stage": 2,
+    "metadata": {
+      "id6": "2D4H3-4",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "thong_hieu",
+      "content_focus": "van_dung_nhanh",
+      "xp_reward": 15,
+      "source": "Exambank 2D4H3-4",
+      "error_tags": [
+        "loi_tinh_toan"
+      ],
+      "node_role": "practice_2"
+    },
+    "prompt": {
+      "text": "Vật thể giới hạn bởi $x = 0$ và $x = 4$, thiết diện là hình vuông cạnh $\\sqrt{x}$. Hoàn thiện chuỗi tính thể tích $V$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "V = \\int_0^4 \\placeholder[s1]{}\\,\\mathrm{d}x = \\Big[\\placeholder[s2]{}\\Big]\\Big|_0^4 = \\placeholder[s3]{}",
+      "word_bank": [
+        "8",
+        "\\sqrt{x}",
+        "8\\pi",
+        "x",
+        "\\dfrac{2}{3}x\\sqrt{x}",
+        "\\dfrac{x^2}{2}"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "x"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s2",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "\\dfrac{x^2}{2}"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s3",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "8"
+          ],
+          "tolerance": 0
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Diện tích hình vuông: $S(x) = (\\sqrt{x})^2 = x$.",
+      "Tính $V = \\int_0^4 x\\,\\mathrm{d}x = \\left.\\dfrac{x^2}{2}\\right|_0^4$.",
+      "Lấy $\\dfrac{16}{2} = 8$."
+    ],
+    "solution": {
+      "text": "$S(x) = (\\sqrt{x})^2 = x \\Rightarrow V = \\int_0^4 x\\,\\mathrm{d}x = \\dfrac{16}{2} = 8$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Nhanh gọn! Bình phương $\\sqrt{x}$ mất luôn căn.",
+      "diagnostic_explanation": "Đừng quên bình phương $\\sqrt{x} \\to x$."
+    }
+  },
+  {
+    "id": "v2_g12_b13_p2_4",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b13",
+    "stage": 2,
+    "metadata": {
+      "id6": "2D4H3-4",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "thong_hieu",
+      "content_focus": "van_dung_nhanh",
+      "xp_reward": 15,
+      "source": "Exambank 2D4H3-4",
+      "error_tags": [
+        "nham_cong_thuc"
+      ],
+      "node_role": "practice_2"
+    },
+    "prompt": {
+      "text": "Vật thể giới hạn giữa $x = 0$ và $x = 2$, thiết diện là **tam giác đều** cạnh $2\\sqrt{x}$. Hoàn thiện từng bước tính thể tích.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "S(x) = \\dfrac{(2\\sqrt{x})^2\\sqrt{3}}{4} = \\placeholder[s1]{} \\implies V = \\int_0^2 x\\sqrt{3}\\,\\mathrm{d}x = \\sqrt{3}\\Big[\\placeholder[s2]{}\\Big]\\Big|_0^2 = \\placeholder[s3]{}",
+      "word_bank": [
+        "x\\sqrt{3}",
+        "2\\sqrt{3}",
+        "2x\\sqrt{3}",
+        "\\dfrac{x^2}{2}",
+        "x^2",
+        "4\\sqrt{3}"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "x\\sqrt{3}"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s2",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "\\dfrac{x^2}{2}"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s3",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "2\\sqrt{3}"
+          ],
+          "tolerance": 0
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Diện tích tam giác đều cạnh $a$: $\\dfrac{a^2\\sqrt{3}}{4}$. Với $a = 2\\sqrt{x}$ thì $a^2 = 4x \\implies S(x) = x\\sqrt{3}$.",
+      "Nguyên hàm của $x$ là $\\dfrac{x^2}{2}$.",
+      "Thế cận $x = 2$: $\\sqrt{3}\\cdot\\dfrac{4}{2} = 2\\sqrt{3}$."
+    ],
+    "solution": {
+      "text": "$S(x) = \\dfrac{(2\\sqrt{x})^2\\sqrt{3}}{4} = x\\sqrt{3} \\Rightarrow V = \\sqrt{3}\\int_0^2 x\\,\\mathrm{d}x = 2\\sqrt{3}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Rút gọn cực đẹp! $4$ ở tử và $4$ ở mẫu triệt tiêu sạch.",
+      "diagnostic_explanation": "Đừng nhân thêm $\\pi$ cho thiết diện tam giác đều!"
+    }
+  },
+  {
+    "id": "v2_g12_b13_p2_5",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b13",
+    "stage": 2,
+    "metadata": {
+      "id6": "2D4H3-4",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "thong_hieu",
+      "content_focus": "van_dung_nhanh",
+      "xp_reward": 15,
+      "source": "Exambank 2D4H3-4",
+      "error_tags": [
+        "nham_cong_thuc"
+      ],
+      "node_role": "practice_2"
+    },
+    "prompt": {
+      "text": "Vật thể giới hạn giữa $x = 0$ và $x = 5$, thiết diện là **hình tròn** bán kính $R = 2$. Hoàn thiện từng bước tính thể tích.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "S(x) = \\placeholder[s1]{} \\implies V = \\int_0^5 4\\pi\\,\\mathrm{d}x = \\Big[\\placeholder[s2]{}\\Big]\\Big|_0^5 = \\placeholder[s3]{}",
+      "word_bank": [
+        "4\\pi x",
+        "2\\pi",
+        "4\\pi",
+        "20\\pi",
+        "10\\pi",
+        "2\\pi x"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "4\\pi"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s2",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "4\\pi x"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s3",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "20\\pi"
+          ],
+          "tolerance": 0
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Diện tích hình tròn bán kính $R = 2$: $S(x) = \\pi R^2 = 4\\pi$.",
+      "Nguyên hàm của hằng số $4\\pi$ là $4\\pi x$.",
+      "Thế cận: $4\\pi\\cdot 5 - 0 = 20\\pi$."
+    ],
+    "solution": {
+      "text": "$V = \\int_0^5 \\pi\\cdot 2^2\\,\\mathrm{d}x = 4\\pi \\cdot 5 = 20\\pi$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác! Thiết diện tròn $\\to$ có $\\pi$.",
+      "diagnostic_explanation": "Bẫy B quên bình phương $R = 2$; bẫy C quên $\\pi$."
+    }
+  },
+  {
+    "id": "v2_g12_b13_p2_6",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b13",
+    "stage": 2,
+    "metadata": {
+      "id6": "2D4H3-4",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "thong_hieu",
+      "content_focus": "van_dung_nhanh",
+      "xp_reward": 15,
+      "source": "Exambank 2D4H3-4",
+      "error_tags": [
+        "loi_tinh_toan"
+      ],
+      "node_role": "practice_2"
+    },
+    "prompt": {
+      "text": "Vật thể giới hạn giữa $x = 0$ và $x = 2$, thiết diện là hình chữ nhật hai kích thước $x + 1$ và $3$. Hoàn thiện chuỗi tính $V$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "V = \\int_0^2 3(\\placeholder[s1]{})\\,\\mathrm{d}x = \\Big[\\dfrac{3}{2}x^2 + \\placeholder[s2]{}\\Big]\\Big|_0^2 = \\placeholder[s3]{}",
+      "word_bank": [
+        "x",
+        "3x",
+        "9",
+        "12",
+        "x + 1"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "x + 1"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s2",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "3x"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s3",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "12"
+          ],
+          "tolerance": 0
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Diện tích hình chữ nhật: $S(x) = 3(x + 1) = 3x + 3$.",
+      "Tính $V = \\int_0^2 (3x + 3)\\,\\mathrm{d}x$.",
+      "Thay cận: $\\left.\\left(\\dfrac{3}{2}x^2 + 3x\\right)\\right|_0^2 = 6 + 6 = 12$."
+    ],
+    "solution": {
+      "text": "$S(x) = 3x + 3 \\Rightarrow V = \\left.\\left(\\dfrac{3}{2}x^2 + 3x\\right)\\right|_0^2 = 6 + 6 = 12$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! $V = 12$.",
+      "diagnostic_explanation": "Nhớ $S(x)$ là **diện tích** (dài $\\times$ rộng), không phải chu vi."
+    }
+  },
+  {
+    "id": "v2_g12_b13_p2_7",
+    "type": "spot_the_mistake",
+    "status": "published",
+    "topic_id": "g12-b13",
+    "stage": 2,
+    "metadata": {
+      "id6": "2D4H3-4",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "thong_hieu",
+      "content_focus": "van_dung_nhanh",
+      "xp_reward": 15,
+      "source": "Exambank 2D4H3-4",
+      "error_tags": [
+        "nham_cong_thuc"
+      ],
+      "node_role": "practice_2"
+    },
+    "prompt": {
+      "text": "Xét bài giải tính thể tích vật thể có thiết diện là **hình vuông** cạnh $2x$ trên $[0; 1]$. **Bài giải này sai từ bước nào?**",
+      "assets": []
+    },
+    "interaction_data": {
+      "solution_lines": [
+        {
+          "id": "l1",
+          "content": "Bước 1: Xác định hai cận tích phân $a = 0,\\; b = 1$."
+        },
+        {
+          "id": "l2",
+          "content": "Bước 2: Diện tích thiết diện là $S(x) = (2x)^2 = 4x^2$."
+        },
+        {
+          "id": "l3",
+          "content": "Bước 3: Thể tích vật thể là $V = \\pi\\int_0^1 4x^2\\,\\mathrm{d}x$."
+        },
+        {
+          "id": "l4",
+          "content": "Bước 4: Tính được $V = \\dfrac{4\\pi}{3}$."
+        }
+      ],
+      "mistake_line_id": "l3",
+      "corrected_line": "Vì thiết diện là **hình vuông** (không phải hình tròn) nên **không nhân $\\pi$**: $V = \\int_0^1 4x^2\\,\\mathrm{d}x = \\dfrac{4}{3}$."
+    },
+    "socratic_hints": [
+      "Hãy đọc kỹ đề: thiết diện là **hình vuông**!",
+      "Công thức tổng quát $V = \\int_a^b S(x)\\,\\mathrm{d}x$ có nhân thêm $\\pi$ không?",
+      "Dòng bị thừa $\\pi$ là **Bước 3**."
+    ],
+    "solution": {
+      "text": "Bước 3 sai vì tự ý nhân thêm $\\pi$. Kết quả đúng là $V = \\int_0^1 4x^2\\,\\mathrm{d}x = \\dfrac{4}{3}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Tỉnh như sáo! Không cho chữ $\\pi$ lẻn vào thiết diện hình vuông.",
+      "diagnostic_explanation": "Lỗi này xuất hiện rất nhiều vì học sinh quen tay với công thức khối tròn xoay."
+    }
+  },
+  {
+    "id": "v2_g12_b13_s2_1",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b13",
+    "stage": 2,
+    "metadata": {
+      "id6": "2D4H3-3",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Khối tròn xoay",
+      "error_tags": [
+        "nham_cong_thuc"
+      ]
+    },
+    "prompt": {
+      "text": "Quay miền dưới đồ thị $y = \\sqrt{x}$ trên $[0; 4]$ quanh trục $Ox$. Hoàn thiện từng bước tính thể tích khối tròn xoay.",
+      "assets": [
+        "/arena_bank/v2/assets/g12b13_solid_rev.svg"
+      ]
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "V = \\pi\\int_0^4 (\\sqrt{x})^2\\,\\mathrm{d}x = \\pi\\int_0^4 \\placeholder[s1]{}\\,\\mathrm{d}x = \\pi\\Big[\\placeholder[s2]{}\\Big]\\Big|_0^4 = \\placeholder[s3]{}",
+      "word_bank": [
+        "x",
+        "\\dfrac{x^2}{2}",
+        "8\\pi",
+        "x^2",
+        "16\\pi",
+        "\\sqrt{x}"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "x"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s2",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "\\dfrac{x^2}{2}"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s3",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "8\\pi"
+          ],
+          "tolerance": 0
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Bình phương khử căn: $(\\sqrt{x})^2 = x$ (vì $x \\ge 0$).",
+      "Nguyên hàm của $x$ là $\\dfrac{x^2}{2}$.",
+      "Thế cận: $\\pi\\cdot\\dfrac{4^2}{2} = 8\\pi$."
+    ],
+    "solution": {
+      "text": "$V = \\pi\\int_0^4 (\\sqrt{x})^2\\,\\mathrm{d}x = \\pi\\left.\\dfrac{x^2}{2}\\right|_0^4 = 8\\pi$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác! Paraboloid có thể tích $8\\pi$.",
+      "diagnostic_explanation": "Bình phương $\\sqrt{x}$ ra $x$, rồi lấy tích phân và giữ $\\pi$."
+    }
+  },
+  {
+    "id": "v2_g12_b13_s2_2",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b13",
+    "stage": 2,
+    "metadata": {
+      "id6": "2D4H3-3",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Vành khăn tròn xoay",
+      "error_tags": [
+        "nham_cong_thuc"
+      ]
+    },
+    "prompt": {
+      "text": "Quay miền giới hạn bởi $y = \\sqrt{x}$ (trên) và $y = x^2$ (dưới) trên $[0; 1]$ quanh trục $Ox$. Hoàn thiện từng bước tính thể tích.",
+      "assets": [
+        "/arena_bank/v2/assets/g12b13_washer.svg"
+      ]
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "V = \\pi\\int_0^1 (\\placeholder[s1]{} - x^4)\\,\\mathrm{d}x = \\pi\\Big[\\dfrac{x^2}{2} - \\placeholder[s2]{}\\Big]\\Big|_0^1 = \\placeholder[s3]{}",
+      "word_bank": [
+        "\\dfrac{\\pi}{6}",
+        "\\dfrac{x^3}{3}",
+        "\\dfrac{x^5}{5}",
+        "x",
+        "\\sqrt{x}",
+        "\\dfrac{3\\pi}{10}"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "x"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s2",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "\\dfrac{x^5}{5}"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s3",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "\\dfrac{3\\pi}{10}"
+          ],
+          "tolerance": 0
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Công thức vành khăn: $V = \\pi\\int_0^1 \\big(f^2(x) - g^2(x)\\big)\\,\\mathrm{d}x$ (KHÔNG phải $(f-g)^2$!).",
+      "$(\\sqrt{x})^2 = x$ và $(x^2)^2 = x^4$. Nguyên hàm: $\\dfrac{x^2}{2} - \\dfrac{x^5}{5}$.",
+      "Thế cận: $\\pi\\left(\\dfrac{1}{2} - \\dfrac{1}{5}\\right) = \\dfrac{3\\pi}{10}$."
+    ],
+    "solution": {
+      "text": "$V = \\pi\\int_0^1 (x - x^4)\\,\\mathrm{d}x = \\pi\\left(\\dfrac{1}{2} - \\dfrac{1}{5}\\right) = \\dfrac{3\\pi}{10}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Đẹp tuyệt vời! Đừng quên $(x^2)^2 = x^4$ chứ không phải $x^2$.",
+      "diagnostic_explanation": "Luôn lấy $f^2 - g^2 = x - x^4$, tuyệt đối không lấy $(f - g)^2$."
+    }
+  },
+  {
+    "id": "v2_g12_b13_s2_3",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b13",
+    "stage": 2,
+    "metadata": {
+      "id6": "2D4H3-3",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "Exambank 2D4H3-3",
+      "error_tags": [
+        "nham_cong_thuc"
+      ]
+    },
+    "prompt": {
+      "text": "Quay tam giác dưới $y = x$ trên $[0; 3]$ quanh trục $Ox$ thu được khối **nón**. Hoàn thiện từng bước tính thể tích.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "V = \\pi\\int_0^3 \\placeholder[s1]{}\\,\\mathrm{d}x = \\pi\\Big[\\placeholder[s2]{}\\Big]\\Big|_0^3 = \\placeholder[s3]{}",
+      "word_bank": [
+        "9\\pi",
+        "\\dfrac{x^2}{2}",
+        "x^2",
+        "27\\pi",
+        "x",
+        "\\dfrac{x^3}{3}"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "x^2"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s2",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "\\dfrac{x^3}{3}"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s3",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "9\\pi"
+          ],
+          "tolerance": 0
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Nhớ bình phương $y = x$ thành $x^2$ trong công thức tròn xoay.",
+      "Nguyên hàm của $x^2$ là $\\dfrac{x^3}{3}$.",
+      "Thế cận: $\\pi\\cdot\\dfrac{27}{3} = 9\\pi$."
+    ],
+    "solution": {
+      "text": "$V = \\pi\\int_0^3 x^2\\,\\mathrm{d}x = \\pi\\cdot\\dfrac{27}{3} = 9\\pi$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Khớp cả tích phân lẫn công thức khối nón!",
+      "diagnostic_explanation": "Bẫy B quên chia $3$; bẫy D quên $\\pi$."
+    }
+  },
+  {
+    "id": "v2_g12_b13_s2_4",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b13",
+    "stage": 2,
+    "metadata": {
+      "id6": "2D4H3-3",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "Exambank 2D4H3-3",
+      "error_tags": [
+        "nham_cong_thuc"
+      ]
+    },
+    "prompt": {
+      "text": "Quay miền giới hạn bởi $y = \\sqrt{9 - x^2}$ và $Ox$ trên $[0; 3]$ quanh $Ox$ được **nửa khối cầu** bán kính $3$. Hoàn thiện từng bước.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "V = \\pi\\int_0^3 \\placeholder[s1]{}\\,\\mathrm{d}x = \\pi\\Big[9x - \\placeholder[s2]{}\\Big]\\Big|_0^3 = \\pi(27 - 9) = \\placeholder[s3]{}",
+      "word_bank": [
+        "\\dfrac{x^3}{3}",
+        "9\\pi",
+        "x^3",
+        "18\\pi",
+        "\\sqrt{9 - x^2}",
+        "9 - x^2"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "9 - x^2"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s2",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "\\dfrac{x^3}{3}"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s3",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "18\\pi"
+          ],
+          "tolerance": 0
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Bình phương khử căn: $(\\sqrt{9 - x^2})^2 = 9 - x^2$.",
+      "Nguyên hàm: $9x - \\dfrac{x^3}{3}$.",
+      "Thế cận $x = 3$: $\\pi(27 - 9) = 18\\pi$."
+    ],
+    "solution": {
+      "text": "$V = \\pi\\int_0^3 (9 - x^2)\\,\\mathrm{d}x = \\pi(27 - 9) = 18\\pi$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Khớp công thức nửa khối cầu $\\dfrac{2}{3}\\pi R^3 = 18\\pi$!",
+      "diagnostic_explanation": "$36\\pi$ là **cả khối cầu** (trên $[-3; 3]$), đề chỉ quay $[0; 3]$ nên là nửa khối cầu ($18\\pi$)."
+    }
+  },
+  {
+    "id": "v2_g12_b13_s2_5",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b13",
+    "stage": 2,
+    "metadata": {
+      "id6": "2D4H3-3",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "Exambank 2D4H3-3",
+      "error_tags": [
+        "nham_cong_thuc"
+      ]
+    },
+    "prompt": {
+      "text": "Quay miền dưới $y = e^x$ trên $[0; 1]$ quanh trục $Ox$. Hoàn thiện từng bước tính thể tích khối tròn xoay.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "V = \\pi\\int_0^1 \\placeholder[s1]{}\\,\\mathrm{d}x = \\pi\\Big[\\placeholder[s2]{}\\Big]\\Big|_0^1 = \\dfrac{\\pi(e^2 - \\placeholder[s3]{})}{2}",
+      "word_bank": [
+        "\\dfrac{e^{2x}}{2}",
+        "e^x",
+        "1",
+        "e^{2x}",
+        "0"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "e^{2x}"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s2",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "\\dfrac{e^{2x}}{2}"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s3",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "1"
+          ],
+          "tolerance": 0
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Bình phương: $(e^x)^2 = e^{2x}$ (KHÔNG phải $e^{x^2}$!).",
+      "Nguyên hàm của $e^{2x}$ là $\\dfrac{e^{2x}}{2}$ (nhớ chia $2$!).",
+      "Chú ý $e^0 = 1$, nên thế cận ra $\\dfrac{\\pi(e^2 - 1)}{2}$."
+    ],
+    "solution": {
+      "text": "$V = \\pi\\int_0^1 e^{2x}\\,\\mathrm{d}x = \\pi\\left.\\dfrac{e^{2x}}{2}\\right|_0^1 = \\dfrac{\\pi(e^2 - 1)}{2}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn không lệch! Đủ cả bình phương $(e^x)^2 = e^{2x}$, chia $2$ và trừ $e^0 = 1$.",
+      "diagnostic_explanation": "Bẫy B quên chia $2$; bẫy C quên bình phương; bẫy D quên trừ $e^0 = 1$."
+    }
+  },
+  {
+    "id": "v2_g12_b13_s2_6",
+    "type": "swipe_true_false",
+    "status": "published",
+    "topic_id": "g12-b13",
+    "stage": 2,
+    "metadata": {
+      "id6": "2D4H3-3",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "Exambank 2D4H3-3",
+      "error_tags": [
+        "nham_cong_thuc",
+        "bay_ly_thuyet"
+      ]
+    },
+    "prompt": {
+      "text": "Cho miền phẳng $D$ giới hạn bởi $y = 2$, $y = 1$, $x = 0$, $x = 3$. Quẹt **Đúng** hoặc **Sai** khi quay $D$ quanh trục $Ox$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "scoring_rule": "thpt_2025",
+      "statements": [
+        {
+          "stmt_id": "a",
+          "text": "Khối tạo thành là một ống trụ rỗng (vành khăn).",
+          "is_true": true,
+          "explanation": "Bán kính ngoài $R = 2$, bán kính trong $r = 1$, cao $h = 3$."
+        },
+        {
+          "stmt_id": "b",
+          "text": "Thể tích bằng $\\pi\\int_0^3 (2^2 - 1^2)\\,\\mathrm{d}x = 9\\pi$.",
+          "is_true": true,
+          "explanation": "$\\pi(4 - 1)\\cdot 3 = 9\\pi$."
+        },
+        {
+          "stmt_id": "c",
+          "text": "Thể tích bằng $\\pi\\int_0^3 (2 - 1)^2\\,\\mathrm{d}x = 3\\pi$.",
+          "is_true": false,
+          "explanation": "Sai! $(2-1)^2 = 1 \\ne 2^2 - 1^2 = 3$."
+        },
+        {
+          "stmt_id": "d",
+          "text": "Thể tích này đúng bằng hiệu thể tích 2 khối trụ $12\\pi - 3\\pi$.",
+          "is_true": true,
+          "explanation": "$\\pi\\cdot 4\\cdot 3 - \\pi\\cdot 1\\cdot 3 = 12\\pi - 3\\pi = 9\\pi$."
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Cứ hình dung ống nước có bán kính ngoài $2$, rỗng ở trong bán kính $1$.",
+      "Thể tích phần đặc = trụ ngoài ($12\\pi$) $-$ trụ rỗng ($3\\pi$) $= 9\\pi$.",
+      "So sánh $(2 - 1)^2 = 1$ với $2^2 - 1^2 = 3$ là thấy ngay vì sao câu c sai!"
+    ],
+    "solution": {
+      "text": "a, b, d ĐÚNG; c SAI vì dùng nhầm $(f - g)^2$ thay cho $f^2 - g^2$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "4/4 xuất sắc! Hiểu tận gốc vì sao phải là $f^2 - g^2$.",
+      "diagnostic_explanation": "Ví dụ $2^2 - 1^2 = 3 \\ne (2-1)^2 = 1$ là cách nhanh nhất để tự nhắc mình."
+    }
+  },
+  {
+    "id": "v2_g12_b13_s2_7",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b13",
+    "stage": 2,
+    "metadata": {
+      "id6": "2D4H3-3",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "Exambank 2D4H3-3",
+      "error_tags": [
+        "nham_cong_thuc"
+      ]
+    },
+    "prompt": {
+      "text": "Quay miền giới hạn bởi $y = \\sqrt{\\sin x}$, $Ox$, $x = 0$, $x = \\pi$ quanh trục $Ox$. Hoàn thiện từng bước tính thể tích.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "V = \\pi\\int_0^\\pi \\placeholder[s1]{}\\,\\mathrm{d}x = \\pi\\Big[\\placeholder[s2]{}\\Big]\\Big|_0^\\pi = \\pi(1 - (-1)) = \\placeholder[s3]{}",
+      "word_bank": [
+        "\\sin x",
+        "\\cos x",
+        "2\\pi",
+        "-\\cos x",
+        "0",
+        "\\sqrt{\\sin x}"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "\\sin x"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s2",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "-\\cos x"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s3",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "2\\pi"
+          ],
+          "tolerance": 0
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Áp dụng công thức tròn xoay: $(\\sqrt{\\sin x})^2 = \\sin x$ (không âm trên $[0; \\pi]$).",
+      "Nguyên hàm của $\\sin x$ là **$-\\cos x$**.",
+      "Thế cận: $\\pi\\big(-\\cos\\pi - (-\\cos 0)\\big) = \\pi(1 + 1) = 2\\pi$."
+    ],
+    "solution": {
+      "text": "$V = \\pi\\int_0^\\pi (\\sqrt{\\sin x})^2\\,\\mathrm{d}x = \\pi\\left.(-\\cos x)\\right|_0^\\pi = \\pi(1 + 1) = 2\\pi$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Gọn đẹp! $V = 2\\pi$.",
+      "diagnostic_explanation": "Đừng quên nhân $\\pi$ ở đầu công thức khối tròn xoay."
+    }
+  },
+  {
+    "id": "v2_g12_b13_p3_1",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b13",
+    "stage": 2,
+    "metadata": {
+      "id6": "2D4H3-1",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "Exambank 2D4H3-1",
+      "error_tags": [
+        "sai_can_tich_phan"
+      ],
+      "node_role": "practice_3"
+    },
+    "prompt": {
+      "text": "Tính từng bước diện tích hình phẳng giới hạn bởi $y = x^2 - 1$, $y = 0$, $x = 0$ và $x = 2$ (tách cận tại nghiệm $x = 1$).",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "S = \\int_0^1 (\\placeholder[s1]{})\\,\\mathrm{d}x + \\int_1^2 (x^2 - 1)\\,\\mathrm{d}x = \\dfrac{2}{3} + \\placeholder[s2]{} = \\placeholder[s3]{}",
+      "word_bank": [
+        "2",
+        "x^2 - 1",
+        "\\dfrac{4}{3}",
+        "1 - x^2",
+        "\\dfrac{2}{3}"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "1 - x^2"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s2",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "\\dfrac{4}{3}"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s3",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "2"
+          ],
+          "tolerance": 0
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Trên $[0; 1]$, $x^2 - 1 \\le 0$ nên $|x^2 - 1| = 1 - x^2$.",
+      "Tích phân 1: $\\Big[x - \\dfrac{x^3}{3}\\Big]\\Big|_0^1 = \\dfrac{2}{3}$. Tích phân 2: $\\Big[\\dfrac{x^3}{3} - x\\Big]\\Big|_1^2 = \\dfrac{2}{3} - \\left(-\\dfrac{2}{3}\\right) = \\dfrac{4}{3}$.",
+      "Cộng lại: $\\dfrac{2}{3} + \\dfrac{4}{3} = 2$."
+    ],
+    "solution": {
+      "text": "$S = \\int_0^1 (1-x^2)\\,\\mathrm{d}x + \\int_1^2 (x^2-1)\\,\\mathrm{d}x = \\dfrac{2}{3} + \\dfrac{4}{3} = 2$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác! Tách tại $x = 1$ ra đúng $2$.",
+      "diagnostic_explanation": "Bẫy B ($\\dfrac{2}{3}$) xảy ra khi quên dấu $|\\cdot|$ và lấy thẳng $\\int_0^2 (x^2 - 1)\\,\\mathrm{d}x$."
+    }
+  },
+  {
+    "id": "v2_g12_b13_p3_2",
+    "type": "spot_the_mistake",
+    "status": "published",
+    "topic_id": "g12-b13",
+    "stage": 2,
+    "metadata": {
+      "id6": "2D4H3-1",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "Exambank 2D4H3-1",
+      "error_tags": [
+        "sai_dau"
+      ],
+      "node_role": "practice_3"
+    },
+    "prompt": {
+      "text": "Xét bài giải tính diện tích hình phẳng giữa $y = x^2$ và $y = 2x$ trên $[0; 2]$. **Bài giải này sai từ bước nào?**",
+      "assets": []
+    },
+    "interaction_data": {
+      "solution_lines": [
+        {
+          "id": "l1",
+          "content": "Bước 1: Giải $x^2 = 2x \\Leftrightarrow x = 0$ hoặc $x = 2$."
+        },
+        {
+          "id": "l2",
+          "content": "Bước 2: Trên $[0; 2]$, ta thấy $x^2 \\ge 2x$."
+        },
+        {
+          "id": "l3",
+          "content": "Bước 3: Suy ra $S = \\int_0^2 (x^2 - 2x)\\,\\mathrm{d}x$."
+        },
+        {
+          "id": "l4",
+          "content": "Bước 4: Tính được $S = -\\dfrac{4}{3}$."
+        }
+      ],
+      "mistake_line_id": "l2",
+      "corrected_line": "Thử $x = 1 \\in [0; 2]$: $1^2 = 1 < 2\\cdot 1 = 2$, nên **$2x \\ge x^2$** trên $[0; 2]$ và $S = \\int_0^2 (2x - x^2)\\,\\mathrm{d}x = \\dfrac{4}{3}$."
+    },
+    "socratic_hints": [
+      "Hãy thử thay 1 điểm bất kỳ (vd $x = 1$) vào $x^2$ và $2x$!",
+      "So sánh $1^2 = 1$ với $2\\cdot 1 = 2$.",
+      "Sai ngay từ **Bước 2**!"
+    ],
+    "solution": {
+      "text": "Bước 2 đảo ngược thứ tự trên/dưới. Thực tế $2x \\ge x^2$ trên $[0; 2]$, cho $S = \\dfrac{4}{3}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Thói quen thử $x = 1$ sẽ cứu bạn rất nhiều lần trong phòng thi!",
+      "diagnostic_explanation": "Luôn thử 1 điểm ở giữa khoảng để biết chính xác đường nào nằm trên."
+    }
+  },
+  {
+    "id": "v2_g12_b13_p3_3",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b13",
+    "stage": 2,
+    "metadata": {
+      "id6": "2D4H3-1",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "Exambank 2D4H3-1",
+      "error_tags": [
+        "loi_tinh_toan"
+      ],
+      "node_role": "practice_3"
+    },
+    "prompt": {
+      "text": "Tính từng bước diện tích hình phẳng giới hạn bởi parabol $y = x^2$ và đường ngang $y = 4$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "S = \\int_{-2}^2 (\\placeholder[s1]{})\\,\\mathrm{d}x = 2\\Big[4x - \\dfrac{x^3}{3}\\Big]\\Big|_0^2 = 2\\big(8 - \\placeholder[s2]{}\\big) = \\placeholder[s3]{}",
+      "word_bank": [
+        "4 - x^2",
+        "\\dfrac{4}{3}",
+        "x^2 - 4",
+        "\\dfrac{8}{3}",
+        "\\dfrac{32}{3}",
+        "\\dfrac{16}{3}"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "4 - x^2"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s2",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "\\dfrac{8}{3}"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s3",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "\\dfrac{32}{3}"
+          ],
+          "tolerance": 0
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Trên $[-2; 2]$, đường ngang $y = 4$ nằm **trên** parabol $y = x^2$.",
+      "Do hàm chẵn đối xứng qua $Oy$: $\\int_{-2}^2 = 2\\int_0^2$.",
+      "Tính: $2\\left(8 - \\dfrac{8}{3}\\right) = 2\\cdot\\dfrac{16}{3} = \\dfrac{32}{3}$."
+    ],
+    "solution": {
+      "text": "$S = \\int_{-2}^2 (4 - x^2)\\,\\mathrm{d}x = 2\\left(8 - \\dfrac{8}{3}\\right) = \\dfrac{32}{3}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác! Cũng là mẹo $\\dfrac{2}{3}\\cdot \\text{đáy}\\cdot \\text{cao}$ của Archimedes.",
+      "diagnostic_explanation": "Nhớ cận chạy từ $-2$ đến $2$ (không phải $0$ đến $2$)."
+    }
+  },
+  {
+    "id": "v2_g12_b13_p3_4",
+    "type": "spot_the_mistake",
+    "status": "published",
+    "topic_id": "g12-b13",
+    "stage": 2,
+    "metadata": {
+      "id6": "2D4H3-3",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "Exambank 2D4H3-3",
+      "error_tags": [
+        "nham_cong_thuc"
+      ],
+      "node_role": "practice_3"
+    },
+    "prompt": {
+      "text": "Xét bài giải tính thể tích quay miền giữa $y = x + 1$ (trên) và $y = 1$ (dưới) trên $[0; 2]$ quanh $Ox$. **Bài giải này sai từ bước nào?**",
+      "assets": []
+    },
+    "interaction_data": {
+      "solution_lines": [
+        {
+          "id": "l1",
+          "content": "Bước 1: Xác định cận $x \\in [0; 2]$, cả 2 hàm đều $\\ge 0$."
+        },
+        {
+          "id": "l2",
+          "content": "Bước 2: Áp dụng $V = \\pi\\int_0^2 [(x + 1) - 1]^2\\,\\mathrm{d}x$."
+        },
+        {
+          "id": "l3",
+          "content": "Bước 3: Rút gọn thành $V = \\pi\\int_0^2 x^2\\,\\mathrm{d}x$."
+        },
+        {
+          "id": "l4",
+          "content": "Bước 4: Kết luận $V = \\dfrac{8\\pi}{3}$."
+        }
+      ],
+      "mistake_line_id": "l2",
+      "corrected_line": "Phải dùng **hiệu hai bình phương**: $V = \\pi\\int_0^2 [(x+1)^2 - 1^2]\\,\\mathrm{d}x = \\pi\\int_0^2 (x^2 + 2x)\\,\\mathrm{d}x = \\dfrac{20\\pi}{3}$."
+    },
+    "socratic_hints": [
+      "Cẩn thận! So sánh $[(x+1) - 1]^2$ với $(x+1)^2 - 1^2$.",
+      "Sai lầm kinh điển ở **Bước 2**!",
+      "Thử lại: $V = \\pi\\int_0^2 [(x+1)^2 - 1^2]\\,\\mathrm{d}x = \\dfrac{20\\pi}{3}$."
+    ],
+    "solution": {
+      "text": "Bước 2 dùng sai $(f-g)^2$. Đúng là $V = \\pi\\int_0^2 (x^2 + 2x)\\,\\mathrm{d}x = \\pi\\left(\\dfrac{8}{3} + 4\\right) = \\dfrac{20\\pi}{3}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chặn đứng sai lầm nguy hiểm nhất bài thể tích tròn xoay!",
+      "diagnostic_explanation": "Luôn bình phương từng hàm **trước** rồi mới trừ nhau."
+    }
+  },
+  {
+    "id": "v2_g12_b13_p3_5",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b13",
+    "stage": 2,
+    "metadata": {
+      "id6": "2D4H3-1",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "thong_hieu",
+      "content_focus": "van_dung_nhanh",
+      "xp_reward": 15,
+      "source": "Exambank 2D4H3-1",
+      "error_tags": [
+        "loi_tinh_toan"
+      ],
+      "node_role": "practice_3"
+    },
+    "prompt": {
+      "text": "Biết diện tích hình phẳng giới hạn bởi $y = 3x^2$, trục $Ox$, $x = 0$ và $x = a$ ($a > 0$) bằng $27$. Hoàn thiện từng bước tìm $a$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "S = \\int_0^a 3x^2\\,\\mathrm{d}x = \\Big[\\placeholder[s1]{}\\Big]\\Big|_0^a = \\placeholder[s2]{} = 27 \\implies a = \\placeholder[s3]{}",
+      "word_bank": [
+        "x^3",
+        "a^3",
+        "3a^3",
+        "9",
+        "3",
+        "3x^3"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "x^3"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s2",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "a^3"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s3",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "3"
+          ],
+          "tolerance": 0
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Nguyên hàm của $3x^2$ là $x^3$.",
+      "Thế cận từ $0$ đến $a$ được $a^3 = 27$.",
+      "Suy ra $a = 3$."
+    ],
+    "solution": {
+      "text": "$a^3 = 27 \\Leftrightarrow a = 3$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Gọn gàng! $a^3 = 27 \\Rightarrow a = 3$.",
+      "diagnostic_explanation": "Đừng nhầm $a^2 = 27$ với $a^3 = 27$."
+    }
+  },
+  {
+    "id": "v2_g12_b13_p3_6",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b13",
+    "stage": 3,
+    "metadata": {
+      "id6": "2D4V3-1",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "van_dung",
+      "content_focus": "van_dung_nhanh",
+      "xp_reward": 20,
+      "source": "Exambank 2D4V3-1",
+      "error_tags": [
+        "loi_tinh_toan"
+      ],
+      "node_role": "practice_3"
+    },
+    "prompt": {
+      "text": "Đường thẳng $x = m$ ($0 < m < 2$) chia đôi diện tích dưới đường cong $y = x^2$ trên đoạn $[0; 2]$. Hoàn thiện từng bước tìm $m^3$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "\\int_0^m x^2\\,\\mathrm{d}x = \\dfrac{1}{2}\\int_0^2 x^2\\,\\mathrm{d}x \\iff \\placeholder[s1]{} = \\dfrac{1}{2}\\cdot \\placeholder[s2]{} \\iff m^3 = \\placeholder[s3]{}",
+      "word_bank": [
+        "8",
+        "m^3",
+        "\\dfrac{8}{3}",
+        "\\dfrac{m^3}{3}",
+        "2",
+        "4"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "\\dfrac{m^3}{3}"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s2",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "\\dfrac{8}{3}"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s3",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "4"
+          ],
+          "tolerance": 0
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Tích phân vế trái: $\\Big[\\dfrac{x^3}{3}\\Big]\\Big|_0^m = \\dfrac{m^3}{3}$.",
+      "Tích phân vế phải: $\\dfrac{1}{2}\\cdot\\dfrac{2^3}{3} = \\dfrac{4}{3}$.",
+      "Nhân cả 2 vế cho $3$: $m^3 = 4$."
+    ],
+    "solution": {
+      "text": "$\\dfrac{m^3}{3} = \\dfrac{1}{2}\\cdot\\dfrac{8}{3} = \\dfrac{4}{3} \\Leftrightarrow m^3 = 4$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Tư duy gọn lẹ! Không cần khai căn bậc 3 vẫn chốt ngay $m^3 = 4$.",
+      "diagnostic_explanation": "Đề hỏi $m^3$ nên dừng ngay khi có $\\dfrac{m^3}{3} = \\dfrac{4}{3}$."
+    }
+  },
+  {
+    "id": "v2_g12_b13_p3_7",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b13",
+    "stage": 3,
+    "metadata": {
+      "id6": "2D4V3-3",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "van_dung",
+      "content_focus": "van_dung_nhanh",
+      "xp_reward": 20,
+      "source": "Exambank 2D4V3-3",
+      "error_tags": [
+        "loi_tinh_toan"
+      ],
+      "node_role": "practice_3"
+    },
+    "prompt": {
+      "text": "Quay miền giới hạn bởi $y = 2x$ (trên) và $y = x^2$ (dưới) quanh trục $Ox$. Hoàn thiện từng bước tính thể tích $V = \\dfrac{a\\pi}{15}$ để tìm $a$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "V = \\pi\\int_0^2 (\\placeholder[s1]{} - x^4)\\,\\mathrm{d}x = \\pi\\big(\\dfrac{32}{3} - \\placeholder[s2]{}\\big) = \\dfrac{\\placeholder[s3]{}\\pi}{15}",
+      "word_bank": [
+        "\\dfrac{16}{5}",
+        "2x^2",
+        "4x^2",
+        "32",
+        "64",
+        "\\dfrac{32}{5}"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "4x^2"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s2",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "\\dfrac{32}{5}"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s3",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "64"
+          ],
+          "tolerance": 0
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Giao điểm: $2x = x^2 \\iff x = 0$ hoặc $x = 2$. Bình phương $y = 2x$ được **$4x^2$**.",
+      "Thế cận: $\\Big[\\dfrac{4x^3}{3} - \\dfrac{x^5}{5}\\Big]\\Big|_0^2 = \\dfrac{32}{3} - \\dfrac{32}{5}$.",
+      "Quy đồng: $\\dfrac{160 - 96}{15} = \\dfrac{64}{15} \\implies a = 64$."
+    ],
+    "solution": {
+      "text": "$V = \\pi\\left.\\left(\\dfrac{4x^3}{3} - \\dfrac{x^5}{5}\\right)\\right|_0^2 = \\pi\\left(\\dfrac{32}{3} - \\dfrac{32}{5}\\right) = \\dfrac{64\\pi}{15} \\Rightarrow a = 64$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Quy đồng mượt mà! $a = 64$.",
+      "diagnostic_explanation": "Nhớ $(2x)^2 = 4x^2$ (không quên bình phương cả số $2$!)."
+    }
+  },
+  {
+    "id": "v2_g12_b13_s3_1",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g12-b13",
+    "stage": 3,
+    "metadata": {
+      "id6": "2D4V3-2",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "van_dung",
+      "content_focus": "toan_thuc_te",
+      "xp_reward": 20,
+      "source": "SGK KNTT 2026 - Cổng vòm parabol",
+      "error_tags": [
+        "loi_tinh_toan"
+      ]
+    },
+    "prompt": {
+      "text": "Một cổng chào hình parabol rộng $4$ m, cao $4$ m như hình vẽ ($y = 4 - x^2$ trên $[-2; 2]$). Giải 3 nấc để tính chi phí sơn kín mặt cổng với giá $150$ nghìn đồng/$\\text{m}^2$.",
+      "assets": [
+        "/arena_bank/v2/assets/g12b13_arch_gate.svg"
+      ]
+    },
+    "interaction_data": {
+      "sub_steps": [
+        {
+          "step_type": "mcq",
+          "question": "Bước 1: Phương trình parabol đặt đỉnh tại $(0; 4)$ qua $(\\pm 2; 0)$ là:",
+          "options": [
+            "$y = 4 - x^2$",
+            "$y = 4 - 2x^2$",
+            "$y = 4 - \\dfrac{x^2}{2}$",
+            "$y = x^2 - 4$"
+          ],
+          "correct_index": 0
+        },
+        {
+          "step_type": "mcq",
+          "question": "Bước 2: Diện tích mặt cổng $S = \\int_{-2}^2 (4 - x^2)\\,\\mathrm{d}x$ bằng:",
+          "options": [
+            "$\\dfrac{16}{3}\\,\\text{m}^2$",
+            "$\\dfrac{32}{3}\\,\\text{m}^2$",
+            "$16\\,\\text{m}^2$",
+            "$8\\,\\text{m}^2$"
+          ],
+          "correct_index": 1
+        },
+        {
+          "step_type": "numeric_input",
+          "question": "Bước 3: Tổng chi phí sơn bằng bao nhiêu nghìn đồng?",
+          "correct_answer": "1600",
+          "tolerance": 1,
+          "keypad_mode": "standard"
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Công thức nhanh vòm parabol: $S = \\dfrac{2}{3} \\cdot \\text{rộng} \\cdot \\text{cao} = \\dfrac{2}{3} \\cdot 4 \\cdot 4 = \\dfrac{32}{3}\\,\\text{m}^2$.",
+      "Nhân đơn giá: $\\dfrac{32}{3} \\cdot 150 = 32 \\cdot 50$.",
+      "Kết quả là $1600$ (nghìn đồng)."
+    ],
+    "solution": {
+      "text": "$S = \\int_{-2}^2 (4 - x^2)\\,\\mathrm{d}x = \\dfrac{32}{3}\\,\\text{m}^2$. Chi phí $= \\dfrac{32}{3} \\cdot 150 = 1600$ (nghìn đồng, tức $1{,}6$ triệu đồng).",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "3/3 nấc cực đẹp! Mẹo $S_{\\text{vòm}} = \\dfrac{2}{3}\\cdot \\text{đáy}\\cdot \\text{cao}$ siêu hữu ích.",
+      "diagnostic_explanation": "Kiểm tra phép rút gọn $\\dfrac{150}{3} = 50$, rồi $32 \\cdot 50 = 1600$."
+    }
+  },
+  {
+    "id": "v2_g12_b13_s3_2",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b13",
+    "stage": 3,
+    "metadata": {
+      "id6": "2D4V3-2",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "van_dung",
+      "content_focus": "toan_thuc_te",
+      "xp_reward": 20,
+      "source": "Exambank 2D4V3-2",
+      "error_tags": [
+        "loi_tinh_toan"
+      ]
+    },
+    "prompt": {
+      "text": "Một cửa sổ vòm parabol rộng $6$ m và cao $3$ m. Hoàn thiện từng bước tính diện tích cửa sổ.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "S = \\dfrac{2}{3}\\cdot \\placeholder[s1]{}\\cdot \\placeholder[s2]{} = \\placeholder[s3]{}\\;(\\text{m}^2)",
+      "word_bank": [
+        "3",
+        "6",
+        "9",
+        "12",
+        "18"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "6"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s2",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "3"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s3",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "12"
+          ],
+          "tolerance": 0
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Áp dụng công thức nhanh vòm parabol: $S = \\dfrac{2}{3}\\cdot\\text{rộng}\\cdot\\text{cao}$.",
+      "Thay rộng $= 6$, cao $= 3$.",
+      "Tính: $\\dfrac{2}{3}\\cdot 18 = 12\\;(\\text{m}^2)$."
+    ],
+    "solution": {
+      "text": "$S = \\dfrac{2}{3} \\cdot 6 \\cdot 3 = 12$ ($\\text{m}^2$).",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Nhẩm 3 giây ra ngay $12\\,\\text{m}^2$!",
+      "diagnostic_explanation": "Đừng quên nhân $\\dfrac{2}{3}$ (hình chữ nhật bao quanh có diện tích $6\\cdot 3 = 18$)."
+    }
+  },
+  {
+    "id": "v2_g12_b13_s3_3",
+    "type": "noise_filter_sufficiency",
+    "status": "published",
+    "topic_id": "g12-b13",
+    "stage": 3,
+    "metadata": {
+      "id6": "2D4V3-5",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "van_dung",
+      "content_focus": "toan_thuc_te",
+      "xp_reward": 20,
+      "source": "Exambank 2D4V3-5",
+      "error_tags": [
+        "bay_ly_thuyet"
+      ]
+    },
+    "prompt": {
+      "text": "Chạm chọn **đúng các dữ kiện thực sự cần** để tính thể tích một bình gốm bằng công thức khối tròn xoay.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "noise_filter",
+      "segments": [
+        {
+          "id": "seg1",
+          "text": "Đường sinh mặt ngoài bình có phương trình $y = f(x)$",
+          "is_essential": true
+        },
+        {
+          "id": "seg2",
+          "text": "Chiều cao bình tương ứng đoạn $x \\in [0; h]$",
+          "is_essential": true
+        },
+        {
+          "id": "seg3",
+          "text": "Bình được nung ở nhiệt độ $1200^\\circ$C và nặng $2{,}5$ kg",
+          "is_essential": false
+        },
+        {
+          "id": "seg4",
+          "text": "Hoa văn vẽ bên ngoài bình có màu xanh ngọc",
+          "is_essential": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Để tính $V = \\pi\\int_0^h f^2(x)\\,\\mathrm{d}x$, bạn cần đúng **hàm $f(x)$** và **cận $[0; h]$**.",
+      "Nhiệt độ nung, khối lượng và màu sắc không tham gia vào tích phân thể tích.",
+      "Bỏ qua nhiệt độ nung, cân nặng và hoa văn."
+    ],
+    "solution": {
+      "text": "Chỉ cần đường sinh $y = f(x)$ và khoảng chiều cao $[0; h]$ để lập $V = \\pi\\int_0^h f^2(x)\\,\\mathrm{d}x$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Lọc nhiễu thần tốc! Gặp đề thực tế dài cứ khoanh ngay hàm & cận.",
+      "diagnostic_explanation": "Luôn bỏ qua thông tin mô tả mỹ thuật/cân nặng không liên quan."
+    }
+  },
+  {
+    "id": "v2_g12_b13_s3_4",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b13",
+    "stage": 3,
+    "metadata": {
+      "id6": "2D4V3-5",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "van_dung",
+      "content_focus": "toan_thuc_te",
+      "xp_reward": 20,
+      "source": "Exambank 2D4V3-5",
+      "error_tags": [
+        "loi_tinh_toan"
+      ]
+    },
+    "prompt": {
+      "text": "Một bồn chứa hình trụ cao $5$ m có đáy tròn bán kính $2$ m. Hoàn thiện từng bước tính thể tích bồn chứa.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "V = \\pi\\int_0^5 \\placeholder[s1]{}^2\\,\\mathrm{d}x = \\pi\\Big[\\placeholder[s2]{}\\Big]\\Big|_0^5 = \\placeholder[s3]{}",
+      "word_bank": [
+        "2",
+        "20\\pi",
+        "2x",
+        "5",
+        "4x",
+        "10\\pi"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "2"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s2",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "4x"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s3",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "20\\pi"
+          ],
+          "tolerance": 0
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Quay đường thẳng $y = R = 2$ trên $[0; 5]$ quanh trục $Ox$.",
+      "Bình phương $2^2 = 4$, nguyên hàm là $4x$.",
+      "Thế cận: $\\pi(4\\cdot 5 - 0) = 20\\pi$."
+    ],
+    "solution": {
+      "text": "$V = \\pi\\cdot 2^2\\cdot 5 = 20\\pi \\Rightarrow \\dfrac{V}{\\pi} = 20$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! $\\dfrac{V}{\\pi} = 20$.",
+      "diagnostic_explanation": "Đề hỏi $\\dfrac{V}{\\pi}$ nên chỉ cần nhập phần số nguyên $20$."
+    }
+  },
+  {
+    "id": "v2_g12_b13_s3_5",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b13",
+    "stage": 3,
+    "metadata": {
+      "id6": "2D4V3-5",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "van_dung",
+      "content_focus": "toan_thuc_te",
+      "xp_reward": 20,
+      "source": "Exambank 2D4V3-5",
+      "error_tags": [
+        "loi_tinh_toan"
+      ]
+    },
+    "prompt": {
+      "text": "Một cái chén tạo bởi quay $y = \\sqrt{x}$ ($x \\in [0; 6]$) quanh $Ox$. Hoàn thiện chuỗi tính $\\dfrac{V}{\\pi}$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "\\dfrac{V}{\\pi} = \\int_0^6 \\placeholder[s1]{}\\,\\mathrm{d}x = \\Big[\\placeholder[s2]{}\\Big]\\Big|_0^6 = \\placeholder[s3]{}",
+      "word_bank": [
+        "\\sqrt{x}",
+        "18",
+        "x",
+        "x^2",
+        "\\dfrac{x^2}{2}",
+        "36"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "x"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s2",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "\\dfrac{x^2}{2}"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s3",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "18"
+          ],
+          "tolerance": 0
+        }
+      ]
+    },
+    "socratic_hints": [
+      "$V = \\pi\\int_0^6 (\\sqrt{x})^2\\,\\mathrm{d}x = \\pi\\int_0^6 x\\,\\mathrm{d}x$.",
+      "Tính $\\left.\\dfrac{x^2}{2}\\right|_0^6 = \\dfrac{36}{2} = 18$.",
+      "Đáp số nhập vào là $18$."
+    ],
+    "solution": {
+      "text": "$\\dfrac{V}{\\pi} = \\int_0^6 x\\,\\mathrm{d}x = \\dfrac{36}{2} = 18$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Gọn gàng! $\\dfrac{V}{\\pi} = 18$.",
+      "diagnostic_explanation": "Nhớ chia $2$ khi lấy nguyên hàm của $x$."
+    }
+  },
+  {
+    "id": "v2_g12_b13_s3_6",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b13",
+    "stage": 3,
+    "metadata": {
+      "id6": "2D4V3-2",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "van_dung",
+      "content_focus": "toan_thuc_te",
+      "xp_reward": 20,
+      "source": "Exambank 2D4V3-2",
+      "error_tags": [
+        "loi_tinh_toan"
+      ]
+    },
+    "prompt": {
+      "text": "Một logo hình **cánh hoa** giới hạn bởi $y = x^2$ và $y = 2 - x^2$ (đơn vị dm). Hoàn thiện từng bước tính diện tích logo.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "S = \\int_{-1}^1 (\\placeholder[s1]{})\\,\\mathrm{d}x = 2\\Big[2x - \\dfrac{2x^3}{3}\\Big]\\Big|_0^1 = 2\\cdot \\placeholder[s2]{} = \\placeholder[s3]{}",
+      "word_bank": [
+        "2 - x^2",
+        "2 - 2x^2",
+        "\\dfrac{4}{3}",
+        "\\dfrac{8}{3}",
+        "\\dfrac{2}{3}"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "2 - 2x^2"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s2",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "\\dfrac{4}{3}"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s3",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "\\dfrac{8}{3}"
+          ],
+          "tolerance": 0
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Giao điểm: $x^2 = 2 - x^2 \\iff x = \\pm 1$. Trên $[-1; 1]$, lấy trên trừ dưới: $(2 - x^2) - x^2 = 2 - 2x^2$.",
+      "Tính nửa bên phải $[0; 1]$: $2 - \\dfrac{2}{3} = \\dfrac{4}{3}$.",
+      "Nhân đôi do đối xứng: $2\\cdot\\dfrac{4}{3} = \\dfrac{8}{3}\\;(\\text{dm}^2)$."
+    ],
+    "solution": {
+      "text": "$S = \\int_{-1}^1 (2 - 2x^2)\\,\\mathrm{d}x = 2\\left(2 - \\dfrac{2}{3}\\right) = \\dfrac{8}{3}\\,\\text{dm}^2$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Đẹp như vẽ! $S = \\dfrac{8}{3}\\,\\text{dm}^2$.",
+      "diagnostic_explanation": "Nhớ nhân đôi từ $[0; 1]$ sang $[-1; 1]$."
+    }
+  },
+  {
+    "id": "v2_g12_b13_s3_7",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b13",
+    "stage": 3,
+    "metadata": {
+      "id6": "2D4V3-5",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "van_dung",
+      "content_focus": "toan_thuc_te",
+      "xp_reward": 20,
+      "source": "SGK KNTT 2026 - Thể tích chỏm cầu",
+      "error_tags": [
+        "loi_tinh_toan"
+      ]
+    },
+    "prompt": {
+      "text": "Một chỏm cầu tạo khi quay $y = \\sqrt{4 - x^2}$ trên $[1; 2]$ quanh $Ox$. Hoàn thiện chuỗi tính $\\dfrac{3V}{\\pi}$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "\\dfrac{V}{\\pi} = \\int_1^2 (\\placeholder[s1]{})\\,\\mathrm{d}x = \\placeholder[s2]{} \\implies \\dfrac{3V}{\\pi} = \\placeholder[s3]{}",
+      "word_bank": [
+        "\\dfrac{5}{3}",
+        "5",
+        "\\dfrac{8}{3}",
+        "4 - x^2",
+        "\\sqrt{4 - x^2}",
+        "8"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "4 - x^2"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s2",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "\\dfrac{5}{3}"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s3",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "5"
+          ],
+          "tolerance": 0
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Tính $\\dfrac{V}{\\pi} = \\int_1^2 (4 - x^2)\\,\\mathrm{d}x$.",
+      "Thay cận: $\\left(8 - \\dfrac{8}{3}\\right) - \\left(4 - \\dfrac{1}{3}\\right) = 4 - \\dfrac{7}{3} = \\dfrac{5}{3}$.",
+      "Nhân $3$ để ra $\\dfrac{3V}{\\pi} = 5$!"
+    ],
+    "solution": {
+      "text": "$\\dfrac{V}{\\pi} = \\left(8 - \\dfrac{8}{3}\\right) - \\left(4 - \\dfrac{1}{3}\\right) = \\dfrac{5}{3} \\Rightarrow \\dfrac{3V}{\\pi} = 5$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Hoàn thành Chặng 7 ngoạn mục! $\\dfrac{3V}{\\pi} = 5$.",
+      "diagnostic_explanation": "Cẩn thận khi trừ cận dưới: $-\\left(-\\dfrac{1}{3}\\right) = +\\dfrac{1}{3}$."
+    }
+  },
+  {
+    "id": "v2_g12_b13_s4_1",
+    "type": "counterexample_hunter",
+    "status": "published",
+    "topic_id": "g12-b13",
+    "stage": 4,
+    "metadata": {
+      "id6": "2D4C3-3",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "van_dung_cao",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 30,
+      "source": "SGK KNTT 2026 - Tư duy phản biện",
+      "error_tags": [
+        "bay_ly_thuyet"
+      ]
+    },
+    "prompt": {
+      "text": "Chọn **1 phản ví dụ** để bác bỏ nhận định sai kinh điển sau:",
+      "assets": []
+    },
+    "interaction_data": {
+      "false_claim": "Với hai hàm $f(x) \\ge g(x) \\ge 0$ trên $[a; b]$, ta luôn có $\\pi\\int_a^b [f(x) - g(x)]^2\\,\\mathrm{d}x = \\pi\\int_a^b [f^2(x) - g^2(x)]\\,\\mathrm{d}x$.",
+      "candidates": [
+        {
+          "id": "c1",
+          "content": "$f(x) = 2,\\; g(x) = 1$ trên $[0; 1]$",
+          "is_counterexample": true
+        },
+        {
+          "id": "c2",
+          "content": "$f(x) = x,\\; g(x) = 0$ trên $[0; 1]$",
+          "is_counterexample": false
+        },
+        {
+          "id": "c3",
+          "content": "$f(x) = g(x) = 3$ trên $[0; 1]$",
+          "is_counterexample": false
+        },
+        {
+          "id": "c4",
+          "content": "$f(x) = x^2,\\; g(x) = 0$ trên $[0; 2]$",
+          "is_counterexample": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Khi $g(x) = 0$ hoặc $f(x) = g(x)$, hai vế vô tình bằng nhau!",
+      "Hãy chọn cặp hàm có **$g(x) > 0$** và **$f(x) > g(x)$**.",
+      "Thử $f(x) = 2, g(x) = 1$: vế trái $= \\pi$, vế phải $= 3\\pi$!"
+    ],
+    "solution": {
+      "text": "Với $f(x) = 2, g(x) = 1$ trên $[0; 1]$: vế trái $= \\pi\\cdot 1 = \\pi$, còn vế phải $= \\pi(4 - 1) = 3\\pi \\ne \\pi$!",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Tư duy sắc bén! Cả đời không bao giờ nhầm $(f-g)^2$ với $f^2-g^2$ nữa.",
+      "diagnostic_explanation": "Hai biểu thức chỉ trùng nhau khi $g(x) = 0$ hoặc $f(x) = g(x)$."
+    }
+  },
+  {
+    "id": "v2_g12_b13_s4_2",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b13",
+    "stage": 4,
+    "metadata": {
+      "id6": "2D4C3-1",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "van_dung_cao",
+      "content_focus": "van_dung_nhanh",
+      "xp_reward": 30,
+      "source": "Exambank 2D4C3",
+      "error_tags": [
+        "loi_tinh_toan"
+      ]
+    },
+    "prompt": {
+      "text": "Tìm tham số $m > 0$ sao cho diện tích hình phẳng giới hạn bởi $y = x^2$ và đường ngang $y = m^2$ bằng $\\dfrac{32}{3}$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "S = 2\\int_0^m (\\placeholder[s1]{})\\,\\mathrm{d}x = \\dfrac{4}{3}\\placeholder[s2]{} = \\dfrac{32}{3} \\implies m = \\placeholder[s3]{}",
+      "word_bank": [
+        "m^3",
+        "x^2 - m^2",
+        "4",
+        "2",
+        "m^2",
+        "m^2 - x^2"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "m^2 - x^2"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s2",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "m^3"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s3",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "2"
+          ],
+          "tolerance": 0
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Giao điểm: $x^2 = m^2 \\iff x = \\pm m$. Trên $[-m; m]$, $y = m^2$ nằm trên $y = x^2$.",
+      "Tính: $2\\Big[m^2 x - \\dfrac{x^3}{3}\\Big]\\Big|_0^m = 2\\cdot\\dfrac{2m^3}{3} = \\dfrac{4}{3}m^3$.",
+      "Giải $\\dfrac{4}{3}m^3 = \\dfrac{32}{3} \\iff m^3 = 8 \\iff m = 2$."
+    ],
+    "solution": {
+      "text": "$S = \\dfrac{4}{3}m^3 = \\dfrac{32}{3} \\Leftrightarrow m^3 = 8 \\Leftrightarrow m = 2$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Quá gọn! $m = 2$.",
+      "diagnostic_explanation": "Nhớ $y = m^2$ cắt $y = x^2$ tại $x = \\pm m$ nên bề rộng là $2m$."
+    }
+  },
+  {
+    "id": "v2_g12_b13_s4_3",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b13",
+    "stage": 4,
+    "metadata": {
+      "id6": "2D4C3-1",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "van_dung_cao",
+      "content_focus": "van_dung_nhanh",
+      "xp_reward": 30,
+      "source": "Exambank 2D4C3",
+      "error_tags": [
+        "loi_tinh_toan"
+      ]
+    },
+    "prompt": {
+      "text": "Diện tích hình phẳng giới hạn bởi $y = x^2$ và $y = mx$ ($m > 0$) bằng $\\dfrac{9}{2}$. Hoàn thiện từng bước tìm $m$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "S = \\int_0^m (\\placeholder[s1]{})\\,\\mathrm{d}x = \\Big[\\dfrac{mx^2}{2} - \\dfrac{x^3}{3}\\Big]\\Big|_0^m = \\placeholder[s2]{} = \\dfrac{9}{2} \\implies m = \\placeholder[s3]{}",
+      "word_bank": [
+        "mx - x^2",
+        "\\dfrac{m^3}{6}",
+        "3",
+        "x^2 - mx",
+        "\\dfrac{m^3}{3}",
+        "9"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "mx - x^2"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s2",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "\\dfrac{m^3}{6}"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s3",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "3"
+          ],
+          "tolerance": 0
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Giao điểm: $x^2 = mx \\iff x = 0$ hoặc $x = m$. Trên $[0; m]$, $mx \\ge x^2$.",
+      "Thế cận: $\\dfrac{m^3}{2} - \\dfrac{m^3}{3} = \\dfrac{m^3}{6}$.",
+      "Giải $\\dfrac{m^3}{6} = \\dfrac{9}{2} \\iff m^3 = 27 \\iff m = 3$."
+    ],
+    "solution": {
+      "text": "$S = \\int_0^m (mx - x^2)\\,\\mathrm{d}x = \\dfrac{m^3}{6} = \\dfrac{9}{2} \\Leftrightarrow m^3 = 27 \\Leftrightarrow m = 3$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Công thức $\\dfrac{m^3}{6}$ giải trong 3 giây!",
+      "diagnostic_explanation": "Kiểm tra lại $m = 3$: $\\dfrac{27}{6} = \\dfrac{9}{2}$ chính xác."
+    }
+  },
+  {
+    "id": "v2_g12_b13_s4_4",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b13",
+    "stage": 4,
+    "metadata": {
+      "id6": "2D4C3-3",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "van_dung_cao",
+      "content_focus": "van_dung_nhanh",
+      "xp_reward": 30,
+      "source": "Exambank 2D4C3-3",
+      "error_tags": [
+        "loi_tinh_toan"
+      ]
+    },
+    "prompt": {
+      "text": "Quay miền giới hạn bởi $y = \\sqrt{mx}$, trục $Ox$ và $x = 2$ ($m > 0$) quanh $Ox$ thu được $V = 6\\pi$. Hoàn thiện từng bước tìm $m$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "V = \\pi\\int_0^2 \\placeholder[s1]{}\\,\\mathrm{d}x = \\pi\\Big[\\dfrac{mx^2}{2}\\Big]\\Big|_0^2 = \\placeholder[s2]{} = 6\\pi \\implies m = \\placeholder[s3]{}",
+      "word_bank": [
+        "3",
+        "\\sqrt{mx}",
+        "2m\\pi",
+        "mx",
+        "6",
+        "4m\\pi"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "mx"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s2",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "2m\\pi"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s3",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "3"
+          ],
+          "tolerance": 0
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Bình phương khử căn: $(\\sqrt{mx})^2 = mx$.",
+      "Thế cận $x = 2$: $\\pi\\cdot\\dfrac{m\\cdot 4}{2} = 2m\\pi$.",
+      "Giải $2m\\pi = 6\\pi \\iff m = 3$."
+    ],
+    "solution": {
+      "text": "$V = \\pi m\\left.\\dfrac{x^2}{2}\\right|_0^2 = 2m\\pi = 6\\pi \\Leftrightarrow m = 3$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Nhanh gọn! $m = 3$.",
+      "diagnostic_explanation": "Khi bình phương $\\sqrt{mx}$, ta mất căn còn lại $mx$."
+    }
+  },
+  {
+    "id": "v2_g12_b13_s4_5",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b13",
+    "stage": 4,
+    "metadata": {
+      "id6": "2D4C3-2",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "van_dung_cao",
+      "content_focus": "toan_thuc_te",
+      "xp_reward": 30,
+      "source": "Exambank 2D4C3-2",
+      "error_tags": [
+        "loi_tinh_toan"
+      ]
+    },
+    "prompt": {
+      "text": "Một sân chơi hình elip có bán trục lớn $a = 5$ m và bán trục nhỏ $b = 4$ m ($y = \\dfrac{b}{a}\\sqrt{a^2 - x^2}$). Hoàn thiện từng bước tính diện tích elip.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "S = 4\\int_0^5 \\dfrac{4}{5}\\sqrt{25 - x^2}\\,\\mathrm{d}x = \\pi\\cdot \\placeholder[s1]{}\\cdot \\placeholder[s2]{} = \\placeholder[s3]{}\\;(\\text{m}^2)",
+      "word_bank": [
+        "5",
+        "40\\pi",
+        "20\\pi",
+        "4",
+        "8",
+        "10"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "5"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s2",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "4"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s3",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "20\\pi"
+          ],
+          "tolerance": 0
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Diện tích hình elip bằng $S = \\pi ab$ (tương ứng $4$ góc phần tư đối xứng).",
+      "Thay bán trục lớn $a = 5$, bán trục nhỏ $b = 4$.",
+      "Kết quả: $S = 20\\pi\\;(\\text{m}^2)$."
+    ],
+    "solution": {
+      "text": "$S = \\pi \\cdot 5 \\cdot 4 = 20\\pi \\Rightarrow \\dfrac{S}{\\pi} = 20$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Nằm lòng công thức nhanh diện tích elip $S = \\pi ab$!",
+      "diagnostic_explanation": "Đừng nhầm $a, b$ với độ dài cả trục ($2a, 2b$)."
+    }
+  },
+  {
+    "id": "v2_g12_b13_s4_6",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b13",
+    "stage": 4,
+    "metadata": {
+      "id6": "2D4C3-1",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "van_dung_cao",
+      "content_focus": "van_dung_nhanh",
+      "xp_reward": 30,
+      "source": "Exambank 2D4C3",
+      "error_tags": [
+        "loi_tinh_toan"
+      ]
+    },
+    "prompt": {
+      "text": "Hoàn thiện chuỗi tính diện tích hình phẳng giới hạn bởi $y = x^2 - 4x + 3$ và đường thẳng $y = x - 1$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "S = \\int_1^4 (-x^2 + \\placeholder[s1]{}x - 4)\\,\\mathrm{d}x = \\dfrac{1}{6} \\cdot \\placeholder[s2]{}^3 = \\placeholder[s3]{}",
+      "word_bank": [
+        "4",
+        "\\dfrac{9}{2}",
+        "9",
+        "3",
+        "5"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "5"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s2",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "3"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s3",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "\\dfrac{9}{2}"
+          ],
+          "tolerance": 0
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Giải giao điểm: $x^2 - 4x + 3 = x - 1 \\Leftrightarrow x^2 - 5x + 4 = 0 \\Leftrightarrow x = 1$ hoặc $x = 4$.",
+      "Dùng công thức nhanh diện tích parabol–đường thẳng: $S = \\dfrac{|a|\\cdot (x_2 - x_1)^3}{6}$.",
+      "Tính $\\dfrac{1 \\cdot (4 - 1)^3}{6} = \\dfrac{27}{6} = \\dfrac{9}{2} = 4{,}5$."
+    ],
+    "solution": {
+      "text": "Giao điểm $x = 1,\\; x = 4$. Ta có $S = \\int_1^4 (-x^2 + 5x - 4)\\,\\mathrm{d}x = \\dfrac{3^3}{6} = \\dfrac{9}{2} = 4{,}5$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn không cần tính nhọc! Công thức $\\dfrac{(x_2-x_1)^3}{6}$ quá nhanh.",
+      "diagnostic_explanation": "Kiểm tra lại hệ số: $(x - 1) - (x^2 - 4x + 3) = -x^2 + 5x - 4$."
+    }
+  },
+  {
+    "id": "v2_g12_b13_s4_7",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b13",
+    "stage": 4,
+    "metadata": {
+      "id6": "2D4C3-3",
+      "grade": 12,
+      "subject_code": "D",
+      "chapter_num": 4,
+      "difficulty": "van_dung_cao",
+      "content_focus": "van_dung_nhanh",
+      "xp_reward": 30,
+      "source": "Exambank 2D4C3-3",
+      "error_tags": [
+        "loi_tinh_toan"
+      ]
+    },
+    "prompt": {
+      "text": "Quay miền phẳng giới hạn bởi $y = x^2$ và $y = 4$ quanh trục $Ox$. Hoàn thiện chuỗi tính $\\dfrac{5V}{\\pi}$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "\\dfrac{V}{\\pi} = \\int_{-2}^2 (16 - \\placeholder[s1]{})\\,\\mathrm{d}x = \\placeholder[s2]{} \\implies \\dfrac{5V}{\\pi} = \\placeholder[s3]{}",
+      "word_bank": [
+        "\\dfrac{256}{5}",
+        "256",
+        "\\dfrac{128}{5}",
+        "128",
+        "x^2",
+        "x^4"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "x^4"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s2",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "\\dfrac{256}{5}"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s3",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "256"
+          ],
+          "tolerance": 0
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Giao điểm: $x^2 = 4 \\Leftrightarrow x = \\pm 2$. Trên $[-2; 2]$, $4 \\ge x^2$.",
+      "Dùng hiệu 2 bình phương và tính chẵn: $\\dfrac{V}{\\pi} = 2\\int_0^2 (4^2 - x^4)\\,\\mathrm{d}x = 2\\left(32 - \\dfrac{32}{5}\\right)$.",
+      "Rút gọn: $\\dfrac{V}{\\pi} = 2\\cdot\\dfrac{128}{5} = \\dfrac{256}{5} \\Rightarrow \\dfrac{5V}{\\pi} = 256$."
+    ],
+    "solution": {
+      "text": "$\\dfrac{V}{\\pi} = \\int_{-2}^2 (16 - x^4)\\,\\mathrm{d}x = 2\\left(32 - \\dfrac{32}{5}\\right) = \\dfrac{256}{5} \\Rightarrow \\dfrac{5V}{\\pi} = 256$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Về đích ngoạn mục! Đã chinh phục trọn bộ **Chương IV — Nguyên hàm & Tích phân**!",
+      "diagnostic_explanation": "Chú ý cả $4^2 = 16$ lẫn $(x^2)^2 = x^4$ và cận đối xứng $[-2; 2]$."
+    }
+  }
+]

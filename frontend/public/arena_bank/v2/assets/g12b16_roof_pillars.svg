@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 225" width="420" height="225">
+<defs><marker id="aRF" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#1e293b" /></marker></defs>
+<rect width="420" height="225" rx="8" fill="#ffffff" />
+<text x="210" y="20" text-anchor="middle" font-size="12.5" font-weight="600" fill="#475569" font-family="system-ui, -apple-system, 'Be Vietnam Pro', sans-serif">Mái nhà trên 3 cột trụ cao 7 m, 6 m, 5 m (đáy Δ đều cạnh 4 m)</text>
+<polygon points="102,188 262,198 320,164" fill="rgba(15, 118, 110, 0.15)" stroke="#0f766e" stroke-width="1.6" />
+<line x1="102" y1="188" x2="102" y2="62" stroke="#1e293b" stroke-width="3" />
+<line x1="262" y1="198" x2="262" y2="90" stroke="#1e293b" stroke-width="3" />
+<line x1="320" y1="164" x2="320" y2="76" stroke="#1e293b" stroke-width="3" />
+<ellipse cx="222" cy="76" rx="136" ry="30" transform="rotate(6 222 76)" fill="rgba(157, 92, 99, 0.16)" stroke="#9d5c63" stroke-width="2" />
+<circle cx="102" cy="62" r="4" fill="#9d5c63" />
+<circle cx="262" cy="90" r="4" fill="#9d5c63" />
+<circle cx="320" cy="76" r="4" fill="#9d5c63" />
+<text x="86" y="132" text-anchor="end" font-size="11" font-weight="700" fill="#0f172a" font-family="system-ui, -apple-system, 'Be Vietnam Pro', sans-serif">7 m</text>
+<text x="252" y="148" text-anchor="end" font-size="11" font-weight="700" fill="#0f172a" font-family="system-ui, -apple-system, 'Be Vietnam Pro', sans-serif">6 m</text>
+<text x="330" y="124" font-size="11" font-weight="700" fill="#0f172a" font-family="system-ui, -apple-system, 'Be Vietnam Pro', sans-serif">5 m</text>
+<text x="180" y="210" text-anchor="middle" font-size="11" font-weight="700" fill="#0f766e" font-family="system-ui, -apple-system, 'Be Vietnam Pro', sans-serif">AB = AC = BC = 4 m</text>
+<text x="90" y="54" font-size="11.5" font-weight="700" fill="#9d5c63" font-family="system-ui, -apple-system, 'Be Vietnam Pro', sans-serif">A'</text>
+<text x="266" y="106" font-size="11.5" font-weight="700" fill="#9d5c63" font-family="system-ui, -apple-system, 'Be Vietnam Pro', sans-serif">B'</text>
+<text x="328" y="70" font-size="11.5" font-weight="700" fill="#9d5c63" font-family="system-ui, -apple-system, 'Be Vietnam Pro', sans-serif">C'</text>
+</svg>

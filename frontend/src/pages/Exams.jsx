@@ -37,7 +37,7 @@ import { GRADE_11_CURRICULUM } from '../data/grade11Curriculum';
 import { GRADE_12_CURRICULUM } from '../data/grade12Curriculum';
 import './Exams.css';
 import {
-  getExams, saveExam, deleteExam, subscribeToExams,
+  getExams, getExamsMetadata, getExamsByIds, saveExam, deleteExam, subscribeToExams,
   submitExamSession, getStudentHistory, getAllExamSessions, deleteExamSession,
   getStudentAnswerForQuestion, calculateExamScore, regradeExamSessions,
   updateGamification, getGamification,
@@ -305,10 +305,52 @@ const Exams = () => {
 
   const syncExamsFromCloud = async () => {
     try {
-      const freshData = await getExams(true);
-      if (Array.isArray(freshData)) {
-        setExams(freshData);
+      const metaList = await getExamsMetadata();
+      if (!Array.isArray(metaList)) return;
+
+      // Read local cache so we only fetch full `questions` payloads for new/updated exams
+      let localList = [];
+      try {
+        const raw = localStorage.getItem(EXAMS_STORAGE_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        if (Array.isArray(parsed)) localList = parsed;
+      } catch {}
+      const localById = new Map(localList.map((ex) => [String(ex.id), ex]));
+
+      const staleIds = [];
+      for (const meta of metaList) {
+        const local = localById.get(String(meta.id));
+        const hasQuestions = Array.isArray(local?.questions) && local.questions.length > 0;
+        const isSameVersion = local && meta.updatedAt && local.updatedAt === meta.updatedAt;
+        if (!local || !hasQuestions || !isSameVersion) {
+          staleIds.push(meta.id);
+        }
       }
+
+      const fetchedMap = new Map();
+      if (staleIds.length > 0) {
+        // Fallback to full sync only when practically everything is stale/empty
+        const fetched =
+          staleIds.length === metaList.length && localList.length === 0
+            ? await getExams(true)
+            : await getExamsByIds(staleIds);
+        for (const ex of Array.isArray(fetched) ? fetched : []) {
+          fetchedMap.set(String(ex.id), ex);
+        }
+      }
+
+      const merged = metaList.map((meta) => {
+        const idStr = String(meta.id);
+        if (fetchedMap.has(idStr)) return fetchedMap.get(idStr);
+        const local = localById.get(idStr);
+        if (local) return { ...local, ...meta, questions: local.questions };
+        return meta;
+      });
+
+      setExams(merged);
+      try {
+        localStorage.setItem(EXAMS_STORAGE_KEY, JSON.stringify(merged));
+      } catch {}
     } catch (err) {
       console.error('Background sync exams error:', err);
     }

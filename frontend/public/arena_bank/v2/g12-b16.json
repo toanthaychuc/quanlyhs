@@ -1,0 +1,4417 @@
+[
+  {
+    "id": "v2_g12_b16_s1_1",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b16",
+    "stage": 1,
+    "metadata": {
+      "id6": "2H5N3-1",
+      "grade": 12,
+      "subject_code": "H",
+      "chapter_num": 5,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "Đề cương góc & KC - CT1",
+      "error_tags": [
+        "nham_cong_thuc"
+      ]
+    },
+    "prompt": {
+      "text": "Hoàn thiện công thức tính **góc giữa hai đường thẳng** $\\Delta, \\Delta'$ có VTCP $\\vec{u} = (a; b; c)$ và $\\vec{u}' = (a'; b'; c')$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "\\placeholder[s1]{}(\\Delta, \\Delta') = \\dfrac{\\placeholder[s2]{}}{\\placeholder[s3]{}}",
+      "word_bank": [
+        "|\\vec{u}|+|\\vec{u}'|",
+        "\\cos",
+        "|aa'+bb'+cc'|",
+        "|\\vec{u}|\\cdot|\\vec{u}'|",
+        "aa'+bb'+cc'",
+        "\\sin"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "\\cos"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s2",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "|aa'+bb'+cc'|"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s3",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "|\\vec{u}|\\cdot|\\vec{u}'|"
+          ],
+          "tolerance": 0
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Góc giữa **hai đường thẳng** (cùng loại đối tượng) dùng **$\\cos$**.",
+      "Vì góc giữa hai đường thẳng nằm trong $[0^\\circ; 90^\\circ]$, tử số **bắt buộc có trị tuyệt đối**.",
+      "Mẫu số là tích độ dài $|\\vec{u}|\\cdot|\\vec{u}'|$."
+    ],
+    "solution": {
+      "text": "$\\cos(\\Delta, \\Delta') = |\\cos(\\vec{u}, \\vec{u}')| = \\dfrac{|aa' + bb' + cc'|}{\\sqrt{a^2+b^2+c^2}\\cdot\\sqrt{a'^2+b'^2+c'^2}}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chốt chuẩn công thức góc 2 đường thẳng!",
+      "diagnostic_explanation": "Nhớ mẹo: **cùng loại $\\to \\cos$** (đường–đường, mặt–mặt), **khác loại $\\to \\sin$** (đường–mặt)."
+    }
+  },
+  {
+    "id": "v2_g12_b16_s1_2",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b16",
+    "stage": 1,
+    "metadata": {
+      "id6": "2H5N3-2",
+      "grade": 12,
+      "subject_code": "H",
+      "chapter_num": 5,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "Đề cương góc & KC - CT2",
+      "error_tags": [
+        "nham_cong_thuc"
+      ]
+    },
+    "prompt": {
+      "text": "Hoàn thiện công thức tính **góc giữa đường thẳng $\\Delta$** (VTCP $\\vec{u}$) và **mặt phẳng $(P)$** (VTPT $\\vec{n}$).",
+      "assets": [
+        "/arena_bank/v2/assets/g12b16_angle_line_plane.svg"
+      ]
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "\\placeholder[s1]{}(\\Delta, (P)) = \\dfrac{\\placeholder[s2]{}}{\\sqrt{a^2+b^2+c^2}\\cdot\\sqrt{A^2+B^2+C^2}}",
+      "word_bank": [
+        "\\sin",
+        "aA+bB+cC",
+        "\\cos",
+        "|a+b+c|",
+        "|aA+bB+cC|"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "\\sin"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s2",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "|aA+bB+cC|"
+          ],
+          "tolerance": 0
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Đường thẳng và mặt phẳng là **khác loại** nên công thức dùng **$\\sin$** (vì góc giữa $\\vec{u}$ và $\\vec{n}$ phụ với góc $\\varphi$!).",
+      "Tử số là **trị tuyệt đối** tích vô hướng $|\\vec{u}\\cdot\\vec{n}| = |aA + bB + cC|$.",
+      "Chọn `$\\sin$` và `$|aA+bB+cC|$`."
+    ],
+    "solution": {
+      "text": "$\\sin(\\Delta, (P)) = |\\cos(\\vec{u}, \\vec{n})| = \\dfrac{|aA + bB + cC|}{\\sqrt{a^2+b^2+c^2}\\cdot\\sqrt{A^2+B^2+C^2}}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn không cần chỉnh! Đường–mặt phải nhớ dùng **$\\sin$**.",
+      "diagnostic_explanation": "Sai lầm số 1 trong phòng thi là ghi nhầm $\\cos(\\Delta, (P))$ thay vì $\\sin(\\Delta, (P))$."
+    }
+  },
+  {
+    "id": "v2_g12_b16_s1_3",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b16",
+    "stage": 1,
+    "metadata": {
+      "id6": "2H5N3-3",
+      "grade": 12,
+      "subject_code": "H",
+      "chapter_num": 5,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "Đề cương góc & KC - CT3",
+      "error_tags": [
+        "nham_cong_thuc"
+      ]
+    },
+    "prompt": {
+      "text": "Hoàn thiện công thức tính **góc giữa hai mặt phẳng** $(P)$ (VTPT $\\vec{n}$) và $(Q)$ (VTPT $\\vec{n}'$).",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "\\placeholder[s1]{}((P), (Q)) = \\dfrac{\\placeholder[s2]{}}{|\\vec{n}|\\cdot|\\vec{n}'|}",
+      "word_bank": [
+        "AA'+BB'+CC'",
+        "\\cos",
+        "|AA'+BB'+CC'+DD'|",
+        "\\sin",
+        "|AA'+BB'+CC'|"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "\\cos"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s2",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "|AA'+BB'+CC'|"
+          ],
+          "tolerance": 0
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Hai mặt phẳng là **cùng loại** nên dùng **$\\cos$**.",
+      "Góc giữa hai mặt phẳng nằm trong $[0^\\circ; 90^\\circ]$ nên có **trị tuyệt đối** trên tử.",
+      "Không có hằng số tự do $D, D'$ trong công thức góc!"
+    ],
+    "solution": {
+      "text": "$\\cos((P), (Q)) = \\dfrac{|AA' + BB' + CC'|}{\\sqrt{A^2+B^2+C^2}\\cdot\\sqrt{A'^2+B'^2+C'^2}}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Thuộc làu! Không bị lừa thêm $DD'$ vào tử.",
+      "diagnostic_explanation": "Góc chỉ phụ thuộc hướng (VTPT $\\vec{n}, \\vec{n}'$), không phụ thuộc vị trí $D, D'$."
+    }
+  },
+  {
+    "id": "v2_g12_b16_s1_4",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b16",
+    "stage": 1,
+    "metadata": {
+      "id6": "2H5N3-3",
+      "grade": 12,
+      "subject_code": "H",
+      "chapter_num": 5,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "Đề cương góc & KC - CT4 (Góc nhị diện)",
+      "error_tags": [
+        "sai_dau"
+      ]
+    },
+    "prompt": {
+      "text": "Hoàn thiện công thức tính **góc nhị diện $[S, BD, C]$** qua hai vectơ pháp tuyến hướng đúng quy tắc bàn tay phải $\\vec{n}_1 = [\\overrightarrow{BD}, \\overrightarrow{BS}]$ và $\\vec{n}_2 = [\\overrightarrow{BD}, \\overrightarrow{BC}]$.",
+      "assets": [
+        "/arena_bank/v2/assets/g12b16_dihedral_sbc.svg"
+      ]
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "\\cos[S, BD, C] = \\dfrac{\\placeholder[s1]{}}{\\placeholder[s2]{}}",
+      "word_bank": [
+        "|\\vec{n}_1| + |\\vec{n}_2|",
+        "|\\vec{n}_1 \\cdot \\vec{n}_2|",
+        "|\\vec{n}_1|\\cdot|\\vec{n}_2|",
+        "\\vec{n}_1 \\cdot \\vec{n}_2"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "\\vec{n}_1 \\cdot \\vec{n}_2"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s2",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "|\\vec{n}_1|\\cdot|\\vec{n}_2|"
+          ],
+          "tolerance": 0
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Góc nhị diện có thể **tù** ($90^\\circ < \\alpha \\le 180^\\circ$), khi đó $\\cos\\alpha < 0$!",
+      "Do đó trên tử **KHÔNG đặt dấu trị tuyệt đối**!",
+      "Mẫu số vẫn là tích hai độ dài $|\\vec{n}_1|\\cdot|\\vec{n}_2|$."
+    ],
+    "solution": {
+      "text": "$\\cos[S, BD, C] = \\cos\\big([\\overrightarrow{BD}, \\overrightarrow{BS}],\\; [\\overrightarrow{BD}, \\overrightarrow{BC}]\\big) = \\dfrac{\\vec{n}_1 \\cdot \\vec{n}_2}{|\\vec{n}_1|\\cdot|\\vec{n}_2|}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Đúng chuẩn đề cương! Nhớ kỹ nhị diện **không có $| \\cdot |$** trên tử.",
+      "diagnostic_explanation": "Nếu lỡ đặt $|\\vec{n}_1\\cdot\\vec{n}_2|$ bạn sẽ biến mọi góc nhị diện tù thành góc nhọn!"
+    }
+  },
+  {
+    "id": "v2_g12_b16_s1_5",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b16",
+    "stage": 1,
+    "metadata": {
+      "id6": "2H5N3-1",
+      "grade": 12,
+      "subject_code": "H",
+      "chapter_num": 5,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "Đề cương góc & KC - CT5 (Khoảng cách điểm–mp)",
+      "error_tags": [
+        "nham_cong_thuc"
+      ]
+    },
+    "prompt": {
+      "text": "Cho điểm $A$ và mặt phẳng $(\\alpha)$ đi qua $B$ có cặp VTCP $\\vec{u}_1, \\vec{u}_2$. Hoàn thiện công thức **khoảng cách $d(A, (\\alpha))$**.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "d(A, (\\alpha)) = \\dfrac{\\placeholder[s1]{}}{\\placeholder[s2]{}}",
+      "word_bank": [
+        "|[\\vec{u}_1, \\vec{u}_2] \\cdot \\overrightarrow{AB}|",
+        "|\\vec{u}_1|\\cdot|\\vec{u}_2|",
+        "|[\\vec{u}_1, \\vec{u}_2]|"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "|[\\vec{u}_1, \\vec{u}_2] \\cdot \\overrightarrow{AB}|"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s2",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "|[\\vec{u}_1, \\vec{u}_2]|"
+          ],
+          "tolerance": 0
+        }
+      ]
+    },
+    "socratic_hints": [
+      "VTPT của $(\\alpha)$ chính là $\\vec{n} = [\\vec{u}_1, \\vec{u}_2]$.",
+      "Tử số là trị tuyệt đối **tích vô hướng** $|\\vec{n}\\cdot\\overrightarrow{AB}|$ (ra một số).",
+      "Mẫu số là độ dài $|\\vec{n}| = |[\\vec{u}_1, \\vec{u}_2]|$."
+    ],
+    "solution": {
+      "text": "$d(A, (\\alpha)) = \\dfrac{|[\\vec{u}_1, \\vec{u}_2] \\cdot \\overrightarrow{AB}|}{|[\\vec{u}_1, \\vec{u}_2]|}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Tuyệt vời! Một dòng ra ngay khoảng cách mà khỏi cần viết PT mặt phẳng $(\\alpha)$.",
+      "diagnostic_explanation": "Phân biệt rõ tử số có thêm $\\cdot\\overrightarrow{AB}$ (ra số thực), mẫu số không có $\\overrightarrow{AB}$."
+    }
+  },
+  {
+    "id": "v2_g12_b16_s1_6",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b16",
+    "stage": 1,
+    "metadata": {
+      "id6": "2H5N3-1",
+      "grade": 12,
+      "subject_code": "H",
+      "chapter_num": 5,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "Đề cương góc & KC - CT6 (Khoảng cách điểm–đường)",
+      "error_tags": [
+        "nham_cong_thuc"
+      ]
+    },
+    "prompt": {
+      "text": "Cho điểm $A$ và đường thẳng $\\Delta$ đi qua $B$ có VTCP $\\vec{u}$. Hoàn thiện công thức **khoảng cách $d(A, \\Delta)$**.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "d(A, \\Delta) = \\dfrac{\\placeholder[s1]{}}{\\placeholder[s2]{}}",
+      "word_bank": [
+        "|[\\vec{u}, \\overrightarrow{AB}]|",
+        "|\\vec{u} \\cdot \\overrightarrow{AB}|",
+        "|\\vec{u}|",
+        "|\\overrightarrow{AB}|"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "|[\\vec{u}, \\overrightarrow{AB}]|"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s2",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "|\\vec{u}|"
+          ],
+          "tolerance": 0
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Khoảng cách từ $A$ đến $\\Delta$ là chiều cao của hình bình hành dựng bởi $\\vec{u}$ và $\\overrightarrow{AB}$.",
+      "Tử số là độ dài **tích có hướng** $|[\\vec{u}, \\overrightarrow{AB}]|$ (diện tích hình bình hành!).",
+      "Mẫu số là độ dài cạnh đáy $|\\vec{u}|$."
+    ],
+    "solution": {
+      "text": "$d(A, \\Delta) = \\dfrac{|[\\vec{u}, \\overrightarrow{AB}]|}{|\\vec{u}|}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Ghim chặt công thức diện tích chia đáy!",
+      "diagnostic_explanation": "Đừng nhầm tử số sang tích vô hướng $|\\vec{u}\\cdot\\overrightarrow{AB}|$ (đó là độ dài hình chiếu!)."
+    }
+  },
+  {
+    "id": "v2_g12_b16_s1_7",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b16",
+    "stage": 1,
+    "metadata": {
+      "id6": "2H5N3-1",
+      "grade": 12,
+      "subject_code": "H",
+      "chapter_num": 5,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "Đề cương góc & KC - CT7 (2 đường chéo nhau)",
+      "error_tags": [
+        "nham_cong_thuc"
+      ]
+    },
+    "prompt": {
+      "text": "Cho hai đường thẳng chéo nhau $\\Delta_1$ ($A_1, \\vec{u}_1$) và $\\Delta_2$ ($A_2, \\vec{u}_2$). Hoàn thiện công thức **$d(\\Delta_1, \\Delta_2)$**.",
+      "assets": [
+        "/arena_bank/v2/assets/g12b16_dist_skew.svg"
+      ]
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "d(\\Delta_1, \\Delta_2) = \\dfrac{\\placeholder[s1]{}}{\\placeholder[s2]{}}",
+      "word_bank": [
+        "|\\vec{u}_1 \\cdot \\vec{u}_2|",
+        "|[\\vec{u}_1, \\vec{u}_2]|",
+        "|[\\vec{u}_1, \\vec{u}_2] \\cdot \\overrightarrow{A_1A_2}|"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "|[\\vec{u}_1, \\vec{u}_2] \\cdot \\overrightarrow{A_1A_2}|"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s2",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "|[\\vec{u}_1, \\vec{u}_2]|"
+          ],
+          "tolerance": 0
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Giống hệt công thức khoảng cách điểm–mặt phẳng: thể tích hình hộp chia diện tích đáy!",
+      "Tử số là trị tuyệt đối **tích hỗn tạp** $|[\\vec{u}_1, \\vec{u}_2]\\cdot\\overrightarrow{A_1A_2}|$.",
+      "Mẫu số là độ dài $|[\\vec{u}_1, \\vec{u}_2]|$."
+    ],
+    "solution": {
+      "text": "$d(\\Delta_1, \\Delta_2) = \\dfrac{|[\\vec{u}_1, \\vec{u}_2] \\cdot \\overrightarrow{A_1A_2}|}{|[\\vec{u}_1, \\vec{u}_2]|}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Hoàn tất trọn bộ **7 công thức góc & khoảng cách**!",
+      "diagnostic_explanation": "Cả CT điểm–mặt phẳng lẫn 2 đường chéo nhau đều có dạng $\\dfrac{|\\vec{n}\\cdot\\vec{AB}|}{|\\vec{n}|}$."
+    }
+  },
+  {
+    "id": "v2_g12_b16_drill_1",
+    "type": "speed_match",
+    "status": "published",
+    "topic_id": "g12-b16",
+    "stage": 1,
+    "metadata": {
+      "id6": "2H5N3-1",
+      "grade": 12,
+      "subject_code": "H",
+      "chapter_num": 5,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "Đề cương góc & KC",
+      "error_tags": [
+        "nham_cong_thuc"
+      ],
+      "node_role": "drill"
+    },
+    "prompt": {
+      "text": "Ghép nhanh 4 bài toán tính góc với đúng **vế trái** công thức.",
+      "assets": []
+    },
+    "interaction_data": {
+      "time_limit_sec": 30,
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "Hai đường thẳng $\\Delta, \\Delta'$",
+          "right": "$\\cos = |\\cos(\\vec{u}, \\vec{u}')|$"
+        },
+        {
+          "id": "p2",
+          "left": "Đường thẳng $\\Delta$ và mặt phẳng $(P)$",
+          "right": "$\\sin = |\\cos(\\vec{u}, \\vec{n})|$"
+        },
+        {
+          "id": "p3",
+          "left": "Hai mặt phẳng $(P), (Q)$",
+          "right": "$\\cos = |\\cos(\\vec{n}, \\vec{n}')|$"
+        },
+        {
+          "id": "p4",
+          "left": "Góc nhị diện $[S, BD, C]$",
+          "right": "$\\cos = \\cos([\\vec{BD},\\vec{BS}], [\\vec{BD},\\vec{BC}])$"
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Chỉ có **đường thẳng – mặt phẳng** dùng $\\sin$.",
+      "Chỉ có **góc nhị diện** KHÔNG có dấu trị tuyệt đối.",
+      "Hai cặp còn lại dùng $\\cos$ có trị tuyệt đối."
+    ],
+    "solution": {
+      "text": "Đường–mặt $\\to \\sin$; nhị diện $\\to \\cos$ không $|\\cdot|$; hai đường và hai mặt $\\to \\cos$ có $|\\cdot|$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "4/4 siêu nhanh! Không bao giờ nhầm $\\sin, \\cos$ hay $|\\cdot|$.",
+      "diagnostic_explanation": "Luôn kiểm tra 2 câu hỏi trước khi bấm máy: **sin hay cos?** và **có trị tuyệt đối không?**"
+    }
+  },
+  {
+    "id": "v2_g12_b16_drill_2",
+    "type": "speed_match",
+    "status": "published",
+    "topic_id": "g12-b16",
+    "stage": 1,
+    "metadata": {
+      "id6": "2H5N3-1",
+      "grade": 12,
+      "subject_code": "H",
+      "chapter_num": 5,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "Đề cương góc & KC",
+      "error_tags": [
+        "nham_cong_thuc"
+      ],
+      "node_role": "drill"
+    },
+    "prompt": {
+      "text": "Ghép nhanh 4 bài toán khoảng cách với công thức tương ứng.",
+      "assets": []
+    },
+    "interaction_data": {
+      "time_limit_sec": 30,
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "Điểm $A$ đến mp $(P): Ax+By+Cz+D=0$",
+          "right": "$\\dfrac{|Ax_A+By_A+Cz_A+D|}{\\sqrt{A^2+B^2+C^2}}$"
+        },
+        {
+          "id": "p2",
+          "left": "Điểm $A$ đến mp $(\\alpha)$ qua $B$, VTCP $\\vec{u}_1, \\vec{u}_2$",
+          "right": "$\\dfrac{|[\\vec{u}_1,\\vec{u}_2]\\cdot\\overrightarrow{AB}|}{|[\\vec{u}_1,\\vec{u}_2]|}$"
+        },
+        {
+          "id": "p3",
+          "left": "Điểm $A$ đến đường thẳng $\\Delta(B, \\vec{u})$",
+          "right": "$\\dfrac{|[\\vec{u}, \\overrightarrow{AB}]|}{|\\vec{u}|}$"
+        },
+        {
+          "id": "p4",
+          "left": "Hai đường chéo nhau $\\Delta_1, \\Delta_2$",
+          "right": "$\\dfrac{|[\\vec{u}_1,\\vec{u}_2]\\cdot\\overrightarrow{A_1A_2}|}{|[\\vec{u}_1,\\vec{u}_2]|}$"
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Điểm–đường là công thức duy nhất **không có tích vô hướng** trên tử.",
+      "Điểm–mp có sẵn PT dùng $|Ax_A+By_A+Cz_A+D|$.",
+      "Hai công thức còn lại đều dùng tích hỗn tạp chia $|[\\vec{u}_1, \\vec{u}_2]|$."
+    ],
+    "solution": {
+      "text": "Đã ghép chuẩn 4 công thức khoảng cách cốt lõi của Hình học Oxyz.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "4/4 hoàn hảo! Thành thạo cả 4 công thức khoảng cách.",
+      "diagnostic_explanation": "Để ý: điểm–đường dùng **độ dài tích có hướng** $|[\\vec{u}, \\overrightarrow{AB}]|$, không phải tích vô hướng."
+    }
+  },
+  {
+    "id": "v2_g12_b16_drill_3",
+    "type": "bucket_sorting",
+    "status": "published",
+    "topic_id": "g12-b16",
+    "stage": 1,
+    "metadata": {
+      "id6": "2H5N3-2",
+      "grade": 12,
+      "subject_code": "H",
+      "chapter_num": 5,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Bài 16",
+      "error_tags": [
+        "nham_cong_thuc"
+      ],
+      "node_role": "drill"
+    },
+    "prompt": {
+      "text": "Phân loại 4 bài toán vào đúng giỏ: **Dùng hàm $\\sin$** hay **Dùng hàm $\\cos$**.",
+      "assets": []
+    },
+    "interaction_data": {
+      "buckets": [
+        {
+          "id": "sin",
+          "label": "Dùng sin"
+        },
+        {
+          "id": "cos",
+          "label": "Dùng cos"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "content": "Góc giữa $\\Delta$ và $(P)$",
+          "correct_bucket_id": "sin"
+        },
+        {
+          "id": "i2",
+          "content": "Góc giữa trục $Ox$ và $(Oyz)$",
+          "correct_bucket_id": "sin"
+        },
+        {
+          "id": "i3",
+          "content": "Góc giữa hai đường thẳng $\\Delta, \\Delta'$",
+          "correct_bucket_id": "cos"
+        },
+        {
+          "id": "i4",
+          "content": "Góc giữa hai mặt phẳng $(P), (Q)$",
+          "correct_bucket_id": "cos"
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Cứ **1 đường + 1 mặt** là khác loại $\\Rightarrow$ dùng **$\\sin$**.",
+      "Cùng loại (đường–đường, mặt–mặt) $\\Rightarrow$ dùng **$\\cos$**.",
+      "Trục $Ox$ là đường, $(Oyz)$ là mặt nên cũng dùng $\\sin$!"
+    ],
+    "solution": {
+      "text": "Dùng $\\sin$: góc đường–mp (gồm cả $Ox$ và $(Oyz)$). Dùng $\\cos$: góc 2 đường và góc 2 mặt phẳng.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Khắc sâu quy tắc **cùng cos – khác sin**!",
+      "diagnostic_explanation": "Trục $Ox, Oy, Oz$ cũng là đường thẳng, $(Oxy), (Oyz), (Oxz)$ cũng là mặt phẳng."
+    }
+  },
+  {
+    "id": "v2_g12_b16_drill_4",
+    "type": "bucket_sorting",
+    "status": "published",
+    "topic_id": "g12-b16",
+    "stage": 1,
+    "metadata": {
+      "id6": "2H5N3-3",
+      "grade": 12,
+      "subject_code": "H",
+      "chapter_num": 5,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "Đề cương góc & KC",
+      "error_tags": [
+        "sai_dau"
+      ],
+      "node_role": "drill"
+    },
+    "prompt": {
+      "text": "Phân loại 4 công thức vào giỏ: **Tử số có $|\\cdot|$** hay **Tử số KHÔNG có $|\\cdot|$**.",
+      "assets": []
+    },
+    "interaction_data": {
+      "buckets": [
+        {
+          "id": "abs",
+          "label": "Có trị tuyệt đối |·|"
+        },
+        {
+          "id": "noabs",
+          "label": "Không có |·|"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "content": "Góc giữa 2 đường thẳng",
+          "correct_bucket_id": "abs"
+        },
+        {
+          "id": "i2",
+          "content": "Góc giữa đường và mặt phẳng",
+          "correct_bucket_id": "abs"
+        },
+        {
+          "id": "i3",
+          "content": "Góc giữa hai vectơ $\\vec{u}, \\vec{v}$",
+          "correct_bucket_id": "noabs"
+        },
+        {
+          "id": "i4",
+          "content": "Góc nhị diện $[S, BD, C]$",
+          "correct_bucket_id": "noabs"
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Góc nằm trong $[0^\\circ; 90^\\circ]$ (luôn nhọn/vuông) $\\Rightarrow$ **bắt buộc có $|\\cdot|$**.",
+      "Góc nằm trong $[0^\\circ; 180^\\circ]$ (có thể **tù**) $\\Rightarrow$ **không có $|\\cdot|$**.",
+      "Hai vectơ và góc nhị diện đều có thể tù!"
+    ],
+    "solution": {
+      "text": "Có $|\\cdot|$: góc 2 đường, đường–mặt (và 2 mặt phẳng). Không $|\\cdot|$: góc 2 vectơ và góc nhị diện.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Phản xạ trị tuyệt đối chuẩn 10/10!",
+      "diagnostic_explanation": "Luôn tự hỏi: góc này có thể tù ($> 90^\\circ$) không? Có thì bỏ $|\\cdot|$!"
+    }
+  },
+  {
+    "id": "v2_g12_b16_drill_5",
+    "type": "swipe_true_false",
+    "status": "published",
+    "topic_id": "g12-b16",
+    "stage": 1,
+    "metadata": {
+      "id6": "2H5N3-1",
+      "grade": 12,
+      "subject_code": "H",
+      "chapter_num": 5,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Bài 16",
+      "error_tags": [
+        "nham_dieu_kien"
+      ],
+      "node_role": "drill"
+    },
+    "prompt": {
+      "text": "Quẹt **Đúng** hoặc **Sai** cho 4 khẳng định về miền giá trị của góc.",
+      "assets": []
+    },
+    "interaction_data": {
+      "statements": [
+        {
+          "stmt_id": "a",
+          "text": "Góc giữa hai đường thẳng luôn nằm trong đoạn $[0^\\circ; 90^\\circ]$.",
+          "is_true": true
+        },
+        {
+          "stmt_id": "b",
+          "text": "Góc giữa hai mặt phẳng có thể bằng $120^\\circ$.",
+          "is_true": false
+        },
+        {
+          "stmt_id": "c",
+          "text": "Góc nhị diện có thể bằng $120^\\circ$.",
+          "is_true": true
+        },
+        {
+          "stmt_id": "d",
+          "text": "Góc giữa đường thẳng và mặt phẳng bằng $0^\\circ$ khi đường song song hoặc nằm trong mặt.",
+          "is_true": true
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Góc giữa hai mặt phẳng luôn $\\le 90^\\circ$, còn góc nhị diện thì từ $0^\\circ$ đến $180^\\circ$.",
+      "Khi $\\vec{u} \\perp \\vec{n}$ thì $\\sin(\\Delta,(P)) = 0 \\implies$ góc $= 0^\\circ$.",
+      "Đáp án: Đ – S – Đ – Đ."
+    ],
+    "solution": {
+      "text": "Ý b) sai vì góc giữa hai mặt phẳng chỉ thuộc $[0^\\circ; 90^\\circ]$. Ý a, c, d đều đúng.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn không cần chỉnh!",
+      "diagnostic_explanation": "Phân biệt thật rõ: **góc 2 mặt phẳng $\\in [0^\\circ; 90^\\circ]$**, **góc nhị diện $\\in [0^\\circ; 180^\\circ]$**."
+    }
+  },
+  {
+    "id": "v2_g12_b16_drill_6",
+    "type": "elimination_drill",
+    "status": "published",
+    "topic_id": "g12-b16",
+    "stage": 1,
+    "metadata": {
+      "id6": "2H5N3-1",
+      "grade": 12,
+      "subject_code": "H",
+      "chapter_num": 5,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "Đề cương góc & KC",
+      "error_tags": [
+        "nham_cong_thuc"
+      ],
+      "node_role": "drill"
+    },
+    "prompt": {
+      "text": "Trong 15 giây, gạch bỏ **2 công thức khoảng cách SAI**.",
+      "assets": []
+    },
+    "interaction_data": {
+      "layout": "text_list",
+      "time_limit_sec": 15,
+      "eliminate_count": 2,
+      "options": [
+        {
+          "id": "A",
+          "text": "$d(A, \\Delta) = \\dfrac{|[\\vec{u}, \\overrightarrow{AB}]|}{|\\vec{u}|}$",
+          "is_obviously_wrong": false
+        },
+        {
+          "id": "B",
+          "text": "$d(A, \\Delta) = \\dfrac{|\\vec{u} \\cdot \\overrightarrow{AB}|}{|\\vec{u}|}$",
+          "is_obviously_wrong": true
+        },
+        {
+          "id": "C",
+          "text": "$d(\\Delta_1, \\Delta_2) = \\dfrac{|[\\vec{u}_1, \\vec{u}_2] \\cdot \\overrightarrow{A_1A_2}|}{|[\\vec{u}_1, \\vec{u}_2]|}$",
+          "is_obviously_wrong": false
+        },
+        {
+          "id": "D",
+          "text": "$d(\\Delta_1, \\Delta_2) = \\dfrac{[\\vec{u}_1, \\vec{u}_2] \\cdot \\overrightarrow{A_1A_2}}{|[\\vec{u}_1, \\vec{u}_2]|}$",
+          "is_obviously_wrong": true
+        }
+      ]
+    },
+    "socratic_hints": [
+      "B dùng tích **vô hướng** cho điểm–đường (sai — phải là tích **có hướng**!).",
+      "D thiếu dấu **trị tuyệt đối** trên tử (có thể ra khoảng cách âm!).",
+      "Gạch bỏ B và D."
+    ],
+    "solution": {
+      "text": "B sai (phải dùng tích có hướng $[\\vec{u}, \\overrightarrow{AB}]$); D sai (thiếu $|\\cdot|$ trên tử).",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Phản xạ bắt lỗi siêu nhanh!",
+      "diagnostic_explanation": "Khoảng cách luôn không âm và $d(A,\\Delta)$ luôn dùng tích có hướng."
+    }
+  },
+  {
+    "id": "v2_g12_b16_drill_7",
+    "type": "mcq",
+    "status": "published",
+    "topic_id": "g12-b16",
+    "stage": 1,
+    "metadata": {
+      "id6": "2H5N3-1",
+      "grade": 12,
+      "subject_code": "H",
+      "chapter_num": 5,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "Đề cương góc & KC",
+      "error_tags": [
+        "nham_cong_thuc"
+      ],
+      "node_role": "drill"
+    },
+    "prompt": {
+      "text": "Trong công thức $d(A, \\Delta) = \\dfrac{|[\\vec{u}, \\overrightarrow{AB}]|}{|\\vec{u}|}$, điểm $B$ được chọn như thế nào?",
+      "assets": []
+    },
+    "interaction_data": {
+      "layout": "list",
+      "options": [
+        {
+          "id": "A",
+          "text": "Một điểm **bất kì** thuộc đường thẳng $\\Delta$",
+          "is_true": true
+        },
+        {
+          "id": "B",
+          "text": "Bắt buộc là hình chiếu vuông góc của $A$ lên $\\Delta$",
+          "is_true": false
+        },
+        {
+          "id": "C",
+          "text": "Bắt buộc là gốc tọa độ $O(0; 0; 0)$",
+          "is_true": false
+        },
+        {
+          "id": "D",
+          "text": "Một điểm nằm ngoài đường thẳng $\\Delta$",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Nếu đổi sang điểm $B' \\in \\Delta$ thì $\\overrightarrow{BB'}$ cùng phương $\\vec{u}$, nên $[\\vec{u}, \\overrightarrow{BB'}] = \\vec{0}$.",
+      "Do đó kết quả **hoàn toàn không phụ thuộc** cách chọn điểm $B \\in \\Delta$!",
+      "Chọn đáp án A."
+    ],
+    "solution": {
+      "text": "Chỉ cần chọn bất kì điểm $B \\in \\Delta$ (thường lấy điểm đọc thẳng từ phương trình $\\Delta$ cho nhanh!).",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Hiểu sâu bản chất hình học!",
+      "diagnostic_explanation": "Sức mạnh của công thức là ta không cần tìm hình chiếu vuông góc mà vẫn tính ngay được khoảng cách."
+    }
+  },
+  {
+    "id": "v2_g12_b16_p1_1",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b16",
+    "stage": 2,
+    "metadata": {
+      "id6": "2H5N3-1",
+      "grade": 12,
+      "subject_code": "H",
+      "chapter_num": 5,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Ví dụ 1",
+      "error_tags": [
+        "loi_tinh_toan"
+      ],
+      "node_role": "practice_1"
+    },
+    "prompt": {
+      "text": "Cho $\\Delta$ có $\\vec{u} = (1; -1; 0)$ và $\\Delta'$ có $\\vec{u}' = (2; -2; 1)$. Hoàn thiện công thức tính $\\cos(\\Delta, \\Delta')$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "\\cos(\\Delta, \\Delta') = \\dfrac{|1\\cdot 2 + (-1)\\cdot (\\placeholder[s1]{}) + 0|}{\\sqrt{\\placeholder[s2]{}} \\cdot 3} = \\placeholder[s3]{}",
+      "word_bank": [
+        "\\dfrac{\\sqrt{2}}{3}",
+        "-2",
+        "2",
+        "\\dfrac{2\\sqrt{2}}{3}",
+        "1"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "-2"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s2",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "2"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s3",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "\\dfrac{2\\sqrt{2}}{3}"
+          ],
+          "tolerance": 0
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Tử số: $|2 + (-1)(-2) + 0| = |2 + 2| = 4$.",
+      "Mẫu số: $\\sqrt{1^2+(-1)^2+0^2}\\cdot\\sqrt{4+4+1} = \\sqrt{2}\\cdot 3$.",
+      "Trục căn thức: $\\dfrac{4}{3\\sqrt{2}} = \\dfrac{2\\sqrt{2}}{3}$."
+    ],
+    "solution": {
+      "text": "$\\cos(\\Delta, \\Delta') = \\dfrac{4}{3\\sqrt{2}} = \\dfrac{2\\sqrt{2}}{3} \\implies (\\Delta, \\Delta') \\approx 19{,}5^\\circ$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn không cần chỉnh! $\\cos = \\dfrac{2\\sqrt{2}}{3}$.",
+      "diagnostic_explanation": "Cẩn thận $(-1)(-2) = +2$ nên tử số là $4$, không phải $0$!"
+    }
+  },
+  {
+    "id": "v2_g12_b16_p1_2",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b16",
+    "stage": 2,
+    "metadata": {
+      "id6": "2H5N3-1",
+      "grade": 12,
+      "subject_code": "H",
+      "chapter_num": 5,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Luyện tập 1",
+      "error_tags": [
+        "sai_dau"
+      ],
+      "node_role": "practice_1"
+    },
+    "prompt": {
+      "text": "Tính $\\cos(Oz, \\Delta)$ với $\\Delta: \\dfrac{x - 3}{1} = \\dfrac{y + 1}{2} = \\dfrac{z - 1}{-2}$ (biết $Oz$ có $\\vec{k} = (0; 0; 1)$).",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "\\cos(Oz, \\Delta) = \\dfrac{|0 + 0 + \\placeholder[s1]{}|}{1 \\cdot \\sqrt{\\placeholder[s2]{}}} = \\placeholder[s3]{}",
+      "word_bank": [
+        "\\dfrac{2}{3}",
+        "9",
+        "-2",
+        "-\\dfrac{2}{3}",
+        "2",
+        "5"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "-2"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s2",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "9"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s3",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "\\dfrac{2}{3}"
+          ],
+          "tolerance": 0
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Tích vô hướng $\\vec{k}\\cdot\\vec{u} = 1\\cdot(-2) = -2$, lấy trị tuyệt đối thành $|-2| = 2$.",
+      "Độ dài $\\vec{u} = (1; 2; -2)$ là $\\sqrt{1 + 4 + 4} = \\sqrt{9} = 3$.",
+      "Đáp số: $\\dfrac{2}{3}$."
+    ],
+    "solution": {
+      "text": "$\\cos(Oz, \\Delta) = \\dfrac{|-2|}{1\\cdot 3} = \\dfrac{2}{3} \\implies (Oz, \\Delta) \\approx 48{,}2^\\circ$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Gọn đẹp! Bắt đúng trị tuyệt đối $|-2| = 2$.",
+      "diagnostic_explanation": "Đừng bao giờ để $\\cos(\\Delta, \\Delta')$ âm — luôn có $|\\cdot|$ trên tử."
+    }
+  },
+  {
+    "id": "v2_g12_b16_p1_3",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b16",
+    "stage": 2,
+    "metadata": {
+      "id6": "2H5H3-1",
+      "grade": 12,
+      "subject_code": "H",
+      "chapter_num": 5,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "Exambank 2H5H3-1",
+      "error_tags": [
+        "loi_tinh_toan"
+      ],
+      "node_role": "practice_1"
+    },
+    "prompt": {
+      "text": "Tính góc giữa hai đường thẳng $\\Delta_1$ ($\\vec{u}_1 = (1; 0; 1)$) và $\\Delta_2$ ($\\vec{u}_2 = (1; 0; 0)$).",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "\\cos\\varphi = \\dfrac{|\\placeholder[s1]{}|}{\\sqrt{\\placeholder[s2]{}} \\cdot 1} \\implies \\varphi = \\placeholder[s3]{}",
+      "word_bank": [
+        "2",
+        "45^\\circ",
+        "3",
+        "60^\\circ",
+        "0",
+        "1"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "1"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s2",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "2"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s3",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "45^\\circ"
+          ],
+          "tolerance": 0
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Tử số: $|1\\cdot 1 + 0 + 0| = 1$.",
+      "Mẫu số: $\\sqrt{1 + 0 + 1} \\cdot 1 = \\sqrt{2}$.",
+      "$\\cos\\varphi = \\dfrac{1}{\\sqrt{2}} = \\dfrac{\\sqrt{2}}{2} \\implies \\varphi = 45^\\circ$."
+    ],
+    "solution": {
+      "text": "$\\cos\\varphi = \\dfrac{1}{\\sqrt{2}} \\implies \\varphi = 45^\\circ$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Quá đẹp! $\\varphi = 45^\\circ$.",
+      "diagnostic_explanation": "Thuộc bảng giá trị đặc biệt: $\\cos 45^\\circ = \\dfrac{\\sqrt{2}}{2}$, $\\cos 60^\\circ = \\dfrac{1}{2}$."
+    }
+  },
+  {
+    "id": "v2_g12_b16_p1_4",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b16",
+    "stage": 2,
+    "metadata": {
+      "id6": "2H5H3-1",
+      "grade": 12,
+      "subject_code": "H",
+      "chapter_num": 5,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "Exambank 2H5H3-1",
+      "error_tags": [
+        "loi_tinh_toan"
+      ],
+      "node_role": "practice_1"
+    },
+    "prompt": {
+      "text": "Tính góc giữa $\\Delta_1$ ($\\vec{u}_1 = (1; 1; 0)$) và $\\Delta_2$ ($\\vec{u}_2 = (0; 1; 1)$).",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "\\cos\\varphi = \\dfrac{1}{\\sqrt{2} \\cdot \\sqrt{\\placeholder[s1]{}}} = \\placeholder[s2]{} \\implies \\varphi = \\placeholder[s3]{}",
+      "word_bank": [
+        "60^\\circ",
+        "2",
+        "30^\\circ",
+        "\\dfrac{1}{2}",
+        "\\dfrac{\\sqrt{2}}{2}",
+        "1"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "2"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s2",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "\\dfrac{1}{2}"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s3",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "60^\\circ"
+          ],
+          "tolerance": 0
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Tích vô hướng: $0 + 1 + 0 = 1$.",
+      "Hai độ dài đều là $\\sqrt{2}$, nhân lại $\\sqrt{2}\\cdot\\sqrt{2} = 2 \\implies \\cos\\varphi = \\dfrac{1}{2}$.",
+      "$\\cos 60^\\circ = \\dfrac{1}{2} \\implies \\varphi = 60^\\circ$."
+    ],
+    "solution": {
+      "text": "$\\cos\\varphi = \\dfrac{1}{\\sqrt{2}\\cdot\\sqrt{2}} = \\dfrac{1}{2} \\implies \\varphi = 60^\\circ$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Nhẩm siêu nhanh: $\\cos = \\dfrac{1}{2} \\Rightarrow 60^\\circ$!",
+      "diagnostic_explanation": "Đừng nhầm $\\cos\\varphi = \\dfrac{1}{2}$ với $30^\\circ$ (đó là $\\sin 30^\\circ$!)."
+    }
+  },
+  {
+    "id": "v2_g12_b16_p1_5",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g12-b16",
+    "stage": 2,
+    "metadata": {
+      "id6": "2H5H3-1",
+      "grade": 12,
+      "subject_code": "H",
+      "chapter_num": 5,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "Exambank 2H5H3-1",
+      "error_tags": [
+        "loi_tinh_toan"
+      ],
+      "node_role": "practice_1"
+    },
+    "prompt": {
+      "text": "Góc giữa $\\Delta_1: \\dfrac{x}{2} = \\dfrac{y - 1}{-1} = \\dfrac{z}{1}$ và $\\Delta_2: \\dfrac{x + 2}{1} = \\dfrac{y}{3} = \\dfrac{z - 1}{1}$ bằng:",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Hai VTCP: $\\vec{u}_1 = (2; -1; 1)$ và $\\vec{u}_2 = (1; 3; 1)$. Tích vô hướng: $\\vec{u}_1\\cdot\\vec{u}_2 = 2 - 3 + 1 = \\placeholder[dot]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Suy ra $\\cos(\\Delta_1, \\Delta_2) = 0 \\Rightarrow \\varphi = \\placeholder[ans]{}$."
+          }
+        ],
+        "slots": {
+          "dot": {
+            "accepted": [
+              "0"
+            ],
+            "bank": [
+              "0",
+              "2",
+              "-2",
+              "4"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "90^\\circ"
+            ],
+            "bank": [
+              "90^\\circ",
+              "0^\\circ",
+              "60^\\circ",
+              "45^\\circ"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Tính nhanh tích vô hướng: $2\\cdot 1 + (-1)\\cdot 3 + 1\\cdot 1$.",
+      "$2 - 3 + 1 = 0 \\implies \\cos\\varphi = 0$.",
+      "$\\varphi = 90^\\circ$."
+    ],
+    "solution": {
+      "text": "$\\vec{u}_1\\cdot\\vec{u}_2 = 2 - 3 + 1 = 0 \\Rightarrow \\cos\\varphi = 0 \\Rightarrow \\varphi = 90^\\circ$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Nhẩm 1 dòng ra ngay góc vuông $90^\\circ$!",
+      "diagnostic_explanation": "Đừng nhầm $\\cos\\varphi = 0$ thành $0^\\circ$ (đó là $\\sin\\varphi = 0$!)."
+    }
+  },
+  {
+    "id": "v2_g12_b16_p1_6",
+    "type": "spot_the_mistake",
+    "status": "published",
+    "topic_id": "g12-b16",
+    "stage": 2,
+    "metadata": {
+      "id6": "2H5H3-1",
+      "grade": 12,
+      "subject_code": "H",
+      "chapter_num": 5,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "Exambank 2H5H3-1",
+      "error_tags": [
+        "sai_dau"
+      ],
+      "node_role": "practice_1"
+    },
+    "prompt": {
+      "text": "Xét bài giải tính góc giữa $\\Delta_1$ ($\\vec{u}_1 = (-1; 1; 0)$) và $\\Delta_2$ ($\\vec{u}_2 = (1; 0; 1)$). **Bài giải này sai từ bước nào?**",
+      "assets": []
+    },
+    "interaction_data": {
+      "solution_lines": [
+        {
+          "id": "L1",
+          "content": "Độ dài $|\\vec{u}_1| = \\sqrt{2}$ và $|\\vec{u}_2| = \\sqrt{2}$."
+        },
+        {
+          "id": "L2",
+          "content": "Áp dụng: $\\cos(\\Delta_1, \\Delta_2) = \\dfrac{-1}{\\sqrt{2}\\cdot\\sqrt{2}} = -\\dfrac{1}{2}$."
+        },
+        {
+          "id": "L3",
+          "content": "Kết luận góc $(\\Delta_1, \\Delta_2) = 120^\\circ$."
+        }
+      ],
+      "mistake_line_id": "L2",
+      "corrected_line": "Phải lấy trị tuyệt đối trên tử: $\\cos(\\Delta_1, \\Delta_2) = \\dfrac{|-1|}{2} = \\dfrac{1}{2} \\implies 60^\\circ$."
+    },
+    "socratic_hints": [
+      "Góc giữa hai đường thẳng luôn nằm trong $[0^\\circ; 90^\\circ]$, không bao giờ bằng $120^\\circ$!",
+      "Dòng L2 thiếu dấu trị tuyệt đối $|\\cdot|$ trên tử số!",
+      "Chạm vào dòng L2."
+    ],
+    "solution": {
+      "text": "Dòng L2 quên $|\\cdot|$. Kết quả đúng là $\\cos = \\dfrac{|-1|}{2} = \\dfrac{1}{2} \\Rightarrow (\\Delta_1, \\Delta_2) = 60^\\circ$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Bắt trọn bẫy góc tù cho 2 đường thẳng!",
+      "diagnostic_explanation": "Góc $120^\\circ$ là góc giữa hai **vectơ** $\\vec{u}_1, \\vec{u}_2$; góc giữa hai **đường thẳng** là góc bù $180^\\circ - 120^\\circ = 60^\\circ$."
+    }
+  },
+  {
+    "id": "v2_g12_b16_p1_7",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g12-b16",
+    "stage": 2,
+    "metadata": {
+      "id6": "2H5V3-1",
+      "grade": 12,
+      "subject_code": "H",
+      "chapter_num": 5,
+      "difficulty": "van_dung",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 20,
+      "source": "Exambank 2H5V3-2",
+      "error_tags": [
+        "loi_tinh_toan"
+      ],
+      "node_role": "practice_1"
+    },
+    "prompt": {
+      "text": "Trong hình lập phương $ABCD.A'B'C'D'$ cạnh $a$, đặt $A(0;0;0), B(a;0;0), D(0;a;0), A'(0;0;a)$. Góc giữa hai đường chéo mặt $AC$ và $A'B$ bằng:",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Ta có $\\overrightarrow{AC} = (a; a; 0)$ và $\\overrightarrow{A'B} = (a; 0; -a)$."
+          },
+          {
+            "kind": "math",
+            "text": "Áp dụng công thức góc: $\\cos\\varphi = \\dfrac{|a^2|}{a\\sqrt{2}\\cdot a\\sqrt{2}} = \\placeholder[cs]{} \\Rightarrow \\varphi = \\placeholder[ans]{}$."
+          }
+        ],
+        "slots": {
+          "cs": {
+            "accepted": [
+              "\\dfrac{1}{2}",
+              "1/2"
+            ],
+            "bank": [
+              "\\dfrac{1}{2}",
+              "\\dfrac{\\sqrt{2}}{2}",
+              "\\dfrac{\\sqrt{3}}{2}",
+              "0"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "60^\\circ"
+            ],
+            "bank": [
+              "60^\\circ",
+              "45^\\circ",
+              "30^\\circ",
+              "90^\\circ"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "$C(a; a; 0) \\implies \\overrightarrow{AC} = (a; a; 0)$; $\\overrightarrow{A'B} = (a; 0; -a)$.",
+      "Tích vô hướng: $a^2 + 0 + 0 = a^2$. Độ dài đều là $a\\sqrt{2}$.",
+      "$\\cos\\varphi = \\dfrac{a^2}{(a\\sqrt{2})^2} = \\dfrac{1}{2} \\implies \\varphi = 60^\\circ$."
+    ],
+    "solution": {
+      "text": "$\\overrightarrow{AC} = (a; a; 0),\\; \\overrightarrow{A'B} = (a; 0; -a) \\Rightarrow \\cos = \\dfrac{a^2}{2a^2} = \\dfrac{1}{2} \\Rightarrow 60^\\circ$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Đỉnh cao tọa độ hóa! (Tam giác $A'BC'$ đều nên góc $60^\\circ$.)",
+      "diagnostic_explanation": "Gắn hệ trục $Oxyz$ vào đỉnh góc vuông của lập phương giúp mọi bài góc tính xong trong 30 giây."
+    }
+  },
+  {
+    "id": "v2_g12_b16_p2_1",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b16",
+    "stage": 2,
+    "metadata": {
+      "id6": "2H5N3-2",
+      "grade": 12,
+      "subject_code": "H",
+      "chapter_num": 5,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Ví dụ 2",
+      "error_tags": [
+        "nham_cong_thuc"
+      ],
+      "node_role": "practice_2"
+    },
+    "prompt": {
+      "text": "Tính góc giữa **trục $Ox$** ($\\vec{i} = (1; 0; 0)$) và mặt phẳng $(P): \\sqrt{2}x - y + z + 2 = 0$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "\\sin(Ox, (P)) = \\dfrac{|\\placeholder[s1]{}|}{1 \\cdot \\sqrt{\\placeholder[s2]{}}} = \\dfrac{\\sqrt{2}}{2} \\implies \\varphi = \\placeholder[s3]{}",
+      "word_bank": [
+        "4",
+        "2",
+        "60^\\circ",
+        "\\sqrt{2}",
+        "45^\\circ"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "\\sqrt{2}"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s2",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "4"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s3",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "45^\\circ"
+          ],
+          "tolerance": 0
+        }
+      ]
+    },
+    "socratic_hints": [
+      "VTPT của $(P)$ là $\\vec{n} = (\\sqrt{2}; -1; 1) \\implies |\\vec{n}| = \\sqrt{2 + 1 + 1} = \\sqrt{4} = 2$.",
+      "Tử số: $|\\vec{i}\\cdot\\vec{n}| = \\sqrt{2}$.",
+      "$\\sin\\varphi = \\dfrac{\\sqrt{2}}{2} \\implies \\varphi = 45^\\circ$."
+    ],
+    "solution": {
+      "text": "$\\sin(Ox, (P)) = \\dfrac{\\sqrt{2}}{2} \\implies (Ox, (P)) = 45^\\circ$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn không cần chỉnh! $\\varphi = 45^\\circ$.",
+      "diagnostic_explanation": "Đừng quên $(\\sqrt{2})^2 = 2$, nên $2 + 1 + 1 = 4 \\implies \\sqrt{4} = 2$."
+    }
+  },
+  {
+    "id": "v2_g12_b16_p2_2",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b16",
+    "stage": 2,
+    "metadata": {
+      "id6": "2H5N3-2",
+      "grade": 12,
+      "subject_code": "H",
+      "chapter_num": 5,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Luyện tập 2",
+      "error_tags": [
+        "sai_dau"
+      ],
+      "node_role": "practice_2"
+    },
+    "prompt": {
+      "text": "Tính $\\sin(\\Delta, (P))$ với $\\Delta: \\dfrac{x+2}{-1} = \\dfrac{y-4}{2} = \\dfrac{z+1}{1}$ và $(P): x - y + z - 1 = 0$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "\\sin(\\Delta, (P)) = \\dfrac{|-1 - 2 + \\placeholder[s1]{}|}{\\sqrt{\\placeholder[s2]{}} \\cdot \\sqrt{3}} = \\placeholder[s3]{}",
+      "word_bank": [
+        "\\dfrac{\\sqrt{2}}{3}",
+        "1",
+        "6",
+        "-1",
+        "3",
+        "\\dfrac{2}{3}"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "1"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s2",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "6"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s3",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "\\dfrac{\\sqrt{2}}{3}"
+          ],
+          "tolerance": 0
+        }
+      ]
+    },
+    "socratic_hints": [
+      "$\\vec{u} = (-1; 2; 1)$ ($|\\vec{u}| = \\sqrt{6}$); $\\vec{n} = (1; -1; 1)$ ($|\\vec{n}| = \\sqrt{3}$).",
+      "Tử số: $|(-1)(1) + 2(-1) + 1(1)| = |-1 - 2 + 1| = |-2| = 2$.",
+      "Rút gọn: $\\dfrac{2}{\\sqrt{18}} = \\dfrac{2}{3\\sqrt{2}} = \\dfrac{\\sqrt{2}}{3}$."
+    ],
+    "solution": {
+      "text": "$\\sin(\\Delta, (P)) = \\dfrac{|-2|}{\\sqrt{6}\\cdot\\sqrt{3}} = \\dfrac{2}{3\\sqrt{2}} = \\dfrac{\\sqrt{2}}{3} \\implies \\varphi \\approx 28{,}1^\\circ$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Trục căn thức cực chuẩn!",
+      "diagnostic_explanation": "Cẩn thận dấu âm $2\\cdot(-1) = -2$ và trị tuyệt đối $|-2| = 2$."
+    }
+  },
+  {
+    "id": "v2_g12_b16_p2_3",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b16",
+    "stage": 2,
+    "metadata": {
+      "id6": "2H5H3-2",
+      "grade": 12,
+      "subject_code": "H",
+      "chapter_num": 5,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "Exambank 2H5H3-2",
+      "error_tags": [
+        "nham_cong_thuc"
+      ],
+      "node_role": "practice_2"
+    },
+    "prompt": {
+      "text": "Tính góc giữa đường thẳng $\\Delta$ có $\\vec{u} = (1; 0; 1)$ và mặt phẳng **$(Oxy)$** ($z = 0$).",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "\\sin\\varphi = \\dfrac{|\\placeholder[s1]{}|}{\\sqrt{\\placeholder[s2]{}} \\cdot 1} \\implies \\varphi = \\placeholder[s3]{}",
+      "word_bank": [
+        "2",
+        "30^\\circ",
+        "0",
+        "45^\\circ",
+        "1"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "1"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s2",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "2"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s3",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "45^\\circ"
+          ],
+          "tolerance": 0
+        }
+      ]
+    },
+    "socratic_hints": [
+      "VTPT của $(Oxy)$ là $\\vec{k} = (0; 0; 1)$.",
+      "Tử số: $|(1;0;1)\\cdot(0;0;1)| = 1$. Mẫu số: $\\sqrt{2}\\cdot 1 = \\sqrt{2}$.",
+      "$\\sin\\varphi = \\dfrac{1}{\\sqrt{2}} \\implies \\varphi = 45^\\circ$."
+    ],
+    "solution": {
+      "text": "$\\sin\\varphi = \\dfrac{1}{\\sqrt{2}} \\implies \\varphi = 45^\\circ$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Nhanh gọn! $\\varphi = 45^\\circ$.",
+      "diagnostic_explanation": "VTPT của $(Oxy)$ là $(0; 0; 1)$, không phải $(1; 1; 0)$."
+    }
+  },
+  {
+    "id": "v2_g12_b16_p2_4",
+    "type": "mcq",
+    "status": "published",
+    "topic_id": "g12-b16",
+    "stage": 2,
+    "metadata": {
+      "id6": "2H5H3-2",
+      "grade": 12,
+      "subject_code": "H",
+      "chapter_num": 5,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "Exambank 2H5H3-2",
+      "error_tags": [
+        "nham_cong_thuc"
+      ],
+      "node_role": "practice_2"
+    },
+    "prompt": {
+      "text": "Góc giữa đường thẳng $\\Delta$ có $\\vec{u} = (1; 1; 1)$ và mặt phẳng $(P): 2x + 2y + 2z - 5 = 0$ bằng:",
+      "assets": []
+    },
+    "interaction_data": {
+      "layout": "list",
+      "options": [
+        {
+          "id": "A",
+          "text": "$90^\\circ$",
+          "is_true": true
+        },
+        {
+          "id": "B",
+          "text": "$0^\\circ$",
+          "is_true": false
+        },
+        {
+          "id": "C",
+          "text": "$45^\\circ$",
+          "is_true": false
+        },
+        {
+          "id": "D",
+          "text": "$60^\\circ$",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Quan sát tỉ lệ: $\\vec{n}_P = (2; 2; 2) = 2\\vec{u}$ (cùng phương!).",
+      "Khi VTCP của $\\Delta$ cùng phương VTPT của $(P)$ thì $\\Delta \\perp (P)$.",
+      "Do đó $\\sin\\varphi = 1 \\implies \\varphi = 90^\\circ$."
+    ],
+    "solution": {
+      "text": "Vì $\\vec{n}_P = 2\\vec{u}$ nên $\\Delta \\perp (P)$, góc bằng $90^\\circ$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Mắt tinh nhìn phát ra ngay $\\vec{n}_P = 2\\vec{u}$!",
+      "diagnostic_explanation": "Chú ý: $\\vec{u} \\parallel \\vec{n}_P$ nghĩa là **đường vuông góc với mặt** ($90^\\circ$), không phải song song ($0^\\circ$)!"
+    }
+  },
+  {
+    "id": "v2_g12_b16_p2_5",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g12-b16",
+    "stage": 2,
+    "metadata": {
+      "id6": "2H5H3-2",
+      "grade": 12,
+      "subject_code": "H",
+      "chapter_num": 5,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "Exambank 2H5H3-2",
+      "error_tags": [
+        "nham_cong_thuc"
+      ],
+      "node_role": "practice_2"
+    },
+    "prompt": {
+      "text": "Cho $\\Delta$ có $\\vec{u} = (1; -2; 1)$ và $(P): x + y + z - 3 = 0$. Góc giữa $\\Delta$ và $(P)$ bằng:",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "VTCP $\\vec{u} = (1; -2; 1)$, VTPT $\\vec{n} = (1; 1; 1)$. Tích vô hướng: $\\vec{u}\\cdot\\vec{n} = 1 - 2 + 1 = \\placeholder[dot]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Do $\\sin(\\Delta, (P)) = 0$ nên góc giữa $\\Delta$ và $(P)$ bằng $\\placeholder[ans]{}$."
+          }
+        ],
+        "slots": {
+          "dot": {
+            "accepted": [
+              "0"
+            ],
+            "bank": [
+              "0",
+              "1",
+              "2",
+              "3"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "0^\\circ"
+            ],
+            "bank": [
+              "0^\\circ",
+              "90^\\circ",
+              "30^\\circ",
+              "60^\\circ"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Tính $\\vec{u}\\cdot\\vec{n} = 1\\cdot 1 + (-2)\\cdot 1 + 1\\cdot 1 = 0$.",
+      "Do đó $\\sin(\\Delta, (P)) = 0 \\implies (\\Delta, (P)) = 0^\\circ$ ($\\Delta$ song song hoặc nằm trong $(P)$).",
+      "Chọn đáp án A ($0^\\circ$)."
+    ],
+    "solution": {
+      "text": "$\\vec{u}\\cdot\\vec{n} = 1 - 2 + 1 = 0 \\Rightarrow \\sin\\varphi = 0 \\Rightarrow \\varphi = 0^\\circ$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Đừng nhầm thành $90^\\circ$ nhé — bạn làm chuẩn rồi!",
+      "diagnostic_explanation": "Vì $\\vec{n}$ vuông góc $(P)$, nên $\\vec{u}\\perp\\vec{n}$ có nghĩa là $\\Delta$ **nằm ngang** cùng phương $(P)$ ($0^\\circ$)."
+    }
+  },
+  {
+    "id": "v2_g12_b16_p2_6",
+    "type": "spot_the_mistake",
+    "status": "published",
+    "topic_id": "g12-b16",
+    "stage": 2,
+    "metadata": {
+      "id6": "2H5H3-2",
+      "grade": 12,
+      "subject_code": "H",
+      "chapter_num": 5,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "Exambank 2H5H3-2",
+      "error_tags": [
+        "nham_cong_thuc"
+      ],
+      "node_role": "practice_2"
+    },
+    "prompt": {
+      "text": "Xét bài giải tính góc giữa đường thẳng $\\Delta$ và mặt phẳng $(P)$. **Bài giải này sai từ bước nào?**",
+      "assets": []
+    },
+    "interaction_data": {
+      "solution_lines": [
+        {
+          "id": "L1",
+          "content": "Ta có $|\\vec{u}\\cdot\\vec{n}| = 1$ và $|\\vec{u}|\\cdot|\\vec{n}| = 2$."
+        },
+        {
+          "id": "L2",
+          "content": "Suy ra $\\cos(\\Delta, (P)) = \\dfrac{1}{2}$."
+        },
+        {
+          "id": "L3",
+          "content": "Vậy góc giữa $\\Delta$ và $(P)$ bằng $60^\\circ$."
+        }
+      ],
+      "mistake_line_id": "L2",
+      "corrected_line": "Phải dùng hàm **$\\sin$**: $\\sin(\\Delta, (P)) = \\dfrac{1}{2} \\implies (\\Delta, (P)) = 30^\\circ$."
+    },
+    "socratic_hints": [
+      "Góc giữa **đường thẳng** và **mặt phẳng** phải dùng hàm **$\\sin$**, không phải $\\cos$!",
+      "Chạm vào dòng L2.",
+      "Đáp án đúng là $\\arcsin\\left(\\dfrac{1}{2}\\right) = 30^\\circ$."
+    ],
+    "solution": {
+      "text": "Dòng L2 dùng nhầm $\\cos$ thay vì $\\sin$. Góc đúng là $30^\\circ$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Bắt bài bẫy $\\cos$ vs $\\sin$ cực nhạy!",
+      "diagnostic_explanation": "Đây là bẫy phổ biến nhất của Bài 16: cứ 1 đường + 1 mặt là phải dùng **$\\sin$**."
+    }
+  },
+  {
+    "id": "v2_g12_b16_p2_7",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b16",
+    "stage": 2,
+    "metadata": {
+      "id6": "2H5V3-2",
+      "grade": 12,
+      "subject_code": "H",
+      "chapter_num": 5,
+      "difficulty": "van_dung",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 20,
+      "source": "Exambank 2H5V3-2",
+      "error_tags": [
+        "loi_tinh_toan"
+      ],
+      "node_role": "practice_2"
+    },
+    "prompt": {
+      "text": "Tính $\\sin(\\Delta, (P))$ biết $\\Delta: \\dfrac{x-1}{2} = \\dfrac{y}{1} = \\dfrac{z+3}{2}$ và $(P): 2x - 2y + z - 3 = 0$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "\\sin\\varphi = \\dfrac{|4 - \\placeholder[s1]{} + 2|}{\\placeholder[s2]{} \\cdot 3} = \\placeholder[s3]{}",
+      "word_bank": [
+        "9",
+        "\\dfrac{4}{9}",
+        "\\dfrac{2}{9}",
+        "3",
+        "1",
+        "2"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "2"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s2",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "3"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s3",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "\\dfrac{4}{9}"
+          ],
+          "tolerance": 0
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Tích vô hướng: $2(2) + 1(-2) + 2(1) = 4 - 2 + 2 = 4$.",
+      "Độ dài: $|\\vec{u}| = \\sqrt{4+1+4} = 3$; $|\\vec{n}| = \\sqrt{4+4+1} = 3$.",
+      "Kết quả: $\\dfrac{4}{9}$."
+    ],
+    "solution": {
+      "text": "$\\sin(\\Delta, (P)) = \\dfrac{|4 - 2 + 2|}{3\\cdot 3} = \\dfrac{4}{9}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn không cần chỉnh! $\\sin\\varphi = \\dfrac{4}{9}$.",
+      "diagnostic_explanation": "Cẩn thận hai bộ $(2;1;2)$ và $(2;-2;1)$ đều có độ dài bằng $3$."
+    }
+  },
+  {
+    "id": "v2_g12_b16_s2_1",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b16",
+    "stage": 2,
+    "metadata": {
+      "id6": "2H5N3-3",
+      "grade": 12,
+      "subject_code": "H",
+      "chapter_num": 5,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "Exambank 2H5N3-3",
+      "error_tags": [
+        "loi_tinh_toan"
+      ]
+    },
+    "prompt": {
+      "text": "Tính góc giữa hai mặt phẳng $(P): x + 2y - z + 1 = 0$ và $(Q): x - y + 2z = 0$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "\\cos((P),(Q)) = \\dfrac{|1 - 2 - 2|}{\\sqrt{\\placeholder[s1]{}} \\cdot \\sqrt{6}} = \\placeholder[s2]{} \\implies \\varphi = \\placeholder[s3]{}",
+      "word_bank": [
+        "60^\\circ",
+        "\\dfrac{1}{2}",
+        "30^\\circ",
+        "6",
+        "4",
+        "\\dfrac{\\sqrt{2}}{2}"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "6"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s2",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "\\dfrac{1}{2}"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s3",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "60^\\circ"
+          ],
+          "tolerance": 0
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Cả hai VTPT đều có độ dài $\\sqrt{1 + 4 + 1} = \\sqrt{6}$.",
+      "Tử số: $|1 - 2 - 2| = |-3| = 3$.",
+      "$\\cos\\varphi = \\dfrac{3}{6} = \\dfrac{1}{2} \\implies \\varphi = 60^\\circ$."
+    ],
+    "solution": {
+      "text": "$\\cos((P), (Q)) = \\dfrac{|-3|}{\\sqrt{6}\\cdot\\sqrt{6}} = \\dfrac{1}{2} \\implies \\varphi = 60^\\circ$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Gọn đẹp! $\\varphi = 60^\\circ$.",
+      "diagnostic_explanation": "Nhớ lấy $| -3 | = 3$ vì góc giữa hai mặt phẳng luôn nhọn/vuông."
+    }
+  },
+  {
+    "id": "v2_g12_b16_s2_2",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b16",
+    "stage": 2,
+    "metadata": {
+      "id6": "2H5H3-3",
+      "grade": 12,
+      "subject_code": "H",
+      "chapter_num": 5,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "Exambank 2H5H3-3",
+      "error_tags": [
+        "loi_tinh_toan"
+      ]
+    },
+    "prompt": {
+      "text": "Tính góc giữa $(P): \\sqrt{2}x + y + z - 1 = 0$ và mặt phẳng $(Oxy)$ ($z = 0$).",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "\\cos\\varphi = \\dfrac{|\\placeholder[s1]{}|}{\\sqrt{\\placeholder[s2]{}} \\cdot 1} = \\dfrac{1}{2} \\implies \\varphi = \\placeholder[s3]{}",
+      "word_bank": [
+        "\\sqrt{2}",
+        "2",
+        "60^\\circ",
+        "30^\\circ",
+        "1",
+        "4"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "1"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s2",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "4"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s3",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "60^\\circ"
+          ],
+          "tolerance": 0
+        }
+      ]
+    },
+    "socratic_hints": [
+      "VTPT của $(Oxy)$ là $\\vec{k} = (0; 0; 1)$.",
+      "Tử số: $|\\vec{n}_P\\cdot\\vec{k}| = 1$. Mẫu số: $\\sqrt{2+1+1}\\cdot 1 = \\sqrt{4} = 2$.",
+      "$\\cos\\varphi = \\dfrac{1}{2} \\implies \\varphi = 60^\\circ$."
+    ],
+    "solution": {
+      "text": "$\\cos\\varphi = \\dfrac{1}{2} \\implies \\varphi = 60^\\circ$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn! Góc 2 mặt phẳng nhớ dùng $\\cos$.",
+      "diagnostic_explanation": "Đừng nhầm sang $\\sin\\varphi = \\dfrac{1}{2} \\Rightarrow 30^\\circ$ nhé!"
+    }
+  },
+  {
+    "id": "v2_g12_b16_s2_3",
+    "type": "mcq",
+    "status": "published",
+    "topic_id": "g12-b16",
+    "stage": 2,
+    "metadata": {
+      "id6": "2H5H3-3",
+      "grade": 12,
+      "subject_code": "H",
+      "chapter_num": 5,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "Exambank 2H5H3-3",
+      "error_tags": [
+        "nham_cong_thuc"
+      ]
+    },
+    "prompt": {
+      "text": "Góc giữa hai mặt phẳng $(P): x + y + z = 0$ và $(Q): x - 2y + z + 3 = 0$ bằng:",
+      "assets": []
+    },
+    "interaction_data": {
+      "layout": "list",
+      "options": [
+        {
+          "id": "A",
+          "text": "$90^\\circ$",
+          "is_true": true
+        },
+        {
+          "id": "B",
+          "text": "$0^\\circ$",
+          "is_true": false
+        },
+        {
+          "id": "C",
+          "text": "$60^\\circ$",
+          "is_true": false
+        },
+        {
+          "id": "D",
+          "text": "$45^\\circ$",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Tính nhanh tích vô hướng: $1\\cdot 1 + 1\\cdot(-2) + 1\\cdot 1 = 0$.",
+      "Hai VTPT vuông góc $\\Rightarrow$ hai mặt phẳng vuông góc ($90^\\circ$).",
+      "Chọn đáp án A ($90^\\circ$)."
+    ],
+    "solution": {
+      "text": "$\\vec{n}_P\\cdot\\vec{n}_Q = 1 - 2 + 1 = 0 \\Rightarrow (P) \\perp (Q)$, góc bằng $90^\\circ$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Nhẩm 1 giây xong!",
+      "diagnostic_explanation": "Cả hai mặt phẳng có $\\cos = 0$ tức vuông góc $90^\\circ$."
+    }
+  },
+  {
+    "id": "v2_g12_b16_s2_4",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b16",
+    "stage": 2,
+    "metadata": {
+      "id6": "2H5H3-3",
+      "grade": 12,
+      "subject_code": "H",
+      "chapter_num": 5,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "Exambank 2H5H3-3",
+      "error_tags": [
+        "loi_tinh_toan"
+      ]
+    },
+    "prompt": {
+      "text": "Tính góc giữa $(P): x - y + 2 = 0$ và $(Q): x + z - 1 = 0$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "\\vec{n}_P = (1;-1;\\placeholder[s1]{})\\;; \\; \\vec{n}_Q = (1;0;1) \\implies \\cos\\varphi = \\placeholder[s2]{} \\implies \\varphi = \\placeholder[s3]{}",
+      "word_bank": [
+        "\\dfrac{\\sqrt{2}}{2}",
+        "\\dfrac{1}{2}",
+        "60^\\circ",
+        "2",
+        "0",
+        "45^\\circ"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "0"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s2",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "\\dfrac{1}{2}"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s3",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "60^\\circ"
+          ],
+          "tolerance": 0
+        }
+      ]
+    },
+    "socratic_hints": [
+      "$(P)$ khuyết $z$ nên hệ số của $z$ bằng $0$ (không phải số tự do $2$!).",
+      "Tính $\\cos\\varphi = \\dfrac{|1\\cdot 1 + 0 + 0|}{\\sqrt{2}\\cdot\\sqrt{2}} = \\dfrac{1}{2}$.",
+      "Do đó $\\varphi = 60^\\circ$."
+    ],
+    "solution": {
+      "text": "$\\vec{n}_P=(1;-1;0),\\; \\vec{n}_Q=(1;0;1) \\Rightarrow \\cos\\varphi = \\dfrac{1}{2} \\Rightarrow \\varphi = 60^\\circ$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Né gọn bẫy ẩn khuyết! Đáp số $60^\\circ$.",
+      "diagnostic_explanation": "Rất nhiều bạn nhầm số tự do $+2$ vào tọa độ $z$ của VTPT."
+    }
+  },
+  {
+    "id": "v2_g12_b16_s2_5",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b16",
+    "stage": 2,
+    "metadata": {
+      "id6": "2H5H3-3",
+      "grade": 12,
+      "subject_code": "H",
+      "chapter_num": 5,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "Đề cương góc & KC - Góc nhị diện",
+      "error_tags": [
+        "sai_dau"
+      ]
+    },
+    "prompt": {
+      "text": "Cho $B(0;0;0),\\; D(1;0;0),\\; C(0;1;0),\\; S(0;1;1)$. Tính góc nhị diện $[S, BD, C]$ (đặt $\\vec{n}_1 = [\\overrightarrow{BD}, \\overrightarrow{BS}]$, $\\vec{n}_2 = [\\overrightarrow{BD}, \\overrightarrow{BC}]$).",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "\\vec{n}_1 = (0; -1; 1)\\;; \\; \\vec{n}_2 = (0; 0; 1) \\implies \\cos[S,BD,C] = \\dfrac{\\placeholder[s1]{}}{\\sqrt{\\placeholder[s2]{}}} \\implies [S,BD,C] = \\placeholder[s3]{}",
+      "word_bank": [
+        "1",
+        "135^\\circ",
+        "-1",
+        "45^\\circ",
+        "2"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "1"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s2",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "2"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s3",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "45^\\circ"
+          ],
+          "tolerance": 0
+        }
+      ]
+    },
+    "socratic_hints": [
+      "$\\overrightarrow{BD}=(1;0;0), \\overrightarrow{BS}=(0;1;1), \\overrightarrow{BC}=(0;1;0)$.",
+      "$\\vec{n}_1\\cdot\\vec{n}_2 = 0 + 0 + 1 = 1 > 0$ (góc nhọn!).",
+      "$|\\vec{n}_1| = \\sqrt{2},\\; |\\vec{n}_2| = 1 \\implies \\cos = \\dfrac{1}{\\sqrt{2}} \\implies 45^\\circ$."
+    ],
+    "solution": {
+      "text": "$\\cos[S, BD, C] = \\dfrac{1}{\\sqrt{2}\\cdot 1} = \\dfrac{\\sqrt{2}}{2} \\implies [S, BD, C] = 45^\\circ$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn công thức nhị diện!",
+      "diagnostic_explanation": "Nhớ giữ nguyên dấu tích vô hướng $\\vec{n}_1\\cdot\\vec{n}_2$ (không lấy $|\\cdot|$)."
+    }
+  },
+  {
+    "id": "v2_g12_b16_s2_6",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b16",
+    "stage": 2,
+    "metadata": {
+      "id6": "2H5V3-3",
+      "grade": 12,
+      "subject_code": "H",
+      "chapter_num": 5,
+      "difficulty": "van_dung",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 20,
+      "source": "Đề cương góc & KC - Góc nhị diện tù",
+      "error_tags": [
+        "sai_dau"
+      ]
+    },
+    "prompt": {
+      "text": "Đổi đỉnh thành $S(0; -1; 1)$ (giữ $B(0;0;0), D(1;0;0), C(0;1;0)$). Tính **góc nhị diện tù $[S, BD, C]$**.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "\\vec{n}_1 = [\\overrightarrow{BD},\\overrightarrow{BS}] = (0; -1; -1) \\implies \\cos[S,BD,C] = \\dfrac{\\placeholder[s1]{}}{\\sqrt{2}} \\implies [S,BD,C] = \\placeholder[s2]{}",
+      "word_bank": [
+        "-1",
+        "135^\\circ",
+        "45^\\circ",
+        "1"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "-1"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s2",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "135^\\circ"
+          ],
+          "tolerance": 0
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Với $\\vec{n}_1 = (0; -1; -1)$ và $\\vec{n}_2 = (0; 0; 1)$, tích vô hướng bằng **$-1 < 0$**!",
+      "Vì góc nhị diện **KHÔNG** lấy trị tuyệt đối: $\\cos[S, BD, C] = -\\dfrac{1}{\\sqrt{2}} = -\\dfrac{\\sqrt{2}}{2}$.",
+      "Do đó $[S, BD, C] = 180^\\circ - 45^\\circ = 135^\\circ$ (góc tù!)."
+    ],
+    "solution": {
+      "text": "$\\vec{n}_1\\cdot\\vec{n}_2 = -1 < 0 \\implies \\cos[S, BD, C] = -\\dfrac{1}{\\sqrt{2}} \\implies [S, BD, C] = 135^\\circ$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Xuất sắc! Đã hiểu trọn vì sao đề cương nhấn mạnh bỏ $|\\cdot|$ ở góc nhị diện.",
+      "diagnostic_explanation": "Nếu lỡ lấy trị tuyệt đối bạn sẽ ra sai $45^\\circ$ thay vì góc tù $135^\\circ$."
+    }
+  },
+  {
+    "id": "v2_g12_b16_s2_7",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g12-b16",
+    "stage": 2,
+    "metadata": {
+      "id6": "2H5V3-3",
+      "grade": 12,
+      "subject_code": "H",
+      "chapter_num": 5,
+      "difficulty": "van_dung",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 20,
+      "source": "Exambank 2H5V3-3",
+      "error_tags": [
+        "nham_cong_thuc"
+      ]
+    },
+    "prompt": {
+      "text": "Cho mặt phẳng $(P): 2x - y + 2z - 4 = 0$ và mặt phẳng $(Q): x + 2y + 2z + 1 = 0$. Côsin góc giữa hai mặt phẳng $(P)$ và $(Q)$ bằng:",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "VTPT $\\vec{n}_P = (2; -1; 2)$ ($|\\vec{n}_P| = 3$), $\\vec{n}_Q = (1; 2; 2)$ ($|\\vec{n}_Q| = 3$)."
+          },
+          {
+            "kind": "math",
+            "text": "Tính tích vô hướng: $\\vec{n}_P\\cdot\\vec{n}_Q = 2 - 2 + \\placeholder[t3]{} = 4$."
+          },
+          {
+            "kind": "math",
+            "text": "Vậy $\\cos((P), (Q)) = \\dfrac{|4|}{3\\cdot 3} = \\placeholder[ans]{}$."
+          }
+        ],
+        "slots": {
+          "t3": {
+            "accepted": [
+              "4"
+            ],
+            "bank": [
+              "4",
+              "-4",
+              "2",
+              "0"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "\\dfrac{4}{9}",
+              "4/9"
+            ],
+            "bank": [
+              "\\dfrac{4}{9}",
+              "\\dfrac{2}{9}",
+              "\\dfrac{8}{9}",
+              "\\dfrac{4}{3}"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Tử số: $|2(1) + (-1)(2) + 2(2)| = |2 - 2 + 4| = 4$.",
+      "Cả hai độ dài VTPT đều bằng $\\sqrt{4 + 1 + 4} = 3$.",
+      "Mẫu số: $3\\cdot 3 = 9 \\implies \\cos = \\dfrac{4}{9}$."
+    ],
+    "solution": {
+      "text": "$\\cos((P), (Q)) = \\dfrac{|2 - 2 + 4|}{3\\cdot 3} = \\dfrac{4}{9}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Gọn đẹp! $\\cos = \\dfrac{4}{9}$.",
+      "diagnostic_explanation": "Loại ngay C ($>1$) và D ($<0$) chỉ trong 1 giây!"
+    }
+  },
+  {
+    "id": "v2_g12_b16_p3_1",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b16",
+    "stage": 3,
+    "metadata": {
+      "id6": "2H5N3-1",
+      "grade": 12,
+      "subject_code": "H",
+      "chapter_num": 5,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "Đề cương góc & KC - CT6",
+      "error_tags": [
+        "nham_cong_thuc"
+      ],
+      "node_role": "practice_3"
+    },
+    "prompt": {
+      "text": "Tính khoảng cách từ $A(1; 2; 0)$ đến $\\Delta$ đi qua $B(1; 0; 0)$ có VTCP $\\vec{u} = (0; 0; 1)$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "\\overrightarrow{AB} = (0;-2;0) \\implies [\\vec{u},\\overrightarrow{AB}] = (\\placeholder[s1]{};\\; 0;\\; 0) \\implies d(A,\\Delta) = \\dfrac{\\placeholder[s2]{}}{1} = \\placeholder[s3]{}",
+      "word_bank": [
+        "2",
+        "1",
+        "-2",
+        "0"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "2"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s2",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "2"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s3",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "2"
+          ],
+          "tolerance": 0
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Tính $[\\vec{u}, \\overrightarrow{AB}] = [(0;0;1), (0;-2;0)] = (0 - (-2);\\; 0;\\; 0) = (2; 0; 0)$.",
+      "Độ dài $|[\\vec{u}, \\overrightarrow{AB}]| = 2$; $|\\vec{u}| = 1$.",
+      "Vậy $d(A, \\Delta) = \\dfrac{2}{1} = 2$."
+    ],
+    "solution": {
+      "text": "$d(A, \\Delta) = \\dfrac{|(2; 0; 0)|}{|(0; 0; 1)|} = \\dfrac{2}{1} = 2$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Khởi động CT khoảng cách điểm–đường cực mượt!",
+      "diagnostic_explanation": "Nhớ $\\Delta$ chính là đường thẳng song song $Oz$ đi qua $(1; 0; 0)$, cách $A(1; 2; 0)$ đúng $2$ đơn vị."
+    }
+  },
+  {
+    "id": "v2_g12_b16_p3_2",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b16",
+    "stage": 3,
+    "metadata": {
+      "id6": "2H5H3-1",
+      "grade": 12,
+      "subject_code": "H",
+      "chapter_num": 5,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "Đề cương góc & KC - CT6",
+      "error_tags": [
+        "loi_tinh_toan"
+      ],
+      "node_role": "practice_3"
+    },
+    "prompt": {
+      "text": "Tính khoảng cách từ $A(2; 1; 3)$ đến $\\Delta$ đi qua $B(1; 1; 1)$ có VTCP $\\vec{u} = (1; 0; 0)$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "\\overrightarrow{AB} = (-1;0;-2)\\;; \\; [\\vec{u},\\overrightarrow{AB}] = (0;\\; \\placeholder[s1]{};\\; 0) \\implies d = \\dfrac{|\\placeholder[s2]{}|}{1} = \\placeholder[s3]{}",
+      "word_bank": [
+        "1",
+        "-2",
+        "3",
+        "2"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "2"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s2",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "2"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s3",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "2"
+          ],
+          "tolerance": 0
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Tung độ tích có hướng: $0\\cdot(-1) - 1\\cdot(-2) = 2$.",
+      "Hoành độ và cao độ đều bằng $0$.",
+      "Do đó $d(A, \\Delta) = \\dfrac{2}{1} = 2$."
+    ],
+    "solution": {
+      "text": "$[\\vec{u}, \\overrightarrow{AB}] = [(1;0;0), (-1;0;-2)] = (0; 2; 0) \\implies d = \\dfrac{2}{1} = 2$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Gọn đẹp! $d = 2$.",
+      "diagnostic_explanation": "Cẩn thận dấu âm $u_3v_1 - u_1v_3 = 0 - (-2) = +2$."
+    }
+  },
+  {
+    "id": "v2_g12_b16_p3_3",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b16",
+    "stage": 3,
+    "metadata": {
+      "id6": "2H5H3-1",
+      "grade": 12,
+      "subject_code": "H",
+      "chapter_num": 5,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "Đề cương góc & KC - CT6",
+      "error_tags": [
+        "loi_tinh_toan"
+      ],
+      "node_role": "practice_3"
+    },
+    "prompt": {
+      "text": "Tính khoảng cách từ $A(1; 0; 0)$ đến $\\Delta$ đi qua $B(0; 1; 2)$ có VTCP $\\vec{u} = (1; 1; 0)$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "[\\vec{u},\\overrightarrow{AB}] = (2; -2; 2) \\implies d(A,\\Delta) = \\dfrac{\\sqrt{\\placeholder[s1]{}}}{\\sqrt{\\placeholder[s2]{}}} = \\placeholder[s3]{}",
+      "word_bank": [
+        "1",
+        "2",
+        "12",
+        "\\sqrt{6}",
+        "2\\sqrt{3}",
+        "6"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "12"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s2",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "2"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s3",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "\\sqrt{6}"
+          ],
+          "tolerance": 0
+        }
+      ]
+    },
+    "socratic_hints": [
+      "$|[\\vec{u}, \\overrightarrow{AB}]| = \\sqrt{2^2 + (-2)^2 + 2^2} = \\sqrt{12}$.",
+      "$|\\vec{u}| = \\sqrt{1^2 + 1^2 + 0^2} = \\sqrt{2}$.",
+      "Chia nhau: $\\dfrac{\\sqrt{12}}{\\sqrt{2}} = \\sqrt{6}$."
+    ],
+    "solution": {
+      "text": "$d(A, \\Delta) = \\dfrac{\\sqrt{4 + 4 + 4}}{\\sqrt{1 + 1}} = \\dfrac{\\sqrt{12}}{\\sqrt{2}} = \\sqrt{6}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn không cần chỉnh! $d = \\sqrt{6}$.",
+      "diagnostic_explanation": "Nhớ công thức chia căn: $\\dfrac{\\sqrt{12}}{\\sqrt{2}} = \\sqrt{\\dfrac{12}{2}} = \\sqrt{6}$."
+    }
+  },
+  {
+    "id": "v2_g12_b16_p3_4",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b16",
+    "stage": 3,
+    "metadata": {
+      "id6": "2H5H3-1",
+      "grade": 12,
+      "subject_code": "H",
+      "chapter_num": 5,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "Đề cương góc & KC - CT5",
+      "error_tags": [
+        "nham_cong_thuc"
+      ],
+      "node_role": "practice_3"
+    },
+    "prompt": {
+      "text": "Dùng CT $d(A, (\\alpha)) = \\dfrac{|[\\vec{u}_1,\\vec{u}_2]\\cdot\\overrightarrow{AB}|}{|[\\vec{u}_1,\\vec{u}_2]|}$ tính khoảng cách từ $A(3; 4; 5)$ đến $(\\alpha)$ qua $B(0; 0; 2)$ có $\\vec{u}_1 = (1;0;0),\\; \\vec{u}_2 = (0;1;0)$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "[\\vec{u}_1,\\vec{u}_2] = (0;0;1)\\;; \\; \\overrightarrow{AB} = (-3;-4;\\placeholder[s1]{}) \\implies d = \\dfrac{|\\placeholder[s2]{}|}{1} = \\placeholder[s3]{}",
+      "word_bank": [
+        "3",
+        "-3",
+        "7",
+        "5"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "-3"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s2",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "-3"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s3",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "3"
+          ],
+          "tolerance": 0
+        }
+      ]
+    },
+    "socratic_hints": [
+      "$\\overrightarrow{AB} = B - A = (0-3;\\; 0-4;\\; 2-5) = (-3; -4; -3)$.",
+      "Tích vô hướng với $(0; 0; 1)$ là $-3$, lấy trị tuyệt đối thành $|-3| = 3$.",
+      "Vậy $d(A, (\\alpha)) = 3$."
+    ],
+    "solution": {
+      "text": "$d = \\dfrac{|(0;0;1)\\cdot(-3;-4;-3)|}{|(0;0;1)|} = \\dfrac{|-3|}{1} = 3$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn CT5! (Kiểm chứng: $(\\alpha)$ là $z = 2$, cách $A(3;4;5)$ đúng $|5-2|=3$.)",
+      "diagnostic_explanation": "Luôn kiểm tra dấu khi tính $\\overrightarrow{AB} = B - A$."
+    }
+  },
+  {
+    "id": "v2_g12_b16_p3_5",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b16",
+    "stage": 3,
+    "metadata": {
+      "id6": "2H5H3-1",
+      "grade": 12,
+      "subject_code": "H",
+      "chapter_num": 5,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "Đề cương góc & KC - CT7",
+      "error_tags": [
+        "nham_cong_thuc"
+      ],
+      "node_role": "practice_3"
+    },
+    "prompt": {
+      "text": "Tính khoảng cách giữa hai đường chéo nhau $\\Delta_1$ ($A_1(1;0;0),\\; \\vec{u}_1=(0;1;0)$) và $\\Delta_2$ ($A_2(0;0;3),\\; \\vec{u}_2=(1;0;0)$).",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "[\\vec{u}_1,\\vec{u}_2] = (0;0;-1)\\;; \\; \\overrightarrow{A_1A_2} = (-1;0;\\placeholder[s1]{}) \\implies d = \\dfrac{|\\placeholder[s2]{}|}{1} = \\placeholder[s3]{}",
+      "word_bank": [
+        "-3",
+        "3",
+        "1"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "3"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s2",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "-3"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s3",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "3"
+          ],
+          "tolerance": 0
+        }
+      ]
+    },
+    "socratic_hints": [
+      "$\\overrightarrow{A_1A_2} = A_2 - A_1 = (-1; 0; 3)$.",
+      "Nhân vô hướng với $(0; 0; -1)$ được $-3$.",
+      "Lấy trị tuyệt đối chia $1$: $d = 3$."
+    ],
+    "solution": {
+      "text": "$d(\\Delta_1, \\Delta_2) = \\dfrac{|(0;0;-1)\\cdot(-1;0;3)|}{1} = \\dfrac{|-3|}{1} = 3$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Nhanh gọn! $\\Delta_1$ nằm ở $z=0$, $\\Delta_2$ ở $z=3$ nên cách đúng $3$.",
+      "diagnostic_explanation": "Đừng quên trị tuyệt đối $|-3| = 3$."
+    }
+  },
+  {
+    "id": "v2_g12_b16_p3_6",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b16",
+    "stage": 3,
+    "metadata": {
+      "id6": "2H5V3-1",
+      "grade": 12,
+      "subject_code": "H",
+      "chapter_num": 5,
+      "difficulty": "van_dung",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 20,
+      "source": "Đề cương góc & KC - CT7",
+      "error_tags": [
+        "loi_tinh_toan"
+      ],
+      "node_role": "practice_3"
+    },
+    "prompt": {
+      "text": "Tính khoảng cách giữa hai đường chéo nhau $\\Delta_1$ ($A_1(1;0;1),\\; \\vec{u}_1=(1;1;0)$) và $\\Delta_2$ ($A_2(0;2;0),\\; \\vec{u}_2=(0;1;1)$).",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "[\\vec{u}_1,\\vec{u}_2] = (1;-1;1)\\;; \\; \\overrightarrow{A_1A_2} = (-1;2;-1) \\implies d = \\dfrac{|-1-2-1|}{\\sqrt{\\placeholder[s1]{}}} = \\dfrac{\\placeholder[s2]{}}{\\sqrt{3}}",
+      "word_bank": [
+        "3",
+        "2",
+        "4"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "3"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s2",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "4"
+          ],
+          "tolerance": 0
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Độ dài $|[\\vec{u}_1, \\vec{u}_2]| = \\sqrt{1^2 + (-1)^2 + 1^2} = \\sqrt{3}$.",
+      "Tử số: $|(-1)(1) + 2(-1) + (-1)(1)| = |-4| = 4$.",
+      "Kết quả: $\\dfrac{4}{\\sqrt{3}} = \\dfrac{4\\sqrt{3}}{3}$."
+    ],
+    "solution": {
+      "text": "$d(\\Delta_1, \\Delta_2) = \\dfrac{|-4|}{\\sqrt{3}} = \\dfrac{4\\sqrt{3}}{3}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Áp dụng CT7 quá mượt!",
+      "diagnostic_explanation": "Cẩn thận dấu âm của $2(-1) = -2$ để không cộng nhầm thành $0$!"
+    }
+  },
+  {
+    "id": "v2_g12_b16_p3_7",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g12-b16",
+    "stage": 3,
+    "metadata": {
+      "id6": "2H5V3-1",
+      "grade": 12,
+      "subject_code": "H",
+      "chapter_num": 5,
+      "difficulty": "van_dung",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 20,
+      "source": "Exambank 2H5V3-4",
+      "error_tags": [
+        "loi_tinh_toan"
+      ],
+      "node_role": "practice_3"
+    },
+    "prompt": {
+      "text": "Trong hình lập phương $ABCD.A'B'C'D'$ cạnh $a$, khoảng cách giữa hai đường chéo nhau $AA'$ và $B'C$ bằng:",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Hai đường thẳng $AA'$ và $B'C$ có $[\\vec{u}_1, \\vec{u}_2] = (-1; 0; 0)$ (cùng phương với $AB$)."
+          },
+          {
+            "kind": "math",
+            "text": "Thay vào CT khoảng cách chéo nhau: $d(AA', B'C) = \\dfrac{|(-1;0;0)\\cdot(a;0;a)|}{|(-1;0;0)|} = \\placeholder[ans]{}$."
+          }
+        ],
+        "slots": {
+          "ans": {
+            "accepted": [
+              "a"
+            ],
+            "bank": [
+              "a",
+              "a\\sqrt{2}",
+              "a\\sqrt{3}",
+              "\\dfrac{a}{2}"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Gắn $A(0;0;0), A'(0;0;a), B'(a;0;a), C(a;a;0)$.",
+      "$\\vec{u}_1=(0;0;1),\\; \\vec{u}_2=(0;1;-1) \\implies [\\vec{u}_1,\\vec{u}_2] = (-1; 0; 0)$.",
+      "$\\overrightarrow{AB'} = (a; 0; a) \\implies d = \\dfrac{|-a|}{1} = a$."
+    ],
+    "solution": {
+      "text": "Dùng CT7 được $d(AA', B'C) = \\dfrac{|(-1;0;0)\\cdot(a;0;a)|}{|(-1;0;0)|} = a$. (Cũng chính là khoảng cách từ $AA'$ tới mặt song song $(BCC'B')$.)",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Vừa nhìn hình vừa kiểm chứng bằng Oxyz quá chuẩn!",
+      "diagnostic_explanation": "Đường $B'C$ nằm trong mặt $(BCC'B')$ song song $AA'$ nên khoảng cách đúng bằng cạnh $AB = a$."
+    }
+  },
+  {
+    "id": "v2_g12_b16_s3_1",
+    "type": "ordering_steps",
+    "status": "published",
+    "topic_id": "g12-b16",
+    "stage": 3,
+    "metadata": {
+      "id6": "2H5H3-1",
+      "grade": 12,
+      "subject_code": "H",
+      "chapter_num": 5,
+      "difficulty": "thong_hieu",
+      "content_focus": "phuong_phap",
+      "xp_reward": 15,
+      "source": "Đề cương góc & KC",
+      "error_tags": [
+        "nham_cong_thuc"
+      ]
+    },
+    "prompt": {
+      "text": "Sắp xếp **4 bước** chuẩn để tính khoảng cách giữa hai đường thẳng chéo nhau $\\Delta_1, \\Delta_2$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "steps": [
+        {
+          "id": "st3",
+          "content": "Tính tích có hướng $[\\vec{u}_1, \\vec{u}_2]$ và độ dài $|[\\vec{u}_1, \\vec{u}_2]|$."
+        },
+        {
+          "id": "st1",
+          "content": "Đọc điểm $A_1 \\in \\Delta_1$, $A_2 \\in \\Delta_2$ và cặp VTCP $\\vec{u}_1, \\vec{u}_2$."
+        },
+        {
+          "id": "st4",
+          "content": "Lấy $|[\\vec{u}_1, \\vec{u}_2] \\cdot \\overrightarrow{A_1A_2}|$ chia cho $|[\\vec{u}_1, \\vec{u}_2]|$."
+        },
+        {
+          "id": "st2",
+          "content": "Tính tọa độ vectơ nối $\\overrightarrow{A_1A_2} = A_2 - A_1$."
+        }
+      ],
+      "correct_order": [
+        "st1",
+        "st2",
+        "st3",
+        "st4"
+      ]
+    },
+    "socratic_hints": [
+      "Bắt đầu từ đọc $A_1, A_2, \\vec{u}_1, \\vec{u}_2$.",
+      "Sau đó tính $\\overrightarrow{A_1A_2}$ và $[\\vec{u}_1, \\vec{u}_2]$.",
+      "Cuối cùng chia trị tuyệt đối tích hỗn tạp cho độ dài tích có hướng."
+    ],
+    "solution": {
+      "text": "Thứ tự: Đọc dữ liệu $\\to$ Tính $\\overrightarrow{A_1A_2}$ $\\to$ Tính $[\\vec{u}_1, \\vec{u}_2]$ $\\to$ Áp CT $d = \\dfrac{|[\\vec{u}_1,\\vec{u}_2]\\cdot\\overrightarrow{A_1A_2}|}{|[\\vec{u}_1,\\vec{u}_2]|}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Quy trình gọn gàng, bài nào cũng xử xong nhanh!",
+      "diagnostic_explanation": "Nhớ luôn lấy độ dài $|[\\vec{u}_1, \\vec{u}_2]|$ ở mẫu số, không phải $|\\vec{u}_1|\\cdot|\\vec{u}_2|$."
+    }
+  },
+  {
+    "id": "v2_g12_b16_s3_2",
+    "type": "spot_the_mistake",
+    "status": "published",
+    "topic_id": "g12-b16",
+    "stage": 3,
+    "metadata": {
+      "id6": "2H5H3-2",
+      "grade": 12,
+      "subject_code": "H",
+      "chapter_num": 5,
+      "difficulty": "thong_hieu",
+      "content_focus": "bat_loi",
+      "xp_reward": 15,
+      "source": "Exambank 2H5H3-2",
+      "error_tags": [
+        "nham_cong_thuc"
+      ]
+    },
+    "prompt": {
+      "text": "Xét bài giải tính góc giữa $\\Delta$ ($\\vec{u}=(1;0;0)$) và $(P): x + y + \\sqrt{2}z = 0$. **Bài giải này sai từ bước nào?**",
+      "assets": []
+    },
+    "interaction_data": {
+      "solution_lines": [
+        {
+          "id": "L1",
+          "content": "Tính $|\\vec{u}\\cdot\\vec{n}| = 1$ và $|\\vec{u}| = 1,\\; |\\vec{n}| = 2$."
+        },
+        {
+          "id": "L2",
+          "content": "Do đó $\\cos(\\Delta, (P)) = \\dfrac{1}{2}$."
+        },
+        {
+          "id": "L3",
+          "content": "Kết luận $(\\Delta, (P)) = 60^\\circ$."
+        }
+      ],
+      "mistake_line_id": "L2",
+      "corrected_line": "Phải là $\\sin(\\Delta, (P)) = \\dfrac{1}{2} \\implies (\\Delta, (P)) = 30^\\circ$."
+    },
+    "socratic_hints": [
+      "Góc giữa **đường thẳng** và **mặt phẳng** dùng hàm $\\sin$ chứ không dùng $\\cos$!",
+      "Chạm vào dòng L2.",
+      "Đáp án đúng là $\\arcsin\\left(\\dfrac{1}{2}\\right) = 30^\\circ$."
+    ],
+    "solution": {
+      "text": "Dòng L2 sai hàm lượng giác: $\\sin\\varphi = \\dfrac{1}{2} \\Rightarrow \\varphi = 30^\\circ$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Soi chuẩn bẫy $\\cos$ vs $\\sin$!",
+      "diagnostic_explanation": "Sai 1 chữ `cos`/`sin` là lệch ngay sang góc phụ $90^\\circ - \\varphi$!"
+    }
+  },
+  {
+    "id": "v2_g12_b16_s3_3",
+    "type": "spot_the_mistake",
+    "status": "published",
+    "topic_id": "g12-b16",
+    "stage": 3,
+    "metadata": {
+      "id6": "2H5H3-1",
+      "grade": 12,
+      "subject_code": "H",
+      "chapter_num": 5,
+      "difficulty": "thong_hieu",
+      "content_focus": "bat_loi",
+      "xp_reward": 15,
+      "source": "Exambank 2H5H3-1",
+      "error_tags": [
+        "sai_dau"
+      ]
+    },
+    "prompt": {
+      "text": "Xét bài giải tính góc giữa hai đường thẳng $\\Delta_1$ ($\\vec{u}_1=(1;2;0)$) và $\\Delta_2$ ($\\vec{u}_2=(-2;-1;0)$). **Bài giải này sai từ bước nào?**",
+      "assets": []
+    },
+    "interaction_data": {
+      "solution_lines": [
+        {
+          "id": "L1",
+          "content": "Tính $\\vec{u}_1\\cdot\\vec{u}_2 = -2 - 2 = -4$ và $|\\vec{u}_1| = |\\vec{u}_2| = \\sqrt{5}$."
+        },
+        {
+          "id": "L2",
+          "content": "Suy ra $\\cos(\\Delta_1, \\Delta_2) = -\\dfrac{4}{5}$."
+        },
+        {
+          "id": "L3",
+          "content": "Kết luận góc $(\\Delta_1, \\Delta_2) \\approx 143{,}1^\\circ$."
+        }
+      ],
+      "mistake_line_id": "L2",
+      "corrected_line": "Phải lấy trị tuyệt đối: $\\cos(\\Delta_1, \\Delta_2) = \\dfrac{|-4|}{5} = \\dfrac{4}{5} \\implies \\approx 36{,}9^\\circ$."
+    },
+    "socratic_hints": [
+      "Góc giữa hai đường thẳng không bao giờ vượt quá $90^\\circ$!",
+      "Dòng L2 quên trị tuyệt đối trên tử số.",
+      "Chạm vào dòng L2."
+    ],
+    "solution": {
+      "text": "Dòng L2 quên $|\\cdot|$. Kết quả đúng: $\\cos = \\dfrac{4}{5} \\Rightarrow \\approx 36{,}9^\\circ$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Tinh mắt lắm!",
+      "diagnostic_explanation": "Chỉ góc **vectơ** và góc **nhị diện** mới được phép ra giá trị $\\cos$ âm."
+    }
+  },
+  {
+    "id": "v2_g12_b16_s3_4",
+    "type": "spot_the_mistake",
+    "status": "published",
+    "topic_id": "g12-b16",
+    "stage": 3,
+    "metadata": {
+      "id6": "2H5V3-1",
+      "grade": 12,
+      "subject_code": "H",
+      "chapter_num": 5,
+      "difficulty": "van_dung",
+      "content_focus": "bat_loi",
+      "xp_reward": 20,
+      "source": "Đề cương góc & KC",
+      "error_tags": [
+        "nham_cong_thuc"
+      ]
+    },
+    "prompt": {
+      "text": "Xét bài giải tính khoảng cách từ $A(1; 1; 1)$ đến $\\Delta$ qua $B(0; 0; 1)$ có VTCP $\\vec{u} = (2; 0; 0)$. **Bài giải này sai từ bước nào?**",
+      "assets": []
+    },
+    "interaction_data": {
+      "solution_lines": [
+        {
+          "id": "L1",
+          "content": "Vectơ $\\overrightarrow{AB} = (-1; -1; 0)$ và $\\vec{u} = (2; 0; 0)$."
+        },
+        {
+          "id": "L2",
+          "content": "Tính tích có hướng $[\\vec{u}, \\overrightarrow{AB}] = (0; 0; -2)$."
+        },
+        {
+          "id": "L3",
+          "content": "Suy ra $d(A, \\Delta) = |[\\vec{u}, \\overrightarrow{AB}]| = 2$."
+        }
+      ],
+      "mistake_line_id": "L3",
+      "corrected_line": "Phải chia cho $|\\vec{u}| = 2$: $d(A, \\Delta) = \\dfrac{|[\\vec{u}, \\overrightarrow{AB}]|}{|\\vec{u}|} = \\dfrac{2}{2} = 1$."
+    },
+    "socratic_hints": [
+      "Công thức $d(A, \\Delta)$ có **mẫu số $|\\vec{u}|$** — ở đây $|\\vec{u}| = 2 \\ne 1$!",
+      "Chạm vào dòng L3.",
+      "Đáp số đúng là $1$."
+    ],
+    "solution": {
+      "text": "Dòng L3 quên chia $|\\vec{u}| = 2$. Đúng là $d = \\dfrac{2}{2} = 1$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Cú lừa kinh điển: quên chia $|\\vec{u}|$ khi $\\vec{u}$ chưa có độ dài $1$!",
+      "diagnostic_explanation": "Kiểm chứng hình học: $\\Delta$ là đường $y = 0, z = 1$, cách $A(1; 1; 1)$ đúng $|y_A| = 1$."
+    }
+  },
+  {
+    "id": "v2_g12_b16_s3_5",
+    "type": "counterexample_hunter",
+    "status": "published",
+    "topic_id": "g12-b16",
+    "stage": 3,
+    "metadata": {
+      "id6": "2H5V3-3",
+      "grade": 12,
+      "subject_code": "H",
+      "chapter_num": 5,
+      "difficulty": "van_dung",
+      "content_focus": "phan_vi_du",
+      "xp_reward": 20,
+      "source": "Đề cương góc & KC",
+      "error_tags": [
+        "sai_dau"
+      ]
+    },
+    "prompt": {
+      "text": "Săn **1 phản ví dụ** bác bỏ mệnh đề bên dưới.",
+      "assets": []
+    },
+    "interaction_data": {
+      "false_claim": "Góc nhị diện $[S, BD, C]$ luôn là góc nhọn hoặc vuông ($\\le 90^\\circ$) giống như góc giữa hai mặt phẳng $(SBD)$ và $(CBD)$.",
+      "candidates": [
+        {
+          "id": "c1",
+          "content": "Tứ diện có $\\cos[S, BD, C] = -\\dfrac{1}{2}$ (nhị diện $120^\\circ$)",
+          "is_counterexample": true
+        },
+        {
+          "id": "c2",
+          "content": "Hình lập phương có $[S, BD, C] = 90^\\circ$",
+          "is_counterexample": false
+        },
+        {
+          "id": "c3",
+          "content": "Tứ diện có $\\cos[S, BD, C] = \\dfrac{\\sqrt{2}}{2}$ (nhị diện $45^\\circ$)",
+          "is_counterexample": false
+        },
+        {
+          "id": "c4",
+          "content": "Chóp tam giác đều có góc nhị diện bằng $60^\\circ$",
+          "is_counterexample": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Cần tìm trường hợp góc nhị diện lớn hơn $90^\\circ$ (tức $\\cos < 0$).",
+      "Các đáp án $90^\\circ, 45^\\circ, 60^\\circ$ đều $\\le 90^\\circ$.",
+      "Chọn trường hợp có $\\cos[S, BD, C] = -\\dfrac{1}{2} \\implies 120^\\circ$."
+    ],
+    "solution": {
+      "text": "Góc nhị diện có thể tù ($120^\\circ > 90^\\circ$), khác với góc giữa hai mặt phẳng tương ứng là $60^\\circ$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác! Không nhầm lẫn nhị diện và góc 2 mặt phẳng.",
+      "diagnostic_explanation": "Các đáp án $90^\\circ, 45^\\circ, 60^\\circ$ đều $\\le 90^\\circ$ nên không bác bỏ được mệnh đề."
+    }
+  },
+  {
+    "id": "v2_g12_b16_s3_6",
+    "type": "noise_filter_sufficiency",
+    "status": "published",
+    "topic_id": "g12-b16",
+    "stage": 3,
+    "metadata": {
+      "id6": "2H5V3-1",
+      "grade": 12,
+      "subject_code": "H",
+      "chapter_num": 5,
+      "difficulty": "van_dung",
+      "content_focus": "phuong_phap",
+      "xp_reward": 20,
+      "source": "Đề cương góc & KC",
+      "error_tags": [
+        "nhieu_du_kien"
+      ]
+    },
+    "prompt": {
+      "text": "Để tính khoảng cách giữa hai đường thẳng chéo nhau $\\Delta_1, \\Delta_2$, chạm chọn đúng **3 dữ kiện cần thiết**.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "noise_filter",
+      "segments": [
+        {
+          "id": "d1",
+          "text": "Một điểm $A_1 \\in \\Delta_1$ và một điểm $A_2 \\in \\Delta_2$",
+          "is_essential": true
+        },
+        {
+          "id": "d2",
+          "text": "Cặp vectơ chỉ phương $\\vec{u}_1$ của $\\Delta_1$ và $\\vec{u}_2$ của $\\Delta_2$",
+          "is_essential": true
+        },
+        {
+          "id": "d3",
+          "text": "Tọa độ gốc $O$ và khoảng cách từ $O$ đến $A_1$",
+          "is_essential": false
+        },
+        {
+          "id": "d4",
+          "text": "Điều kiện $[\\vec{u}_1, \\vec{u}_2] \\ne \\vec{0}$ (không song song/trùng)",
+          "is_essential": true
+        },
+        {
+          "id": "d5",
+          "text": "Góc giữa $\\Delta_1$ và mặt phẳng $(Oxy)$",
+          "is_essential": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Xem lại CT7: $d = \\dfrac{|[\\vec{u}_1,\\vec{u}_2]\\cdot\\overrightarrow{A_1A_2}|}{|[\\vec{u}_1,\\vec{u}_2]|}$.",
+      "Cần $A_1, A_2$, $\\vec{u}_1, \\vec{u}_2$, và mẫu khác $0$ ($[\\vec{u}_1,\\vec{u}_2] \\ne \\vec{0}$).",
+      "Loại bỏ tọa độ gốc $O$ và góc với $(Oxy)$."
+    ],
+    "solution": {
+      "text": "3 dữ kiện cần là: điểm $A_1, A_2$, cặp VTCP $\\vec{u}_1, \\vec{u}_2$, và điều kiện $[\\vec{u}_1, \\vec{u}_2] \\ne \\vec{0}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Tư duy cực kỳ chặt chẽ!",
+      "diagnostic_explanation": "Nếu $[\\vec{u}_1, \\vec{u}_2] = \\vec{0}$ (hai đường song song), ta phải đổi sang công thức điểm–đường $d(A_1, \\Delta_2)$."
+    }
+  },
+  {
+    "id": "v2_g12_b16_s3_7",
+    "type": "swipe_true_false",
+    "status": "published",
+    "topic_id": "g12-b16",
+    "stage": 3,
+    "metadata": {
+      "id6": "2H5V3-1",
+      "grade": 12,
+      "subject_code": "H",
+      "chapter_num": 5,
+      "difficulty": "van_dung",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 20,
+      "source": "SGK KNTT 2026 - Bài 16",
+      "error_tags": [
+        "nham_dieu_kien"
+      ]
+    },
+    "prompt": {
+      "text": "Quẹt **Đúng** hoặc **Sai** cho 4 nhận xét tổng hợp về góc và khoảng cách trong $Oxyz$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "statements": [
+        {
+          "stmt_id": "a",
+          "text": "Góc giữa hai mặt phẳng bằng góc giữa hai VTPT nếu chúng nhọn, và bằng góc bù nếu tù.",
+          "is_true": true
+        },
+        {
+          "stmt_id": "b",
+          "text": "Nếu hai đường chéo nhau vuông góc thì khoảng cách giữa chúng bằng $0$.",
+          "is_true": false
+        },
+        {
+          "stmt_id": "c",
+          "text": "Khi tính $d(A, \\Delta)$, kết quả không phụ thuộc vào việc chọn điểm $B \\in \\Delta$.",
+          "is_true": true
+        },
+        {
+          "stmt_id": "d",
+          "text": "Khoảng cách giữa hai đường thẳng cắt nhau bằng $0$.",
+          "is_true": true
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Hai đường chéo nhau **không có điểm chung**, nên dù vuông góc vẫn cách nhau một khoảng $> 0$!",
+      "Khi hai đường cắt nhau thì khoảng cách giữa chúng bằng $0$.",
+      "Đáp án: Đ – S – Đ – Đ."
+    ],
+    "solution": {
+      "text": "Ý b) sai vì hai đường chéo nhau luôn có $d > 0$. Ba ý còn lại đều đúng.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Tổng kết bẫy siêu chuẩn!",
+      "diagnostic_explanation": "Chỉ khi 2 đường **cắt nhau hoặc trùng nhau** thì khoảng cách mới bằng $0$."
+    }
+  },
+  {
+    "id": "v2_g12_b16_p4_1",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b16",
+    "stage": 3,
+    "metadata": {
+      "id6": "2H5H3-3",
+      "grade": 12,
+      "subject_code": "H",
+      "chapter_num": 5,
+      "difficulty": "thong_hieu",
+      "content_focus": "thuc_te",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Bài toán mở đầu Bài 16",
+      "error_tags": [
+        "loi_tinh_toan"
+      ],
+      "node_role": "practice_4"
+    },
+    "prompt": {
+      "text": "Một mái nhà hình tròn đặt trên 3 trụ cao $7$ m, $6$ m, $5$ m (chân trụ là tam giác đều cạnh $4$ m). Biết VTPT mái nhà là $\\vec{n} = (6;\\; 2\\sqrt{3};\\; 8\\sqrt{3})$ ($|\\vec{n}| = 4\\sqrt{15}$). Tính góc nghiêng $\\varphi$ của mái so với mặt sàn $(Oxy)$.",
+      "assets": [
+        "/arena_bank/v2/assets/g12b16_roof_pillars.svg"
+      ]
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "\\cos\\varphi = \\dfrac{|\\vec{n} \\cdot \\vec{k}|}{4\\sqrt{15}} = \\dfrac{\\placeholder[s1]{}}{4\\sqrt{15}} = \\placeholder[s2]{} \\implies \\varphi \\approx \\placeholder[s3]{}",
+      "word_bank": [
+        "6",
+        "8\\sqrt{3}",
+        "\\dfrac{\\sqrt{3}}{2}",
+        "26{,}6^\\circ",
+        "\\dfrac{2}{\\sqrt{5}}",
+        "63{,}4^\\circ"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "8\\sqrt{3}"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s2",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "\\dfrac{2}{\\sqrt{5}}"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s3",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "26{,}6^\\circ"
+          ],
+          "tolerance": 0
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Sàn $(Oxy)$ có $\\vec{k} = (0; 0; 1) \\implies |\\vec{n}\\cdot\\vec{k}| = 8\\sqrt{3}$.",
+      "Rút gọn: $\\dfrac{8\\sqrt{3}}{4\\sqrt{15}} = \\dfrac{2}{\\sqrt{5}} \\approx 0{,}8944$.",
+      "Bấm $\\arccos(0{,}8944) \\approx 26{,}6^\\circ$ (góc nhỏ — mái hơi dốc!)."
+    ],
+    "solution": {
+      "text": "$\\cos\\varphi = \\dfrac{8\\sqrt{3}}{4\\sqrt{15}} = \\dfrac{2}{\\sqrt{5}} \\implies \\varphi \\approx 26{,}6^\\circ$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Hoàn tất bài toán mở đầu cực ấn tượng!",
+      "diagnostic_explanation": "Hai mặt phẳng (mái & sàn) dùng **$\\cos$**; nếu nhầm sang $\\sin$ sẽ ra sai góc phụ $63{,}4^\\circ$."
+    }
+  },
+  {
+    "id": "v2_g12_b16_p4_2",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b16",
+    "stage": 3,
+    "metadata": {
+      "id6": "2H5H3-3",
+      "grade": 12,
+      "subject_code": "H",
+      "chapter_num": 5,
+      "difficulty": "thong_hieu",
+      "content_focus": "thuc_te",
+      "xp_reward": 15,
+      "source": "Exambank 2H5H3-3",
+      "error_tags": [
+        "nham_cong_thuc"
+      ],
+      "node_role": "practice_4"
+    },
+    "prompt": {
+      "text": "Một tấm pin mặt trời nằm trên mặt phẳng có VTPT $\\vec{n} = (1; 1; \\sqrt{2})$. Tính góc nghiêng $\\varphi$ của tấm pin so với mặt đất $(Oxy)$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "\\cos\\varphi = \\dfrac{\\placeholder[s1]{}}{\\sqrt{\\placeholder[s2]{}} \\cdot 1} = \\dfrac{\\sqrt{2}}{2} \\implies \\varphi = \\placeholder[s3]{}",
+      "word_bank": [
+        "45^\\circ",
+        "2",
+        "\\sqrt{2}",
+        "30^\\circ",
+        "1",
+        "4"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "\\sqrt{2}"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s2",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "4"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s3",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "45^\\circ"
+          ],
+          "tolerance": 0
+        }
+      ]
+    },
+    "socratic_hints": [
+      "$|\\vec{n}\\cdot\\vec{k}| = \\sqrt{2}$; $|\\vec{n}| = \\sqrt{1 + 1 + 2} = \\sqrt{4} = 2$.",
+      "$\\cos\\varphi = \\dfrac{\\sqrt{2}}{2} \\implies \\varphi = 45^\\circ$.",
+      "Điền `$\\sqrt{2}$`, `4`, `$45^\\circ$`."
+    ],
+    "solution": {
+      "text": "$\\cos\\varphi = \\dfrac{\\sqrt{2}}{2} \\implies \\varphi = 45^\\circ$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Đẹp tròn $45^\\circ$!",
+      "diagnostic_explanation": "Góc nghiêng mái/tấm pin so với mặt đất là góc giữa **2 mặt phẳng**."
+    }
+  },
+  {
+    "id": "v2_g12_b16_p4_3",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b16",
+    "stage": 3,
+    "metadata": {
+      "id6": "2H5V3-2",
+      "grade": 12,
+      "subject_code": "H",
+      "chapter_num": 5,
+      "difficulty": "van_dung",
+      "content_focus": "thuc_te",
+      "xp_reward": 20,
+      "source": "Exambank 2H5V3-2",
+      "error_tags": [
+        "nham_cong_thuc"
+      ],
+      "node_role": "practice_4"
+    },
+    "prompt": {
+      "text": "Một tia nắng chiếu xuống mặt sân $(Oxy)$ theo hướng $\\vec{u} = (1; 1; \\sqrt{2})$. Tính góc tạo bởi **tia nắng** và **mặt sân**.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "\\sin\\varphi = \\dfrac{\\placeholder[s1]{}}{\\sqrt{\\placeholder[s2]{}} \\cdot 1} \\implies \\varphi = \\placeholder[s3]{}",
+      "word_bank": [
+        "60^\\circ",
+        "4",
+        "1",
+        "\\sqrt{2}",
+        "45^\\circ",
+        "2"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "\\sqrt{2}"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s2",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "4"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s3",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "45^\\circ"
+          ],
+          "tolerance": 0
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Tia nắng là **đường thẳng**, mặt sân là **mặt phẳng** $\\Rightarrow$ dùng **$\\sin$**.",
+      "$\\sin\\varphi = \\dfrac{\\sqrt{2}}{2} \\implies \\varphi = 45^\\circ$.",
+      "Điền `$\\sqrt{2}$`, `4`, `$45^\\circ$`."
+    ],
+    "solution": {
+      "text": "$\\sin\\varphi = \\dfrac{\\sqrt{2}}{2} \\implies \\varphi = 45^\\circ$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Góc tia nắng với mặt sân $= 45^\\circ$!",
+      "diagnostic_explanation": "Lưu ý: góc hợp bởi tia nắng (đường) và sân (mặt) luôn dùng hàm **$\\sin$**."
+    }
+  },
+  {
+    "id": "v2_g12_b16_p4_4",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b16",
+    "stage": 3,
+    "metadata": {
+      "id6": "2H5V3-1",
+      "grade": 12,
+      "subject_code": "H",
+      "chapter_num": 5,
+      "difficulty": "van_dung",
+      "content_focus": "thuc_te",
+      "xp_reward": 20,
+      "source": "Đề cương góc & KC",
+      "error_tags": [
+        "loi_tinh_toan"
+      ],
+      "node_role": "practice_4"
+    },
+    "prompt": {
+      "text": "Một đường dây cáp treo đi qua $A(0; 0; 10)$ theo VTCP $\\vec{u} = (2; 1; 2)$ (đơn vị mét). Tính khoảng cách từ đỉnh chòi quan sát $M(3; 2; 14)$ đến dây cáp.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "\\overrightarrow{MA} = (-3;-2;-4)\\;; \\; [\\vec{u},\\overrightarrow{MA}] = (0;-2;1) \\implies d = \\dfrac{\\sqrt{\\placeholder[s1]{}}}{\\placeholder[s2]{}}",
+      "word_bank": [
+        "9",
+        "3",
+        "5"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "5"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s2",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "3"
+          ],
+          "tolerance": 0
+        }
+      ]
+    },
+    "socratic_hints": [
+      "$|[\\vec{u}, \\overrightarrow{MA}]| = \\sqrt{0^2 + (-2)^2 + 1^2} = \\sqrt{5}$.",
+      "$|\\vec{u}| = \\sqrt{2^2 + 1^2 + 2^2} = \\sqrt{9} = 3$.",
+      "Đáp số: $\\dfrac{\\sqrt{5}}{3}$ mét."
+    ],
+    "solution": {
+      "text": "$d(M, \\Delta) = \\dfrac{\\sqrt{5}}{3} \\approx 0{,}75$ m.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Tính chuẩn khoảng cách an toàn cho cáp treo!",
+      "diagnostic_explanation": "Đừng quên khai căn mẫu $\\sqrt{9} = 3$."
+    }
+  },
+  {
+    "id": "v2_g12_b16_p4_5",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g12-b16",
+    "stage": 3,
+    "metadata": {
+      "id6": "2H5V3-1",
+      "grade": 12,
+      "subject_code": "H",
+      "chapter_num": 5,
+      "difficulty": "van_dung",
+      "content_focus": "thuc_te",
+      "xp_reward": 20,
+      "source": "Đề cương góc & KC",
+      "error_tags": [
+        "loi_tinh_toan"
+      ],
+      "node_role": "practice_4"
+    },
+    "prompt": {
+      "text": "Hai đường dây điện thẳng đi qua $A_1(0;0;6)$ ($\\vec{u}_1=(1;0;0)$) và $A_2(0;4;10)$ ($\\vec{u}_2=(0;1;0)$) (đơn vị mét). Khoảng cách an toàn ngắn nhất giữa hai dây điện là:",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Tích có hướng: $[\\vec{u}_1, \\vec{u}_2] = [(1;0;0), (0;1;0)] = (0; 0; \\placeholder[z]{})$."
+          },
+          {
+            "kind": "math",
+            "text": "Vectơ $\\overrightarrow{A_1A_2} = (0; 4; 4) \\Rightarrow d = \\dfrac{|(0;0;1)\\cdot(0;4;4)|}{1} = \\placeholder[ans]{}$ (m)."
+          }
+        ],
+        "slots": {
+          "z": {
+            "accepted": [
+              "1"
+            ],
+            "bank": [
+              "1",
+              "-1",
+              "0",
+              "2"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "4"
+            ],
+            "bank": [
+              "4",
+              "6",
+              "10",
+              "4\\sqrt{2}"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Dây 1 nằm ở cao độ $z = 6$; dây 2 nằm ở cao độ $z = 10$ (chéo nhau vuông góc!).",
+      "Dùng CT7: $[\\vec{u}_1, \\vec{u}_2] = (0; 0; 1)$, $\\overrightarrow{A_1A_2} = (0; 4; 4)$.",
+      "$d = \\dfrac{|0 + 0 + 4|}{1} = 4$ m."
+    ],
+    "solution": {
+      "text": "$d(\\Delta_1, \\Delta_2) = \\dfrac{|(0;0;1)\\cdot(0;4;4)|}{1} = 4$ m.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Đúng chuẩn bài toán an toàn lưới điện!",
+      "diagnostic_explanation": "Hai dây điện chênh nhau độ cao $10 - 6 = 4$ m, còn độ lệch $y = 4$ m nằm dọc theo phương dây 2 nên không làm tăng khoảng cách."
+    }
+  },
+  {
+    "id": "v2_g12_b16_p4_6",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g12-b16",
+    "stage": 3,
+    "metadata": {
+      "id6": "2H5V3-2",
+      "grade": 12,
+      "subject_code": "H",
+      "chapter_num": 5,
+      "difficulty": "van_dung",
+      "content_focus": "thuc_te",
+      "xp_reward": 20,
+      "source": "Exambank 2H5V3-2",
+      "error_tags": [
+        "loi_tinh_toan"
+      ],
+      "node_role": "practice_4"
+    },
+    "prompt": {
+      "text": "Một đường hầm đi xuống mặt đất $(Oxy)$ theo hướng $\\vec{u} = (3; 4; -1)$. Hãy xác định góc nghiêng $\\alpha$ (độ dốc) của đường hầm so với mặt đất.",
+      "assets": []
+    },
+    "interaction_data": {
+      "sub_steps": [
+        {
+          "step_type": "mcq",
+          "question": "Bước 1: Độ dài của vectơ chỉ phương $\\vec{u} = (3; 4; -1)$ bằng:",
+          "options": [
+            "$\\sqrt{26}$",
+            "$\\sqrt{24}$",
+            "$5$",
+            "$\\sqrt{25}$"
+          ],
+          "correct_index": 0
+        },
+        {
+          "step_type": "mcq",
+          "question": "Bước 2: Áp dụng $\\sin\\alpha = \\dfrac{|\\vec{u}\\cdot\\vec{k}|}{|\\vec{u}|\\cdot|\\vec{k}|}$ được:",
+          "options": [
+            "$\\dfrac{1}{\\sqrt{26}}$",
+            "$\\dfrac{5}{\\sqrt{26}}$",
+            "$\\dfrac{-1}{\\sqrt{26}}$",
+            "$\\dfrac{3}{\\sqrt{26}}$"
+          ],
+          "correct_index": 0
+        },
+        {
+          "step_type": "mcq",
+          "question": "Bước 3: Giá trị gần đúng của góc nghiêng $\\alpha$ (vì $\\sin\\alpha \\approx 0{,}196$) là:",
+          "options": [
+            "$\\approx 11{,}3^\\circ$",
+            "$\\approx 78{,}7^\\circ$",
+            "$\\approx 30^\\circ$",
+            "$\\approx 45^\\circ$"
+          ],
+          "correct_index": 0
+        }
+      ]
+    },
+    "socratic_hints": [
+      "$|\\vec{u}| = \\sqrt{9 + 16 + 1} = \\sqrt{26}$.",
+      "$\\sin\\alpha = \\dfrac{|-1|}{\\sqrt{26}} = \\dfrac{1}{\\sqrt{26}} \\approx 0{,}196$.",
+      "Suy ra $\\alpha = \\arcsin(0{,}196) \\approx 11{,}3^\\circ$."
+    ],
+    "solution": {
+      "text": "$\\sin\\alpha = \\dfrac{1}{\\sqrt{26}} \\implies \\alpha \\approx 11{,}3^\\circ$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chốt gọn bài toán độ dốc đường hầm!",
+      "diagnostic_explanation": "Góc $78{,}7^\\circ$ là góc phụ (nếu dùng nhầm $\\cos$ thay vì $\\sin$)."
+    }
+  },
+  {
+    "id": "v2_g12_b16_p4_7",
+    "type": "noise_filter_sufficiency",
+    "status": "published",
+    "topic_id": "g12-b16",
+    "stage": 3,
+    "metadata": {
+      "id6": "2H5V3-3",
+      "grade": 12,
+      "subject_code": "H",
+      "chapter_num": 5,
+      "difficulty": "van_dung",
+      "content_focus": "thuc_te",
+      "xp_reward": 20,
+      "source": "Exambank 2H5V3-3",
+      "error_tags": [
+        "nhieu_du_kien"
+      ],
+      "node_role": "practice_4"
+    },
+    "prompt": {
+      "text": "Để tính góc nghiêng giữa mái nhà lắp pin mặt trời $(P)$ và sàn nhà nằm ngang $(Oxy)$, chọn đúng **2 dữ kiện cần thiết**.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "noise_filter",
+      "segments": [
+        {
+          "id": "d1",
+          "text": "Vectơ pháp tuyến $\\vec{n}_P$ của mặt phẳng mái nhà",
+          "is_essential": true
+        },
+        {
+          "id": "d2",
+          "text": "Diện tích tấm pin mặt trời là $24\\text{ m}^2$",
+          "is_essential": false
+        },
+        {
+          "id": "d3",
+          "text": "Vectơ pháp tuyến $\\vec{k} = (0; 0; 1)$ của sàn $(Oxy)$",
+          "is_essential": true
+        },
+        {
+          "id": "d4",
+          "text": "Công suất phát điện tối đa $5\\text{ kWp}$",
+          "is_essential": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Góc giữa 2 mặt phẳng chỉ phụ thuộc hai vectơ pháp tuyến $\\vec{n}_P$ và $\\vec{k}$.",
+      "Diện tích mái và công suất điện đều là dữ kiện nhiễu.",
+      "Chọn 2 ý: $\\vec{n}_P$ và $\\vec{k}$."
+    ],
+    "solution": {
+      "text": "Chỉ cần $\\vec{n}_P$ và $\\vec{k} = (0; 0; 1)$ để tính $\\cos\\varphi = \\dfrac{|\\vec{n}_P\\cdot\\vec{k}|}{|\\vec{n}_P|}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Lọc nhiễu gọn như chớp!",
+      "diagnostic_explanation": "Góc nghiêng không thay đổi theo diện tích hay công suất."
+    }
+  },
+  {
+    "id": "v2_g12_b16_s4_1",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b16",
+    "stage": 4,
+    "metadata": {
+      "id6": "2H5V3-1",
+      "grade": 12,
+      "subject_code": "H",
+      "chapter_num": 5,
+      "difficulty": "van_dung",
+      "content_focus": "tham_so_m",
+      "xp_reward": 20,
+      "source": "Exambank 2H5V3-1",
+      "error_tags": [
+        "loi_tinh_toan"
+      ]
+    },
+    "prompt": {
+      "text": "Tìm giá trị dương của tham số $m$ ($m > 0$) sao cho góc giữa $\\Delta_1$ ($\\vec{u}_1 = (1; 0; m)$) và $\\Delta_2$ ($\\vec{u}_2 = (1; 0; 0)$) bằng **$45^\\circ$**.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "\\cos 45^\\circ = \\dfrac{1}{\\sqrt{1 + m^2}} = \\dfrac{\\sqrt{2}}{2} \\iff 1 + m^2 = \\placeholder[s1]{} \\implies m = \\placeholder[s2]{}",
+      "word_bank": [
+        "4",
+        "1",
+        "2"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "2"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s2",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "1"
+          ],
+          "tolerance": 0
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Bình phương hai vế: $\\dfrac{1}{1 + m^2} = \\dfrac{1}{2} \\iff 1 + m^2 = 2$.",
+      "Suy ra $m^2 = 1$; vì $m > 0$ nên $m = 1$.",
+      "Điền `2` và `1`."
+    ],
+    "solution": {
+      "text": "$\\dfrac{1}{1+m^2} = \\dfrac{1}{2} \\iff m^2 = 1 \\implies m = 1$ (vì $m > 0$).",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Gọn đẹp! $m = 1$.",
+      "diagnostic_explanation": "Đừng quên bình phương $\\dfrac{\\sqrt{2}}{2}$ thành $\\dfrac{1}{2}$ (không phải $\\dfrac{1}{4}$)."
+    }
+  },
+  {
+    "id": "v2_g12_b16_s4_2",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b16",
+    "stage": 4,
+    "metadata": {
+      "id6": "2H5V3-2",
+      "grade": 12,
+      "subject_code": "H",
+      "chapter_num": 5,
+      "difficulty": "van_dung",
+      "content_focus": "tham_so_m",
+      "xp_reward": 20,
+      "source": "Exambank 2H5V3-2",
+      "error_tags": [
+        "loi_tinh_toan"
+      ]
+    },
+    "prompt": {
+      "text": "Tìm các giá trị của tham số $m$ để góc giữa $\\Delta$ ($\\vec{u} = (1; 0; 0)$) và $(P): x + my + z = 0$ bằng **$30^\\circ$**.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "\\sin 30^\\circ = \\dfrac{1}{\\sqrt{2 + m^2}} = \\placeholder[s1]{} \\iff m^2 = \\placeholder[s2]{} \\implies m = \\placeholder[s3]{}",
+      "word_bank": [
+        "\\sqrt{2}",
+        "\\dfrac{1}{2}",
+        "4",
+        "\\pm\\sqrt{2}",
+        "2",
+        "\\dfrac{\\sqrt{3}}{2}"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "\\dfrac{1}{2}"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s2",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "2"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s3",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "\\pm\\sqrt{2}"
+          ],
+          "tolerance": 0
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Đường–mặt dùng **$\\sin 30^\\circ = \\dfrac{1}{2}$**!",
+      "Bình phương: $\\dfrac{1}{2 + m^2} = \\dfrac{1}{4} \\iff 2 + m^2 = 4 \\iff m^2 = 2$.",
+      "Có đủ **2 giá trị**: $m = \\pm\\sqrt{2}$."
+    ],
+    "solution": {
+      "text": "$\\dfrac{1}{\\sqrt{2+m^2}} = \\dfrac{1}{2} \\iff m^2 = 2 \\iff m = \\pm\\sqrt{2}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Nhớ đủ cả $\\pm\\sqrt{2}$ và dùng chuẩn $\\sin 30^\\circ = \\dfrac{1}{2}$!",
+      "diagnostic_explanation": "Rất dễ quên nghiệm âm $-\\sqrt{2}$ khi khai căn phương trình $m^2 = 2$."
+    }
+  },
+  {
+    "id": "v2_g12_b16_s4_3",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b16",
+    "stage": 4,
+    "metadata": {
+      "id6": "2H5V3-3",
+      "grade": 12,
+      "subject_code": "H",
+      "chapter_num": 5,
+      "difficulty": "van_dung",
+      "content_focus": "tham_so_m",
+      "xp_reward": 20,
+      "source": "Exambank 2H5V3-3",
+      "error_tags": [
+        "loi_tinh_toan"
+      ]
+    },
+    "prompt": {
+      "text": "Tìm tham số $m > 0$ sao cho góc giữa $(P): x + y + mz = 0$ và $(Oxy)$ bằng **$60^\\circ$**.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "\\cos 60^\\circ = \\dfrac{m}{\\sqrt{2 + m^2}} = \\dfrac{1}{2} \\iff 4m^2 = \\placeholder[s1]{} + m^2 \\iff 3m^2 = 2 \\implies m = \\placeholder[s2]{}",
+      "word_bank": [
+        "\\sqrt{\\dfrac{2}{3}}",
+        "4",
+        "2",
+        "\\dfrac{2}{3}"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "2"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s2",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "\\sqrt{\\dfrac{2}{3}}"
+          ],
+          "tolerance": 0
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Bình phương hai vế: $\\dfrac{m^2}{2 + m^2} = \\dfrac{1}{4} \\iff 4m^2 = 2 + m^2$.",
+      "Rút gọn: $3m^2 = 2 \\iff m^2 = \\dfrac{2}{3}$.",
+      "Vì $m > 0$: $m = \\sqrt{\\dfrac{2}{3}} = \\dfrac{\\sqrt{6}}{3}$."
+    ],
+    "solution": {
+      "text": "$4m^2 = 2 + m^2 \\iff m^2 = \\dfrac{2}{3} \\implies m = \\sqrt{\\dfrac{2}{3}}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Đúng chuẩn từng bước!",
+      "diagnostic_explanation": "Nhớ khai căn $m^2 = \\dfrac{2}{3} \\implies m = \\sqrt{\\dfrac{2}{3}}$, đừng quên dấu căn."
+    }
+  },
+  {
+    "id": "v2_g12_b16_s4_4",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g12-b16",
+    "stage": 4,
+    "metadata": {
+      "id6": "2H5V3-1",
+      "grade": 12,
+      "subject_code": "H",
+      "chapter_num": 5,
+      "difficulty": "van_dung",
+      "content_focus": "tham_so_m",
+      "xp_reward": 20,
+      "source": "Đề cương góc & KC",
+      "error_tags": [
+        "loi_tinh_toan"
+      ]
+    },
+    "prompt": {
+      "text": "Tìm giá trị dương của tham số $m$ ($m > 0$) sao cho khoảng cách từ $A(0; m; 0)$ đến trục $Ox$ ($B(0;0;0),\\; \\vec{i}=(1;0;0)$) bằng $4$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Ta có $\\overrightarrow{BA} = (0; m; 0)$ và $\\vec{i} = (1; 0; 0)$, suy ra $[\\overrightarrow{BA}, \\vec{i}] = (0; 0; \\placeholder[z]{})$."
+          },
+          {
+            "kind": "math",
+            "text": "Do đó $d(A, Ox) = \\dfrac{|[\\overrightarrow{BA}, \\vec{i}]|}{|\\vec{i}|} = |m| = 4$."
+          },
+          {
+            "kind": "math",
+            "text": "Vì $m > 0$ nên $m = \\placeholder[ans]{}$."
+          }
+        ],
+        "slots": {
+          "z": {
+            "accepted": [
+              "-m"
+            ],
+            "bank": [
+              "-m",
+              "m",
+              "0",
+              "1"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "4"
+            ],
+            "bank": [
+              "4",
+              "-4",
+              "2",
+              "16"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "$\\overrightarrow{AB} = (0; -m; 0) \\implies [\\vec{i}, \\overrightarrow{AB}] = (0; 0; -m)$.",
+      "$d(A, Ox) = \\dfrac{|-m|}{1} = |m| = 4$.",
+      "Vì $m > 0$ nên $m = 4$."
+    ],
+    "solution": {
+      "text": "$d(A, Ox) = |m| = 4 \\implies m = 4$ (do $m > 0$).",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn gọn! $m = 4$.",
+      "diagnostic_explanation": "Điểm trên $Oy$ có khoảng cách đến $Ox$ đúng bằng $|y_A| = |m|$."
+    }
+  },
+  {
+    "id": "v2_g12_b16_s4_5",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b16",
+    "stage": 4,
+    "metadata": {
+      "id6": "2H5C3-4",
+      "grade": 12,
+      "subject_code": "H",
+      "chapter_num": 5,
+      "difficulty": "van_dung_cao",
+      "content_focus": "tham_so_m",
+      "xp_reward": 30,
+      "source": "Exambank 2H5C3-4",
+      "error_tags": [
+        "sai_dau"
+      ]
+    },
+    "prompt": {
+      "text": "Tìm các giá trị tham số $m$ để khoảng cách giữa hai đường chéo nhau $\\Delta_1$ ($A_1(0;0;0),\\; \\vec{u}_1=(1;1;0)$) và $\\Delta_2$ ($A_2(0;0;m),\\; \\vec{u}_2=(0;1;1)$) bằng $2\\sqrt{3}$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "d = \\dfrac{|m|}{\\sqrt{\\placeholder[s1]{}}} = 2\\sqrt{3} \\iff |m| = \\placeholder[s2]{} \\implies m \\in \\{\\placeholder[s3]{}\\}",
+      "word_bank": [
+        "6",
+        "2",
+        "3",
+        "6; -6"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "3"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s2",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "6"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s3",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "6; -6"
+          ],
+          "tolerance": 0
+        }
+      ]
+    },
+    "socratic_hints": [
+      "$[\\vec{u}_1, \\vec{u}_2] = (1; -1; 1) \\implies |[\\vec{u}_1, \\vec{u}_2]| = \\sqrt{3}$.",
+      "$\\overrightarrow{A_1A_2} = (0; 0; m) \\implies$ tích hỗn tạp $= m$.",
+      "$\\dfrac{|m|}{\\sqrt{3}} = 2\\sqrt{3} \\iff |m| = 6 \\iff m = \\pm 6$."
+    ],
+    "solution": {
+      "text": "$\\dfrac{|m|}{\\sqrt{3}} = 2\\sqrt{3} \\iff |m| = 6 \\iff m \\in \\{6; -6\\}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Đẳng cấp VDC! Không sót nghiệm âm $m = -6$.",
+      "diagnostic_explanation": "Nhớ $2\\sqrt{3}\\cdot\\sqrt{3} = 2\\cdot 3 = 6$ và $|m| = 6$ luôn có **2 nghiệm** $\\pm 6$."
+    }
+  },
+  {
+    "id": "v2_g12_b16_s4_6",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g12-b16",
+    "stage": 4,
+    "metadata": {
+      "id6": "2H5C3-4",
+      "grade": 12,
+      "subject_code": "H",
+      "chapter_num": 5,
+      "difficulty": "van_dung_cao",
+      "content_focus": "tham_so_m",
+      "xp_reward": 30,
+      "source": "Exambank 2H5C3-4",
+      "error_tags": [
+        "nham_cong_thuc"
+      ]
+    },
+    "prompt": {
+      "text": "Xét họ mặt phẳng $(P_m): x + my + 2z = 0$ ($m \\in \\mathbb{R}$). Góc giữa $(P_m)$ và mặt phẳng $(Oxy)$ đạt **giá trị nhỏ nhất** khi nào?",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "VTPT $\\vec{n}_m = (1; m; 2)$ và $\\vec{k} = (0; 0; 1)$: $\\cos((P_m), (Oxy)) = \\dfrac{2}{\\sqrt{m^2 + \\placeholder[c]{}}}$."
+          },
+          {
+            "kind": "math",
+            "text": "Góc nhỏ nhất $\\Leftrightarrow \\cos$ lớn nhất $\\Leftrightarrow m^2$ nhỏ nhất, đạt tại $m = \\placeholder[ans]{}$."
+          }
+        ],
+        "slots": {
+          "c": {
+            "accepted": [
+              "5"
+            ],
+            "bank": [
+              "5",
+              "4",
+              "3",
+              "1"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "0"
+            ],
+            "bank": [
+              "0",
+              "1",
+              "-1",
+              "2"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "$\\cos\\varphi = \\dfrac{|\\vec{n}_m\\cdot\\vec{k}|}{|\\vec{n}_m|} = \\dfrac{2}{\\sqrt{5 + m^2}}$.",
+      "Vì hàm $\\cos$ **nghịch biến** trên $[0^\\circ; 90^\\circ]$, góc $\\varphi$ nhỏ nhất khi **$\\cos\\varphi$ lớn nhất**!",
+      "Phân số lớn nhất khi mẫu $\\sqrt{5 + m^2}$ nhỏ nhất $\\iff m = 0$."
+    ],
+    "solution": {
+      "text": "$\\cos\\varphi = \\dfrac{2}{\\sqrt{5 + m^2}} \\le \\dfrac{2}{\\sqrt{5}}$, dấu bằng tại $m = 0$. Do đó $\\varphi$ nhỏ nhất khi $m = 0$ ($\\approx 26{,}6^\\circ$).",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Cực trị góc quá mượt! Nghịch biến của $\\cos$ ăn tiền tuyệt đối.",
+      "diagnostic_explanation": "Khi $m \\to \\infty$, $\\cos\\varphi \\to 0 \\implies \\varphi \\to 90^\\circ$ (góc **lớn nhất**, không phải nhỏ nhất)."
+    }
+  },
+  {
+    "id": "v2_g12_b16_s4_7",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b16",
+    "stage": 4,
+    "metadata": {
+      "id6": "2H5C3-4",
+      "grade": 12,
+      "subject_code": "H",
+      "chapter_num": 5,
+      "difficulty": "van_dung_cao",
+      "content_focus": "nang_cao",
+      "xp_reward": 30,
+      "source": "Exambank 2H5C3-4",
+      "error_tags": [
+        "loi_tinh_toan"
+      ]
+    },
+    "prompt": {
+      "text": "Cho hình hộp chữ nhật $ABCD.A'B'C'D'$ có $AB = 1,\\; AD = 2,\\; AA' = 2$. Đặt $A(0;0;0), B(1;0;0), D(0;2;0), A'(0;0;2)$. Tính $d(A'B, B'C)$ bằng CT7.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "[\\overrightarrow{A'B}, \\vec{u}_{B'C}] = (2; 1; 1)\\;; \\; \\overrightarrow{A'B'} = (1;0;0) \\implies d = \\dfrac{|\\placeholder[s1]{}|}{\\sqrt{\\placeholder[s2]{}}} = \\placeholder[s3]{}",
+      "word_bank": [
+        "\\dfrac{\\sqrt{6}}{3}",
+        "\\dfrac{\\sqrt{5}}{3}",
+        "5",
+        "2",
+        "6",
+        "1"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "2"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s2",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "6"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s3",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "\\dfrac{\\sqrt{6}}{3}"
+          ],
+          "tolerance": 0
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Tích vô hướng: $(2; 1; 1) \\cdot (1; 0; 0) = 2$.",
+      "Độ dài: $|(2; 1; 1)| = \\sqrt{4 + 1 + 1} = \\sqrt{6}$.",
+      "Trục căn thức: $\\dfrac{2}{\\sqrt{6}} = \\dfrac{2\\sqrt{6}}{6} = \\dfrac{\\sqrt{6}}{3}$."
+    ],
+    "solution": {
+      "text": "$d(A'B, B'C) = \\dfrac{|(2;1;1)\\cdot(1;0;0)|}{\\sqrt{4+1+1}} = \\dfrac{2}{\\sqrt{6}} = \\dfrac{\\sqrt{6}}{3}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Về đích ngoạn mục! Bạn đã chinh phục trọn bộ **Công thức góc & khoảng cách trong không gian**!",
+      "diagnostic_explanation": "Kiểm chứng bằng mặt phẳng $(A'BD): 2x + y + z - 2 = 0$: $d(B'(1;0;2), (A'BD)) = \\dfrac{2}{\\sqrt{6}} = \\dfrac{\\sqrt{6}}{3}$."
+    }
+  }
+]

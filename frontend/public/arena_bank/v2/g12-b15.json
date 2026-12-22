@@ -1,0 +1,4490 @@
+[
+  {
+    "id": "v2_g12_b15_s1_1",
+    "type": "mcq",
+    "status": "published",
+    "topic_id": "g12-b15",
+    "stage": 1,
+    "metadata": {
+      "id6": "2H5N2-1",
+      "grade": 12,
+      "subject_code": "H",
+      "chapter_num": 5,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Mục 1a",
+      "error_tags": [
+        "nham_cong_thuc"
+      ]
+    },
+    "prompt": {
+      "text": "Vectơ $\\vec{u} \\ne \\vec{0}$ được gọi là **vectơ chỉ phương (VTCP)** của đường thẳng $\\Delta$ nếu giá của $\\vec{u}$:",
+      "assets": [
+        "/arena_bank/v2/assets/g12b15_line_vtcp.svg"
+      ]
+    },
+    "interaction_data": {
+      "layout": "list",
+      "options": [
+        {
+          "id": "A",
+          "text": "Song song hoặc trùng với $\\Delta$",
+          "is_true": true
+        },
+        {
+          "id": "B",
+          "text": "Vuông góc với $\\Delta$",
+          "is_true": false
+        },
+        {
+          "id": "C",
+          "text": "Cắt $\\Delta$ tại một điểm bất kì",
+          "is_true": false
+        },
+        {
+          "id": "D",
+          "text": "Chéo với $\\Delta$",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Phân biệt: **pháp tuyến** thì vuông góc, còn **chỉ phương** thì chỉ hướng đi dọc theo đường thẳng.",
+      "Giá của $\\vec{u}$ phải **song song hoặc trùng** với $\\Delta$.",
+      "Chọn đáp án A."
+    ],
+    "solution": {
+      "text": "Vectơ $\\vec{u} \\ne \\vec{0}$ là VTCP của $\\Delta$ khi giá của $\\vec{u}$ song song hoặc trùng với $\\Delta$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Khởi động chuẩn! Đừng nhầm VTCP với VTPT.",
+      "diagnostic_explanation": "Vectơ vuông góc là VTPT (dùng cho mặt phẳng), không phải VTCP của đường thẳng."
+    }
+  },
+  {
+    "id": "v2_g12_b15_s1_2",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b15",
+    "stage": 1,
+    "metadata": {
+      "id6": "2H5N2-2",
+      "grade": 12,
+      "subject_code": "H",
+      "chapter_num": 5,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Ví dụ 2a",
+      "error_tags": [
+        "nham_cong_thuc"
+      ]
+    },
+    "prompt": {
+      "text": "Cho đường thẳng $\\Delta: \\begin{cases} x = -1 + 3t \\\\ y = 1 \\\\ z = 2t \\end{cases}$. Đọc **điểm $M$** thuộc $\\Delta$ (khi $t = 0$) và **VTCP $\\vec{u}$**.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "M(\\placeholder[s1]{};\\; 1;\\; 0)\\;; \\qquad \\vec{u} = (3;\\; \\placeholder[s2]{};\\; \\placeholder[s3]{})",
+      "word_bank": [
+        "-1",
+        "1",
+        "-2",
+        "2",
+        "3",
+        "0"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "-1"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s2",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "0"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s3",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "2"
+          ],
+          "tolerance": 0
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Tọa độ điểm $M$ là các **hằng số tự do** (không gắn $t$): $(-1; 1; 0)$.",
+      "Tọa độ VTCP là **hệ số đứng trước $t$**! Dòng $y = 1 = 1 + 0t$ nên hệ số của $t$ bằng $0$.",
+      "Điền `-1`, `0`, `2`."
+    ],
+    "solution": {
+      "text": "Điểm $M(-1; 1; 0)$ (ứng với $t = 0$) và VTCP $\\vec{u} = (3; 0; 2)$ (hệ số của $t$).",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn Ví dụ 2a SGK! Không quên hệ số $0$ ở dòng $y = 1$.",
+      "diagnostic_explanation": "Lỗi hay gặp nhất: thấy $y = 1$ lại nhầm ghi $b = 1$ vào VTCP thay vì $b = 0$!"
+    }
+  },
+  {
+    "id": "v2_g12_b15_s1_3",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b15",
+    "stage": 1,
+    "metadata": {
+      "id6": "2H5N2-3",
+      "grade": 12,
+      "subject_code": "H",
+      "chapter_num": 5,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Ví dụ 3",
+      "error_tags": [
+        "sai_dau"
+      ]
+    },
+    "prompt": {
+      "text": "Cho đường thẳng $\\Delta: \\dfrac{x - 1}{2} = \\dfrac{y}{3} = \\dfrac{z + 2}{1}$. Đọc điểm $A$ và VTCP $\\vec{u}$ của $\\Delta$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "A(1;\\; \\placeholder[s1]{};\\; \\placeholder[s2]{})\\;; \\qquad \\vec{u} = (\\placeholder[s3]{};\\; 3;\\; 1)",
+      "word_bank": [
+        "2",
+        "0",
+        "1",
+        "-1",
+        "-2"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "0"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s2",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "-2"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s3",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "2"
+          ],
+          "tolerance": 0
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Viết lại dạng chuẩn: $\\dfrac{x - 1}{2} = \\dfrac{y - 0}{3} = \\dfrac{z - (-2)}{1}$.",
+      "Điểm đi qua lấy **trái dấu** với số trên tử: $A(1; 0; -2)$.",
+      "VTCP lấy **3 mẫu số**: $\\vec{u} = (2; 3; 1)$."
+    ],
+    "solution": {
+      "text": "Điểm $A(1; 0; -2)$ và VTCP $\\vec{u} = (2; 3; 1)$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn Ví dụ 3 SGK! Bắt gọn bẫy dấu $+2 \\to -2$.",
+      "diagnostic_explanation": "Luôn nhớ công thức $\\dfrac{x - x_0}{a} = \\dfrac{y - y_0}{b} = \\dfrac{z - z_0}{c}$ nên $z + 2 = z - (-2)$."
+    }
+  },
+  {
+    "id": "v2_g12_b15_s1_4",
+    "type": "mcq",
+    "status": "published",
+    "topic_id": "g12-b15",
+    "stage": 1,
+    "metadata": {
+      "id6": "2H5N2-3",
+      "grade": 12,
+      "subject_code": "H",
+      "chapter_num": 5,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Luyện tập 3",
+      "error_tags": [
+        "sai_dau"
+      ]
+    },
+    "prompt": {
+      "text": "Đường thẳng $\\Delta: \\dfrac{x + 1}{3} = \\dfrac{y - 1}{1} = \\dfrac{z - 2}{5}$ đi qua điểm nào sau đây?",
+      "assets": []
+    },
+    "interaction_data": {
+      "layout": "list",
+      "options": [
+        {
+          "id": "A",
+          "text": "$A(-1; 1; 2)$",
+          "is_true": true
+        },
+        {
+          "id": "B",
+          "text": "$B(1; -1; -2)$",
+          "is_true": false
+        },
+        {
+          "id": "C",
+          "text": "$C(3; 1; 5)$",
+          "is_true": false
+        },
+        {
+          "id": "D",
+          "text": "$D(1; 1; 2)$",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Điểm đọc trên tử phải **đổi dấu** so với biểu thức $x + 1,\\; y - 1,\\; z - 2$.",
+      "Thay thử $A(-1; 1; 2)$: $\\dfrac{-1+1}{3} = \\dfrac{1-1}{1} = \\dfrac{2-2}{5} = 0$ (đúng!).",
+      "Chú ý $(3; 1; 5)$ là VTCP, không phải điểm!"
+    ],
+    "solution": {
+      "text": "Điểm $A(-1; 1; 2)$ làm cả 3 phân số đều bằng $0$, nên $A \\in \\Delta$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn Luyện tập 3 SGK! Không nhầm tử và mẫu.",
+      "diagnostic_explanation": "B bị đổi ngược tất cả dấu; C lấy nhầm VTCP làm điểm đi qua."
+    }
+  },
+  {
+    "id": "v2_g12_b15_s1_5",
+    "type": "swipe_true_false",
+    "status": "published",
+    "topic_id": "g12-b15",
+    "stage": 1,
+    "metadata": {
+      "id6": "2H5N2-1",
+      "grade": 12,
+      "subject_code": "H",
+      "chapter_num": 5,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Mục 1",
+      "error_tags": [
+        "nham_dieu_kien"
+      ]
+    },
+    "prompt": {
+      "text": "Quẹt **Đúng** hoặc **Sai** cho 4 khẳng định về đường thẳng trong không gian $Oxyz$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "statements": [
+        {
+          "stmt_id": "a",
+          "text": "Một đường thẳng có vô số vectơ chỉ phương dạng $k\\vec{u}$ ($k \\ne 0$).",
+          "is_true": true
+        },
+        {
+          "stmt_id": "b",
+          "text": "Mọi đường thẳng trong $Oxyz$ đều viết được dưới dạng phương trình chính tắc.",
+          "is_true": false
+        },
+        {
+          "stmt_id": "c",
+          "text": "Mỗi giá trị của tham số $t$ ứng với duy nhất một điểm trên $\\Delta$.",
+          "is_true": true
+        },
+        {
+          "stmt_id": "d",
+          "text": "Trục $Oz$ có một vectơ chỉ phương là $\\vec{k} = (0; 0; 1)$.",
+          "is_true": true
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Phương trình chính tắc $\\dfrac{x-x_0}{a} = \\dfrac{y-y_0}{b} = \\dfrac{z-z_0}{c}$ đòi hỏi **$a, b, c$ đều khác $0$**!",
+      "Nên nếu đường thẳng có $a = 0$ (như trục $Oz$) thì **không có** PT chính tắc.",
+      "Đáp án: Đ – S – Đ – Đ."
+    ],
+    "solution": {
+      "text": "Ý b) sai vì nếu ít nhất 1 thành phần của VTCP bằng $0$ thì không viết được phương trình chính tắc (không được chia cho $0$).",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Nắm chắc điều kiện tồn tại PT chính tắc!",
+      "diagnostic_explanation": "Chỉ khi $abc \\ne 0$ đường thẳng mới có phương trình chính tắc."
+    }
+  },
+  {
+    "id": "v2_g12_b15_s1_6",
+    "type": "mcq",
+    "status": "published",
+    "topic_id": "g12-b15",
+    "stage": 1,
+    "metadata": {
+      "id6": "2H5N2-1",
+      "grade": 12,
+      "subject_code": "H",
+      "chapter_num": 5,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Ví dụ 1",
+      "error_tags": [
+        "nham_cong_thuc"
+      ]
+    },
+    "prompt": {
+      "text": "Cho hình hộp $ABCD.A'B'C'D'$. Vectơ nào dưới đây **KHÔNG** là vectơ chỉ phương của đường thẳng $BC'$?",
+      "assets": []
+    },
+    "interaction_data": {
+      "layout": "list",
+      "options": [
+        {
+          "id": "A",
+          "text": "$\\overrightarrow{BC'}$",
+          "is_true": false
+        },
+        {
+          "id": "B",
+          "text": "$\\overrightarrow{C'B}$",
+          "is_true": false
+        },
+        {
+          "id": "C",
+          "text": "$\\overrightarrow{AD'}$",
+          "is_true": false
+        },
+        {
+          "id": "D",
+          "text": "$\\overrightarrow{B'C}$",
+          "is_true": true
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Trong hình hộp, mặt $ADD'A' \\parallel BCC'B'$ nên $AD' \\parallel BC'$.",
+      "$\\overrightarrow{BC'}$ và $\\overrightarrow{C'B}$ cùng nằm trên $BC'$ nên đều là VTCP.",
+      "Còn $B'C$ là **đường chéo còn lại** cắt $BC'$!"
+    ],
+    "solution": {
+      "text": "Các vectơ $\\overrightarrow{BC'},\\; \\overrightarrow{C'B},\\; \\overrightarrow{AD'}$ có giá trùng hoặc song song $BC'$. Riêng $\\overrightarrow{B'C}$ cắt $BC'$ nên không phải VTCP.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn Ví dụ 1 SGK!",
+      "diagnostic_explanation": "Hai đường chéo cùng một mặt phẳng hình bình hành thì cắt nhau, không song song."
+    }
+  },
+  {
+    "id": "v2_g12_b15_s1_7",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b15",
+    "stage": 1,
+    "metadata": {
+      "id6": "2H5N2-2",
+      "grade": 12,
+      "subject_code": "H",
+      "chapter_num": 5,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Luyện tập 2a",
+      "error_tags": [
+        "loi_tinh_toan"
+      ]
+    },
+    "prompt": {
+      "text": "Cho $\\Delta: \\begin{cases} x = 2 + t \\\\ y = 3t \\\\ z = 1 + t \\end{cases}$. Tìm tọa độ điểm $M$ thuộc $\\Delta$ ứng với **$t = 2$**.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "x = 2 + 2 = \\placeholder[s1]{}\\;; \\; y = 3 \\cdot 2 = \\placeholder[s2]{}\\;; \\; z = 1 + 2 = \\placeholder[s3]{}",
+      "word_bank": [
+        "4",
+        "6",
+        "2",
+        "1",
+        "5",
+        "3"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "4"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s2",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "6"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s3",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "3"
+          ],
+          "tolerance": 0
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Thay thẳng $t = 2$ vào cả 3 phương trình.",
+      "$x = 4,\\; y = 6,\\; z = 3$.",
+      "Điền `4`, `6`, `3`."
+    ],
+    "solution": {
+      "text": "Với $t = 2$: $M(4; 6; 3) \\in \\Delta$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! Mỗi giá trị $t$ tạo đúng 1 điểm trên đường thẳng.",
+      "diagnostic_explanation": "Cẩn thận thay cùng một giá trị $t = 2$ cho cả $x, y, z$."
+    }
+  },
+  {
+    "id": "v2_g12_b15_drill_1",
+    "type": "speed_match",
+    "status": "published",
+    "topic_id": "g12-b15",
+    "stage": 1,
+    "metadata": {
+      "id6": "2H5N2-1",
+      "grade": 12,
+      "subject_code": "H",
+      "chapter_num": 5,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Tổng hợp Bài 15",
+      "error_tags": [
+        "nham_cong_thuc"
+      ],
+      "node_role": "drill"
+    },
+    "prompt": {
+      "text": "Ghép nhanh 4 khái niệm ở cột trái với **công thức đúng** ở cột phải.",
+      "assets": []
+    },
+    "interaction_data": {
+      "time_limit_sec": 35,
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "Phương trình chính tắc ($abc \\ne 0$)",
+          "right": "$\\dfrac{x-x_0}{a} = \\dfrac{y-y_0}{b} = \\dfrac{z-z_0}{c}$"
+        },
+        {
+          "id": "p2",
+          "left": "Hai đường thẳng vuông góc",
+          "right": "$\\vec{u}_1 \\cdot \\vec{u}_2 = 0$"
+        },
+        {
+          "id": "p3",
+          "left": "Hai đường thẳng chéo nhau",
+          "right": "$\\overrightarrow{A_1A_2}\\cdot[\\vec{u}_1,\\vec{u}_2] \\ne 0$"
+        },
+        {
+          "id": "p4",
+          "left": "VTCP của đường thẳng qua $A, B$",
+          "right": "$\\vec{u} = \\overrightarrow{AB}$"
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Cặp có chữ \"vuông góc\" ứng với tích vô hướng bằng $0$.",
+      "Cặp có chữ \"chéo nhau\" ứng với tích hỗn tạp khác $0$.",
+      "Cặp chính tắc là 3 phân số bằng nhau."
+    ],
+    "solution": {
+      "text": "Chính tắc $\\to 3$ phân số bằng nhau; vuông góc $\\to \\vec{u}_1\\cdot\\vec{u}_2=0$; chéo nhau $\\to \\overrightarrow{A_1A_2}\\cdot[\\vec{u}_1,\\vec{u}_2]\\ne 0$; qua $A,B \\to \\overrightarrow{AB}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "4/4 siêu tốc! Khung công thức Bài 15 đã đóng đinh.",
+      "diagnostic_explanation": "Nhớ dấu $\\ne 0$ là **chéo nhau**, còn $= 0$ (khi không cùng phương) là **cắt nhau**."
+    }
+  },
+  {
+    "id": "v2_g12_b15_drill_2",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b15",
+    "stage": 1,
+    "metadata": {
+      "id6": "2H5N2-3",
+      "grade": 12,
+      "subject_code": "H",
+      "chapter_num": 5,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Mục 1c",
+      "error_tags": [
+        "sai_dau"
+      ],
+      "node_role": "drill"
+    },
+    "prompt": {
+      "text": "Hoàn thiện **phương trình chính tắc** của đường thẳng đi qua $A(x_0; y_0; z_0)$ với VTCP $\\vec{u} = (a; b; c)$ ($abc \\ne 0$).",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "\\dfrac{x - \\placeholder[s1]{}}{a} = \\dfrac{y - y_0}{\\placeholder[s2]{}} = \\dfrac{z - z_0}{\\placeholder[s3]{}}",
+      "word_bank": [
+        "x_0",
+        "b",
+        "y_0",
+        "c",
+        "z_0",
+        "a"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "x_0"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s2",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "b"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s3",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "c"
+          ],
+          "tolerance": 0
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Trên tử luôn là $(x - x_0),\\; (y - y_0),\\; (z - z_0)$ — tọa độ **điểm đi qua**.",
+      "Dưới mẫu luôn là $a,\\; b,\\; c$ — tọa độ **VTCP**.",
+      "Chọn `x_0`, `b`, `c`."
+    ],
+    "solution": {
+      "text": "PT chính tắc: $\\dfrac{x - x_0}{a} = \\dfrac{y - y_0}{b} = \\dfrac{z - z_0}{c}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Nhớ chuẩn trên tử là điểm, dưới mẫu là VTCP!",
+      "diagnostic_explanation": "Cẩn thận đừng để lộn $a$ lên tử hay $y_0$ xuống mẫu."
+    }
+  },
+  {
+    "id": "v2_g12_b15_drill_3",
+    "type": "bucket_sorting",
+    "status": "published",
+    "topic_id": "g12-b15",
+    "stage": 1,
+    "metadata": {
+      "id6": "2H5N2-3",
+      "grade": 12,
+      "subject_code": "H",
+      "chapter_num": 5,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Mục 1b & 1c",
+      "error_tags": [
+        "nham_dieu_kien"
+      ],
+      "node_role": "drill"
+    },
+    "prompt": {
+      "text": "Phân loại 4 đường thẳng vào đúng giỏ: **Có PT chính tắc** hay **Không có PT chính tắc**.",
+      "assets": []
+    },
+    "interaction_data": {
+      "buckets": [
+        {
+          "id": "yes",
+          "label": "Có PT chính tắc"
+        },
+        {
+          "id": "no",
+          "label": "Không có PT chính tắc"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "content": "$\\vec{u} = (2; -1; 3)$",
+          "correct_bucket_id": "yes"
+        },
+        {
+          "id": "i2",
+          "content": "$\\vec{u} = (1; 0; 2)$",
+          "correct_bucket_id": "no"
+        },
+        {
+          "id": "i3",
+          "content": "$\\vec{u} = (-1; -2; -5)$",
+          "correct_bucket_id": "yes"
+        },
+        {
+          "id": "i4",
+          "content": "Trục $Ox$: $\\vec{i} = (1; 0; 0)$",
+          "correct_bucket_id": "no"
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Cứ có **ít nhất một tọa độ bằng $0$** trong VTCP là không viết được PT chính tắc (vì không chia được cho $0$).",
+      "Cả 3 tọa độ đều khác $0$ thì viết được PT chính tắc.",
+      "Phân loại $(2;-1;3), (-1;-2;-5)$ vào giỏ Có; hai thẻ còn lại vào giỏ Không."
+    ],
+    "solution": {
+      "text": "PT chính tắc yêu cầu $abc \\ne 0$, nên $(1;0;2)$ và $(1;0;0)$ không có PT chính tắc.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Tỉnh táo tuyệt đối với số $0$ ở mẫu!",
+      "diagnostic_explanation": "Các số âm như $-1, -2, -5$ hoàn toàn nằm dưới mẫu được."
+    }
+  },
+  {
+    "id": "v2_g12_b15_drill_4",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b15",
+    "stage": 1,
+    "metadata": {
+      "id6": "2H5N2-4",
+      "grade": 12,
+      "subject_code": "H",
+      "chapter_num": 5,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Mục 2",
+      "error_tags": [
+        "nham_cong_thuc"
+      ],
+      "node_role": "drill"
+    },
+    "prompt": {
+      "text": "Hoàn thiện điều kiện để hai đường thẳng $\\Delta_1, \\Delta_2$ có VTCP $\\vec{u}_1 = (a_1; b_1; c_1)$ và $\\vec{u}_2 = (a_2; b_2; c_2)$ **vuông góc** nhau.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "\\Delta_1 \\perp \\Delta_2 \\iff \\vec{u}_1 \\cdot \\vec{u}_2 = \\placeholder[s1]{} \\iff a_1 a_2 + b_1 b_2 + \\placeholder[s2]{} = 0",
+      "word_bank": [
+        "c_1 c_2",
+        "c_1 + c_2",
+        "0",
+        "1"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "0"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s2",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "c_1 c_2"
+          ],
+          "tolerance": 0
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Hai vectơ vuông góc khi **tích vô hướng bằng $0$**.",
+      "Công thức tích vô hướng nhân từng cặp cùng tên rồi cộng lại: $a_1a_2 + b_1b_2 + c_1c_2$.",
+      "Điền `0` và `c_1 c_2`."
+    ],
+    "solution": {
+      "text": "$\\Delta_1 \\perp \\Delta_2 \\iff a_1a_2 + b_1b_2 + c_1c_2 = 0$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn không cần chỉnh!",
+      "diagnostic_explanation": "Đừng nhầm tích vô hướng với phép cộng $c_1 + c_2$."
+    }
+  },
+  {
+    "id": "v2_g12_b15_drill_5",
+    "type": "elimination_drill",
+    "status": "published",
+    "topic_id": "g12-b15",
+    "stage": 1,
+    "metadata": {
+      "id6": "2H5N2-1",
+      "grade": 12,
+      "subject_code": "H",
+      "chapter_num": 5,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "Exambank 2H5N2-1",
+      "error_tags": [
+        "nham_cong_thuc"
+      ],
+      "node_role": "drill"
+    },
+    "prompt": {
+      "text": "Đường thẳng $d$ có VTCP $\\vec{u} = (2; -4; 6)$. Trong 15 giây, gạch bỏ **2 vectơ KHÔNG là VTCP** của $d$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "layout": "text_list",
+      "time_limit_sec": 15,
+      "eliminate_count": 2,
+      "options": [
+        {
+          "id": "A",
+          "text": "$(1; -2; 3)$",
+          "is_obviously_wrong": false
+        },
+        {
+          "id": "B",
+          "text": "$(-1; 2; -3)$",
+          "is_obviously_wrong": false
+        },
+        {
+          "id": "C",
+          "text": "$(1; 2; 3)$",
+          "is_obviously_wrong": true
+        },
+        {
+          "id": "D",
+          "text": "$(2; 4; -6)$",
+          "is_obviously_wrong": true
+        }
+      ]
+    },
+    "socratic_hints": [
+      "VTCP hợp lệ phải **cùng phương** với $(2; -4; 6)$, tức cả 3 tọa độ chia cho cùng 1 số.",
+      "A là $\\dfrac{1}{2}\\vec{u}$, B là $-\\dfrac{1}{2}\\vec{u}$ (đều hợp lệ).",
+      "Gạch bỏ C và D (sai dấu giữa!)."
+    ],
+    "solution": {
+      "text": "A và B tỉ lệ đúng với $(2; -4; 6)$; C và D bị sai dấu nên không cùng phương với $\\vec{u}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Phản xạ tỉ lệ vectơ cực chuẩn!",
+      "diagnostic_explanation": "Chỉ cần 1 tọa độ lệch dấu là vectơ không còn cùng phương."
+    }
+  },
+  {
+    "id": "v2_g12_b15_drill_6",
+    "type": "mcq",
+    "status": "published",
+    "topic_id": "g12-b15",
+    "stage": 1,
+    "metadata": {
+      "id6": "2H5N2-3",
+      "grade": 12,
+      "subject_code": "H",
+      "chapter_num": 5,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "Exambank 2H5N2-3",
+      "error_tags": [
+        "sai_dau"
+      ],
+      "node_role": "drill"
+    },
+    "prompt": {
+      "text": "Bẫy dấu! Đường thẳng $d: \\dfrac{1 - x}{2} = \\dfrac{y}{3} = \\dfrac{z + 1}{-1}$ có một vectơ chỉ phương là:",
+      "assets": []
+    },
+    "interaction_data": {
+      "layout": "list",
+      "options": [
+        {
+          "id": "A",
+          "text": "$(-2; 3; -1)$",
+          "is_true": true
+        },
+        {
+          "id": "B",
+          "text": "$(2; 3; -1)$",
+          "is_true": false
+        },
+        {
+          "id": "C",
+          "text": "$(1; 0; -1)$",
+          "is_true": false
+        },
+        {
+          "id": "D",
+          "text": "$(-2; 0; -1)$",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Phân số đầu tiên chưa đúng chuẩn: **$(1 - x)$** chứ không phải $(x - 1)$!",
+      "Đổi cả tử và mẫu: $\\dfrac{1 - x}{2} = \\dfrac{x - 1}{-2}$.",
+      "Do đó VTCP là $(-2; 3; -1)$."
+    ],
+    "solution": {
+      "text": "$\\dfrac{1 - x}{2} = \\dfrac{x - 1}{-2}$ nên $\\vec{u} = (-2; 3; -1)$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Quá tỉnh táo! Không sập bẫy $(1 - x)$ kinh điển.",
+      "diagnostic_explanation": "Trước khi đọc VTCP từ PT chính tắc, luôn kiểm tra hệ số trước $x, y, z$ phải là $+1$!"
+    }
+  },
+  {
+    "id": "v2_g12_b15_drill_7",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b15",
+    "stage": 1,
+    "metadata": {
+      "id6": "2H5N2-2",
+      "grade": 12,
+      "subject_code": "H",
+      "chapter_num": 5,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Luyện tập 2b",
+      "error_tags": [
+        "nham_cong_thuc"
+      ],
+      "node_role": "drill"
+    },
+    "prompt": {
+      "text": "Viết PT tham số đường thẳng đi qua **gốc tọa độ $O(0; 0; 0)$** và có VTCP $\\vec{v} = (1; 3; 1)$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "x = \\placeholder[s1]{}\\;; \\quad y = \\placeholder[s2]{}\\;; \\quad z = \\placeholder[s3]{}",
+      "word_bank": [
+        "t",
+        "0",
+        "3t",
+        "3 + t",
+        "1 + t"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "t"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s2",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "3t"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s3",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "t"
+          ],
+          "tolerance": 0
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Đi qua $O(0; 0; 0)$ nên cả 3 hằng số tự do đều bằng $0$.",
+      "Nhân tọa độ $\\vec{v} = (1; 3; 1)$ với tham số $t$.",
+      "Được $x = t,\\; y = 3t,\\; z = t$."
+    ],
+    "solution": {
+      "text": "$\\begin{cases} x = t \\\\ y = 3t \\\\ z = t \\end{cases}$ ($t \\in \\mathbb{R}$).",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Gọn đẹp! Chuẩn Luyện tập 2b SGK.",
+      "diagnostic_explanation": "Cẩn thận đừng viết nhầm $1 + t$ (khi đó điểm đi qua là $(1;3;0)$ chứ không phải gốc $O$)."
+    }
+  },
+  {
+    "id": "v2_g12_b15_p1_1",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b15",
+    "stage": 2,
+    "metadata": {
+      "id6": "2H5N2-2",
+      "grade": 12,
+      "subject_code": "H",
+      "chapter_num": 5,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Ví dụ 2b",
+      "error_tags": [
+        "nham_cong_thuc"
+      ],
+      "node_role": "practice_1"
+    },
+    "prompt": {
+      "text": "Viết PT tham số đường thẳng $\\Delta'$ đi qua $A(2; 1; 0)$ và có VTCP $\\vec{v} = (3; 0; 2)$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "x = 2 + \\placeholder[s1]{}\\;; \\quad y = \\placeholder[s2]{}\\;; \\quad z = \\placeholder[s3]{}",
+      "word_bank": [
+        "0",
+        "2s",
+        "1 + s",
+        "1",
+        "3s"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "3s"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s2",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "1"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s3",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "2s"
+          ],
+          "tolerance": 0
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Dùng tham số $s$: hằng số là tọa độ $A(2; 1; 0)$, hệ số của $s$ là $\\vec{v}(3; 0; 2)$.",
+      "Vì $b = 0$ nên $y = 1 + 0s = 1$.",
+      "Điền `3s`, `1`, `2s`."
+    ],
+    "solution": {
+      "text": "$\\Delta': \\begin{cases} x = 2 + 3s \\\\ y = 1 \\\\ z = 2s \\end{cases}$ ($s \\in \\mathbb{R}$).",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn Ví dụ 2b SGK!",
+      "diagnostic_explanation": "Hệ số của $s$ ở dòng $y$ là $0$ nên $y$ luôn cố định bằng $1$."
+    }
+  },
+  {
+    "id": "v2_g12_b15_p1_2",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b15",
+    "stage": 2,
+    "metadata": {
+      "id6": "2H5N2-3",
+      "grade": 12,
+      "subject_code": "H",
+      "chapter_num": 5,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Ví dụ 4",
+      "error_tags": [
+        "sai_dau"
+      ],
+      "node_role": "practice_1"
+    },
+    "prompt": {
+      "text": "Hoàn thiện PT chính tắc đường thẳng $\\Delta$ đi qua $M(1; -2; 4)$ và có VTCP $\\vec{u} = (3; -5; 1)$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "\\dfrac{x - 1}{3} = \\dfrac{y + \\placeholder[s1]{}}{\\placeholder[s2]{}} = \\dfrac{z - 4}{\\placeholder[s3]{}}",
+      "word_bank": [
+        "-5",
+        "1",
+        "4",
+        "5",
+        "-2",
+        "2"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "2"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s2",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "-5"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s3",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "1"
+          ],
+          "tolerance": 0
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Điểm $M(1; -2; 4)$: $y - (-2) = y + 2$.",
+      "VTCP $\\vec{u} = (3; -5; 1)$ đi thẳng xuống dưới mẫu.",
+      "Chọn `2`, `-5`, `1`."
+    ],
+    "solution": {
+      "text": "$\\dfrac{x - 1}{3} = \\dfrac{y + 2}{-5} = \\dfrac{z - 4}{1}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn Ví dụ 4 SGK! Phân số đẹp như in sách.",
+      "diagnostic_explanation": "Cẩn thận dấu $y - (-2) = y + 2$ và giữ dấu âm $-5$ ở mẫu."
+    }
+  },
+  {
+    "id": "v2_g12_b15_p1_3",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b15",
+    "stage": 2,
+    "metadata": {
+      "id6": "2H5H2-3",
+      "grade": 12,
+      "subject_code": "H",
+      "chapter_num": 5,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Luyện tập 4",
+      "error_tags": [
+        "sai_dau"
+      ],
+      "node_role": "practice_1"
+    },
+    "prompt": {
+      "text": "Hoàn thiện PT chính tắc đường thẳng $\\Delta$ đi qua $A(2; -1; 0)$ và có VTCP $\\vec{u} = (-1; 2; 3)$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "\\dfrac{x - \\placeholder[s1]{}}{-1} = \\dfrac{y + 1}{\\placeholder[s2]{}} = \\dfrac{\\placeholder[s3]{}}{3}",
+      "word_bank": [
+        "-2",
+        "z",
+        "z - 1",
+        "2",
+        "-1"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "2"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s2",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "2"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s3",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "z"
+          ],
+          "tolerance": 0
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Hoành độ điểm $A$ là $2$ nên tử đầu là $x - 2$.",
+      "Tung độ VTCP là $2$ nên mẫu giữa là $2$.",
+      "Cao độ điểm $A$ là $0$ nên tử cuối chỉ là $z$."
+    ],
+    "solution": {
+      "text": "$\\dfrac{x - 2}{-1} = \\dfrac{y + 1}{2} = \\dfrac{z}{3}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn Luyện tập 4 SGK!",
+      "diagnostic_explanation": "Đừng nhầm $z - 0$ thành $z - 1$."
+    }
+  },
+  {
+    "id": "v2_g12_b15_p1_4",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b15",
+    "stage": 2,
+    "metadata": {
+      "id6": "2H5H2-3",
+      "grade": 12,
+      "subject_code": "H",
+      "chapter_num": 5,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Ví dụ 6",
+      "error_tags": [
+        "loi_tinh_toan"
+      ],
+      "node_role": "practice_1"
+    },
+    "prompt": {
+      "text": "Viết PT chính tắc đường thẳng đi qua hai điểm $A(1; 2; -1)$ và $B(2; 4; 0)$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "\\overrightarrow{AB} = (1;\\; \\placeholder[s1]{};\\; 1) \\implies \\dfrac{x - 1}{1} = \\dfrac{y - 2}{\\placeholder[s2]{}} = \\dfrac{z + \\placeholder[s3]{}}{1}",
+      "word_bank": [
+        "-2",
+        "2",
+        "4",
+        "-1",
+        "1"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "2"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s2",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "2"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s3",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "1"
+          ],
+          "tolerance": 0
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Tính VTCP: $\\overrightarrow{AB} = B - A = (2-1;\\; 4-2;\\; 0-(-1)) = (1; 2; 1)$.",
+      "Lấy điểm $A(1; 2; -1)$ đặt lên tử: $x-1,\\; y-2,\\; z+1$.",
+      "Điền `2`, `2`, `1`."
+    ],
+    "solution": {
+      "text": "$\\overrightarrow{AB} = (1; 2; 1) \\Rightarrow \\dfrac{x - 1}{1} = \\dfrac{y - 2}{2} = \\dfrac{z + 1}{1}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn Ví dụ 6 SGK! Thay thử $B(2; 4; 0)$ được $1 = 1 = 1$.",
+      "diagnostic_explanation": "Luôn thay thử điểm $B$ sau khi viết xong để đảm bảo không tính sai $\\overrightarrow{AB}$."
+    }
+  },
+  {
+    "id": "v2_g12_b15_p1_5",
+    "type": "mcq",
+    "status": "published",
+    "topic_id": "g12-b15",
+    "stage": 2,
+    "metadata": {
+      "id6": "2H5H2-2",
+      "grade": 12,
+      "subject_code": "H",
+      "chapter_num": 5,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Luyện tập 6",
+      "error_tags": [
+        "nham_dieu_kien"
+      ],
+      "node_role": "practice_1"
+    },
+    "prompt": {
+      "text": "Đường thẳng đi qua hai điểm $A(2; 1; 3)$ và $B(2; 4; 6)$ có VTCP rút gọn $(0; 1; 1)$. Khẳng định nào **đúng**?",
+      "assets": []
+    },
+    "interaction_data": {
+      "layout": "list",
+      "options": [
+        {
+          "id": "A",
+          "text": "Không có PT chính tắc; PT tham số là $x = 2,\\; y = 1 + t,\\; z = 3 + t$",
+          "is_true": true
+        },
+        {
+          "id": "B",
+          "text": "Có PT chính tắc $\\dfrac{x - 2}{0} = \\dfrac{y - 1}{1} = \\dfrac{z - 3}{1}$",
+          "is_true": false
+        },
+        {
+          "id": "C",
+          "text": "PT tham số là $x = 2 + t,\\; y = 1 + t,\\; z = 3 + t$",
+          "is_true": false
+        },
+        {
+          "id": "D",
+          "text": "Song song với trục $Ox$",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "VTCP $\\overrightarrow{AB} = (0; 3; 3) = 3(0; 1; 1)$ có **hoành độ bằng $0$**!",
+      "Không được phép đặt số $0$ dưới mẫu số của PT chính tắc!",
+      "Vậy chỉ viết được PT tham số $x = 2,\\; y = 1 + t,\\; z = 3 + t$."
+    ],
+    "solution": {
+      "text": "Vì $a = 0$ nên không có PT chính tắc; PT tham số là $x = 2,\\; y = 1 + t,\\; z = 3 + t$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn Luyện tập 6 SGK! Né gọn bẫy chia cho $0$.",
+      "diagnostic_explanation": "Cách viết $\\dfrac{x - 2}{0}$ là sai chuẩn SGK vì mẫu số phải khác $0$."
+    }
+  },
+  {
+    "id": "v2_g12_b15_p1_6",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b15",
+    "stage": 2,
+    "metadata": {
+      "id6": "2H5H2-3",
+      "grade": 12,
+      "subject_code": "H",
+      "chapter_num": 5,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Bài 5.11",
+      "error_tags": [
+        "nham_cong_thuc"
+      ],
+      "node_role": "practice_1"
+    },
+    "prompt": {
+      "text": "Viết PT chính tắc đường thẳng $\\Delta$ đi qua $A(1; 1; 2)$ và **song song** với $d: \\dfrac{x - 3}{2} = \\dfrac{y - 1}{1} = \\dfrac{z + 5}{3}$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "\\dfrac{x - 1}{\\placeholder[s1]{}} = \\dfrac{y - \\placeholder[s2]{}}{1} = \\dfrac{z - 2}{\\placeholder[s3]{}}",
+      "word_bank": [
+        "1",
+        "3",
+        "2",
+        "-1",
+        "-5"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "2"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s2",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "1"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s3",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "3"
+          ],
+          "tolerance": 0
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Vì $\\Delta \\parallel d$ nên $\\Delta$ nhận luôn VTCP của $d$ là $\\vec{u} = (2; 1; 3)$.",
+      "Đi qua $A(1; 1; 2)$ đặt lên tử: $x-1,\\; y-1,\\; z-2$.",
+      "Điền `2`, `1`, `3`."
+    ],
+    "solution": {
+      "text": "$\\Delta \\parallel d$ nên có cùng VTCP $(2; 1; 3)$ và qua $A(1; 1; 2)$: $\\dfrac{x - 1}{2} = \\dfrac{y - 1}{1} = \\dfrac{z - 2}{3}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn Bài 5.11 SGK!",
+      "diagnostic_explanation": "Đừng lấy điểm $(3; 1; -5)$ của $d$ thay vào đường thẳng $\\Delta$."
+    }
+  },
+  {
+    "id": "v2_g12_b15_p1_7",
+    "type": "mcq",
+    "status": "published",
+    "topic_id": "g12-b15",
+    "stage": 2,
+    "metadata": {
+      "id6": "2H5V2-2",
+      "grade": 12,
+      "subject_code": "H",
+      "chapter_num": 5,
+      "difficulty": "van_dung",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 20,
+      "source": "SGK KNTT 2026 - Ví dụ 5",
+      "error_tags": [
+        "nham_cong_thuc"
+      ],
+      "node_role": "practice_1"
+    },
+    "prompt": {
+      "text": "Đường thẳng $\\Delta$ đi qua $M(-1; 4; 5)$ và **vuông góc với mặt phẳng** $(\\alpha): 3x + 2y = 0$ có phương trình tham số là:",
+      "assets": []
+    },
+    "interaction_data": {
+      "layout": "list",
+      "options": [
+        {
+          "id": "A",
+          "text": "$x = -1 + 3t,\\; y = 4 + 2t,\\; z = 5$",
+          "is_true": true
+        },
+        {
+          "id": "B",
+          "text": "$x = -1 + 3t,\\; y = 4 + 2t,\\; z = 5 + t$",
+          "is_true": false
+        },
+        {
+          "id": "C",
+          "text": "$x = 3 - t,\\; y = 2 + 4t,\\; z = 5t$",
+          "is_true": false
+        },
+        {
+          "id": "D",
+          "text": "$x = -1 + 2t,\\; y = 4 - 3t,\\; z = 5$",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Đường thẳng $\\Delta \\perp (\\alpha)$ nên nhận **VTPT của $(\\alpha)$** làm **VTCP của $\\Delta$**!",
+      "$(\\alpha): 3x + 2y + 0z = 0$ có $\\vec{n} = (3; 2; 0)$.",
+      "Thay $M(-1; 4; 5)$ và $\\vec{u} = (3; 2; 0)$ được đáp án A."
+    ],
+    "solution": {
+      "text": "$\\vec{u}_\\Delta = \\vec{n}_\\alpha = (3; 2; 0)$. Qua $M(-1; 4; 5)$: $x = -1 + 3t,\\; y = 4 + 2t,\\; z = 5$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn Ví dụ 5 SGK! Chú ý $\\Delta$ không có PT chính tắc vì $c = 0$.",
+      "diagnostic_explanation": "Khuyết $z$ trong $(\\alpha)$ nghĩa là hệ số $c = 0$, không phải $c = 1$ (B)."
+    }
+  },
+  {
+    "id": "v2_g12_b15_p2_1",
+    "type": "mcq",
+    "status": "published",
+    "topic_id": "g12-b15",
+    "stage": 2,
+    "metadata": {
+      "id6": "2H5N2-2",
+      "grade": 12,
+      "subject_code": "H",
+      "chapter_num": 5,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "Exambank 2H5N2-2",
+      "error_tags": [
+        "sai_dau"
+      ],
+      "node_role": "practice_2"
+    },
+    "prompt": {
+      "text": "Điểm nào sau đây thuộc đường thẳng $d: \\begin{cases} x = 1 - t \\\\ y = 2 + 3t \\\\ z = -1 + 2t \\end{cases}$?",
+      "assets": []
+    },
+    "interaction_data": {
+      "layout": "list",
+      "options": [
+        {
+          "id": "A",
+          "text": "$P(0; 5; 1)$",
+          "is_true": true
+        },
+        {
+          "id": "B",
+          "text": "$Q(0; 5; -1)$",
+          "is_true": false
+        },
+        {
+          "id": "C",
+          "text": "$R(-1; 3; 2)$",
+          "is_true": false
+        },
+        {
+          "id": "D",
+          "text": "$S(1; 2; 1)$",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Thử $t = 1$: $x = 0,\\; y = 5,\\; z = 1$.",
+      "Với $R(-1; 3; 2)$ thì đó chỉ là VTCP, không phải điểm thuộc $d$.",
+      "Chọn $P(0; 5; 1)$ (đáp án A)."
+    ],
+    "solution": {
+      "text": "Ứng với $t = 1$, ta có $x = 0,\\; y = 5,\\; z = 1 \\Rightarrow P(0; 5; 1) \\in d$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Thử nhanh 1 giây ra ngay $P(0; 5; 1)$!",
+      "diagnostic_explanation": "Ba tọa độ phải cho **cùng một giá trị $t$** thì điểm mới thuộc đường thẳng."
+    }
+  },
+  {
+    "id": "v2_g12_b15_p2_2",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b15",
+    "stage": 2,
+    "metadata": {
+      "id6": "2H5N2-2",
+      "grade": 12,
+      "subject_code": "H",
+      "chapter_num": 5,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "Exambank 2H5N2-3",
+      "error_tags": [
+        "sai_dau"
+      ],
+      "node_role": "practice_2"
+    },
+    "prompt": {
+      "text": "Chuyển đường thẳng chính tắc $d: \\dfrac{x - 1}{2} = \\dfrac{y + 2}{3} = \\dfrac{z}{1}$ sang dạng tham số (đặt cả 3 phân số bằng $t$).",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "x = \\placeholder[s1]{} + 2t\\;; \\quad y = \\placeholder[s2]{} + 3t\\;; \\quad z = \\placeholder[s3]{}",
+      "word_bank": [
+        "0",
+        "t",
+        "-1",
+        "1",
+        "2",
+        "-2"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "1"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s2",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "-2"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s3",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "t"
+          ],
+          "tolerance": 0
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Từ $\\dfrac{x - 1}{2} = t \\Rightarrow x = 1 + 2t$.",
+      "Từ $\\dfrac{y + 2}{3} = t \\Rightarrow y = -2 + 3t$.",
+      "Từ $\\dfrac{z}{1} = t \\Rightarrow z = t$."
+    ],
+    "solution": {
+      "text": "$\\begin{cases} x = 1 + 2t \\\\ y = -2 + 3t \\\\ z = t \\end{cases}$ ($t \\in \\mathbb{R}$).",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuyển đổi chính tắc $\\to$ tham số mượt như nhung!",
+      "diagnostic_explanation": "Cẩn thận khi chuyển vế $+2$ sang phải phải đổi dấu thành $-2$."
+    }
+  },
+  {
+    "id": "v2_g12_b15_p2_3",
+    "type": "spot_the_mistake",
+    "status": "published",
+    "topic_id": "g12-b15",
+    "stage": 2,
+    "metadata": {
+      "id6": "2H5H2-3",
+      "grade": 12,
+      "subject_code": "H",
+      "chapter_num": 5,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "Exambank 2H5H2-3",
+      "error_tags": [
+        "sai_dau"
+      ],
+      "node_role": "practice_2"
+    },
+    "prompt": {
+      "text": "Xét bài giải viết PT chính tắc của $d$ qua $A(2; -3; 1)$ có VTCP $\\vec{u} = (1; 4; -2)$. **Bài giải này sai từ bước nào?**",
+      "assets": []
+    },
+    "interaction_data": {
+      "solution_lines": [
+        {
+          "id": "L1",
+          "content": "Áp dụng công thức $\\dfrac{x - x_0}{a} = \\dfrac{y - y_0}{b} = \\dfrac{z - z_0}{c}$."
+        },
+        {
+          "id": "L2",
+          "content": "Thay số: $\\dfrac{x - 2}{1} = \\dfrac{y - 3}{4} = \\dfrac{z - 1}{-2}$."
+        },
+        {
+          "id": "L3",
+          "content": "Kết luận phương trình trên là PT chính tắc của $d$."
+        }
+      ],
+      "mistake_line_id": "L2",
+      "corrected_line": "Vì $y_0 = -3$ nên $y - (-3) = y + 3$: $\\dfrac{x - 2}{1} = \\dfrac{y + 3}{4} = \\dfrac{z - 1}{-2}$."
+    },
+    "socratic_hints": [
+      "Kiểm tra dấu của tọa độ điểm $A(2; -3; 1)$ khi thay vào $y - y_0$.",
+      "Trừ đi $-3$ phải thành **$+3$**, không phải $-3$!",
+      "Chạm vào dòng L2."
+    ],
+    "solution": {
+      "text": "Dòng L2 sai dấu $y - 3$, đúng phải là $y - (-3) = y + 3$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Soi chuẩn bẫy dấu $y - y_0$!",
+      "diagnostic_explanation": "Cách chắc nhất: thay lại điểm $A(2; -3; 1)$ xem cả 3 tử số có cùng $= 0$ không."
+    }
+  },
+  {
+    "id": "v2_g12_b15_p2_4",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b15",
+    "stage": 2,
+    "metadata": {
+      "id6": "2H5H2-3",
+      "grade": 12,
+      "subject_code": "H",
+      "chapter_num": 5,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Bài 5.12",
+      "error_tags": [
+        "nham_cong_thuc"
+      ],
+      "node_role": "practice_2"
+    },
+    "prompt": {
+      "text": "Viết PT chính tắc đường thẳng $\\Delta$ đi qua $A(2; -1; 4)$ và **vuông góc** $(P): x + 3y - z - 1 = 0$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "\\dfrac{x - 2}{\\placeholder[s1]{}} = \\dfrac{y + \\placeholder[s2]{}}{3} = \\dfrac{z - 4}{\\placeholder[s3]{}}",
+      "word_bank": [
+        "-1",
+        "3",
+        "1"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "1"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s2",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "1"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s3",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "-1"
+          ],
+          "tolerance": 0
+        }
+      ]
+    },
+    "socratic_hints": [
+      "$\\Delta \\perp (P) \\Rightarrow \\vec{u}_\\Delta = \\vec{n}_P = (1; 3; -1)$.",
+      "Qua $A(2; -1; 4)$: $x-2,\\; y+1,\\; z-4$.",
+      "Điền `1`, `1`, `-1`."
+    ],
+    "solution": {
+      "text": "$\\dfrac{x - 2}{1} = \\dfrac{y + 1}{3} = \\dfrac{z - 4}{-1}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn Bài 5.12 SGK!",
+      "diagnostic_explanation": "Cẩn thận giữ dấu $-1$ ở mẫu của $z$."
+    }
+  },
+  {
+    "id": "v2_g12_b15_p2_5",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b15",
+    "stage": 2,
+    "metadata": {
+      "id6": "2H5H2-4",
+      "grade": 12,
+      "subject_code": "H",
+      "chapter_num": 5,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "Exambank 2H5H2-4",
+      "error_tags": [
+        "loi_tinh_toan"
+      ],
+      "node_role": "practice_2"
+    },
+    "prompt": {
+      "text": "Tìm giao điểm $I$ của đường thẳng $d: \\begin{cases} x = 1 + t \\\\ y = 2 - t \\\\ z = 4 + 2t \\end{cases}$ với mặt phẳng **$(Oxy)$**.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "z = 0 \\iff 4 + 2t = 0 \\implies t = \\placeholder[s1]{} \\implies I(\\placeholder[s2]{};\\; \\placeholder[s3]{};\\; 0)",
+      "word_bank": [
+        "0",
+        "4",
+        "-1",
+        "-2",
+        "3",
+        "2"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "-2"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s2",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "-1"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s3",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "4"
+          ],
+          "tolerance": 0
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Mặt phẳng $(Oxy)$ có phương trình $z = 0$.",
+      "Giải $4 + 2t = 0 \\iff t = -2$.",
+      "Thay $t = -2$: $x = 1 - 2 = -1,\\; y = 2 - (-2) = 4$."
+    ],
+    "solution": {
+      "text": "$4 + 2t = 0 \\Rightarrow t = -2 \\Rightarrow I(-1; 4; 0)$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Gọn đẹp! $I(-1; 4; 0)$.",
+      "diagnostic_explanation": "Cẩn thận $2 - (-2) = 4$ (đừng tính thành $0$)."
+    }
+  },
+  {
+    "id": "v2_g12_b15_p2_6",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b15",
+    "stage": 2,
+    "metadata": {
+      "id6": "2H5H2-4",
+      "grade": 12,
+      "subject_code": "H",
+      "chapter_num": 5,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "Exambank 2H5H2-4",
+      "error_tags": [
+        "loi_tinh_toan"
+      ],
+      "node_role": "practice_2"
+    },
+    "prompt": {
+      "text": "Tìm giao điểm $M$ của $d: \\begin{cases} x = 1 + t \\\\ y = 2 + t \\\\ z = t \\end{cases}$ với mặt phẳng $(P): x + y + z - 6 = 0$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "(1+t) + (2+t) + t - 6 = 0 \\iff 3t = \\placeholder[s1]{} \\implies t = \\placeholder[s2]{} \\implies M(2;\\; \\placeholder[s3]{};\\; 1)",
+      "word_bank": [
+        "3",
+        "9",
+        "2",
+        "1"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "3"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s2",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "1"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s3",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "3"
+          ],
+          "tolerance": 0
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Gom lại: $3t + 3 - 6 = 0 \\iff 3t = 3 \\implies t = 1$.",
+      "Thay $t = 1$ vào $d$: $x = 2,\\; y = 3,\\; z = 1$.",
+      "Điền `3`, `1`, `3`."
+    ],
+    "solution": {
+      "text": "$3t - 3 = 0 \\Rightarrow t = 1 \\Rightarrow M(2; 3; 1)$. Thử lại vào $(P)$: $2 + 3 + 1 - 6 = 0$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Thay lại thử $(P)$ đúng $= 0$, yên tâm tuyệt đối!",
+      "diagnostic_explanation": "Muốn tìm giao điểm đường thẳng và mặt phẳng, luôn đưa đường thẳng về dạng **tham số** rồi thế vào PT mặt phẳng."
+    }
+  },
+  {
+    "id": "v2_g12_b15_p2_7",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b15",
+    "stage": 2,
+    "metadata": {
+      "id6": "2H5V2-4",
+      "grade": 12,
+      "subject_code": "H",
+      "chapter_num": 5,
+      "difficulty": "van_dung",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 20,
+      "source": "Exambank 2H5V2-4",
+      "error_tags": [
+        "loi_tinh_toan"
+      ],
+      "node_role": "practice_2"
+    },
+    "prompt": {
+      "text": "Tìm **hình chiếu vuông góc** $H$ của $M(1; 2; 3)$ lên mặt phẳng $(P): x + y + z - 3 = 0$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "MH:\\; (1+t;\\; 2+t;\\; 3+t) \\xrightarrow{\\in(P)} 3t + \\placeholder[s1]{} = 0 \\implies t = \\placeholder[s2]{} \\implies H(0;\\; 1;\\; \\placeholder[s3]{})",
+      "word_bank": [
+        "4",
+        "-3",
+        "3",
+        "-1",
+        "1",
+        "2"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "3"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s2",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "-1"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s3",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "2"
+          ],
+          "tolerance": 0
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Đường thẳng $MH$ đi qua $M(1; 2; 3)$ và nhận $\\vec{n}_P = (1; 1; 1)$ làm VTCP.",
+      "Thay vào $(P)$: $(1+t)+(2+t)+(3+t)-3 = 3t + 3 = 0 \\implies t = -1$.",
+      "Thay $t = -1$: $H(0; 1; 2)$."
+    ],
+    "solution": {
+      "text": "$3t + 3 = 0 \\Rightarrow t = -1 \\Rightarrow H(0; 1; 2)$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chốt gọn bài toán hình chiếu vuông góc kinh điển!",
+      "diagnostic_explanation": "Kiểm tra lại: $H(0;1;2) \\in (P)$ và $\\overrightarrow{MH} = (-1;-1;-1) \\parallel \\vec{n}_P$."
+    }
+  },
+  {
+    "id": "v2_g12_b15_s2_1",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b15",
+    "stage": 2,
+    "metadata": {
+      "id6": "2H5N2-5",
+      "grade": 12,
+      "subject_code": "H",
+      "chapter_num": 5,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Ví dụ 7",
+      "error_tags": [
+        "loi_tinh_toan"
+      ]
+    },
+    "prompt": {
+      "text": "Kiểm tra hai đường thẳng $\\Delta_1$ có $\\vec{u}_1 = (2; -3; -1)$ và $\\Delta_2$ có $\\vec{u}_2 = (1; -2; 8)$ có **vuông góc** không.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "\\vec{u}_1 \\cdot \\vec{u}_2 = 2 \\cdot 1 + (-3) \\cdot (\\placeholder[s1]{}) + (-1) \\cdot 8 = 2 + 6 - 8 = \\placeholder[s2]{}",
+      "word_bank": [
+        "4",
+        "2",
+        "0",
+        "-2"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "-2"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s2",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "0"
+          ],
+          "tolerance": 0
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Chú ý dấu âm: $(-3)(-2) = +6$.",
+      "Tổng: $2 + 6 - 8 = 0 \\implies \\Delta_1 \\perp \\Delta_2$.",
+      "Điền `-2` và `0`."
+    ],
+    "solution": {
+      "text": "$\\vec{u}_1 \\cdot \\vec{u}_2 = 2 + 6 - 8 = 0$ nên $\\Delta_1 \\perp \\Delta_2$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn Ví dụ 7 SGK!",
+      "diagnostic_explanation": "Nhớ tích hai số âm là số dương: $(-3)(-2) = +6$."
+    }
+  },
+  {
+    "id": "v2_g12_b15_s2_2",
+    "type": "mcq",
+    "status": "published",
+    "topic_id": "g12-b15",
+    "stage": 2,
+    "metadata": {
+      "id6": "2H5H2-5",
+      "grade": 12,
+      "subject_code": "H",
+      "chapter_num": 5,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Luyện tập 7",
+      "error_tags": [
+        "nham_cong_thuc"
+      ]
+    },
+    "prompt": {
+      "text": "Đường thẳng $\\Delta: \\dfrac{x - 1}{2} = \\dfrac{y}{1} = \\dfrac{z - 1}{-1}$ có **vuông góc với trục $Oz$** không?",
+      "assets": []
+    },
+    "interaction_data": {
+      "layout": "list",
+      "options": [
+        {
+          "id": "A",
+          "text": "Không, vì $\\vec{u}_\\Delta \\cdot \\vec{k} = -1 \\ne 0$",
+          "is_true": true
+        },
+        {
+          "id": "B",
+          "text": "Có, vì $\\vec{u}_\\Delta \\cdot \\vec{k} = 0$",
+          "is_true": false
+        },
+        {
+          "id": "C",
+          "text": "Không, vì $\\Delta$ không cắt $Oz$",
+          "is_true": false
+        },
+        {
+          "id": "D",
+          "text": "Có, vì $x_0 = z_0 = 1$",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Trục $Oz$ có VTCP $\\vec{k} = (0; 0; 1)$; $\\Delta$ có VTCP $\\vec{u} = (2; 1; -1)$.",
+      "Tính $\\vec{u} \\cdot \\vec{k} = 2\\cdot 0 + 1\\cdot 0 + (-1)\\cdot 1 = -1 \\ne 0$.",
+      "Nên $\\Delta$ **không** vuông góc với $Oz$."
+    ],
+    "solution": {
+      "text": "$\\vec{u} \\cdot \\vec{k} = -1 \\ne 0$ nên $\\Delta$ không vuông góc với trục $Oz$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn Luyện tập 7 SGK!",
+      "diagnostic_explanation": "Lưu ý: trong không gian, hai đường thẳng không cắt nhau vẫn có thể vuông góc (chéo vuông góc)."
+    }
+  },
+  {
+    "id": "v2_g12_b15_s2_3",
+    "type": "mcq",
+    "status": "published",
+    "topic_id": "g12-b15",
+    "stage": 2,
+    "metadata": {
+      "id6": "2H5H2-5",
+      "grade": 12,
+      "subject_code": "H",
+      "chapter_num": 5,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Vận dụng 2",
+      "error_tags": [
+        "loi_tinh_toan"
+      ]
+    },
+    "prompt": {
+      "text": "Tại một nút giao thông, hai con đường tương ứng với $\\Delta_1: x = 2+t,\\; y = 1+t,\\; z = 0$ và $\\Delta_2: x = 1-2s,\\; y = 2s,\\; z = 1$. Hai con đường này có vuông góc với nhau không?",
+      "assets": []
+    },
+    "interaction_data": {
+      "layout": "list",
+      "options": [
+        {
+          "id": "A",
+          "text": "Có, vì $(1; 1; 0) \\cdot (-2; 2; 0) = 0$",
+          "is_true": true
+        },
+        {
+          "id": "B",
+          "text": "Không, vì $z_1 = 0 \\ne z_2 = 1$ (chúng chéo nhau)",
+          "is_true": false
+        },
+        {
+          "id": "C",
+          "text": "Không, vì hai VTCP cùng phương",
+          "is_true": false
+        },
+        {
+          "id": "D",
+          "text": "Không đủ dữ kiện kết luận",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Góc giữa hai đường thẳng chéo nhau vẫn tính qua **tích vô hướng 2 VTCP**!",
+      "$\\vec{u}_1 = (1; 1; 0)$, $\\vec{u}_2 = (-2; 2; 0)$.",
+      "Tính $1(-2) + 1(2) + 0(0) = 0 \\implies$ vuông góc (hai cầu vượt cắt vuông góc trên hình chiếu!)."
+    ],
+    "solution": {
+      "text": "$\\vec{u}_1\\cdot\\vec{u}_2 = -2 + 2 + 0 = 0$ nên hai con đường **vuông góc** (dù khác cao độ $z = 0$ và $z = 1$).",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn Vận dụng 2 SGK! Đây là ý tưởng nút giao thông khác mức.",
+      "diagnostic_explanation": "Trong không gian, vuông góc **không bắt buộc phải cắt nhau**."
+    }
+  },
+  {
+    "id": "v2_g12_b15_s2_4",
+    "type": "mcq",
+    "status": "published",
+    "topic_id": "g12-b15",
+    "stage": 2,
+    "metadata": {
+      "id6": "2H5H2-5",
+      "grade": 12,
+      "subject_code": "H",
+      "chapter_num": 5,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Bài 5.17a",
+      "error_tags": [
+        "sai_dau"
+      ]
+    },
+    "prompt": {
+      "text": "Cho $\\Delta_1: \\dfrac{x-1}{2} = \\dfrac{y}{-1} = \\dfrac{z+1}{3}$ và $\\Delta_2: \\dfrac{x-3}{-1} = \\dfrac{y+1}{1} = \\dfrac{z}{1}$. Khẳng định nào **đúng**?",
+      "assets": []
+    },
+    "interaction_data": {
+      "layout": "list",
+      "options": [
+        {
+          "id": "A",
+          "text": "$\\Delta_1 \\perp \\Delta_2$ vì $2(-1) + (-1)(1) + 3(1) = 0$",
+          "is_true": true
+        },
+        {
+          "id": "B",
+          "text": "$\\Delta_1 \\parallel \\Delta_2$",
+          "is_true": false
+        },
+        {
+          "id": "C",
+          "text": "$\\Delta_1$ không vuông góc $\\Delta_2$",
+          "is_true": false
+        },
+        {
+          "id": "D",
+          "text": "$\\Delta_1 \\equiv \\Delta_2$",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Lấy 2 VTCP: $\\vec{u}_1 = (2; -1; 3)$ và $\\vec{u}_2 = (-1; 1; 1)$.",
+      "Tính tích vô hướng: $-2 - 1 + 3 = 0$.",
+      "Chọn đáp án A ($\\Delta_1 \\perp \\Delta_2$)."
+    ],
+    "solution": {
+      "text": "$\\vec{u}_1 \\cdot \\vec{u}_2 = -2 - 1 + 3 = 0 \\Rightarrow \\Delta_1 \\perp \\Delta_2$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn Bài 5.17a SGK!",
+      "diagnostic_explanation": "Đừng quên nhân dấu âm $(-1)(1) = -1$."
+    }
+  },
+  {
+    "id": "v2_g12_b15_s2_5",
+    "type": "spot_the_mistake",
+    "status": "published",
+    "topic_id": "g12-b15",
+    "stage": 2,
+    "metadata": {
+      "id6": "2H5H2-5",
+      "grade": 12,
+      "subject_code": "H",
+      "chapter_num": 5,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "Exambank 2H5H2-5",
+      "error_tags": [
+        "nham_cong_thuc"
+      ]
+    },
+    "prompt": {
+      "text": "Xét bài giải kiểm tra $\\Delta_1: x = 1+t, y = 2, z = 0$ và $\\Delta_2: x = 0, y = 3+s, z = 1$ có vuông góc không. **Bài giải này sai từ bước nào?**",
+      "assets": []
+    },
+    "interaction_data": {
+      "solution_lines": [
+        {
+          "id": "L1",
+          "content": "Điểm đi qua: $A_1(1; 2; 0) \\in \\Delta_1$ và $A_2(0; 3; 1) \\in \\Delta_2$."
+        },
+        {
+          "id": "L2",
+          "content": "Tính tích vô hướng $\\overrightarrow{OA_1} \\cdot \\overrightarrow{OA_2} = 0 + 6 + 0 = 6 \\ne 0$."
+        },
+        {
+          "id": "L3",
+          "content": "Kết luận hai đường thẳng không vuông góc."
+        }
+      ],
+      "mistake_line_id": "L2",
+      "corrected_line": "Phải xét **hai VTCP** $\\vec{u}_1 = (1; 0; 0)$ và $\\vec{u}_2 = (0; 1; 0)$: $\\vec{u}_1\\cdot\\vec{u}_2 = 0 \\implies \\Delta_1 \\perp \\Delta_2$!"
+    },
+    "socratic_hints": [
+      "Để xét hai đường thẳng vuông góc ta dùng cặp **VTCP**, KHÔNG dùng tọa độ điểm đi qua!",
+      "Chạm vào dòng L2.",
+      "Tính lại: $(1;0;0)\\cdot(0;1;0) = 0$."
+    ],
+    "solution": {
+      "text": "Dòng L2 sai vì nhân hai vectơ vị trí điểm đi qua thay vì 2 VTCP. Thực tế $\\Delta_1 \\perp \\Delta_2$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn không cần chỉnh! Luôn dùng $\\vec{u}_1, \\vec{u}_2$.",
+      "diagnostic_explanation": "Hai đường thẳng có thể dời điểm đi qua tùy ý mà góc không đổi."
+    }
+  },
+  {
+    "id": "v2_g12_b15_s2_6",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b15",
+    "stage": 2,
+    "metadata": {
+      "id6": "2H5V2-5",
+      "grade": 12,
+      "subject_code": "H",
+      "chapter_num": 5,
+      "difficulty": "van_dung",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 20,
+      "source": "Exambank 2H5V2-5",
+      "error_tags": [
+        "sai_dau"
+      ]
+    },
+    "prompt": {
+      "text": "Viết PT chính tắc đường thẳng $d$ đi qua $A(1; 0; -2)$ và **vuông góc với cả hai đường thẳng** có VTCP $\\vec{u}_1 = (1; 2; 0)$ và $\\vec{u}_2 = (0; 1; -1)$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "\\vec{u}_d = [\\vec{u}_1, \\vec{u}_2] = (\\placeholder[s1]{};\\; 1;\\; \\placeholder[s2]{}) \\implies \\dfrac{x - 1}{-2} = \\dfrac{y}{1} = \\dfrac{z + \\placeholder[s3]{}}{1}",
+      "word_bank": [
+        "1",
+        "-2",
+        "2",
+        "-1"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "-2"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s2",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "1"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s3",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "2"
+          ],
+          "tolerance": 0
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Hoành độ: $2(-1) - 0\\cdot 1 = -2$.",
+      "Tung độ: $0\\cdot 0 - 1(-1) = 1$. Cao độ: $1\\cdot 1 - 2\\cdot 0 = 1$.",
+      "Qua $A(1; 0; -2)$ nên tử cuối là $z - (-2) = z + 2$."
+    ],
+    "solution": {
+      "text": "$\\vec{u}_d = [\\vec{u}_1, \\vec{u}_2] = (-2; 1; 1) \\Rightarrow \\dfrac{x - 1}{-2} = \\dfrac{y}{1} = \\dfrac{z + 2}{1}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Đúng chuẩn dạng bài thi THPT QG!",
+      "diagnostic_explanation": "Kiểm tra lại: $(-2;1;1)\\cdot(1;2;0)=0$ và $(-2;1;1)\\cdot(0;1;-1)=0$."
+    }
+  },
+  {
+    "id": "v2_g12_b15_s2_7",
+    "type": "mcq",
+    "status": "published",
+    "topic_id": "g12-b15",
+    "stage": 2,
+    "metadata": {
+      "id6": "2H5V2-5",
+      "grade": 12,
+      "subject_code": "H",
+      "chapter_num": 5,
+      "difficulty": "van_dung",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 20,
+      "source": "Exambank 2H5V2-5",
+      "error_tags": [
+        "nham_cong_thuc"
+      ]
+    },
+    "prompt": {
+      "text": "Trong $Oxyz$, cho đường thẳng $d$ nằm trong $(Oxy)$ và vuông góc với trục $Ox$. VTCP của $d$ cùng phương với vectơ nào?",
+      "assets": []
+    },
+    "interaction_data": {
+      "layout": "list",
+      "options": [
+        {
+          "id": "A",
+          "text": "$\\vec{j} = (0; 1; 0)$",
+          "is_true": true
+        },
+        {
+          "id": "B",
+          "text": "$\\vec{i} = (1; 0; 0)$",
+          "is_true": false
+        },
+        {
+          "id": "C",
+          "text": "$\\vec{k} = (0; 0; 1)$",
+          "is_true": false
+        },
+        {
+          "id": "D",
+          "text": "$(1; 1; 0)$",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Nằm trong $(Oxy) \\Rightarrow \\vec{u}_d \\perp \\vec{k} = (0; 0; 1)$.",
+      "Vuông góc $Ox \\Rightarrow \\vec{u}_d \\perp \\vec{i} = (1; 0; 0)$.",
+      "Do đó $\\vec{u}_d = [\\vec{k}, \\vec{i}] = \\vec{j} = (0; 1; 0)$."
+    ],
+    "solution": {
+      "text": "Tích có hướng $[\\vec{k}, \\vec{i}] = (0; 1; 0) = \\vec{j}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Nhanh nhạy quá!",
+      "diagnostic_explanation": "Mọi đường thẳng trong $(Oxy)$ vuông góc $Ox$ đều song song hoặc trùng $Oy$."
+    }
+  },
+  {
+    "id": "v2_g12_b15_p3_1",
+    "type": "mcq",
+    "status": "published",
+    "topic_id": "g12-b15",
+    "stage": 3,
+    "metadata": {
+      "id6": "2H5N2-7",
+      "grade": 12,
+      "subject_code": "H",
+      "chapter_num": 5,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Luyện tập 8",
+      "error_tags": [
+        "nham_dieu_kien"
+      ],
+      "node_role": "practice_3"
+    },
+    "prompt": {
+      "text": "Cho $\\Delta_1: \\dfrac{x-3}{1} = \\dfrac{y}{-2} = \\dfrac{z-1}{3}$ và $\\Delta_2: \\dfrac{x-1}{1} = \\dfrac{y-2}{-2} = \\dfrac{z}{3}$. Vị trí tương đối của chúng là:",
+      "assets": [
+        "/arena_bank/v2/assets/g12b15_lines_rel.svg"
+      ]
+    },
+    "interaction_data": {
+      "layout": "list",
+      "options": [
+        {
+          "id": "A",
+          "text": "Song song",
+          "is_true": true
+        },
+        {
+          "id": "B",
+          "text": "Trùng nhau",
+          "is_true": false
+        },
+        {
+          "id": "C",
+          "text": "Cắt nhau",
+          "is_true": false
+        },
+        {
+          "id": "D",
+          "text": "Chéo nhau",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Cả hai cùng VTCP $\\vec{u} = (1; -2; 3)$ nên chỉ có thể song song hoặc trùng.",
+      "Thay điểm $A_1(3; 0; 1) \\in \\Delta_1$ vào $\\Delta_2$: $\\dfrac{3-1}{1} = 2 \\ne \\dfrac{0-2}{-2} = 1$!",
+      "Nên $A_1 \\notin \\Delta_2 \\implies \\Delta_1 \\parallel \\Delta_2$."
+    ],
+    "solution": {
+      "text": "Cùng VTCP $(1; -2; 3)$ và $A_1(3; 0; 1) \\notin \\Delta_2$ nên hai đường thẳng **song song**.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn Luyện tập 8 SGK!",
+      "diagnostic_explanation": "Luôn kiểm tra $A_1 \\in \\Delta_2$ để phân biệt song song và trùng nhau."
+    }
+  },
+  {
+    "id": "v2_g12_b15_p3_2",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g12-b15",
+    "stage": 3,
+    "metadata": {
+      "id6": "2H5H2-7",
+      "grade": 12,
+      "subject_code": "H",
+      "chapter_num": 5,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Luyện tập 9c",
+      "error_tags": [
+        "nham_dieu_kien"
+      ],
+      "node_role": "practice_3"
+    },
+    "prompt": {
+      "text": "Cho $\\Delta_2: \\dfrac{x+1}{1} = \\dfrac{y+1}{1} = \\dfrac{z}{4}$ và $\\Delta_3: \\dfrac{x+2}{1} = \\dfrac{y+2}{1} = \\dfrac{z+4}{4}$. Vị trí tương đối của $\\Delta_2$ và $\\Delta_3$ là:",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Hai đường thẳng có cùng VTCP $\\vec{u}_2 = \\vec{u}_3 = (1; 1; \\placeholder[uz]{})$ nên $\\Delta_2$ song song hoặc trùng $\\Delta_3$."
+          },
+          {
+            "kind": "math",
+            "text": "Lấy điểm $A_2(-1; -1; 0) \\in \\Delta_2$ thay vào $\\Delta_3$: $\\dfrac{-1+2}{1} = \\dfrac{-1+2}{1} = \\dfrac{0+4}{4} = \\placeholder[k]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Vì cả ba tỉ số đều bằng nhau nên $A_2 \\in \\Delta_3$, suy ra $\\Delta_2$ và $\\Delta_3$ $\\placeholder[ans]{}$."
+          }
+        ],
+        "slots": {
+          "uz": {
+            "accepted": [
+              "4"
+            ],
+            "bank": [
+              "4",
+              "1",
+              "-4",
+              "2"
+            ]
+          },
+          "k": {
+            "accepted": [
+              "1"
+            ],
+            "bank": [
+              "1",
+              "-1",
+              "0",
+              "4"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "trùng nhau"
+            ],
+            "bank": [
+              "trùng nhau",
+              "song song",
+              "cắt nhau",
+              "chéo nhau"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Cùng VTCP $(1; 1; 4)$. Thử điểm $A_2(-1; -1; 0) \\in \\Delta_2$ vào $\\Delta_3$!",
+      "$\\dfrac{-1+2}{1} = 1$; $\\dfrac{-1+2}{1} = 1$; $\\dfrac{0+4}{4} = 1$ — cả 3 đều bằng $1$!",
+      "Vậy $A_2 \\in \\Delta_3 \\implies \\Delta_2 \\equiv \\Delta_3$."
+    ],
+    "solution": {
+      "text": "Hai đường thẳng cùng VTCP $(1; 1; 4)$ và $A_2(-1; -1; 0) \\in \\Delta_3$ nên **trùng nhau**.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn Luyện tập 9c SGK! Né gọn bẫy \"song song\".",
+      "diagnostic_explanation": "Khác điểm đọc trên đề chưa chắc là song song — phải thay thử vào đường kia!"
+    }
+  },
+  {
+    "id": "v2_g12_b15_p3_3",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b15",
+    "stage": 3,
+    "metadata": {
+      "id6": "2H5H2-7",
+      "grade": 12,
+      "subject_code": "H",
+      "chapter_num": 5,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Ví dụ 9",
+      "error_tags": [
+        "loi_tinh_toan"
+      ],
+      "node_role": "practice_3"
+    },
+    "prompt": {
+      "text": "Kiểm tra $\\Delta_1$ ($A_1(1;2;-1),\\; \\vec{u}_1=(-1;1;2)$) và $\\Delta_2$ ($A_2(-6;5;5),\\; \\vec{u}_2=(1;1;2)$) **cắt nhau** bằng tích hỗn tạp.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "\\overrightarrow{A_1A_2} = (-7;\\; 3;\\; 6)\\;; \\; [\\vec{u}_1, \\vec{u}_2] = (0;\\; 4;\\; \\placeholder[s1]{}) \\implies \\overrightarrow{A_1A_2}\\cdot[\\vec{u}_1,\\vec{u}_2] = 0 + 12 + (\\placeholder[s2]{}) = \\placeholder[s3]{}",
+      "word_bank": [
+        "-2",
+        "2",
+        "12",
+        "-12",
+        "0",
+        "24"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "-2"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s2",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "-12"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s3",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "0"
+          ],
+          "tolerance": 0
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Cao độ của $[\\vec{u}_1, \\vec{u}_2]$: $(-1)(1) - (1)(1) = -2$.",
+      "Nhân vô hướng: $(-7)(0) + 3(4) + 6(-2) = 0 + 12 + (-12) = 0$.",
+      "Vì $[\\vec{u}_1, \\vec{u}_2] \\ne \\vec{0}$ và tích hỗn tạp $= 0$ nên $\\Delta_1, \\Delta_2$ **cắt nhau**."
+    ],
+    "solution": {
+      "text": "$[\\vec{u}_1, \\vec{u}_2] = (0; 4; -2) \\ne \\vec{0}$ và $\\overrightarrow{A_1A_2}\\cdot[\\vec{u}_1,\\vec{u}_2] = 12 - 12 = 0$ nên hai đường thẳng cắt nhau.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn Ví dụ 9 SGK!",
+      "diagnostic_explanation": "Nhớ đủ 2 điều kiện để cắt nhau: $[\\vec{u}_1,\\vec{u}_2] \\ne \\vec{0}$ **và** tích hỗn tạp $= 0$."
+    }
+  },
+  {
+    "id": "v2_g12_b15_p3_4",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b15",
+    "stage": 3,
+    "metadata": {
+      "id6": "2H5H2-7",
+      "grade": 12,
+      "subject_code": "H",
+      "chapter_num": 5,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Ví dụ 8",
+      "error_tags": [
+        "loi_tinh_toan"
+      ],
+      "node_role": "practice_3"
+    },
+    "prompt": {
+      "text": "Kiểm tra $\\Delta_1$ ($A_1(1;2;-1),\\; \\vec{u}_1=(1;-1;2)$) và $\\Delta_2$ ($A_2(4;-1;0),\\; \\vec{u}_2=(3;1;-1)$) **chéo nhau**.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "\\overrightarrow{A_1A_2} = (3;\\; -3;\\; 1)\\;; \\; [\\vec{u}_1, \\vec{u}_2] = (-1;\\; 7;\\; 4) \\implies \\text{tích hỗn tạp} = -3 - \\placeholder[s1]{} + \\placeholder[s2]{} = \\placeholder[s3]{}",
+      "word_bank": [
+        "-4",
+        "7",
+        "-20",
+        "21",
+        "0",
+        "4"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "21"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s2",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "4"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s3",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "-20"
+          ],
+          "tolerance": 0
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Nhân từng cặp tọa độ: $3(-1) + (-3)(7) + 1(4) = -3 - 21 + 4 = -20$.",
+      "Vì $-20 \\ne 0$ nên $\\Delta_1, \\Delta_2$ **chéo nhau**!",
+      "Chọn `21`, `4`, `-20`."
+    ],
+    "solution": {
+      "text": "$\\overrightarrow{A_1A_2}\\cdot[\\vec{u}_1,\\vec{u}_2] = -3 - 21 + 4 = -20 \\ne 0 \\Rightarrow \\Delta_1, \\Delta_2$ chéo nhau (và vuông góc vì $\\vec{u}_1\\cdot\\vec{u}_2 = 0$).",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn Ví dụ 8 SGK! Hai đường thẳng vừa vuông góc vừa chéo nhau.",
+      "diagnostic_explanation": "Cẩn thận dấu âm $(-3)(7) = -21$."
+    }
+  },
+  {
+    "id": "v2_g12_b15_p3_5",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g12-b15",
+    "stage": 3,
+    "metadata": {
+      "id6": "2H5H2-7",
+      "grade": 12,
+      "subject_code": "H",
+      "chapter_num": 5,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Luyện tập 10",
+      "error_tags": [
+        "loi_tinh_toan"
+      ],
+      "node_role": "practice_3"
+    },
+    "prompt": {
+      "text": "Xét vị trí tương đối giữa $\\Delta_1: \\begin{cases} x = 1+2t \\\\ y = 3+t \\\\ z = 1-t \\end{cases}$ và $\\Delta_2: \\begin{cases} x = s \\\\ y = 1+2s \\\\ z = 3s \\end{cases}$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Hai VTCP $\\vec{u}_1 = (2; 1; -1)$ và $\\vec{u}_2 = (1; 2; \\placeholder[uz]{})$ không cùng phương nên $\\Delta_1, \\Delta_2$ cắt nhau hoặc chéo nhau."
+          },
+          {
+            "kind": "math",
+            "text": "Giải hệ hai phương trình đầu $1 + 2t = s$ và $3 + t = 1 + 2s$ được $t = \\placeholder[t]{}$, $s = \\placeholder[s]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Thay vào phương trình thứ ba: $z_1 = 1 - t = 1$, còn $z_2 = 3s = \\placeholder[z2]{} \\ne z_1$."
+          },
+          {
+            "kind": "math",
+            "text": "Hệ vô nghiệm nên $\\Delta_1$ và $\\Delta_2$ $\\placeholder[ans]{}$."
+          }
+        ],
+        "slots": {
+          "uz": {
+            "accepted": [
+              "3"
+            ],
+            "bank": [
+              "3",
+              "-3",
+              "1",
+              "2"
+            ]
+          },
+          "t": {
+            "accepted": [
+              "0"
+            ],
+            "bank": [
+              "0",
+              "1",
+              "-1",
+              "2"
+            ]
+          },
+          "s": {
+            "accepted": [
+              "1"
+            ],
+            "bank": [
+              "1",
+              "0",
+              "-1",
+              "2"
+            ]
+          },
+          "z2": {
+            "accepted": [
+              "3"
+            ],
+            "bank": [
+              "3",
+              "1",
+              "0",
+              "-3"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "chéo nhau"
+            ],
+            "bank": [
+              "chéo nhau",
+              "cắt nhau",
+              "song song",
+              "trùng nhau"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Hai VTCP $(2; 1; -1)$ và $(1; 2; 3)$ không cùng phương $\\Rightarrow$ cắt hoặc chéo.",
+      "Giải 2 PT đầu: $1 + 2t = s$ và $3 + t = 1 + 2s \\implies t = 0,\\; s = 1$.",
+      "Thay vào PT 3: $z_1 = 1 - 0 = 1 \\ne z_2 = 3(1) = 3$ (vô nghiệm!) $\\Rightarrow$ **chéo nhau**."
+    ],
+    "solution": {
+      "text": "Hai VTCP không cùng phương và hệ giao điểm vô nghiệm ($1 \\ne 3$) nên $\\Delta_1, \\Delta_2$ chéo nhau.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn Luyện tập 10 SGK! Luôn thử đủ cả PT thứ 3.",
+      "diagnostic_explanation": "Sai lầm phổ biến nhất: giải xong 2 PT đầu rồi kết luận luôn \"cắt nhau\" mà quên kiểm tra PT $z$!"
+    }
+  },
+  {
+    "id": "v2_g12_b15_p3_6",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g12-b15",
+    "stage": 3,
+    "metadata": {
+      "id6": "2H5V2-7",
+      "grade": 12,
+      "subject_code": "H",
+      "chapter_num": 5,
+      "difficulty": "van_dung",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 20,
+      "source": "SGK KNTT 2026 - Bài 5.16",
+      "error_tags": [
+        "loi_tinh_toan"
+      ],
+      "node_role": "practice_3"
+    },
+    "prompt": {
+      "text": "Xét vị trí tương đối giữa $\\Delta_1: \\begin{cases} x = -1+t \\\\ y = 1 \\\\ z = 3+2t \\end{cases}$ và $\\Delta_2: \\begin{cases} x = -1+2s \\\\ y = 2+s \\\\ z = 1+3s \\end{cases}$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Hai VTCP $(1; 0; 2)$ và $(2; 1; 3)$ không cùng phương (loại song song/trùng)."
+          },
+          {
+            "kind": "math",
+            "text": "Giải hệ $x, y$: $1 = 1 + s \\Rightarrow s = \\placeholder[s]{}$ (hoặc theo đề $t = -2, s = -1$)."
+          },
+          {
+            "kind": "math",
+            "text": "Thay $t = -2, s = -1$ vào phương trình $z$: $z_1 = -1 \\ne z_2 = \\placeholder[z2]{}$ nên hai đường **chéo nhau**."
+          }
+        ],
+        "slots": {
+          "s": {
+            "accepted": [
+              "-1"
+            ],
+            "bank": [
+              "-1",
+              "0",
+              "1",
+              "-2"
+            ]
+          },
+          "z2": {
+            "accepted": [
+              "-2"
+            ],
+            "bank": [
+              "-2",
+              "-1",
+              "0",
+              "2"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Từ PT $y$: $1 = 2 + s \\implies s = -1$.",
+      "Thay $s = -1$ vào PT $x$: $-1 + t = -1 - 2 \\implies t = -2$.",
+      "Kiểm tra PT $z$: $z_1 = 3 + 2(-2) = -1$ nhưng $z_2 = 1 + 3(-1) = -2$ (vô nghiệm!) $\\Rightarrow$ **chéo nhau**."
+    ],
+    "solution": {
+      "text": "Hai VTCP $(1;0;2)$ và $(2;1;3)$ không cùng phương. Giải 2 PT $x, y$ được $t = -2,\\; s = -1$, nhưng $z_1 = -1 \\ne z_2 = -2$. Vậy $\\Delta_1, \\Delta_2$ **chéo nhau**.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn Bài 5.16 SGK! Đừng bao giờ bỏ qua bước thử PT thứ 3!",
+      "diagnostic_explanation": "Rất nhiều bạn thấy $t=-2, s=-1$ là vội chọn \"cắt nhau tại $(-3; 1; -1)$\"."
+    }
+  },
+  {
+    "id": "v2_g12_b15_p3_7",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b15",
+    "stage": 3,
+    "metadata": {
+      "id6": "2H5V2-7",
+      "grade": 12,
+      "subject_code": "H",
+      "chapter_num": 5,
+      "difficulty": "van_dung",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 20,
+      "source": "SGK KNTT 2026 - Bài 5.14a",
+      "error_tags": [
+        "loi_tinh_toan"
+      ],
+      "node_role": "practice_3"
+    },
+    "prompt": {
+      "text": "Tìm giao điểm $I$ của hai đường thẳng cắt nhau $\\Delta_1: (1+2t;\\; 3-t;\\; 2+3t)$ và $\\Delta_2: (8-s;\\; -2+s;\\; 2+2s)$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "1+2t = 8-s,\\; 3-t = -2+s \\implies t = \\placeholder[s1]{}\\;; \\; s = \\placeholder[s2]{} \\implies I(5;\\; \\placeholder[s3]{};\\; 8)",
+      "word_bank": [
+        "-1",
+        "1",
+        "2",
+        "3"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "2"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s2",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "3"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s3",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "1"
+          ],
+          "tolerance": 0
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Từ PT 1: $s = 7 - 2t$. Thế vào PT 2: $3 - t = -2 + 7 - 2t \\iff t = 2$.",
+      "Suy ra $s = 7 - 4 = 3$. Kiểm tra PT $z$: $2 + 3(2) = 8 = 2 + 2(3)$ (khớp!).",
+      "Thay $t = 2$: $I(5; 1; 8)$."
+    ],
+    "solution": {
+      "text": "Hệ có nghiệm duy nhất $t = 2,\\; s = 3 \\Rightarrow$ hai đường thẳng cắt nhau tại $I(5; 1; 8)$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn Bài 5.14a SGK! Khớp cả 3 tọa độ $x, y, z$.",
+      "diagnostic_explanation": "Nhớ luôn dùng 2 tham số khác tên ($t$ và $s$) khi giải giao điểm hai đường thẳng!"
+    }
+  },
+  {
+    "id": "v2_g12_b15_p4_1",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g12-b15",
+    "stage": 3,
+    "metadata": {
+      "id6": "2H5H2-8",
+      "grade": 12,
+      "subject_code": "H",
+      "chapter_num": 5,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Bài 5.17b",
+      "error_tags": [
+        "nham_cong_thuc"
+      ],
+      "node_role": "practice_4"
+    },
+    "prompt": {
+      "text": "Tại một nút giao thông trong không gian $Oxyz$, hai con đường thuộc $\\Delta_1$ ($A_1(1;0;-1),\\; \\vec{u}_1=(2;-1;3)$) và $\\Delta_2$ ($A_2(3;-1;0),\\; \\vec{u}_2=(-1;1;1)$) có $\\overrightarrow{A_1A_2}\\cdot[\\vec{u}_1,\\vec{u}_2] = -2 \\ne 0$. Nút giao này là:",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Tính tích có hướng $[\\vec{u}_1, \\vec{u}_2]$ rồi xét tích hỗn tạp $\\overrightarrow{A_1A_2}\\cdot[\\vec{u}_1, \\vec{u}_2] = \\placeholder[val]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Vì tích hỗn tạp khác $0$ nên hai đường $\\Delta_1, \\Delta_2$ $\\placeholder[pos]{}$ (nút giao khác mức)."
+          }
+        ],
+        "slots": {
+          "val": {
+            "accepted": [
+              "-2"
+            ],
+            "bank": [
+              "-2",
+              "0",
+              "2",
+              "4"
+            ]
+          },
+          "pos": {
+            "accepted": [
+              "chéo nhau"
+            ],
+            "bank": [
+              "chéo nhau",
+              "cắt nhau",
+              "song song",
+              "trùng nhau"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Tích hỗn tạp bằng $-2 \\ne 0$ nghĩa là hai đường thẳng **không đồng phẳng** (chéo nhau).",
+      "Hai con đường không cắt nhau trong không gian chính là **cầu vượt / nút giao khác mức**.",
+      "Chọn đáp án A."
+    ],
+    "solution": {
+      "text": "Vì $\\overrightarrow{A_1A_2}\\cdot[\\vec{u}_1,\\vec{u}_2] = -2 \\ne 0$ nên $\\Delta_1, \\Delta_2$ chéo nhau $\\Rightarrow$ nút giao thông khác mức.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn Bài 5.17b SGK!",
+      "diagnostic_explanation": "Nút giao đồng mức (ngã tư) tương ứng hai đường thẳng cắt nhau (tích hỗn tạp $= 0$)."
+    }
+  },
+  {
+    "id": "v2_g12_b15_p4_2",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g12-b15",
+    "stage": 3,
+    "metadata": {
+      "id6": "2H5H2-8",
+      "grade": 12,
+      "subject_code": "H",
+      "chapter_num": 5,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Bài 5.18b",
+      "error_tags": [
+        "nham_dieu_kien"
+      ],
+      "node_role": "practice_4"
+    },
+    "prompt": {
+      "text": "Một viên đạn bắn ra từ $A(1; 3; 4)$ với vận tốc $\\vec{v} = (2; 1; 6)$ (trên giây) trong $3$ giây ($0 \\le t \\le 3$). Viên đạn có bắn trúng mục tiêu $N(-3; 1; -8)$ không?",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Phương trình quỹ đạo: $(x; y; z) = (1 + 2t;\\; 3 + t;\\; 4 + 6t)$ với $0 \\le t \\le 3$."
+          },
+          {
+            "kind": "math",
+            "text": "Thay tọa độ $N(-3; 1; -8)$ vào $x$: $1 + 2t = -3 \\Rightarrow t = \\placeholder[t]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Vì $t = -2 \\notin [0; 3]$ nên viên đạn $\\placeholder[ans]{}$ trúng mục tiêu $N$."
+          }
+        ],
+        "slots": {
+          "t": {
+            "accepted": [
+              "-2"
+            ],
+            "bank": [
+              "-2",
+              "2",
+              "-1",
+              "3"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "không"
+            ],
+            "bank": [
+              "không",
+              "có"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Phương trình chuyển động: $x = 1+2t,\\; y = 3+t,\\; z = 4+6t$ ($0 \\le t \\le 3$).",
+      "Thay $N(-3; 1; -8)$: cả 3 phương trình cùng cho **$t = -2$**!",
+      "Dù $N$ thuộc đường thẳng, **$t = -2 < 0$** (ngược chiều bắn) nên đạn không trúng $N$."
+    ],
+    "solution": {
+      "text": "Thay $N(-3; 1; -8)$ cho $t = -2 \\notin [0; 3]$ (ở phía sau điểm xuất phát $A$), nên viên đạn không bắn trúng $N$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Cú lừa siêu hay của Bài 5.18b SGK — bắt chuẩn điều kiện $t \\ge 0$!",
+      "diagnostic_explanation": "Trong bài toán chuyển động thực tế, luôn kiểm tra $t$ có nằm trong khoảng thời gian đề cho không."
+    }
+  },
+  {
+    "id": "v2_g12_b15_p4_3",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g12-b15",
+    "stage": 3,
+    "metadata": {
+      "id6": "2H5V2-8",
+      "grade": 12,
+      "subject_code": "H",
+      "chapter_num": 5,
+      "difficulty": "van_dung",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 20,
+      "source": "SGK KNTT 2026 - Vận dụng 1 (Hình 5.27)",
+      "error_tags": [
+        "loi_tinh_toan"
+      ],
+      "node_role": "practice_4"
+    },
+    "prompt": {
+      "text": "Người quan sát tại $M(2; 3; -4)$ nhìn vật $N(-1; 0; 8)$. Tấm bia tròn tâm $O(0; 0; 0)$, bán kính $R = 3$ nằm trong $(Oxy)$. Hỏi tấm bia có che khuất tầm nhìn không?",
+      "assets": [
+        "/arena_bank/v2/assets/g12b15_disc_occlusion.svg"
+      ]
+    },
+    "interaction_data": {
+      "sub_steps": [
+        {
+          "step_type": "mcq",
+          "question": "Bước 1: Vectơ chỉ phương rút gọn của đường thẳng $MN$ là:",
+          "options": [
+            "$(1; 1; -4)$",
+            "$(3; 3; 12)$",
+            "$(1; -1; 4)$",
+            "$(-3; 3; 12)$"
+          ],
+          "correct_index": 0
+        },
+        {
+          "step_type": "mcq",
+          "question": "Bước 2: Giao điểm $D$ của $MN$ với mặt phẳng $(Oxy)$ ($z = 0$) là:",
+          "options": [
+            "$D(1; 2; 0)$",
+            "$D(2; 1; 0)$",
+            "$D(3; 4; 0)$",
+            "$D(-1; 0; 0)$"
+          ],
+          "correct_index": 0
+        },
+        {
+          "step_type": "mcq",
+          "question": "Bước 3: Vì $D$ nằm giữa $M, N$ và $OD = \\sqrt{5} \\approx 2{,}24 < 3$, kết luận:",
+          "options": [
+            "Có che khuất tầm nhìn",
+            "Không che khuất tầm nhìn",
+            "Chỉ chạm mép ngoài bia",
+            "Chưa đủ dữ kiện"
+          ],
+          "correct_index": 0
+        }
+      ]
+    },
+    "socratic_hints": [
+      "$\\overrightarrow{MN} = (-3; -3; 12) = -3(1; 1; -4)$.",
+      "PT $MN$: $x = 2 + t,\\; y = 3 + t,\\; z = -4 - 4t$. Cho $z = 0 \\Rightarrow t = -1 \\Rightarrow D(1; 2; 0)$.",
+      "Do $t = -1 \\in (-3; 0)$ nên $D$ ở giữa $M, N$, và $OD = \\sqrt{1^2 + 2^2} = \\sqrt{5} < R = 3$ nên bị che!"
+    ],
+    "solution": {
+      "text": "$D(1; 2; 0)$ nằm giữa $M$ và $N$ với $OD = \\sqrt{5} < 3$ nên tấm bia **có** che khuất tầm nhìn.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Hoàn thành xuất sắc bài toán mở đầu SGK Bài 15!",
+      "diagnostic_explanation": "Cần kiểm tra đồng thời 2 điều kiện: $D$ nằm giữa $M, N$ **và** $OD \\le R$."
+    }
+  },
+  {
+    "id": "v2_g12_b15_p4_4",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g12-b15",
+    "stage": 3,
+    "metadata": {
+      "id6": "2H5V2-8",
+      "grade": 12,
+      "subject_code": "H",
+      "chapter_num": 5,
+      "difficulty": "van_dung",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 20,
+      "source": "SGK KNTT 2026 - Vận dụng 3",
+      "error_tags": [
+        "nham_dieu_kien"
+      ],
+      "node_role": "practice_4"
+    },
+    "prompt": {
+      "text": "Hai vật xuất phát **cùng lúc ($t = 0$)** từ $A(1; 2; 0)$ và $B(3; 5; 0)$ với vận tốc không đổi $\\vec{v}_1 = (2; 1; 3)$ và $\\vec{v}_2 = (1; 2; 1)$. Hai vật có va chạm nhau không?",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Giải $x_1(t) = x_2(t)$: $1 + 2t = 3 + t \\Rightarrow t = \\placeholder[t]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Thay $t = 2$ vào tung độ: $y_1(2) = 4$, còn $y_2(2) = \\placeholder[y2]{} \\ne 4$."
+          },
+          {
+            "kind": "math",
+            "text": "Do đó hai vật $\\placeholder[ans]{}$ va chạm."
+          }
+        ],
+        "slots": {
+          "t": {
+            "accepted": [
+              "2"
+            ],
+            "bank": [
+              "2",
+              "1",
+              "3",
+              "4"
+            ]
+          },
+          "y2": {
+            "accepted": [
+              "9"
+            ],
+            "bank": [
+              "9",
+              "4",
+              "6",
+              "5"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "không"
+            ],
+            "bank": [
+              "không",
+              "có"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Va chạm nghĩa là 2 vật cùng có mặt tại **1 điểm ở CÙNG một thời điểm $t \\ge 0$**!",
+      "Giải $1 + 2t = 3 + t \\implies t = 2$.",
+      "Thay $t = 2$ vào $y$: $y_1 = 2 + 2 = 4 \\ne y_2 = 5 + 4 = 9$ (không trùng!)."
+    ],
+    "solution": {
+      "text": "Với $t = 2$ (từ $x_1 = x_2$), ta có $y_1 = 4 \\ne y_2 = 9$ (và $z_1 = 6 \\ne z_2 = 2$). Do đó hai vật **không** va chạm.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn Vận dụng 3 SGK!",
+      "diagnostic_explanation": "Va chạm cần cùng **một** giá trị $t$ thỏa mãn cả 3 phương trình $x, y, z$."
+    }
+  },
+  {
+    "id": "v2_g12_b15_p4_5",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b15",
+    "stage": 3,
+    "metadata": {
+      "id6": "2H5V2-8",
+      "grade": 12,
+      "subject_code": "H",
+      "chapter_num": 5,
+      "difficulty": "van_dung",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 20,
+      "source": "SGK KNTT 2026 - Bài 5.19 (Hình 5.32)",
+      "error_tags": [
+        "loi_tinh_toan"
+      ],
+      "node_role": "practice_4"
+    },
+    "prompt": {
+      "text": "Cột cao $6$ m đặt tại $O$ ($A(0;0;6)$). Bóng $A'$ cách gốc $3$ m theo hướng $S60^\\circ E$ trên $(Oxy)$ có tọa độ $A'\\left(\\dfrac{3}{2};\\; \\dfrac{3\\sqrt{3}}{2};\\; 0\\right)$. Viết PT tham số **tia nắng** qua $A$ và $A'$.",
+      "assets": [
+        "/arena_bank/v2/assets/g12b15_sun_shadow.svg"
+      ]
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "\\vec{u} = (1;\\; \\placeholder[s1]{};\\; -4) \\implies x = t,\\; y = \\sqrt{3}\\,t,\\; z = \\placeholder[s2]{} - \\placeholder[s3]{}t",
+      "word_bank": [
+        "3",
+        "4",
+        "\\sqrt{3}",
+        "6"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "\\sqrt{3}"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s2",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "6"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s3",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "4"
+          ],
+          "tolerance": 0
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Nhân $\\overrightarrow{AA'} = \\left(\\dfrac{3}{2};\\; \\dfrac{3\\sqrt{3}}{2};\\; -6\\right)$ với $\\dfrac{2}{3}$ được VTCP gọn $\\vec{u} = (1; \\sqrt{3}; -4)$.",
+      "Đi qua đỉnh cột $A(0; 0; 6)$: $x = t,\\; y = \\sqrt{3}t,\\; z = 6 - 4t$.",
+      "Điền `$\\sqrt{3}$`, `6`, `4`."
+    ],
+    "solution": {
+      "text": "$\\vec{u} = \\dfrac{2}{3}\\overrightarrow{AA'} = (1; \\sqrt{3}; -4)$. Qua $A(0;0;6)$: $x = t,\\; y = \\sqrt{3}t,\\; z = 6 - 4t$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chốt gọn Bài 5.19 SGK! Tọa độ + lượng giác + đường thẳng.",
+      "diagnostic_explanation": "Kiểm tra lại điểm $A'$ khi $t = \\dfrac{3}{2}$: $x = \\dfrac{3}{2}, y = \\dfrac{3\\sqrt{3}}{2}, z = 0$."
+    }
+  },
+  {
+    "id": "v2_g12_b15_p4_6",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g12-b15",
+    "stage": 3,
+    "metadata": {
+      "id6": "2H5V2-8",
+      "grade": 12,
+      "subject_code": "H",
+      "chapter_num": 5,
+      "difficulty": "van_dung",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 20,
+      "source": "SGK KNTT 2026 - Bài 5.18a",
+      "error_tags": [
+        "loi_tinh_toan"
+      ],
+      "node_role": "practice_4"
+    },
+    "prompt": {
+      "text": "Viên đạn bắn từ $A(1; 3; 4)$ với $\\vec{v} = (2; 1; 6)$ trong $3$ giây ($0 \\le t \\le 3$). Có bắn trúng mục tiêu $M\\left(7; \\dfrac{7}{2}; 21\\right)$ không?",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Thay $x = 7$ vào $x(t) = 1 + 2t \\Rightarrow t = \\placeholder[t]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Tại $t = 3$, tính $y(3) = 3 + 3 = \\placeholder[y3]{} \\ne \\dfrac{7}{2}$."
+          },
+          {
+            "kind": "math",
+            "text": "Do đó viên đạn $\\placeholder[ans]{}$ bắn trúng mục tiêu $M$."
+          }
+        ],
+        "slots": {
+          "t": {
+            "accepted": [
+              "3"
+            ],
+            "bank": [
+              "3",
+              "2",
+              "4",
+              "6"
+            ]
+          },
+          "y3": {
+            "accepted": [
+              "6"
+            ],
+            "bank": [
+              "6",
+              "7/2",
+              "3",
+              "9"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "không"
+            ],
+            "bank": [
+              "không",
+              "có"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Thay $x = 7$ vào $x = 1 + 2t \\implies t = 3$ (hợp lệ trong $[0; 3]$).",
+      "Kiểm tra $y(3) = 3 + 3 = 6 \\ne \\dfrac{7}{2}$ (và $z(3) = 22 \\ne 21$).",
+      "Vậy đạn bắn trượt mục tiêu $M$!"
+    ],
+    "solution": {
+      "text": "Từ $1 + 2t = 7 \\Rightarrow t = 3$, nhưng $y(3) = 6 \\ne \\dfrac{7}{2}$ và $z(3) = 22 \\ne 21$ nên viên đạn **không** trúng $M$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn Bài 5.18a SGK!",
+      "diagnostic_explanation": "Luôn kiểm tra đủ cả 3 phương trình $x, y, z$ cùng ra một giá trị $t$."
+    }
+  },
+  {
+    "id": "v2_g12_b15_p4_7",
+    "type": "noise_filter_sufficiency",
+    "status": "published",
+    "topic_id": "g12-b15",
+    "stage": 3,
+    "metadata": {
+      "id6": "2H5V2-8",
+      "grade": 12,
+      "subject_code": "H",
+      "chapter_num": 5,
+      "difficulty": "van_dung",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 20,
+      "source": "Exambank 2H5V2-8",
+      "error_tags": [
+        "nhieu_du_kien"
+      ],
+      "node_role": "practice_4"
+    },
+    "prompt": {
+      "text": "Để kiểm tra hai máy bay không người lái bay thẳng đều **có va chạm nhau không**, hãy chạm chọn đúng **3 dữ kiện cần thiết**.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "noise_filter",
+      "segments": [
+        {
+          "id": "d1",
+          "text": "Tọa độ xuất phát $A, B$ của hai máy bay lúc $t = 0$",
+          "is_essential": true
+        },
+        {
+          "id": "d2",
+          "text": "Vectơ vận tốc không đổi $\\vec{v}_1, \\vec{v}_2$ của hai máy bay",
+          "is_essential": true
+        },
+        {
+          "id": "d3",
+          "text": "Màu sơn và trọng lượng pin của từng máy bay",
+          "is_essential": false
+        },
+        {
+          "id": "d4",
+          "text": "Khoảng thời gian bay $t \\in [0; T]$ đang xét",
+          "is_essential": true
+        },
+        {
+          "id": "d5",
+          "text": "Nhiệt độ không khí ngoài trời là $26^\\circ\\text{C}$",
+          "is_essential": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Phương trình chuyển động là $\\vec{r}(t) = \\vec{r}_0 + t\\vec{v}$ với $t \\in [0; T]$.",
+      "Loại bỏ màu sơn/trọng lượng và nhiệt độ.",
+      "Chọn 3 ý: tọa độ xuất phát, vectơ vận tốc và khoảng thời gian bay."
+    ],
+    "solution": {
+      "text": "3 dữ kiện đủ là: vị trí ban đầu $A, B$, vectơ vận tốc $\\vec{v}_1, \\vec{v}_2$, và miền thời gian $t \\in [0; T]$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Lọc nhiễu chuẩn kỹ sư hàng không!",
+      "diagnostic_explanation": "Thông số ngoại hình và nhiệt độ không làm thay đổi phương trình giao điểm theo $t$."
+    }
+  },
+  {
+    "id": "v2_g12_b15_s3_1",
+    "type": "ordering_steps",
+    "status": "published",
+    "topic_id": "g12-b15",
+    "stage": 3,
+    "metadata": {
+      "id6": "2H5H2-7",
+      "grade": 12,
+      "subject_code": "H",
+      "chapter_num": 5,
+      "difficulty": "thong_hieu",
+      "content_focus": "phuong_phap",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Mục 3",
+      "error_tags": [
+        "nham_cong_thuc"
+      ]
+    },
+    "prompt": {
+      "text": "Sắp xếp **4 bước** chuẩn để xét vị trí tương đối giữa $\\Delta_1(A_1, \\vec{u}_1)$ và $\\Delta_2(A_2, \\vec{u}_2)$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "steps": [
+        {
+          "id": "st3",
+          "content": "Nếu $[\\vec{u}_1, \\vec{u}_2] \\ne \\vec{0}$, tính tích hỗn tạp $\\overrightarrow{A_1A_2}\\cdot[\\vec{u}_1,\\vec{u}_2]$."
+        },
+        {
+          "id": "st1",
+          "content": "Đọc tọa độ điểm $A_1, A_2$ và cặp VTCP $\\vec{u}_1, \\vec{u}_2$."
+        },
+        {
+          "id": "st4",
+          "content": "Tích hỗn tạp $= 0 \\Rightarrow$ cắt nhau; $\\ne 0 \\Rightarrow$ chéo nhau."
+        },
+        {
+          "id": "st2",
+          "content": "Kiểm tra $\\vec{u}_1, \\vec{u}_2$ cùng phương không (nếu có: xét $A_1 \\in \\Delta_2$ để tách // và $\\equiv$)."
+        }
+      ],
+      "correct_order": [
+        "st1",
+        "st2",
+        "st3",
+        "st4"
+      ]
+    },
+    "socratic_hints": [
+      "Luôn bắt đầu bằng đọc $A_1, A_2, \\vec{u}_1, \\vec{u}_2$.",
+      "Tiếp theo kiểm tra cùng phương trước (tách song song / trùng).",
+      "Sau đó mới tính tích hỗn tạp để tách cắt / chéo."
+    ],
+    "solution": {
+      "text": "Thứ tự chuẩn: Đọc $A_1, A_2, \\vec{u}_1, \\vec{u}_2$ $\\to$ Xét cùng phương ($//, \\equiv$) $\\to$ Tính tích hỗn tạp $\\to$ Kết luận cắt hay chéo.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Quy trình không thể sai được!",
+      "diagnostic_explanation": "Nếu quên bước xét cùng phương, tích hỗn tạp $= 0$ sẽ khiến bạn nhầm song song thành cắt nhau."
+    }
+  },
+  {
+    "id": "v2_g12_b15_s3_2",
+    "type": "spot_the_mistake",
+    "status": "published",
+    "topic_id": "g12-b15",
+    "stage": 3,
+    "metadata": {
+      "id6": "2H5H2-3",
+      "grade": 12,
+      "subject_code": "H",
+      "chapter_num": 5,
+      "difficulty": "thong_hieu",
+      "content_focus": "bat_loi",
+      "xp_reward": 15,
+      "source": "Exambank 2H5H2-3",
+      "error_tags": [
+        "sai_dau"
+      ]
+    },
+    "prompt": {
+      "text": "Xét bài giải đọc VTCP của $d: \\dfrac{x - 2}{3} = \\dfrac{1 - y}{2} = \\dfrac{z + 4}{-1}$. **Bài giải này sai từ bước nào?**",
+      "assets": []
+    },
+    "interaction_data": {
+      "solution_lines": [
+        {
+          "id": "L1",
+          "content": "Phân số 1 có dạng chuẩn $\\dfrac{x - 2}{3}$ nên $a = 3$."
+        },
+        {
+          "id": "L2",
+          "content": "Phân số 2 có mẫu số là $2$ nên $b = 2$."
+        },
+        {
+          "id": "L3",
+          "content": "Kết luận $\\vec{u} = (3; 2; -1)$."
+        }
+      ],
+      "mistake_line_id": "L2",
+      "corrected_line": "Đổi dấu cả tử và mẫu: $\\dfrac{1 - y}{2} = \\dfrac{y - 1}{-2}$ nên $b = -2$ ($\\vec{u} = (3; -2; -1)$)."
+    },
+    "socratic_hints": [
+      "Nhìn kỹ tử số của phân số thứ 2: **$1 - y$** ngược dấu với chuẩn $y - y_0$!",
+      "Chạm vào dòng L2.",
+      "VTCP đúng là $(3; -2; -1)$."
+    ],
+    "solution": {
+      "text": "Dòng L2 quên đổi dấu khi gặp $1 - y$. Phải viết lại $\\dfrac{y - 1}{-2} \\Rightarrow b = -2$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Bắt trọn bẫy $1 - y$!",
+      "diagnostic_explanation": "Luôn chuẩn hóa hệ số trước $x, y, z$ bằng $+1$ rồi mới đọc mẫu số."
+    }
+  },
+  {
+    "id": "v2_g12_b15_s3_3",
+    "type": "swipe_true_false",
+    "status": "published",
+    "topic_id": "g12-b15",
+    "stage": 3,
+    "metadata": {
+      "id6": "2H5H2-7",
+      "grade": 12,
+      "subject_code": "H",
+      "chapter_num": 5,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "Exambank 2H5H2-7",
+      "error_tags": [
+        "nham_dieu_kien"
+      ]
+    },
+    "prompt": {
+      "text": "Quẹt **Đúng** hoặc **Sai** cho 4 nhận xét về hai đường thẳng trong không gian.",
+      "assets": []
+    },
+    "interaction_data": {
+      "statements": [
+        {
+          "stmt_id": "a",
+          "text": "Hai đường thẳng không có điểm chung thì luôn song song với nhau.",
+          "is_true": false
+        },
+        {
+          "stmt_id": "b",
+          "text": "Hai đường thẳng cắt nhau thì luôn đồng phẳng.",
+          "is_true": true
+        },
+        {
+          "stmt_id": "c",
+          "text": "Hai đường thẳng chéo nhau có thể vuông góc với nhau.",
+          "is_true": true
+        },
+        {
+          "stmt_id": "d",
+          "text": "Hai đường thẳng có cùng VTCP và có 1 điểm chung thì trùng nhau.",
+          "is_true": true
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Ý a) sai vì trong không gian, hai đường thẳng không có điểm chung có thể **chéo nhau**!",
+      "Ba ý còn lại đều đúng chuẩn hình học không gian.",
+      "Đáp án: S – Đ – Đ – Đ."
+    ],
+    "solution": {
+      "text": "Ý a) sai (có thể chéo nhau). Ý b, c, d đều đúng.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Tư duy không gian 3D sắc lẹm!",
+      "diagnostic_explanation": "Đừng mang định lý phẳng 2D (\"không cắt $\\Rightarrow$ song song\") áp sang không gian 3D."
+    }
+  },
+  {
+    "id": "v2_g12_b15_s3_4",
+    "type": "spot_the_mistake",
+    "status": "published",
+    "topic_id": "g12-b15",
+    "stage": 3,
+    "metadata": {
+      "id6": "2H5V2-8",
+      "grade": 12,
+      "subject_code": "H",
+      "chapter_num": 5,
+      "difficulty": "van_dung",
+      "content_focus": "bat_loi",
+      "xp_reward": 20,
+      "source": "Exambank 2H5V2-8",
+      "error_tags": [
+        "nham_dieu_kien"
+      ]
+    },
+    "prompt": {
+      "text": "Xét lời giải bài xét hai máy bay có va chạm không (xuất phát cùng lúc $t = 0$). **Bài giải này sai từ bước nào?**",
+      "assets": []
+    },
+    "interaction_data": {
+      "solution_lines": [
+        {
+          "id": "L1",
+          "content": "Quỹ đạo hai máy bay cắt nhau tại điểm $I(4; 2; 6)$."
+        },
+        {
+          "id": "L2",
+          "content": "Máy bay 1 đi qua $I$ lúc $t_1 = 2$ s; máy bay 2 đi qua $I$ lúc $t_2 = 5$ s."
+        },
+        {
+          "id": "L3",
+          "content": "Vì hai quỹ đạo có điểm chung $I$ nên hai máy bay sẽ va chạm nhau."
+        }
+      ],
+      "mistake_line_id": "L3",
+      "corrected_line": "Vì **$t_1 = 2 \\ne t_2 = 5$**, hai máy bay qua $I$ lệch nhau $3$ giây nên **không va chạm**!"
+    },
+    "socratic_hints": [
+      "Hai đường thẳng cắt nhau chỉ là **quỹ đạo cắt nhau**, không phải va chạm nếu thời gian khác nhau!",
+      "Kiểm tra $t_1 = 2$ s vs $t_2 = 5$ s ở dòng L2 và kết luận L3.",
+      "Chạm vào dòng L3."
+    ],
+    "solution": {
+      "text": "Dòng L3 sai: cần $t_1 = t_2$ mới va chạm. Ở đây lệch nhau $3$ giây nên an toàn.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuyên gia phân biệt quỹ đạo cắt nhau vs va chạm thực tế!",
+      "diagnostic_explanation": "Đó là lý do khi giải giao điểm phải đặt 2 tham số $t, s$ khác nhau."
+    }
+  },
+  {
+    "id": "v2_g12_b15_s3_5",
+    "type": "counterexample_hunter",
+    "status": "published",
+    "topic_id": "g12-b15",
+    "stage": 3,
+    "metadata": {
+      "id6": "2H5V2-5",
+      "grade": 12,
+      "subject_code": "H",
+      "chapter_num": 5,
+      "difficulty": "van_dung",
+      "content_focus": "phan_vi_du",
+      "xp_reward": 20,
+      "source": "Exambank 2H5V2-5",
+      "error_tags": [
+        "nham_dieu_kien"
+      ]
+    },
+    "prompt": {
+      "text": "Săn **1 phản ví dụ** bác bỏ mệnh đề bên dưới.",
+      "assets": []
+    },
+    "interaction_data": {
+      "false_claim": "Trong không gian $Oxyz$, nếu hai đường thẳng $\\Delta_1, \\Delta_2$ có $\\vec{u}_1 \\cdot \\vec{u}_2 = 0$ thì chúng cắt nhau tại góc vuông.",
+      "candidates": [
+        {
+          "id": "c1",
+          "content": "$\\Delta_1 = Ox$ và $\\Delta_2: y = t,\\; x = 0,\\; z = 1$",
+          "is_counterexample": true
+        },
+        {
+          "id": "c2",
+          "content": "$\\Delta_1 = Ox$ và $\\Delta_2 = Oy$",
+          "is_counterexample": false
+        },
+        {
+          "id": "c3",
+          "content": "$\\Delta_1 = Oy$ và $\\Delta_2 = Oz$",
+          "is_counterexample": false
+        },
+        {
+          "id": "c4",
+          "content": "$\\Delta_1 = Ox$ và $\\Delta_2 = Oz$",
+          "is_counterexample": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Cần tìm cặp đường thẳng có $\\vec{u}_1\\cdot\\vec{u}_2 = 0$ nhưng **chéo nhau** (không cắt).",
+      "$Ox$ ($z = 0$) và đường $y = t, x = 0, z = 1$ vuông góc nhưng lệch nhau cao độ $z = 0$ vs $z = 1$!",
+      "Chọn ứng viên 1."
+    ],
+    "solution": {
+      "text": "$Ox$ ($z = 0$) và $\\Delta_2$ ($x = 0, y = t, z = 1$) có $\\vec{i}\\cdot\\vec{j} = 0$ nhưng chéo nhau, không cắt.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Săn phản ví dụ cực đỉnh!",
+      "diagnostic_explanation": "Các cặp $Ox/Oy, Oy/Oz, Ox/Oz$ đều cắt nhau tại gốc $O$."
+    }
+  },
+  {
+    "id": "v2_g12_b15_s3_6",
+    "type": "elimination_drill",
+    "status": "published",
+    "topic_id": "g12-b15",
+    "stage": 3,
+    "metadata": {
+      "id6": "2H5V2-3",
+      "grade": 12,
+      "subject_code": "H",
+      "chapter_num": 5,
+      "difficulty": "van_dung",
+      "content_focus": "phan_xa",
+      "xp_reward": 20,
+      "source": "Exambank 2H5V2-3",
+      "error_tags": [
+        "loi_tinh_toan"
+      ]
+    },
+    "prompt": {
+      "text": "Cho $d: \\dfrac{x - 1}{2} = \\dfrac{y}{1} = \\dfrac{z + 2}{-1}$. Gạch bỏ **2 điểm KHÔNG thuộc** đường thẳng $d$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "layout": "text_list",
+      "time_limit_sec": 20,
+      "eliminate_count": 2,
+      "options": [
+        {
+          "id": "A",
+          "text": "$A(1; 0; -2)$",
+          "is_obviously_wrong": false
+        },
+        {
+          "id": "B",
+          "text": "$B(3; 1; -3)$",
+          "is_obviously_wrong": false
+        },
+        {
+          "id": "C",
+          "text": "$C(3; 1; -1)$",
+          "is_obviously_wrong": true
+        },
+        {
+          "id": "D",
+          "text": "$D(2; 1; -1)$",
+          "is_obviously_wrong": true
+        }
+      ]
+    },
+    "socratic_hints": [
+      "A là điểm đọc thẳng ($=0$). B ứng với $t = 1$: $(1+2; 0+1; -2-1) = (3; 1; -3)$.",
+      "C sai cao độ ($-1 \\ne -3$); D chỉ là tọa độ VTCP!",
+      "Gạch bỏ C và D."
+    ],
+    "solution": {
+      "text": "C cho $\\dfrac{-1+2}{-1} = -1 \\ne 1$; D cho $\\dfrac{1}{2} \\ne 1$. Do đó C và D không thuộc $d$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Phản xạ thay điểm chuẩn không trượt phát nào!",
+      "diagnostic_explanation": "Rất nhiều bạn nhầm D là điểm vì trùng số VTCP $(2; 1; -1)$."
+    }
+  },
+  {
+    "id": "v2_g12_b15_s3_7",
+    "type": "noise_filter_sufficiency",
+    "status": "published",
+    "topic_id": "g12-b15",
+    "stage": 3,
+    "metadata": {
+      "id6": "2H5V2-7",
+      "grade": 12,
+      "subject_code": "H",
+      "chapter_num": 5,
+      "difficulty": "van_dung",
+      "content_focus": "phuong_phap",
+      "xp_reward": 20,
+      "source": "SGK KNTT 2026 - Bài 5.14b",
+      "error_tags": [
+        "nhieu_du_kien"
+      ]
+    },
+    "prompt": {
+      "text": "Để viết PT mặt phẳng $(P)$ **chứa hai đường thẳng cắt nhau $\\Delta_1, \\Delta_2$** tại $I(5; 1; 8)$, chọn đúng **3 dữ kiện cần thiết**.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "noise_filter",
+      "segments": [
+        {
+          "id": "d1",
+          "text": "Tọa độ giao điểm chung $I(5; 1; 8)$",
+          "is_essential": true
+        },
+        {
+          "id": "d2",
+          "text": "VTCP $\\vec{u}_1 = (2; -1; 3)$ của $\\Delta_1$",
+          "is_essential": true
+        },
+        {
+          "id": "d3",
+          "text": "Góc nhọn giữa $\\Delta_1$ và $\\Delta_2$",
+          "is_essential": false
+        },
+        {
+          "id": "d4",
+          "text": "VTCP $\\vec{u}_2 = (-1; 1; 2)$ của $\\Delta_2$",
+          "is_essential": true
+        },
+        {
+          "id": "d5",
+          "text": "Khoảng cách từ gốc $O$ đến điểm $I$",
+          "is_essential": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "VTPT của $(P)$ là $[\\vec{u}_1, \\vec{u}_2]$, và $(P)$ đi qua $I(5; 1; 8)$.",
+      "Loại bỏ góc giữa 2 đường thẳng và $OI$.",
+      "Chọn 3 ý: $I$, $\\vec{u}_1$, $\\vec{u}_2$."
+    ],
+    "solution": {
+      "text": "Cần giao điểm $I$ và cặp VTCP $\\vec{u}_1, \\vec{u}_2$ để tính $\\vec{n}_P = [\\vec{u}_1, \\vec{u}_2]$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Tư duy gọn chuẩn!",
+      "diagnostic_explanation": "Góc giữa 2 đường thẳng và $OI$ không cần thiết để lập PT mặt phẳng."
+    }
+  },
+  {
+    "id": "v2_g12_b15_s4_1",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b15",
+    "stage": 4,
+    "metadata": {
+      "id6": "2H5V2-5",
+      "grade": 12,
+      "subject_code": "H",
+      "chapter_num": 5,
+      "difficulty": "van_dung",
+      "content_focus": "tham_so_m",
+      "xp_reward": 20,
+      "source": "Exambank 2H5V2-5",
+      "error_tags": [
+        "loi_tinh_toan"
+      ]
+    },
+    "prompt": {
+      "text": "Tìm tham số $m$ để $\\Delta_1$ ($\\vec{u}_1 = (2; m; -2)$) và $\\Delta_2$ ($\\vec{u}_2 = (1; -3; 4)$) **vuông góc** nhau.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "2 \\cdot 1 + m \\cdot (\\placeholder[s1]{}) + (-2) \\cdot 4 = 0 \\iff -3m - \\placeholder[s2]{} = 0 \\implies m = \\placeholder[s3]{}",
+      "word_bank": [
+        "-3",
+        "10",
+        "6",
+        "3",
+        "2",
+        "-2"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "-3"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s2",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "6"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s3",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "-2"
+          ],
+          "tolerance": 0
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Tích vô hướng $= 0$: $2 - 3m - 8 = 0 \\iff -3m - 6 = 0$.",
+      "Suy ra $m = -2$.",
+      "Điền `-3`, `6`, `-2`."
+    ],
+    "solution": {
+      "text": "$2 - 3m - 8 = 0 \\iff -3m = 6 \\iff m = -2$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Gọn đẹp! $m = -2$.",
+      "diagnostic_explanation": "Kiểm tra lại: $2 + (-2)(-3) - 8 = 2 + 6 - 8 = 0$."
+    }
+  },
+  {
+    "id": "v2_g12_b15_s4_2",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b15",
+    "stage": 4,
+    "metadata": {
+      "id6": "2H5V2-7",
+      "grade": 12,
+      "subject_code": "H",
+      "chapter_num": 5,
+      "difficulty": "van_dung",
+      "content_focus": "tham_so_m",
+      "xp_reward": 20,
+      "source": "Exambank 2H5V2-7",
+      "error_tags": [
+        "nham_dieu_kien"
+      ]
+    },
+    "prompt": {
+      "text": "Cho $\\Delta_1$ qua $A_1(1; 0; 2)$, $\\vec{u}_1 = (1; 2; -1)$ và $\\Delta_2$ qua $A_2(2; m; 1)$, $\\vec{u}_2 = (2; 4; -2)$. Tìm điều kiện của tham số $m$ để **$\\Delta_1 \\parallel \\Delta_2$**.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "A_2 \\in \\Delta_1 \\iff \\dfrac{2 - 1}{1} = \\dfrac{\\placeholder[s1]{}}{2} = \\dfrac{1 - 2}{-1} \\implies \\text{loại } m = \\placeholder[s2]{} \\implies m \\neq \\placeholder[s3]{}",
+      "word_bank": [
+        "m - 1",
+        "m",
+        "2",
+        "-2",
+        "1"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "m"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s2",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "2"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s3",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "2"
+          ],
+          "tolerance": 0
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Vì $\\vec{u}_2 = 2\\vec{u}_1$, hai đường thẳng chỉ có thể song song hoặc trùng.",
+      "Để không trùng thì $A_2 \\notin \\Delta_1$: hai tỉ số đầu và cuối đều $= 1$, nên loại $m$ làm $\\dfrac{m}{2} = 1 \\iff m = 2$.",
+      "Vậy $\\Delta_1 \\parallel \\Delta_2 \\iff m \\ne 2$."
+    ],
+    "solution": {
+      "text": "$A_2 \\in \\Delta_1 \\iff \\dfrac{m}{2} = 1 \\iff m = 2$. Do đó $\\Delta_1 \\parallel \\Delta_2 \\iff m \\ne 2$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Tỉnh táo cực độ! Bắt gọn điều kiện loại trùng $m \\ne 2$.",
+      "diagnostic_explanation": "Cẩn thận nếu không kiểm tra $A_2 \\in \\Delta_1$ sẽ chọn sai là \"mọi $m \\in \\mathbb{R}$\"."
+    }
+  },
+  {
+    "id": "v2_g12_b15_s4_3",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b15",
+    "stage": 4,
+    "metadata": {
+      "id6": "2H5V2-7",
+      "grade": 12,
+      "subject_code": "H",
+      "chapter_num": 5,
+      "difficulty": "van_dung",
+      "content_focus": "tham_so_m",
+      "xp_reward": 20,
+      "source": "Exambank 2H5V2-7",
+      "error_tags": [
+        "loi_tinh_toan"
+      ]
+    },
+    "prompt": {
+      "text": "Tìm tham số $m$ để $\\Delta_1$ ($A_1(1;0;0),\\; \\vec{u}_1=(1;1;0)$) và $\\Delta_2$ ($A_2(0;1;m),\\; \\vec{u}_2=(0;1;1)$) **cắt nhau**.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "\\overrightarrow{A_1A_2} = (-1;\\; 1;\\; m)\\;; \\; [\\vec{u}_1,\\vec{u}_2] = (1;\\; -1;\\; 1) \\implies -1 - \\placeholder[s1]{} + \\placeholder[s2]{} = 0 \\implies m = \\placeholder[s3]{}",
+      "word_bank": [
+        "2",
+        "-1",
+        "1",
+        "-m",
+        "0",
+        "m"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "1"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s2",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "m"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s3",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "2"
+          ],
+          "tolerance": 0
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Nhân vô hướng: $(-1)(1) + 1(-1) + m(1) = -1 - 1 + m = 0$.",
+      "Giải ra $m = 2$ (và $[\\vec{u}_1,\\vec{u}_2] \\ne \\vec{0}$ nên thực sự cắt nhau!).",
+      "Điền `1`, `m`, `2`."
+    ],
+    "solution": {
+      "text": "Tích hỗn tạp $= -1 - 1 + m = 0 \\iff m = 2$. Khi đó hai đường cắt nhau tại $(0; -1; 0)$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn không cần chỉnh! $m = 2$.",
+      "diagnostic_explanation": "Nhớ dấu trừ của $-1 - 1 = -2 \\implies m = +2$."
+    }
+  },
+  {
+    "id": "v2_g12_b15_s4_4",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b15",
+    "stage": 4,
+    "metadata": {
+      "id6": "2H5V2-7",
+      "grade": 12,
+      "subject_code": "H",
+      "chapter_num": 5,
+      "difficulty": "van_dung",
+      "content_focus": "van_dung",
+      "xp_reward": 20,
+      "source": "SGK KNTT 2026 - Bài 5.14b",
+      "error_tags": [
+        "loi_tinh_toan"
+      ]
+    },
+    "prompt": {
+      "text": "Lập PT mặt phẳng $(P)$ chứa hai đường thẳng cắt nhau tại $I(5; 1; 8)$ có VTCP $\\vec{u}_1 = (2; -1; 3)$ và $\\vec{u}_2 = (-1; 1; 2)$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "\\vec{n}_P = [\\vec{u}_1,\\vec{u}_2] = (-5;\\; \\placeholder[s1]{};\\; 1) \\implies 5x + 7y - z + \\placeholder[s2]{} = 0",
+      "word_bank": [
+        "24",
+        "-24",
+        "-7",
+        "7"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "-7"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s2",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "-24"
+          ],
+          "tolerance": 0
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Tung độ của $[\\vec{u}_1, \\vec{u}_2]$: $3(-1) - 2(2) = -7$.",
+      "Đổi dấu VTPT thành $(5; 7; -1)$, thay $I(5; 1; 8)$: $25 + 7 - 8 + D = 0 \\implies D = -24$.",
+      "Điền `-7` và `-24`."
+    ],
+    "solution": {
+      "text": "$\\vec{n}_P = (-5; -7; 1) \\parallel (5; 7; -1)$. Qua $I(5; 1; 8)$: $5x + 7y - z - 24 = 0$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn Bài 5.14b SGK!",
+      "diagnostic_explanation": "Kiểm tra lại: $5(5) + 7(1) - 8 - 24 = 0$."
+    }
+  },
+  {
+    "id": "v2_g12_b15_s4_5",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g12-b15",
+    "stage": 4,
+    "metadata": {
+      "id6": "2H5C2-7",
+      "grade": 12,
+      "subject_code": "H",
+      "chapter_num": 5,
+      "difficulty": "van_dung_cao",
+      "content_focus": "nang_cao",
+      "xp_reward": 30,
+      "source": "SGK KNTT 2026 - Bài 5.15b",
+      "error_tags": [
+        "nham_cong_thuc"
+      ]
+    },
+    "prompt": {
+      "text": "Mặt phẳng $(P)$ **chứa hai đường thẳng song song** $\\Delta_1: \\dfrac{x-1}{3}=\\dfrac{y-3}{1}=\\dfrac{z-2}{2}$ và $\\Delta_2: \\dfrac{x-1}{3}=\\dfrac{y+1}{1}=\\dfrac{z}{2}$ có phương trình là:",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Lấy $\\vec{u} = (3; 1; 2)$ và $\\overrightarrow{A_1A_2} = (0; 2; 1)$: $\\vec{n}_P = [\\vec{u}, \\overrightarrow{A_1A_2}] = (-3; -3; \\placeholder[nz]{})$."
+          },
+          {
+            "kind": "math",
+            "text": "Chọn $\\vec{n} = (1; 1; -2)$ đi qua $A_2(1; -1; 0)$: $x + y - 2z + \\placeholder[d]{} = 0$."
+          }
+        ],
+        "slots": {
+          "nz": {
+            "accepted": [
+              "6"
+            ],
+            "bank": [
+              "6",
+              "-6",
+              "3",
+              "-3"
+            ]
+          },
+          "d": {
+            "accepted": [
+              "0"
+            ],
+            "bank": [
+              "0",
+              "-2",
+              "2",
+              "1"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Không được tính $[\\vec{u}_1, \\vec{u}_2]$ vì chúng bằng $\\vec{0}$! Lấy $A_1(1; 3; 2) \\in \\Delta_1$, $A_2(1; -1; 0) \\in \\Delta_2$.",
+      "$\\overrightarrow{A_1A_2} = (0; -4; -2) \\parallel (0; 2; 1)$, nên $\\vec{n}_P = [\\vec{u}, (0; 2; 1)] = (-3; -3; 6) \\parallel (1; 1; -2)$.",
+      "Thay $A_2(1; -1; 0)$: $1(x - 1) + 1(y + 1) - 2z = 0 \\iff x + y - 2z = 0$."
+    ],
+    "solution": {
+      "text": "$\\vec{n}_P = [(3;1;2), (0;2;1)] = (-3;-3;6) \\parallel (1;1;-2)$. Qua $A_2(1;-1;0)$: $x + y - 2z = 0$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn Bài 5.15b SGK! Đỉnh cao liên kết Bài 14 & Bài 15.",
+      "diagnostic_explanation": "Thử lại cả 2 điểm $A_1(1;3;2)$ và $A_2(1;-1;0)$ đều cho $x + y - 2z = 0$!"
+    }
+  },
+  {
+    "id": "v2_g12_b15_s4_6",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b15",
+    "stage": 4,
+    "metadata": {
+      "id6": "2H5C2-8",
+      "grade": 12,
+      "subject_code": "H",
+      "chapter_num": 5,
+      "difficulty": "van_dung_cao",
+      "content_focus": "nang_cao",
+      "xp_reward": 30,
+      "source": "Exambank 2H5C2-8",
+      "error_tags": [
+        "loi_tinh_toan"
+      ]
+    },
+    "prompt": {
+      "text": "Tìm tọa độ điểm **đối xứng $M'$** của $M(1; 2; 3)$ qua mặt phẳng $(P): x + y + z - 3 = 0$ (biết hình chiếu $H(0; 1; 2)$).",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "M' = 2H - M = (2\\cdot 0 - 1\\;;\\; 2\\cdot 1 - \\placeholder[s1]{}\\;;\\; 2\\cdot \\placeholder[s2]{} - 3) = (-1;\\; 0;\\; \\placeholder[s3]{})",
+      "word_bank": [
+        "3",
+        "-1",
+        "2",
+        "1"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "2"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s2",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "2"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s3",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "1"
+          ],
+          "tolerance": 0
+        }
+      ]
+    },
+    "socratic_hints": [
+      "$H$ là trung điểm đoạn $MM'$, nên $M' = 2H - M$.",
+      "Tính từng tọa độ: $x = 0 - 1 = -1$; $y = 2 - 2 = 0$; $z = 4 - 3 = 1$.",
+      "Điền `2`, `2`, `1`."
+    ],
+    "solution": {
+      "text": "$M' = 2H - M = (-1; 0; 1)$. (Kiểm tra trung điểm $\\dfrac{M + M'}{2} = (0; 1; 2) = H \\in (P)$.)",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Quá gọn! Dùng $M' = 2H - M$ không bao giờ sai dấu.",
+      "diagnostic_explanation": "Đừng nhầm $M' = H - M$ (thiếu hệ số $2$)!"
+    }
+  },
+  {
+    "id": "v2_g12_b15_s4_7",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g12-b15",
+    "stage": 4,
+    "metadata": {
+      "id6": "2H5C2-8",
+      "grade": 12,
+      "subject_code": "H",
+      "chapter_num": 5,
+      "difficulty": "van_dung_cao",
+      "content_focus": "nang_cao",
+      "xp_reward": 30,
+      "source": "Exambank 2H5C2-8",
+      "error_tags": [
+        "loi_tinh_toan"
+      ]
+    },
+    "prompt": {
+      "text": "Tìm điểm $H$ trên đường thẳng $d: (t;\\; 1 + t;\\; 2)$ sao cho khoảng cách $AH$ với $A(1; 0; 0)$ **nhỏ nhất**.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "\\overrightarrow{AH} \\cdot \\vec{u}_d = (t-1)\\cdot 1 + (t+1)\\cdot 1 = \\placeholder[s1]{}t = 0 \\implies H(\\placeholder[s2]{};\\; 1;\\; 2)\\;; \\; AH_{\\min} = \\sqrt{\\placeholder[s3]{}}",
+      "word_bank": [
+        "6",
+        "2",
+        "5",
+        "0",
+        "1"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "2"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s2",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "0"
+          ],
+          "tolerance": 0
+        },
+        {
+          "slot_id": "s3",
+          "input_mode": "drag_drop",
+          "accepted_answers": [
+            "6"
+          ],
+          "tolerance": 0
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Điểm $H(t; 1+t; 2) \\implies \\overrightarrow{AH} = (t-1; t+1; 2)$, $\\vec{u}_d = (1; 1; 0)$.",
+      "$AH$ nhỏ nhất $\\iff AH \\perp d \\iff (t-1) + (t+1) = 2t = 0 \\implies t = 0$.",
+      "Vậy $H(0; 1; 2)$ và $AH_{\\min} = \\sqrt{(-1)^2 + 1^2 + 2^2} = \\sqrt{6}$."
+    ],
+    "solution": {
+      "text": "$2t = 0 \\Rightarrow t = 0 \\Rightarrow H(0; 1; 2)$ và $d(A, d) = AH_{\\min} = \\sqrt{6}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Về đích xuất sắc! Bạn đã làm chủ hoàn toàn Bài 15 Đường thẳng trong không gian!",
+      "diagnostic_explanation": "Chiếu điểm lên đường thẳng chỉ cần 1 dòng $\\overrightarrow{AH}\\cdot\\vec{u}_d = 0$!"
+    }
+  }
+]

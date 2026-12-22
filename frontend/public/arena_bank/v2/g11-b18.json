@@ -1,0 +1,4354 @@
+[
+  {
+    "id": "v2_g11_b18_s1_1",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g11-b18",
+    "stage": 1,
+    "metadata": {
+      "id6": "1D6N1-1",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Bài 18",
+      "error_tags": [
+        "nham_cong_thuc"
+      ]
+    },
+    "prompt": {
+      "text": "Với $a \\ne 0$ và số nguyên dương $n$, chạm chọn thẻ thích hợp để hoàn thiện định nghĩa **lũy thừa với số mũ $0$ và số mũ nguyên âm**.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "a^0 = \\placeholder[s1]{} \\quad ; \\quad a^{-n} = \\dfrac{1}{\\placeholder[s2]{}}",
+      "word_bank": [
+        "1",
+        "0",
+        "a^n",
+        "-a^n"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "accepted_answers": [
+            "1"
+          ]
+        },
+        {
+          "slot_id": "s2",
+          "accepted_answers": [
+            "a^n"
+          ]
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Mọi số thực khác $0$ khi nâng lên lũy thừa $0$ đều cho cùng một giá trị.",
+      "Lũy thừa với số mũ nguyên âm là nghịch đảo của lũy thừa với số mũ đối của nó.",
+      "Vậy $a^0 = 1$ và $a^{-n} = \\dfrac{1}{a^n}$."
+    ],
+    "solution": {
+      "text": "Với $a \\ne 0$ và $n \\in \\mathbb{N}^*$: $a^0 = 1$ và $a^{-n} = \\dfrac{1}{a^n}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! Nắm chắc hai định nghĩa nền tảng.",
+      "diagnostic_explanation": "Tránh bẫy $a^0 = 0$ hoặc $a^{-n} = -a^n$ (mũ âm là nghịch đảo, không phải đổi dấu)."
+    }
+  },
+  {
+    "id": "v2_g11_b18_s1_2",
+    "type": "mcq",
+    "status": "published",
+    "topic_id": "g11-b18",
+    "stage": 1,
+    "metadata": {
+      "id6": "1D6N1-1",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Bài 18",
+      "error_tags": [
+        "quen_dkxd"
+      ]
+    },
+    "prompt": {
+      "text": "Lũy thừa $a^{-3}$ (với số mũ nguyên âm) **xác định** khi nào?",
+      "assets": []
+    },
+    "interaction_data": {
+      "layout": "list",
+      "options": [
+        {
+          "id": "A",
+          "text": "$a \\ne 0$",
+          "is_true": true
+        },
+        {
+          "id": "B",
+          "text": "$a > 0$",
+          "is_true": false
+        },
+        {
+          "id": "C",
+          "text": "$a \\in \\mathbb{R}$",
+          "is_true": false
+        },
+        {
+          "id": "D",
+          "text": "$a < 0$",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Viết lại $a^{-3} = \\dfrac{1}{a^3}$.",
+      "Phân thức xác định khi mẫu số khác $0$.",
+      "Số âm vẫn mũ $-3$ được (ví dụ $(-2)^{-3} = -\\dfrac{1}{8}$), chỉ loại $a = 0$."
+    ],
+    "solution": {
+      "text": "Vì $a^{-3} = \\dfrac{1}{a^3}$ nên điều kiện xác định là $a \\ne 0$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn rồi! Số mũ nguyên âm chỉ cần $a \\ne 0$.",
+      "diagnostic_explanation": "Đừng nhầm điều kiện mũ nguyên âm ($a \\ne 0$) với mũ không nguyên ($a > 0$)."
+    }
+  },
+  {
+    "id": "v2_g11_b18_s1_3",
+    "type": "mcq",
+    "status": "published",
+    "topic_id": "g11-b18",
+    "stage": 1,
+    "metadata": {
+      "id6": "1D6N1-2",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Bài 18",
+      "error_tags": [
+        "quen_dkxd"
+      ]
+    },
+    "prompt": {
+      "text": "Để lũy thừa $a^{\\alpha}$ với số mũ **không nguyên** ($\\alpha \\in \\mathbb{R} \\setminus \\mathbb{Z}$) xác định thì cơ số $a$ phải thỏa mãn điều kiện nào?",
+      "assets": []
+    },
+    "interaction_data": {
+      "layout": "list",
+      "options": [
+        {
+          "id": "A",
+          "text": "$a > 0$",
+          "is_true": true
+        },
+        {
+          "id": "B",
+          "text": "$a \\ge 0$",
+          "is_true": false
+        },
+        {
+          "id": "C",
+          "text": "$a \\ne 0$",
+          "is_true": false
+        },
+        {
+          "id": "D",
+          "text": "$a \\in \\mathbb{R}$",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Xét ví dụ $a^{\\tfrac{1}{2}} = \\sqrt{a}$ và $a^{-\\tfrac{1}{2}} = \\dfrac{1}{\\sqrt{a}}$.",
+      "Trong chương trình SGK, khi mở rộng sang số mũ hữu tỉ và thực, ta luôn yêu cầu cơ số dương.",
+      "Điều kiện chuẩn là $a > 0$."
+    ],
+    "solution": {
+      "text": "Theo SGK Toán 11 KNTT: lũy thừa với số mũ hữu tỉ hoặc thực không nguyên chỉ xét với cơ số $a > 0$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác! Mũ hữu tỉ/thực ⇒ cơ số $a > 0$.",
+      "diagnostic_explanation": "Cẩn thận đừng chọn $a \\ge 0$ hay $a \\ne 0$ (ví dụ $0^{-1/2}$ và $(-4)^{1/2}$ đều không xác định)."
+    }
+  },
+  {
+    "id": "v2_g11_b18_s1_4",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g11-b18",
+    "stage": 1,
+    "metadata": {
+      "id6": "1D6N1-2",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Bài 18",
+      "error_tags": [
+        "nham_cong_thuc"
+      ]
+    },
+    "prompt": {
+      "text": "Với $a > 0$, $m \\in \\mathbb{Z}$ và $n \\in \\mathbb{N}^*$, chạm chọn thẻ đúng để liên hệ **căn bậc $n$** và **lũy thừa mũ hữu tỉ**.",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "\\sqrt[n]{a^m} = \\placeholder[s1]{} \\quad ; \\quad \\sqrt[n]{a} = \\placeholder[s2]{}",
+      "word_bank": [
+        "a^{\\tfrac{m}{n}}",
+        "a^{\\tfrac{n}{m}}",
+        "a^{\\tfrac{1}{n}}",
+        "a^{n}"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "accepted_answers": [
+            "a^{\\tfrac{m}{n}}"
+          ]
+        },
+        {
+          "slot_id": "s2",
+          "accepted_answers": [
+            "a^{\\tfrac{1}{n}}"
+          ]
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Mẹo nhớ: \"Trong tử, ngoài mẫu\" — số mũ bên trong căn ở trên tử, bậc của căn ở dưới mẫu.",
+      "Với $\\sqrt[n]{a^m}$: $m$ ở trong căn (tử), $n$ là bậc căn (mẫu).",
+      "Khi $m = 1$ ta được $\\sqrt[n]{a} = a^{\\tfrac{1}{n}}$."
+    ],
+    "solution": {
+      "text": "Với $a > 0$: $\\sqrt[n]{a^m} = a^{\\tfrac{m}{n}}$ và $\\sqrt[n]{a} = a^{\\tfrac{1}{n}}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Tuyệt vời! Mẹo \"trong tử, ngoài mẫu\" giúp không bao giờ đảo phân số.",
+      "diagnostic_explanation": "Lỗi thường gặp là đảo ngược thành $a^{\\tfrac{n}{m}}$."
+    }
+  },
+  {
+    "id": "v2_g11_b18_s1_5",
+    "type": "mcq",
+    "status": "published",
+    "topic_id": "g11-b18",
+    "stage": 1,
+    "metadata": {
+      "id6": "1D6N1-1",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Bài 18",
+      "error_tags": [
+        "bay_ly_thuyet"
+      ]
+    },
+    "prompt": {
+      "text": "Khẳng định nào sau đây là **đúng** về căn bậc $n$ trong tập số thực $\\mathbb{R}$?",
+      "assets": []
+    },
+    "interaction_data": {
+      "layout": "list",
+      "options": [
+        {
+          "id": "A",
+          "text": "$\\sqrt[3]{-8} = -2$",
+          "is_true": true
+        },
+        {
+          "id": "B",
+          "text": "$\\sqrt[4]{-16} = -2$",
+          "is_true": false
+        },
+        {
+          "id": "C",
+          "text": "$\\sqrt{(-5)^2} = -5$",
+          "is_true": false
+        },
+        {
+          "id": "D",
+          "text": "$\\sqrt[3]{-27} = \\pm 3$",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Căn bậc lẻ của số âm vẫn tồn tại và mang dấu âm (duy nhất).",
+      "Căn bậc chẵn của số âm không tồn tại trong $\\mathbb{R}$; còn $\\sqrt{a^2} = |a| \\ge 0$.",
+      "Kiểm tra $(-2)^3 = -8$."
+    ],
+    "solution": {
+      "text": "Vì $(-2)^3 = -8$ và bậc $3$ là lẻ nên $\\sqrt[3]{-8} = -2$ duy nhất.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn rồi! Căn bậc lẻ giữ dấu và luôn duy nhất.",
+      "diagnostic_explanation": "B sai (căn bậc 4 của số âm vô nghĩa), C sai (phải là $|-5| = 5$), D sai (căn bậc 3 chỉ có 1 giá trị $-3$)."
+    }
+  },
+  {
+    "id": "v2_g11_b18_s1_6",
+    "type": "swipe_true_false",
+    "status": "published",
+    "topic_id": "g11-b18",
+    "stage": 1,
+    "metadata": {
+      "id6": "1D6N1-4",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Bài 18",
+      "error_tags": [
+        "bay_ly_thuyet",
+        "quen_dkxd"
+      ]
+    },
+    "prompt": {
+      "text": "Quẹt Đúng hoặc Sai cho 4 khẳng định lý thuyết cơ bản về lũy thừa và căn bậc $n$:",
+      "assets": []
+    },
+    "interaction_data": {
+      "statements": [
+        {
+          "stmt_id": "t1",
+          "text": "Với mọi số thực $a \\ne 0$, ta có $a^0 = 1$.",
+          "is_true": true
+        },
+        {
+          "stmt_id": "t2",
+          "text": "Biểu thức $(-2)^{\\tfrac{1}{2}}$ xác định trong tập số thực.",
+          "is_true": false
+        },
+        {
+          "stmt_id": "t3",
+          "text": "Với mọi $a \\in \\mathbb{R}$ và $n \\in \\mathbb{N}^*$ chẵn, $\\sqrt[n]{a^n} = |a|$.",
+          "is_true": true
+        },
+        {
+          "stmt_id": "t4",
+          "text": "Biểu thức $0^{-2}$ không xác định.",
+          "is_true": true
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Nhớ quy ước $0^0$ và $0^{-n}$ ($n > 0$) đều không xác định.",
+      "Lũy thừa mũ hữu tỉ đòi hỏi cơ số $a > 0$, nên $(-2)^{\\tfrac{1}{2}}$ không có nghĩa.",
+      "Với $n$ chẵn: $\\sqrt[n]{a^n} = |a|$ (không phải $a$)."
+    ],
+    "solution": {
+      "text": "t1 Đúng; t2 Sai (cơ số âm); t3 Đúng; t4 Đúng (chia cho $0^2 = 0$).",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Xuất sắc! Bạn nắm chắc toàn bộ quy ước SGK.",
+      "diagnostic_explanation": "Chú ý dấu giá trị tuyệt đối khi khai căn bậc chẵn và điều kiện cơ số $a > 0$."
+    }
+  },
+  {
+    "id": "v2_g11_b18_s1_7",
+    "type": "bucket_sorting",
+    "status": "published",
+    "topic_id": "g11-b18",
+    "stage": 1,
+    "metadata": {
+      "id6": "1D6N1-3",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Bài 18",
+      "error_tags": [
+        "quen_dkxd"
+      ]
+    },
+    "prompt": {
+      "text": "Kéo từng biểu thức vào **đúng điều kiện xác định của $a$**.",
+      "assets": []
+    },
+    "interaction_data": {
+      "buckets": [
+        {
+          "id": "neq0",
+          "label": "Chỉ cần a ≠ 0"
+        },
+        {
+          "id": "gt0",
+          "label": "Bắt buộc a > 0"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "content": "$a^{-2}$",
+          "correct_bucket_id": "neq0"
+        },
+        {
+          "id": "i2",
+          "content": "$a^{\\tfrac{1}{3}}$",
+          "correct_bucket_id": "gt0"
+        },
+        {
+          "id": "i3",
+          "content": "$a^0$",
+          "correct_bucket_id": "neq0"
+        },
+        {
+          "id": "i4",
+          "content": "$a^{\\pi}$",
+          "correct_bucket_id": "gt0"
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Số mũ $0$ và số mũ nguyên âm chỉ cần loại $a = 0$.",
+      "Số mũ hữu tỉ ($\\tfrac{1}{3}$) và số mũ vô tỉ ($\\pi$) bắt buộc cơ số dương $a > 0$.",
+      "Xếp $a^{-2}, a^0$ vào nhóm $a \\ne 0$; hai biểu thức còn lại vào $a > 0$."
+    ],
+    "solution": {
+      "text": "Mũ nguyên âm / mũ $0$: $a \\ne 0$. Mũ hữu tỉ / thực không nguyên: $a > 0$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Phân loại chuẩn 100%!",
+      "diagnostic_explanation": "Cẩn thận phân biệt $a^{\\tfrac{1}{3}}$ (cơ số $a > 0$) khác với căn bậc ba $\\sqrt[3]{a}$ ($a \\in \\mathbb{R}$)."
+    }
+  },
+  {
+    "id": "v2_g11_b18_drill_1",
+    "type": "speed_match",
+    "status": "published",
+    "topic_id": "g11-b18",
+    "stage": 1,
+    "metadata": {
+      "id6": "1D6N1-2",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 12,
+      "source": "SGK KNTT 2026 - Bài 18",
+      "error_tags": [
+        "nham_cong_thuc"
+      ],
+      "node_role": "drill"
+    },
+    "prompt": {
+      "text": "Ghép nhanh 4 công thức tính chất lũy thừa ($a, b > 0;\\; \\alpha, \\beta \\in \\mathbb{R}$):",
+      "assets": []
+    },
+    "interaction_data": {
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "$a^{\\alpha} \\cdot a^{\\beta}$",
+          "right": "$a^{\\alpha + \\beta}$"
+        },
+        {
+          "id": "p2",
+          "left": "$\\dfrac{a^{\\alpha}}{a^{\\beta}}$",
+          "right": "$a^{\\alpha - \\beta}$"
+        },
+        {
+          "id": "p3",
+          "left": "$(a^{\\alpha})^{\\beta}$",
+          "right": "$a^{\\alpha \\cdot \\beta}$"
+        },
+        {
+          "id": "p4",
+          "left": "$(a \\cdot b)^{\\alpha}$",
+          "right": "$a^{\\alpha} \\cdot b^{\\alpha}$"
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Nhân hai lũy thừa cùng cơ số ⇒ cộng số mũ; chia ⇒ trừ số mũ.",
+      "Lũy thừa của lũy thừa ⇒ nhân hai số mũ.",
+      "Lũy thừa của một tích ⇒ tích các lũy thừa."
+    ],
+    "solution": {
+      "text": "Các tính chất: $a^{\\alpha}a^{\\beta} = a^{\\alpha+\\beta}$, $a^{\\alpha}:a^{\\beta} = a^{\\alpha-\\beta}$, $(a^{\\alpha})^{\\beta} = a^{\\alpha\\beta}$, $(ab)^{\\alpha} = a^{\\alpha}b^{\\alpha}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Phản xạ cực nhanh!",
+      "diagnostic_explanation": "Đừng nhầm $a^{\\alpha} \\cdot a^{\\beta}$ với $a^{\\alpha \\cdot \\beta}$."
+    }
+  },
+  {
+    "id": "v2_g11_b18_drill_2",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g11-b18",
+    "stage": 1,
+    "metadata": {
+      "id6": "1D6N1-2",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 12,
+      "source": "Exambank 1D6N1-2",
+      "error_tags": [
+        "nham_cong_thuc"
+      ],
+      "node_role": "drill"
+    },
+    "prompt": {
+      "text": "Với $a > 0$, chạm chọn thẻ đúng để đổi căn thức sang **lũy thừa mũ hữu tỉ**:",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "\\sqrt{a^3} = \\placeholder[s1]{} \\quad ; \\quad \\sqrt[3]{a^2} = \\placeholder[s2]{}",
+      "word_bank": [
+        "a^{\\tfrac{3}{2}}",
+        "a^{\\tfrac{2}{3}}",
+        "a^6",
+        "a^{\\tfrac{1}{6}}"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "accepted_answers": [
+            "a^{\\tfrac{3}{2}}"
+          ]
+        },
+        {
+          "slot_id": "s2",
+          "accepted_answers": [
+            "a^{\\tfrac{2}{3}}"
+          ]
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Căn bậc hai $\\sqrt{\\cdot}$ có bậc ẩn là $2$.",
+      "Áp dụng quy tắc \"trong tử, ngoài mẫu\": $\\sqrt{a^3} = a^{\\tfrac{3}{2}}$.",
+      "Tương tự, $\\sqrt[3]{a^2} = a^{\\tfrac{2}{3}}$."
+    ],
+    "solution": {
+      "text": "Ta có $\\sqrt{a^3} = a^{\\tfrac{3}{2}}$ và $\\sqrt[3]{a^2} = a^{\\tfrac{2}{3}}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! Không hề bị đảo tử mẫu.",
+      "diagnostic_explanation": "Chú ý $\\sqrt{a^3}$ không phải $a^6$ và không phải $a^{\\tfrac{2}{3}}$."
+    }
+  },
+  {
+    "id": "v2_g11_b18_drill_3",
+    "type": "elimination_drill",
+    "status": "published",
+    "topic_id": "g11-b18",
+    "stage": 1,
+    "metadata": {
+      "id6": "1D6N1-2",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 12,
+      "source": "Exambank 1D6N1-2",
+      "error_tags": [
+        "nham_cong_thuc",
+        "bay_ly_thuyet"
+      ],
+      "node_role": "drill"
+    },
+    "prompt": {
+      "text": "Với $a, b > 0$ và $m, n \\in \\mathbb{R}$, hãy **gạch bỏ 2 công thức SAI kinh điển**:",
+      "assets": []
+    },
+    "interaction_data": {
+      "layout": "text_list",
+      "time_limit_sec": 18,
+      "eliminate_count": 2,
+      "options": [
+        {
+          "id": "A",
+          "text": "$a^m + a^n = a^{m+n}$",
+          "is_obviously_wrong": true
+        },
+        {
+          "id": "B",
+          "text": "$\\left(a^m\\right)^n = a^{m\\cdot n}$",
+          "is_obviously_wrong": false
+        },
+        {
+          "id": "C",
+          "text": "$(a + b)^m = a^m + b^m$",
+          "is_obviously_wrong": true
+        },
+        {
+          "id": "D",
+          "text": "$\\dfrac{a^m}{a^n} = a^{m-n}$",
+          "is_obviously_wrong": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Các quy tắc lũy thừa chỉ áp dụng cho **phép nhân và phép chia**, không áp dụng cho phép cộng!",
+      "Thử $a = 1, b = 1, m = 2$: $(1+1)^2 = 4 \\ne 1^2 + 1^2 = 2$.",
+      "Gạch bỏ A và C."
+    ],
+    "solution": {
+      "text": "Hai công thức sai là $a^m + a^n = a^{m+n}$ và $(a+b)^m = a^m + b^m$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn! Quét sạch 2 bẫy cộng kinh điển.",
+      "diagnostic_explanation": "Không bao giờ phân phối số mũ qua phép cộng/trừ."
+    }
+  },
+  {
+    "id": "v2_g11_b18_drill_4",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g11-b18",
+    "stage": 1,
+    "metadata": {
+      "id6": "1D6N1-2",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 12,
+      "source": "SGK KNTT 2026 - Bài 18",
+      "error_tags": [
+        "sai_dau"
+      ],
+      "node_role": "drill"
+    },
+    "prompt": {
+      "text": "Với $a, b > 0$ và $\\alpha \\in \\mathbb{R}$, đổi dấu số mũ của phân số bằng cách **lật ngược cơ số**:",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "\\left(\\dfrac{a}{b}\\right)^{-\\alpha} = \\Big(\\dfrac{\\placeholder[s1]{}}{\\placeholder[s2]{}}\\Big)^{\\alpha}",
+      "word_bank": [
+        "b",
+        "a",
+        "-a",
+        "-b"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "accepted_answers": [
+            "b"
+          ]
+        },
+        {
+          "slot_id": "s2",
+          "accepted_answers": [
+            "a"
+          ]
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Đổi dấu số mũ của một phân số thì giữ nguyên dấu của tử và mẫu, chỉ **nghịch đảo** phân số.",
+      "Nghịch đảo của $\\dfrac{a}{b}$ là $\\dfrac{b}{a}$.",
+      "Điền $b$ lên tử, $a$ xuống mẫu."
+    ],
+    "solution": {
+      "text": "Ta có $\\left(\\dfrac{a}{b}\\right)^{-\\alpha} = \\dfrac{1}{\\left(\\tfrac{a}{b}\\right)^{\\alpha}} = \\left(\\dfrac{b}{a}\\right)^{\\alpha}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! Mẹo bỏ dấu trừ trên mũ cực gọn.",
+      "diagnostic_explanation": "Tránh bẫy thêm dấu trừ vào $a$ hoặc $b$ (ví dụ $(1/2)^{-3} = 2^3 = 8$, không phải $-8$)."
+    }
+  },
+  {
+    "id": "v2_g11_b18_drill_5",
+    "type": "speed_match",
+    "status": "published",
+    "topic_id": "g11-b18",
+    "stage": 1,
+    "metadata": {
+      "id6": "1D6N1-2",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 12,
+      "source": "Exambank 1D6N1-2",
+      "error_tags": [
+        "nham_cong_thuc"
+      ],
+      "node_role": "drill"
+    },
+    "prompt": {
+      "text": "Ghép nhanh mỗi biểu thức (với $a > 0$) với dạng lũy thừa $a^{\\alpha}$ tương ứng:",
+      "assets": []
+    },
+    "interaction_data": {
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "$\\dfrac{1}{\\sqrt{a}}$",
+          "right": "$a^{-\\tfrac{1}{2}}$"
+        },
+        {
+          "id": "p2",
+          "left": "$\\dfrac{1}{a^3}$",
+          "right": "$a^{-3}$"
+        },
+        {
+          "id": "p3",
+          "left": "$a \\cdot \\sqrt{a}$",
+          "right": "$a^{\\tfrac{3}{2}}$"
+        },
+        {
+          "id": "p4",
+          "left": "$\\sqrt[4]{a^3}$",
+          "right": "$a^{\\tfrac{3}{4}}$"
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Đưa mẫu lên tử thì đổi dấu số mũ: $\\dfrac{1}{a^k} = a^{-k}$.",
+      "$a \\cdot \\sqrt{a} = a^1 \\cdot a^{\\tfrac{1}{2}} = a^{1 + \\tfrac{1}{2}}$.",
+      "$\\sqrt[4]{a^3} = a^{\\tfrac{3}{4}}$."
+    ],
+    "solution": {
+      "text": "Các cặp đúng: $1/\\sqrt{a} = a^{-1/2}$; $1/a^3 = a^{-3}$; $a\\sqrt{a} = a^{3/2}$; $\\sqrt[4]{a^3} = a^{3/4}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Rất mượt! Chuyển đổi căn – mũ thành thạo.",
+      "diagnostic_explanation": "Nhớ khi đưa căn từ mẫu lên tử phải thêm dấu trừ vào số mũ."
+    }
+  },
+  {
+    "id": "v2_g11_b18_drill_6",
+    "type": "swipe_true_false",
+    "status": "published",
+    "topic_id": "g11-b18",
+    "stage": 1,
+    "metadata": {
+      "id6": "1D6N1-4",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 12,
+      "source": "Exambank 1D6N1-1",
+      "error_tags": [
+        "nham_cong_thuc"
+      ],
+      "node_role": "drill"
+    },
+    "prompt": {
+      "text": "Với $a, b > 0$ và $m, n \\in \\mathbb{R}$, quẹt Đúng hoặc Sai cho 4 đẳng thức:",
+      "assets": []
+    },
+    "interaction_data": {
+      "statements": [
+        {
+          "stmt_id": "t1",
+          "text": "$a^m \\cdot b^n = (ab)^{m+n}$.",
+          "is_true": false
+        },
+        {
+          "stmt_id": "t2",
+          "text": "$(a^m)^n = a^{m\\cdot n}$.",
+          "is_true": true
+        },
+        {
+          "stmt_id": "t3",
+          "text": "$a^m \\cdot a^n = a^{m\\cdot n}$.",
+          "is_true": false
+        },
+        {
+          "stmt_id": "t4",
+          "text": "$\\dfrac{a^m}{a^n} = a^{m-n}$.",
+          "is_true": true
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Khi cơ số khác nhau ($a \\ne b$) và số mũ khác nhau ($m \\ne n$) không thể gộp chung.",
+      "Nhân cùng cơ số là **cộng** số mũ, không phải nhân số mũ.",
+      "Kiểm tra từng câu với $a = 2, b = 3, m = 1, n = 2$."
+    ],
+    "solution": {
+      "text": "t1 Sai; t2 Đúng; t3 Sai (phải là $a^{m+n}$); t4 Đúng.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Tỉnh táo! Không dính bẫy nhân số mũ.",
+      "diagnostic_explanation": "Rất nhiều bạn nhầm $a^m \\cdot a^n$ thành $a^{m\\cdot n}$."
+    }
+  },
+  {
+    "id": "v2_g11_b18_drill_7",
+    "type": "bucket_sorting",
+    "status": "published",
+    "topic_id": "g11-b18",
+    "stage": 1,
+    "metadata": {
+      "id6": "1D6N1-2",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 12,
+      "source": "SGK KNTT 2026 - Bài 18",
+      "error_tags": [
+        "nham_cong_thuc"
+      ],
+      "node_role": "drill"
+    },
+    "prompt": {
+      "text": "Với $a, b > 0$, phân loại 4 đẳng thức sau vào đúng giỏ:",
+      "assets": []
+    },
+    "interaction_data": {
+      "buckets": [
+        {
+          "id": "true_eq",
+          "label": "Đúng với mọi a, b > 0"
+        },
+        {
+          "id": "false_eq",
+          "label": "Sai (bẫy tính chất)"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "content": "$\\sqrt{a \\cdot b} = \\sqrt{a} \\cdot \\sqrt{b}$",
+          "correct_bucket_id": "true_eq"
+        },
+        {
+          "id": "i2",
+          "content": "$\\sqrt{a + b} = \\sqrt{a} + \\sqrt{b}$",
+          "correct_bucket_id": "false_eq"
+        },
+        {
+          "id": "i3",
+          "content": "$\\left(\\dfrac{a}{b}\\right)^2 = \\dfrac{a^2}{b^2}$",
+          "correct_bucket_id": "true_eq"
+        },
+        {
+          "id": "i4",
+          "content": "$a^3 + a^2 = a^5$",
+          "correct_bucket_id": "false_eq"
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Căn/lũy thừa tách được qua phép **nhân và chia**.",
+      "Thử $a = 9, b = 16$: $\\sqrt{25} = 5 \\ne 3 + 4 = 7$.",
+      "Thử $a = 2$: $2^3 + 2^2 = 12 \\ne 2^5 = 32$."
+    ],
+    "solution": {
+      "text": "Đúng: $\\sqrt{ab} = \\sqrt{a}\\sqrt{b}$ và $(a/b)^2 = a^2/b^2$. Sai: tách qua phép cộng.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn không cần chỉnh!",
+      "diagnostic_explanation": "Luôn nhớ thử nhanh 1 cặp số đơn giản khi nghi ngờ công thức."
+    }
+  },
+  {
+    "id": "v2_g11_b18_p1_1",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b18",
+    "stage": 2,
+    "metadata": {
+      "id6": "1D6H1-1",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Bài 18",
+      "error_tags": [
+        "sai_dau",
+        "loi_tinh_toan"
+      ],
+      "node_role": "practice_1"
+    },
+    "prompt": {
+      "text": "Tính giá trị biểu thức $P = 2^{-3} + \\left(\\dfrac{1}{3}\\right)^{-2} - 2026^0$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Áp dụng định nghĩa mũ âm và mũ $0$: $2^{-3} = \\dfrac{1}{\\placeholder[s1]{}}$, $\\left(\\dfrac{1}{3}\\right)^{-2} = \\placeholder[s2]{}$, $2026^0 = \\placeholder[s3]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Thay vào biểu thức: $P = \\dfrac{1}{8} + 9 - 1 = \\dfrac{1}{8} + 8 = \\dfrac{\\placeholder[s4]{}}{8}$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "8"
+            ],
+            "bank": [
+              "8",
+              "6",
+              "-8",
+              "3"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "9"
+            ],
+            "bank": [
+              "9",
+              "-9",
+              "6",
+              "\\dfrac{1}{9}"
+            ]
+          },
+          "s3": {
+            "accepted": [
+              "1"
+            ],
+            "bank": [
+              "1",
+              "0",
+              "2026",
+              "-1"
+            ]
+          },
+          "s4": {
+            "accepted": [
+              "65"
+            ],
+            "bank": [
+              "65",
+              "63",
+              "73",
+              "9"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Tính từng số hạng: $2^{-3} = \\dfrac{1}{2^3}$; $(1/3)^{-2} = 3^2$; $2026^0 = 1$.",
+      "Quy đồng $\\dfrac{1}{8} + 8 = \\dfrac{1 + 64}{8}$.",
+      "Kết quả là $\\dfrac{65}{8}$."
+    ],
+    "solution": {
+      "text": "$P = \\dfrac{1}{8} + 9 - 1 = \\dfrac{1}{8} + 8 = \\dfrac{65}{8}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Mượt mà từng bước!",
+      "diagnostic_explanation": "Cẩn thận lỗi thường gặp: $2026^0 = 0$ hoặc $(1/3)^{-2} = -9$."
+    }
+  },
+  {
+    "id": "v2_g11_b18_p1_2",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b18",
+    "stage": 2,
+    "metadata": {
+      "id6": "1D6H1-1",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Bài 18",
+      "error_tags": [
+        "loi_tinh_toan"
+      ],
+      "node_role": "practice_1"
+    },
+    "prompt": {
+      "text": "Tính giá trị biểu thức $A = 8^{\\tfrac{2}{3}} + 16^{-\\tfrac{3}{4}}$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Viết cơ số dưới dạng lũy thừa: $8 = 2^{\\alpha}$ với $\\alpha = \\placeholder[a]{}$, và $16 = 2^{\\beta}$ với $\\beta = \\placeholder[b]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Rút gọn: $8^{\\tfrac{2}{3}} = 2^2 = \\placeholder[t1]{}$ và $16^{-\\tfrac{3}{4}} = 2^{-3} = \\dfrac{1}{\\placeholder[t2]{}}$."
+          },
+          {
+            "kind": "math",
+            "text": "Cộng lại: $A = 4 + \\dfrac{1}{8} = \\dfrac{\\placeholder[ans]{}}{8}$."
+          }
+        ],
+        "slots": {
+          "a": {
+            "accepted": [
+              "3"
+            ],
+            "bank": [
+              "3",
+              "2",
+              "4",
+              "-3"
+            ]
+          },
+          "b": {
+            "accepted": [
+              "4"
+            ],
+            "bank": [
+              "4",
+              "2",
+              "3",
+              "8"
+            ]
+          },
+          "t1": {
+            "accepted": [
+              "4"
+            ],
+            "bank": [
+              "4",
+              "2",
+              "8",
+              "6"
+            ]
+          },
+          "t2": {
+            "accepted": [
+              "8"
+            ],
+            "bank": [
+              "8",
+              "6",
+              "4",
+              "-8"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "33"
+            ],
+            "bank": [
+              "33",
+              "31",
+              "5",
+              "17"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Nhẩm $8 = 2^3$ và $16 = 2^4$ để triệt tiêu mẫu số trên mũ.",
+      "Tính $(2^3)^{\\tfrac{2}{3}} = 2^2 = 4$ và $(2^4)^{-\\tfrac{3}{4}} = 2^{-3} = \\dfrac{1}{8}$.",
+      "Quy đồng $4 + \\dfrac{1}{8} = \\dfrac{33}{8}$."
+    ],
+    "solution": {
+      "text": "$A = (2^3)^{\\tfrac{2}{3}} + (2^4)^{-\\tfrac{3}{4}} = 2^2 + 2^{-3} = 4 + \\dfrac{1}{8} = \\dfrac{33}{8}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Rất chuẩn! Đưa về cơ số $2$ là cách tính nhanh nhất.",
+      "diagnostic_explanation": "Tránh nhầm $2^{-3} = -8$."
+    }
+  },
+  {
+    "id": "v2_g11_b18_p1_3",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b18",
+    "stage": 2,
+    "metadata": {
+      "id6": "1D6H1-1",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "Exambank 1D6H1-1",
+      "error_tags": [
+        "sai_dau",
+        "loi_tinh_toan"
+      ],
+      "node_role": "practice_1"
+    },
+    "prompt": {
+      "text": "Tính giá trị biểu thức $B = 81^{-0{,}75} + \\left(\\dfrac{1}{625}\\right)^{-\\tfrac{1}{4}} - \\left(\\dfrac{1}{32}\\right)^{-\\tfrac{3}{5}}$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Đổi số mũ thập phân: $-0{,}75 = -\\dfrac{3}{\\placeholder[d1]{}}$; đưa về cơ số nguyên tố: $81 = 3^4$, $625 = 5^4$, $32 = 2^5$."
+          },
+          {
+            "kind": "math",
+            "text": "Ta có $81^{-0{,}75} = 3^{-3} = \\dfrac{1}{\\placeholder[t1]{}}$; $\\left(\\dfrac{1}{625}\\right)^{-\\tfrac{1}{4}} = 5$; $\\left(\\dfrac{1}{32}\\right)^{-\\tfrac{3}{5}} = 2^3 = \\placeholder[t2]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Vậy $B = \\dfrac{1}{27} + 5 - 8 = \\dfrac{1}{27} - 3 = \\dfrac{\\placeholder[ans]{}}{27}$."
+          }
+        ],
+        "slots": {
+          "d1": {
+            "accepted": [
+              "4"
+            ],
+            "bank": [
+              "4",
+              "2",
+              "3",
+              "5"
+            ]
+          },
+          "t1": {
+            "accepted": [
+              "27"
+            ],
+            "bank": [
+              "27",
+              "9",
+              "81",
+              "-27"
+            ]
+          },
+          "t2": {
+            "accepted": [
+              "8"
+            ],
+            "bank": [
+              "8",
+              "6",
+              "4",
+              "-8"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "-80"
+            ],
+            "bank": [
+              "-80",
+              "80",
+              "-82",
+              "82"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Viết $-0{,}75 = -\\dfrac{3}{4}$ rồi nhân vào $81 = 3^4$ được $3^{-3} = \\dfrac{1}{27}$.",
+      "Với phân số mũ âm: lật ngược trước rồi lấy căn/mũ dương: $(1/625)^{-1/4} = 625^{1/4} = 5$.",
+      "Tính $\\dfrac{1}{27} - 3 = \\dfrac{1 - 81}{27} = -\\dfrac{80}{27}$."
+    ],
+    "solution": {
+      "text": "$B = \\dfrac{1}{27} + 5 - 8 = \\dfrac{1}{27} - 3 = -\\dfrac{80}{27}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! Xử lý gọn biểu thức mũ thập phân kết hợp mũ âm.",
+      "diagnostic_explanation": "Cẩn thận dấu khi quy đồng $1 - 81 = -80$."
+    }
+  },
+  {
+    "id": "v2_g11_b18_p1_4",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b18",
+    "stage": 2,
+    "metadata": {
+      "id6": "1D6H1-1",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "Exambank 1D6N1-1",
+      "error_tags": [
+        "nham_cong_thuc"
+      ],
+      "node_role": "practice_1"
+    },
+    "prompt": {
+      "text": "Tính giá trị biểu thức $C = 9^{\\tfrac{2}{5}} \\cdot 27^{\\tfrac{2}{5}}$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Hai lũy thừa cùng số mũ $\\dfrac{2}{5}$ nên gộp cơ số: $C = (9 \\cdot 27)^{\\tfrac{2}{5}} = \\placeholder[p]{}^{\\tfrac{2}{5}}$."
+          },
+          {
+            "kind": "math",
+            "text": "Đổi $243 = 3^{\\alpha}$ với $\\alpha = \\placeholder[a]{}$, suy ra $C = (3^5)^{\\tfrac{2}{5}} = 3^2 = \\placeholder[ans]{}$."
+          }
+        ],
+        "slots": {
+          "p": {
+            "accepted": [
+              "243"
+            ],
+            "bank": [
+              "243",
+              "36",
+              "81",
+              "729"
+            ]
+          },
+          "a": {
+            "accepted": [
+              "5"
+            ],
+            "bank": [
+              "5",
+              "4",
+              "6",
+              "3"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "9"
+            ],
+            "bank": [
+              "9",
+              "6",
+              "27",
+              "3"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Dùng tính chất $a^{\\alpha} \\cdot b^{\\alpha} = (a\\cdot b)^{\\alpha}$ vì cùng số mũ $\\dfrac{2}{5}$.",
+      "Nhẩm $9 \\cdot 27 = 3^2 \\cdot 3^3 = 3^5 = 243$.",
+      "Rút gọn $(3^5)^{\\tfrac{2}{5}} = 3^2 = 9$."
+    ],
+    "solution": {
+      "text": "$C = (9 \\cdot 27)^{\\tfrac{2}{5}} = (3^5)^{\\tfrac{2}{5}} = 3^2 = 9$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn gọn! Không cần máy tính vẫn nhẩm ra ngay.",
+      "diagnostic_explanation": "Tránh cộng hai số mũ thành $243^{\\tfrac{4}{5}}$ (khi gộp cơ số thì giữ nguyên số mũ)."
+    }
+  },
+  {
+    "id": "v2_g11_b18_p1_5",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b18",
+    "stage": 2,
+    "metadata": {
+      "id6": "1D6H1-1",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "Exambank 1D6N1-1",
+      "error_tags": [
+        "nham_cong_thuc"
+      ],
+      "node_role": "practice_1"
+    },
+    "prompt": {
+      "text": "Tính giá trị biểu thức $D = 144^{\\tfrac{3}{4}} : 9^{\\tfrac{3}{4}}$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Gộp hai lũy thừa cùng số mũ $\\dfrac{3}{4}$: $D = (144 : 9)^{\\tfrac{3}{4}} = \\placeholder[q]{}^{\\tfrac{3}{4}}$."
+          },
+          {
+            "kind": "math",
+            "text": "Vì $16 = 2^4$ nên $D = (2^4)^{\\tfrac{3}{4}} = 2^3 = \\placeholder[ans]{}$."
+          }
+        ],
+        "slots": {
+          "q": {
+            "accepted": [
+              "16"
+            ],
+            "bank": [
+              "16",
+              "12",
+              "18",
+              "135"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "8"
+            ],
+            "bank": [
+              "8",
+              "6",
+              "4",
+              "16"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Dùng quy tắc $\\dfrac{a^{\\alpha}}{b^{\\alpha}} = \\left(\\dfrac{a}{b}\\right)^{\\alpha}$.",
+      "Tính $144 : 9 = 16 = 2^4$.",
+      "Vậy $(2^4)^{\\tfrac{3}{4}} = 2^3 = 8$."
+    ],
+    "solution": {
+      "text": "$D = (144 : 9)^{\\tfrac{3}{4}} = 16^{\\tfrac{3}{4}} = (2^4)^{\\tfrac{3}{4}} = 2^3 = 8$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Đẹp mắt! Kết quả đúng là $8$.",
+      "diagnostic_explanation": "Nhớ giữ nguyên số mũ $\\dfrac{3}{4}$ khi chia hai cơ số."
+    }
+  },
+  {
+    "id": "v2_g11_b18_p1_6",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b18",
+    "stage": 2,
+    "metadata": {
+      "id6": "1D6H1-1",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Bài 18",
+      "error_tags": [
+        "sai_dau",
+        "loi_tinh_toan"
+      ],
+      "node_role": "practice_1"
+    },
+    "prompt": {
+      "text": "Tính giá trị biểu thức $E = \\sqrt[3]{-27} + \\sqrt[4]{16} - \\left(\\dfrac{1}{2}\\right)^{-2}$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Tính từng căn bậc $n$: $\\sqrt[3]{-27} = \\placeholder[t1]{}$ và $\\sqrt[4]{16} = \\placeholder[t2]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Tính lũy thừa mũ âm: $\\left(\\dfrac{1}{2}\\right)^{-2} = 2^2 = \\placeholder[t3]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Vậy $E = -3 + 2 - 4 = \\placeholder[ans]{}$."
+          }
+        ],
+        "slots": {
+          "t1": {
+            "accepted": [
+              "-3"
+            ],
+            "bank": [
+              "-3",
+              "3",
+              "-9",
+              "9"
+            ]
+          },
+          "t2": {
+            "accepted": [
+              "2"
+            ],
+            "bank": [
+              "2",
+              "-2",
+              "4",
+              "\\pm 2"
+            ]
+          },
+          "t3": {
+            "accepted": [
+              "4"
+            ],
+            "bank": [
+              "4",
+              "-4",
+              "\\dfrac{1}{4}",
+              "2"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "-5"
+            ],
+            "bank": [
+              "-5",
+              "3",
+              "-1",
+              "5"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Căn bậc lẻ $(-3)^3 = -27$ nên $\\sqrt[3]{-27} = -3$.",
+      "Căn bậc chẵn $\\sqrt[4]{16} = 2$ (chỉ lấy giá trị dương).",
+      "Tính $-3 + 2 - 4 = -5$."
+    ],
+    "solution": {
+      "text": "$E = -3 + 2 - 4 = -5$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Rất tốt! Không bị nhầm dấu căn bậc 3 và bậc 4.",
+      "diagnostic_explanation": "Cẩn thận dấu trừ trước $\\left(\\dfrac{1}{2}\\right)^{-2} = 4$."
+    }
+  },
+  {
+    "id": "v2_g11_b18_p1_7",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b18",
+    "stage": 2,
+    "metadata": {
+      "id6": "1D6H1-1",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Bài 18",
+      "error_tags": [
+        "loi_tinh_toan"
+      ],
+      "node_role": "practice_1"
+    },
+    "prompt": {
+      "text": "Tính giá trị biểu thức $F = \\dfrac{2^4 \\cdot 4^{-1} + 3^0}{2^{-2}}$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Rút gọn tử số: $2^4 \\cdot 4^{-1} = 2^4 \\cdot 2^{-2} = \\placeholder[t1]{}$, và $3^0 = 1$ nên tử số bằng $\\placeholder[num]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Chia cho $2^{-2}$ tức là nhân với $2^2 = 4$: $F = 5 \\cdot 4 = \\placeholder[ans]{}$."
+          }
+        ],
+        "slots": {
+          "t1": {
+            "accepted": [
+              "4"
+            ],
+            "bank": [
+              "4",
+              "2",
+              "8",
+              "16"
+            ]
+          },
+          "num": {
+            "accepted": [
+              "5"
+            ],
+            "bank": [
+              "5",
+              "4",
+              "7",
+              "17"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "20"
+            ],
+            "bank": [
+              "20",
+              "\\dfrac{5}{4}",
+              "16",
+              "9"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Đổi $4^{-1} = (2^2)^{-1} = 2^{-2}$, khi nhân với $2^4$ được $2^2 = 4$.",
+      "Cộng thêm $3^0 = 1$ được tử số bằng $5$.",
+      "Chia cho $2^{-2} = \\dfrac{1}{4}$ tức là nhân với $4$."
+    ],
+    "solution": {
+      "text": "$F = \\dfrac{4 + 1}{1/4} = 5 \\cdot 4 = 20$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác! Kết quả $F = 20$.",
+      "diagnostic_explanation": "Đừng lấy $5$ chia cho $4$ thay vì nhân với $4$!"
+    }
+  },
+  {
+    "id": "v2_g11_b18_p2_1",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b18",
+    "stage": 2,
+    "metadata": {
+      "id6": "1D6N1-2",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "Exambank 1D6N1-2",
+      "error_tags": [
+        "nham_cong_thuc"
+      ],
+      "node_role": "practice_2"
+    },
+    "prompt": {
+      "text": "Với $a$ là số thực dương tùy ý, rút gọn biểu thức $A = a^{\\tfrac{5}{3}} \\cdot a^{\\tfrac{1}{3}}$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Nhân hai lũy thừa cùng cơ số $a$: cộng hai số mũ $\\dfrac{5}{3} + \\dfrac{1}{3} = \\dfrac{\\placeholder[num]{}}{3} = \\placeholder[exp]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Vậy biểu thức rút gọn là $A = \\placeholder[ans]{}$."
+          }
+        ],
+        "slots": {
+          "num": {
+            "accepted": [
+              "6"
+            ],
+            "bank": [
+              "6",
+              "4",
+              "5",
+              "9"
+            ]
+          },
+          "exp": {
+            "accepted": [
+              "2"
+            ],
+            "bank": [
+              "2",
+              "3",
+              "\\dfrac{5}{9}",
+              "1"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "a^2"
+            ],
+            "bank": [
+              "a^2",
+              "a^5",
+              "a^{\\tfrac{4}{3}}",
+              "a^{\\tfrac{5}{9}}"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Dùng quy tắc $a^{\\alpha} \\cdot a^{\\beta} = a^{\\alpha + \\beta}$.",
+      "Cộng $\\dfrac{5}{3} + \\dfrac{1}{3} = \\dfrac{6}{3} = 2$.",
+      "Kết quả $A = a^2$."
+    ],
+    "solution": {
+      "text": "$A = a^{\\tfrac{5}{3} + \\tfrac{1}{3}} = a^{\\tfrac{6}{3}} = a^2$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Nhanh gọn, chính xác!",
+      "diagnostic_explanation": "Cẩn thận lỗi nhân hai số mũ thành $a^{\\tfrac{5}{9}}$."
+    }
+  },
+  {
+    "id": "v2_g11_b18_p2_2",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b18",
+    "stage": 2,
+    "metadata": {
+      "id6": "1D6H1-1",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "Exambank 1D6H1-1",
+      "error_tags": [
+        "loi_tinh_toan"
+      ],
+      "node_role": "practice_2"
+    },
+    "prompt": {
+      "text": "Cho $a > 0$. Rút gọn biểu thức $P = a^{\\tfrac{4}{3}} \\cdot \\sqrt{a}$ về dạng lũy thừa $a^{\\alpha}$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Đổi căn bậc hai sang lũy thừa: $\\sqrt{a} = \\placeholder[s1]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Cộng hai số mũ: $\\dfrac{4}{3} + \\dfrac{1}{2} = \\dfrac{\\placeholder[s2]{} + 3}{6} = \\dfrac{\\placeholder[s3]{}}{6}$."
+          },
+          {
+            "kind": "math",
+            "text": "Vậy $P = \\placeholder[ans]{}$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "a^{\\tfrac{1}{2}}"
+            ],
+            "bank": [
+              "a^{\\tfrac{1}{2}}",
+              "a^2",
+              "a^{\\tfrac{1}{3}}",
+              "a^{-\\tfrac{1}{2}}"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "8"
+            ],
+            "bank": [
+              "8",
+              "4",
+              "6",
+              "2"
+            ]
+          },
+          "s3": {
+            "accepted": [
+              "11"
+            ],
+            "bank": [
+              "11",
+              "5",
+              "7",
+              "10"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "a^{\\tfrac{11}{6}}"
+            ],
+            "bank": [
+              "a^{\\tfrac{11}{6}}",
+              "a^{\\tfrac{5}{6}}",
+              "a^{\\tfrac{7}{3}}",
+              "a^{\\tfrac{10}{3}}"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Viết $\\sqrt{a} = a^{\\tfrac{1}{2}}$.",
+      "Quy đồng mẫu chung $6$: $\\dfrac{4}{3} = \\dfrac{8}{6}$ và $\\dfrac{1}{2} = \\dfrac{3}{6}$.",
+      "Cộng tử số $8 + 3 = 11$."
+    ],
+    "solution": {
+      "text": "$P = a^{\\tfrac{4}{3}} \\cdot a^{\\tfrac{1}{2}} = a^{\\tfrac{8+3}{6}} = a^{\\tfrac{11}{6}}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! Rút gọn quy đồng mẫu rất gọn.",
+      "diagnostic_explanation": "Tránh cộng tử với tử, mẫu với mẫu thành $\\dfrac{5}{5}$ hay $\\dfrac{5}{6}$."
+    }
+  },
+  {
+    "id": "v2_g11_b18_p2_3",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b18",
+    "stage": 2,
+    "metadata": {
+      "id6": "1D6H1-1",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "Exambank 1D6N1-1",
+      "error_tags": [
+        "nham_cong_thuc"
+      ],
+      "node_role": "practice_2"
+    },
+    "prompt": {
+      "text": "Thu gọn biểu thức $Q = \\sqrt[4]{a^3} \\cdot a$ với $a > 0$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Chuyển căn sang mũ hữu tỉ: $\\sqrt[4]{a^3} = \\placeholder[s1]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Vì $a = a^1$ nên số mũ là $\\dfrac{3}{4} + 1 = \\dfrac{\\placeholder[num]{}}{4}$, suy ra $Q = \\placeholder[ans]{}$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "a^{\\tfrac{3}{4}}"
+            ],
+            "bank": [
+              "a^{\\tfrac{3}{4}}",
+              "a^{\\tfrac{4}{3}}",
+              "a^{12}",
+              "a^{\\tfrac{1}{4}}"
+            ]
+          },
+          "num": {
+            "accepted": [
+              "7"
+            ],
+            "bank": [
+              "7",
+              "4",
+              "5",
+              "3"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "a^{\\tfrac{7}{4}}"
+            ],
+            "bank": [
+              "a^{\\tfrac{7}{4}}",
+              "a^{\\tfrac{3}{4}}",
+              "a^{\\tfrac{4}{3}}",
+              "a^{\\tfrac{5}{4}}"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Dùng quy tắc \"trong tử, ngoài mẫu\": $\\sqrt[4]{a^3} = a^{\\tfrac{3}{4}}$.",
+      "Đừng quên $a = a^1$, không phải $a^0$.",
+      "Tính $\\dfrac{3}{4} + 1 = \\dfrac{7}{4}$."
+    ],
+    "solution": {
+      "text": "$Q = a^{\\tfrac{3}{4}} \\cdot a^1 = a^{\\tfrac{7}{4}}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn rồi! $Q = a^{\\tfrac{7}{4}}$.",
+      "diagnostic_explanation": "Nhiều bạn quên cộng thêm $1$ của thừa số $a$ đứng một mình."
+    }
+  },
+  {
+    "id": "v2_g11_b18_p2_4",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b18",
+    "stage": 2,
+    "metadata": {
+      "id6": "1D6H1-3",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "Exambank 1D6H1-3",
+      "error_tags": [
+        "nham_cong_thuc"
+      ],
+      "node_role": "practice_2"
+    },
+    "prompt": {
+      "text": "Rút gọn biểu thức $R = x^{\\tfrac{1}{3}} \\cdot \\sqrt[6]{x}$ với $x > 0$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Đổi căn: $\\sqrt[6]{x} = \\placeholder[s1]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Cộng hai số mũ: $\\dfrac{1}{3} + \\dfrac{1}{6} = \\dfrac{\\placeholder[num]{}}{6} = \\dfrac{1}{2}$."
+          },
+          {
+            "kind": "math",
+            "text": "Đưa về dạng căn gọn nhất: $R = \\placeholder[ans]{}$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "x^{\\tfrac{1}{6}}"
+            ],
+            "bank": [
+              "x^{\\tfrac{1}{6}}",
+              "x^6",
+              "x^{\\tfrac{1}{3}}",
+              "x^{\\tfrac{2}{3}}"
+            ]
+          },
+          "num": {
+            "accepted": [
+              "3"
+            ],
+            "bank": [
+              "3",
+              "2",
+              "4",
+              "1"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "\\sqrt{x}"
+            ],
+            "bank": [
+              "\\sqrt{x}",
+              "\\sqrt[3]{x}",
+              "\\sqrt[6]{x}",
+              "x^2"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Viết $\\sqrt[6]{x} = x^{\\tfrac{1}{6}}$.",
+      "Quy đồng $\\dfrac{1}{3} = \\dfrac{2}{6}$, cộng $\\dfrac{2}{6} + \\dfrac{1}{6} = \\dfrac{3}{6} = \\dfrac{1}{2}$.",
+      "$x^{\\tfrac{1}{2}} = \\sqrt{x}$."
+    ],
+    "solution": {
+      "text": "$R = x^{\\tfrac{1}{3} + \\tfrac{1}{6}} = x^{\\tfrac{1}{2}} = \\sqrt{x}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Rút gọn quá đẹp: $R = \\sqrt{x}$!",
+      "diagnostic_explanation": "Cẩn thận lỗi nhân số mũ thành $x^{\\tfrac{1}{18}}$."
+    }
+  },
+  {
+    "id": "v2_g11_b18_p2_5",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b18",
+    "stage": 2,
+    "metadata": {
+      "id6": "1D6H1-2",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Bài 18",
+      "error_tags": [
+        "sai_dau",
+        "loi_tinh_toan"
+      ],
+      "node_role": "practice_2"
+    },
+    "prompt": {
+      "text": "Với $a > 0$, rút gọn biểu thức $S = \\dfrac{a^{\\tfrac{1}{2}} \\cdot a^{\\tfrac{5}{2}}}{a^{\\tfrac{4}{3}}}$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Rút gọn tử số: $a^{\\tfrac{1}{2}} \\cdot a^{\\tfrac{5}{2}} = a^{\\tfrac{1}{2} + \\tfrac{5}{2}} = \\placeholder[num]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Chia cho mẫu số (trừ số mũ): $3 - \\dfrac{4}{3} = \\dfrac{\\placeholder[exp]{}}{3}$, suy ra $S = \\placeholder[ans]{}$."
+          }
+        ],
+        "slots": {
+          "num": {
+            "accepted": [
+              "a^3"
+            ],
+            "bank": [
+              "a^3",
+              "a^2",
+              "a^{\\tfrac{5}{4}}",
+              "a^6"
+            ]
+          },
+          "exp": {
+            "accepted": [
+              "5"
+            ],
+            "bank": [
+              "5",
+              "13",
+              "1",
+              "7"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "a^{\\tfrac{5}{3}}"
+            ],
+            "bank": [
+              "a^{\\tfrac{5}{3}}",
+              "a^{\\tfrac{13}{3}}",
+              "a^{\\tfrac{1}{3}}",
+              "a^{\\tfrac{7}{3}}"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Tử số: $\\dfrac{1}{2} + \\dfrac{5}{2} = \\dfrac{6}{2} = 3$.",
+      "Thương hai lũy thừa cùng cơ số: lấy số mũ tử **trừ** số mũ mẫu.",
+      "Tính $3 - \\dfrac{4}{3} = \\dfrac{9 - 4}{3} = \\dfrac{5}{3}$."
+    ],
+    "solution": {
+      "text": "$S = \\dfrac{a^3}{a^{\\tfrac{4}{3}}} = a^{3 - \\tfrac{4}{3}} = a^{\\tfrac{5}{3}}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác! $S = a^{\\tfrac{5}{3}}$.",
+      "diagnostic_explanation": "Tránh bẫy cộng nhầm $3 + \\dfrac{4}{3} = \\dfrac{13}{3}$."
+    }
+  },
+  {
+    "id": "v2_g11_b18_p2_6",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b18",
+    "stage": 2,
+    "metadata": {
+      "id6": "1D6H1-2",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Bài 18",
+      "error_tags": [
+        "nham_cong_thuc"
+      ],
+      "node_role": "practice_2"
+    },
+    "prompt": {
+      "text": "Với $a > 0$, rút gọn biểu thức căn lồng nhau $T = \\sqrt{a\\sqrt[3]{a}}$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Xử lý từ trong ra ngoài: $a \\cdot \\sqrt[3]{a} = a^1 \\cdot a^{\\tfrac{1}{3}} = \\placeholder[s1]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Lấy căn bậc hai bên ngoài (nhân số mũ với $\\dfrac{1}{2}$): $T = \\left(a^{\\tfrac{4}{3}}\\right)^{\\tfrac{1}{2}} = \\placeholder[ans]{}$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "a^{\\tfrac{4}{3}}"
+            ],
+            "bank": [
+              "a^{\\tfrac{4}{3}}",
+              "a^{\\tfrac{1}{3}}",
+              "a^{\\tfrac{2}{3}}",
+              "a^3"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "a^{\\tfrac{2}{3}}"
+            ],
+            "bank": [
+              "a^{\\tfrac{2}{3}}",
+              "a^{\\tfrac{4}{6}}",
+              "a^{\\tfrac{8}{3}}",
+              "a^{\\tfrac{1}{6}}"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Luôn rút gọn biểu thức **bên trong căn** trước.",
+      "$a \\cdot a^{\\tfrac{1}{3}} = a^{\\tfrac{4}{3}}$.",
+      "Nhân $\\dfrac{4}{3} \\cdot \\dfrac{1}{2} = \\dfrac{2}{3}$ (rút gọn tối giản)."
+    ],
+    "solution": {
+      "text": "$T = \\left(a \\cdot a^{\\tfrac{1}{3}}\\right)^{\\tfrac{1}{2}} = \\left(a^{\\tfrac{4}{3}}\\right)^{\\tfrac{1}{2}} = a^{\\tfrac{2}{3}}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! Căn lồng nhau xử lý từ trong ra ngoài quá dễ.",
+      "diagnostic_explanation": "Chú ý rút gọn phân số tối giản $\\dfrac{2}{3}$."
+    }
+  },
+  {
+    "id": "v2_g11_b18_p2_7",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b18",
+    "stage": 2,
+    "metadata": {
+      "id6": "1D6H1-2",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Bài 18",
+      "error_tags": [
+        "nham_cong_thuc"
+      ],
+      "node_role": "practice_2"
+    },
+    "prompt": {
+      "text": "Cho $a, b > 0$. Rút gọn $K = \\left(a^{\\tfrac{1}{2}} - b^{\\tfrac{1}{2}}\\right)\\left(a^{\\tfrac{1}{2}} + b^{\\tfrac{1}{2}}\\right)$ rồi tính giá trị khi $a = 9,\\; b = 4$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Áp dụng hằng đẳng thức $(u - v)(u + v) = u^2 - v^2$: $K = \\left(a^{\\tfrac{1}{2}}\\right)^2 - \\left(b^{\\tfrac{1}{2}}\\right)^2 = \\placeholder[expr]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Thay $a = 9,\\; b = 4$ vào biểu thức rút gọn: $K = 9 - 4 = \\placeholder[ans]{}$."
+          }
+        ],
+        "slots": {
+          "expr": {
+            "accepted": [
+              "a - b"
+            ],
+            "bank": [
+              "a - b",
+              "a + b",
+              "a^2 - b^2",
+              "\\sqrt{a} - \\sqrt{b}"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "5"
+            ],
+            "bank": [
+              "5",
+              "13",
+              "65",
+              "1"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Dùng hằng đẳng thức hiệu hai bình phương $(u-v)(u+v) = u^2 - v^2$.",
+      "Với $a > 0$: $\\left(a^{\\tfrac{1}{2}}\\right)^2 = a^1 = a$.",
+      "Thay $a = 9, b = 4$ được $9 - 4 = 5$."
+    ],
+    "solution": {
+      "text": "$K = a - b = 9 - 4 = 5$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Quá gọn! Dùng hằng đẳng thức rút gọn rồi mới thay số.",
+      "diagnostic_explanation": "Tránh nhầm $\\left(a^{\\tfrac{1}{2}}\\right)^2$ thành $a^2$ hoặc $\\sqrt{a}$."
+    }
+  },
+  {
+    "id": "v2_g11_b18_s2_1",
+    "type": "mcq",
+    "status": "published",
+    "topic_id": "g11-b18",
+    "stage": 2,
+    "metadata": {
+      "id6": "1D6N1-4",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Bài 18",
+      "error_tags": [
+        "bay_ly_thuyet"
+      ]
+    },
+    "prompt": {
+      "text": "Quan sát đồ thị hai hàm mũ $(C_1)$ và $(C_2)$ cùng đi qua $(0; 1)$. Đường cong nào tương ứng với **cơ số $a > 1$**?",
+      "assets": [
+        "/arena_bank/v2/assets/g11-b18_exp_growth_compare.svg"
+      ]
+    },
+    "interaction_data": {
+      "layout": "list",
+      "options": [
+        {
+          "id": "A",
+          "text": "Đường cong $(C_1)$",
+          "is_true": true
+        },
+        {
+          "id": "B",
+          "text": "Đường cong $(C_2)$",
+          "is_true": false
+        },
+        {
+          "id": "C",
+          "text": "Cả hai đường cong",
+          "is_true": false
+        },
+        {
+          "id": "D",
+          "text": "Không xác định được từ đồ thị",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Khi cơ số $a > 1$, số mũ càng lớn thì lũy thừa $a^x$ càng lớn (đồ thị đi lên từ trái sang phải).",
+      "Nhìn trên hình từ trái qua phải: $(C_1)$ đi lên hay $(C_2)$ đi lên?",
+      "$(C_1)$ tăng rõ rệt khi $x$ tăng."
+    ],
+    "solution": {
+      "text": "Với $a > 1$, khi $x$ tăng thì $a^x$ tăng (đồng biến) ⇒ đồ thị đi lên từ trái sang phải là $(C_1)$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Nhìn đồ thị chuẩn xác!",
+      "diagnostic_explanation": "Với cơ số $0 < b < 1$, đồ thị đi xuống từ trái sang phải $(C_2)$."
+    }
+  },
+  {
+    "id": "v2_g11_b18_s2_2",
+    "type": "mcq",
+    "status": "published",
+    "topic_id": "g11-b18",
+    "stage": 2,
+    "metadata": {
+      "id6": "1D6N1-4",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Bài 18",
+      "error_tags": [
+        "sai_chieu_bpt"
+      ]
+    },
+    "prompt": {
+      "text": "Trên cùng đồ thị, xét đường cong $(C_2)$ của hàm số $y = b^x$ ($0 < b < 1$) và hai số $\\alpha < \\beta$. Khẳng định nào **đúng**?",
+      "assets": [
+        "/arena_bank/v2/assets/g11-b18_exp_growth_compare.svg"
+      ]
+    },
+    "interaction_data": {
+      "layout": "list",
+      "options": [
+        {
+          "id": "A",
+          "text": "$b^{\\alpha} > b^{\\beta}$",
+          "is_true": true
+        },
+        {
+          "id": "B",
+          "text": "$b^{\\alpha} < b^{\\beta}$",
+          "is_true": false
+        },
+        {
+          "id": "C",
+          "text": "$b^{\\alpha} = b^{\\beta}$",
+          "is_true": false
+        },
+        {
+          "id": "D",
+          "text": "$b^{\\alpha} \\le 0$",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "So sánh tung độ hai điểm màu xanh trên đường $(C_2)$ ứng với $\\alpha$ (trái) và $\\beta$ (phải).",
+      "Vì $(C_2)$ đi xuống nên điểm bên trái cao hơn điểm bên phải.",
+      "Vậy $b^{\\alpha} > b^{\\beta}$ (đổi chiều bất đẳng thức!)."
+    ],
+    "solution": {
+      "text": "Cơ số $0 < b < 1$ làm hàm số nghịch biến nên $\\alpha < \\beta \\implies b^{\\alpha} > b^{\\beta}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn rồi! Cơ số nhỏ hơn $1$ phải **đổi chiều**.",
+      "diagnostic_explanation": "Sai lầm kinh điển là giữ nguyên chiều bất đẳng thức khi $0 < b < 1$."
+    }
+  },
+  {
+    "id": "v2_g11_b18_s2_3",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b18",
+    "stage": 2,
+    "metadata": {
+      "id6": "1D6N1-4",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "Exambank 1D6N1-4",
+      "error_tags": [
+        "sai_chieu_bpt"
+      ]
+    },
+    "prompt": {
+      "text": "Cho số thực dương $a$ thỏa mãn $\\left(\\dfrac{1}{a}\\right)^{24} > \\left(\\dfrac{1}{a}\\right)^{23}$. Xác định khoảng giá trị của $a$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "So sánh hai số mũ: $24 > 23$, mà bất đẳng thức **giữ nguyên chiều** nên cơ số $\\dfrac{1}{a}$ phải thỏa mãn $\\dfrac{1}{a} \\placeholder[cmp]{} 1$."
+          },
+          {
+            "kind": "math",
+            "text": "Kết hợp điều kiện $a > 0$, giải bất phương trình $\\dfrac{1}{a} > 1$ được $\\placeholder[ans]{}$."
+          }
+        ],
+        "slots": {
+          "cmp": {
+            "accepted": [
+              ">"
+            ],
+            "bank": [
+              ">",
+              "<",
+              "=",
+              "\\ge"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "0 < a < 1"
+            ],
+            "bank": [
+              "0 < a < 1",
+              "a > 1",
+              "a < 0",
+              "a \\ge 1"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Cơ số ở đây là $\\dfrac{1}{a}$, không phải $a$!",
+      "Vì $24 > 23$ và $\\left(\\tfrac{1}{a}\\right)^{24} > \\left(\\tfrac{1}{a}\\right)^{23}$ nên $\\dfrac{1}{a} > 1$.",
+      "Với $a > 0$, nhân hai vế với $a$ được $1 > a \\iff 0 < a < 1$."
+    ],
+    "solution": {
+      "text": "Vì $24 > 23$ nên cơ số $\\dfrac{1}{a} > 1$. Kết hợp $a > 0$ suy ra $0 < a < 1$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Xuất sắc! Không sập bẫy cơ số nghịch đảo $\\dfrac{1}{a}$.",
+      "diagnostic_explanation": "Rất nhiều bạn kết luận vội $a > 1$ mà quên cơ số là $\\dfrac{1}{a}$."
+    }
+  },
+  {
+    "id": "v2_g11_b18_s2_4",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b18",
+    "stage": 2,
+    "metadata": {
+      "id6": "1D6H1-4",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "Exambank 1D6H1-4",
+      "error_tags": [
+        "sai_chieu_bpt"
+      ]
+    },
+    "prompt": {
+      "text": "Cho $a, b > 0$ thỏa mãn $a^{\\tfrac{1}{3}} > a^{\\tfrac{1}{6}}$ và $b^{\\sqrt{3}} > b^{\\sqrt{5}}$. Hãy xác định khoảng của $a$ và $b$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Vì $\\dfrac{1}{3} > \\dfrac{1}{6}$ và $a^{\\tfrac{1}{3}} > a^{\\tfrac{1}{6}}$ (cùng chiều) nên $a \\placeholder[ca]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Vì $\\sqrt{3} < \\sqrt{5}$ mà $b^{\\sqrt{3}} > b^{\\sqrt{5}}$ (đổi chiều) nên $\\placeholder[cb]{}$."
+          }
+        ],
+        "slots": {
+          "ca": {
+            "accepted": [
+              "> 1"
+            ],
+            "bank": [
+              "> 1",
+              "< 1",
+              "= 1",
+              "> 0"
+            ]
+          },
+          "cb": {
+            "accepted": [
+              "0 < b < 1"
+            ],
+            "bank": [
+              "0 < b < 1",
+              "b > 1",
+              "b < 0",
+              "b = 1"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "So sánh $\\dfrac{1}{3} = \\dfrac{2}{6}$ với $\\dfrac{1}{6}$, và $\\sqrt{3} \\approx 1{,}73$ với $\\sqrt{5} \\approx 2{,}24$.",
+      "Cùng chiều ⇒ cơ số lớn hơn $1$; đổi chiều ⇒ cơ số nằm trong $(0; 1)$.",
+      "Vậy $a > 1$ và $0 < b < 1$."
+    ],
+    "solution": {
+      "text": "Vì $\\tfrac{1}{3} > \\tfrac{1}{6}$ (cùng chiều) nên $a > 1$; vì $\\sqrt{3} < \\sqrt{5}$ (ngược chiều) nên $0 < b < 1$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác tuyệt đối!",
+      "diagnostic_explanation": "Đừng quên chặn dưới $b > 0$ khi viết $0 < b < 1$."
+    }
+  },
+  {
+    "id": "v2_g11_b18_s2_5",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b18",
+    "stage": 2,
+    "metadata": {
+      "id6": "1D6N1-3",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "Exambank 1D6N1-3",
+      "error_tags": [
+        "sai_chieu_bpt",
+        "quen_dkxd"
+      ]
+    },
+    "prompt": {
+      "text": "Nếu $(a - 2)^{\\tfrac{1}{4}} < (a - 2)^{\\tfrac{1}{3}}$ thì giá trị của $a$ thỏa mãn điều kiện nào?",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "So sánh hai số mũ: $\\dfrac{1}{4} \\placeholder[cmp]{} \\dfrac{1}{3}$, bất đẳng thức **giữ nguyên chiều**."
+          },
+          {
+            "kind": "math",
+            "text": "Do đó cơ số phải lớn hơn $1$: $a - 2 > 1 \\iff a > \\placeholder[ans]{}$."
+          }
+        ],
+        "slots": {
+          "cmp": {
+            "accepted": [
+              "<"
+            ],
+            "bank": [
+              "<",
+              ">",
+              "=",
+              "\\ge"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "3"
+            ],
+            "bank": [
+              "3",
+              "2",
+              "1",
+              "0"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "So sánh $\\dfrac{1}{4} = 0{,}25$ và $\\dfrac{1}{3} \\approx 0{,}33$.",
+      "Vì cùng chiều nên $a - 2 > 1$.",
+      "Chuyển vế $-2$ sang phải được $a > 3$."
+    ],
+    "solution": {
+      "text": "Vì $\\tfrac{1}{4} < \\tfrac{1}{3}$ nên $a - 2 > 1 \\iff a > 3$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn rồi! $a > 3$ thỏa mãn cả ĐKXĐ $a - 2 > 0$.",
+      "diagnostic_explanation": "Lỗi thường gặp là chỉ giải ĐKXĐ $a - 2 > 0 \\implies a > 2$."
+    }
+  },
+  {
+    "id": "v2_g11_b18_s2_6",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b18",
+    "stage": 2,
+    "metadata": {
+      "id6": "1D6H1-4",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "Exambank 1D6H1-4",
+      "error_tags": [
+        "nham_cong_thuc"
+      ]
+    },
+    "prompt": {
+      "text": "So sánh hai số $M = \\left(\\dfrac{1}{4}\\right)^{-50}$ và $N = (\\sqrt{2})^{100}$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Đưa $M$ về cơ số $2$: $M = 4^{50} = (2^2)^{50} = 2^{\\alpha}$ với $\\alpha = \\placeholder[a]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Đưa $N$ về cơ số $2$: $N = \\left(2^{\\tfrac{1}{2}}\\right)^{100} = 2^{\\beta}$ với $\\beta = \\placeholder[b]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Vì cơ số $2 > 1$ và $100 > 50$ nên $M \\placeholder[ans]{} N$."
+          }
+        ],
+        "slots": {
+          "a": {
+            "accepted": [
+              "100"
+            ],
+            "bank": [
+              "100",
+              "-100",
+              "50",
+              "25"
+            ]
+          },
+          "b": {
+            "accepted": [
+              "50"
+            ],
+            "bank": [
+              "50",
+              "100",
+              "200",
+              "25"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              ">"
+            ],
+            "bank": [
+              ">",
+              "<",
+              "="
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Bước 1: Đưa cả $M$ và $N$ về cùng cơ số $2$.",
+      "Lật ngược $(1/4)^{-50} = 4^{50} = 2^{100}$; $(\\sqrt{2})^{100} = 2^{50}$.",
+      "So sánh số mũ $100 > 50$ (cơ số $2 > 1$)."
+    ],
+    "solution": {
+      "text": "$M = 2^{100} > 2^{50} = N$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Nhẩm cực gọn không cần bấm máy!",
+      "diagnostic_explanation": "Đừng bị đánh lừa bởi số mũ $100$ của $(\\sqrt{2})^{100}$ lớn hơn $50$ của $(1/4)^{-50}$."
+    }
+  },
+  {
+    "id": "v2_g11_b18_s2_7",
+    "type": "bucket_sorting",
+    "status": "published",
+    "topic_id": "g11-b18",
+    "stage": 2,
+    "metadata": {
+      "id6": "1D6H1-4",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Bài 18",
+      "error_tags": [
+        "sai_chieu_bpt"
+      ]
+    },
+    "prompt": {
+      "text": "Phân loại 4 bất đẳng thức lũy thừa sau vào giỏ **Đúng** hoặc **Sai**:",
+      "assets": []
+    },
+    "interaction_data": {
+      "buckets": [
+        {
+          "id": "ok",
+          "label": "Khẳng định đúng"
+        },
+        {
+          "id": "bad",
+          "label": "Khẳng định sai"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "content": "$3^{\\sqrt{2}} < 3^{\\sqrt{3}}$",
+          "correct_bucket_id": "ok"
+        },
+        {
+          "id": "i2",
+          "content": "$0{,}5^2 > 0{,}5^3$",
+          "correct_bucket_id": "ok"
+        },
+        {
+          "id": "i3",
+          "content": "$(0{,}3)^{-1} < (0{,}3)^{-2}$",
+          "correct_bucket_id": "ok"
+        },
+        {
+          "id": "i4",
+          "content": "$2^{-\\sqrt{5}} > 2^{-\\sqrt{3}}$",
+          "correct_bucket_id": "bad"
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Với cơ số $> 1$ ($3$ và $2$): giữ nguyên chiều số mũ.",
+      "Với cơ số thuộc $(0; 1)$ ($0{,}5$ và $0{,}3$): đảo chiều số mũ (chú ý $-1 > -2$!).",
+      "Xét $i_4$: $-\\sqrt{5} < -\\sqrt{3}$ nên $2^{-\\sqrt{5}} < 2^{-\\sqrt{3}}$."
+    ],
+    "solution": {
+      "text": "Ba khẳng định đầu đúng; $i_4$ sai vì cơ số $2 > 1$ mà $-\\sqrt{5} < -\\sqrt{3}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Xuất sắc! So sánh số âm kết hợp cơ số $< 1$ đều chuẩn.",
+      "diagnostic_explanation": "Cẩn thận khi so sánh hai số mũ âm: $-1 > -2$ và $-\\sqrt{5} < -\\sqrt{3}$."
+    }
+  },
+  {
+    "id": "v2_g11_b18_p3_1",
+    "type": "spot_the_mistake",
+    "status": "published",
+    "topic_id": "g11-b18",
+    "stage": 2,
+    "metadata": {
+      "id6": "1D6H1-1",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Bài 18",
+      "error_tags": [
+        "nham_cong_thuc"
+      ],
+      "node_role": "practice_3"
+    },
+    "prompt": {
+      "text": "Xét lời giải tính $A = 2^3 \\cdot 2^4$ dưới đây. **Bài giải này sai từ bước nào?**",
+      "assets": []
+    },
+    "interaction_data": {
+      "solution_lines": [
+        {
+          "id": "L1",
+          "content": "Áp dụng quy tắc nhân hai lũy thừa cùng cơ số."
+        },
+        {
+          "id": "L2",
+          "content": "Ta có $A = 2^3 \\cdot 2^4 = 2^{3 \\cdot 4} = 2^{12}$."
+        },
+        {
+          "id": "L3",
+          "content": "Kết luận $A = 4096$."
+        }
+      ],
+      "mistake_line_id": "L2",
+      "corrected_line": "Nhân cùng cơ số phải **cộng** số mũ: $A = 2^{3+4} = 2^7 = 128$!"
+    },
+    "socratic_hints": [
+      "Nhắc lại công thức $a^m \\cdot a^n = ?$",
+      "Kiểm tra xem ở L2 tác giả cộng hay nhân hai số mũ $3$ và $4$.",
+      "Sai ở L2."
+    ],
+    "solution": {
+      "text": "L2 sai vì nhân hai số mũ thay vì cộng: đúng phải là $2^{3+4} = 2^7 = 128$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Bắt gọn lỗi sai kinh điển!",
+      "diagnostic_explanation": "Chỉ khi tính $(a^m)^n$ mới nhân hai số mũ $m \\cdot n$."
+    }
+  },
+  {
+    "id": "v2_g11_b18_p3_2",
+    "type": "spot_the_mistake",
+    "status": "published",
+    "topic_id": "g11-b18",
+    "stage": 2,
+    "metadata": {
+      "id6": "1D6H1-3",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Bài 18",
+      "error_tags": [
+        "sai_dau",
+        "bay_ly_thuyet"
+      ],
+      "node_role": "practice_3"
+    },
+    "prompt": {
+      "text": "Xét lời giải tính $B = \\sqrt{x^2} + x$ tại $x = -3$ dưới đây. **Bài giải này sai từ bước nào?**",
+      "assets": []
+    },
+    "interaction_data": {
+      "solution_lines": [
+        {
+          "id": "L1",
+          "content": "Thay $x = -3$ vào biểu thức: $B = \\sqrt{(-3)^2} + (-3)$."
+        },
+        {
+          "id": "L2",
+          "content": "Rút gọn căn bậc hai: $\\sqrt{(-3)^2} = -3$."
+        },
+        {
+          "id": "L3",
+          "content": "Vậy $B = -3 + (-3) = -6$."
+        }
+      ],
+      "mistake_line_id": "L2",
+      "corrected_line": "Căn bậc chẵn luôn không âm: $\\sqrt{(-3)^2} = |-3| = 3$, nên $B = 3 - 3 = 0$!"
+    },
+    "socratic_hints": [
+      "Kiểm tra giá trị $(-3)^2 = 9$.",
+      "Vậy $\\sqrt{9}$ bằng $3$ hay $-3$?",
+      "L2 quên dấu giá trị tuyệt đối $\\sqrt{x^2} = |x|$."
+    ],
+    "solution": {
+      "text": "L2 sai vì $\\sqrt{x^2} = |x| = 3$, nên $B = 3 + (-3) = 0$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Rất tỉnh táo! Né gọn bẫy $\\sqrt{x^2} = x$.",
+      "diagnostic_explanation": "Với $n$ chẵn, luôn viết $\\sqrt[n]{x^n} = |x|$ trước khi bỏ trị tuyệt đối."
+    }
+  },
+  {
+    "id": "v2_g11_b18_p3_3",
+    "type": "spot_the_mistake",
+    "status": "published",
+    "topic_id": "g11-b18",
+    "stage": 2,
+    "metadata": {
+      "id6": "1D6H1-4",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Bài 18",
+      "error_tags": [
+        "sai_chieu_bpt"
+      ],
+      "node_role": "practice_3"
+    },
+    "prompt": {
+      "text": "Xét lời giải so sánh $M = (0{,}5)^{\\sqrt{2}}$ và $N = (0{,}5)^{\\sqrt{3}}$ dưới đây. **Bài giải này sai từ bước nào?**",
+      "assets": []
+    },
+    "interaction_data": {
+      "solution_lines": [
+        {
+          "id": "L1",
+          "content": "Hai lũy thừa có cùng cơ số $0{,}5 > 0$."
+        },
+        {
+          "id": "L2",
+          "content": "Ta thấy hai số mũ thỏa mãn $\\sqrt{2} < \\sqrt{3}$."
+        },
+        {
+          "id": "L3",
+          "content": "Suy ra $(0{,}5)^{\\sqrt{2}} < (0{,}5)^{\\sqrt{3}}$, tức là $M < N$."
+        }
+      ],
+      "mistake_line_id": "L3",
+      "corrected_line": "Vì $0 < 0{,}5 < 1$ nên phải **đổi chiều**: $M > N$!"
+    },
+    "socratic_hints": [
+      "Cơ số $0{,}5$ lớn hơn $1$ hay nằm trong $(0; 1)$?",
+      "Kiểm tra L1, L2 có sai sự thật toán học không.",
+      "Lỗi nằm ở bước suy luận L3."
+    ],
+    "solution": {
+      "text": "L3 sai vì quên đảo chiều bất đẳng thức khi cơ số $0 < 0{,}5 < 1$. Đúng phải là $M > N$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Bắt chuẩn từng bước suy luận!",
+      "diagnostic_explanation": "Luôn kiểm tra cơ số so với $1$ trước khi so sánh hai lũy thừa cùng cơ số."
+    }
+  },
+  {
+    "id": "v2_g11_b18_p3_4",
+    "type": "ordering_steps",
+    "status": "published",
+    "topic_id": "g11-b18",
+    "stage": 2,
+    "metadata": {
+      "id6": "1D6H1-2",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Bài 18",
+      "error_tags": [
+        "nham_cong_thuc"
+      ],
+      "node_role": "practice_3"
+    },
+    "prompt": {
+      "text": "Sắp xếp đúng thứ tự **4 bước rút gọn** biểu thức $P = \\sqrt[3]{a \\cdot \\sqrt{a}}$ ($a > 0$):",
+      "assets": []
+    },
+    "interaction_data": {
+      "steps": [
+        {
+          "id": "st3",
+          "content": "Chuyển căn bậc ba bên ngoài thành số mũ: $P = \\left(a^{\\tfrac{3}{2}}\\right)^{\\tfrac{1}{3}}$."
+        },
+        {
+          "id": "st1",
+          "content": "Đổi căn trong cùng sang mũ hữu tỉ: $\\sqrt{a} = a^{\\tfrac{1}{2}}$."
+        },
+        {
+          "id": "st4",
+          "content": "Nhân hai số mũ được kết quả $P = a^{\\tfrac{1}{2}} = \\sqrt{a}$."
+        },
+        {
+          "id": "st2",
+          "content": "Nhân bên trong căn bậc ba: $a \\cdot a^{\\tfrac{1}{2}} = a^{\\tfrac{3}{2}}$."
+        }
+      ],
+      "correct_order": [
+        "st1",
+        "st2",
+        "st3",
+        "st4"
+      ]
+    },
+    "socratic_hints": [
+      "Nguyên tắc: xử lý từ biểu thức bên trong ra ngoài cùng.",
+      "Đầu tiên đổi $\\sqrt{a}$, sau đó nhân với $a$.",
+      "Cuối cùng lấy căn bậc ba và nhân số mũ."
+    ],
+    "solution": {
+      "text": "Thứ tự đúng: đổi $\\sqrt{a}$ → nhân $a \\cdot a^{1/2}$ → lũy thừa $1/3$ → rút gọn $a^{1/2} = \\sqrt{a}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Tư duy trình tự rất mạch lạc!",
+      "diagnostic_explanation": "Làm từ trong ra ngoài giúp không bao giờ sót số mũ."
+    }
+  },
+  {
+    "id": "v2_g11_b18_p3_5",
+    "type": "counterexample_hunter",
+    "status": "published",
+    "topic_id": "g11-b18",
+    "stage": 2,
+    "metadata": {
+      "id6": "1D6N1-3",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Bài 18",
+      "error_tags": [
+        "bay_ly_thuyet"
+      ],
+      "node_role": "practice_3"
+    },
+    "prompt": {
+      "text": "Chọn **phản ví dụ** bác bỏ mệnh đề sai sau:",
+      "assets": []
+    },
+    "interaction_data": {
+      "false_claim": "Với mọi số thực dương $a, b$, ta luôn có $(a + b)^{\\tfrac{1}{2}} = a^{\\tfrac{1}{2}} + b^{\\tfrac{1}{2}}$.",
+      "candidates": [
+        {
+          "id": "c1",
+          "content": "$a = 9,\\; b = 16$",
+          "is_counterexample": true
+        },
+        {
+          "id": "c2",
+          "content": "$a = 0,\\; b = 4$",
+          "is_counterexample": false
+        },
+        {
+          "id": "c3",
+          "content": "$a = 1,\\; b = 0$",
+          "is_counterexample": false
+        },
+        {
+          "id": "c4",
+          "content": "$a = 0,\\; b = 0$",
+          "is_counterexample": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Phản ví dụ phải thỏa mãn **giả thiết** ($a > 0$ VÀ $b > 0$) đồng thời làm sai kết luận.",
+      "Thử $a = 9, b = 16$: vế trái $\\sqrt{25} = 5$, vế phải $3 + 4 = 7 \\ne 5$.",
+      "Các cặp còn lại chứa số $0$ (không thỏa $a, b > 0$)."
+    ],
+    "solution": {
+      "text": "Với $a = 9, b = 16 > 0$: $(9+16)^{1/2} = 5 \\ne 3 + 4 = 7$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Săn phản ví dụ chuẩn sách giáo khoa!",
+      "diagnostic_explanation": "Nhớ kiểm tra cả điều kiện giả thiết $a > 0, b > 0$ của phản ví dụ."
+    }
+  },
+  {
+    "id": "v2_g11_b18_p3_6",
+    "type": "noise_filter_sufficiency",
+    "status": "published",
+    "topic_id": "g11-b18",
+    "stage": 2,
+    "metadata": {
+      "id6": "1D6H1-4",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Bài 18",
+      "error_tags": [
+        "quen_dkxd"
+      ],
+      "node_role": "practice_3"
+    },
+    "prompt": {
+      "text": "Để **so sánh hai lũy thừa $a^m$ và $a^n$** (biết $a > 0$), hãy chọn **CHỈ những dữ kiện thật sự cần thiết**:",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "noise_filter",
+      "segments": [
+        {
+          "id": "d1",
+          "text": "Quan hệ thứ tự giữa hai số mũ $m$ và $n$",
+          "is_essential": true
+        },
+        {
+          "id": "d2",
+          "text": "Cơ số $a$ lớn hơn $1$ hay nằm trong $(0; 1)$",
+          "is_essential": true
+        },
+        {
+          "id": "d3",
+          "text": "Dấu của tổng $m + n$",
+          "is_essential": false
+        },
+        {
+          "id": "d4",
+          "text": "Số $a$ là số nguyên hay số hữu tỉ",
+          "is_essential": false
+        },
+        {
+          "id": "d5",
+          "text": "Giá trị cụ thể của $m \\cdot n$",
+          "is_essential": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Chỉ cần biết hai yếu tố: so sánh số mũ, và chiều biến thiên của cơ số.",
+      "Cơ số $a > 1$ giữ nguyên chiều; $0 < a < 1$ đảo chiều; $a = 1$ thì bằng nhau.",
+      "Ba dữ kiện còn lại là nhiễu."
+    ],
+    "solution": {
+      "text": "Chỉ cần: (1) So sánh $m$ với $n$ và (2) Biết $a > 1$, $a = 1$ hay $0 < a < 1$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Lọc nhiễu siêu chuẩn!",
+      "diagnostic_explanation": "Bỏ qua dấu $m+n$ hay tính nguyên của $a$ khi so sánh cùng cơ số."
+    }
+  },
+  {
+    "id": "v2_g11_b18_p3_7",
+    "type": "elimination_drill",
+    "status": "published",
+    "topic_id": "g11-b18",
+    "stage": 2,
+    "metadata": {
+      "id6": "1D6N1-3",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Bài 18",
+      "error_tags": [
+        "quen_dkxd"
+      ],
+      "node_role": "practice_3"
+    },
+    "prompt": {
+      "text": "Hãy **gạch bỏ 2 biểu thức KHÔNG xác định** trong tập số thực $\\mathbb{R}$:",
+      "assets": []
+    },
+    "interaction_data": {
+      "layout": "text_list",
+      "time_limit_sec": 18,
+      "eliminate_count": 2,
+      "options": [
+        {
+          "id": "A",
+          "text": "$(-4)^{\\tfrac{1}{2}}$",
+          "is_obviously_wrong": true
+        },
+        {
+          "id": "B",
+          "text": "$\\sqrt[3]{-8}$",
+          "is_obviously_wrong": false
+        },
+        {
+          "id": "C",
+          "text": "$0^{-3}$",
+          "is_obviously_wrong": true
+        },
+        {
+          "id": "D",
+          "text": "$5^0$",
+          "is_obviously_wrong": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Lũy thừa mũ hữu tỉ không chấp nhận cơ số âm.",
+      "Lũy thừa mũ nguyên âm không chấp nhận cơ số $0$ (vì chia cho $0$).",
+      "Còn $\\sqrt[3]{-8} = -2$ và $5^0 = 1$ đều xác định."
+    ],
+    "solution": {
+      "text": "Hai biểu thức vô nghĩa là $(-4)^{\\tfrac{1}{2}}$ (cơ số âm, mũ hữu tỉ) và $0^{-3}$ (chia cho $0$).",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Loại chuẩn cả 2 biểu thức vô nghĩa!",
+      "diagnostic_explanation": "Nhớ phân biệt $\\sqrt[3]{-8}$ (có nghĩa $= -2$) với $(-4)^{\\tfrac{1}{2}}$ (không có nghĩa)."
+    }
+  },
+  {
+    "id": "v2_g11_b18_s3_1",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b18",
+    "stage": 3,
+    "metadata": {
+      "id6": "1D6V1-1",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "van_dung",
+      "content_focus": "toan_thuc_te",
+      "xp_reward": 20,
+      "source": "Exambank 1D6V1-1",
+      "error_tags": [
+        "loi_tinh_toan"
+      ]
+    },
+    "prompt": {
+      "text": "Tại một xí nghiệp, công thức $P(t) = 500 \\cdot \\left(\\dfrac{1}{2}\\right)^{\\tfrac{t}{3}}$ tính giá trị còn lại (triệu đồng) của một chiếc máy sau $t$ năm sử dụng. Dựa vào đồ thị và công thức, tính giá trị còn lại của máy sau **$t = 6$ năm**.",
+      "assets": [
+        "/arena_bank/v2/assets/g11-b18_depreciation_curve.svg"
+      ]
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Thay $t = 6$ vào công thức: $P(6) = 500 \\cdot \\left(\\dfrac{1}{2}\\right)^{\\tfrac{6}{3}} = 500 \\cdot \\left(\\dfrac{1}{2}\\right)^k$ với $k = \\placeholder[k]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Tính toán: $P(6) = 500 \\cdot \\dfrac{1}{\\placeholder[d]{}} = \\placeholder[ans]{}$ (triệu đồng)."
+          }
+        ],
+        "slots": {
+          "k": {
+            "accepted": [
+              "2"
+            ],
+            "bank": [
+              "2",
+              "3",
+              "6",
+              "1"
+            ]
+          },
+          "d": {
+            "accepted": [
+              "4"
+            ],
+            "bank": [
+              "4",
+              "2",
+              "8",
+              "6"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "125"
+            ],
+            "bank": [
+              "125",
+              "250",
+              "62{,}5",
+              "100"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Nhìn trên đồ thị tại $t = 6$, giá trị máy bằng một nửa của $250$ (tại $t = 3$).",
+      "Thay $t = 6 \\implies \\dfrac{t}{3} = 2$.",
+      "Tính $500 \\cdot \\dfrac{1}{4} = 125$ triệu đồng."
+    ],
+    "solution": {
+      "text": "$P(6) = 500 \\cdot \\left(\\dfrac{1}{2}\\right)^2 = 500 \\cdot \\dfrac{1}{4} = 125$ triệu đồng.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn thực tế! Cứ $3$ năm máy lại mất một nửa giá trị.",
+      "diagnostic_explanation": "Đừng nhầm $P(6) = 500 / 6$ (suy giảm hàm mũ không phải tuyến tính)."
+    }
+  },
+  {
+    "id": "v2_g11_b18_s3_2",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b18",
+    "stage": 3,
+    "metadata": {
+      "id6": "1D6V1-1",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "van_dung",
+      "content_focus": "toan_thuc_te",
+      "xp_reward": 20,
+      "source": "SGK KNTT 2026 - Bài 18",
+      "error_tags": [
+        "nham_cong_thuc",
+        "loi_tinh_toan"
+      ]
+    },
+    "prompt": {
+      "text": "Một học sinh gửi tiết kiệm $100$ triệu đồng theo thể thức lãi kép $A = P(1 + r)^n$ với lãi suất $r = 10\\%$/năm. Hỏi sau **$n = 2$ năm**, tổng số tiền nhận được là bao nhiêu triệu đồng?",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Đổi $r = 10\\% = 0{,}1$, thay vào công thức: $A = 100 \\cdot (1 + 0{,}1)^2 = 100 \\cdot \\placeholder[b]{}^2$."
+          },
+          {
+            "kind": "math",
+            "text": "Tính $(1{,}1)^2 = \\placeholder[sq]{}$, suy ra $A = \\placeholder[ans]{}$ (triệu đồng)."
+          }
+        ],
+        "slots": {
+          "b": {
+            "accepted": [
+              "1{,}1"
+            ],
+            "bank": [
+              "1{,}1",
+              "0{,}1",
+              "11",
+              "1{,}01"
+            ]
+          },
+          "sq": {
+            "accepted": [
+              "1{,}21"
+            ],
+            "bank": [
+              "1{,}21",
+              "1{,}2",
+              "1{,}1",
+              "2{,}2"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "121"
+            ],
+            "bank": [
+              "121",
+              "120",
+              "110",
+              "220"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Lãi kép nghĩa là lãi năm 1 được cộng gộp vào vốn để sinh lãi năm 2.",
+      "Tính $1 + r = 1 + 0{,}1 = 1{,}1$, rồi bình phương $(1{,}1)^2 = 1{,}21$.",
+      "Nhân $100 \\cdot 1{,}21 = 121$ triệu đồng."
+    ],
+    "solution": {
+      "text": "$A = 100 \\cdot (1{,}1)^2 = 100 \\cdot 1{,}21 = 121$ triệu đồng.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn công thức lãi kép! Lãi kép hơn lãi đơn đúng $1$ triệu đồng.",
+      "diagnostic_explanation": "Nhiều bạn tính nhầm lãi đơn $100 + 2 \\cdot 10 = 120$ triệu."
+    }
+  },
+  {
+    "id": "v2_g11_b18_s3_3",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b18",
+    "stage": 3,
+    "metadata": {
+      "id6": "1D6V1-1",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "van_dung",
+      "content_focus": "toan_thuc_te",
+      "xp_reward": 20,
+      "source": "SGK KNTT 2026 - Bài 18",
+      "error_tags": [
+        "loi_tinh_toan"
+      ]
+    },
+    "prompt": {
+      "text": "Số lượng vi khuẩn trong một mẻ nuôi cấy tuân theo công thức $N(t) = 200 \\cdot 2^{\\tfrac{t}{30}}$, trong đó $t$ tính bằng phút. Hỏi sau **$90$ phút** có bao nhiêu con vi khuẩn?",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Thay $t = 90$ vào số mũ: $\\dfrac{t}{30} = \\dfrac{90}{30} = \\placeholder[k]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Số vi khuẩn là: $N(90) = 200 \\cdot 2^3 = 200 \\cdot \\placeholder[p]{} = \\placeholder[ans]{}$ (con)."
+          }
+        ],
+        "slots": {
+          "k": {
+            "accepted": [
+              "3"
+            ],
+            "bank": [
+              "3",
+              "2",
+              "4",
+              "30"
+            ]
+          },
+          "p": {
+            "accepted": [
+              "8"
+            ],
+            "bank": [
+              "8",
+              "6",
+              "4",
+              "9"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "1600"
+            ],
+            "bank": [
+              "1600",
+              "1200",
+              "600",
+              "800"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Cứ mỗi $30$ phút vi khuẩn nhân đôi $1$ lần.",
+      "$90$ phút tương ứng $3$ chu kỳ nhân đôi.",
+      "Tính $200 \\cdot 2^3 = 200 \\cdot 8 = 1600$ con."
+    ],
+    "solution": {
+      "text": "$N(90) = 200 \\cdot 2^3 = 200 \\cdot 8 = 1600$ con vi khuẩn.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn tốc độ nhân đôi hàm mũ!",
+      "diagnostic_explanation": "Cẩn thận lỗi $2^3 = 6$ hoặc nhân $200 \\cdot 3 = 600$."
+    }
+  },
+  {
+    "id": "v2_g11_b18_s3_4",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b18",
+    "stage": 3,
+    "metadata": {
+      "id6": "1D6V1-1",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "van_dung",
+      "content_focus": "toan_thuc_te",
+      "xp_reward": 20,
+      "source": "SGK KNTT 2026 - Bài 18",
+      "error_tags": [
+        "loi_tinh_toan"
+      ]
+    },
+    "prompt": {
+      "text": "Một chất phóng xạ có khối lượng ban đầu $80$ g và chu kỳ bán rã $5$ ngày, tuân theo $m(t) = 80 \\cdot \\left(\\dfrac{1}{2}\\right)^{\\tfrac{t}{5}}$. Tính khối lượng còn lại sau **$15$ ngày**.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Số chu kỳ bán rã sau $15$ ngày: $k = \\dfrac{15}{5} = \\placeholder[k]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Khối lượng còn lại: $m(15) = 80 \\cdot \\left(\\dfrac{1}{2}\\right)^3 = \\dfrac{80}{\\placeholder[d]{}} = \\placeholder[ans]{}$ (g)."
+          }
+        ],
+        "slots": {
+          "k": {
+            "accepted": [
+              "3"
+            ],
+            "bank": [
+              "3",
+              "2",
+              "4",
+              "5"
+            ]
+          },
+          "d": {
+            "accepted": [
+              "8"
+            ],
+            "bank": [
+              "8",
+              "6",
+              "4",
+              "16"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "10"
+            ],
+            "bank": [
+              "10",
+              "20",
+              "5",
+              "16"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Chia thời gian $t = 15$ cho chu kỳ bán rã $T = 5$ được $3$ lần giảm một nửa.",
+      "Tính $80 \\to 40 \\to 20 \\to 10$.",
+      "Hoặc tính $80 / 8 = 10$ g."
+    ],
+    "solution": {
+      "text": "$m(15) = 80 \\cdot \\left(\\dfrac{1}{2}\\right)^3 = \\dfrac{80}{8} = 10$ g.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Rất gọn! Đúng bản chất chu kỳ bán rã.",
+      "diagnostic_explanation": "Tránh bẫy tính $\\left(\\dfrac{1}{2}\\right)^3 = \\dfrac{1}{6}$."
+    }
+  },
+  {
+    "id": "v2_g11_b18_s3_5",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b18",
+    "stage": 3,
+    "metadata": {
+      "id6": "1D6V1-1",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "van_dung",
+      "content_focus": "toan_thuc_te",
+      "xp_reward": 20,
+      "source": "SGK KNTT 2026 - Bài 18",
+      "error_tags": [
+        "sai_dau",
+        "loi_tinh_toan"
+      ]
+    },
+    "prompt": {
+      "text": "Áp suất khí quyển tại độ cao $h$ (km) được mô hình hóa bởi $p(h) = 760 \\cdot 2^{-\\tfrac{h}{6}}$ (mmHg). Tính áp suất tại độ cao **$h = 12$ km**.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Thay $h = 12$: số mũ bằng $-\\dfrac{12}{6} = \\placeholder[k]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Ta có $2^{-2} = \\dfrac{1}{\\placeholder[d]{}}$, suy ra $p(12) = \\dfrac{760}{4} = \\placeholder[ans]{}$ (mmHg)."
+          }
+        ],
+        "slots": {
+          "k": {
+            "accepted": [
+              "-2"
+            ],
+            "bank": [
+              "-2",
+              "2",
+              "-3",
+              "-6"
+            ]
+          },
+          "d": {
+            "accepted": [
+              "4"
+            ],
+            "bank": [
+              "4",
+              "2",
+              "-4",
+              "8"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "190"
+            ],
+            "bank": [
+              "190",
+              "380",
+              "95",
+              "3040"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Càng lên cao áp suất càng giảm (do số mũ mang dấu trừ).",
+      "Thay $h = 12$: $-12/6 = -2$, và $2^{-2} = \\dfrac{1}{4}$.",
+      "Tính $760 : 4 = 190$ mmHg."
+    ],
+    "solution": {
+      "text": "$p(12) = 760 \\cdot 2^{-2} = \\dfrac{760}{4} = 190$ mmHg.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác! Hiểu rõ ý nghĩa số mũ âm trong mô hình thực tế.",
+      "diagnostic_explanation": "Nếu quên dấu trừ trên số mũ sẽ ra $3040$ mmHg (vô lý vì càng lên cao càng loãng!)."
+    }
+  },
+  {
+    "id": "v2_g11_b18_s3_6",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b18",
+    "stage": 3,
+    "metadata": {
+      "id6": "1D6V1-1",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "van_dung",
+      "content_focus": "toan_thuc_te",
+      "xp_reward": 20,
+      "source": "Exambank 1D6C1-1",
+      "error_tags": [
+        "nham_cong_thuc"
+      ]
+    },
+    "prompt": {
+      "text": "Một người gửi $100$ triệu đồng với lãi suất $5\\%$/năm theo thể thức lãi kép. Tính số tiền cả gốc lẫn lãi sau đúng **$2$ năm**.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Công thức lãi kép: $A = 100 \\cdot (1 + 0{,}05)^2 = 100 \\cdot \\placeholder[b]{}^2$."
+          },
+          {
+            "kind": "math",
+            "text": "Tính $(1{,}05)^2 = \\placeholder[sq]{}$, vậy $A = \\placeholder[ans]{}$ (triệu đồng)."
+          }
+        ],
+        "slots": {
+          "b": {
+            "accepted": [
+              "1{,}05"
+            ],
+            "bank": [
+              "1{,}05",
+              "1{,}5",
+              "0{,}05",
+              "1{,}005"
+            ]
+          },
+          "sq": {
+            "accepted": [
+              "1{,}1025"
+            ],
+            "bank": [
+              "1{,}1025",
+              "1{,}1",
+              "1{,}25",
+              "1{,}025"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "110{,}25"
+            ],
+            "bank": [
+              "110{,}25",
+              "110",
+              "125",
+              "150"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Chú ý đổi đúng $5\\% = 0{,}05$ (không phải $0{,}5$!).",
+      "Khai triển $(1 + 0{,}05)^2 = 1 + 0{,}1 + 0{,}0025 = 1{,}1025$.",
+      "Nhân với $100$ được $110{,}25$ triệu đồng."
+    ],
+    "solution": {
+      "text": "$A = 100 \\cdot (1{,}05)^2 = 100 \\cdot 1{,}1025 = 110{,}25$ triệu đồng.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Tuyệt vời! Tính nhẩm $(1{,}05)^2$ bằng hằng đẳng thức siêu nhanh.",
+      "diagnostic_explanation": "Lỗi phổ biến nhất là đổi nhầm $5\\%$ thành $0{,}5$ hoặc quên số hạng $0{,}05^2 = 0{,}0025$."
+    }
+  },
+  {
+    "id": "v2_g11_b18_s3_7",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b18",
+    "stage": 3,
+    "metadata": {
+      "id6": "1D6V1-1",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "van_dung",
+      "content_focus": "toan_thuc_te",
+      "xp_reward": 20,
+      "source": "SGK KNTT 2026 - Bài 18",
+      "error_tags": [
+        "sai_dau",
+        "loi_tinh_toan"
+      ]
+    },
+    "prompt": {
+      "text": "Một chiếc xe máy mua mới giá $40$ triệu đồng, mỗi năm bị mất giá $20\\%$ theo công thức $V(t) = 40 \\cdot (1 - 0{,}2)^t$. Hỏi giá trị còn lại của xe sau **$2$ năm**?",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Mỗi năm xe còn lại $1 - 0{,}2 = \\placeholder[b]{}$ lần giá trị năm trước."
+          },
+          {
+            "kind": "math",
+            "text": "Sau $2$ năm: $V(2) = 40 \\cdot (0{,}8)^2 = 40 \\cdot \\placeholder[sq]{} = \\placeholder[ans]{}$ (triệu đồng)."
+          }
+        ],
+        "slots": {
+          "b": {
+            "accepted": [
+              "0{,}8"
+            ],
+            "bank": [
+              "0{,}8",
+              "0{,}2",
+              "1{,}2",
+              "0{,}6"
+            ]
+          },
+          "sq": {
+            "accepted": [
+              "0{,}64"
+            ],
+            "bank": [
+              "0{,}64",
+              "0{,}16",
+              "0{,}4",
+              "1{,}6"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "25{,}6"
+            ],
+            "bank": [
+              "25{,}6",
+              "24",
+              "32",
+              "6{,}4"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Mất giá $20\\%$ nghĩa là còn lại $80\\% = 0{,}8$ mỗi năm.",
+      "Tính $(0{,}8)^2 = 0{,}64$.",
+      "Nhân $40 \\cdot 0{,}64 = 25{,}6$ triệu đồng."
+    ],
+    "solution": {
+      "text": "$V(2) = 40 \\cdot (0{,}8)^2 = 40 \\cdot 0{,}64 = 25{,}6$ triệu đồng.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn rồi! Khấu hao $20\\%$/năm khác với trừ thẳng $40\\%$.",
+      "diagnostic_explanation": "Đừng lấy $40 \\cdot (1 - 0{,}4) = 24$ triệu (nhầm giảm phần trăm kép thành trừ tuyến tính)."
+    }
+  },
+  {
+    "id": "v2_g11_b18_s4_1",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b18",
+    "stage": 4,
+    "metadata": {
+      "id6": "1D6V1-3",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "van_dung",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 25,
+      "source": "Exambank 1D6V1-3",
+      "error_tags": [
+        "nham_cong_thuc",
+        "bay_ly_thuyet"
+      ]
+    },
+    "prompt": {
+      "text": "Biết $4^x + 4^{-x} = 14$. Tính giá trị của biểu thức $P = 2^x + 2^{-x}$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Bình phương hai vế: $P^2 = (2^x + 2^{-x})^2 = (4^x + 4^{-x}) + \\placeholder[c]{} \\cdot 2^x \\cdot 2^{-x}$."
+          },
+          {
+            "kind": "math",
+            "text": "Thay $4^x + 4^{-x} = 14$ và $2^x \\cdot 2^{-x} = 1$: $P^2 = 14 + 2 = \\placeholder[sq]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Vì $2^x > 0$ và $2^{-x} > 0$ nên $P > 0$, suy ra $P = \\placeholder[ans]{}$."
+          }
+        ],
+        "slots": {
+          "c": {
+            "accepted": [
+              "2"
+            ],
+            "bank": [
+              "2",
+              "1",
+              "4",
+              "-2"
+            ]
+          },
+          "sq": {
+            "accepted": [
+              "16"
+            ],
+            "bank": [
+              "16",
+              "12",
+              "14",
+              "15"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "4"
+            ],
+            "bank": [
+              "4",
+              "\\pm 4",
+              "-4",
+              "16"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Dùng hằng đẳng thức $(u + v)^2 = u^2 + v^2 + 2uv$ với $u = 2^x, v = 2^{-x}$.",
+      "Chú ý $2^x \\cdot 2^{-x} = 2^0 = 1$, không phụ thuộc $x$.",
+      "Vì $P > 0$ nên loại nghiệm âm $-4$."
+    ],
+    "solution": {
+      "text": "$P^2 = 4^x + 4^{-x} + 2 = 16$, mà $P > 0$ nên $P = 4$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Quá đỉnh! Loại gọn bẫy $\\pm 4$.",
+      "diagnostic_explanation": "Sai lầm kinh điển là chọn $\\pm 4$ mà quên $2^x + 2^{-x} > 0$ với mọi $x$."
+    }
+  },
+  {
+    "id": "v2_g11_b18_s4_2",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b18",
+    "stage": 4,
+    "metadata": {
+      "id6": "1D6V1-3",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "van_dung",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 25,
+      "source": "Exambank 1D6V1-3",
+      "error_tags": [
+        "sai_dau",
+        "loi_tinh_toan"
+      ]
+    },
+    "prompt": {
+      "text": "Cho $9^x + 9^{-x} = 23$. Tính giá trị biểu thức $A = \\dfrac{5 + 3^x + 3^{-x}}{1 - 3^x - 3^{-x}}$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Đặt $t = 3^x + 3^{-x} > 0$. Ta có $t^2 = 9^x + 9^{-x} + 2 = \\placeholder[sq]{}$, suy ra $t = \\placeholder[t]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Thay $t = 5$ vào $A$: $A = \\dfrac{5 + 5}{1 - 5} = \\dfrac{10}{-4} = \\placeholder[ans]{}$."
+          }
+        ],
+        "slots": {
+          "sq": {
+            "accepted": [
+              "25"
+            ],
+            "bank": [
+              "25",
+              "21",
+              "23",
+              "24"
+            ]
+          },
+          "t": {
+            "accepted": [
+              "5"
+            ],
+            "bank": [
+              "5",
+              "\\pm 5",
+              "-5",
+              "25"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "-\\dfrac{5}{2}"
+            ],
+            "bank": [
+              "-\\dfrac{5}{2}",
+              "\\dfrac{5}{2}",
+              "-\\dfrac{10}{4}",
+              "2"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Tính $(3^x + 3^{-x})^2 = 9^x + 9^{-x} + 2 = 25$.",
+      "Vì $t > 0$ nên $t = 5$.",
+      "Chú ý mẫu là $1 - (3^x + 3^{-x}) = 1 - t = -4$."
+    ],
+    "solution": {
+      "text": "$t = 5 \\implies A = \\dfrac{5 + 5}{1 - 5} = -\\dfrac{5}{2}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Rất chắc tay! Kết quả tối giản $-\\dfrac{5}{2}$.",
+      "diagnostic_explanation": "Cẩn thận dấu ở mẫu: $1 - 3^x - 3^{-x} = 1 - (3^x + 3^{-x}) = -4$."
+    }
+  },
+  {
+    "id": "v2_g11_b18_s4_3",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b18",
+    "stage": 4,
+    "metadata": {
+      "id6": "1D6V1-1",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "van_dung",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 25,
+      "source": "Exambank 1D6V1-1",
+      "error_tags": [
+        "loi_tinh_toan"
+      ]
+    },
+    "prompt": {
+      "text": "Biết $9^{\\alpha} = \\dfrac{1}{2}$. Tính giá trị biểu thức $B = (3^{\\alpha} + 3^{-\\alpha})^2 - (81^{\\alpha} + 81^{-\\alpha})$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Nhận xét $3^{2\\alpha} = 9^{\\alpha} = \\dfrac{1}{2}$ và $81^{\\alpha} = (9^{\\alpha})^2 = \\dfrac{1}{\\placeholder[d1]{}}$."
+          },
+          {
+            "kind": "math",
+            "text": "Tính $(3^{\\alpha} + 3^{-\\alpha})^2 = 9^{\\alpha} + 9^{-\\alpha} + 2 = \\dfrac{1}{2} + 2 + 2 = \\dfrac{\\placeholder[n1]{}}{2}$."
+          },
+          {
+            "kind": "math",
+            "text": "Tính $81^{\\alpha} + 81^{-\\alpha} = \\dfrac{1}{4} + 4 = \\dfrac{17}{4}$. Vậy $B = \\dfrac{9}{2} - \\dfrac{17}{4} = \\dfrac{\\placeholder[ans]{}}{4}$."
+          }
+        ],
+        "slots": {
+          "d1": {
+            "accepted": [
+              "4"
+            ],
+            "bank": [
+              "4",
+              "2",
+              "8",
+              "9"
+            ]
+          },
+          "n1": {
+            "accepted": [
+              "9"
+            ],
+            "bank": [
+              "9",
+              "5",
+              "7",
+              "11"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "1"
+            ],
+            "bank": [
+              "1",
+              "-1",
+              "35",
+              "3"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Liên hệ tất cả về $9^{\\alpha} = \\dfrac{1}{2}$: $9^{-\\alpha} = 2$, $81^{\\alpha} = \\dfrac{1}{4}$, $81^{-\\alpha} = 4$.",
+      "Khai triển $(3^{\\alpha} + 3^{-\\alpha})^2 = \\dfrac{1}{2} + 2 + 2 = \\dfrac{9}{2}$.",
+      "Quy đồng $\\dfrac{18}{4} - \\dfrac{17}{4} = \\dfrac{1}{4}$."
+    ],
+    "solution": {
+      "text": "$B = \\dfrac{9}{2} - \\dfrac{17}{4} = \\dfrac{1}{4}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Quá tinh tế! Biến đổi chuẩn xác tới từng phân số.",
+      "diagnostic_explanation": "Tránh quên số hạng $2 \\cdot 3^{\\alpha} \\cdot 3^{-\\alpha} = 2$ khi khai triển bình phương."
+    }
+  },
+  {
+    "id": "v2_g11_b18_s4_4",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b18",
+    "stage": 4,
+    "metadata": {
+      "id6": "1D6V1-2",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "van_dung",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 25,
+      "source": "Exambank 1D6V1-2",
+      "error_tags": [
+        "nham_cong_thuc"
+      ]
+    },
+    "prompt": {
+      "text": "Với $a, b > 0$, rút gọn biểu thức $P = \\dfrac{a^{\\tfrac{1}{3}}\\sqrt{b} + b^{\\tfrac{1}{3}}\\sqrt{a}}{\\sqrt[6]{a} + \\sqrt[6]{b}}$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Chuyển các căn ở tử sang mũ phần $6$: $\\sqrt{b} = b^{\\tfrac{3}{6}} = b^{\\tfrac{1}{3}} \\cdot b^{\\tfrac{1}{6}}$, và $\\sqrt{a} = a^{\\tfrac{1}{3}} \\cdot \\placeholder[s1]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Đặt nhân tử chung ở tử số: $a^{\\tfrac{1}{3}}b^{\\tfrac{1}{3}} (\\placeholder[s2]{} + a^{\\tfrac{1}{6}})$."
+          },
+          {
+            "kind": "math",
+            "text": "Giản ước với mẫu số $\\left(a^{\\tfrac{1}{6}} + b^{\\tfrac{1}{6}}\\right)$ được $P = \\placeholder[ans]{}$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "a^{\\tfrac{1}{6}}"
+            ],
+            "bank": [
+              "a^{\\tfrac{1}{6}}",
+              "a^{\\tfrac{1}{3}}",
+              "a^{\\tfrac{1}{2}}",
+              "a^{\\tfrac{2}{3}}"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "b^{\\tfrac{1}{6}}"
+            ],
+            "bank": [
+              "b^{\\tfrac{1}{6}}",
+              "b^{\\tfrac{1}{3}}",
+              "b^{\\tfrac{1}{2}}",
+              "b"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "a^{\\tfrac{1}{3}}b^{\\tfrac{1}{3}}"
+            ],
+            "bank": [
+              "a^{\\tfrac{1}{3}}b^{\\tfrac{1}{3}}",
+              "a^{\\tfrac{1}{6}}b^{\\tfrac{1}{6}}",
+              "ab",
+              "\\sqrt{ab}"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Viết tất cả về số mũ mẫu $6$: $\\dfrac{1}{2} = \\dfrac{1}{3} + \\dfrac{1}{6}$.",
+      "Đặt $a^{\\tfrac{1}{3}}b^{\\tfrac{1}{3}}$ ra ngoài ngoặc ở tử.",
+      "Phần trong ngoặc chính là mẫu số $\\sqrt[6]{a} + \\sqrt[6]{b}$!"
+    ],
+    "solution": {
+      "text": "$P = \\dfrac{a^{1/3}b^{1/3}(b^{1/6} + a^{1/6})}{a^{1/6} + b^{1/6}} = a^{\\tfrac{1}{3}}b^{\\tfrac{1}{3}} = \\sqrt[3]{ab}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Kỹ thuật đặt nhân tử chung siêu đẹp!",
+      "diagnostic_explanation": "Mẹo tách $\\dfrac{1}{2} = \\dfrac{1}{3} + \\dfrac{1}{6}$ giúp thấy ngay nhân tử chung."
+    }
+  },
+  {
+    "id": "v2_g11_b18_s4_5",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b18",
+    "stage": 4,
+    "metadata": {
+      "id6": "1D6V1-4",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "van_dung_cao",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 30,
+      "source": "SGK KNTT 2026 - Bài 18 (mở rộng tham số m)",
+      "error_tags": [
+        "sai_chieu_bpt",
+        "quen_dkxd"
+      ]
+    },
+    "prompt": {
+      "text": "Tìm **giá trị nguyên dương $m$ nhỏ nhất** sao cho bất đẳng thức $(m - 3)^{\\tfrac{1}{3}} < (m - 3)^{\\tfrac{1}{2}}$ đúng.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "So sánh hai số mũ: $\\dfrac{1}{3} < \\dfrac{1}{2}$, bất đẳng thức **giữ nguyên chiều** nên cơ số thỏa mãn $m - 3 \\placeholder[cmp]{} 1$."
+          },
+          {
+            "kind": "math",
+            "text": "Giải bất phương trình được $m > \\placeholder[b]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Vì $m$ là số nguyên dương nhỏ nhất nên $m = \\placeholder[ans]{}$."
+          }
+        ],
+        "slots": {
+          "cmp": {
+            "accepted": [
+              ">"
+            ],
+            "bank": [
+              ">",
+              "<",
+              "=",
+              "\\ge"
+            ]
+          },
+          "b": {
+            "accepted": [
+              "4"
+            ],
+            "bank": [
+              "4",
+              "3",
+              "2",
+              "5"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "5"
+            ],
+            "bank": [
+              "5",
+              "4",
+              "3",
+              "6"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Điều kiện xác định trước: $m - 3 > 0 \\implies m > 3$.",
+      "Vì $\\dfrac{1}{3} < \\dfrac{1}{2}$ và bất đẳng thức giữ nguyên chiều nên $m - 3 > 1 \\iff m > 4$.",
+      "Số nguyên nhỏ nhất lớn hơn $4$ là $5$."
+    ],
+    "solution": {
+      "text": "Vì $\\tfrac{1}{3} < \\tfrac{1}{2}$ nên $m - 3 > 1 \\iff m > 4$. Do $m \\in \\mathbb{Z}^+$ nên $m_{\\min} = 5$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! Không bỏ sót dấu bất đẳng thức nghiêm ngặt.",
+      "diagnostic_explanation": "Cẩn thận lỗi lấy luôn $m = 4$ (tại $m=4$ hai vế cùng bằng $1$, không thỏa dấu $<$)."
+    }
+  },
+  {
+    "id": "v2_g11_b18_s4_6",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b18",
+    "stage": 4,
+    "metadata": {
+      "id6": "1D6C1-1",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "van_dung_cao",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 30,
+      "source": "Exambank 1D6C1-1",
+      "error_tags": [
+        "loi_tinh_toan"
+      ]
+    },
+    "prompt": {
+      "text": "Cho $a, b$ là các số thực thỏa mãn $3\\cdot 2^a + 2^b = 7\\sqrt{2}$ và $5\\cdot 2^a - 2^b = 9\\sqrt{2}$. Tính $S = 2^{a+b} + 2^{a-b}$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Cộng hai phương trình: $8 \\cdot 2^a = 16\\sqrt{2} \\implies 2^a = \\placeholder[x]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Thay vào phương trình đầu: $6\\sqrt{2} + 2^b = 7\\sqrt{2} \\implies 2^b = \\placeholder[y]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Ta có $2^{a+b} = 2^a \\cdot 2^b = 4$ và $2^{a-b} = \\dfrac{2^a}{2^b} = 2$, suy ra $S = \\placeholder[ans]{}$."
+          }
+        ],
+        "slots": {
+          "x": {
+            "accepted": [
+              "2\\sqrt{2}"
+            ],
+            "bank": [
+              "2\\sqrt{2}",
+              "\\sqrt{2}",
+              "4\\sqrt{2}",
+              "2"
+            ]
+          },
+          "y": {
+            "accepted": [
+              "\\sqrt{2}"
+            ],
+            "bank": [
+              "\\sqrt{2}",
+              "2\\sqrt{2}",
+              "1",
+              "2"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "6"
+            ],
+            "bank": [
+              "6",
+              "8",
+              "4",
+              "6\\sqrt{2}"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Đặt ẩn phụ $u = 2^a,\\; v = 2^b$ rồi giải hệ bậc nhất theo $u, v$.",
+      "Không cần tìm riêng $a, b$! Dùng thẳng $2^{a+b} = u\\cdot v$ và $2^{a-b} = \\dfrac{u}{v}$.",
+      "Tính $4 + 2 = 6$."
+    ],
+    "solution": {
+      "text": "Giải hệ được $2^a = 2\\sqrt{2},\\; 2^b = \\sqrt{2} \\implies S = 2\\sqrt{2}\\cdot\\sqrt{2} + \\dfrac{2\\sqrt{2}}{\\sqrt{2}} = 4 + 2 = 6$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Tuyệt vời! Kỹ thuật đặt ẩn phụ không cần giải logarit.",
+      "diagnostic_explanation": "Khi gặp $2^{a+b}$ và $2^{a-b}$, luôn tách thành tích và thương của $2^a, 2^b$."
+    }
+  },
+  {
+    "id": "v2_g11_b18_s4_7",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b18",
+    "stage": 4,
+    "metadata": {
+      "id6": "1D6C1-2",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "van_dung_cao",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 30,
+      "source": "Exambank 1D6C1-2",
+      "error_tags": [
+        "nham_cong_thuc",
+        "loi_tinh_toan"
+      ]
+    },
+    "prompt": {
+      "text": "Cho hàm số $f(x) = \\dfrac{2^x}{2^x + 2}$. Tính tổng $T = f\\!\\left(\\dfrac{1}{10}\\right) + f\\!\\left(\\dfrac{2}{10}\\right) + \\cdots + f\\!\\left(\\dfrac{19}{10}\\right)$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Xét $f(2 - x) = \\dfrac{2^{2-x}}{2^{2-x} + 2} = \\dfrac{4}{4 + 2 \\cdot 2^x} = \\dfrac{\\placeholder[n]{}}{2^x + 2}$."
+          },
+          {
+            "kind": "math",
+            "text": "Suy ra tính chất đối xứng: $f(x) + f(2 - x) = \\placeholder[s]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Ghép $9$ cặp đối xứng $\\left(\\dfrac{k}{10}; \\dfrac{20-k}{10}\\right)$ với $k=1\\ldots 9$, còn dư số hạng giữa $f(1) = \\dfrac{2}{4} = \\dfrac{1}{2}$."
+          },
+          {
+            "kind": "math",
+            "text": "Vậy tổng $T = 9 \\cdot 1 + \\dfrac{1}{2} = \\placeholder[ans]{}$."
+          }
+        ],
+        "slots": {
+          "n": {
+            "accepted": [
+              "2"
+            ],
+            "bank": [
+              "2",
+              "4",
+              "1",
+              "2^x"
+            ]
+          },
+          "s": {
+            "accepted": [
+              "1"
+            ],
+            "bank": [
+              "1",
+              "2",
+              "0",
+              "\\dfrac{1}{2}"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "9{,}5"
+            ],
+            "bank": [
+              "9{,}5",
+              "10",
+              "9",
+              "10{,}5"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Nhân cả tử và mẫu của $f(2 - x)$ với $2^x$ để khử $2^{-x}$.",
+      "Thu gọn $\\dfrac{4}{4 + 2 \\cdot 2^x} = \\dfrac{2}{2 + 2^x}$, cộng với $f(x)$ được đúng $1$.",
+      "Có $9$ cặp (từ $1/10$ đến $9/10$ ghép với $19/10$ đến $11/10$) cộng thêm số giữa $f(1) = 0{,}5$."
+    ],
+    "solution": {
+      "text": "$f(x) + f(2 - x) = 1$. Ghép $9$ cặp cộng $f(1) = \\dfrac{1}{2}$ được $T = 9{,}5$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chúc mừng Về đích Bài 18! Câu tổng đối xứng chuẩn thi HSG & ĐGNL.",
+      "diagnostic_explanation": "Đừng quên số hạng đứng một mình ở giữa $f(1) = \\dfrac{1}{2}$ (tổng có $19$ số hạng, lẻ!)."
+    }
+  }
+]

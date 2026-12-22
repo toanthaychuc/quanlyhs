@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 190" width="420" height="190">
+<rect width="420" height="190" rx="8" fill="#ffffff" />
+<text x="210" y="24" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a" font-family="system-ui, -apple-system, 'Be Vietnam Pro', sans-serif">Khảo sát 120 học sinh khối 12 về môn thể thao yêu thích</text>
+<g transform="translate(20, 42)">
+  <rect x="0" y="0" width="380" height="36" fill="#f1f5f9" stroke="#cbd5e1" />
+  <rect x="0" y="36" width="380" height="34" fill="#f0fdfa" stroke="#cbd5e1" />
+  <rect x="0" y="70" width="380" height="34" fill="#ffffff" stroke="#cbd5e1" />
+  <rect x="0" y="104" width="380" height="34" fill="#f1f5f9" stroke="#cbd5e1" />
+  <line x1="110" y1="0" x2="110" y2="138" stroke="#cbd5e1" />
+  <line x1="205" y1="0" x2="205" y2="138" stroke="#cbd5e1" />
+  <line x1="300" y1="0" x2="300" y2="138" stroke="#cbd5e1" />
+  <text x="55" y="23" text-anchor="middle" font-size="12" font-weight="700" fill="#475569" font-family="system-ui, -apple-system, 'Be Vietnam Pro', sans-serif">Giới tính</text>
+  <text x="157" y="23" text-anchor="middle" font-size="12" font-weight="700" fill="#0f766e" font-family="system-ui, -apple-system, 'Be Vietnam Pro', sans-serif">Cầu lông</text>
+  <text x="252" y="23" text-anchor="middle" font-size="12" font-weight="700" fill="#9d5c63" font-family="system-ui, -apple-system, 'Be Vietnam Pro', sans-serif">Bóng bàn</text>
+  <text x="340" y="23" text-anchor="middle" font-size="12" font-weight="700" fill="#1e293b" font-family="system-ui, -apple-system, 'Be Vietnam Pro', sans-serif">Tổng</text>
+  <text x="55" y="58" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f766e" font-family="system-ui, -apple-system, 'Be Vietnam Pro', sans-serif">Nam</text>
+  <text x="157" y="58" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f766e" font-family="system-ui, -apple-system, 'Be Vietnam Pro', sans-serif">42</text>
+  <text x="252" y="58" text-anchor="middle" font-size="12.5" font-weight="600" fill="#0f172a" font-family="system-ui, -apple-system, 'Be Vietnam Pro', sans-serif">28</text>
+  <text x="340" y="58" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f766e" font-family="system-ui, -apple-system, 'Be Vietnam Pro', sans-serif">70</text>
+  <text x="55" y="92" text-anchor="middle" font-size="12.5" font-weight="600" fill="#0f172a" font-family="system-ui, -apple-system, 'Be Vietnam Pro', sans-serif">Nữ</text>
+  <text x="157" y="92" text-anchor="middle" font-size="12.5" font-weight="600" fill="#0f172a" font-family="system-ui, -apple-system, 'Be Vietnam Pro', sans-serif">30</text>
+  <text x="252" y="92" text-anchor="middle" font-size="12.5" font-weight="600" fill="#0f172a" font-family="system-ui, -apple-system, 'Be Vietnam Pro', sans-serif">20</text>
+  <text x="340" y="92" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e293b" font-family="system-ui, -apple-system, 'Be Vietnam Pro', sans-serif">50</text>
+  <text x="55" y="126" text-anchor="middle" font-size="12" font-weight="700" fill="#1e293b" font-family="system-ui, -apple-system, 'Be Vietnam Pro', sans-serif">Tổng</text>
+  <text x="157" y="126" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e293b" font-family="system-ui, -apple-system, 'Be Vietnam Pro', sans-serif">72</text>
+  <text x="252" y="126" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e293b" font-family="system-ui, -apple-system, 'Be Vietnam Pro', sans-serif">48</text>
+  <text x="340" y="126" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e293b" font-family="system-ui, -apple-system, 'Be Vietnam Pro', sans-serif">120</text>
+</g>
+</svg>

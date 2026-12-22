@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 200" width="420" height="200">
+  <rect x="0" y="0" width="420" height="200" rx="8" fill="#ffffff" />
+  <text x="210" y="20" text-anchor="middle" font-size="12.5" font-weight="600" fill="#475569" font-family="system-ui, -apple-system, 'Be Vietnam Pro', sans-serif">Cắt vật thể bởi mặt phẳng vuông góc với trục Ox tại x</text>
+  <!-- x-axis -->
+  <line x1="40" y1="145" x2="388" y2="145" stroke="#1e293b" stroke-width="1.5" />
+  <polygon points="388,145 380,141 380,149" fill="#1e293b" />
+  <text x="394" y="149" font-size="14" fill="#1e293b" font-family="Georgia, 'Times New Roman', serif" font-style="italic">x</text>
+  <!-- 3D wedge body outline -->
+  <path d="M 90,145 Q 200,52 320,40 L 320,145 Z" fill="rgba(15,118,110,0.08)" stroke="#0f766e" stroke-width="1.6" stroke-dasharray="4 3" />
+  <path d="M 90,145 Q 200,115 320,108 L 320,145" fill="none" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3 3" />
+  <!-- Cross-section square slice at x -->
+  <polygon points="200,145 200,72 246,56 246,129" fill="rgba(157,92,99,0.22)" stroke="#9d5c63" stroke-width="2.2" />
+  <!-- Ticks -->
+  <line x1="90" y1="141" x2="90" y2="149" stroke="#1e293b" stroke-width="1.4" />
+  <text x="90" y="166" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a" font-family="system-ui, -apple-system, 'Be Vietnam Pro', sans-serif">a</text>
+  <line x1="200" y1="141" x2="200" y2="149" stroke="#9d5c63" stroke-width="1.6" />
+  <text x="200" y="166" text-anchor="middle" font-size="12.5" font-weight="700" fill="#9d5c63" font-family="system-ui, -apple-system, 'Be Vietnam Pro', sans-serif">x</text>
+  <line x1="320" y1="141" x2="320" y2="149" stroke="#1e293b" stroke-width="1.4" />
+  <text x="320" y="166" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a" font-family="system-ui, -apple-system, 'Be Vietnam Pro', sans-serif">b</text>
+  <text x="223" y="106" text-anchor="middle" font-size="13" font-weight="700" fill="#9d5c63" font-family="Georgia, 'Times New Roman', serif" font-style="italic">S(x)</text>
+  <text x="210" y="188" text-anchor="middle" font-size="11.5" font-weight="600" fill="#0f766e" font-family="system-ui, -apple-system, 'Be Vietnam Pro', sans-serif">Thiết diện hình vuông cạnh a(x)</text>
+</svg>

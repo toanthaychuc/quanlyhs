@@ -1,4 +1,4 @@
-import { getExams, getStudentHistory, getStudentAnswerForQuestion } from './examService';
+import { getExamsMetadata, getExamsByIds, getStudentHistory, getStudentAnswerForQuestion } from './examService';
 
 const DAILY_REVIEW_KEY = 'edumanager_daily_review_v3';
 
@@ -75,31 +75,39 @@ export const generateDailyReviewQuestions = async (studentId, studentGrade) => {
     return currentState;
   }
 
-  // Lấy dữ liệu
-  const exams = await getExams() || [];
+  // Lấy dữ liệu tiết kiệm egress: ưu tiên cache local có sẵn câu hỏi, chỉ tải đúng đề cần thiết
   const history = await getStudentHistory(studentId) || {};
+  let localExams = [];
+  try {
+    const raw = localStorage.getItem('edumanager_exams_data_v8');
+    const parsed = raw ? JSON.parse(raw) : [];
+    if (Array.isArray(parsed)) localExams = parsed;
+  } catch {}
 
-  // Lọc đề thi theo khối của học sinh:
-  // - Lớp 12: chỉ lấy các đề của thi thử khối 12 và THPTQG, tuyệt đối KHÔNG lấy trong VACT.
-  // - Lớp 11: chỉ lấy của khối 11.
-  // - Lớp 10: chỉ lấy của khối 10.
-  const validExams = exams.filter(exam => {
-    const taskGrade = exam.grade ? String(exam.grade).toLowerCase() : '';
+  const matchesGrade = (exam) => {
+    const taskGrade = exam?.grade ? String(exam.grade).toLowerCase() : '';
     if (!taskGrade) return false;
-
     if (String(studentGrade) === '12') {
       const isGrade12OrTHPT = taskGrade.includes('12') || taskGrade.includes('thptqg');
       const isVact = taskGrade.includes('vact') || taskGrade.includes('dgnl');
       return isGrade12OrTHPT && !isVact;
     }
-    if (String(studentGrade) === '11') {
-      return taskGrade.includes('11');
-    }
-    if (String(studentGrade) === '10') {
-      return taskGrade.includes('10');
-    }
+    if (String(studentGrade) === '11') return taskGrade.includes('11');
+    if (String(studentGrade) === '10') return taskGrade.includes('10');
     return false;
-  });
+  };
+
+  let validExams = localExams.filter(
+    (ex) => matchesGrade(ex) && Array.isArray(ex.questions) && ex.questions.length > 0
+  );
+  if (validExams.length === 0) {
+    const meta = await getExamsMetadata() || [];
+    const gradeMeta = meta.filter(matchesGrade);
+    const doneIds = Object.keys(history).filter((id) => gradeMeta.some((m) => String(m.id) === String(id)));
+    const newestIds = gradeMeta.slice(0, 6).map((m) => m.id);
+    const targetIds = Array.from(new Set([...doneIds, ...newestIds]));
+    validExams = targetIds.length > 0 ? (await getExamsByIds(targetIds) || []) : [];
+  }
 
   // Tìm các câu sai và danh sách tag của câu sai
   const wrongQuestions = [];
