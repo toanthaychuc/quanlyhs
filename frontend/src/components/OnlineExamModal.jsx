@@ -206,7 +206,10 @@ export default function OnlineExamModal({ isOpen, onClose, exam, initialRoom = n
       },
     });
 
-    const fallbackPoll = setInterval(refreshAll, 45000);
+    const fallbackPoll = setInterval(() => {
+      if (typeof document !== 'undefined' && document.visibilityState !== 'visible') return;
+      refreshAll();
+    }, 90000);
 
     return () => {
       isMounted = false;

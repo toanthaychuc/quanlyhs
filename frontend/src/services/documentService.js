@@ -87,7 +87,7 @@ export async function getDocuments(forceSync = false) {
       console.error('[documentService] getDocuments error:', err);
       return getLocalDocuments();
     }
-  });
+  }, 60000);
 }
 
 /**

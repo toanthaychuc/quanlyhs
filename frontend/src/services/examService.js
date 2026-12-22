@@ -53,7 +53,7 @@ export async function getExams(forceSync = false) {
       console.error('[examService] getExams error, fallback to local:', err);
       return getExamsFromLocal();
     }
-  });
+  }, 60000);
 }
 
 /**

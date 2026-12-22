@@ -186,7 +186,7 @@ const Documents = () => {
     };
     const handleVisibilityOrFocus = createFocusVisibilityHandler(() => {
       syncFromCloud(() => active);
-    }, 30000);
+    }, 60000);
 
     window.addEventListener('documents_updated', handleLocalDocEvent);
     window.addEventListener('focus', handleVisibilityOrFocus);

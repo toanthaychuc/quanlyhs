@@ -124,7 +124,7 @@ export async function getClasses(forceSync = false) {
       console.error('[classService] getClasses error, using localStorage fallback:', err);
       return getClassesFromLocal();
     }
-  });
+  }, 60000);
 }
 
 export function subscribeToClasses(onChange) {

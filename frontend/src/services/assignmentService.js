@@ -107,7 +107,7 @@ export async function getAssignments(forceSync = false) {
       console.error('[assignmentService] getAssignments error:', err);
       return getLocalAssignments();
     }
-  });
+  }, 60000);
 }
 
 export function subscribeToAssignments(onChange) {
@@ -126,6 +126,7 @@ export function subscribeToAssignments(onChange) {
     .subscribe();
 
   const unsubBroadcast = subscribeGlobalEvent('assignments_changed', () => {
+    invalidateSyncCache('assignments:');
     if (onChange) onChange();
   });
 

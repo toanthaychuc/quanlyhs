@@ -280,12 +280,12 @@ const Dashboard = () => {
   // Tải tất cả dữ liệu từ Supabase & đồng bộ realtime khi có thay đổi
   useEffect(() => {
     let active = true;
-    const loadData = async () => {
+    const loadData = async (forceSync = false) => {
       try {
         const [classes, examsMeta, assignments] = await Promise.all([
-          getClasses(true),
+          getClasses(forceSync),
           getExamsMetadata(),
-          getAssignments(true),
+          getAssignments(forceSync),
         ]);
         if (!active) return;
 
@@ -346,16 +346,17 @@ const Dashboard = () => {
       }
     };
 
-    loadData();
+    loadData(false);
 
-    const unsubClasses = subscribeToClasses(loadData);
-    const unsubExams = subscribeToExams(loadData);
-    const unsubAssignments = subscribeToAssignments(loadData);
-    const handleVisible = createFocusVisibilityHandler(() => loadData(), 30000);
+    const refreshFromCloud = () => loadData(true);
+    const unsubClasses = subscribeToClasses(refreshFromCloud);
+    const unsubExams = subscribeToExams(refreshFromCloud);
+    const unsubAssignments = subscribeToAssignments(refreshFromCloud);
+    const handleVisible = createFocusVisibilityHandler(refreshFromCloud, 60000);
 
-    window.addEventListener('classes_updated', loadData);
-    window.addEventListener('exams_updated', loadData);
-    window.addEventListener('assignments_updated', loadData);
+    window.addEventListener('classes_updated', refreshFromCloud);
+    window.addEventListener('exams_updated', refreshFromCloud);
+    window.addEventListener('assignments_updated', refreshFromCloud);
     window.addEventListener('focus', handleVisible);
     document.addEventListener('visibilitychange', handleVisible);
 
@@ -364,9 +365,9 @@ const Dashboard = () => {
       unsubClasses();
       unsubExams();
       unsubAssignments();
-      window.removeEventListener('classes_updated', loadData);
-      window.removeEventListener('exams_updated', loadData);
-      window.removeEventListener('assignments_updated', loadData);
+      window.removeEventListener('classes_updated', refreshFromCloud);
+      window.removeEventListener('exams_updated', refreshFromCloud);
+      window.removeEventListener('assignments_updated', refreshFromCloud);
       window.removeEventListener('focus', handleVisible);
       document.removeEventListener('visibilitychange', handleVisible);
     };

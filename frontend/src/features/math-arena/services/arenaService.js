@@ -1,6 +1,7 @@
 import supabase from '../../../lib/supabase';
 import { getGamification, updateGamification } from '../../../services/examService';
 import { TIKZ_BUCKET } from '../../../services/tikzAssetService';
+import { runDedupedSync, invalidateSyncCache } from '../../../utils/syncThrottle';
 import { MOCK_SEED_QUESTIONS } from '../data/mockSeedQuestions';
 import { resolveCanonicalTopicId } from '../constants/arenaCurriculum';
 import { DIFFICULTY_TO_STAGE, STAGE_TO_DIFFICULTY } from '../constants/arenaConfig';
@@ -208,14 +209,28 @@ export async function getArenaQuestions({ grade = null, includeDrafts = false } 
   }
 
   if (isSupabaseReady() && !arenaTablesMissing) {
+    const cacheKey = `arena:questions:${grade ? Number(grade) : 'all'}:${includeDrafts ? 'drafts' : 'pub'}`;
     try {
-      let query = supabase.from('game_questions').select('*').order('created_at', { ascending: false });
-      if (!includeDrafts) query = query.eq('status', 'published');
-      if (grade) query = query.eq('grade', Number(grade));
-      const { data, error } = await query;
-      if (isMissingTableError(error)) {
-        arenaTablesMissing = true;
-      } else if (!error && Array.isArray(data)) {
+      const data = await runDedupedSync(
+        cacheKey,
+        async () => {
+          let query = supabase
+            .from('game_questions')
+            .select('id,id6,topic_id,grade,stage,type,status,difficulty,content_focus,payload,error_tags,created_at,updated_at')
+            .order('created_at', { ascending: false });
+          if (!includeDrafts) query = query.eq('status', 'published');
+          if (grade) query = query.eq('grade', Number(grade));
+          const { data: rows, error } = await query;
+          if (isMissingTableError(error)) {
+            arenaTablesMissing = true;
+            return null;
+          }
+          if (error) return null;
+          return Array.isArray(rows) ? rows : null;
+        },
+        300000
+      );
+      if (Array.isArray(data)) {
         for (const row of data) {
           const n = normalizeArenaQuestion(row);
           if (n) byId.set(n.id, n);
@@ -246,6 +261,7 @@ export async function upsertArenaQuestions(questionsList = [], createdBy = null)
       if (error) {
         return { success: true, count: normalizedList.length, cloudWarning: error.message };
       }
+      invalidateSyncCache('arena:questions:');
     } catch (err) {
       return { success: true, count: normalizedList.length, cloudWarning: err.message };
     }
@@ -263,6 +279,7 @@ export async function deleteArenaQuestion(questionId) {
   if (isSupabaseReady()) {
     try {
       await supabase.from('game_questions').delete().eq('id', questionId);
+      invalidateSyncCache('arena:questions:');
     } catch {}
   }
   return { success: true };
@@ -567,6 +584,7 @@ export async function recordQuestionAttempt({
         triggered_error_tags: attempt.triggered_error_tags,
         is_resolved: attempt.is_resolved,
       });
+      invalidateSyncCache(`arena:attempts:${effectiveId}`);
     } catch {}
   }
 
@@ -580,15 +598,25 @@ export async function getUserAttempts(userId, isGuest = false, { localOnly = fal
 
   if (!localOnly && !isGuest && effectiveId !== 'guest_local' && isSupabaseReady() && !arenaTablesMissing) {
     try {
-      const { data, error } = await supabase
-        .from('user_question_attempts')
-        .select('id,user_id,question_id,topic_id,is_correct,hints_used,triggered_error_tags,is_resolved,created_at')
-        .eq('user_id', effectiveId)
-        .order('created_at', { ascending: false })
-        .limit(200);
-      if (isMissingTableError(error)) {
-        arenaTablesMissing = true;
-      } else if (!error && Array.isArray(data)) {
+      const data = await runDedupedSync(
+        `arena:attempts:${effectiveId}`,
+        async () => {
+          const { data: rows, error } = await supabase
+            .from('user_question_attempts')
+            .select('id,user_id,question_id,topic_id,is_correct,hints_used,triggered_error_tags,is_resolved,created_at')
+            .eq('user_id', effectiveId)
+            .order('created_at', { ascending: false })
+            .limit(200);
+          if (isMissingTableError(error)) {
+            arenaTablesMissing = true;
+            return null;
+          }
+          if (error) return null;
+          return Array.isArray(rows) ? rows : null;
+        },
+        60000
+      );
+      if (Array.isArray(data)) {
         allLocal[effectiveId] = data;
         writeJson(ATTEMPTS_KEY, allLocal);
         return data;

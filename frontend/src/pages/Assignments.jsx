@@ -156,7 +156,7 @@ const Assignments = () => {
 
     const unsubAsg = subscribeToAssignments(syncAssignmentsFromCloud);
     const handleAsgUpdated = () => syncAssignmentsFromCloud();
-    const handleVisible = createFocusVisibilityHandler(() => syncAssignmentsFromCloud(), 30000);
+    const handleVisible = createFocusVisibilityHandler(() => syncAssignmentsFromCloud(), 60000);
 
     window.addEventListener('assignments_updated', handleAsgUpdated);
     window.addEventListener('focus', handleVisible);
