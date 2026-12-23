@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useLocation } from 'react-router-dom';
+import { Swords } from 'lucide-react';
 import { useRole } from '../../context/RoleContext';
 import { getStageMeta, STAGE_COMPLETION_XP } from './constants/arenaConfig';
 import { findTopicMeta, getArenaChapters, resolveCanonicalTopicId } from './constants/arenaCurriculum';
@@ -529,7 +530,17 @@ export default function MathArenaPage() {
   ).size;
 
   return (
-    <div className="arena-shell">
+    <div className="arena-page">
+      <div className="page-header arena-page-header">
+        <div>
+          <h1 className="page-title arena-page-title">
+            <Swords className="text-primary" size={28} />
+            MATH ARENA
+          </h1>
+        </div>
+      </div>
+
+      <div className="arena-shell">
       <ArenaPathSidebar
         isOpen={isSidebarOpen}
         onClose={() => setIsSidebarOpen(false)}
@@ -675,6 +686,7 @@ export default function MathArenaPage() {
           onClose={() => setActiveSession(null)}
         />
       )}
+      </div>
     </div>
   );
 }

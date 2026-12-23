@@ -100,7 +100,9 @@ const Exams = () => {
   const location = useLocation();
   const navigate = useNavigate();
 
-  const [activeGradeFilter, setActiveGradeFilter] = useState('grade-12');
+  const [activeGradeFilter, setActiveGradeFilter] = useState('');
+  const [selectedChapterId, setSelectedChapterId] = useState('');
+  const [isExamsSidebarOpen, setIsExamsSidebarOpen] = useState(false);
   const [classesList, setClassesList] = useState(() => {
     try {
       const saved = localStorage.getItem('edumanager_classes_data_v2') || localStorage.getItem('edumanager_classes_data');
@@ -130,22 +132,9 @@ const Exams = () => {
     };
   }, []);
 
-  // Xác định khối của học sinh hiện tại nếu đang ở chế độ Student
-  useEffect(() => {
-    if (isStudent && Array.isArray(classesList)) {
-      for (const cls of classesList) {
-        const found = cls.students?.find(s => String(s.id) === String(currentStudentId));
-        if (found) {
-          const gradeKey = `grade-${cls.grade || '10'}`;
-          setActiveGradeFilter(gradeKey);
-          break;
-        }
-      }
-    }
-  }, [isStudent, currentStudentId, classesList]);
+  // Không tự động chọn khối khi mới vào trang thi thử (giống Math Arena)
 
   const [searchLessonQuery, setSearchLessonQuery] = useState('');
-  const [expandedChapters, setExpandedChapters] = useState({});
   const texFileInputRef = useRef(null);
   const texTextareaRef = useRef(null);
   const texSearchInputRef = useRef(null);
@@ -410,32 +399,40 @@ const Exams = () => {
   }, [exams]);
 
   const currentCurriculum = ALL_CURRICULA[activeGradeFilter]?.data || null;
+  const isFreeformGrade = activeGradeFilter === 'grade-thptqg' || activeGradeFilter === 'grade-vact';
+  const selectedChapter =
+    currentCurriculum && selectedChapterId
+      ? currentCurriculum.find(c => c.chapterId === selectedChapterId) || null
+      : null;
 
-  useEffect(() => {
-    if (currentCurriculum) {
-      const initialExpanded = {};
-      currentCurriculum.forEach(c => { initialExpanded[c.chapterId] = true; });
-      setExpandedChapters(initialExpanded);
+  const handleSelectExamGrade = (gradeKey) => {
+    setActiveGradeFilter(gradeKey);
+    setSearchLessonQuery('');
+    if (gradeKey === 'grade-thptqg' || gradeKey === 'grade-vact') {
+      setSelectedChapterId('__freeform__');
+      setIsExamsSidebarOpen(false);
+    } else {
+      setSelectedChapterId('');
     }
-  }, [activeGradeFilter]);
-
-  const toggleChapterExpand = (chapterId) => {
-    setExpandedChapters(prev => ({ ...prev, [chapterId]: !prev[chapterId] }));
   };
 
-  const scrollToChapter = (chapterId) => {
-    setExpandedChapters(prev => ({ ...prev, [chapterId]: true }));
-    setTimeout(() => {
-      const el = document.getElementById(`chapter-${chapterId}`);
-      if (el) {
-        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        el.classList.add('highlight-flash');
-        setTimeout(() => {
-          el.classList.remove('highlight-flash');
-        }, 1600);
-      }
-    }, 80);
+  const handleSelectExamChapter = (chapterId) => {
+    setSelectedChapterId(chapterId);
+    setSearchLessonQuery('');
+    setIsExamsSidebarOpen(false);
   };
+
+  const countVisibleExamsInChapter = (chapter) => {
+    if (!chapter || !Array.isArray(chapter.items)) return 0;
+    return chapter.items.reduce((sum, item) => {
+      const list = getExamsByCurriculumId(item.id);
+      const visible = isTeacher ? list : list.filter(ex => !ex.isHidden && ex.isPublished !== false);
+      return sum + visible.length;
+    }, 0);
+  };
+
+  const countVisibleFreeformExams = (gradeKey) =>
+    exams.filter(ex => ex.grade === gradeKey && (isTeacher || (!ex.isHidden && ex.isPublished !== false))).length;
 
   // Trạng thái làm bài thi
   const [currentExam, setCurrentExam] = useState(null);
@@ -1674,7 +1671,7 @@ const Exams = () => {
 
   // ===================== CRUD GIÁO VIÊN (SOẠN ĐỀ LATEX) =====================
   const handleOpenAddExam = () => {
-    const defaultGrade = activeGradeFilter;
+    const defaultGrade = activeGradeFilter || 'grade-12';
     const cur = ALL_CURRICULA[defaultGrade]?.data;
     const firstChap = cur ? cur[0] : null;
     const firstItem = firstChap ? firstChap.items[0] : null;
@@ -2994,95 +2991,246 @@ const Exams = () => {
             </div>
           </motion.div>
         ) : (
-          <motion.div key="exam-list" className="exams-page" {...examViewMotion}>
+          <motion.div key="exam-list" className="exams-page exams-arena-page" {...examViewMotion}>
             <div className="exams-fixed-top">
-            <div className="page-header">
-              <div>
-                <h1 className="page-title" style={{ fontSize: '1.75rem', fontWeight: 700, margin: 0, display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
-                  <FileText className="text-primary" size={28} />
-                  PHÒNG THI THỬ
-                </h1>
+              <div className="page-header">
+                <div>
+                  <h1 className="page-title" style={{ fontSize: '1.75rem', fontWeight: 700, margin: 0, display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
+                    <FileText className="text-primary" size={28} />
+                    PHÒNG THI THỬ
+                  </h1>
+                </div>
 
+                {isTeacher && (
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', flexWrap: 'wrap' }}>
+                    <button className="btn btn-primary" onClick={handleOpenAddExam}>
+                      <Plus size={20} />
+                      Soạn đề thi
+                    </button>
+                  </div>
+                )}
               </div>
+            </div>
 
-              {isTeacher && (
-                <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', flexWrap: 'wrap' }}>
-                  <button className="btn btn-primary" onClick={handleOpenAddExam}>
-                    <Plus size={20} />
-                    Soạn đề thi
+            <div className="exams-arena-shell">
+              {isExamsSidebarOpen && (
+                <div
+                  className="exams-sidebar-backdrop"
+                  onClick={() => setIsExamsSidebarOpen(false)}
+                  aria-hidden="true"
+                />
+              )}
+
+              <aside
+                className={`exams-sidebar ${isExamsSidebarOpen ? 'is-open' : ''}`}
+                aria-label="Chọn khối và chương đề thi"
+              >
+                <div className="exams-sidebar-head">
+                  <div className="exams-sidebar-head-title">
+                    <BookOpen size={17} strokeWidth={1.7} />
+                    <span>Chọn danh mục đề thi</span>
+                  </div>
+                  <button
+                    type="button"
+                    className="exams-sidebar-close-btn"
+                    onClick={() => setIsExamsSidebarOpen(false)}
+                    aria-label="Đóng thanh chọn đề"
+                  >
+                    <X size={18} strokeWidth={1.8} />
                   </button>
                 </div>
-              )}
-            </div>
 
-            {/* Filter Tabs (Mở tự do cho toàn bộ học sinh và giáo viên) */}
-            <LayoutGroup id={`exams-grade-tabs-${gradeLayoutGen}`}>
-              <div className="exam-filter-tabs">
-                {[
-                  { id: 'grade-10', label: '🎓 Khối 10' },
-                  { id: 'grade-11', label: '🎓 Khối 11' },
-                  { id: 'grade-12', label: '🎓 Khối 12' },
-                  { id: 'grade-thptqg', label: '🎯 THPTQG' },
-                  { id: 'grade-vact', label: '⚡ VACT' }
-                ].map(filter => {
-                  const isActiveFilter = activeGradeFilter === filter.id;
-                  return (
-                    <button
-                      key={filter.id}
-                      className={`filter-pill ${isActiveFilter ? 'active' : ''}`}
-                      onClick={() => {
-                        setActiveGradeFilter(filter.id);
-                        setSearchLessonQuery('');
-                      }}
+                <div className="exams-sidebar-section">
+                  <LayoutGroup id={`exams-sidebar-grades-${gradeLayoutGen}`}>
+                    <div className="exams-sidebar-grades-row" role="tablist" aria-label="Chọn khối lớp">
+                      {[
+                        { id: 'grade-10', label: 'Lớp 10' },
+                        { id: 'grade-11', label: 'Lớp 11' },
+                        { id: 'grade-12', label: 'Lớp 12' },
+                      ].map(filter => {
+                        const isActiveFilter = activeGradeFilter === filter.id;
+                        return (
+                          <button
+                            key={filter.id}
+                            type="button"
+                            role="tab"
+                            aria-selected={isActiveFilter}
+                            className={`exams-sidebar-grade-btn ${isActiveFilter ? 'is-active' : ''}`}
+                            onClick={() => handleSelectExamGrade(filter.id)}
+                          >
+                            {isActiveFilter && (
+                              <motion.span
+                                layoutId={`exams-sidebar-grade-pill-${gradeLayoutGen}`}
+                                className="exams-sidebar-grade-pill"
+                                transition={{ type: 'spring', stiffness: 460, damping: 36 }}
+                              />
+                            )}
+                            <span className="exams-sidebar-grade-label">{filter.label}</span>
+                          </button>
+                        );
+                      })}
+                    </div>
+                    <div className="exams-sidebar-grades-row is-two-col" role="tablist" aria-label="Chọn kỳ thi">
+                      {[
+                        { id: 'grade-thptqg', label: '🎯 THPTQG' },
+                        { id: 'grade-vact', label: '⚡ VACT' },
+                      ].map(filter => {
+                        const isActiveFilter = activeGradeFilter === filter.id;
+                        return (
+                          <button
+                            key={filter.id}
+                            type="button"
+                            role="tab"
+                            aria-selected={isActiveFilter}
+                            className={`exams-sidebar-grade-btn ${isActiveFilter ? 'is-active' : ''}`}
+                            onClick={() => handleSelectExamGrade(filter.id)}
+                          >
+                            {isActiveFilter && (
+                              <motion.span
+                                layoutId={`exams-sidebar-grade-pill-${gradeLayoutGen}`}
+                                className="exams-sidebar-grade-pill"
+                                transition={{ type: 'spring', stiffness: 460, damping: 36 }}
+                              />
+                            )}
+                            <span className="exams-sidebar-grade-label">{filter.label}</span>
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </LayoutGroup>
+                </div>
+
+                <div className="exams-sidebar-tree">
+                  <AnimatePresence mode="wait" initial={false}>
+                    <motion.div
+                      key={activeGradeFilter || 'none'}
+                      className="exams-sidebar-tree-inner"
+                      initial={{ opacity: 0, y: 6 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: -4 }}
+                      transition={{ duration: 0.16, ease: 'easeOut' }}
                     >
-                      {isActiveFilter && (
-                        <motion.span
-                          layoutId={`exams-grade-pill-bg-${gradeLayoutGen}`}
-                          className="filter-pill-active-bg"
-                          transition={{ type: 'spring', stiffness: 420, damping: 32, mass: 0.78 }}
-                        />
+                      {!activeGradeFilter ? (
+                        <div className="exams-sidebar-empty">
+                          <BookOpen size={24} strokeWidth={1.5} />
+                          <p>Chọn khối để xem danh sách chương và đề thi.</p>
+                        </div>
+                      ) : isFreeformGrade ? (
+                        <button
+                          type="button"
+                          className="exams-sidebar-chapter-card is-active"
+                          onClick={() => setIsExamsSidebarOpen(false)}
+                        >
+                          <div className="exams-sidebar-chapter-top">
+                            <span className="exams-sidebar-chapter-num">
+                              {activeGradeFilter === 'grade-thptqg' ? 'THPT Quốc Gia' : 'ĐGNL VACT'}
+                            </span>
+                            <span className="exams-sidebar-chapter-count has-exams">
+                              {countVisibleFreeformExams(activeGradeFilter)} đề
+                            </span>
+                          </div>
+                          <div className="exams-sidebar-chapter-name">
+                            {activeGradeFilter === 'grade-thptqg'
+                              ? 'Bộ đề thi thử Tốt nghiệp THPT Quốc Gia môn Toán'
+                              : 'Bộ đề thi thử Đánh giá năng lực VACT'}
+                          </div>
+                        </button>
+                      ) : (
+                        currentCurriculum?.map((chap) => {
+                          const isSelected = selectedChapterId === chap.chapterId;
+                          const examCount = countVisibleExamsInChapter(chap);
+                          return (
+                            <button
+                              key={chap.chapterId}
+                              type="button"
+                              className={`exams-sidebar-chapter-card ${isSelected ? 'is-active' : ''} ${chap.isTermExams ? 'is-term' : ''}`}
+                              onClick={() => handleSelectExamChapter(chap.chapterId)}
+                            >
+                              <div className="exams-sidebar-chapter-top">
+                                <span className="exams-sidebar-chapter-num">
+                                  {chap.isTermExams ? '🏆 Kiểm tra định kì' : `Chương ${chap.chapterNumber}`}
+                                </span>
+                                <span className={`exams-sidebar-chapter-count ${examCount > 0 ? 'has-exams' : ''}`}>
+                                  {examCount > 0 ? `${examCount} đề` : 'Chưa có đề'}
+                                </span>
+                              </div>
+                              <div className="exams-sidebar-chapter-name">{chap.chapterName}</div>
+                            </button>
+                          );
+                        })
                       )}
-                      <span>{filter.label}</span>
-                    </button>
-                  );
-                })}
-              </div>
-            </LayoutGroup>
-
-            {currentCurriculum && (
-              <div className="curriculum-top-bar card">
-                <div className="search-input-wrapper">
-                  <Search size={17} className="search-icon" />
-                  <input
-                    type="text"
-                    className="input search-curriculum-input"
-                    placeholder="Tìm nhanh đề"
-                    value={searchLessonQuery}
-                    onChange={(e) => setSearchLessonQuery(e.target.value)}
-                  />
+                    </motion.div>
+                  </AnimatePresence>
                 </div>
+              </aside>
 
-                {/* Thanh cuộn nhanh đến Chương & Kiểm tra định kì */}
-                <div className="quick-jump-container">
-                  <span className="quick-jump-label">⚡ Cuộn nhanh đến:</span>
-                  <div className="quick-jump-pills">
-                    {currentCurriculum.map((chap) => (
+              <main className="exams-main-stage">
+                {selectedChapter && !urlRoomData && !isLoadingUrlRoom && !urlRoomError && (
+                  <div className="exams-stage-pinned-top">
+                    <div className="exams-unit-banner">
                       <button
-                        key={chap.chapterId}
-                        className={`quick-jump-pill ${chap.isTermExams ? 'is-term' : ''}`}
-                        onClick={() => scrollToChapter(chap.chapterId)}
-                        title={`Cuộn nhanh đến ${chap.chapterName}`}
+                        type="button"
+                        className="exams-unit-banner-back"
+                        onClick={() => setIsExamsSidebarOpen(true)}
+                        aria-label="Mở danh sách khối và chương"
                       >
-                        {chap.isTermExams ? '🏆 Kiểm tra định kì' : `Chương ${chap.chapterNumber}`}
+                        <ArrowLeft size={18} strokeWidth={2.2} />
                       </button>
-                    ))}
-                  </div>
-                </div>
-              </div>
-            )}
-            </div>
+                      <div className="exams-unit-banner-text">
+                        <span className="exams-unit-kicker">
+                          {ALL_CURRICULA[activeGradeFilter]?.label?.toUpperCase()} • {selectedChapter.isTermExams ? 'KIỂM TRA ĐỊNH KÌ' : `CHƯƠNG ${selectedChapter.chapterNumber}`}
+                        </span>
+                        <h2 className="exams-unit-title">{selectedChapter.chapterName}</h2>
+                      </div>
+                      <div className="exams-unit-count-pill">
+                        {countVisibleExamsInChapter(selectedChapter)} đề
+                      </div>
+                    </div>
 
-            <div className="exams-scroll-body">
+                    <div className="exams-chapter-search-bar card">
+                      <div className="search-input-wrapper">
+                        <Search size={17} className="search-icon" />
+                        <input
+                          type="text"
+                          className="input search-curriculum-input"
+                          placeholder="Tìm nhanh bài học hoặc đề trong chương..."
+                          value={searchLessonQuery}
+                          onChange={(e) => setSearchLessonQuery(e.target.value)}
+                        />
+                      </div>
+                    </div>
+                  </div>
+                )}
+
+                {isFreeformGrade && !urlRoomData && !isLoadingUrlRoom && !urlRoomError && (
+                  <div className="exams-stage-pinned-top">
+                    <div className="exams-unit-banner">
+                      <button
+                        type="button"
+                        className="exams-unit-banner-back"
+                        onClick={() => setIsExamsSidebarOpen(true)}
+                        aria-label="Mở danh sách khối và chương"
+                      >
+                        <ArrowLeft size={18} strokeWidth={2.2} />
+                      </button>
+                      <div className="exams-unit-banner-text">
+                        <span className="exams-unit-kicker">
+                          {ALL_CURRICULA[activeGradeFilter]?.label?.toUpperCase()}
+                        </span>
+                        <h2 className="exams-unit-title">
+                          {activeGradeFilter === 'grade-thptqg'
+                            ? 'Đề thi thử Tốt nghiệp THPT Quốc Gia'
+                            : 'Đề thi thử Đánh giá năng lực VACT'}
+                        </h2>
+                      </div>
+                      <div className="exams-unit-count-pill">
+                        {countVisibleFreeformExams(activeGradeFilter)} đề
+                      </div>
+                    </div>
+                  </div>
+                )}
+
+                <div className="exams-main-scroll">
             {/* Banner Trạng thái tải phòng thi */}
             {isLoadingUrlRoom && (
               <div className="card glass" style={{ marginBottom: '1.5rem', textAlign: 'center', padding: '2.5rem 1.5rem', borderRadius: '1rem', border: '1px solid var(--border-color)' }}>
@@ -3106,16 +3254,20 @@ const Exams = () => {
               </div>
             )}
 
-            {/* Danh sách Phòng thi trực tuyến đang mở cho Học sinh vào ngay lập tức (chỉ hiển thị đúng lớp được phép) */}
-            {!isTeacher && !urlRoomData && !isLoadingUrlRoom && !urlRoomError && activeRoomsList.length > 0 && (() => {
+            {/* Link thi trực tuyến giáo viên đang mở (hiển thị cả khi chưa chọn khối/chương) */}
+            {!urlRoomData && !isLoadingUrlRoom && !urlRoomError && activeRoomsList.length > 0 && (() => {
               const enrolled = getEnrolledStudentInfo();
-              const liveRooms = activeRoomsList.filter(r => canStudentAccessRoom(r, enrolled));
+              const liveRooms = isTeacher
+                ? activeRoomsList
+                : activeRoomsList.filter(r => canStudentAccessRoom(r, enrolled));
               if (liveRooms.length === 0) return null;
               return (
-                <div className="card glass" style={{ marginBottom: '1.25rem', border: '1.5px solid rgba(16, 185, 129, 0.45)', background: 'var(--surface-raised, var(--surface-color))', padding: '0.95rem 1.15rem', borderRadius: '0.95rem' }}>
+                <div className="card glass exams-live-rooms-banner">
                   <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontWeight: 700, color: '#059669', fontSize: '0.92rem', marginBottom: '0.6rem' }}>
                     <span style={{ width: 9, height: 9, borderRadius: '50%', background: '#10b981', display: 'inline-block' }} />
-                    Phòng thi trực tuyến giáo viên đang mở ({liveRooms.length})
+                    {isTeacher
+                      ? `Link thi trực tuyến đang mở (${liveRooms.length})`
+                      : `Phòng thi trực tuyến giáo viên đang mở (${liveRooms.length})`}
                   </div>
                   <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
                     {liveRooms.map((rm) => {
@@ -3131,13 +3283,26 @@ const Exams = () => {
                               </span>
                             )}
                           </div>
-                          <button
-                            type="button"
-                            className="btn btn-primary btn-sm"
-                            onClick={() => navigate(`/exams?room=${rm.id}`)}
-                          >
-                            <Play size={14} /> Vào phòng thi ngay
-                          </button>
+                          {isTeacher ? (
+                            <button
+                              type="button"
+                              className="btn btn-outline btn-sm"
+                              onClick={() => {
+                                const foundExam = exams.find(e => String(e.id) === String(rm.exam_id));
+                                handleOpenOnlineExamModal(foundExam || rm.exam_data || { id: rm.exam_id, title: rm.exam_title, duration: rm.duration });
+                              }}
+                            >
+                              <QrCode size={14} /> Xem link / QR
+                            </button>
+                          ) : (
+                            <button
+                              type="button"
+                              className="btn btn-primary btn-sm"
+                              onClick={() => navigate(`/exams?room=${rm.id}`)}
+                            >
+                              <Play size={14} /> Vào phòng thi ngay
+                            </button>
+                          )}
                         </div>
                       );
                     })}
@@ -3442,18 +3607,55 @@ const Exams = () => {
               </div>
             )}
 
-            {/* GIAO DIỆN MỤC LỤC CHI TIẾT (CHO KHỐI 10, 11 VÀ 12) */}
-            {currentCurriculum ? (
-              <div key={activeGradeFilter} className="grade10-curriculum-container tab-panel-smooth">
+            {/* NỘI DUNG ĐỀ THI: CHỈ HIỆN SAU KHI CHỌN KHỐI -> CHƯƠNG (GIỐNG MATH ARENA) */}
+            {!activeGradeFilter ? (
+              !urlRoomData && !isLoadingUrlRoom && !urlRoomError && (
+                <div className="exams-empty-state">
+                  <div className="exams-empty-state-card">
+                    <div className="exams-empty-icon-wrap">
+                      <FileText size={32} strokeWidth={1.6} />
+                    </div>
+                    <h3>Chọn khối và chương để bắt đầu</h3>
+                    <p>Chọn Khối → Chương ở thanh bên trái để hiện danh sách đề thi thử.</p>
+                    <button
+                      type="button"
+                      className="btn btn-primary exams-empty-open-btn"
+                      onClick={() => setIsExamsSidebarOpen(true)}
+                    >
+                      <BookOpen size={16} /> Mở danh sách khối &amp; chương
+                    </button>
+                  </div>
+                </div>
+              )
+            ) : currentCurriculum && !selectedChapter ? (
+              !urlRoomData && !isLoadingUrlRoom && !urlRoomError && (
+                <div className="exams-empty-state">
+                  <div className="exams-empty-state-card">
+                    <div className="exams-empty-icon-wrap">
+                      <BookOpen size={32} strokeWidth={1.6} />
+                    </div>
+                    <h3>Chọn chương để xem đề thi</h3>
+                    <p>Chọn một chương của {ALL_CURRICULA[activeGradeFilter]?.label || 'khối đã chọn'} ở thanh bên trái để hiển thị các bài học và bộ đề.</p>
+                    <button
+                      type="button"
+                      className="btn btn-primary exams-empty-open-btn"
+                      onClick={() => setIsExamsSidebarOpen(true)}
+                    >
+                      <BookOpen size={16} /> Chọn chương
+                    </button>
+                  </div>
+                </div>
+              )
+            ) : selectedChapter ? (
+              <div key={`${activeGradeFilter}-${selectedChapter.chapterId}`} className="grade10-curriculum-container tab-panel-smooth">
                 <div className="chapters-list">
-                  {currentCurriculum.map((chapter) => {
+                  {[selectedChapter].map((chapter) => {
                     const matchingItems = chapter.items.filter(item =>
-                      item.name.toLowerCase().includes(searchLessonQuery.toLowerCase())
+                      item.name.toLowerCase().includes(searchLessonQuery.toLowerCase()) ||
+                      getExamsByCurriculumId(item.id).some(ex =>
+                        (ex.title || '').toLowerCase().includes(searchLessonQuery.toLowerCase())
+                      )
                     );
-
-                    if (searchLessonQuery && matchingItems.length === 0) return null;
-
-                    const isExpanded = expandedChapters[chapter.chapterId] !== false;
 
                     return (
                       <div
@@ -3461,24 +3663,12 @@ const Exams = () => {
                         id={`chapter-${chapter.chapterId}`}
                         className={`chapter-block card ${chapter.isTermExams ? 'term-exams-chapter' : ''}`}
                       >
-                        <div
-                          className="chapter-header"
-                          onClick={() => toggleChapterExpand(chapter.chapterId)}
-                        >
-                          <div className="chapter-header-left">
-                            <div className="chapter-num-badge">
-                              {chapter.chapterNumber}
-                            </div>
-                            <h3 className="chapter-title">{chapter.chapterName}</h3>
+                        {searchLessonQuery && matchingItems.length === 0 ? (
+                          <div className="no-exam-empty-hint" style={{ padding: '1.25rem', textAlign: 'center' }}>
+                            <span className="text-muted-status">Không tìm thấy bài học hoặc đề thi phù hợp trong chương này.</span>
                           </div>
-
-                          <div className="chapter-header-right">
-                            {isExpanded ? <ChevronDown size={20} /> : <ChevronRight size={20} />}
-                          </div>
-                        </div>
-
-                        {isExpanded && (
-                          <div className="chapter-items-grid">
+                        ) : (
+                          <div className="chapter-items-grid" style={{ paddingTop: '0.9rem' }}>
                             {(searchLessonQuery ? matchingItems : chapter.items).map((item) => {
                               const rawLessonExams = getExamsByCurriculumId(item.id);
                               const lessonExams = isTeacher
@@ -3725,16 +3915,13 @@ const Exams = () => {
             ) : (
               /* GIAO DIỆN CHO CÁC ĐỀ THI TỰ DO (THPT QUỐC GIA & VACT) */
               <div key={activeGradeFilter} className="freeform-exams-wrapper tab-panel-smooth">
-                <div className="freeform-header-bar card">
-                  <div className="freeform-info">
-                    <h3>{ALL_CURRICULA[activeGradeFilter]?.label === 'THPTQG' ? '🎯 Đề Thi Thử Tốt Nghiệp THPT Quốc Gia Môn Toán' : '⚡ Đề Thi Thử Đánh Giá Năng Lực VACT'}</h3>
-                  </div>
-                  {isTeacher && (
+                {isTeacher && (
+                  <div style={{ display: 'flex', justifyContent: 'flex-end', marginBottom: '0.75rem' }}>
                     <button className="btn btn-primary" onClick={handleOpenAddExam}>
                       <Plus size={16} /> Thêm đề {ALL_CURRICULA[activeGradeFilter]?.label} mới
                     </button>
-                  )}
-                </div>
+                  </div>
+                )}
 
                 <div className="exams-grid">
                   {exams.filter(ex => ex.grade === activeGradeFilter && (isTeacher || (!ex.isHidden && ex.isPublished !== false))).map((exam) => {
@@ -3902,6 +4089,8 @@ const Exams = () => {
                 </div>
               </div>
             )}
+                </div>
+              </main>
             </div>
           </motion.div>
         )}

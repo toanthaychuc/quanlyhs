@@ -132,7 +132,7 @@ const BOTTOM_TAB_ORDER = {
 const MOBILE_BOTTOM_ITEMS = [
   { path: '/', label: 'Trang chủ', icon: LayoutDashboard },
   { path: '/classes', label: 'Lớp học', icon: Users },
-  { path: '/assignments', label: 'Bài tập', icon: BookOpen },
+  { path: '/arena', label: 'Math Arena', icon: Swords },
   { path: '/exams', label: 'Thi thử', icon: GraduationCap },
   { path: '/formulas', label: 'Công thức', icon: SquareSigma },
 ];
@@ -945,7 +945,7 @@ const MainLayout = () => {
           </div>
         </main>
 
-        {/* Mobile Bottom Navigation (Cố định 6 mục: Trang chủ, Lớp học, Bài tập, Thi thử, Công thức, Menu) */}
+        {/* Mobile Bottom Navigation (Cố định 6 mục: Trang chủ, Lớp học, Math Arena, Thi thử, Công thức, Menu) */}
         <nav className="mobile-bottom-nav" aria-label="Điều hướng di động">
           <div
             className="bottom-nav-pill-track"

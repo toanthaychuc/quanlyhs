@@ -1,7 +1,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import {
-  Menu,
+  PanelLeftOpen,
   Map as MapIcon,
   ShieldAlert,
   Timer,
@@ -31,19 +31,14 @@ export default function ArenaTopBar({
 
   return (
     <header className="arena-hud-header">
-      <div className="arena-hud-row">
-        <div className="arena-hud-left">
-          <button
-            type="button"
-            className="arena-hud-menu-btn"
-            onClick={onOpenSidebar}
-            aria-label="Mở danh sách lớp, chương, bài"
-          >
-            <Menu size={19} strokeWidth={2} />
-          </button>
-          <span className="arena-hud-brand">Math Arena</span>
-        </div>
-      </div>
+      <button
+        type="button"
+        className="arena-hud-menu-btn"
+        onClick={onOpenSidebar}
+        aria-label="Mở danh sách lớp, chương, bài"
+      >
+        <PanelLeftOpen size={17} />
+      </button>
 
       <nav className="arena-mode-strip" role="tablist" aria-label="Chế độ Math Arena">
         {views.map((v) => {
