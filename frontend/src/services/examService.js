@@ -1199,6 +1199,29 @@ function deleteRoomFromLocal(roomId) {
   } catch {}
 }
 
+export function purgeLocalExamRoom(roomId) {
+  if (!roomId) return;
+  deleteRoomFromLocal(String(roomId));
+  invalidateSyncCache('exam_rooms:');
+  if (typeof window !== 'undefined') {
+    window.dispatchEvent(new Event('exam_rooms_updated'));
+  }
+}
+
+function syncActiveRoomsCache(remoteActiveRooms = []) {
+  try {
+    const activeIds = new Set(remoteActiveRooms.map((r) => r.id));
+    // Remove stale locally-active rooms that are no longer active on Supabase
+    const keptLocal = getRoomsFromLocal().filter(
+      (r) => r && r.status !== 'active' && !activeIds.has(r.id)
+    );
+    const merged = [...remoteActiveRooms, ...keptLocal].sort(
+      (a, b) => new Date(b.created_at || 0).getTime() - new Date(a.created_at || 0).getTime()
+    );
+    localStorage.setItem(ROOMS_KEY, JSON.stringify(merged));
+  } catch {}
+}
+
 export async function createExamRoom(roomData) {
   const targetClassIds = Array.isArray(roomData.target_class_ids)
     ? roomData.target_class_ids.filter(Boolean).map(String)
@@ -1285,6 +1308,8 @@ export async function getExamRoom(roomId) {
 
   // 1. Kiểm tra Supabase nếu có
   if (isSupabaseReady()) {
+    let anyRemoteOk = false;
+
     // 1a. Thử từ bảng exam_rooms nếu bảng tồn tại
     if (examRoomsTableAvailable !== false) {
       try {
@@ -1296,16 +1321,23 @@ export async function getExamRoom(roomId) {
 
         if (error) {
           markExamRoomsTableIfMissing(error);
-        } else if (data) {
+        } else {
           examRoomsTableAvailable = true;
-          const localRooms = getRoomsFromLocal();
-          const existingLocal = localRooms.find(r => r.id === roomId);
-          const merged = {
-            ...data,
-            students_attempted: { ...(existingLocal?.students_attempted || {}), ...(data.students_attempted || {}) }
-          };
-          saveRoomToLocal(merged);
-          return merged;
+          anyRemoteOk = true;
+          if (data) {
+            if (data.status === 'closed') {
+              saveRoomToLocal(data);
+              return data;
+            }
+            const localRooms = getRoomsFromLocal();
+            const existingLocal = localRooms.find(r => r.id === roomId);
+            const merged = {
+              ...data,
+              students_attempted: { ...(existingLocal?.students_attempted || {}), ...(data.students_attempted || {}) }
+            };
+            saveRoomToLocal(merged);
+            return merged;
+          }
         }
       } catch {}
     }
@@ -1318,23 +1350,37 @@ export async function getExamRoom(roomId) {
         .eq('key', `exam_room_${roomId}`)
         .maybeSingle();
 
-      if (!error && data && data.value) {
-        const remoteRoom = data.value;
-        const localRooms = getRoomsFromLocal();
-        const existingLocal = localRooms.find(r => r.id === roomId);
-        const merged = {
-          ...remoteRoom,
-          students_attempted: { ...(existingLocal?.students_attempted || {}), ...(remoteRoom.students_attempted || {}) }
-        };
-        saveRoomToLocal(merged);
-        return merged;
+      if (!error) {
+        anyRemoteOk = true;
+        if (data && data.value) {
+          const remoteRoom = data.value;
+          if (remoteRoom.status === 'closed') {
+            saveRoomToLocal(remoteRoom);
+            return remoteRoom;
+          }
+          const localRooms = getRoomsFromLocal();
+          const existingLocal = localRooms.find(r => r.id === roomId);
+          const merged = {
+            ...remoteRoom,
+            students_attempted: { ...(existingLocal?.students_attempted || {}), ...(remoteRoom.students_attempted || {}) }
+          };
+          saveRoomToLocal(merged);
+          return merged;
+        }
       }
     } catch (err) {
       console.warn('[examService] getExamRoom from system_settings error:', err.message);
     }
+
+    // Supabase xác nhận phòng thi không còn tồn tại -> xóa cache cũ để không hiện phòng "ma"
+    if (anyRemoteOk) {
+      deleteRoomFromLocal(roomId);
+      invalidateSyncCache('exam_rooms:');
+      return null;
+    }
   }
 
-  // 2. Fallback localStorage
+  // 2. Fallback localStorage khi mất mạng
   const rooms = getRoomsFromLocal();
   return rooms.find(r => r.id === roomId) || null;
 }
@@ -1407,6 +1453,11 @@ export function subscribeToExamRooms(onChange) {
   if (!isSupabaseReady()) return () => {};
 
   const unsubBroadcast = subscribeGlobalEvent('exam_rooms_changed', (payload) => {
+    const rid = payload?.roomId || payload?.id;
+    if (rid && (payload?.status === 'deleted' || payload?.status === 'closed')) {
+      deleteRoomFromLocal(rid);
+    }
+    invalidateSyncCache('exam_rooms:');
     if (onChange) onChange(payload);
   });
 
@@ -1418,8 +1469,13 @@ export function subscribeToExamRooms(onChange) {
       (payload) => {
         const k = payload?.new?.key || payload?.old?.key || '';
         if (k.startsWith('exam_room_') && onChange) {
+          const rid = k.replace('exam_room_', '');
+          const nextVal = payload?.new?.value;
+          if (payload?.eventType === 'DELETE' || nextVal?.status === 'closed') {
+            deleteRoomFromLocal(rid);
+          }
           invalidateSyncCache('exam_rooms:');
-          onChange(payload?.new?.value || { id: k.replace('exam_room_', '') });
+          onChange(nextVal || { id: rid, status: 'deleted' });
         }
       }
     )
@@ -1427,8 +1483,12 @@ export function subscribeToExamRooms(onChange) {
       'postgres_changes',
       { event: '*', schema: 'public', table: 'exam_rooms' },
       (payload) => {
+        const rec = payload?.new || payload?.old || {};
+        if (rec?.id && (payload?.eventType === 'DELETE' || payload?.new?.status === 'closed')) {
+          deleteRoomFromLocal(rec.id);
+        }
         invalidateSyncCache('exam_rooms:');
-        if (onChange) onChange(payload?.new || payload?.old || {});
+        if (onChange) onChange(rec);
       }
     )
     .subscribe();
@@ -1452,6 +1512,8 @@ export async function getActiveExamRooms() {
 
   return runDedupedSync('exam_rooms:active', async () => {
     let remoteRooms = [];
+    let remoteSucceeded = false;
+
     if (examRoomsTableAvailable !== false) {
       try {
         const { data, error } = await supabase
@@ -1463,6 +1525,7 @@ export async function getActiveExamRooms() {
           markExamRoomsTableIfMissing(error);
         } else if (Array.isArray(data)) {
           examRoomsTableAvailable = true;
+          remoteSucceeded = true;
           remoteRooms = data;
         }
       } catch {}
@@ -1476,19 +1539,22 @@ export async function getActiveExamRooms() {
           .like('key', 'exam_room_%')
           .eq('value->>status', 'active');
         if (!error && Array.isArray(data)) {
+          remoteSucceeded = true;
           remoteRooms = data.map((d) => d.value).filter((r) => r && r.status === 'active');
         }
       } catch {}
     }
 
-    const map = new Map();
-    remoteRooms.forEach((r) => map.set(r.id, r));
-    localActive.forEach((r) => {
-      if (!map.has(r.id)) map.set(r.id, r);
-    });
-    return Array.from(map.values()).sort(
-      (a, b) => new Date(b.created_at || 0).getTime() - new Date(a.created_at || 0).getTime()
-    );
+    if (remoteSucceeded) {
+      const sorted = remoteRooms.sort(
+        (a, b) => new Date(b.created_at || 0).getTime() - new Date(a.created_at || 0).getTime()
+      );
+      // Supabase is authoritative: purge any locally-active rooms that were deleted or closed remotely
+      syncActiveRoomsCache(sorted);
+      return sorted;
+    }
+
+    return localActive;
   });
 }
 
@@ -1497,6 +1563,8 @@ export async function getAllExamRooms() {
   if (!isSupabaseReady()) return localRooms;
 
   let remoteRooms = [];
+  let remoteSucceeded = false;
+
   // 1. Thử exam_rooms (bỏ qua nếu đã biết bảng chưa tạo)
   if (examRoomsTableAvailable !== false) {
     try {
@@ -1506,14 +1574,15 @@ export async function getAllExamRooms() {
         .order('created_at', { ascending: false });
       if (error) {
         markExamRoomsTableIfMissing(error);
-      } else if (Array.isArray(data) && data.length > 0) {
+      } else if (Array.isArray(data)) {
         examRoomsTableAvailable = true;
+        remoteSucceeded = true;
         remoteRooms = data;
       }
     } catch {}
   }
 
-  // 2. Thử system_settings
+  // 2. Fallback system_settings nếu exam_rooms chưa dùng hoặc trống
   if (remoteRooms.length === 0) {
     try {
       const { data, error } = await supabase
@@ -1521,40 +1590,20 @@ export async function getAllExamRooms() {
         .select('value')
         .like('key', 'exam_room_%');
       if (!error && Array.isArray(data)) {
+        remoteSucceeded = true;
         remoteRooms = data.map(d => d.value).filter(Boolean);
       }
     } catch {}
   }
 
-  // 3. Đồng bộ nền các phòng local còn active chưa có trên remote lên system_settings
-  const unsyncedActive = localRooms.filter(
-    lr => lr.status === 'active' && !remoteRooms.some(rr => rr.id === lr.id)
-  );
-  if (unsyncedActive.length > 0) {
-    Promise.all(
-      unsyncedActive.map(lr =>
-        supabase.from('system_settings').upsert(
-          { key: `exam_room_${lr.id}`, value: lr },
-          { onConflict: 'key' }
-        ).catch(() => {})
-      )
-    );
-    remoteRooms.push(...unsyncedActive);
-  }
-
-  if (remoteRooms.length > 0) {
-    const map = new Map();
-    remoteRooms.forEach(r => map.set(r.id, r));
-    localRooms.forEach(r => {
-      if (!map.has(r.id)) map.set(r.id, r);
-    });
-    const merged = Array.from(map.values()).sort(
+  if (remoteSucceeded) {
+    const sorted = remoteRooms.sort(
       (a, b) => new Date(b.created_at || 0).getTime() - new Date(a.created_at || 0).getTime()
     );
     try {
-      localStorage.setItem(ROOMS_KEY, JSON.stringify(merged));
+      localStorage.setItem(ROOMS_KEY, JSON.stringify(sorted));
     } catch {}
-    return merged;
+    return sorted;
   }
 
   return localRooms.sort(

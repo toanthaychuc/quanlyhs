@@ -42,7 +42,7 @@ import {
   getStudentAnswerForQuestion, calculateExamScore, regradeExamSessions,
   updateGamification, getGamification,
   saveUnfinishedExam, getUnfinishedExam, clearUnfinishedExam,
-  getExamRoom, getActiveExamRooms, submitRoomExamSession,
+  getExamRoom, getActiveExamRooms, purgeLocalExamRoom, submitRoomExamSession,
   hasStudentSubmittedRoom, reportRoomViolation,
   subscribeToExamRooms, subscribeToRoomRealtime
 } from '../services/examService';
@@ -634,12 +634,17 @@ const Exams = () => {
     syncRooms();
     const unsubRooms = subscribeToExamRooms(syncRooms);
     const handleLocalRoomEvt = () => syncRooms();
+    const handleVisibleRooms = createFocusVisibilityHandler(() => syncRooms(), 10000);
     window.addEventListener('exam_rooms_updated', handleLocalRoomEvt);
+    window.addEventListener('focus', handleVisibleRooms);
+    document.addEventListener('visibilitychange', handleVisibleRooms);
 
     return () => {
       active = false;
       unsubRooms();
       window.removeEventListener('exam_rooms_updated', handleLocalRoomEvt);
+      window.removeEventListener('focus', handleVisibleRooms);
+      document.removeEventListener('visibilitychange', handleVisibleRooms);
     };
   }, [examMode]);
 
@@ -681,6 +686,8 @@ const Exams = () => {
         setIsLoadingUrlRoom(false);
         if (room) {
           if (room.status === 'closed') {
+            purgeLocalExamRoom(rId);
+            setActiveRoomsList(prev => prev.filter(r => r.id !== rId));
             setUrlRoomError('Phòng thi này đã kết thúc hoặc giáo viên đã hủy link thi.');
             setUrlRoomData(null);
           } else {
@@ -704,6 +711,8 @@ const Exams = () => {
             }
           }
         } else {
+          purgeLocalExamRoom(rId);
+          setActiveRoomsList(prev => prev.filter(r => r.id !== rId));
           setUrlRoomError(`Không tìm thấy phòng thi với mã: "${rId}". Phòng thi có thể chưa được lưu hoặc giáo viên đã đóng link.`);
           setUrlRoomData(null);
         }
@@ -715,7 +724,9 @@ const Exams = () => {
 
       unsubRoomStatus = subscribeToRoomRealtime(rId, {
         onRoomStatus: (payload) => {
-          if (payload?.status === 'closed') {
+          if (payload?.status === 'closed' || payload?.status === 'deleted') {
+            purgeLocalExamRoom(rId);
+            setActiveRoomsList(prev => prev.filter(r => r.id !== rId));
             setUrlRoomData(null);
             setUrlRoomError('Phòng thi này đã kết thúc hoặc giáo viên đã hủy link thi.');
           }
