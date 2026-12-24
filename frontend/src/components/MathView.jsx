@@ -45,19 +45,6 @@ const TikzDiagramViewer = ({ tikzCode, initialSvg = null }) => {
   const normalizedInitial = React.useMemo(() => normalizeRenderAsset(initialSvg), [initialSvg]);
   const [svgData, setSvgData] = React.useState(null);
 
-  // Phân tích dữ liệu SVG Canvas fallback (chỉ dùng khi chưa có trên CDN và không có backend)
-  React.useEffect(() => {
-    if (normalizedInitial) return;
-    if (tikzCode) {
-      try {
-        const data = parseTikzToSvgData(tikzCode);
-        setSvgData(data);
-      } catch (err) {
-        console.warn("Parse TikZ error:", err);
-      }
-    }
-  }, [tikzCode, normalizedInitial]);
-
   // Tính toán vẽ SVG Canvas fallback trực tiếp
   const renderFallbackSvg = () => {
     if (!svgData) return null;
@@ -86,10 +73,16 @@ const TikzDiagramViewer = ({ tikzCode, initialSvg = null }) => {
     let minX = 0, maxX = 1, minY = 0, maxY = 1;
 
     if (hasValidPoints) {
-      minX = Math.min(...allPoints.map(p => p.x));
-      maxX = Math.max(...allPoints.map(p => p.x));
-      minY = Math.min(...allPoints.map(p => p.y));
-      maxY = Math.max(...allPoints.map(p => p.y));
+      minX = Infinity;
+      maxX = -Infinity;
+      minY = Infinity;
+      maxY = -Infinity;
+      for (const p of allPoints) {
+        if (p.x < minX) minX = p.x;
+        if (p.x > maxX) maxX = p.x;
+        if (p.y < minY) minY = p.y;
+        if (p.y > maxY) maxY = p.y;
+      }
     }
 
     const rangeX = Math.max(maxX - minX, 0.001);
@@ -202,6 +195,17 @@ const TikzDiagramViewer = ({ tikzCode, initialSvg = null }) => {
   const [loading, setLoading] = React.useState(() => Boolean(tikzCode && !normalizedInitial && !getInMemoryTikzAsset(tikzHash)));
   const [errorMsg, setErrorMsg] = React.useState('');
   const [useFallback, setUseFallback] = React.useState(false);
+
+  // Phân tích dữ liệu SVG Canvas fallback CHỈ khi thực sự cần hiển thị fallback (không chạy thừa khi đang nạp pdflatex)
+  React.useEffect(() => {
+    if (normalizedInitial || !useFallback || !tikzCode) return;
+    try {
+      const data = parseTikzToSvgData(tikzCode);
+      setSvgData(data);
+    } catch (err) {
+      console.warn("Parse TikZ error:", err);
+    }
+  }, [tikzCode, normalizedInitial, useFallback]);
   const [retryTick, setRetryTick] = React.useState(0);
   const [showLightbox, setShowLightbox] = React.useState(false);
   const [zoomScale, setZoomScale] = React.useState(1);
@@ -949,6 +953,7 @@ const RenderMathSegment = ({ rawText = '', className = '', isNormalized = false,
   let segments = [];
   parsedSegments.forEach(seg => {
     if (seg.type !== 'content') { segments.push(seg); return; }
+    headingRegex.lastIndex = 0;
     let lastIdx = 0;
     let match;
     while ((match = headingRegex.exec(seg.value)) !== null) {

@@ -155,11 +155,18 @@ export const parseTikzToSvgData = (rawTikzCode) => {
       }
 
       const samples = 80;
+      if (!Number.isFinite(minD) || !Number.isFinite(maxD) || maxD <= minD) {
+        continue;
+      }
       const step = (maxD - minD) / samples;
+      if (!Number.isFinite(step) || step <= 0) {
+        continue;
+      }
       const curvePts = [];
-      for (let x = minD; x <= maxD + 0.0001; x += step) {
+      for (let k = 0; k <= samples; k++) {
+        const x = minD + k * step;
         const y = evaluateMath(expr, x);
-        if (y !== null && Math.abs(y) <= 50) {
+        if (y !== null && Number.isFinite(y) && Math.abs(y) <= 50) {
           curvePts.push({ x: Math.round(x * 1000) / 1000, y: Math.round(y * 1000) / 1000 });
         }
       }
@@ -426,7 +433,7 @@ export const parseTikzToSvgData = (rawTikzCode) => {
     while ((feMatch = foreachRegex.exec(code)) !== null) {
       const var1 = feMatch[1].toLowerCase();
       const varCount = (feMatch[1] ? 1 : 0) + (feMatch[2] ? 1 : 0) + (feMatch[3] ? 1 : 0) + (feMatch[4] ? 1 : 0);
-      const rawItems = feMatch[5].split(',');
+      const rawItems = feMatch[5].split(',').slice(0, 200);
 
       rawItems.forEach(item => {
         const parts = item.trim().split('/');

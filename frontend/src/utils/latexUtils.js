@@ -152,7 +152,8 @@ export const parseImminiBlock = (text = '', startFrom = 0, { allowPartial = fals
 export const replaceMacroWithBraces = (text, macroName, transformFn, allowOptionalBracket = false) => {
   let result = '';
   let i = 0;
-  while (i < text.length) {
+  let centerGuard = 0;
+  while (i < text.length && centerGuard++ < 500) {
     const idx = text.indexOf(macroName, i);
     if (idx === -1) {
       result += text.slice(i);
@@ -204,7 +205,8 @@ export const replaceMacroWithBraces = (text, macroName, transformFn, allowOption
 export const replaceTwoArgMacro = (text, macroName, transformFn, allowOptionalBracket = false) => {
   let result = '';
   let i = 0;
-  while (i < text.length) {
+  let centerGuard = 0;
+  while (i < text.length && centerGuard++ < 500) {
     const idx = text.indexOf(macroName, i);
     if (idx === -1) {
       result += text.slice(i);
@@ -419,7 +421,8 @@ export const normalizeLatexString = (str = '') => {
   // Loại bỏ cặp ngoặc nhọn bao quanh toàn bộ hình vẽ TikZ (do người dùng hay gõ nhóm hình)
   const tikzBraceRegex = /\{\s*(?:\\(?:par|centering|noindent|raggedright|raggedleft|hfill|vspace\b\*?(?:\{[^}]*\})?|hspace\b\*?(?:\{[^}]*\})?)\s*)*((?:(?:\\definecolor\{[^}]+\}\{[^}]+\}\{[^}]+\}\s*|\\colorlet\{[^}]+\}\{[^}]+\}\s*)*)\\begin\{tikzpicture\}[^]*?\\end\{tikzpicture\})\s*(?:\\(?:par|centering|noindent|raggedright|raggedleft|hfill|vspace\b\*?(?:\{[^}]*\})?|hspace\b\*?(?:\{[^}]*\})?)\s*)*\}/gi;
   let prevText = text;
-  while (true) {
+  let tikzBraceGuard = 0;
+  while (tikzBraceGuard++ < 30) {
     text = text.replace(tikzBraceRegex, '$1');
     if (text === prevText) break;
     prevText = text;
@@ -550,7 +553,8 @@ export const normalizeLatexString = (str = '') => {
 
   // Parse blocks like {\par\centering ... }
   let i = 0;
-  while (i < text.length) {
+  let centerGuard = 0;
+  while (i < text.length && centerGuard++ < 500) {
     const match = text.substring(i).match(/\{\s*(?:\\par\s*)?\\centering\b/);
     if (!match) break;
     const startIdx = i + match.index;
@@ -675,6 +679,7 @@ export const normalizeLatexString = (str = '') => {
 
   // 7. Môi trường danh sách: itemchoice, enumEX, enumEXV, listEX, taskEX, enumerate, itemize
   let prevTextList;
+  let listGuard = 0;
   do {
     prevTextList = text;
     text = text.replace(/\\begin\{(enumerate|itemize|itemchoice|listEX|enumEX|enumEXV|taskEX)\}\s*(?:\[([^\]]*)\])?\s*(?:\([^)]*\))?\s*((?:(?!\\begin\{(?:enumerate|itemize|itemchoice|listEX|enumEX|enumEXV|taskEX)\})[\s\S])*?)\\end\{\1\}/gi, (match, envType, opt, inner) => {
@@ -720,7 +725,7 @@ export const normalizeLatexString = (str = '') => {
       });
       return `\n\n__BEGIN_LIST__\n${replacedInner}\n__END_LIST__\n\n`;
     });
-  } while (text !== prevTextList);
+  } while (text !== prevTextList && listGuard++ < 30);
 
   // Fallback dự phòng cho các thẻ list lỗi hoặc chưa đóng
   text = text.replace(/\\begin\{(?:itemchoice|listEX|enumEX|enumEXV|taskEX|enumerate|itemize)\}\s*(?:\[[^\]]*\])?\s*(?:\([^)]*\))?/gi, '');
