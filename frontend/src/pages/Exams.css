@@ -1639,7 +1639,7 @@
 
 /* ================== TIKZ DIAGRAM VIEWER ================== */
 .tikz-diagram-container {
-  margin: 0.35rem;
+  margin: 0.35rem 0;
   padding: 0;
   background: transparent;
   border: none;
@@ -1649,6 +1649,18 @@
   justify-content: center;
   vertical-align: middle;
   max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.tikz-render-output-box {
+  box-sizing: border-box;
+}
+
+.tikzjax-wrapper svg,
+.tikzjax-wrapper img {
+  max-width: 100%;
+  height: auto;
 }
 
 .tikz-header-badge {
@@ -2035,11 +2047,14 @@
 /* IMMINI SIDE-BY-SIDE LAYOUT (GHÉP NGANG CHỮ VÀ HÌNH VẼ) */
 .immini-side-by-side-container {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 1.5rem;
+  gap: 1rem;
   margin: 0.85rem 0;
   width: 100%;
+  max-width: 100%;
+  min-width: 0;
 }
 
 .immini-side-by-side-container.immini-left-mode {
@@ -2047,16 +2062,51 @@
 }
 
 .immini-text-pane {
-  flex: 1;
+  flex: 1 1 200px;
   min-width: 0;
   line-height: 1.65;
+  overflow-wrap: break-word;
 }
 
 .immini-diagram-pane {
-  flex-shrink: 0;
+  flex: 0 1 46%;
+  min-width: 0;
+  max-width: 100%;
   display: flex;
   justify-content: center;
   align-items: center;
+  overflow: hidden;
+}
+
+/* Trong bố cục 2 cột hẹp (\begin{multicols}{2}) hoặc hộp lý thuyết hẹp: xếp chữ trên, hình dưới để không bao giờ đè chữ */
+.latex-multicols .immini-side-by-side-container,
+.latex-multicols .immini-side-by-side-container.immini-left-mode {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.75rem;
+}
+
+.latex-multicols .immini-text-pane {
+  flex: none;
+  width: 100%;
+}
+
+.latex-multicols .immini-diagram-pane {
+  flex: none;
+  width: 100%;
+  max-width: 100%;
+}
+
+.latex-framed-box {
+  overflow: hidden;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+@media (max-width: 960px) {
+  .latex-multicols {
+    column-count: 1 !important;
+  }
 }
 
 @media (max-width: 768px) {

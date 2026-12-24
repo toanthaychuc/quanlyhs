@@ -9,7 +9,7 @@ import crypto from 'crypto';
 import { fileURLToPath } from 'url';
 import { optimize as optimizeSvg } from 'svgo';
 
-const HEAVY_SVG_THRESHOLD_BYTES = 120 * 1024; // 120 KB: tự chuyển sang PNG @2x nếu SVG quá nặng
+const HEAVY_SVG_THRESHOLD_BYTES = 300 * 1024; // 300 KB: ưu tiên giữ vector SVG sắc nét, chỉ chuyển sang PNG khi quá nặng
 
 function optimizeCompiledSvg(rawSvg) {
   try {
@@ -523,10 +523,10 @@ app.post('/api/compile-tikz', async (req, res) => {
         const optimizedSvg = optimizeCompiledSvg(rawSvgContent);
         const optimizedBytes = Buffer.byteLength(optimizedSvg, 'utf8');
 
-        // Nếu SVG sau nén vẫn vượt ngưỡng 120 KB (đồ thị/tô bóng cực nặng), tự động xuất PNG @2x nhẹ hơn
+        // Nếu SVG sau nén vẫn vượt ngưỡng 300 KB (đồ thị/tô bóng cực nặng), tự động xuất PNG nét cao 350 DPI
         if (optimizedBytes > HEAVY_SVG_THRESHOLD_BYTES) {
           try {
-            await execAsync(`pdftocairo -png -r 200 -singlefile ${pdfFile} ${pngPrefix}`, { timeout: 30000 });
+            await execAsync(`pdftocairo -png -r 350 -singlefile ${pdfFile} ${pngPrefix}`, { timeout: 30000 });
             const pngPath = `${pngPrefix}.png`;
             if (fs.existsSync(pngPath)) {
               const pngBuf = fs.readFileSync(pngPath);
