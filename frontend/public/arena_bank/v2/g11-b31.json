@@ -1,0 +1,3185 @@
+[
+  {
+    "id": "v2_g11_b31_s1_1",
+    "type": "mcq",
+    "status": "published",
+    "topic_id": "g11-b31",
+    "stage": 1,
+    "metadata": {
+      "id6": "1D9N1-1",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 9,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Bài 31",
+      "error_tags": [
+        "nham_dinh_nghia"
+      ]
+    },
+    "prompt": {
+      "text": "Cho hàm số $y = f(x)$ xác định trên khoảng $(a; b)$ và điểm $x_0 \\in (a; b)$. Đạo hàm của hàm số $f$ tại điểm $x_0$, kí hiệu $f'(x_0)$, được định nghĩa là:",
+      "assets": []
+    },
+    "interaction_data": {
+      "layout": "list",
+      "options": [
+        {
+          "id": "A",
+          "text": "$\\lim\\limits_{x \\to x_0} \\dfrac{f(x) - f(x_0)}{x - x_0}$ (nếu tồn tại hữu hạn)",
+          "is_true": true
+        },
+        {
+          "id": "B",
+          "text": "$\\lim\\limits_{x \\to x_0} \\dfrac{f(x) + f(x_0)}{x - x_0}$",
+          "is_true": false
+        },
+        {
+          "id": "C",
+          "text": "$\\lim\\limits_{x \\to x_0} \\dfrac{x - x_0}{f(x) - f(x_0)}$",
+          "is_true": false
+        },
+        {
+          "id": "D",
+          "text": "$\\lim\\limits_{x \\to x_0} (f(x) - f(x_0))$",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Đạo hàm là giới hạn của **tỉ số số gia** $\\dfrac{\\Delta y}{\\Delta x}$ khi $\\Delta x \\to 0$.",
+      "Với $\\Delta x = x - x_0$ thì $\\Delta y = f(x) - f(x_0)$.",
+      "Chọn A."
+    ],
+    "solution": {
+      "text": "Theo định nghĩa, $f'(x_0) = \\lim\\limits_{x\\to x_0}\\dfrac{f(x)-f(x_0)}{x-x_0}$ (nếu giới hạn này tồn tại hữu hạn).",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! Đây là công thức gốc của cả Chương IX.",
+      "diagnostic_explanation": "Lưu ý giới hạn phải **hữu hạn** thì hàm số mới có đạo hàm tại $x_0$."
+    }
+  },
+  {
+    "id": "v2_g11_b31_s1_2",
+    "type": "speed_match",
+    "status": "published",
+    "topic_id": "g11-b31",
+    "stage": 1,
+    "metadata": {
+      "id6": "1D9N1-2",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 9,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Bài 31",
+      "error_tags": [
+        "nham_y_nghia"
+      ]
+    },
+    "prompt": {
+      "text": "Ghép mỗi **khái niệm / kí hiệu** với **ý nghĩa đúng** của đạo hàm trong Bài 31:",
+      "assets": [
+        "/arena_bank/v2/assets/g11-b31_secant_tangent.svg"
+      ]
+    },
+    "interaction_data": {
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "$v(t_0) = s'(t_0)$",
+          "right": "Vận tốc tức thời tại thời điểm $t_0$"
+        },
+        {
+          "id": "p2",
+          "left": "$I(t_0) = Q'(t_0)$",
+          "right": "Cường độ dòng điện tức thời tại $t_0$"
+        },
+        {
+          "id": "p3",
+          "left": "$k = f'(x_0)$",
+          "right": "Hệ số góc tiếp tuyến tại $M_0(x_0; f(x_0))$"
+        },
+        {
+          "id": "p4",
+          "left": "$\\dfrac{f(x) - f(x_0)}{x - x_0}$",
+          "right": "Hệ số góc cát tuyến $M_0M$"
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Đạo hàm của quãng đường theo thời gian là vận tốc tức thời.",
+      "Đạo hàm của điện lượng $Q(t)$ theo thời gian là cường độ dòng điện tức thời.",
+      "Quan sát hình minh họa cát tuyến và tiếp tuyến."
+    ],
+    "solution": {
+      "text": "$s'(t_0)$ là vận tốc tức thời; $Q'(t_0)$ là cường độ dòng điện tức thời; $f'(x_0)$ là hệ số góc tiếp tuyến; $\\dfrac{f(x)-f(x_0)}{x-x_0}$ là hệ số góc cát tuyến $M_0M$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Thuộc làu cả ý nghĩa hình học lẫn vật lí!",
+      "diagnostic_explanation": "Cát tuyến ứng với **tỉ số trung bình**; tiếp tuyến ứng với **giới hạn tức thời**."
+    }
+  },
+  {
+    "id": "v2_g11_b31_s1_3",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g11-b31",
+    "stage": 1,
+    "metadata": {
+      "id6": "1D9N1-3",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 9,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Bài 31",
+      "error_tags": [
+        "nham_pt_tiep_tuyen"
+      ]
+    },
+    "prompt": {
+      "text": "Hoàn thành **phương trình tiếp tuyến** của đồ thị hàm số $y = f(x)$ tại tiếp điểm $M_0(x_0; f(x_0))$ (khi $f$ có đạo hàm tại $x_0$):",
+      "assets": []
+    },
+    "interaction_data": {
+      "template": "y = \\placeholder[s1]{} \\cdot (x - \\placeholder[s2]{}) + \\placeholder[s3]{}",
+      "slots": [
+        {
+          "slot_id": "s1",
+          "accepted_answers": [
+            "f'(x_0)"
+          ]
+        },
+        {
+          "slot_id": "s2",
+          "accepted_answers": [
+            "x_0"
+          ]
+        },
+        {
+          "slot_id": "s3",
+          "accepted_answers": [
+            "f(x_0)"
+          ]
+        }
+      ],
+      "word_bank": [
+        "f'(x_0)",
+        "x_0",
+        "f(x_0)",
+        "f'(x)"
+      ],
+      "mode": "drag_drop",
+      "renderer": "inline"
+    },
+    "socratic_hints": [
+      "Đường thẳng có hệ số góc $k$ đi qua $(x_0; y_0)$ có phương trình $y = k(x - x_0) + y_0$.",
+      "Thay $k = f'(x_0)$ và $y_0 = f(x_0)$.",
+      "Điền đúng 3 vị trí."
+    ],
+    "solution": {
+      "text": "Phương trình tiếp tuyến tại $M_0(x_0; f(x_0))$ là $y = f'(x_0)(x - x_0) + f(x_0)$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác! Đây là công thức dùng nhiều nhất trong Bài 31.",
+      "diagnostic_explanation": "Nhớ phân biệt: $f'(x_0)$ là **hệ số góc**, $f(x_0)$ là **tung độ tiếp điểm**."
+    }
+  },
+  {
+    "id": "v2_g11_b31_s1_4",
+    "type": "mcq",
+    "status": "published",
+    "topic_id": "g11-b31",
+    "stage": 1,
+    "metadata": {
+      "id6": "1D9N1-4",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 9,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Bài 31",
+      "error_tags": [
+        "nham_dinh_nghia_h"
+      ]
+    },
+    "prompt": {
+      "text": "Nếu đặt $h = x - x_0$ (hay $\\Delta x = x - x_0$) thì dạng tương đương nào sau đây đúng cho $f'(x_0)$?",
+      "assets": []
+    },
+    "interaction_data": {
+      "layout": "grid",
+      "options": [
+        {
+          "id": "A",
+          "text": "$\\lim\\limits_{h \\to 0} \\dfrac{f(x_0 + h) - f(x_0)}{h}$",
+          "is_true": true
+        },
+        {
+          "id": "B",
+          "text": "$\\lim\\limits_{h \\to 0} \\dfrac{f(x_0 + h) - f(x_0)}{x_0}$",
+          "is_true": false
+        },
+        {
+          "id": "C",
+          "text": "$\\lim\\limits_{h \\to 0} \\dfrac{f(h) - f(x_0)}{h}$",
+          "is_true": false
+        },
+        {
+          "id": "D",
+          "text": "$\\lim\\limits_{h \\to 0} \\dfrac{f(x_0 + h) + f(x_0)}{h}$",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Từ $h = x - x_0$ suy ra $x = x_0 + h$.",
+      "Khi $x \\to x_0$ thì $h \\to 0$.",
+      "Thay vào $\\dfrac{f(x)-f(x_0)}{x-x_0}$."
+    ],
+    "solution": {
+      "text": "Đặt $h = x - x_0$, khi đó $x = x_0 + h$ và $h \\to 0$, nên $f'(x_0) = \\lim\\limits_{h\\to 0}\\dfrac{f(x_0+h)-f(x_0)}{h}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! Dạng $h \\to 0$ đặc biệt tiện khi tính đạo hàm của $x^2, x^3, \\sqrt{x}$.",
+      "diagnostic_explanation": "Mẫu số phải là $h = x - x_0$, không phải $x_0$."
+    }
+  },
+  {
+    "id": "v2_g11_b31_s1_5",
+    "type": "swipe_true_false",
+    "status": "published",
+    "topic_id": "g11-b31",
+    "stage": 1,
+    "metadata": {
+      "id6": "1D9N1-5",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 9,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Bài 31",
+      "error_tags": [
+        "kha_vi_lien_tuc"
+      ]
+    },
+    "prompt": {
+      "text": "Xét tính Đúng/Sai của các mệnh đề về mối liên hệ giữa **có đạo hàm** và **liên tục** tại điểm $x_0$:",
+      "assets": []
+    },
+    "interaction_data": {
+      "statements": [
+        {
+          "stmt_id": "a",
+          "text": "Nếu hàm số $y = f(x)$ có đạo hàm tại $x_0$ thì nó liên tục tại $x_0$.",
+          "is_true": true
+        },
+        {
+          "stmt_id": "b",
+          "text": "Nếu hàm số $y = f(x)$ liên tục tại $x_0$ thì nó chắc chắn có đạo hàm tại $x_0$.",
+          "is_true": false
+        },
+        {
+          "stmt_id": "c",
+          "text": "Nếu hàm số $y = f(x)$ gián đoạn tại $x_0$ thì nó không có đạo hàm tại $x_0$.",
+          "is_true": true
+        },
+        {
+          "stmt_id": "d",
+          "text": "Để có đạo hàm tại $x_0$, giới hạn $\\lim\\limits_{x \\to x_0}\\dfrac{f(x)-f(x_0)}{x-x_0}$ có thể bằng $+\\infty$.",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Có đạo hàm là điều kiện mạnh hơn liên tục.",
+      "Nhớ mệnh đề phản đảo của (a) chính là (c).",
+      "Hàm $y = |x|$ liên tục tại $0$ nhưng không có đạo hàm tại $0$."
+    ],
+    "solution": {
+      "text": "(a) Đúng (định lí SGK). (b) Sai (phản ví dụ $y=|x|$ tại $x=0$). (c) Đúng (phản đảo của định lí). (d) Sai vì giới hạn phải **hữu hạn**.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác cả 4 mệnh đề!",
+      "diagnostic_explanation": "Sơ đồ cần nhớ: Có đạo hàm $\\Rightarrow$ Liên tục (chiều ngược lại **không đúng**)."
+    }
+  },
+  {
+    "id": "v2_g11_b31_s1_6",
+    "type": "mcq",
+    "status": "published",
+    "topic_id": "g11-b31",
+    "stage": 1,
+    "metadata": {
+      "id6": "1D9N1-6",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 9,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Bài 31",
+      "error_tags": [
+        "nham_so_gia"
+      ]
+    },
+    "prompt": {
+      "text": "Số gia của hàm số $f(x) = x^2$ ứng với $x_0 = 2$ và số gia $\\Delta x$ là:",
+      "assets": []
+    },
+    "interaction_data": {
+      "layout": "grid",
+      "options": [
+        {
+          "id": "A",
+          "text": "$\\Delta y = (2 + \\Delta x)^2 - 4$",
+          "is_true": true
+        },
+        {
+          "id": "B",
+          "text": "$\\Delta y = (2 + \\Delta x)^2 + 4$",
+          "is_true": false
+        },
+        {
+          "id": "C",
+          "text": "$\\Delta y = (\\Delta x)^2 - 4$",
+          "is_true": false
+        },
+        {
+          "id": "D",
+          "text": "$\\Delta y = 2^2 - (2 + \\Delta x)^2$",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Định nghĩa số gia hàm số: $\\Delta y = f(x_0 + \\Delta x) - f(x_0)$.",
+      "Thay $x_0 = 2$ và $f(2) = 4$.",
+      "Chọn A."
+    ],
+    "solution": {
+      "text": "$\\Delta y = f(2 + \\Delta x) - f(2) = (2 + \\Delta x)^2 - 2^2 = (2 + \\Delta x)^2 - 4$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Nhanh và chính xác!",
+      "diagnostic_explanation": "Chú ý thứ tự luôn là **giá trị mới trừ giá trị tại $x_0$**."
+    }
+  },
+  {
+    "id": "v2_g11_b31_s1_7",
+    "type": "bucket_sorting",
+    "status": "published",
+    "topic_id": "g11-b31",
+    "stage": 1,
+    "metadata": {
+      "id6": "1D9N1-7",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 9,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Bài 31",
+      "error_tags": [
+        "nham_tb_tuc_thoi"
+      ]
+    },
+    "prompt": {
+      "text": "Phân loại các đại lượng sau vào nhóm **Tốc độ thay đổi trung bình** hoặc **Tốc độ thay đổi tức thời (đạo hàm)**:",
+      "assets": []
+    },
+    "interaction_data": {
+      "buckets": [
+        {
+          "id": "tb",
+          "label": "Trung bình (tỉ số số gia)"
+        },
+        {
+          "id": "tt",
+          "label": "Tức thời (đạo hàm)"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "correct_bucket_id": "tb",
+          "content": "Vận tốc trung bình $\\dfrac{s(t) - s(t_0)}{t - t_0}$ trên $[t_0; t]$"
+        },
+        {
+          "id": "i2",
+          "correct_bucket_id": "tt",
+          "content": "Vận tốc tức thời $v(t_0) = s'(t_0)$"
+        },
+        {
+          "id": "i3",
+          "correct_bucket_id": "tb",
+          "content": "Hệ số góc cát tuyến qua $M_0, M$"
+        },
+        {
+          "id": "i4",
+          "correct_bucket_id": "tt",
+          "content": "Hệ số góc tiếp tuyến tại điểm $M_0$"
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Có chữ \"trung bình\" hoặc \"cát tuyến\" đi kèm tỉ số hữu hạn.",
+      "Có chữ \"tức thời\" hoặc \"tiếp tuyến\" đi kèm giới hạn đạo hàm.",
+      "Phân đúng 4 ý."
+    ],
+    "solution": {
+      "text": "Trung bình / cát tuyến là tỉ số $\\dfrac{\\Delta y}{\\Delta x}$ trên đoạn $[x_0; x]$; tức thời / tiếp tuyến là giới hạn đạo hàm $f'(x_0)$ tại $x_0$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Hoàn hảo! Bản chất của đạo hàm đã sáng tỏ.",
+      "diagnostic_explanation": "Mọi khái niệm \"tức thời\" đều là giới hạn của đại lượng \"trung bình\" khi khoảng thời gian tiến về $0$."
+    }
+  },
+  {
+    "id": "v2_g11_b31_dr_1",
+    "type": "mcq",
+    "status": "published",
+    "topic_id": "g11-b31",
+    "stage": 1,
+    "metadata": {
+      "id6": "1D9H1-1",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 9,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 12,
+      "source": "SGK KNTT 2026 - Bài 31",
+      "error_tags": [
+        "doc_do_thi_sai"
+      ],
+      "node_role": "drill"
+    },
+    "prompt": {
+      "text": "Quan sát đồ thị $y = f(x)$ và đường tiếp tuyến $\\Delta$ tại $M(1; 2)$, biết $\\Delta$ đi qua $N(3; 6)$. Giá trị của $f'(1)$ bằng:",
+      "assets": [
+        "/arena_bank/v2/assets/g11-b31_tangent_grid.svg"
+      ]
+    },
+    "interaction_data": {
+      "layout": "grid",
+      "options": [
+        {
+          "id": "A",
+          "text": "$2$",
+          "is_true": true
+        },
+        {
+          "id": "B",
+          "text": "$1$",
+          "is_true": false
+        },
+        {
+          "id": "C",
+          "text": "$3$",
+          "is_true": false
+        },
+        {
+          "id": "D",
+          "text": "$\\dfrac{1}{2}$",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "$f'(1)$ chính là hệ số góc $k$ của đường thẳng tiếp tuyến $\\Delta$ tại $x_0 = 1$.",
+      "Hệ số góc đường thẳng qua $M(1; 2)$ và $N(3; 6)$ là $\\dfrac{y_N - y_M}{x_N - x_M}$.",
+      "Tính $\\dfrac{6 - 2}{3 - 1}$."
+    ],
+    "solution": {
+      "text": "$f'(1) = k_\\Delta = \\dfrac{y_N - y_M}{x_N - x_M} = \\dfrac{6 - 2}{3 - 1} = 2$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Đọc đồ thị chuẩn xác! (Ngoài ra $f(1) = 2$ là tung độ của $M$).",
+      "diagnostic_explanation": "Nhớ công thức hệ số góc: $\\dfrac{\\Delta y}{\\Delta x}$, không lấy ngược $\\dfrac{\\Delta x}{\\Delta y}$."
+    }
+  },
+  {
+    "id": "v2_g11_b31_dr_2",
+    "type": "mcq",
+    "status": "published",
+    "topic_id": "g11-b31",
+    "stage": 1,
+    "metadata": {
+      "id6": "1D9H1-2",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 9,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 12,
+      "source": "SGK KNTT 2026 - Bài 31",
+      "error_tags": [
+        "nham_f_va_fprime"
+      ],
+      "node_role": "drill"
+    },
+    "prompt": {
+      "text": "Từ cùng đồ thị trên, **phương trình tiếp tuyến $\\Delta$** của đồ thị hàm số $y = f(x)$ tại điểm $M(1; 2)$ là:",
+      "assets": [
+        "/arena_bank/v2/assets/g11-b31_tangent_grid.svg"
+      ]
+    },
+    "interaction_data": {
+      "layout": "grid",
+      "options": [
+        {
+          "id": "A",
+          "text": "$y = 2x$",
+          "is_true": true
+        },
+        {
+          "id": "B",
+          "text": "$y = 2x + 2$",
+          "is_true": false
+        },
+        {
+          "id": "C",
+          "text": "$y = x + 1$",
+          "is_true": false
+        },
+        {
+          "id": "D",
+          "text": "$y = 2x - 2$",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Dùng $y = f'(1)(x - 1) + f(1)$.",
+      "Với $f'(1) = 2$ và $f(1) = 2$.",
+      "Khai triển $2(x - 1) + 2$."
+    ],
+    "solution": {
+      "text": "$y = 2(x - 1) + 2 = 2x$. Kiểm chứng: $\\Delta$ đi qua $O(0; 0)$, $M(1; 2)$ và $N(3; 6)$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Nhanh gọn! Rút gọn $-2 + 2 = 0$ ra ngay $y = 2x$.",
+      "diagnostic_explanation": "Thử nhanh tọa độ $M(1;2)$ vào đáp án: chỉ $y=2x$ và $y=x+1$ thỏa, sau đó kiểm tra $N(3;6)$."
+    }
+  },
+  {
+    "id": "v2_g11_b31_dr_3",
+    "type": "mcq",
+    "status": "published",
+    "topic_id": "g11-b31",
+    "stage": 1,
+    "metadata": {
+      "id6": "1D9H1-3",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 9,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 12,
+      "source": "SGK KNTT 2026 - Bài 31",
+      "error_tags": [
+        "nham_pt_tiep_tuyen"
+      ],
+      "node_role": "drill"
+    },
+    "prompt": {
+      "text": "Biết tiếp tuyến của đồ thị $y = f(x)$ tại điểm có hoành độ $x_0 = 2$ có phương trình $y = -3x + 11$. Giá trị của $f(2) + f'(2)$ bằng:",
+      "assets": []
+    },
+    "interaction_data": {
+      "layout": "grid",
+      "options": [
+        {
+          "id": "A",
+          "text": "$2$",
+          "is_true": true
+        },
+        {
+          "id": "B",
+          "text": "$8$",
+          "is_true": false
+        },
+        {
+          "id": "C",
+          "text": "$-3$",
+          "is_true": false
+        },
+        {
+          "id": "D",
+          "text": "$5$",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Hệ số góc tiếp tuyến là hệ số đứng trước $x$: $f'(2) = -3$.",
+      "Tiếp điểm $(2; f(2))$ nằm trên tiếp tuyến nên thay $x = 2$ vào $y = -3x + 11$.",
+      "Tính $f(2) + f'(2) = 5 + (-3)$."
+    ],
+    "solution": {
+      "text": "Ta có $f'(2) = -3$ và $f(2) = -3\\cdot 2 + 11 = 5$. Vậy $f(2) + f'(2) = 5 - 3 = 2$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! Dạng suy ngược từ PT tiếp tuyến rất hay gặp trong trắc nghiệm.",
+      "diagnostic_explanation": "Không được nhầm tung độ gốc $11$ với $f(2)$ (phải thay $x = 2$!)."
+    }
+  },
+  {
+    "id": "v2_g11_b31_dr_4",
+    "type": "mcq",
+    "status": "published",
+    "topic_id": "g11-b31",
+    "stage": 1,
+    "metadata": {
+      "id6": "1D9H1-4",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 9,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 12,
+      "source": "SGK KNTT 2026 - Bài 31",
+      "error_tags": [
+        "nham_dinh_nghia"
+      ],
+      "node_role": "drill"
+    },
+    "prompt": {
+      "text": "Cho hàm số $y = f(x)$ có $f(3) = 4$ và $f'(3) = 5$. Giá trị của giới hạn $\\lim\\limits_{x \\to 3} \\dfrac{f(x) - 4}{x - 3}$ bằng:",
+      "assets": []
+    },
+    "interaction_data": {
+      "layout": "grid",
+      "options": [
+        {
+          "id": "A",
+          "text": "$5$",
+          "is_true": true
+        },
+        {
+          "id": "B",
+          "text": "$4$",
+          "is_true": false
+        },
+        {
+          "id": "C",
+          "text": "$3$",
+          "is_true": false
+        },
+        {
+          "id": "D",
+          "text": "$1$",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Thay $4 = f(3)$ vào tử số.",
+      "Giới hạn $\\lim\\limits_{x\\to 3}\\dfrac{f(x)-f(3)}{x-3}$ chính là định nghĩa của $f'(3)$.",
+      "Đọc ngay giá trị $f'(3)$."
+    ],
+    "solution": {
+      "text": "Vì $f(3) = 4$ nên $\\lim\\limits_{x\\to 3}\\dfrac{f(x)-4}{x-3} = \\lim\\limits_{x\\to 3}\\dfrac{f(x)-f(3)}{x-3} = f'(3) = 5$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Phản xạ siêu nhanh!",
+      "diagnostic_explanation": "Cẩn thận đừng lấy nhầm $f(3) = 4$."
+    }
+  },
+  {
+    "id": "v2_g11_b31_dr_5",
+    "type": "elimination_drill",
+    "status": "published",
+    "topic_id": "g11-b31",
+    "stage": 1,
+    "metadata": {
+      "id6": "1D9H1-5",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 9,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 12,
+      "source": "SGK KNTT 2026 - Bài 31",
+      "error_tags": [
+        "nham_he_so_goc"
+      ],
+      "node_role": "drill"
+    },
+    "prompt": {
+      "text": "Đồ thị hàm số $y = f(x)$ có $f(1) = -2$ và $f'(1) = 4$. Hãy **gạch bỏ 2 phương trình chắc chắn KHÔNG thể là tiếp tuyến** của đồ thị tại $M(1; -2)$:",
+      "assets": []
+    },
+    "interaction_data": {
+      "options": [
+        {
+          "id": "o1",
+          "text": "$y = -2x + 4$",
+          "is_obviously_wrong": true
+        },
+        {
+          "id": "o2",
+          "text": "$y = 4x - 6$",
+          "is_obviously_wrong": false
+        },
+        {
+          "id": "o3",
+          "text": "$y = 4x + 2$",
+          "is_obviously_wrong": true
+        },
+        {
+          "id": "o4",
+          "text": "$y = 4(x - 1) - 2$",
+          "is_obviously_wrong": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Tiếp tuyến phải có hệ số góc đúng bằng $f'(1) = 4$.",
+      "Tiếp tuyến phải đi qua $M(1; -2)$ (thay $x=1$ phải ra $y=-2$).",
+      "Loại 2 phương trình vi phạm một trong hai điều kiện."
+    ],
+    "solution": {
+      "text": "o1 có hệ số góc $-2 \\ne 4$; o3 thay $x=1$ ra $6 \\ne -2$. Hai phương án đúng (cùng là một đường thẳng) là $y = 4(x-1)-2 = 4x - 6$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Loại bẫy cực nhanh!",
+      "diagnostic_explanation": "Luôn kiểm tra 2 tiêu chí: (1) hệ số góc $= f'(x_0)$ và (2) đi qua $(x_0; f(x_0))$."
+    }
+  },
+  {
+    "id": "v2_g11_b31_dr_6",
+    "type": "speed_match",
+    "status": "published",
+    "topic_id": "g11-b31",
+    "stage": 1,
+    "metadata": {
+      "id6": "1D9H1-6",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 9,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 12,
+      "source": "SGK KNTT 2026 - Bài 31",
+      "error_tags": [
+        "nham_dinh_nghia_h"
+      ],
+      "node_role": "drill"
+    },
+    "prompt": {
+      "text": "Cho hàm số $f$ có đạo hàm tại $x_0 = 2$ là $f'(2) = 6$. Ghép mỗi **giới hạn** với **giá trị đúng**:",
+      "assets": []
+    },
+    "interaction_data": {
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "$\\lim\\limits_{h \\to 0} \\dfrac{f(2+h)-f(2)}{h}$",
+          "right": "$6$"
+        },
+        {
+          "id": "p2",
+          "left": "$\\lim\\limits_{h \\to 0} \\dfrac{f(2+2h)-f(2)}{h}$",
+          "right": "$12$"
+        },
+        {
+          "id": "p3",
+          "left": "$\\lim\\limits_{h \\to 0} \\dfrac{f(2-h)-f(2)}{h}$",
+          "right": "$-6$"
+        },
+        {
+          "id": "p4",
+          "left": "$\\lim\\limits_{h \\to 0} \\dfrac{f(2+h)-f(2)}{2h}$",
+          "right": "$3$"
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Dùng hệ số nhân/chia tương ứng trước $h$.",
+      "Ví dụ $\\dfrac{f(2+2h)-f(2)}{h} = 2 \\cdot \\dfrac{f(2+2h)-f(2)}{2h} \\to 2f'(2)$.",
+      "Ghép đúng 4 cặp."
+    ],
+    "solution": {
+      "text": "Lần lượt bằng $f'(2)=6$; $2f'(2)=12$; $-f'(2)=-6$; $\\dfrac{1}{2}f'(2)=3$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Phản xạ giới hạn đạo hàm cực bén!",
+      "diagnostic_explanation": "Mẹo: trong $\\dfrac{f(x_0+ah)-f(x_0)}{bh}$, kết quả luôn bằng $\\dfrac{a}{b}f'(x_0)$."
+    }
+  },
+  {
+    "id": "v2_g11_b31_dr_7",
+    "type": "mcq",
+    "status": "published",
+    "topic_id": "g11-b31",
+    "stage": 1,
+    "metadata": {
+      "id6": "1D9H1-7",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 9,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 12,
+      "source": "SGK KNTT 2026 - Bài 31",
+      "error_tags": [
+        "he_so_goc_goc_alpha"
+      ],
+      "node_role": "drill"
+    },
+    "prompt": {
+      "text": "Tiếp tuyến của đồ thị hàm số $y = f(x)$ tại điểm $M(x_0; y_0)$ hợp với chiều dương trục $Ox$ một góc $45^\\circ$. Giá trị $f'(x_0)$ bằng:",
+      "assets": []
+    },
+    "interaction_data": {
+      "layout": "grid",
+      "options": [
+        {
+          "id": "A",
+          "text": "$1$",
+          "is_true": true
+        },
+        {
+          "id": "B",
+          "text": "$-1$",
+          "is_true": false
+        },
+        {
+          "id": "C",
+          "text": "$\\sqrt{3}$",
+          "is_true": false
+        },
+        {
+          "id": "D",
+          "text": "$\\dfrac{\\sqrt{2}}{2}$",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Hệ số góc của đường thẳng tạo với chiều dương trục $Ox$ góc $\\alpha$ là $k = \\tan \\alpha$.",
+      "Tính $\\tan 45^\\circ$.",
+      "Chọn A."
+    ],
+    "solution": {
+      "text": "$f'(x_0) = k = \\tan 45^\\circ = 1$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác! Ghi nhớ cặp góc vàng: $45^\\circ \\leftrightarrow 1$; $60^\\circ \\leftrightarrow \\sqrt{3}$; $135^\\circ \\leftrightarrow -1$.",
+      "diagnostic_explanation": "Hệ số góc gắn với $\\tan\\alpha$, không phải $\\sin\\alpha$ hay $\\cos\\alpha$."
+    }
+  },
+  {
+    "id": "v2_g11_b31_p1_1",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b31",
+    "stage": 1,
+    "metadata": {
+      "id6": "1D9H1-8",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 9,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Bài 31",
+      "error_tags": [
+        "tinh_bang_dinh_nghia"
+      ],
+      "node_role": "practice_1"
+    },
+    "prompt": {
+      "text": "Dùng **định nghĩa đạo hàm**, tính đạo hàm của hàm số $f(x) = 3x - 5$ tại điểm $x_0 = 2$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Lời giải điền khuyết",
+        "lines": [
+          {
+            "text": "Ta có $f(2) = 3\\cdot 2 - 5 = \\placeholder[s1]{}$."
+          },
+          {
+            "text": "Lập tỉ số: $\\dfrac{f(x) - f(2)}{x - 2} = \\dfrac{(3x - 5) - 1}{x - 2} = \\dfrac{3(x - 2)}{x - 2} = \\placeholder[s2]{}$ (với $x \\ne 2$)."
+          },
+          {
+            "text": "Lấy giới hạn: $f'(2) = \\lim\\limits_{x \\to 2} \\placeholder[s3]{} = 3$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "1"
+            ],
+            "bank": [
+              "1",
+              "6",
+              "3",
+              "2"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "3"
+            ],
+            "bank": [
+              "1",
+              "6",
+              "3",
+              "2"
+            ]
+          },
+          "s3": {
+            "accepted": [
+              "3"
+            ],
+            "bank": [
+              "1",
+              "6",
+              "3",
+              "2"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Thay $x = 2$ vào $3x - 5$.",
+      "Rút gọn nhân tử chung $(x - 2)$.",
+      "Giới hạn của hằng số $3$ chính là $3$."
+    ],
+    "solution": {
+      "text": "$f(2) = 1$. Với $x \\ne 2$, $\\dfrac{(3x-5)-1}{x-2} = \\dfrac{3x-6}{x-2} = 3$. Do đó $f'(2) = \\lim\\limits_{x\\to 2} 3 = 3$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! Đồ thị $y=3x-5$ là đường thẳng có hệ số góc $3$, tiếp tuyến chính là nó!",
+      "diagnostic_explanation": "Với hàm bậc nhất $ax+b$, đạo hàm tại mọi điểm $x_0$ đều bằng $a$."
+    }
+  },
+  {
+    "id": "v2_g11_b31_p1_2",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b31",
+    "stage": 1,
+    "metadata": {
+      "id6": "1D9H1-9",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 9,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Bài 31",
+      "error_tags": [
+        "tinh_bang_dinh_nghia"
+      ],
+      "node_role": "practice_1"
+    },
+    "prompt": {
+      "text": "Dùng **định nghĩa đạo hàm**, chứng minh rằng hàm hằng $f(x) = 7$ có đạo hàm tại mọi điểm $x_0 \\in \\mathbb{R}$ bằng $0$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Lời giải điền khuyết",
+        "lines": [
+          {
+            "text": "Với mọi $x_0 \\in \\mathbb{R}$ và mọi $x \\ne x_0$, ta có $f(x) - f(x_0) = 7 - 7 = \\placeholder[s1]{}$."
+          },
+          {
+            "text": "Do đó tỉ số $\\dfrac{f(x) - f(x_0)}{x - x_0} = \\dfrac{0}{x - x_0} = \\placeholder[s2]{}$."
+          },
+          {
+            "text": "Lấy giới hạn khi $x \\to x_0$: $f'(x_0) = \\lim\\limits_{x \\to x_0} 0 = \\placeholder[s3]{}$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "0"
+            ],
+            "bank": [
+              "0",
+              "7",
+              "1",
+              "x_0"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "0"
+            ],
+            "bank": [
+              "0",
+              "7",
+              "1",
+              "x_0"
+            ]
+          },
+          "s3": {
+            "accepted": [
+              "0"
+            ],
+            "bank": [
+              "0",
+              "7",
+              "1",
+              "x_0"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Hàm hằng luôn nhận giá trị $7$ tại mọi điểm.",
+      "Số $0$ chia cho số khác $0$ luôn bằng $0$.",
+      "Giới hạn của $0$ là $0$."
+    ],
+    "solution": {
+      "text": "$f(x)-f(x_0) = 7-7 = 0 \\Rightarrow f'(x_0) = \\lim\\limits_{x\\to x_0}\\dfrac{0}{x-x_0} = 0$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Rất gọn gàng! Tiếp tuyến của đường ngang $y=7$ nằm ngang nên hệ số góc bằng $0$.",
+      "diagnostic_explanation": "Nhớ rằng với $x \\ne x_0$, mẫu số khác $0$ nên không phải dạng vô định."
+    }
+  },
+  {
+    "id": "v2_g11_b31_p1_3",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b31",
+    "stage": 1,
+    "metadata": {
+      "id6": "1D9H1-10",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 9,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Bài 31",
+      "error_tags": [
+        "tinh_bang_dinh_nghia"
+      ],
+      "node_role": "practice_1"
+    },
+    "prompt": {
+      "text": "Dùng **định nghĩa đạo hàm**, tính đạo hàm của hàm số $f(x) = x^2$ tại điểm $x_0 = 3$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Lời giải điền khuyết",
+        "lines": [
+          {
+            "text": "Ta có $f(3) = 3^2 = \\placeholder[s1]{}$."
+          },
+          {
+            "text": "Với $x \\ne 3$: $\\dfrac{f(x) - f(3)}{x - 3} = \\dfrac{x^2 - 9}{x - 3} = \\dfrac{(x - 3)(x + 3)}{x - 3} = \\placeholder[s2]{}$."
+          },
+          {
+            "text": "Vậy $f'(3) = \\lim\\limits_{x \\to 3} (x + 3) = \\placeholder[s3]{}$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "9"
+            ],
+            "bank": [
+              "9",
+              "6",
+              "x + 3",
+              "x - 3"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "x + 3"
+            ],
+            "bank": [
+              "9",
+              "6",
+              "x + 3",
+              "x - 3"
+            ]
+          },
+          "s3": {
+            "accepted": [
+              "6"
+            ],
+            "bank": [
+              "9",
+              "6",
+              "x + 3",
+              "x - 3"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Dùng hằng đẳng thức $x^2 - 9 = (x-3)(x+3)$.",
+      "Rút gọn $(x - 3)$ vì $x \\ne 3$.",
+      "Thay $x = 3$ vào $x + 3$."
+    ],
+    "solution": {
+      "text": "$f'(3) = \\lim\\limits_{x\\to 3}\\dfrac{x^2-9}{x-3} = \\lim\\limits_{x\\to 3}(x+3) = 6$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! Từng bước định nghĩa cực kỳ sáng rõ.",
+      "diagnostic_explanation": "Không được thay trực tiếp $x=3$ khi chưa khử nhân tử $(x-3)$ ở mẫu."
+    }
+  },
+  {
+    "id": "v2_g11_b31_p1_4",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b31",
+    "stage": 1,
+    "metadata": {
+      "id6": "1D9H1-11",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 9,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Bài 31",
+      "error_tags": [
+        "tinh_bang_dinh_nghia"
+      ],
+      "node_role": "practice_1"
+    },
+    "prompt": {
+      "text": "Dùng **định nghĩa đạo hàm**, tính $f'(1)$ của hàm số $f(x) = 2x^2 - 3x + 1$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Lời giải điền khuyết",
+        "lines": [
+          {
+            "text": "Ta có $f(1) = 2 - 3 + 1 = \\placeholder[s1]{}$."
+          },
+          {
+            "text": "Phân tích tử thức: $f(x) - f(1) = 2x^2 - 3x + 1 = (x - 1)(\\placeholder[s2]{})$."
+          },
+          {
+            "text": "Rút gọn với $x \\ne 1$: $\\dfrac{f(x) - f(1)}{x - 1} = 2x - 1$."
+          },
+          {
+            "text": "Vậy $f'(1) = \\lim\\limits_{x \\to 1} (2x - 1) = \\placeholder[s3]{}$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "0"
+            ],
+            "bank": [
+              "0",
+              "1",
+              "2x - 1",
+              "2x + 1",
+              "3"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "2x - 1"
+            ],
+            "bank": [
+              "0",
+              "1",
+              "2x - 1",
+              "2x + 1",
+              "3"
+            ]
+          },
+          "s3": {
+            "accepted": [
+              "1"
+            ],
+            "bank": [
+              "0",
+              "1",
+              "2x - 1",
+              "2x + 1",
+              "3"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Tính $f(1) = 2(1)^2 - 3(1) + 1 = 0$.",
+      "Kiểm tra $(x-1)(2x-1) = 2x^2 - 3x + 1$.",
+      "Thay $x = 1$ vào $2x - 1$."
+    ],
+    "solution": {
+      "text": "$f(1)=0$. $f'(1) = \\lim\\limits_{x\\to 1}\\dfrac{(x-1)(2x-1)}{x-1} = \\lim\\limits_{x\\to 1}(2x-1) = 1$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Mượt mà! Khử dạng $\\dfrac{0}{0}$ bằng phân tích nhân tử quá chuẩn.",
+      "diagnostic_explanation": "Mẹo kiểm tra: $x=1$ luôn là nghiệm của tử $f(x)-f(1)$ nên chắc chắn đặt được $(x-1)$."
+    }
+  },
+  {
+    "id": "v2_g11_b31_p1_5",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b31",
+    "stage": 1,
+    "metadata": {
+      "id6": "1D9H1-12",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 9,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Bài 31",
+      "error_tags": [
+        "tinh_bang_dinh_nghia"
+      ],
+      "node_role": "practice_1"
+    },
+    "prompt": {
+      "text": "Dùng **định nghĩa đạo hàm**, tính $f'(2)$ của hàm số $f(x) = x^3$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Lời giải điền khuyết",
+        "lines": [
+          {
+            "text": "Ta có $f(2) = 2^3 = \\placeholder[s1]{}$."
+          },
+          {
+            "text": "Dùng hằng đẳng thức hiệu hai lập phương: $x^3 - 8 = (x - 2)(\\placeholder[s2]{})$."
+          },
+          {
+            "text": "Rút gọn với $x \\ne 2$: $\\dfrac{f(x) - f(2)}{x - 2} = x^2 + 2x + 4$."
+          },
+          {
+            "text": "Lấy giới hạn: $f'(2) = 2^2 + 2\\cdot 2 + 4 = \\placeholder[s3]{}$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "8"
+            ],
+            "bank": [
+              "8",
+              "6",
+              "x^2 + 2x + 4",
+              "x^2 - 2x + 4",
+              "12",
+              "10"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "x^2 + 2x + 4"
+            ],
+            "bank": [
+              "8",
+              "6",
+              "x^2 + 2x + 4",
+              "x^2 - 2x + 4",
+              "12",
+              "10"
+            ]
+          },
+          "s3": {
+            "accepted": [
+              "12"
+            ],
+            "bank": [
+              "8",
+              "6",
+              "x^2 + 2x + 4",
+              "x^2 - 2x + 4",
+              "12",
+              "10"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Nhớ hằng đẳng thức $a^3 - b^3 = (a - b)(a^2 + ab + b^2)$.",
+      "Với $a=x, b=2$ ta được $x^2 + 2x + 4$.",
+      "Tính $4 + 4 + 4 = 12$."
+    ],
+    "solution": {
+      "text": "$f'(2) = \\lim\\limits_{x\\to 2}\\dfrac{x^3-8}{x-2} = \\lim\\limits_{x\\to 2}(x^2+2x+4) = 12$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! Rất vững hằng đẳng thức $a^3 - b^3$.",
+      "diagnostic_explanation": "Cẩn thận dấu ở bình phương thiếu: phải là $+2x$, không phải $-2x$."
+    }
+  },
+  {
+    "id": "v2_g11_b31_p1_6",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b31",
+    "stage": 1,
+    "metadata": {
+      "id6": "1D9H1-13",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 9,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Bài 31",
+      "error_tags": [
+        "tinh_bang_dinh_nghia"
+      ],
+      "node_role": "practice_1"
+    },
+    "prompt": {
+      "text": "Dùng **định nghĩa đạo hàm**, tính $f'(2)$ của hàm số $f(x) = \\dfrac{1}{x}$ (với $x > 0$).",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Lời giải điền khuyết",
+        "lines": [
+          {
+            "text": "Ta có $f(x) - f(2) = \\dfrac{1}{x} - \\dfrac{1}{2} = \\dfrac{\\placeholder[s1]{}}{2x}$."
+          },
+          {
+            "text": "Chia cho $(x - 2)$ (với $x \\ne 2$): $\\dfrac{f(x) - f(2)}{x - 2} = \\dfrac{2 - x}{2x(x - 2)} = \\placeholder[s2]{}$."
+          },
+          {
+            "text": "Vậy $f'(2) = \\lim\\limits_{x \\to 2} \\left(-\\dfrac{1}{2x}\\right) = \\placeholder[s3]{}$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "2 - x"
+            ],
+            "bank": [
+              "2 - x",
+              "x - 2",
+              "-\\dfrac{1}{2x}",
+              "\\dfrac{1}{2x}",
+              "-\\dfrac{1}{4}",
+              "\\dfrac{1}{4}"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "-\\dfrac{1}{2x}"
+            ],
+            "bank": [
+              "2 - x",
+              "x - 2",
+              "-\\dfrac{1}{2x}",
+              "\\dfrac{1}{2x}",
+              "-\\dfrac{1}{4}",
+              "\\dfrac{1}{4}"
+            ]
+          },
+          "s3": {
+            "accepted": [
+              "-\\dfrac{1}{4}"
+            ],
+            "bank": [
+              "2 - x",
+              "x - 2",
+              "-\\dfrac{1}{2x}",
+              "\\dfrac{1}{2x}",
+              "-\\dfrac{1}{4}",
+              "\\dfrac{1}{4}"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Quy đồng $\\dfrac{1}{x} - \\dfrac{1}{2} = \\dfrac{2-x}{2x}$.",
+      "Nhớ $\\dfrac{2-x}{x-2} = -1$ (có dấu trừ!).",
+      "Thay $x = 2$ vào $-\\dfrac{1}{2x}$."
+    ],
+    "solution": {
+      "text": "$f'(2) = \\lim\\limits_{x\\to 2}\\dfrac{\\tfrac{1}{x}-\\tfrac{1}{2}}{x-2} = \\lim\\limits_{x\\to 2}\\left(-\\dfrac{1}{2x}\\right) = -\\dfrac{1}{4}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! Rất tỉnh táo với dấu trừ của $\\dfrac{2-x}{x-2} = -1$.",
+      "diagnostic_explanation": "Đồ thị $y = 1/x$ đi xuống trên $(0;+\\infty)$ nên hệ số góc tiếp tuyến chắc chắn **âm**."
+    }
+  },
+  {
+    "id": "v2_g11_b31_p1_7",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b31",
+    "stage": 1,
+    "metadata": {
+      "id6": "1D9H1-14",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 9,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Bài 31",
+      "error_tags": [
+        "tinh_bang_dinh_nghia"
+      ],
+      "node_role": "practice_1"
+    },
+    "prompt": {
+      "text": "Dùng **định nghĩa đạo hàm**, tính $f'(4)$ của hàm số $f(x) = \\sqrt{x}$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Lời giải điền khuyết",
+        "lines": [
+          {
+            "text": "Ta có $f(4) = \\sqrt{4} = 2$. Lập tỉ số: $\\dfrac{\\sqrt{x} - 2}{x - 4}$."
+          },
+          {
+            "text": "Phân tích mẫu $x - 4 = (\\sqrt{x} - 2)(\\placeholder[s1]{})$."
+          },
+          {
+            "text": "Rút gọn với $x \\ne 4, x \\ge 0$: $\\dfrac{f(x) - f(4)}{x - 4} = \\dfrac{1}{\\sqrt{x} + 2}$."
+          },
+          {
+            "text": "Lấy giới hạn: $f'(4) = \\dfrac{1}{\\sqrt{4} + 2} = \\placeholder[s2]{}$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "\\sqrt{x} + 2"
+            ],
+            "bank": [
+              "\\sqrt{x} + 2",
+              "\\sqrt{x} - 2",
+              "\\dfrac{1}{4}",
+              "\\dfrac{1}{2}"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "\\dfrac{1}{4}"
+            ],
+            "bank": [
+              "\\sqrt{x} + 2",
+              "\\sqrt{x} - 2",
+              "\\dfrac{1}{4}",
+              "\\dfrac{1}{2}"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Dùng hằng đẳng thức $a^2 - b^2$ với $a = \\sqrt{x}$ và $b = 2$.",
+      "Khử $(\\sqrt{x} - 2)$ trên tử và dưới mẫu.",
+      "Thay $x = 4$ vào $\\dfrac{1}{\\sqrt{x}+2}$."
+    ],
+    "solution": {
+      "text": "$f'(4) = \\lim\\limits_{x\\to 4}\\dfrac{\\sqrt{x}-2}{(\\sqrt{x}-2)(\\sqrt{x}+2)} = \\lim\\limits_{x\\to 4}\\dfrac{1}{\\sqrt{x}+2} = \\dfrac{1}{4}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! Phân tích mẫu gọn hơn cả nhân liên hợp.",
+      "diagnostic_explanation": "Khi $x \\ge 0$, mẫu mới $\\sqrt{x} + 2 > 0$ nên khử hoàn toàn dạng $\\dfrac{0}{0}$."
+    }
+  },
+  {
+    "id": "v2_g11_b31_s2_1",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b31",
+    "stage": 2,
+    "metadata": {
+      "id6": "1D9H1-15",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 9,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 16,
+      "source": "SGK KNTT 2026 - Bài 31",
+      "error_tags": [
+        "viet_pt_tiep_tuyen"
+      ]
+    },
+    "prompt": {
+      "text": "Viết phương trình tiếp tuyến của đồ thị hàm số $f(x) = x^2 - 2x + 3$ tại điểm có hoành độ $x_0 = 2$ (biết từ định nghĩa $f'(2) = 2$).",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Lời giải điền khuyết",
+        "lines": [
+          {
+            "text": "Tìm tung độ tiếp điểm: $y_0 = f(2) = 2^2 - 2\\cdot 2 + 3 = \\placeholder[s1]{}$."
+          },
+          {
+            "text": "Hệ số góc tiếp tuyến là $k = f'(2) = 2$."
+          },
+          {
+            "text": "Phương trình tiếp tuyến: $y = 2(x - 2) + \\placeholder[s2]{} \\iff y = \\placeholder[s3]{}$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "3"
+            ],
+            "bank": [
+              "3",
+              "1",
+              "2x - 1",
+              "2x + 1",
+              "2x - 4"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "3"
+            ],
+            "bank": [
+              "3",
+              "1",
+              "2x - 1",
+              "2x + 1",
+              "2x - 4"
+            ]
+          },
+          "s3": {
+            "accepted": [
+              "2x - 1"
+            ],
+            "bank": [
+              "3",
+              "1",
+              "2x - 1",
+              "2x + 1",
+              "2x - 4"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Thay $x = 2$ vào $x^2 - 2x + 3$.",
+      "Thay $x_0 = 2, y_0 = 3, k = 2$ vào $y = k(x - x_0) + y_0$.",
+      "Thu gọn $2x - 4 + 3$."
+    ],
+    "solution": {
+      "text": "$y_0 = f(2) = 3$, $k = f'(2) = 2$. Tiếp tuyến: $y = 2(x-2)+3 = 2x - 1$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác! Luôn kiểm tra lại tiếp tuyến đi qua $M(2;3)$: $2(2)-1=3$ đúng!",
+      "diagnostic_explanation": "Mọi bài tiếp tuyến tại điểm $x_0$ chỉ cần 3 số: $x_0, f(x_0), f'(x_0)$."
+    }
+  },
+  {
+    "id": "v2_g11_b31_s2_2",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b31",
+    "stage": 2,
+    "metadata": {
+      "id6": "1D9V1-1",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 9,
+      "difficulty": "van_dung",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 18,
+      "source": "SGK KNTT 2026 - Bài 31",
+      "error_tags": [
+        "tiep_tuyen_song_song"
+      ]
+    },
+    "prompt": {
+      "text": "Tìm điểm $M(x_0; y_0)$ thuộc parabol $y = f(x) = x^2$ sao cho tiếp tuyến tại $M$ **song song** với đường thẳng $d: y = 4x - 5$. (Biết bằng định nghĩa $f'(x_0) = 2x_0$ với mọi $x_0$).",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Lời giải điền khuyết",
+        "lines": [
+          {
+            "text": "Tiếp tuyến tại $M$ song song với $d: y = 4x - 5$ nên có hệ số góc $k = \\placeholder[s1]{}$."
+          },
+          {
+            "text": "Giải phương trình $f'(x_0) = k \\iff 2x_0 = 4 \\iff x_0 = \\placeholder[s2]{}$."
+          },
+          {
+            "text": "Tìm tung độ: $y_0 = f(2) = \\placeholder[s3]{}$. Phương trình tiếp tuyến là $y = 4(x - 2) + 4 = 4x - 4$ (khác $d$, nhận)."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "4"
+            ],
+            "bank": [
+              "4",
+              "-5",
+              "2"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "2"
+            ],
+            "bank": [
+              "1",
+              "2",
+              "4"
+            ]
+          },
+          "s3": {
+            "accepted": [
+              "4"
+            ],
+            "bank": [
+              "2",
+              "4",
+              "8"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Hai đường thẳng song song có cùng hệ số góc.",
+      "Giải $2x_0 = 4$.",
+      "Kiểm tra xem tiếp tuyến tìm được có trùng với $d$ không!"
+    ],
+    "solution": {
+      "text": "$k = 4 \\Rightarrow 2x_0 = 4 \\Rightarrow x_0 = 2 \\Rightarrow y_0 = 4$. Vậy $M(2; 4)$. Tiếp tuyến $y = 4x - 4 \\ne d$ nên thỏa mãn.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Tuyệt vời! Luôn nhớ bước kiểm tra **không trùng** với đường thẳng $d$.",
+      "diagnostic_explanation": "Nếu tiếp tuyến trùng $d$ thì phải loại vì hai đường trùng không gọi là song song."
+    }
+  },
+  {
+    "id": "v2_g11_b31_s2_3",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b31",
+    "stage": 2,
+    "metadata": {
+      "id6": "1D9H1-16",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 9,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 16,
+      "source": "SGK KNTT 2026 - Bài 31",
+      "error_tags": [
+        "y_nghia_vat_li"
+      ]
+    },
+    "prompt": {
+      "text": "Một vật rơi tự do theo phương trình $s(t) = 5t^2$ ($s$ tính bằng mét, $t$ tính bằng giây). Dùng định nghĩa đạo hàm, tính **vận tốc tức thời** của vật tại thời điểm $t_0 = 3$ giây.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Lời giải điền khuyết",
+        "lines": [
+          {
+            "text": "Vận tốc tức thời tại $t_0 = 3$ là $v(3) = s'(3) = \\lim\\limits_{t \\to 3} \\dfrac{s(t) - s(3)}{t - 3}$."
+          },
+          {
+            "text": "Ta có $\\dfrac{5t^2 - 45}{t - 3} = \\dfrac{5(t - 3)(\\placeholder[s1]{})}{t - 3} = 5(t + 3)$."
+          },
+          {
+            "text": "Vậy $v(3) = \\lim\\limits_{t \\to 3} 5(t + 3) = \\placeholder[s2]{}$ (m/s)."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "t + 3"
+            ],
+            "bank": [
+              "t + 3",
+              "t - 3",
+              "30",
+              "45",
+              "15"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "30"
+            ],
+            "bank": [
+              "t + 3",
+              "t - 3",
+              "30",
+              "45",
+              "15"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Đặt $5$ ra ngoài: $5(t^2 - 9) = 5(t-3)(t+3)$.",
+      "Thay $t = 3$ vào $5(t + 3)$.",
+      "Đơn vị vận tốc là m/s."
+    ],
+    "solution": {
+      "text": "$v(3) = s'(3) = \\lim\\limits_{t\\to 3}\\dfrac{5t^2-45}{t-3} = \\lim\\limits_{t\\to 3} 5(t+3) = 30\\text{ m/s}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! Rất khớp với kiến thức Vật lí $v = gt \\approx 10 \\cdot 3 = 30\\text{ m/s}$.",
+      "diagnostic_explanation": "Đừng nhầm quãng đường $s(3) = 45$ m với vận tốc $v(3) = 30$ m/s."
+    }
+  },
+  {
+    "id": "v2_g11_b31_s2_4",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b31",
+    "stage": 2,
+    "metadata": {
+      "id6": "1D9V1-2",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 9,
+      "difficulty": "van_dung",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 18,
+      "source": "SGK KNTT 2026 - Bài 31",
+      "error_tags": [
+        "y_nghia_vat_li"
+      ]
+    },
+    "prompt": {
+      "text": "Một chất điểm chuyển động thẳng với phương trình $s(t) = -t^2 + 6t$ ($t \\ge 0$, $s$ tính bằng mét, $t$ bằng giây). Biết bằng định nghĩa $s'(t_0) = -2t_0 + 6$. Hỏi **tại thời điểm nào vật dừng lại**?",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Lời giải điền khuyết",
+        "lines": [
+          {
+            "text": "Vận tốc tức thời tại thời điểm $t$ là $v(t) = s'(t) = \\placeholder[s1]{}$."
+          },
+          {
+            "text": "Vật dừng lại khi vận tốc tức thời bằng $0$, tức $-2t + 6 = \\placeholder[s2]{}$."
+          },
+          {
+            "text": "Giải phương trình thu được $t = \\placeholder[s3]{}$ (giây)."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "-2t + 6"
+            ],
+            "bank": [
+              "-2t + 6",
+              "2t + 6",
+              "0",
+              "6",
+              "3",
+              "9"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "0"
+            ],
+            "bank": [
+              "-2t + 6",
+              "2t + 6",
+              "0",
+              "6",
+              "3",
+              "9"
+            ]
+          },
+          "s3": {
+            "accepted": [
+              "3"
+            ],
+            "bank": [
+              "-2t + 6",
+              "2t + 6",
+              "0",
+              "6",
+              "3",
+              "9"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Từ khóa \"dừng lại\" nghĩa là $v(t) = 0$.",
+      "Giải $-2t + 6 = 0$.",
+      "Kiểm tra $t \\ge 0$."
+    ],
+    "solution": {
+      "text": "$v(t) = s'(t) = -2t + 6$. Vật dừng lại khi $v(t) = 0 \\iff t = 3$ (giây).",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác! Lúc $t=3$ s vật đạt quãng đường xa nhất $s(3)=9$ m rồi quay đầu.",
+      "diagnostic_explanation": "Phân biệt: \"vật quay về vị trí xuất phát\" là $s(t)=0$; còn \"vật dừng lại\" là $v(t)=s'(t)=0$."
+    }
+  },
+  {
+    "id": "v2_g11_b31_s2_5",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b31",
+    "stage": 2,
+    "metadata": {
+      "id6": "1D9H1-17",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 9,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 16,
+      "source": "SGK KNTT 2026 - Bài 31",
+      "error_tags": [
+        "cuong_do_dong_dien"
+      ]
+    },
+    "prompt": {
+      "text": "Điện lượng truyền trong dây dẫn theo thời gian là $Q(t) = t^2 + 2t$ (Coulomb, $t$ tính bằng giây). Dùng định nghĩa đạo hàm, tính **cường độ dòng điện tức thời** tại thời điểm $t_0 = 2$ giây.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Lời giải điền khuyết",
+        "lines": [
+          {
+            "text": "Ta có $Q(2) = 2^2 + 2\\cdot 2 = 8$ (C). Lập tỉ số: $\\dfrac{Q(t) - Q(2)}{t - 2} = \\dfrac{t^2 + 2t - 8}{t - 2}$."
+          },
+          {
+            "text": "Phân tích tử thức: $t^2 + 2t - 8 = (t - 2)(\\placeholder[s1]{})$."
+          },
+          {
+            "text": "Vậy cường độ dòng điện tức thời là $I(2) = Q'(2) = \\lim\\limits_{t \\to 2} (t + 4) = \\placeholder[s2]{}$ (A)."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "t + 4"
+            ],
+            "bank": [
+              "t + 4",
+              "t - 4",
+              "6",
+              "8",
+              "4"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "6"
+            ],
+            "bank": [
+              "t + 4",
+              "t - 4",
+              "6",
+              "8",
+              "4"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Kiểm tra tích $(t - 2)(t + 4) = t^2 + 2t - 8$.",
+      "Khử nhân tử $(t - 2)$.",
+      "Thay $t = 2$ vào $t + 4$."
+    ],
+    "solution": {
+      "text": "$I(2) = Q'(2) = \\lim\\limits_{t\\to 2}\\dfrac{(t-2)(t+4)}{t-2} = \\lim\\limits_{t\\to 2}(t+4) = 6\\text{ A}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! Tốc độ truyền điện lượng chính là cường độ dòng điện $I(t)=Q'(t)$.",
+      "diagnostic_explanation": "Đơn vị của cường độ dòng điện là Ampe (A)."
+    }
+  },
+  {
+    "id": "v2_g11_b31_s2_6",
+    "type": "mcq",
+    "status": "published",
+    "topic_id": "g11-b31",
+    "stage": 2,
+    "metadata": {
+      "id6": "1D9V1-3",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 9,
+      "difficulty": "van_dung",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 18,
+      "source": "SGK KNTT 2026 - Bài 31",
+      "error_tags": [
+        "tiep_tuyen_vuong_goc"
+      ]
+    },
+    "prompt": {
+      "text": "Tiếp tuyến của đồ thị hàm số $y = f(x)$ tại $M_0$ **vuông góc** với đường thẳng $d: y = -\\dfrac{1}{3}x + 2$. Giá trị của $f'(x_0)$ bằng:",
+      "assets": []
+    },
+    "interaction_data": {
+      "layout": "grid",
+      "options": [
+        {
+          "id": "A",
+          "text": "$3$",
+          "is_true": true
+        },
+        {
+          "id": "B",
+          "text": "$-3$",
+          "is_true": false
+        },
+        {
+          "id": "C",
+          "text": "$\\dfrac{1}{3}$",
+          "is_true": false
+        },
+        {
+          "id": "D",
+          "text": "$-\\dfrac{1}{3}$",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Hai đường thẳng vuông góc khi tích hai hệ số góc bằng $-1$: $k_1 \\cdot k_2 = -1$.",
+      "Hệ số góc của $d$ là $k_d = -\\dfrac{1}{3}$.",
+      "Giải $f'(x_0) \\cdot \\left(-\\dfrac{1}{3}\\right) = -1$."
+    ],
+    "solution": {
+      "text": "Vì tiếp tuyến $\\perp d$ nên $f'(x_0) \\cdot \\left(-\\dfrac{1}{3}\\right) = -1 \\Rightarrow f'(x_0) = 3$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! Đảo ngược và đổi dấu: $-\\dfrac{1}{3} \\to +3$.",
+      "diagnostic_explanation": "Rất nhiều bạn quên đổi dấu hoặc quên nghịch đảo."
+    }
+  },
+  {
+    "id": "v2_g11_b31_s2_7",
+    "type": "swipe_true_false",
+    "status": "published",
+    "topic_id": "g11-b31",
+    "stage": 2,
+    "metadata": {
+      "id6": "1D9V1-4",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 9,
+      "difficulty": "van_dung",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 18,
+      "source": "SGK KNTT 2026 - Bài 31",
+      "error_tags": [
+        "tong_hop_tiep_tuyen"
+      ]
+    },
+    "prompt": {
+      "text": "Cho hàm số $f(x) = x^2 - 4x + 5$. Hoàn thành bảng tính nhanh tại $x_0 = 3$ rồi xét Đúng/Sai 4 mệnh đề:",
+      "assets": []
+    },
+    "interaction_data": {
+      "proof_gate": {
+        "title": "Tính nhanh tại $x_0 = 3$",
+        "lines": [
+          {
+            "text": "$f(3) = 9 - 12 + 5 = \\placeholder[g1]{}$; tỉ số $\\dfrac{f(x) - f(3)}{x - 3} = \\dfrac{x^2 - 4x + 3}{x - 3} = x - 1$."
+          },
+          {
+            "text": "Do đó $f'(3) = \\lim\\limits_{x \\to 3} (x - 1) = \\placeholder[g2]{}$."
+          }
+        ],
+        "slots": {
+          "g1": {
+            "accepted": [
+              "2"
+            ],
+            "bank": [
+              "2",
+              "3",
+              "5",
+              "1"
+            ]
+          },
+          "g2": {
+            "accepted": [
+              "2"
+            ],
+            "bank": [
+              "2",
+              "3",
+              "5",
+              "1"
+            ]
+          }
+        }
+      },
+      "statements": [
+        {
+          "stmt_id": "a",
+          "text": "Tiếp điểm trên đồ thị là $M(3; 2)$.",
+          "is_true": true
+        },
+        {
+          "stmt_id": "b",
+          "text": "Hệ số góc tiếp tuyến tại $M$ bằng $2$.",
+          "is_true": true
+        },
+        {
+          "stmt_id": "c",
+          "text": "Phương trình tiếp tuyến tại $M$ là $y = 2x - 4$.",
+          "is_true": true
+        },
+        {
+          "stmt_id": "d",
+          "text": "Tiếp tuyến tại $M$ đi qua gốc tọa độ $O(0; 0)$.",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Tính $f(3) = 2$ và $f'(3) = 2$.",
+      "Tiếp tuyến: $y = 2(x - 3) + 2 = 2x - 4$.",
+      "Thay $x = 0$ vào $y = 2x - 4$ được $y = -4 \\ne 0$."
+    ],
+    "solution": {
+      "text": "$M(3;2)$ (a Đúng); $k=f'(3)=2$ (b Đúng); $y=2(x-3)+2=2x-4$ (c Đúng); thay $x=0\\Rightarrow y=-4\\ne 0$ nên không qua $O$ (d Sai).",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Tuyệt vời! Nắm chắc cả tính định nghĩa lẫn viết phương trình tiếp tuyến.",
+      "diagnostic_explanation": "Kiểm tra nhanh điểm thuộc đường thẳng luôn bằng cách thay trực tiếp tọa độ $(x; y)$."
+    }
+  },
+  {
+    "id": "v2_g11_b31_s3_1",
+    "type": "spot_the_mistake",
+    "status": "published",
+    "topic_id": "g11-b31",
+    "stage": 3,
+    "metadata": {
+      "id6": "1D9V1-5",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 9,
+      "difficulty": "van_dung",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 20,
+      "source": "SGK KNTT 2026 - Bài 31",
+      "error_tags": [
+        "sai_dau_tiep_tuyen"
+      ]
+    },
+    "prompt": {
+      "text": "Viết phương trình tiếp tuyến của đồ thị $y = f(x)$ tại $M(2; 5)$, biết $f'(2) = -3$. **Bài giải này sai từ bước nào?**",
+      "assets": []
+    },
+    "interaction_data": {
+      "solution_lines": [
+        {
+          "id": "l1",
+          "content": "Tiếp điểm là $M(2; 5)$ nên $x_0 = 2, f(x_0) = 5$."
+        },
+        {
+          "id": "l2",
+          "content": "Hệ số góc tiếp tuyến là $k = f'(2) = -3$."
+        },
+        {
+          "id": "l3",
+          "content": "Phương trình tiếp tuyến: $y = -3(x + 2) + 5$."
+        },
+        {
+          "id": "l4",
+          "content": "Thu gọn được $y = -3x - 1$."
+        }
+      ],
+      "mistake_line_id": "l3"
+    },
+    "socratic_hints": [
+      "So sánh dòng 3 với công thức chuẩn $y = f'(x_0)(x - x_0) + f(x_0)$.",
+      "Với $x_0 = 2$, trong ngoặc phải là $(x - 2)$ hay $(x + 2)$?",
+      "Dòng 3 sai dấu ngay trong ngoặc."
+    ],
+    "solution": {
+      "text": "Dòng 3 sai vì viết $(x + 2)$ thay vì $(x - 2)$. Phương trình đúng là $y = -3(x - 2) + 5 = -3x + 11$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Bắt lỗi quá chuẩn! Kiểm tra lại $M(2;5)$: $-3(2)+11 = 5$.",
+      "diagnostic_explanation": "Lỗi sai dấu $(x + x_0)$ là lỗi phổ biến nhất khi viết PT tiếp tuyến."
+    }
+  },
+  {
+    "id": "v2_g11_b31_s3_2",
+    "type": "spot_the_mistake",
+    "status": "published",
+    "topic_id": "g11-b31",
+    "stage": 3,
+    "metadata": {
+      "id6": "1D9V1-6",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 9,
+      "difficulty": "van_dung",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 20,
+      "source": "SGK KNTT 2026 - Bài 31",
+      "error_tags": [
+        "nham_f_va_fprime"
+      ]
+    },
+    "prompt": {
+      "text": "Viết phương trình tiếp tuyến của đồ thị $y = x^2$ tại điểm $M(3; 9)$. **Bài giải này sai từ bước nào?**",
+      "assets": []
+    },
+    "interaction_data": {
+      "solution_lines": [
+        {
+          "id": "l1",
+          "content": "Tiếp điểm có hoành độ $x_0 = 3$ và tung độ $y_0 = 9$."
+        },
+        {
+          "id": "l2",
+          "content": "Tính $f'(3) = \\lim\\limits_{x\\to 3}\\dfrac{x^2 - 9}{x - 3} = \\lim\\limits_{x\\to 3}(x + 3) = 6$."
+        },
+        {
+          "id": "l3",
+          "content": "Áp dụng công thức tiếp tuyến: $y = 9(x - 3) + 6$."
+        },
+        {
+          "id": "l4",
+          "content": "Thu gọn: $y = 9x - 21$."
+        }
+      ],
+      "mistake_line_id": "l3"
+    },
+    "socratic_hints": [
+      "Dòng 1 và 2 đã tính đúng $y_0 = 9$ và $f'(3) = 6$.",
+      "Thế vào $y = f'(x_0)(x - x_0) + f(x_0)$, đâu là hệ số góc và đâu là tung độ?",
+      "Dòng 3 đã tráo nhầm $f(3)$ và $f'(3)$!"
+    ],
+    "solution": {
+      "text": "Dòng 3 tráo vị trí của $f'(3) = 6$ và $f(3) = 9$. Đúng phải là $y = 6(x - 3) + 9 = 6x - 9$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! Đọc kỹ xem số nào là $k=f'(x_0)$ và số nào là $y_0=f(x_0)$.",
+      "diagnostic_explanation": "Mẹo kiểm tra: thử lại $x = 3$ vào dòng 4: $9(3)-21 = 6 \\ne 9$ nên phát hiện sai ngay."
+    }
+  },
+  {
+    "id": "v2_g11_b31_s3_3",
+    "type": "spot_the_mistake",
+    "status": "published",
+    "topic_id": "g11-b31",
+    "stage": 3,
+    "metadata": {
+      "id6": "1D9V1-7",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 9,
+      "difficulty": "van_dung",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 20,
+      "source": "SGK KNTT 2026 - Bài 31",
+      "error_tags": [
+        "sai_gioi_han_trai_phai"
+      ]
+    },
+    "prompt": {
+      "text": "Xét hàm số $f(x) = |x|$ tại $x_0 = 0$. **Bài giải này sai từ bước nào?**",
+      "assets": []
+    },
+    "interaction_data": {
+      "solution_lines": [
+        {
+          "id": "l1",
+          "content": "Ta có $f(0) = |0| = 0$ và hàm số liên tục tại $x_0 = 0$."
+        },
+        {
+          "id": "l2",
+          "content": "Tỉ số số gia là $\\dfrac{f(x) - f(0)}{x - 0} = \\dfrac{|x|}{x}$ với $x \\ne 0$."
+        },
+        {
+          "id": "l3",
+          "content": "Vì $\\lim\\limits_{x \\to 0^+} \\dfrac{|x|}{x} = \\lim\\limits_{x \\to 0^+} \\dfrac{x}{x} = 1$, nên kết luận $f'(0) = 1$."
+        },
+        {
+          "id": "l4",
+          "content": "Vậy $y = |x|$ có đạo hàm tại $x_0 = 0$ bằng $1$."
+        }
+      ],
+      "mistake_line_id": "l3"
+    },
+    "socratic_hints": [
+      "Muốn tồn tại $\\lim\\limits_{x \\to 0}$, phải xét cả giới hạn bên phải **và** giới hạn bên trái.",
+      "Khi $x \\to 0^-$ thì $|x| = -x$, nên $\\dfrac{|x|}{x} = -1$.",
+      "Dòng 3 vội kết luận mà bỏ qua giới hạn trái."
+    ],
+    "solution": {
+      "text": "Dòng 3 sai vì chưa kiểm tra giới hạn trái: $\\lim\\limits_{x\\to 0^-}\\dfrac{|x|}{x} = -1 \\ne 1 = \\lim\\limits_{x\\to 0^+}\\dfrac{|x|}{x}$. Do đó $y = |x|$ **không có đạo hàm** tại $x_0 = 0$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác! Đồ thị $y=|x|$ có \"đỉnh nhọn\" tại $O$ nên không có tiếp tuyến duy nhất.",
+      "diagnostic_explanation": "Hàm chứa dấu giá trị tuyệt đối hoặc hàm tách nhánh luôn phải xét 2 giới hạn một bên."
+    }
+  },
+  {
+    "id": "v2_g11_b31_s3_4",
+    "type": "counterexample_hunter",
+    "status": "published",
+    "topic_id": "g11-b31",
+    "stage": 3,
+    "metadata": {
+      "id6": "1D9V1-8",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 9,
+      "difficulty": "van_dung",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 20,
+      "source": "SGK KNTT 2026 - Bài 31",
+      "error_tags": [
+        "phan_vi_du"
+      ]
+    },
+    "prompt": {
+      "text": "Hàm số nào sau đây là **phản ví dụ** bác bỏ mệnh đề sai: *\"Mọi hàm số liên tục tại $x_0$ đều có đạo hàm tại $x_0$.\"*",
+      "assets": []
+    },
+    "interaction_data": {
+      "candidates": [
+        {
+          "id": "c1",
+          "is_counterexample": true,
+          "content": "$f(x) = |x - 2|$ tại $x_0 = 2$"
+        },
+        {
+          "id": "c2",
+          "is_counterexample": false,
+          "content": "$f(x) = x^2 - 4$ tại $x_0 = 2$"
+        },
+        {
+          "id": "c3",
+          "is_counterexample": false,
+          "content": "$f(x) = 3x + 1$ tại $x_0 = 2$"
+        },
+        {
+          "id": "c4",
+          "is_counterexample": false,
+          "content": "$f(x) = \\dfrac{1}{x - 2}$ tại $x_0 = 2$"
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Phản ví dụ phải **liên tục** tại $x_0 = 2$ NHƯNG **không có đạo hàm** tại $x_0 = 2$.",
+      "Loại c4 vì không liên tục (không xác định) tại $x = 2$.",
+      "Chọn hàm có điểm gãy nhọn tại $x = 2$."
+    ],
+    "solution": {
+      "text": "$f(x) = |x - 2|$ liên tục tại $x_0 = 2$ (vì $f(2)=0$), nhưng giới hạn phải là $+1$ còn giới hạn trái là $-1$, nên không có đạo hàm tại $x_0 = 2$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! Đừng nhầm với c4 (gián đoạn sẵn rồi nên không bác bỏ được mệnh đề).",
+      "diagnostic_explanation": "Phản ví dụ của \"$P \\Rightarrow Q$\" phải thỏa $P$ đúng và $Q$ sai."
+    }
+  },
+  {
+    "id": "v2_g11_b31_s3_5",
+    "type": "noise_filter_sufficiency",
+    "status": "published",
+    "topic_id": "g11-b31",
+    "stage": 3,
+    "metadata": {
+      "id6": "1D9V1-9",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 9,
+      "difficulty": "van_dung",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 20,
+      "source": "SGK KNTT 2026 - Bài 31",
+      "error_tags": [
+        "loc_nhieu"
+      ]
+    },
+    "prompt": {
+      "text": "Để viết **phương trình tiếp tuyến** của đồ thị $y = f(x)$ tại tiếp điểm $M(x_0; y_0)$, hãy chọn **đúng các dữ kiện cần thiết** (bỏ qua dữ kiện nhiễu):",
+      "assets": []
+    },
+    "interaction_data": {
+      "segments": [
+        {
+          "id": "d1",
+          "text": "Hoành độ tiếp điểm $x_0 = 2$.",
+          "is_essential": true
+        },
+        {
+          "id": "d2",
+          "text": "Tung độ tiếp điểm $f(2) = 5$.",
+          "is_essential": true
+        },
+        {
+          "id": "d3",
+          "text": "Đạo hàm tại tiếp điểm $f'(2) = 3$.",
+          "is_essential": true
+        },
+        {
+          "id": "d4",
+          "text": "Hàm số $f$ nhận giá trị $f(0) = 1$.",
+          "is_essential": false
+        },
+        {
+          "id": "d5",
+          "text": "Đồ thị được vẽ trên giấy kẻ ô vuông màu xanh.",
+          "is_essential": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Nhìn lại công thức: $y = f'(x_0)(x - x_0) + f(x_0)$.",
+      "Chỉ cần đúng 3 thông số tại $x_0 = 2$.",
+      "Loại $f(0)$ và thông tin hình thức."
+    ],
+    "solution": {
+      "text": "Ba dữ kiện đủ là $x_0 = 2$, $f(2) = 5$, và $f'(2) = 3$. Giá trị $f(0)$ không tham gia vào công thức tiếp tuyến tại $x_0 = 2$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Lọc nhiễu siêu chuẩn!",
+      "diagnostic_explanation": "Không bị dữ kiện thừa $f(0)$ đánh lạc hướng."
+    }
+  },
+  {
+    "id": "v2_g11_b31_s3_6",
+    "type": "ordering_steps",
+    "status": "published",
+    "topic_id": "g11-b31",
+    "stage": 3,
+    "metadata": {
+      "id6": "1D9V1-10",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 9,
+      "difficulty": "van_dung",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 20,
+      "source": "SGK KNTT 2026 - Bài 31",
+      "error_tags": [
+        "quy_trinh_tiep_tuyen"
+      ]
+    },
+    "prompt": {
+      "text": "Sắp xếp đúng thứ tự $4$ bước để **viết phương trình tiếp tuyến** của đồ thị $y = f(x)$ tại điểm có hoành độ $x_0$:",
+      "assets": []
+    },
+    "interaction_data": {
+      "steps": [
+        {
+          "id": "st1",
+          "content": "Tính tung độ tiếp điểm $y_0 = f(x_0)$."
+        },
+        {
+          "id": "st2",
+          "content": "Tính hệ số góc $k = f'(x_0) = \\lim\\limits_{x \\to x_0}\\dfrac{f(x) - f(x_0)}{x - x_0}$."
+        },
+        {
+          "id": "st3",
+          "content": "Lập phương trình tiếp tuyến $y = k(x - x_0) + y_0$."
+        },
+        {
+          "id": "st4",
+          "content": "Thu gọn về dạng $y = ax + b$ và kết luận."
+        }
+      ],
+      "correct_order": [
+        "st1",
+        "st2",
+        "st3",
+        "st4"
+      ]
+    },
+    "socratic_hints": [
+      "Muốn lập tỉ số $\\dfrac{f(x)-f(x_0)}{x-x_0}$ thì phải có $f(x_0)$ trước.",
+      "Sau đó tính hệ số góc $k = f'(x_0)$.",
+      "Cuối cùng thay vào phương trình và thu gọn."
+    ],
+    "solution": {
+      "text": "Thứ tự chuẩn: Tính $y_0 = f(x_0)$ $\\to$ Tính $k = f'(x_0)$ $\\to$ Lập $y = k(x-x_0)+y_0$ $\\to$ Thu gọn & kết luận.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Quy trình mạch lạc 100%!",
+      "diagnostic_explanation": "Tạo thói quen làm đúng 4 bước này bạn sẽ không bao giờ mất điểm trình bày."
+    }
+  },
+  {
+    "id": "v2_g11_b31_s3_7",
+    "type": "bucket_sorting",
+    "status": "published",
+    "topic_id": "g11-b31",
+    "stage": 3,
+    "metadata": {
+      "id6": "1D9V1-11",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 9,
+      "difficulty": "van_dung",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 20,
+      "source": "SGK KNTT 2026 - Bài 31",
+      "error_tags": [
+        "kha_vi_tai_diem"
+      ]
+    },
+    "prompt": {
+      "text": "Phân loại các hàm số sau tại điểm $x_0 = 0$ vào nhóm **Có đạo hàm tại $x_0 = 0$** hoặc **Không có đạo hàm tại $x_0 = 0$**:",
+      "assets": []
+    },
+    "interaction_data": {
+      "buckets": [
+        {
+          "id": "co",
+          "label": "Có đạo hàm tại 0"
+        },
+        {
+          "id": "khong",
+          "label": "Không có đạo hàm tại 0"
+        }
+      ],
+      "items": [
+        {
+          "id": "k1",
+          "correct_bucket_id": "co",
+          "content": "$f(x) = x^2$"
+        },
+        {
+          "id": "k2",
+          "correct_bucket_id": "khong",
+          "content": "$f(x) = |x|$"
+        },
+        {
+          "id": "k3",
+          "correct_bucket_id": "co",
+          "content": "$f(x) = 5x - 1$"
+        },
+        {
+          "id": "k4",
+          "correct_bucket_id": "khong",
+          "content": "$f(x) = \\dfrac{1}{x}$"
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Kiểm tra xem hàm có xác định và trơn (không gãy nhọn) tại $x = 0$ không.",
+      "$|x|$ có đỉnh nhọn tại $0$; $\\dfrac{1}{x}$ không xác định tại $0$.",
+      "Xếp đúng 4 hàm."
+    ],
+    "solution": {
+      "text": "$x^2$ ($f'(0)=0$) và $5x-1$ ($f'(0)=5$) có đạo hàm tại $0$. Hàm $|x|$ không có giới hạn hai bên bằng nhau tại $0$; hàm $1/x$ không xác định tại $0$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác! Hiểu rõ cả 2 lý do mất đạo hàm: **gián đoạn** và **gãy nhọn**.",
+      "diagnostic_explanation": "Hàm trơn qua $x_0$ có đạo hàm; hàm đứt hoặc nhọn tại $x_0$ thì không."
+    }
+  },
+  {
+    "id": "v2_g11_b31_s4_1",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b31",
+    "stage": 4,
+    "metadata": {
+      "id6": "1D9C1-1",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 9,
+      "difficulty": "van_dung_cao",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 25,
+      "source": "Đề phát triển Bài 31 - Tham số m",
+      "error_tags": [
+        "tham_so_m"
+      ]
+    },
+    "prompt": {
+      "text": "Cho hàm số $f(x) = x^2 + mx - 1$. Tìm tham số $m$ sao cho tiếp tuyến của đồ thị tại điểm có hoành độ $x_0 = 1$ **song song** với đường thẳng $d: y = 5x + 2$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Lời giải điền khuyết",
+        "lines": [
+          {
+            "text": "Tính $f(1) = m$ và $f(x) - f(1) = x^2 + mx - 1 - m = (x - 1)(x + 1 + m)$."
+          },
+          {
+            "text": "Do đó $f'(1) = \\lim\\limits_{x \\to 1} (x + 1 + m) = \\placeholder[s1]{}$."
+          },
+          {
+            "text": "Tiếp tuyến song song với $d: y = 5x + 2$ nên $f'(1) = 5 \\iff m + 2 = 5 \\iff m = \\placeholder[s2]{}$."
+          },
+          {
+            "text": "Kiểm tra tung độ tiếp điểm khi $m = 3$: $f(1) = 3$, PT tiếp tuyến là $y = 5(x - 1) + 3 = \\placeholder[s3]{}$ (khác $d$, nhận)."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "m + 2"
+            ],
+            "bank": [
+              "m + 2",
+              "m + 1",
+              "3",
+              "5",
+              "5x - 2",
+              "5x + 2"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "3"
+            ],
+            "bank": [
+              "m + 2",
+              "m + 1",
+              "3",
+              "5",
+              "5x - 2",
+              "5x + 2"
+            ]
+          },
+          "s3": {
+            "accepted": [
+              "5x - 2"
+            ],
+            "bank": [
+              "m + 2",
+              "m + 1",
+              "3",
+              "5",
+              "5x - 2",
+              "5x + 2"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Nhóm $x^2 - 1 + m(x - 1) = (x - 1)(x + 1 + m)$.",
+      "Thay $x = 1$ vào $x + 1 + m$.",
+      "Giải $m + 2 = 5$ và kiểm tra không trùng với $y = 5x + 2$."
+    ],
+    "solution": {
+      "text": "$f'(1) = m + 2$. Tiếp tuyến song song $d \\Rightarrow m + 2 = 5 \\Rightarrow m = 3$. Khi đó $y = 5(x-1)+3 = 5x - 2 \\ne 5x+2$ nên nhận $m = 3$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! Rất vững vàng với bài tham số $m$ bằng định nghĩa.",
+      "diagnostic_explanation": "Nhớ kiểm tra điều kiện **không trùng** đường thẳng $d$ khi làm bài song song."
+    }
+  },
+  {
+    "id": "v2_g11_b31_s4_2",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b31",
+    "stage": 4,
+    "metadata": {
+      "id6": "1D9C1-2",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 9,
+      "difficulty": "van_dung_cao",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 25,
+      "source": "Đề phát triển Bài 31 - Tham số m",
+      "error_tags": [
+        "tham_so_m",
+        "kha_vi_ham_tach_nhanh"
+      ]
+    },
+    "prompt": {
+      "text": "Cho hàm số tách nhánh $f(x) = \\begin{cases} x^2 & \\text{khi } x \\ge 1 \\\\ mx - 1 & \\text{khi } x < 1 \\end{cases}$. Tìm tham số $m$ để hàm số **có đạo hàm tại $x_0 = 1$**.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Lời giải điền khuyết",
+        "lines": [
+          {
+            "text": "Điều kiện cần: $f$ phải **liên tục** tại $x_0 = 1$, tức $\\lim\\limits_{x \\to 1^-} f(x) = f(1) \\iff m - 1 = 1 \\iff m = \\placeholder[s1]{}$."
+          },
+          {
+            "text": "Thử lại với $m = 2$: giới hạn phải $\\lim\\limits_{x \\to 1^+} \\dfrac{x^2 - 1}{x - 1} = \\placeholder[s2]{}$."
+          },
+          {
+            "text": "Giới hạn trái: $\\lim\\limits_{x \\to 1^-} \\dfrac{(2x - 1) - 1}{x - 1} = \\lim\\limits_{x \\to 1^-} \\dfrac{2(x - 1)}{x - 1} = \\placeholder[s3]{}$."
+          },
+          {
+            "text": "Vì hai giới hạn bằng nhau ($2 = 2$) nên $f'(1) = 2$. Vậy $m = \\placeholder[s4]{}$ thỏa mãn."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "2"
+            ],
+            "bank": [
+              "1",
+              "2",
+              "0"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "2"
+            ],
+            "bank": [
+              "1",
+              "2",
+              "4"
+            ]
+          },
+          "s3": {
+            "accepted": [
+              "2"
+            ],
+            "bank": [
+              "0",
+              "1",
+              "2"
+            ]
+          },
+          "s4": {
+            "accepted": [
+              "2"
+            ],
+            "bank": [
+              "1",
+              "2",
+              "3"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Có đạo hàm $\\Rightarrow$ phải liên tục trước.",
+      "Giải $m - 1 = 1^2 = 1$ tìm được $m = 2$.",
+      "Kiểm tra cả đạo hàm phải và đạo hàm trái khi $m = 2$."
+    ],
+    "solution": {
+      "text": "Điều kiện cần (liên tục tại $1$): $m - 1 = 1 \\Rightarrow m = 2$. Thử lại với $m = 2$, giới hạn phải và trái của $\\dfrac{f(x)-f(1)}{x-1}$ đều bằng $2$. Vậy $m = 2$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Tuyệt vời! Nhiều bạn quên bước thử lại đạo hàm trái–phải.",
+      "diagnostic_explanation": "Liên tục chỉ là điều kiện **cần**, không phải điều kiện đủ để có đạo hàm!"
+    }
+  },
+  {
+    "id": "v2_g11_b31_s4_3",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b31",
+    "stage": 4,
+    "metadata": {
+      "id6": "1D9C1-3",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 9,
+      "difficulty": "van_dung_cao",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 25,
+      "source": "SGK KNTT 2026 - Bài 31",
+      "error_tags": [
+        "dien_tich_tiep_tuyen"
+      ]
+    },
+    "prompt": {
+      "text": "Tiếp tuyến của đồ thị hàm số $f(x) = \\dfrac{1}{x}$ tại điểm $M(1; 1)$ (biết bằng định nghĩa $f'(1) = -1$) cắt hai trục tọa độ $Ox, Oy$ lần lượt tại $A$ và $B$. Tính **diện tích tam giác $OAB$**.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Lời giải điền khuyết",
+        "lines": [
+          {
+            "text": "Phương trình tiếp tuyến tại $M(1; 1)$: $y = -1(x - 1) + 1 \\iff y = \\placeholder[s1]{}$."
+          },
+          {
+            "text": "Giao với trục $Ox$ ($y = 0$): $x = 2 \\Rightarrow A(2; 0)$ nên $OA = 2$."
+          },
+          {
+            "text": "Giao với trục $Oy$ ($x = 0$): $y = 2 \\Rightarrow B(0; 2)$ nên $OB = \\placeholder[s2]{}$."
+          },
+          {
+            "text": "Vậy $S_{\\triangle OAB} = \\dfrac{1}{2} OA \\cdot OB = \\placeholder[s3]{}$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "-x + 2"
+            ],
+            "bank": [
+              "-x + 2",
+              "-x - 2",
+              "x + 2"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "2"
+            ],
+            "bank": [
+              "1",
+              "2",
+              "4"
+            ]
+          },
+          "s3": {
+            "accepted": [
+              "2"
+            ],
+            "bank": [
+              "1",
+              "2",
+              "4"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Khai triển $-1(x - 1) + 1 = -x + 2$.",
+      "Thay $x = 0$ tìm $OB$.",
+      "Tính $\\dfrac{1}{2} \\cdot 2 \\cdot 2$."
+    ],
+    "solution": {
+      "text": "Tiếp tuyến $y = -x + 2$ cắt $Ox$ tại $A(2;0)$ và $Oy$ tại $B(0;2)$. Do đó $S_{\\triangle OAB} = \\dfrac{1}{2} \\cdot 2 \\cdot 2 = 2$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Quá hay! Thực tế với mọi điểm $M(x_0; 1/x_0)$ trên $y=1/x$ ($x_0>0$), diện tích tam giác $OAB$ luôn không đổi bằng $2$!",
+      "diagnostic_explanation": "Lưu ý dùng trị tuyệt đối $|x_A|, |y_B|$ nếu tọa độ giao điểm âm."
+    }
+  },
+  {
+    "id": "v2_g11_b31_s4_4",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b31",
+    "stage": 4,
+    "metadata": {
+      "id6": "1D9C1-4",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 9,
+      "difficulty": "van_dung_cao",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 25,
+      "source": "SGK KNTT 2026 - Bài 31",
+      "error_tags": [
+        "y_nghia_vat_li"
+      ]
+    },
+    "prompt": {
+      "text": "Một quả bóng được ném thẳng đứng lên cao từ mặt đất với phương trình độ cao $h(t) = 20t - 5t^2$ ($h$ tính bằng mét, $t$ tính bằng giây, biết bằng định nghĩa $h'(t) = 20 - 10t$). Tính **độ cao cực đại** quả bóng đạt được.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Lời giải điền khuyết",
+        "lines": [
+          {
+            "text": "Vận tốc tức thời của quả bóng là $v(t) = h'(t) = 20 - 10t$."
+          },
+          {
+            "text": "Quả bóng lên đến độ cao cực đại đúng lúc dừng lại: $v(t) = 0 \\iff 20 - 10t = 0 \\iff t = \\placeholder[s1]{}$ (giây)."
+          },
+          {
+            "text": "Thay $t = 2$ vào phương trình độ cao: $h_{\\max} = h(2) = 20\\cdot 2 - 5\\cdot 2^2 = \\placeholder[s2]{}$ (m)."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "2"
+            ],
+            "bank": [
+              "2",
+              "4",
+              "20",
+              "40"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "20"
+            ],
+            "bank": [
+              "2",
+              "4",
+              "20",
+              "40"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Ở đỉnh cao nhất, quả bóng tạm dừng lại nên $v(t) = 0$.",
+      "Giải $20 - 10t = 0$.",
+      "Thay lại vào $h(t)$ chứ không phải $v(t)$."
+    ],
+    "solution": {
+      "text": "$v(t) = 0 \\iff t = 2$ s. Độ cao cực đại $h(2) = 40 - 20 = 20$ m.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! Rất khớp với đỉnh parabol $h(t) = -5(t-2)^2 + 20$.",
+      "diagnostic_explanation": "Chú ý phân biệt thời điểm dừng ($t=2$ s) và thời điểm rơi chạm đất ($t=4$ s)."
+    }
+  },
+  {
+    "id": "v2_g11_b31_s4_5",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b31",
+    "stage": 4,
+    "metadata": {
+      "id6": "1D9C1-5",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 9,
+      "difficulty": "van_dung_cao",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 25,
+      "source": "SGK KNTT 2026 - Bài 31",
+      "error_tags": [
+        "tiep_tuyen_qua_diem_ngoai"
+      ]
+    },
+    "prompt": {
+      "text": "Từ điểm $A(0; -4)$ nằm ngoài parabol $(P): y = x^2$, kẻ được hai tiếp tuyến đến $(P)$ (biết bằng định nghĩa $f'(x_0) = 2x_0$). Tìm **hoành độ hai tiếp điểm** $x_0$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Lời giải điền khuyết",
+        "lines": [
+          {
+            "text": "Phương trình tiếp tuyến tại $M(x_0; x_0^2)$ là $y = 2x_0(x - x_0) + x_0^2 = \\placeholder[s1]{}$."
+          },
+          {
+            "text": "Tiếp tuyến đi qua $A(0; -4)$, thay $x = 0, y = -4$ được: $-4 = \\placeholder[s2]{}$."
+          },
+          {
+            "text": "Giải phương trình thu được $x_0^2 = 4 \\iff x_0 = \\placeholder[s3]{}$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "2x_0 x - x_0^2"
+            ],
+            "bank": [
+              "2x_0 x - x_0^2",
+              "2x_0 x + x_0^2",
+              "-x_0^2",
+              "x_0^2",
+              "\\pm 2",
+              "2"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "-x_0^2"
+            ],
+            "bank": [
+              "2x_0 x - x_0^2",
+              "2x_0 x + x_0^2",
+              "-x_0^2",
+              "x_0^2",
+              "\\pm 2",
+              "2"
+            ]
+          },
+          "s3": {
+            "accepted": [
+              "\\pm 2"
+            ],
+            "bank": [
+              "2x_0 x - x_0^2",
+              "2x_0 x + x_0^2",
+              "-x_0^2",
+              "x_0^2",
+              "\\pm 2",
+              "2"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Khai triển $2x_0 x - 2x_0^2 + x_0^2 = 2x_0 x - x_0^2$.",
+      "Thay $x = 0$ vào phương trình tiếp tuyến.",
+      "Giải $x_0^2 = 4$ có **hai** nghiệm đối nhau!"
+    ],
+    "solution": {
+      "text": "Tiếp tuyến tại $M(x_0; x_0^2)$: $y = 2x_0 x - x_0^2$. Qua $A(0;-4) \\Rightarrow -4 = -x_0^2 \\Rightarrow x_0 = \\pm 2$. (Hai tiếp tuyến là $y = 4x - 4$ và $y = -4x - 4$).",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Xuất sắc! Nhớ lấy đủ cả 2 nghiệm $\\pm 2$ thay vì chỉ $2$.",
+      "diagnostic_explanation": "Điểm $A$ nằm **ngoài** $(P)$ nên không được lấy $x_0 = 0$ làm tiếp điểm."
+    }
+  },
+  {
+    "id": "v2_g11_b31_s4_6",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b31",
+    "stage": 4,
+    "metadata": {
+      "id6": "1D9C1-6",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 9,
+      "difficulty": "van_dung_cao",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 25,
+      "source": "SGK KNTT 2026 - Bài 31",
+      "error_tags": [
+        "tinh_bang_dinh_nghia"
+      ]
+    },
+    "prompt": {
+      "text": "Dùng **định nghĩa đạo hàm**, tính $f'(2)$ của hàm số $f(x) = \\sqrt{2x + 5}$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Lời giải điền khuyết",
+        "lines": [
+          {
+            "text": "Ta có $f(2) = \\sqrt{9} = 3$. Lập tỉ số: $\\dfrac{\\sqrt{2x + 5} - 3}{x - 2}$."
+          },
+          {
+            "text": "Nhân cả tử và mẫu với lượng liên hợp $\\sqrt{2x + 5} + 3$, tử số trở thành $(2x + 5) - 9 = \\placeholder[s1]{}$."
+          },
+          {
+            "text": "Rút gọn nhân tử $(x - 2)$: $\\dfrac{f(x) - f(2)}{x - 2} = \\dfrac{2}{\\sqrt{2x + 5} + 3}$."
+          },
+          {
+            "text": "Lấy giới hạn khi $x \\to 2$: $f'(2) = \\dfrac{2}{3 + 3} = \\placeholder[s2]{}$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "2(x - 2)"
+            ],
+            "bank": [
+              "2(x - 2)",
+              "x - 2",
+              "\\dfrac{1}{3}",
+              "\\dfrac{2}{3}"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "\\dfrac{1}{3}"
+            ],
+            "bank": [
+              "2(x - 2)",
+              "x - 2",
+              "\\dfrac{1}{3}",
+              "\\dfrac{2}{3}"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Tính $(2x + 5) - 9 = 2x - 4 = 2(x - 2)$.",
+      "Khử $(x - 2)$ trên tử và dưới mẫu.",
+      "Thay $x = 2$: $\\sqrt{2\\cdot 2 + 5} + 3 = 3 + 3 = 6$."
+    ],
+    "solution": {
+      "text": "$f'(2) = \\lim\\limits_{x\\to 2}\\dfrac{2(x-2)}{(x-2)(\\sqrt{2x+5}+3)} = \\dfrac{2}{6} = \\dfrac{1}{3}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! Rất vững kỹ thuật nhân lượng liên hợp tính đạo hàm bằng định nghĩa.",
+      "diagnostic_explanation": "Chú ý hệ số $2$ trước $x$ trong căn — rất nhiều bạn quên số $2$ trên tử!"
+    }
+  },
+  {
+    "id": "v2_g11_b31_s4_7",
+    "type": "swipe_true_false",
+    "status": "published",
+    "topic_id": "g11-b31",
+    "stage": 4,
+    "metadata": {
+      "id6": "1D9C1-7",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 9,
+      "difficulty": "van_dung_cao",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 25,
+      "source": "SGK KNTT 2026 - Chốt Bài 31",
+      "error_tags": [
+        "tong_hop_b31"
+      ]
+    },
+    "prompt": {
+      "text": "Cho hàm số $f(x) = \\dfrac{2}{x - 1}$ xác định với $x \\ne 1$. Hoàn thành bước tính đạo hàm bằng định nghĩa tại $x_0 = 3$ rồi xét Đúng/Sai 4 mệnh đề chốt bài:",
+      "assets": []
+    },
+    "interaction_data": {
+      "proof_gate": {
+        "title": "Tính $f(3)$ và $f'(3)$ bằng định nghĩa",
+        "lines": [
+          {
+            "text": "$f(3) = \\dfrac{2}{3 - 1} = \\placeholder[g1]{}$."
+          },
+          {
+            "text": "$\\dfrac{f(x) - f(3)}{x - 3} = \\dfrac{\\tfrac{2}{x-1} - 1}{x - 3} = \\dfrac{3 - x}{(x-1)(x-3)} = -\\dfrac{1}{x - 1}$."
+          },
+          {
+            "text": "Vậy $f'(3) = \\lim\\limits_{x \\to 3} \\left(-\\dfrac{1}{x - 1}\\right) = \\placeholder[g2]{}$."
+          }
+        ],
+        "slots": {
+          "g1": {
+            "accepted": [
+              "1"
+            ],
+            "bank": [
+              "1",
+              "2",
+              "-\\dfrac{1}{2}",
+              "\\dfrac{1}{2}"
+            ]
+          },
+          "g2": {
+            "accepted": [
+              "-\\dfrac{1}{2}"
+            ],
+            "bank": [
+              "1",
+              "2",
+              "-\\dfrac{1}{2}",
+              "\\dfrac{1}{2}"
+            ]
+          }
+        }
+      },
+      "statements": [
+        {
+          "stmt_id": "a",
+          "text": "Tiếp tuyến của đồ thị tại $x_0 = 3$ có hệ số góc là $-\\dfrac{1}{2}$.",
+          "is_true": true
+        },
+        {
+          "stmt_id": "b",
+          "text": "Phương trình tiếp tuyến tại $M(3; 1)$ là $y = -\\dfrac{1}{2}x + \\dfrac{5}{2}$.",
+          "is_true": true
+        },
+        {
+          "stmt_id": "c",
+          "text": "Hàm số đã cho liên tục tại $x_0 = 3$.",
+          "is_true": true
+        },
+        {
+          "stmt_id": "d",
+          "text": "Hàm số có đạo hàm tại $x_0 = 1$.",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "$f(3) = 1$ và $f'(3) = -\\dfrac{1}{2}$.",
+      "Tiếp tuyến: $y = -\\dfrac{1}{2}(x - 3) + 1 = -\\dfrac{1}{2}x + \\dfrac{5}{2}$.",
+      "Hàm không xác định tại $x = 1$ nên không thể có đạo hàm tại $1$."
+    ],
+    "solution": {
+      "text": "(a) Đúng ($f'(3)=-\\dfrac{1}{2}$). (b) Đúng ($y=-\\dfrac{1}{2}(x-3)+1=-\\dfrac{1}{2}x+\\dfrac{5}{2}$). (c) Đúng vì có đạo hàm tại $3$ nên liên tục tại $3$. (d) Sai vì hàm không xác định tại $x=1$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chúc mừng! Bạn đã chinh phục trọn vẹn **Bài 31 – Định nghĩa và ý nghĩa của đạo hàm**!",
+      "diagnostic_explanation": "Không xác định tại $x_0$ thì chắc chắn không liên tục và không có đạo hàm tại $x_0$."
+    }
+  }
+]

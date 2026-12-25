@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 240" width="380" height="240" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
+  <rect width="380" height="240" rx="14" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="190" y="25" text-anchor="middle" font-size="13" font-weight="700" fill="#1E293B">Vòng tuần hoàn đạo hàm sin x &amp; cos x</text>
+
+  <!-- Circle guide -->
+  <circle cx="190" cy="132" r="70" fill="none" stroke="#CBD5E1" stroke-width="2" stroke-dasharray="5 4"/>
+
+  <!-- Clockwise arrow arcs -->
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#0F766E"/>
+    </marker>
+  </defs>
+  <path d="M 226 68 A 72 72 0 0 1 256 102" fill="none" stroke="#0F766E" stroke-width="2.2" marker-end="url(#arr)"/>
+  <path d="M 256 162 A 72 72 0 0 1 226 196" fill="none" stroke="#0F766E" stroke-width="2.2" marker-end="url(#arr)"/>
+  <path d="M 154 196 A 72 72 0 0 1 124 162" fill="none" stroke="#0F766E" stroke-width="2.2" marker-end="url(#arr)"/>
+  <path d="M 124 102 A 72 72 0 0 1 154 68" fill="none" stroke="#0F766E" stroke-width="2.2" marker-end="url(#arr)"/>
+
+  <!-- 4 nodes -->
+  <rect x="148" y="46" width="84" height="32" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="190" y="67" text-anchor="middle" font-size="14" font-style="italic" font-weight="700" fill="#1D4ED8">sin x</text>
+
+  <rect x="234" y="116" width="84" height="32" rx="10" fill="#F0FDFA" stroke="#0F766E" stroke-width="2"/>
+  <text x="276" y="137" text-anchor="middle" font-size="14" font-style="italic" font-weight="700" fill="#0F766E">cos x</text>
+
+  <rect x="148" y="186" width="84" height="32" rx="10" fill="#FEF2F2" stroke="#DC2626" stroke-width="2"/>
+  <text x="190" y="207" text-anchor="middle" font-size="14" font-style="italic" font-weight="700" fill="#B91C1C">−sin x</text>
+
+  <rect x="62" y="116" width="84" height="32" rx="10" fill="#FEF3C7" stroke="#D97706" stroke-width="2"/>
+  <text x="104" y="137" text-anchor="middle" font-size="14" font-style="italic" font-weight="700" fill="#B45309">−cos x</text>
+
+  <!-- Center label -->
+  <text x="190" y="129" text-anchor="middle" font-size="12" font-weight="700" fill="#0F766E">Đạo hàm</text>
+  <text x="190" y="145" text-anchor="middle" font-size="11" fill="#475569">theo chiều kim đồng hồ</text>
+</svg>

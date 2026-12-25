@@ -59,6 +59,14 @@ const TOPIC_CURVE_INDEX = {
   'g11-b26': 1,
   'g11-b27': 3,
   'g11-c7': 5,
+  'g11-b28': 1,
+  'g11-b29': 4,
+  'g11-b30': 2,
+  'g11-c8': 6,
+  'g11-b31': 3,
+  'g11-b32': 5,
+  'g11-b33': 1,
+  'g11-c9': 7,
 };
 
 function getCurveOffsetsForTopic(topicId) {
@@ -896,6 +904,226 @@ const EXTENDED_NODE_META_BY_TOPIC = {
     stage_4: {
       label: '7. Nâng cao, Tham số m & Về đích C7',
       subtitle: 'Tham số m, (SAB)⊥đáy d(B,(SAC)), lăng trụ, chóp cụt & bộ ba tứ diện đều',
+    },
+  },
+  'g11-b28': {
+    stage_1: {
+      label: '1. Lý thuyết & ký hiệu biến cố',
+      subtitle: 'Hợp A∪B, giao AB, xung khắc, độc lập, De Morgan & đọc biểu đồ Ven',
+    },
+    drill: {
+      label: '2. Phản xạ Hợp, Giao & Biểu đồ Ven',
+      subtitle: 'Đọc Ven, phân loại xung khắc, biểu diễn biến cố & loại tập hợp sai',
+    },
+    practice_1: {
+      label: '3. Liệt kê & tính P(A∪B), P(AB)',
+      subtitle: '7 bài điền khuyết đếm cổ điển: xúc xắc, thẻ, xu, Ven, bảng 2×2 & tổ hợp',
+    },
+    stage_2: {
+      label: '4. Nhận biết Biến cố độc lập',
+      subtitle: 'Có/không hoàn lại, bẫy xung khắc ≠ độc lập, phản ví dụ & kiểm chứng',
+    },
+    stage_3: {
+      label: '5. Bắt lỗi, Phản ví dụ & Lọc nhiễu',
+      subtitle: 'Soi lỗi đếm lặp, xếp bước, lọc nhiễu, bảng 2×2 & bài hai xúc xắc',
+    },
+    stage_4: {
+      label: '6. Vận dụng tổng hợp & Về đích',
+      subtitle: 'Bội chung, tham số m, khảo sát lớp, độc lập, proof_gate & mạch công tắc',
+    },
+  },
+  'g11-b29': {
+    stage_1: {
+      label: '1. Lý thuyết công thức cộng',
+      subtitle: 'Xung khắc vs tổng quát, tìm giao P(AB), chỉ A & bất đẳng thức xác suất',
+    },
+    drill: {
+      label: '2. Phản xạ tính nhanh hợp & giao',
+      subtitle: 'Nhẩm thập phân, phân số, đọc Ven xác suất & chặn miền P(A∪B)',
+    },
+    practice_1: {
+      label: '3. Tính xác suất bằng công thức cộng',
+      subtitle: '7 bài guided_proof: lấy bi, bài Tây, chia hết, khảo sát, tìm giao & tổ hợp',
+    },
+    stage_2: {
+      label: '4. Biến cố đối, hiệu & Biểu đồ Ven',
+      subtitle: 'Đọc Ven, đúng 1 biến cố, biến cố đối, tách 3 mảnh & proof_gate Đúng/Sai',
+    },
+    stage_3: {
+      label: '5. Bắt lỗi, Phản ví dụ & Lọc nhiễu',
+      subtitle: 'Soi lỗi P>1 & bài Tây, xếp bước, lọc nhiễu, phản ví dụ & 4 màu bi',
+    },
+    stage_4: {
+      label: '6. Vận dụng cao, Tham số m & Về đích',
+      subtitle: 'Cực trị P(AB), 2 bài tham số m, 200 KH, chọn sách, P(A)=2P(B) & proof_gate',
+    },
+  },
+  'g11-b30': {
+    stage_1: {
+      label: '1. Lý thuyết công thức nhân',
+      subtitle: 'P(AB)=P(A)P(B), biến cố đối, ít nhất 1 & phân biệt độc lập vs xung khắc',
+    },
+    drill: {
+      label: '2. Phản xạ tính nhanh với sơ đồ cây',
+      subtitle: 'Nhẩm thập phân, phân số, dạng ngược, đọc sơ đồ cây & loại bẫy',
+    },
+    practice_1: {
+      label: '3. Hai & ba biến cố độc lập',
+      subtitle: '7 bài guided_proof: 2 xạ thủ, An–Bình, có hoàn lại, bài Tây, 3 cầu thủ & đĩa màu',
+    },
+    stage_2: {
+      label: '4. Phối hợp Cộng, Nhân & Biến cố đối',
+      subtitle: 'Tính 2 cách, dạng ngược, kiểm chứng độc lập, 3 động cơ & proof_gate Đúng/Sai',
+    },
+    stage_3: {
+      label: '5. Bắt lỗi, Phản ví dụ & Lọc nhiễu',
+      subtitle: 'Soi lỗi không hoàn lại & cộng nhầm, xếp bước, lọc nhiễu, 2 đèn & 3 phát bắn',
+    },
+    stage_4: {
+      label: '6. Vận dụng cao, Tham số m & Về đích',
+      subtitle: '2 bài tham số m, tìm n tối thiểu, mạch nối tiếp–song song, Vi-ét & 3 xạ thủ',
+    },
+  },
+  'g11-c8': {
+    stage_1: {
+      label: '1. Lý thuyết tổng hợp C8',
+      subtitle: 'Hợp, giao, xung khắc, độc lập, công thức cộng, công thức nhân & biến cố đối',
+    },
+    drill: {
+      label: '2. Phản xạ nhanh trên Ven, Bảng & Cây',
+      subtitle: 'Đọc nhanh sơ đồ Ven, bảng 2×2, sơ đồ cây, ghép công thức & loại bẫy',
+    },
+    practice_1: {
+      label: '3. Ôn tập Hợp, Giao & Công thức cộng',
+      subtitle: '7 bài guided_proof: lớp học, chia hết, tìm P(AB), đúng 1 biến cố, bi & bài Tây',
+    },
+    stage_2: {
+      label: '4. Ôn tập Công thức nhân & Độc lập',
+      subtitle: '2 xạ thủ, có hoàn lại, 3 bạn giải toán, kiểm chứng bảng 2×2, ngược & proof_gate',
+    },
+    leapfrog: {
+      label: '5. Phối hợp Cộng, Nhân & Thực tế',
+      subtitle: '7 bài guided_proof: mạch điện, 3 động cơ, 2 hộp bi, 3 ngày máy hỏng, tổ & đèn xanh',
+    },
+    stage_3: {
+      label: '6. Bắt lỗi, Phản ví dụ & Lọc nhiễu',
+      subtitle: 'Soi lỗi không hoàn lại & quên trừ giao, phản ví dụ, lọc nhiễu, xếp bước & phân loại',
+    },
+    stage_4: {
+      label: '7. Vận dụng cao, Tham số m & Về đích C8',
+      subtitle: '2 bài tham số m, tìm n tối thiểu, Vi-ét xác suất, mạch điện ngắt & proof_gate chốt chương',
+    },
+  },
+  'g11-b31': {
+    stage_1: {
+      label: '1. Lý thuyết định nghĩa & ý nghĩa',
+      subtitle: 'Giới hạn tỉ số số gia, dạng h→0, tiếp tuyến, v(t₀)=s\'(t₀) & khả vi ⇒ liên tục',
+    },
+    drill: {
+      label: '2. Phản xạ nhận diện & đọc đồ thị',
+      subtitle: 'Đọc f\'(1) từ tiếp tuyến, suy ngược PT, giới hạn tương đương & góc tạo bởi Ox',
+    },
+    practice_1: {
+      label: '3. Tính đạo hàm bằng định nghĩa',
+      subtitle: '7 bài guided_proof: bậc nhất, hằng, x², tam thức, x³, 1/x & √x',
+    },
+    stage_2: {
+      label: '4. Tiếp tuyến & Ý nghĩa vật lí',
+      subtitle: 'PT tiếp tuyến, song song, vuông góc, rơi tự do, dừng lại, I(t)=Q\'(t) & proof_gate',
+    },
+    stage_3: {
+      label: '5. Bắt lỗi, Phản ví dụ & Lọc nhiễu',
+      subtitle: 'Soi lỗi dấu/tráo f và f\'/giới hạn một bên, phản ví dụ |x|, lọc nhiễu & xếp bước',
+    },
+    stage_4: {
+      label: '6. Vận dụng cao, Tham số m & Về đích',
+      subtitle: '2 bài tham số m, diện tích tiếp tuyến, ném thẳng đứng, điểm ngoài, liên hợp & chốt bài',
+    },
+  },
+  'g11-b32': {
+    stage_1: {
+      label: '1. Bảng công thức đạo hàm cơ bản',
+      subtitle: 'Đa thức, √x, 1/x, lượng giác, mũ/lôgarit, tích–thương, hàm hợp & (ax+b)/(cx+d)',
+    },
+    drill: {
+      label: '2. Phản xạ tính đạo hàm nhanh',
+      subtitle: 'Nhẩm nhanh đa thức, phân thức, cos(3x−1), 3^(2x), ghép cặp & loại bẫy hàm hợp',
+    },
+    practice_1: {
+      label: '3. Quy tắc tích, thương & hàm hợp',
+      subtitle: '7 bài guided_proof: (uv)\', (u/v)\', (3x−2)⁴, √u, sin³x, e^u & ln(u)',
+    },
+    stage_2: {
+      label: '4. Giải PT, BPT đạo hàm & Tiếp tuyến',
+      subtitle: 'f\'(x)=0, f\'(x)≤0, tiếp tuyến phân thức, e^(2x), ln x, tan x & proof_gate',
+    },
+    leapfrog: {
+      label: '5. Tổng hợp lượng giác, mũ & lôgarit',
+      subtitle: '7 bài guided_proof: (x−1)e^x, (ln x)/x, tan(2x−π/4), 2^(x²−x), log₂, sin²x+cos2x',
+    },
+    stage_3: {
+      label: '6. Bắt lỗi, Phản ví dụ & Lọc nhiễu',
+      subtitle: 'Soi lỗi quên u\'/sai dấu cos/đảo tử thương, phản ví dụ, lọc nhiễu & xếp bước',
+    },
+    stage_4: {
+      label: '7. Vận dụng cao, Tham số m & Về đích',
+      subtitle: '2 bài tham số m, hàm hợp trừu tượng, tích nhiều nhân tử, y\'+y, k_min & chốt bài',
+    },
+  },
+  'g11-b33': {
+    stage_1: {
+      label: '1. Lý thuyết đạo hàm cấp hai',
+      subtitle: 'Định nghĩa [f\'(x)]\', gia tốc a(t)=s\'\'(t), đơn vị m/s², sin/cos, e^(kx) & phân biệt cấp',
+    },
+    drill: {
+      label: '2. Phản xạ tính nhanh y\'\'',
+      subtitle: 'Đa thức, x⁵, sin(2x), cos(3x−1), ghép e^(−2x)/ln x/1/x, loại bẫy & gia tốc',
+    },
+    practice_1: {
+      label: '3. Tính y\'\' từng bước',
+      subtitle: '7 bài guided_proof: bậc 4, 1/(x−2), phân thức, √(2x+1), ln(3x+2), (2x−1)⁴ & sin²x',
+    },
+    stage_2: {
+      label: '4. Gia tốc tức thời & PT y\'\' = 0',
+      subtitle: 'Chuyển động bậc 3, v tại a=0, phanh xe, giải y\'\'=0/y\'\'<0, dao động & proof_gate',
+    },
+    stage_3: {
+      label: '5. Bắt lỗi, Phản ví dụ & Lọc nhiễu',
+      subtitle: 'Soi lỗi nhầm (y\')²/quên u\' lần 2/thay số sớm, phản ví dụ, lọc nhiễu & xếp bước',
+    },
+    stage_4: {
+      label: '6. Vận dụng cao, Tham số m & Về đích',
+      subtitle: '2 bài tham số m, y\'\'+4y=0, xe^x, ln(x²+1), đạo hàm hàm ẩn & proof_gate chốt bài',
+    },
+  },
+  'g11-c9': {
+    stage_1: {
+      label: '1. Lý thuyết tổng hợp C9',
+      subtitle: 'Định nghĩa, khả vi ⇒ liên tục, hàm hợp, lượng giác, mũ–lôgarit & s → v → a',
+    },
+    drill: {
+      label: '2. Phản xạ nhanh cả chương',
+      subtitle: 'Đọc đồ thị tiếp tuyến, phân thức, sin(2x)+cos(2x), ghép cấp 1–2 & loại bẫy',
+    },
+    practice_1: {
+      label: '3. Định nghĩa & Quy tắc tính đạo hàm',
+      subtitle: '7 bài guided_proof: định nghĩa, tích, thương, √u, cos²(2x), (2x+1)e^(−x) & ln(u/v)',
+    },
+    stage_2: {
+      label: '4. Tiếp tuyến toàn diện',
+      subtitle: 'Tại x₀, song song, vuông góc, diện tích ΔOAB, điểm ngoài, ln(x²+1) & proof_gate',
+    },
+    leapfrog: {
+      label: '5. Đạo hàm cấp hai & Thực tế',
+      subtitle: '7 bài guided_proof: y\'\' phân thức, gia tốc, v_max, I(t)=Q\'(t), con lắc & hãm phanh',
+    },
+    stage_3: {
+      label: '6. Bắt lỗi, Phản ví dụ & Lọc nhiễu',
+      subtitle: 'Soi lỗi quên u\'/nhầm (y\')²/tráo (x₀,y₀), phản ví dụ, lọc nhiễu & xếp bước',
+    },
+    stage_4: {
+      label: '7. Vận dụng cao, Tham số m & Về đích C9',
+      subtitle: '2 bài tham số m, hàm hợp trừu tượng, tích 5 nhân tử, y\'\'−y\'−2y, k_max & chốt chương',
     },
   },
   'g12-c6': {

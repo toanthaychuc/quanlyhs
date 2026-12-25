@@ -1,0 +1,3623 @@
+[
+  {
+    "id": "v2_g11_c9_s1_1",
+    "type": "speed_match",
+    "status": "published",
+    "topic_id": "g11-c9",
+    "stage": 1,
+    "metadata": {
+      "id6": "1D9N1-1",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 9,
+      "difficulty": "nhan_biet",
+      "content_focus": "tong_hop",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Ôn tập C9",
+      "error_tags": [
+        "nham_cong_thuc"
+      ]
+    },
+    "prompt": {
+      "text": "Ghép mỗi **công thức / ý nghĩa trọng tâm Chương IX** với **phát biểu đúng**:",
+      "assets": [
+        "/arena_bank/v2/assets/g11-b31_secant_tangent.svg"
+      ]
+    },
+    "interaction_data": {
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "$\\lim\\limits_{x \\to x_0} \\dfrac{f(x) - f(x_0)}{x - x_0}$",
+          "right": "Đạo hàm $f'(x_0)$ tại điểm $x_0$"
+        },
+        {
+          "id": "p2",
+          "left": "$y = f'(x_0)(x - x_0) + f(x_0)$",
+          "right": "Phương trình tiếp tuyến tại $M_0$"
+        },
+        {
+          "id": "p3",
+          "left": "$v(t) = s'(t)$",
+          "right": "Vận tốc tức thời tại thời điểm $t$"
+        },
+        {
+          "id": "p4",
+          "left": "$a(t) = v'(t) = s''(t)$",
+          "right": "Gia tốc tức thời tại thời điểm $t$"
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Nhìn lại 3 bài của Chương IX: Định nghĩa (B31), Quy tắc (B32), Cấp hai (B33).",
+      "Vận tốc là cấp 1, gia tốc là cấp 2 của quãng đường.",
+      "Ghép đúng 4 cặp."
+    ],
+    "solution": {
+      "text": "Định nghĩa $f'(x_0)$ qua giới hạn tỉ số số gia; PT tiếp tuyến tại $(x_0;f(x_0))$ là $y=f'(x_0)(x-x_0)+f(x_0)$; $v=s'$ và $a=v'=s''$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Nắm vững trọn bộ khung kiến thức Chương IX!",
+      "diagnostic_explanation": "Ba mắt xích: Giới hạn $\\to$ Tiếp tuyến/Vận tốc $\\to$ Gia tốc."
+    }
+  },
+  {
+    "id": "v2_g11_c9_s1_2",
+    "type": "speed_match",
+    "status": "published",
+    "topic_id": "g11-c9",
+    "stage": 1,
+    "metadata": {
+      "id6": "1D9N2-1",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 9,
+      "difficulty": "nhan_biet",
+      "content_focus": "tong_hop",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Ôn tập C9",
+      "error_tags": [
+        "nham_cong_thuc"
+      ]
+    },
+    "prompt": {
+      "text": "Ghép mỗi **hàm hợp** sau với **công thức đạo hàm đúng** ($u = u(x)$):",
+      "assets": [
+        "/arena_bank/v2/assets/g11-b32_chain_flow.svg"
+      ]
+    },
+    "interaction_data": {
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "$(u^n)'$",
+          "right": "$n u^{n-1} \\cdot u'$"
+        },
+        {
+          "id": "p2",
+          "left": "$(\\sqrt{u})'$",
+          "right": "$\\dfrac{u'}{2\\sqrt{u}}$"
+        },
+        {
+          "id": "p3",
+          "left": "$(\\ln u)'$",
+          "right": "$\\dfrac{u'}{u}$"
+        },
+        {
+          "id": "p4",
+          "left": "$(e^u)'$",
+          "right": "$u' e^u$"
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Mọi công thức hàm hợp đều phải nhân thêm $u'$!",
+      "Quan sát sơ đồ bóc hàm hợp từ ngoài vào trong.",
+      "Ghép đúng 4 cặp."
+    ],
+    "solution": {
+      "text": "$(u^n)'=nu^{n-1}u'$; $(\\sqrt{u})'=\\dfrac{u'}{2\\sqrt{u}}$; $(\\ln u)'=\\dfrac{u'}{u}$; $(e^u)'=u'e^u$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Thuộc làu bộ 4 công thức hàm hợp hay dùng nhất!",
+      "diagnostic_explanation": "Luôn nhớ câu thần chú: **bóc ngoài nhân trong**."
+    }
+  },
+  {
+    "id": "v2_g11_c9_s1_3",
+    "type": "mcq",
+    "status": "published",
+    "topic_id": "g11-c9",
+    "stage": 1,
+    "metadata": {
+      "id6": "1D9N2-2",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 9,
+      "difficulty": "nhan_biet",
+      "content_focus": "tong_hop",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Ôn tập C9",
+      "error_tags": [
+        "sai_dau_luong_giac"
+      ]
+    },
+    "prompt": {
+      "text": "Khẳng định nào sau đây **SAI**?",
+      "assets": [
+        "/arena_bank/v2/assets/g11-b32_trig_cycle.svg"
+      ]
+    },
+    "interaction_data": {
+      "layout": "grid",
+      "options": [
+        {
+          "id": "A",
+          "text": "$(\\cos x)' = \\sin x$",
+          "is_true": true
+        },
+        {
+          "id": "B",
+          "text": "$(\\sin x)' = \\cos x$",
+          "is_true": false
+        },
+        {
+          "id": "C",
+          "text": "$(\\tan x)' = \\dfrac{1}{\\cos^2 x}$",
+          "is_true": false
+        },
+        {
+          "id": "D",
+          "text": "$(\\cot x)' = -\\dfrac{1}{\\sin^2 x}$",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Xem lại vòng tuần hoàn dấu của sin và cos.",
+      "Hàm bắt đầu bằng chữ **c** (`cos`, `cot`) luôn mang dấu **trừ**.",
+      "Chọn khẳng định sai."
+    ],
+    "solution": {
+      "text": "$(\\cos x)' = -\\sin x$, không phải $+\\sin x$. Các công thức B, C, D đều đúng.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác! Không bị sai dấu lượng giác.",
+      "diagnostic_explanation": "Mẹo không bao giờ quên: $\\cos' = -\\sin$, $\\cot' = -1/\\sin^2$."
+    }
+  },
+  {
+    "id": "v2_g11_c9_s1_4",
+    "type": "swipe_true_false",
+    "status": "published",
+    "topic_id": "g11-c9",
+    "stage": 1,
+    "metadata": {
+      "id6": "1D9N1-2",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 9,
+      "difficulty": "nhan_biet",
+      "content_focus": "tong_hop",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Ôn tập C9",
+      "error_tags": [
+        "kha_vi_lien_tuc"
+      ]
+    },
+    "prompt": {
+      "text": "Xét tính Đúng/Sai của các mệnh đề lý thuyết tổng hợp sau:",
+      "assets": []
+    },
+    "interaction_data": {
+      "statements": [
+        {
+          "stmt_id": "a",
+          "text": "Nếu $f$ có đạo hàm tại $x_0$ thì $f$ liên tục tại $x_0$.",
+          "is_true": true
+        },
+        {
+          "stmt_id": "b",
+          "text": "Nếu $f$ liên tục tại $x_0$ thì $f$ luôn có đạo hàm tại $x_0$.",
+          "is_true": false
+        },
+        {
+          "stmt_id": "c",
+          "text": "Đạo hàm của $a^x$ ($a>0, a\\ne 1$) là $a^x \\ln a$.",
+          "is_true": true
+        },
+        {
+          "stmt_id": "d",
+          "text": "Đạo hàm cấp hai của $\\sin(\\omega x)$ là $-\\omega^2 \\sin(\\omega x)$.",
+          "is_true": true
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Nhớ phản ví dụ $f(x)=|x|$ tại $x_0=0$ cho câu (b).",
+      "$(a^x)' = a^x \\ln a$ và $(\\sin \\omega x)'' = -\\omega^2 \\sin \\omega x$.",
+      "Vuốt từng mệnh đề."
+    ],
+    "solution": {
+      "text": "(a) Đúng. (b) Sai (phản ví dụ $|x|$ tại $0$). (c) Đúng. (d) Đúng.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác cả 4 mệnh đề!",
+      "diagnostic_explanation": "Liên tục chỉ là điều kiện **cần**, chưa đủ để hàm có đạo hàm."
+    }
+  },
+  {
+    "id": "v2_g11_c9_s1_5",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g11-c9",
+    "stage": 1,
+    "metadata": {
+      "id6": "1D9N2-3",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 9,
+      "difficulty": "nhan_biet",
+      "content_focus": "tong_hop",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Ôn tập C9",
+      "error_tags": [
+        "nham_mu_logarit"
+      ]
+    },
+    "prompt": {
+      "text": "Điền vào chỗ trống để hoàn thành đạo hàm của hàm số mũ và lôgarit cơ số $a$ ($a > 0, a \\ne 1$):",
+      "assets": []
+    },
+    "interaction_data": {
+      "template": "(a^x)' = a^x \\cdot \\placeholder[s1]{} \\quad ; \\quad (\\log_a x)' = \\dfrac{1}{x \\cdot \\placeholder[s2]{}}",
+      "slots": [
+        {
+          "slot_id": "s1",
+          "accepted_answers": [
+            "\\ln a"
+          ]
+        },
+        {
+          "slot_id": "s2",
+          "accepted_answers": [
+            "\\ln a"
+          ]
+        }
+      ],
+      "word_bank": [
+        "\\ln a",
+        "\\log_a e",
+        "a",
+        "e"
+      ],
+      "mode": "drag_drop",
+      "renderer": "inline"
+    },
+    "socratic_hints": [
+      "Cả hai công thức đều có mặt $\\ln a$.",
+      "Hàm mũ nhân $\\ln a$ trên tử, hàm lôgarit nhân $\\ln a$ dưới mẫu.",
+      "Điền 2 ô."
+    ],
+    "solution": {
+      "text": "$(a^x)' = a^x \\ln a$ và $(\\log_a x)' = \\dfrac{1}{x\\ln a}$ (với $x > 0$).",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! Ghi nhớ cặp song sinh $\\ln a$ ở tử vs mẫu.",
+      "diagnostic_explanation": "Thay $a = e$ (với $\\ln e = 1$) ta lập tức thu lại $(e^x)'=e^x$ và $(\\ln x)'=\\tfrac{1}{x}$."
+    }
+  },
+  {
+    "id": "v2_g11_c9_s1_6",
+    "type": "mcq",
+    "status": "published",
+    "topic_id": "g11-c9",
+    "stage": 1,
+    "metadata": {
+      "id6": "1D9N3-1",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 9,
+      "difficulty": "nhan_biet",
+      "content_focus": "tong_hop",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Ôn tập C9",
+      "error_tags": [
+        "nham_y_nghia_co_hoc"
+      ]
+    },
+    "prompt": {
+      "text": "Trong chuyển động thẳng, biết phương trình vận tốc tức thời $v(t)$. Để tìm **gia tốc tức thời $a(t)$**, ta cần thực hiện phép tính nào?",
+      "assets": [
+        "/arena_bank/v2/assets/g11-b33_sva_chain.svg"
+      ]
+    },
+    "interaction_data": {
+      "layout": "grid",
+      "options": [
+        {
+          "id": "A",
+          "text": "$a(t) = v'(t)$",
+          "is_true": true
+        },
+        {
+          "id": "B",
+          "text": "$a(t) = v''(t)$",
+          "is_true": false
+        },
+        {
+          "id": "C",
+          "text": "$a(t) = [v(t)]^2$",
+          "is_true": false
+        },
+        {
+          "id": "D",
+          "text": "$a(t) = \\dfrac{v(t)}{t}$",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Đọc kỹ giả thiết: đề cho **$v(t)$** chứ không phải $s(t)$!",
+      "Nhìn lại sơ đồ $s \\to v \\to a$.",
+      "Chọn A."
+    ],
+    "solution": {
+      "text": "Vì $v(t)$ đã là đạo hàm cấp 1 của $s(t)$, nên gia tốc là $a(t) = v'(t)$ (chỉ đạo hàm 1 lần nữa).",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Rất tỉnh táo! Rất nhiều bạn thấy chữ \"gia tốc\" là auto đạo hàm 2 lần kể cả khi đề cho $v(t)$.",
+      "diagnostic_explanation": "Sơ đồ: từ $s(t)$ xuống $a(t)$ là **2 lần**, từ $v(t)$ xuống $a(t)$ là **1 lần**."
+    }
+  },
+  {
+    "id": "v2_g11_c9_s1_7",
+    "type": "bucket_sorting",
+    "status": "published",
+    "topic_id": "g11-c9",
+    "stage": 1,
+    "metadata": {
+      "id6": "1D9N2-4",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 9,
+      "difficulty": "nhan_biet",
+      "content_focus": "tong_hop",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Ôn tập C9",
+      "error_tags": [
+        "phan_loai_cong_thuc"
+      ]
+    },
+    "prompt": {
+      "text": "Phân loại các đạo hàm sau vào nhóm **Luôn dương (trên TXĐ)** hoặc **Luôn âm (trên TXĐ)**:",
+      "assets": []
+    },
+    "interaction_data": {
+      "buckets": [
+        {
+          "id": "duong",
+          "label": "Luôn dương (> 0)"
+        },
+        {
+          "id": "am",
+          "label": "Luôn âm (< 0)"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "correct_bucket_id": "duong",
+          "content": "$(\\tan x)' = \\dfrac{1}{\\cos^2 x}$"
+        },
+        {
+          "id": "i2",
+          "correct_bucket_id": "am",
+          "content": "$(\\cot x)' = -\\dfrac{1}{\\sin^2 x}$"
+        },
+        {
+          "id": "i3",
+          "correct_bucket_id": "duong",
+          "content": "$(e^x)' = e^x$"
+        },
+        {
+          "id": "i4",
+          "correct_bucket_id": "am",
+          "content": "$\\left(\\dfrac{1}{x}\\right)' = -\\dfrac{1}{x^2}$"
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Bình phương luôn dương và $e^x > 0$ mọi $x$.",
+      "Chú ý dấu trừ đứng trước phân thức ở `cot` và `1/x`.",
+      "Xếp đúng 4 thẻ."
+    ],
+    "solution": {
+      "text": "$\\dfrac{1}{\\cos^2 x} > 0$ và $e^x > 0$; $-\\dfrac{1}{\\sin^2 x} < 0$ và $-\\dfrac{1}{x^2} < 0$ trên từng TXĐ.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác! Kiến thức dấu này sẽ giúp xét đơn điệu cực nhanh ở lớp 12.",
+      "diagnostic_explanation": "Hàm $\\tan x$ và $e^x$ luôn đồng biến trên từng khoảng xác định; $\\cot x$ và $1/x$ luôn nghịch biến."
+    }
+  },
+  {
+    "id": "v2_g11_c9_dr_1",
+    "type": "mcq",
+    "status": "published",
+    "topic_id": "g11-c9",
+    "stage": 1,
+    "metadata": {
+      "id6": "1D9H1-1",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 9,
+      "difficulty": "thong_hieu",
+      "content_focus": "tong_hop",
+      "xp_reward": 12,
+      "source": "SGK KNTT 2026 - Ôn tập C9",
+      "error_tags": [
+        "doc_do_thi_sai"
+      ],
+      "node_role": "drill"
+    },
+    "prompt": {
+      "text": "Từ đồ thị $y = f(x)$ và tiếp tuyến $\\Delta$ tại $M(1; 2)$ đi qua $N(3; 6)$, tính giá trị $f(1) + 2f'(1)$:",
+      "assets": [
+        "/arena_bank/v2/assets/g11-b31_tangent_grid.svg"
+      ]
+    },
+    "interaction_data": {
+      "layout": "grid",
+      "options": [
+        {
+          "id": "A",
+          "text": "$6$",
+          "is_true": true
+        },
+        {
+          "id": "B",
+          "text": "$4$",
+          "is_true": false
+        },
+        {
+          "id": "C",
+          "text": "$5$",
+          "is_true": false
+        },
+        {
+          "id": "D",
+          "text": "$8$",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Đọc tung độ $M$: $f(1) = 2$.",
+      "Hệ số góc $\\Delta$: $f'(1) = \\dfrac{6 - 2}{3 - 1} = 2$.",
+      "Tính $2 + 2\\cdot 2$."
+    ],
+    "solution": {
+      "text": "$f(1) = 2$ và $f'(1) = \\dfrac{6-2}{3-1} = 2 \\Rightarrow f(1) + 2f'(1) = 2 + 4 = 6$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Đọc hình siêu nhanh!",
+      "diagnostic_explanation": "Không nhầm giữa $f(x_0)$ (tung độ tiếp điểm) và $f'(x_0)$ (độ dốc tiếp tuyến)."
+    }
+  },
+  {
+    "id": "v2_g11_c9_dr_2",
+    "type": "mcq",
+    "status": "published",
+    "topic_id": "g11-c9",
+    "stage": 1,
+    "metadata": {
+      "id6": "1D9H2-1",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 9,
+      "difficulty": "thong_hieu",
+      "content_focus": "tong_hop",
+      "xp_reward": 12,
+      "source": "SGK KNTT 2026 - Ôn tập C9",
+      "error_tags": [
+        "phan_thuc_bac_1"
+      ],
+      "node_role": "drill"
+    },
+    "prompt": {
+      "text": "Đạo hàm của hàm số $y = \\dfrac{3x - 2}{x + 1}$ ($x \\ne -1$) là:",
+      "assets": []
+    },
+    "interaction_data": {
+      "layout": "grid",
+      "options": [
+        {
+          "id": "A",
+          "text": "$\\dfrac{5}{(x + 1)^2}$",
+          "is_true": true
+        },
+        {
+          "id": "B",
+          "text": "$\\dfrac{1}{(x + 1)^2}$",
+          "is_true": false
+        },
+        {
+          "id": "C",
+          "text": "$-\\dfrac{5}{(x + 1)^2}$",
+          "is_true": false
+        },
+        {
+          "id": "D",
+          "text": "$\\dfrac{3}{(x + 1)^2}$",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Tính $ad - bc = 3\\cdot 1 - (-2)\\cdot 1$.",
+      "Chú ý $-(-2) = +2$.",
+      "Chọn A."
+    ],
+    "solution": {
+      "text": "$y' = \\dfrac{3\\cdot 1 - (-2)\\cdot 1}{(x+1)^2} = \\dfrac{5}{(x+1)^2}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác! Tính nhẩm trong 2 giây.",
+      "diagnostic_explanation": "Sai dấu chéo phụ sẽ ra $3 - 2 = 1$ (nhiễu B)."
+    }
+  },
+  {
+    "id": "v2_g11_c9_dr_3",
+    "type": "mcq",
+    "status": "published",
+    "topic_id": "g11-c9",
+    "stage": 1,
+    "metadata": {
+      "id6": "1D9H3-1",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 9,
+      "difficulty": "thong_hieu",
+      "content_focus": "tong_hop",
+      "xp_reward": 12,
+      "source": "SGK KNTT 2026 - Ôn tập C9",
+      "error_tags": [
+        "luong_giac"
+      ],
+      "node_role": "drill"
+    },
+    "prompt": {
+      "text": "Cho $f(x) = \\sin(2x) + \\cos(2x)$. Giá trị của $f''(x) + 4f(x)$ bằng:",
+      "assets": []
+    },
+    "interaction_data": {
+      "layout": "grid",
+      "options": [
+        {
+          "id": "A",
+          "text": "$0$",
+          "is_true": true
+        },
+        {
+          "id": "B",
+          "text": "$8f(x)$",
+          "is_true": false
+        },
+        {
+          "id": "C",
+          "text": "$4f(x)$",
+          "is_true": false
+        },
+        {
+          "id": "D",
+          "text": "$-4f(x)$",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Cả $\\sin(2x)$ và $\\cos(2x)$ đều có đạo hàm cấp 2 bằng $-4$ lần chính nó.",
+      "Do đó $f''(x) = -4f(x)$.",
+      "Cộng thêm $4f(x)$."
+    ],
+    "solution": {
+      "text": "$f''(x) = -4\\sin(2x) - 4\\cos(2x) = -4f(x) \\Rightarrow f''(x) + 4f(x) = 0$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Nhanh và đẹp!",
+      "diagnostic_explanation": "Mẹo dao động điều hòa với $\\omega = 2$: $f'' + 2^2 f = 0$."
+    }
+  },
+  {
+    "id": "v2_g11_c9_dr_4",
+    "type": "speed_match",
+    "status": "published",
+    "topic_id": "g11-c9",
+    "stage": 1,
+    "metadata": {
+      "id6": "1D9H2-2",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 9,
+      "difficulty": "thong_hieu",
+      "content_focus": "tong_hop",
+      "xp_reward": 12,
+      "source": "SGK KNTT 2026 - Ôn tập C9",
+      "error_tags": [
+        "nham_cong_thuc"
+      ],
+      "node_role": "drill"
+    },
+    "prompt": {
+      "text": "Ghép mỗi **hàm số** với **đạo hàm** được yêu cầu:",
+      "assets": []
+    },
+    "interaction_data": {
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "$y = e^{-3x}$, tìm $y'$",
+          "right": "$-3e^{-3x}$"
+        },
+        {
+          "id": "p2",
+          "left": "$y = e^{-3x}$, tìm $y''$",
+          "right": "$9e^{-3x}$"
+        },
+        {
+          "id": "p3",
+          "left": "$y = \\ln(5x)$, tìm $y'$",
+          "right": "$\\dfrac{1}{x}$"
+        },
+        {
+          "id": "p4",
+          "left": "$y = \\ln(5x)$, tìm $y''$",
+          "right": "$-\\dfrac{1}{x^2}$"
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Nhớ $(\\ln 5x)' = \\dfrac{5}{5x} = \\dfrac{1}{x}$ (số $5$ rút gọn sạch!).",
+      "$(e^{-3x})'' = (-3)^2 e^{-3x} = 9e^{-3x}$.",
+      "Ghép đúng 4 cặp."
+    ],
+    "solution": {
+      "text": "Lần lượt là $-3e^{-3x}$; $9e^{-3x}$; $\\dfrac{1}{x}$; $-\\dfrac{1}{x^2}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Tuyệt vời! Phản xạ phân biệt cấp 1 & cấp 2 cực nét.",
+      "diagnostic_explanation": "Hằng số nhân bên trong $\\ln(kx)$ luôn biến mất khi lấy đạo hàm!"
+    }
+  },
+  {
+    "id": "v2_g11_c9_dr_5",
+    "type": "mcq",
+    "status": "published",
+    "topic_id": "g11-c9",
+    "stage": 1,
+    "metadata": {
+      "id6": "1D9H1-2",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 9,
+      "difficulty": "thong_hieu",
+      "content_focus": "tong_hop",
+      "xp_reward": 12,
+      "source": "SGK KNTT 2026 - Ôn tập C9",
+      "error_tags": [
+        "nham_dinh_nghia"
+      ],
+      "node_role": "drill"
+    },
+    "prompt": {
+      "text": "Cho hàm số $f$ có $f'(1) = 4$. Giá trị của $\\lim\\limits_{h \\to 0} \\dfrac{f(1 + 3h) - f(1)}{h}$ bằng:",
+      "assets": []
+    },
+    "interaction_data": {
+      "layout": "grid",
+      "options": [
+        {
+          "id": "A",
+          "text": "$12$",
+          "is_true": true
+        },
+        {
+          "id": "B",
+          "text": "$4$",
+          "is_true": false
+        },
+        {
+          "id": "C",
+          "text": "$\\dfrac{4}{3}$",
+          "is_true": false
+        },
+        {
+          "id": "D",
+          "text": "$7$",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Nhân và chia cho $3$: $3 \\cdot \\dfrac{f(1+3h)-f(1)}{3h}$.",
+      "Khi $h \\to 0$ thì $3h \\to 0$, nên phân số tiến về $f'(1)$.",
+      "Tính $3 \\cdot 4$."
+    ],
+    "solution": {
+      "text": "$\\lim\\limits_{h\\to 0}\\dfrac{f(1+3h)-f(1)}{h} = 3f'(1) = 3\\cdot 4 = 12$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Phản xạ giới hạn chuẩn xác!",
+      "diagnostic_explanation": "Cũng có thể hiểu nhanh là đạo hàm của hàm hợp $g(h)=f(1+3h)$ tại $h=0$."
+    }
+  },
+  {
+    "id": "v2_g11_c9_dr_6",
+    "type": "elimination_drill",
+    "status": "published",
+    "topic_id": "g11-c9",
+    "stage": 1,
+    "metadata": {
+      "id6": "1D9H2-3",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 9,
+      "difficulty": "thong_hieu",
+      "content_focus": "tong_hop",
+      "xp_reward": 12,
+      "source": "SGK KNTT 2026 - Ôn tập C9",
+      "error_tags": [
+        "ham_hop_mu"
+      ],
+      "node_role": "drill"
+    },
+    "prompt": {
+      "text": "Cho $y = 2^{3x}$. Hãy **gạch bỏ 2 phương án chắc chắn sai** cho $y'$:",
+      "assets": []
+    },
+    "interaction_data": {
+      "options": [
+        {
+          "id": "o1",
+          "text": "$3x \\cdot 2^{3x - 1}$",
+          "is_obviously_wrong": true
+        },
+        {
+          "id": "o2",
+          "text": "$3 \\cdot 2^{3x} \\ln 2$",
+          "is_obviously_wrong": false
+        },
+        {
+          "id": "o3",
+          "text": "$2^{3x} \\ln 2$",
+          "is_obviously_wrong": true
+        },
+        {
+          "id": "o4",
+          "text": "$8^x \\ln 8$",
+          "is_obviously_wrong": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Đây là hàm mũ $a^u$, không phải hàm lũy thừa $x^n$.",
+      "Bắt buộc nhân $u' = 3$ và $\\ln 2$.",
+      "Nhận xét $3\\ln 2 = \\ln 2^3 = \\ln 8$ và $2^{3x} = 8^x$."
+    ],
+    "solution": {
+      "text": "o1 dùng sai công thức lũy thừa; o3 quên nhân $u' = 3$. Hai biểu thức đúng (bằng nhau) là $3\\cdot 2^{3x}\\ln 2 = 8^x\\ln 8$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Mắt cú vọ! Nhận ra ngay hai cách viết tương đương.",
+      "diagnostic_explanation": "Khi không chắc, luôn kiểm tra bằng tính chất lôgarit $k\\ln a = \\ln a^k$."
+    }
+  },
+  {
+    "id": "v2_g11_c9_dr_7",
+    "type": "mcq",
+    "status": "published",
+    "topic_id": "g11-c9",
+    "stage": 1,
+    "metadata": {
+      "id6": "1D9H2-4",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 9,
+      "difficulty": "thong_hieu",
+      "content_focus": "tong_hop",
+      "xp_reward": 12,
+      "source": "SGK KNTT 2026 - Ôn tập C9",
+      "error_tags": [
+        "tinh_tai_diem"
+      ],
+      "node_role": "drill"
+    },
+    "prompt": {
+      "text": "Cho $f(x) = x^2 e^x$. Giá trị của $f'(0)$ bằng:",
+      "assets": []
+    },
+    "interaction_data": {
+      "layout": "grid",
+      "options": [
+        {
+          "id": "A",
+          "text": "$0$",
+          "is_true": true
+        },
+        {
+          "id": "B",
+          "text": "$1$",
+          "is_true": false
+        },
+        {
+          "id": "C",
+          "text": "$2$",
+          "is_true": false
+        },
+        {
+          "id": "D",
+          "text": "$e$",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Tính $f'(x) = 2x e^x + x^2 e^x$.",
+      "Thay $x = 0$ vào $f'(x)$.",
+      "Chọn A."
+    ],
+    "solution": {
+      "text": "$f'(x) = (2x + x^2)e^x \\Rightarrow f'(0) = 0 \\cdot e^0 = 0$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Nhanh và chuẩn!",
+      "diagnostic_explanation": "Mỗi hạng tử đều chứa nhân tử $x$ nên tại $x = 0$ đạo hàm triệt tiêu ngay."
+    }
+  },
+  {
+    "id": "v2_g11_c9_p1_1",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-c9",
+    "stage": 1,
+    "metadata": {
+      "id6": "1D9H1-3",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 9,
+      "difficulty": "thong_hieu",
+      "content_focus": "tong_hop",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Ôn tập C9",
+      "error_tags": [
+        "tinh_bang_dinh_nghia"
+      ],
+      "node_role": "practice_1"
+    },
+    "prompt": {
+      "text": "Dùng **định nghĩa đạo hàm**, tính $f'(1)$ của hàm số $f(x) = x^2 + 3x - 2$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Lời giải điền khuyết",
+        "lines": [
+          {
+            "text": "Ta có $f(1) = 1 + 3 - 2 = \\placeholder[s1]{}$."
+          },
+          {
+            "text": "Lập hiệu $f(x) - f(1) = x^2 + 3x - 4 = (x - 1)(\\placeholder[s2]{})$."
+          },
+          {
+            "text": "Vậy $f'(1) = \\lim\\limits_{x \\to 1} (x + 4) = \\placeholder[s3]{}$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "2"
+            ],
+            "bank": [
+              "2",
+              "4",
+              "x + 4",
+              "x - 4",
+              "5",
+              "3"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "x + 4"
+            ],
+            "bank": [
+              "2",
+              "4",
+              "x + 4",
+              "x - 4",
+              "5",
+              "3"
+            ]
+          },
+          "s3": {
+            "accepted": [
+              "5"
+            ],
+            "bank": [
+              "2",
+              "4",
+              "x + 4",
+              "x - 4",
+              "5",
+              "3"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Tính $f(1) = 2$.",
+      "Kiểm tra $(x-1)(x+4) = x^2 + 3x - 4$.",
+      "Thay $x = 1$ vào $x + 4$."
+    ],
+    "solution": {
+      "text": "$f(1)=2$. $f'(1) = \\lim\\limits_{x\\to 1}\\dfrac{(x-1)(x+4)}{x-1} = 5$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! Rất vững từ định nghĩa gốc.",
+      "diagnostic_explanation": "Kiểm tra nhanh bằng quy tắc: $f'(x)=2x+3 \\Rightarrow f'(1)=5$."
+    }
+  },
+  {
+    "id": "v2_g11_c9_p1_2",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-c9",
+    "stage": 1,
+    "metadata": {
+      "id6": "1D9H2-5",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 9,
+      "difficulty": "thong_hieu",
+      "content_focus": "tong_hop",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Ôn tập C9",
+      "error_tags": [
+        "quy_tac_tich"
+      ],
+      "node_role": "practice_1"
+    },
+    "prompt": {
+      "text": "Tính đạo hàm của hàm số $y = (x^2 + 1)(x^3 - 2)$ bằng **quy tắc tích**.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Lời giải điền khuyết",
+        "lines": [
+          {
+            "text": "Ta có $(x^2 + 1)' = 2x$ và $(x^3 - 2)' = \\placeholder[s1]{}$."
+          },
+          {
+            "text": "Áp dụng quy tắc tích: $y' = 2x(x^3 - 2) + (x^2 + 1) \\cdot 3x^2$."
+          },
+          {
+            "text": "Thu gọn: $y' = 2x^4 - 4x + 3x^4 + 3x^2 = \\placeholder[s2]{}$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "3x^2"
+            ],
+            "bank": [
+              "3x^2",
+              "3x",
+              "5x^4 + 3x^2 - 4x",
+              "5x^4 - 3x^2 - 4x"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "5x^4 + 3x^2 - 4x"
+            ],
+            "bank": [
+              "3x^2",
+              "3x",
+              "5x^4 + 3x^2 - 4x",
+              "5x^4 - 3x^2 - 4x"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "$(x^3 - 2)' = 3x^2$.",
+      "Cộng $2x^4 + 3x^4 = 5x^4$.",
+      "Xếp theo bậc giảm dần."
+    ],
+    "solution": {
+      "text": "$y' = 2x(x^3-2) + 3x^2(x^2+1) = 5x^4 + 3x^2 - 4x$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác! Rất sạch đẹp.",
+      "diagnostic_explanation": "Thử kiểm chứng bằng khai triển trước: $(x^5 + x^3 - 2x^2 - 2)' = 5x^4 + 3x^2 - 4x$."
+    }
+  },
+  {
+    "id": "v2_g11_c9_p1_3",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-c9",
+    "stage": 1,
+    "metadata": {
+      "id6": "1D9H2-6",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 9,
+      "difficulty": "thong_hieu",
+      "content_focus": "tong_hop",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Ôn tập C9",
+      "error_tags": [
+        "quy_tac_thuong"
+      ],
+      "node_role": "practice_1"
+    },
+    "prompt": {
+      "text": "Tính đạo hàm của hàm số $y = \\dfrac{x^2 - x}{x + 2}$ (với $x \\ne -2$).",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Lời giải điền khuyết",
+        "lines": [
+          {
+            "text": "Áp dụng quy tắc thương: $y' = \\dfrac{(2x - 1)(x + 2) - (x^2 - x)\\cdot 1}{(x + 2)^2}$."
+          },
+          {
+            "text": "Khai triển $(2x - 1)(x + 2) = 2x^2 + 3x - \\placeholder[s1]{}$."
+          },
+          {
+            "text": "Thu gọn tử số: $(2x^2 + 3x - 2) - (x^2 - x) = \\placeholder[s2]{}$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "2"
+            ],
+            "bank": [
+              "2",
+              "1",
+              "x^2 + 4x - 2",
+              "x^2 + 2x - 2"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "x^2 + 4x - 2"
+            ],
+            "bank": [
+              "2",
+              "1",
+              "x^2 + 4x - 2",
+              "x^2 + 2x - 2"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Tính $2x\\cdot 2 - 1\\cdot x = +3x$ và $(-1)\\cdot 2 = -2$.",
+      "Chú ý dấu trừ: $3x - (-x) = +4x$.",
+      "Gộp bậc $2, 1, 0$."
+    ],
+    "solution": {
+      "text": "$y' = \\dfrac{(2x^2+3x-2)-(x^2-x)}{(x+2)^2} = \\dfrac{x^2+4x-2}{(x+2)^2}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! Rất cẩn thận với dấu $-(-x)=+x$.",
+      "diagnostic_explanation": "Kiểm tra nhanh tại $x = 0$: $y'(0) = \\dfrac{-2}{4} = -\\dfrac{1}{2}$."
+    }
+  },
+  {
+    "id": "v2_g11_c9_p1_4",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-c9",
+    "stage": 1,
+    "metadata": {
+      "id6": "1D9H2-7",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 9,
+      "difficulty": "thong_hieu",
+      "content_focus": "tong_hop",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Ôn tập C9",
+      "error_tags": [
+        "ham_hop_can"
+      ],
+      "node_role": "practice_1"
+    },
+    "prompt": {
+      "text": "Tính đạo hàm của hàm số $y = \\sqrt{3x^2 - 6x + 4}$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Lời giải điền khuyết",
+        "lines": [
+          {
+            "text": "Áp dụng $(\\sqrt{u})' = \\dfrac{u'}{2\\sqrt{u}}$ với $u = 3x^2 - 6x + 4 > 0$."
+          },
+          {
+            "text": "Ta có $u' = \\placeholder[s1]{}$."
+          },
+          {
+            "text": "Rút gọn nhân tử $2$: $y' = \\dfrac{\\placeholder[s2]{}}{\\sqrt{3x^2 - 6x + 4}}$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "6x - 6"
+            ],
+            "bank": [
+              "6x - 6",
+              "6x + 4",
+              "3x - 3",
+              "3x + 3"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "3x - 3"
+            ],
+            "bank": [
+              "6x - 6",
+              "6x + 4",
+              "3x - 3",
+              "3x + 3"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "$(3x^2 - 6x + 4)' = 6x - 6$.",
+      "Chia cả tử và mẫu cho $2$.",
+      "Kiểm tra $3(x-1)^2 + 1 > 0$ mọi $x$."
+    ],
+    "solution": {
+      "text": "$y' = \\dfrac{6x-6}{2\\sqrt{3x^2-6x+4}} = \\dfrac{3x-3}{\\sqrt{3x^2-6x+4}}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Mượt mà! Có thể viết tử là $3(x - 1)$.",
+      "diagnostic_explanation": "Luôn đặt $2$ ra ngoài để rút gọn với mẫu $2\\sqrt{u}$."
+    }
+  },
+  {
+    "id": "v2_g11_c9_p1_5",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-c9",
+    "stage": 1,
+    "metadata": {
+      "id6": "1D9H2-8",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 9,
+      "difficulty": "thong_hieu",
+      "content_focus": "tong_hop",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Ôn tập C9",
+      "error_tags": [
+        "ham_hop_luong_giac"
+      ],
+      "node_role": "practice_1"
+    },
+    "prompt": {
+      "text": "Tính đạo hàm của hàm số $y = \\cos^2(2x)$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Lời giải điền khuyết",
+        "lines": [
+          {
+            "text": "Hàm hợp 3 lớp: $y = u^2$, $u = \\cos v$, $v = 2x$."
+          },
+          {
+            "text": "Áp dụng quy tắc hàm hợp: $y' = 2\\cos(2x) \\cdot \\left(\\placeholder[s1]{}\\right)$."
+          },
+          {
+            "text": "Dùng công thức nhân đôi $2\\sin(2x)\\cos(2x) = \\sin(4x)$: $y' = \\placeholder[s2]{}$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "-2\\sin(2x)"
+            ],
+            "bank": [
+              "-2\\sin(2x)",
+              "2\\sin(2x)",
+              "-2\\sin(4x)",
+              "2\\sin(4x)"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "-2\\sin(4x)"
+            ],
+            "bank": [
+              "-2\\sin(2x)",
+              "2\\sin(2x)",
+              "-2\\sin(4x)",
+              "2\\sin(4x)"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Đạo hàm của $\\cos(2x)$ là $-2\\sin(2x)$.",
+      "Gộp $2\\cos(2x)\\sin(2x) = \\sin(4x)$, vẫn giữ thừa số $-2$.",
+      "Điền 2 ô."
+    ],
+    "solution": {
+      "text": "$y' = 2\\cos(2x)\\cdot(-2\\sin 2x) = -2\\sin(4x)$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Quá đẹp! (Hạ bậc $\\cos^2(2x)=\\tfrac{1+\\cos 4x}{2}$ cũng ra ngay $-2\\sin 4x$).",
+      "diagnostic_explanation": "Hàm hợp 3 lớp phải đủ 3 thừa số đạo hàm: $2u \\cdot (-\\sin v) \\cdot 2$."
+    }
+  },
+  {
+    "id": "v2_g11_c9_p1_6",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-c9",
+    "stage": 1,
+    "metadata": {
+      "id6": "1D9H2-9",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 9,
+      "difficulty": "thong_hieu",
+      "content_focus": "tong_hop",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Ôn tập C9",
+      "error_tags": [
+        "mu_logarit"
+      ],
+      "node_role": "practice_1"
+    },
+    "prompt": {
+      "text": "Tính đạo hàm của hàm số $y = (2x + 1)e^{-x}$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Lời giải điền khuyết",
+        "lines": [
+          {
+            "text": "Áp dụng quy tắc tích: $y' = 2e^{-x} + (2x + 1) \\cdot \\placeholder[s1]{}$."
+          },
+          {
+            "text": "Đặt nhân tử chung $e^{-x}$: $y' = [2 - (2x + 1)]e^{-x} = (\\placeholder[s2]{})e^{-x}$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "-e^{-x}"
+            ],
+            "bank": [
+              "-e^{-x}",
+              "e^{-x}",
+              "1 - 2x",
+              "3 - 2x"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "1 - 2x"
+            ],
+            "bank": [
+              "-e^{-x}",
+              "e^{-x}",
+              "1 - 2x",
+              "3 - 2x"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "$(e^{-x})' = -e^{-x}$.",
+      "Chú ý phá ngoặc: $2 - (2x + 1) = 2 - 2x - 1 = 1 - 2x$.",
+      "Điền 2 ô."
+    ],
+    "solution": {
+      "text": "$y' = 2e^{-x} - (2x+1)e^{-x} = (1 - 2x)e^{-x}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! Rất tỉnh táo khi phá ngoặc đổi dấu $-1$.",
+      "diagnostic_explanation": "Nhớ viết dấu ngoặc khi trừ $(2x + 1)$ để không tính nhầm thành $3 - 2x$."
+    }
+  },
+  {
+    "id": "v2_g11_c9_p1_7",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-c9",
+    "stage": 1,
+    "metadata": {
+      "id6": "1D9H2-10",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 9,
+      "difficulty": "thong_hieu",
+      "content_focus": "tong_hop",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Ôn tập C9",
+      "error_tags": [
+        "ham_hop_logarit"
+      ],
+      "node_role": "practice_1"
+    },
+    "prompt": {
+      "text": "Tính đạo hàm của hàm số $y = \\ln\\left(\\dfrac{x + 1}{x - 1}\\right)$ (với $x > 1$).",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Lời giải điền khuyết",
+        "lines": [
+          {
+            "text": "Dùng tính chất lôgarit trước cho siêu gọn: $y = \\ln(x + 1) - \\placeholder[s1]{}$."
+          },
+          {
+            "text": "Lấy đạo hàm từng hạng tử: $y' = \\dfrac{1}{x + 1} - \\dfrac{1}{x - 1}$."
+          },
+          {
+            "text": "Quy đồng và thu gọn: $y' = \\dfrac{(x - 1) - (x + 1)}{x^2 - 1} = \\dfrac{\\placeholder[s2]{}}{x^2 - 1}$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "\\ln(x - 1)"
+            ],
+            "bank": [
+              "\\ln(x - 1)",
+              "\\ln(x + 1)",
+              "-2",
+              "2"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "-2"
+            ],
+            "bank": [
+              "\\ln(x - 1)",
+              "\\ln(x + 1)",
+              "-2",
+              "2"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "$\\ln\\dfrac{A}{B} = \\ln A - \\ln B$ khi $A, B > 0$.",
+      "Đạo hàm $\\ln(x+1)$ là $\\dfrac{1}{x+1}$, $\\ln(x-1)$ là $\\dfrac{1}{x-1}$.",
+      "Tính $(x - 1) - (x + 1) = -2$."
+    ],
+    "solution": {
+      "text": "$y = \\ln(x+1)-\\ln(x-1) \\Rightarrow y' = \\dfrac{1}{x+1}-\\dfrac{1}{x-1} = \\dfrac{-2}{x^2-1}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Tuyệt kỹ tách lôgarit cực đỉnh! Nhanh gấp 3 lần dùng trực tiếp $\\tfrac{u'}{u}$.",
+      "diagnostic_explanation": "Luôn kiểm tra điều kiện $x > 1$ để $x+1 > 0$ và $x-1 > 0$ khi tách."
+    }
+  },
+  {
+    "id": "v2_g11_c9_s2_1",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-c9",
+    "stage": 2,
+    "metadata": {
+      "id6": "1D9V2-1",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 9,
+      "difficulty": "van_dung",
+      "content_focus": "tong_hop",
+      "xp_reward": 18,
+      "source": "SGK KNTT 2026 - Ôn tập C9",
+      "error_tags": [
+        "viet_pt_tiep_tuyen"
+      ]
+    },
+    "prompt": {
+      "text": "Viết phương trình tiếp tuyến của đồ thị hàm số $y = x^3 - 3x + 2$ tại điểm có hoành độ $x_0 = 2$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Lời giải điền khuyết",
+        "lines": [
+          {
+            "text": "Tung độ tiếp điểm: $y_0 = 2^3 - 3\\cdot 2 + 2 = \\placeholder[s1]{}$."
+          },
+          {
+            "text": "Đạo hàm $y' = 3x^2 - 3 \\Rightarrow k = y'(2) = \\placeholder[s2]{}$."
+          },
+          {
+            "text": "Phương trình tiếp tuyến: $y = 9(x - 2) + 4 \\iff y = \\placeholder[s3]{}$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "4"
+            ],
+            "bank": [
+              "4",
+              "2",
+              "9",
+              "6",
+              "9x - 14",
+              "9x + 14"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "9"
+            ],
+            "bank": [
+              "4",
+              "2",
+              "9",
+              "6",
+              "9x - 14",
+              "9x + 14"
+            ]
+          },
+          "s3": {
+            "accepted": [
+              "9x - 14"
+            ],
+            "bank": [
+              "4",
+              "2",
+              "9",
+              "6",
+              "9x - 14",
+              "9x + 14"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Tính $y_0 = 8 - 6 + 2 = 4$.",
+      "Tính $y'(2) = 3\\cdot 4 - 3 = 9$.",
+      "Khai triển $9x - 18 + 4$."
+    ],
+    "solution": {
+      "text": "$y_0=4$, $k=9$. Tiếp tuyến: $y=9(x-2)+4=9x-14$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! Thử $x=2$: $9(2)-14=4$ khớp!",
+      "diagnostic_explanation": "Mọi bài tiếp tuyến tại $x_0$ luôn xoay quanh bộ 3 số $(x_0, y_0, k)$."
+    }
+  },
+  {
+    "id": "v2_g11_c9_s2_2",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-c9",
+    "stage": 2,
+    "metadata": {
+      "id6": "1D9V2-2",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 9,
+      "difficulty": "van_dung",
+      "content_focus": "tong_hop",
+      "xp_reward": 18,
+      "source": "SGK KNTT 2026 - Ôn tập C9",
+      "error_tags": [
+        "tiep_tuyen_song_song"
+      ]
+    },
+    "prompt": {
+      "text": "Viết phương trình tiếp tuyến của đồ thị hàm số $y = \\dfrac{x + 1}{x - 1}$ biết tiếp tuyến **song song** với đường thẳng $d: y = -2x + 1$ và tiếp điểm có **hoành độ dương**.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Lời giải điền khuyết",
+        "lines": [
+          {
+            "text": "Đạo hàm: $y' = \\dfrac{-2}{(x - 1)^2}$. Do song song với $d$ nên $y'(x_0) = \\placeholder[s1]{}$."
+          },
+          {
+            "text": "Giải $\\dfrac{-2}{(x_0 - 1)^2} = -2 \\iff (x_0 - 1)^2 = 1 \\iff x_0 = 0$ hoặc $x_0 = 2$."
+          },
+          {
+            "text": "Vì $x_0 > 0$ nên chọn $x_0 = 2$, suy ra $y_0 = \\placeholder[s2]{}$."
+          },
+          {
+            "text": "Phương trình tiếp tuyến: $y = -2(x - 2) + 3 \\iff y = \\placeholder[s3]{}$ (khác $d$, nhận)."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "-2"
+            ],
+            "bank": [
+              "-2",
+              "2",
+              "3",
+              "1",
+              "-2x + 7",
+              "-2x - 1"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "3"
+            ],
+            "bank": [
+              "-2",
+              "2",
+              "3",
+              "1",
+              "-2x + 7",
+              "-2x - 1"
+            ]
+          },
+          "s3": {
+            "accepted": [
+              "-2x + 7"
+            ],
+            "bank": [
+              "-2",
+              "2",
+              "3",
+              "1",
+              "-2x + 7",
+              "-2x - 1"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Hai đường song song có cùng hệ số góc $k = -2$.",
+      "Với $x_0 > 0$, loại $x_0 = 0$ và nhận $x_0 = 2$.",
+      "Tính $y_0 = \\dfrac{2+1}{2-1} = 3$."
+    ],
+    "solution": {
+      "text": "$y'(x_0)=-2 \\iff x_0\\in\\{0;2\\}$. Chọn $x_0=2 \\Rightarrow y_0=3$. Tiếp tuyến: $y=-2(x-2)+3=-2x+7$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác! (Lưu ý tại $x_0=0$ tiếp tuyến là $y=-2x-1$).",
+      "diagnostic_explanation": "Luôn đối chiếu điều kiện $x_0 > 0$ và điều kiện **không trùng** $d$."
+    }
+  },
+  {
+    "id": "v2_g11_c9_s2_3",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-c9",
+    "stage": 2,
+    "metadata": {
+      "id6": "1D9V2-3",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 9,
+      "difficulty": "van_dung",
+      "content_focus": "tong_hop",
+      "xp_reward": 18,
+      "source": "SGK KNTT 2026 - Ôn tập C9",
+      "error_tags": [
+        "tiep_tuyen_vuong_goc"
+      ]
+    },
+    "prompt": {
+      "text": "Tìm các hoành độ tiếp điểm $x_0$ trên đồ thị $y = \\dfrac{1}{3}x^3 - x^2 + 1$ sao cho tiếp tuyến **vuông góc** với đường thẳng $d: y = -\\dfrac{1}{3}x + 5$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Lời giải điền khuyết",
+        "lines": [
+          {
+            "text": "Hệ số góc của $d$ là $k_d = -\\dfrac{1}{3}$. Tiếp tuyến $\\perp d$ nên hệ số góc tiếp tuyến là $k = \\placeholder[s1]{}$."
+          },
+          {
+            "text": "Đạo hàm $y' = x^2 - 2x$. Giải $x_0^2 - 2x_0 = 3 \\iff x_0^2 - 2x_0 - 3 = 0$."
+          },
+          {
+            "text": "Vậy $x_0 = -1$ hoặc $x_0 = \\placeholder[s2]{}$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "3"
+            ],
+            "bank": [
+              "3",
+              "-3",
+              "\\dfrac{1}{3}"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "3"
+            ],
+            "bank": [
+              "1",
+              "3",
+              "-3"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Tích hai hệ số góc đường vuông góc bằng $-1$: $k \\cdot (-\\tfrac{1}{3}) = -1$.",
+      "Giải phương trình bậc hai $x_0^2 - 2x_0 - 3 = 0$.",
+      "Điền 2 ô."
+    ],
+    "solution": {
+      "text": "$k = 3 \\Rightarrow x_0^2 - 2x_0 = 3 \\iff (x_0+1)(x_0-3)=0 \\iff x_0 = -1$ hoặc $x_0 = 3$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! Rất nhanh gọn.",
+      "diagnostic_explanation": "Thử lại: tại $x_0=3$, $y'(3)=9-6=3$, nhân $-\\tfrac{1}{3}$ ra đúng $-1$."
+    }
+  },
+  {
+    "id": "v2_g11_c9_s2_4",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-c9",
+    "stage": 2,
+    "metadata": {
+      "id6": "1D9V2-4",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 9,
+      "difficulty": "van_dung",
+      "content_focus": "tong_hop",
+      "xp_reward": 18,
+      "source": "SGK KNTT 2026 - Ôn tập C9",
+      "error_tags": [
+        "dien_tich_tiep_tuyen"
+      ]
+    },
+    "prompt": {
+      "text": "Tiếp tuyến của đồ thị hàm số $y = e^x$ tại điểm $M(0; 1)$ cắt trục hoành $Ox$ tại $A$ và cắt trục tung $Oy$ tại $B$. Tính **diện tích tam giác $OAB$**.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Lời giải điền khuyết",
+        "lines": [
+          {
+            "text": "Ta có $y' = e^x \\Rightarrow y'(0) = e^0 = 1$. Phương trình tiếp tuyến tại $M(0; 1)$ là $y = \\placeholder[s1]{}$."
+          },
+          {
+            "text": "Giao với $Ox$ ($y = 0$): $A(-1; 0) \\Rightarrow OA = \\placeholder[s2]{}$."
+          },
+          {
+            "text": "Giao với $Oy$ ($x = 0$): $B(0; 1) \\Rightarrow OB = 1$. Vậy $S_{\\triangle OAB} = \\dfrac{1}{2} OA \\cdot OB = \\placeholder[s3]{}$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "x + 1"
+            ],
+            "bank": [
+              "x + 1",
+              "x - 1",
+              "x"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "1"
+            ],
+            "bank": [
+              "1",
+              "-1",
+              "2"
+            ]
+          },
+          "s3": {
+            "accepted": [
+              "\\dfrac{1}{2}"
+            ],
+            "bank": [
+              "\\dfrac{1}{2}",
+              "1",
+              "2"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Tiếp tuyến: $y = 1(x - 0) + 1 = x + 1$.",
+      "Độ dài đoạn thẳng $OA = |-1| = 1$ (luôn dương!).",
+      "Tính $\\dfrac{1}{2}\\cdot 1\\cdot 1$."
+    ],
+    "solution": {
+      "text": "Tiếp tuyến $y = x + 1$ cắt hai trục tại $A(-1;0)$ và $B(0;1)$. Vậy $S_{\\triangle OAB} = \\dfrac{1}{2}\\cdot 1\\cdot 1 = \\dfrac{1}{2}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! Chú ý độ dài $OA = |-1| = 1 > 0$.",
+      "diagnostic_explanation": "Bất đẳng thức kinh điển $e^x \\ge x + 1$ chính là đồ thị $e^x$ nằm trên tiếp tuyến này!"
+    }
+  },
+  {
+    "id": "v2_g11_c9_s2_5",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-c9",
+    "stage": 2,
+    "metadata": {
+      "id6": "1D9V2-5",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 9,
+      "difficulty": "van_dung",
+      "content_focus": "tong_hop",
+      "xp_reward": 18,
+      "source": "SGK KNTT 2026 - Ôn tập C9",
+      "error_tags": [
+        "tiep_tuyen_qua_diem_ngoai"
+      ]
+    },
+    "prompt": {
+      "text": "Từ điểm $A(1; -3)$ nằm ngoài đồ thị $(C): y = x^2 - 2x$, kẻ hai tiếp tuyến đến $(C)$. Tìm **hoành độ hai tiếp điểm** $x_0$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Lời giải điền khuyết",
+        "lines": [
+          {
+            "text": "Phương trình tiếp tuyến tại $M(x_0; x_0^2 - 2x_0)$: $y = (2x_0 - 2)(x - x_0) + x_0^2 - 2x_0$."
+          },
+          {
+            "text": "Thay $x = 1, y = -3$: $-3 = (2x_0 - 2)(1 - x_0) + x_0^2 - 2x_0$."
+          },
+          {
+            "text": "Thu gọn vế phải: $-x_0^2 + 2x_0 - 2$. Giải $-3 = -x_0^2 + 2x_0 - 2 \\iff x_0^2 - 2x_0 - 1 = \\placeholder[s1]{}$."
+          },
+          {
+            "text": "Dùng công thức nghiệm: $x_0 = \\placeholder[s2]{}$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "0"
+            ],
+            "bank": [
+              "0",
+              "1",
+              "1 \\pm \\sqrt{2}",
+              "1 \\pm 2"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "1 \\pm \\sqrt{2}"
+            ],
+            "bank": [
+              "0",
+              "1",
+              "1 \\pm \\sqrt{2}",
+              "1 \\pm 2"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Chuyển $-3$ sang phải: $-x_0^2+2x_0+1 = 0 \\iff x_0^2-2x_0-1 = 0$.",
+      "Tính $\\Delta' = (-1)^2 - 1(-1) = 2$.",
+      "Nghiệm $x_0 = 1 \\pm \\sqrt{2}$."
+    ],
+    "solution": {
+      "text": "$-3 = -x_0^2+2x_0-2 \\iff x_0^2-2x_0-1=0 \\iff x_0 = 1 \\pm \\sqrt{2}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! Rất vững bước rút gọn phương trình hoành độ tiếp điểm.",
+      "diagnostic_explanation": "Kiểm tra $A(1;-3)$ có thuộc $(C)$ không: $1-2=-1 \\ne -3$, đúng là điểm ngoài."
+    }
+  },
+  {
+    "id": "v2_g11_c9_s2_6",
+    "type": "mcq",
+    "status": "published",
+    "topic_id": "g11-c9",
+    "stage": 2,
+    "metadata": {
+      "id6": "1D9V2-6",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 9,
+      "difficulty": "van_dung",
+      "content_focus": "tong_hop",
+      "xp_reward": 18,
+      "source": "SGK KNTT 2026 - Ôn tập C9",
+      "error_tags": [
+        "tiep_tuyen_logarit"
+      ]
+    },
+    "prompt": {
+      "text": "Phương trình tiếp tuyến của đồ thị hàm số $y = \\ln(x^2 + 1)$ tại điểm $M(1; \\ln 2)$ là:",
+      "assets": []
+    },
+    "interaction_data": {
+      "layout": "list",
+      "options": [
+        {
+          "id": "A",
+          "text": "$y = x - 1 + \\ln 2$",
+          "is_true": true
+        },
+        {
+          "id": "B",
+          "text": "$y = 2x - 2 + \\ln 2$",
+          "is_true": false
+        },
+        {
+          "id": "C",
+          "text": "$y = x + 1 + \\ln 2$",
+          "is_true": false
+        },
+        {
+          "id": "D",
+          "text": "$y = \\dfrac{1}{2}x - \\dfrac{1}{2} + \\ln 2$",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "$y' = \\dfrac{2x}{x^2 + 1}$.",
+      "Tính $k = y'(1) = \\dfrac{2}{2} = 1$.",
+      "Lập $y = 1(x - 1) + \\ln 2$."
+    ],
+    "solution": {
+      "text": "$y'(x) = \\dfrac{2x}{x^2+1} \\Rightarrow y'(1) = 1$. Tiếp tuyến: $y = 1(x - 1) + \\ln 2 = x - 1 + \\ln 2$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác! (Dễ thương ở chỗ $k = 1$ cực đẹp).",
+      "diagnostic_explanation": "Chú ý rút gọn $\\dfrac{2\\cdot 1}{1^2+1} = 1$ chứ không phải $2$."
+    }
+  },
+  {
+    "id": "v2_g11_c9_s2_7",
+    "type": "swipe_true_false",
+    "status": "published",
+    "topic_id": "g11-c9",
+    "stage": 2,
+    "metadata": {
+      "id6": "1D9V2-7",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 9,
+      "difficulty": "van_dung",
+      "content_focus": "tong_hop",
+      "xp_reward": 18,
+      "source": "SGK KNTT 2026 - Ôn tập C9",
+      "error_tags": [
+        "tong_hop_tiep_tuyen"
+      ]
+    },
+    "prompt": {
+      "text": "Cho đồ thị $(C): y = \\dfrac{2x - 1}{x - 1}$ ($x \\ne 1$). Hoàn thành bước tính tại $x_0 = 2$ rồi xét Đúng/Sai 4 mệnh đề:",
+      "assets": []
+    },
+    "interaction_data": {
+      "proof_gate": {
+        "title": "Tính tại $x_0 = 2$",
+        "lines": [
+          {
+            "text": "$y_0 = \\dfrac{2\\cdot 2 - 1}{2 - 1} = \\placeholder[g1]{}$; $y' = \\dfrac{-1}{(x - 1)^2} \\Rightarrow k = y'(2) = \\placeholder[g2]{}$."
+          }
+        ],
+        "slots": {
+          "g1": {
+            "accepted": [
+              "3"
+            ],
+            "bank": [
+              "3",
+              "2",
+              "-1",
+              "1"
+            ]
+          },
+          "g2": {
+            "accepted": [
+              "-1"
+            ],
+            "bank": [
+              "3",
+              "2",
+              "-1",
+              "1"
+            ]
+          }
+        }
+      },
+      "statements": [
+        {
+          "stmt_id": "a",
+          "text": "Tiếp tuyến tại $M(2; 3)$ có phương trình $y = -x + 5$.",
+          "is_true": true
+        },
+        {
+          "stmt_id": "b",
+          "text": "Tiếp tuyến tại $M$ cắt cả hai trục tọa độ tại điểm cách gốc $O$ một khoảng bằng $5$.",
+          "is_true": true
+        },
+        {
+          "stmt_id": "c",
+          "text": "Mọi tiếp tuyến của $(C)$ đều có hệ số góc âm.",
+          "is_true": true
+        },
+        {
+          "stmt_id": "d",
+          "text": "Tồn tại tiếp tuyến của $(C)$ song song với đường thẳng $y = x$.",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Tiếp tuyến: $y = -1(x - 2) + 3 = -x + 5$.",
+      "Kiểm tra dấu của $y' = \\dfrac{-1}{(x-1)^2}$.",
+      "Đường $y = x$ có hệ số góc $+1 > 0$."
+    ],
+    "solution": {
+      "text": "(a) Đúng ($y=-x+5$). (b) Đúng ($A(5;0), B(0;5)$). (c) Đúng ($y'=-\\tfrac{1}{(x-1)^2}<0$ mọi $x\\ne 1$). (d) Sai vì $y'$ luôn âm nên không thể bằng $+1$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác cả 4 mệnh đề!",
+      "diagnostic_explanation": "Không bao giờ tồn tại tiếp tuyến hệ số góc dương cho hàm nghịch biến trên từng khoảng."
+    }
+  },
+  {
+    "id": "v2_g11_c9_lf_1",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-c9",
+    "stage": 2,
+    "metadata": {
+      "id6": "1D9V3-1",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 9,
+      "difficulty": "van_dung",
+      "content_focus": "tong_hop",
+      "xp_reward": 18,
+      "source": "SGK KNTT 2026 - Ôn tập C9",
+      "error_tags": [
+        "phan_thuc_bac_1"
+      ],
+      "node_role": "leapfrog"
+    },
+    "prompt": {
+      "text": "Tính đạo hàm cấp hai của $y = \\dfrac{x + 2}{x - 1}$ tại $x = 2$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Lời giải điền khuyết",
+        "lines": [
+          {
+            "text": "Đạo hàm cấp một: $y' = \\dfrac{1(-1) - 2\\cdot 1}{(x - 1)^2} = \\dfrac{\\placeholder[s1]{}}{(x - 1)^2}$."
+          },
+          {
+            "text": "Đạo hàm cấp hai: $y'' = \\dfrac{\\placeholder[s2]{}}{(x - 1)^3}$."
+          },
+          {
+            "text": "Thay $x = 2$: $y''(2) = \\dfrac{6}{1^3} = 6$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "-3"
+            ],
+            "bank": [
+              "-3",
+              "3",
+              "6",
+              "-6"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "6"
+            ],
+            "bank": [
+              "-3",
+              "3",
+              "6",
+              "-6"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Tính $ad - bc = -1 - 2 = -3$.",
+      "Dùng $\\left(\\dfrac{c}{(x+d)^2}\\right)' = \\dfrac{-2c}{(x+d)^3}$ với $c = -3$.",
+      "Hai dấu trừ thành $+6$."
+    ],
+    "solution": {
+      "text": "$y' = \\dfrac{-3}{(x-1)^2} \\Rightarrow y'' = \\dfrac{6}{(x-1)^3} \\Rightarrow y''(2) = 6$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! Rất gọn và nhớ quy tắc đổi dấu.",
+      "diagnostic_explanation": "Thử kiểm chứng: $-3 \\cdot (-2) = +6$."
+    }
+  },
+  {
+    "id": "v2_g11_c9_lf_2",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-c9",
+    "stage": 2,
+    "metadata": {
+      "id6": "1D9V3-2",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 9,
+      "difficulty": "van_dung",
+      "content_focus": "tong_hop",
+      "xp_reward": 18,
+      "source": "SGK KNTT 2026 - Ôn tập C9",
+      "error_tags": [
+        "gia_toc"
+      ],
+      "node_role": "leapfrog"
+    },
+    "prompt": {
+      "text": "Một vật chuyển động thẳng với $s(t) = 2t^3 - 9t^2 + 12t + 1$ ($t \\ge 0$, mét và giây). Tính **gia tốc** của vật tại thời điểm $t = 3$ giây.",
+      "assets": [
+        "/arena_bank/v2/assets/g11-b33_sva_chain.svg"
+      ]
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Lời giải điền khuyết",
+        "lines": [
+          {
+            "text": "Vận tốc: $v(t) = s'(t) = 6t^2 - 18t + 12$."
+          },
+          {
+            "text": "Gia tốc: $a(t) = v'(t) = \\placeholder[s1]{}$."
+          },
+          {
+            "text": "Tại $t = 3$: $a(3) = 12\\cdot 3 - 18 = \\placeholder[s2]{}$ (m/s$^2$)."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "12t - 18"
+            ],
+            "bank": [
+              "12t - 18",
+              "12t - 9",
+              "18",
+              "12"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "18"
+            ],
+            "bank": [
+              "12t - 18",
+              "12t - 9",
+              "18",
+              "12"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Đạo hàm $6t^2 - 18t + 12$.",
+      "Thay $t = 3$ vào $12t - 18$.",
+      "Đơn vị là $\\text{m/s}^2$."
+    ],
+    "solution": {
+      "text": "$v(t)=6t^2-18t+12 \\Rightarrow a(t)=12t-18 \\Rightarrow a(3)=18\\text{ m/s}^2$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! Rất trôi chảy.",
+      "diagnostic_explanation": "Nhớ đọc kỹ đơn vị: gia tốc là $\\text{m/s}^2$."
+    }
+  },
+  {
+    "id": "v2_g11_c9_lf_3",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-c9",
+    "stage": 2,
+    "metadata": {
+      "id6": "1D9V3-3",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 9,
+      "difficulty": "van_dung",
+      "content_focus": "tong_hop",
+      "xp_reward": 18,
+      "source": "SGK KNTT 2026 - Ôn tập C9",
+      "error_tags": [
+        "gia_toc"
+      ],
+      "node_role": "leapfrog"
+    },
+    "prompt": {
+      "text": "Một tên lửa đồ chơi bay lên theo phương trình độ cao $s(t) = -\\dfrac{1}{3}t^3 + 3t^2$ ($0 \\le t \\le 9$, mét và giây). Tìm **vận tốc lớn nhất** của tên lửa.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Lời giải điền khuyết",
+        "lines": [
+          {
+            "text": "Vận tốc: $v(t) = s'(t) = \\placeholder[s1]{}$."
+          },
+          {
+            "text": "Gia tốc: $a(t) = v'(t) = -2t + 6$. Giải $a(t) = 0 \\iff t = \\placeholder[s2]{}$ (giây)."
+          },
+          {
+            "text": "Vì $v(t) = -(t - 3)^2 + 9$, vận tốc lớn nhất là $v(3) = \\placeholder[s3]{}$ (m/s)."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "-t^2 + 6t"
+            ],
+            "bank": [
+              "-t^2 + 6t",
+              "-t^2 + 3t",
+              "3",
+              "6",
+              "9",
+              "18"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "3"
+            ],
+            "bank": [
+              "-t^2 + 6t",
+              "-t^2 + 3t",
+              "3",
+              "6",
+              "9",
+              "18"
+            ]
+          },
+          "s3": {
+            "accepted": [
+              "9"
+            ],
+            "bank": [
+              "-t^2 + 6t",
+              "-t^2 + 3t",
+              "3",
+              "6",
+              "9",
+              "18"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Rút gọn $-\\tfrac{1}{3} \\cdot 3 = -1$.",
+      "Đỉnh parabol $v(t)$ đạt tại $a(t) = v'(t) = 0 \\iff t = 3$.",
+      "Thay $t = 3$ vào $v(t)$."
+    ],
+    "solution": {
+      "text": "$v(t)=-t^2+6t=-(t-3)^2+9 \\le 9$. Vận tốc lớn nhất là $9\\text{ m/s}$ đạt tại $t = 3$ s.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Tuyệt vời! Cực trị của $v(t)$ chính là nghiệm của $a(t)=0$.",
+      "diagnostic_explanation": "Chú ý thay $t = 3$ vào $v(t)$, đừng thay nhầm vào $s(t)$."
+    }
+  },
+  {
+    "id": "v2_g11_c9_lf_4",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-c9",
+    "stage": 2,
+    "metadata": {
+      "id6": "1D9V1-1",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 9,
+      "difficulty": "van_dung",
+      "content_focus": "tong_hop",
+      "xp_reward": 18,
+      "source": "SGK KNTT 2026 - Ôn tập C9",
+      "error_tags": [
+        "cuong_do_dong_dien"
+      ],
+      "node_role": "leapfrog"
+    },
+    "prompt": {
+      "text": "Điện lượng qua tiết diện dây dẫn là $Q(t) = 3\\sin(2t)$ (Coulomb, $t$ bằng giây). Tính **cường độ dòng điện tức thời** tại $t = \\dfrac{\\pi}{6}$ giây.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Lời giải điền khuyết",
+        "lines": [
+          {
+            "text": "Cường độ dòng điện tức thời: $I(t) = Q'(t) = \\placeholder[s1]{}$."
+          },
+          {
+            "text": "Thay $t = \\dfrac{\\pi}{6}$: $I\\left(\\dfrac{\\pi}{6}\\right) = 6\\cos\\dfrac{\\pi}{3} = 6 \\cdot \\dfrac{1}{2} = \\placeholder[s2]{}$ (A)."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "6\\cos(2t)"
+            ],
+            "bank": [
+              "6\\cos(2t)",
+              "-6\\cos(2t)",
+              "3",
+              "6"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "3"
+            ],
+            "bank": [
+              "6\\cos(2t)",
+              "-6\\cos(2t)",
+              "3",
+              "6"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "$(3\\sin 2t)' = 3 \\cdot 2\\cos(2t) = 6\\cos(2t)$.",
+      "Với $t = \\dfrac{\\pi}{6}$ thì $2t = \\dfrac{\\pi}{3}$ và $\\cos\\dfrac{\\pi}{3} = \\dfrac{1}{2}$.",
+      "Tính $6 \\cdot \\dfrac{1}{2}$."
+    ],
+    "solution": {
+      "text": "$I(t) = Q'(t) = 6\\cos(2t) \\Rightarrow I\\left(\\dfrac{\\pi}{6}\\right) = 6\\cdot\\dfrac{1}{2} = 3\\text{ A}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! Rất khớp với kiến thức dòng điện xoay chiều Vật lí.",
+      "diagnostic_explanation": "Nhớ nhân $2$ từ $(2t)'$ khi đạo hàm $\\sin(2t)$."
+    }
+  },
+  {
+    "id": "v2_g11_c9_lf_5",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-c9",
+    "stage": 2,
+    "metadata": {
+      "id6": "1D9V3-4",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 9,
+      "difficulty": "van_dung",
+      "content_focus": "tong_hop",
+      "xp_reward": 18,
+      "source": "SGK KNTT 2026 - Ôn tập C9",
+      "error_tags": [
+        "dao_dong_dieu_hoa"
+      ],
+      "node_role": "leapfrog"
+    },
+    "prompt": {
+      "text": "Một con lắc dao động điều hòa với phương trình li độ $x(t) = 5\\sin(4t)$ ($x$ tính bằng cm, $t$ bằng giây). Tìm **gia tốc cực đại về độ lớn** của con lắc.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Lời giải điền khuyết",
+        "lines": [
+          {
+            "text": "Vận tốc: $v(t) = x'(t) = 20\\cos(4t)$."
+          },
+          {
+            "text": "Gia tốc: $a(t) = v'(t) = \\placeholder[s1]{}$."
+          },
+          {
+            "text": "Vì $|\\sin(4t)| \\le 1$, độ lớn gia tốc cực đại là $a_{\\max} = \\placeholder[s2]{}$ (cm/s$^2$)."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "-80\\sin(4t)"
+            ],
+            "bank": [
+              "-80\\sin(4t)",
+              "80\\sin(4t)",
+              "80",
+              "20"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "80"
+            ],
+            "bank": [
+              "-80\\sin(4t)",
+              "80\\sin(4t)",
+              "80",
+              "20"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Đạo hàm tiếp $20\\cos(4t)$ được $20\\cdot(-4\\sin(4t)) = -80\\sin(4t)$.",
+      "Độ lớn $|a(t)| = 80|\\sin(4t)| \\le 80$.",
+      "Khớp công thức Vật lí $a_{\\max} = \\omega^2 A = 4^2 \\cdot 5 = 80$."
+    ],
+    "solution": {
+      "text": "$a(t) = -80\\sin(4t) \\Rightarrow |a(t)|_{\\max} = 80\\text{ cm/s}^2$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! Toán và Lí gặp nhau tuyệt đẹp.",
+      "diagnostic_explanation": "Chú ý độ lớn luôn không âm ($80$, không phải $-80$)."
+    }
+  },
+  {
+    "id": "v2_g11_c9_lf_6",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-c9",
+    "stage": 2,
+    "metadata": {
+      "id6": "1D9V2-8",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 9,
+      "difficulty": "van_dung",
+      "content_focus": "tong_hop",
+      "xp_reward": 18,
+      "source": "SGK KNTT 2026 - Ôn tập C9",
+      "error_tags": [
+        "toc_do_tang_truong"
+      ],
+      "node_role": "leapfrog"
+    },
+    "prompt": {
+      "text": "Số lượng vi khuẩn trong nuôi cấy sau $t$ giờ được mô hình bởi $N(t) = 100 \\cdot e^{0{,}5t}$. Tính **tốc độ tăng trưởng tức thời** của số vi khuẩn tại thời điểm $t = 2$ giờ (theo $e$).",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Lời giải điền khuyết",
+        "lines": [
+          {
+            "text": "Tốc độ tăng trưởng tức thời là $N'(t) = 100 \\cdot \\placeholder[s1]{} \\cdot e^{0{,}5t} = 50 e^{0{,}5t}$."
+          },
+          {
+            "text": "Tại $t = 2$: $N'(2) = 50 e^{1} = \\placeholder[s2]{}$ (vi khuẩn/giờ)."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "0{,}5"
+            ],
+            "bank": [
+              "0{,}5",
+              "2",
+              "50e",
+              "100e"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "50e"
+            ],
+            "bank": [
+              "0{,}5",
+              "2",
+              "50e",
+              "100e"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "$(e^{0{,}5t})' = 0{,}5 e^{0{,}5t}$.",
+      "Thay $t = 2$: $0{,}5 \\cdot 2 = 1$.",
+      "Điền 2 ô."
+    ],
+    "solution": {
+      "text": "$N'(t) = 50e^{0{,}5t} \\Rightarrow N'(2) = 50e$ (vi khuẩn/giờ).",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! (Và tốc độ tăng trưởng luôn bằng một nửa số lượng hiện có: $N'(t) = 0{,}5 N(t)$).",
+      "diagnostic_explanation": "Hầu hết bài toán mô hình hóa \"tốc độ tăng/giảm tức thời\" đều chính là tính đạo hàm cấp 1."
+    }
+  },
+  {
+    "id": "v2_g11_c9_lf_7",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-c9",
+    "stage": 2,
+    "metadata": {
+      "id6": "1D9V3-5",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 9,
+      "difficulty": "van_dung",
+      "content_focus": "tong_hop",
+      "xp_reward": 18,
+      "source": "SGK KNTT 2026 - Ôn tập C9",
+      "error_tags": [
+        "gia_toc_ham_phanh"
+      ],
+      "node_role": "leapfrog"
+    },
+    "prompt": {
+      "text": "Một đoàn tàu đang chạy thì hãm phanh; quãng đường đi thêm sau $t$ giây là $s(t) = 30t - 1{,}5t^2$ (mét). Hỏi sau bao lâu tàu dừng hẳn và khi đó tàu đi thêm được bao nhiêu mét?",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Lời giải điền khuyết",
+        "lines": [
+          {
+            "text": "Vận tốc của tàu: $v(t) = s'(t) = 30 - \\placeholder[s1]{}t$."
+          },
+          {
+            "text": "Tàu dừng hẳn khi $v(t) = 0 \\iff 30 - 3t = 0 \\iff t = \\placeholder[s2]{}$ (giây)."
+          },
+          {
+            "text": "Quãng đường đi thêm: $s(10) = 30\\cdot 10 - 1{,}5\\cdot 100 = \\placeholder[s3]{}$ (m)."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "3"
+            ],
+            "bank": [
+              "3",
+              "1{,}5",
+              "10",
+              "20",
+              "150",
+              "300"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "10"
+            ],
+            "bank": [
+              "3",
+              "1{,}5",
+              "10",
+              "20",
+              "150",
+              "300"
+            ]
+          },
+          "s3": {
+            "accepted": [
+              "150"
+            ],
+            "bank": [
+              "3",
+              "1{,}5",
+              "10",
+              "20",
+              "150",
+              "300"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Tính $1{,}5 \\cdot 2 = 3$.",
+      "Giải $30 - 3t = 0 \\iff t = 10$ s.",
+      "Thay $t = 10$ vào $s(t)$."
+    ],
+    "solution": {
+      "text": "$v(t)=30-3t=0 \\iff t=10$ s. Quãng đường đi thêm là $s(10) = 300 - 150 = 150$ m.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác! (Gia tốc hãm phanh là $a = -3\\text{ m/s}^2$).",
+      "diagnostic_explanation": "Mẹo kiểm tra: $s_{\\text{dừng}} = \\dfrac{v_0^2}{2|a|} = \\dfrac{30^2}{2\\cdot 3} = 150$ m!"
+    }
+  },
+  {
+    "id": "v2_g11_c9_s3_1",
+    "type": "spot_the_mistake",
+    "status": "published",
+    "topic_id": "g11-c9",
+    "stage": 3,
+    "metadata": {
+      "id6": "1D9V2-9",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 9,
+      "difficulty": "van_dung",
+      "content_focus": "tong_hop",
+      "xp_reward": 20,
+      "source": "SGK KNTT 2026 - Ôn tập C9",
+      "error_tags": [
+        "quen_u_phay"
+      ]
+    },
+    "prompt": {
+      "text": "Tính đạo hàm của hàm số $y = \\ln(3x - 2)$ ($x > \\dfrac{2}{3}$). **Bài giải này sai từ bước nào?**",
+      "assets": []
+    },
+    "interaction_data": {
+      "solution_lines": [
+        {
+          "id": "l1",
+          "content": "Đặt $u = 3x - 2$, khi đó $y = \\ln u$."
+        },
+        {
+          "id": "l2",
+          "content": "Áp dụng đạo hàm lôgarit: $y' = \\dfrac{1}{u} = \\dfrac{1}{3x - 2}$."
+        },
+        {
+          "id": "l3",
+          "content": "Thay $x = 1$: $y'(1) = 1$."
+        },
+        {
+          "id": "l4",
+          "content": "Kết luận: $y' = \\dfrac{1}{3x - 2}$."
+        }
+      ],
+      "mistake_line_id": "l2"
+    },
+    "socratic_hints": [
+      "Đây là hàm hợp $y = \\ln u$ với $u = 3x - 2$.",
+      "Công thức đúng phải là $\\dfrac{u'}{u}$.",
+      "Dòng 2 quên nhân $u' = 3$ trên tử!"
+    ],
+    "solution": {
+      "text": "Dòng 2 sai vì quên nhân $u' = 3$. Kết quả đúng là $y' = \\dfrac{3}{3x - 2}$ (nên $y'(1) = 3$).",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Bắt lỗi quá chuẩn! Không bao giờ để sót $u'$.",
+      "diagnostic_explanation": "Công thức nhớ nằm lòng: $(\\ln u)' = \\dfrac{u'}{u}$."
+    }
+  },
+  {
+    "id": "v2_g11_c9_s3_2",
+    "type": "spot_the_mistake",
+    "status": "published",
+    "topic_id": "g11-c9",
+    "stage": 3,
+    "metadata": {
+      "id6": "1D9V3-6",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 9,
+      "difficulty": "van_dung",
+      "content_focus": "tong_hop",
+      "xp_reward": 20,
+      "source": "SGK KNTT 2026 - Ôn tập C9",
+      "error_tags": [
+        "nham_dinh_nghia"
+      ]
+    },
+    "prompt": {
+      "text": "Tính đạo hàm cấp hai của $y = x^3 - x$. **Bài giải này sai từ bước nào?**",
+      "assets": []
+    },
+    "interaction_data": {
+      "solution_lines": [
+        {
+          "id": "l1",
+          "content": "Đạo hàm cấp một: $y' = 3x^2 - 1$."
+        },
+        {
+          "id": "l2",
+          "content": "Đạo hàm cấp hai: $y'' = (3x^2 - 1)^2$."
+        },
+        {
+          "id": "l3",
+          "content": "Khai triển: $y'' = 9x^4 - 6x^2 + 1$."
+        },
+        {
+          "id": "l4",
+          "content": "Kết luận: $y'' = 9x^4 - 6x^2 + 1$."
+        }
+      ],
+      "mistake_line_id": "l2"
+    },
+    "socratic_hints": [
+      "So sánh dòng 2 với định nghĩa $y'' = (y')'$.",
+      "Lấy đạo hàm lần nữa chứ không phải bình phương!",
+      "Dòng 2 sai định nghĩa."
+    ],
+    "solution": {
+      "text": "Dòng 2 nhầm $y''$ thành $(y')^2$. Đáp án đúng là $y'' = (3x^2 - 1)' = 6x$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác! Bắt gọn lỗi nhầm kí hiệu.",
+      "diagnostic_explanation": "Luôn nhớ $y'' = [y']'$, không bao giờ là $(y')^2$."
+    }
+  },
+  {
+    "id": "v2_g11_c9_s3_3",
+    "type": "spot_the_mistake",
+    "status": "published",
+    "topic_id": "g11-c9",
+    "stage": 3,
+    "metadata": {
+      "id6": "1D9V1-2",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 9,
+      "difficulty": "van_dung",
+      "content_focus": "tong_hop",
+      "xp_reward": 20,
+      "source": "SGK KNTT 2026 - Ôn tập C9",
+      "error_tags": [
+        "nham_f_va_fprime"
+      ]
+    },
+    "prompt": {
+      "text": "Viết phương trình tiếp tuyến của đồ thị $y = x^2 + 1$ tại điểm $M(1; 2)$. **Bài giải này sai từ bước nào?**",
+      "assets": []
+    },
+    "interaction_data": {
+      "solution_lines": [
+        {
+          "id": "l1",
+          "content": "Ta có $x_0 = 1$, $y_0 = 2$ và $y' = 2x$."
+        },
+        {
+          "id": "l2",
+          "content": "Hệ số góc tiếp tuyến: $k = y'(1) = 2$."
+        },
+        {
+          "id": "l3",
+          "content": "Phương trình tiếp tuyến: $y = 2(x - 2) + 1$."
+        },
+        {
+          "id": "l4",
+          "content": "Thu gọn: $y = 2x - 3$."
+        }
+      ],
+      "mistake_line_id": "l3"
+    },
+    "socratic_hints": [
+      "Thay đúng $x_0 = 1$ và $y_0 = 2$ vào $y = k(x - x_0) + y_0$.",
+      "Kiểm tra xem $M(1;2)$ có nằm trên $y = 2x - 3$ không!",
+      "Dòng 3 tráo nhầm $x_0$ và $y_0$."
+    ],
+    "solution": {
+      "text": "Dòng 3 tráo $x_0=1$ với $y_0=2$. Phương trình đúng là $y = 2(x - 1) + 2 = 2x$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Bắt lỗi cực tinh tế! Kiểm tra $M(1;2)$ thấy ngay $2(1)-3=-1 \\ne 2$.",
+      "diagnostic_explanation": "Thói quen vàng: **luôn thế lại tọa độ tiếp điểm $(x_0; y_0)$** vào đáp số cuối cùng!"
+    }
+  },
+  {
+    "id": "v2_g11_c9_s3_4",
+    "type": "counterexample_hunter",
+    "status": "published",
+    "topic_id": "g11-c9",
+    "stage": 3,
+    "metadata": {
+      "id6": "1D9V2-10",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 9,
+      "difficulty": "van_dung",
+      "content_focus": "tong_hop",
+      "xp_reward": 20,
+      "source": "SGK KNTT 2026 - Ôn tập C9",
+      "error_tags": [
+        "phan_vi_du"
+      ]
+    },
+    "prompt": {
+      "text": "Chọn **phản ví dụ** bác bỏ mệnh đề sai: *\"Mọi hàm số thỏa mãn $f'(x) = g'(x)$ với mọi $x \\in \\mathbb{R}$ đều phải có $f(x) = g(x)$.\"*",
+      "assets": []
+    },
+    "interaction_data": {
+      "candidates": [
+        {
+          "id": "c1",
+          "is_counterexample": true,
+          "content": "$f(x) = x^2 + 5$ và $g(x) = x^2 - 1$"
+        },
+        {
+          "id": "c2",
+          "is_counterexample": false,
+          "content": "$f(x) = x^2$ và $g(x) = x^2$"
+        },
+        {
+          "id": "c3",
+          "is_counterexample": false,
+          "content": "$f(x) = 2x$ và $g(x) = 3x$"
+        },
+        {
+          "id": "c4",
+          "is_counterexample": false,
+          "content": "$f(x) = \\sin x$ và $g(x) = \\cos x$"
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Cần tìm cặp hàm có **cùng đạo hàm** nhưng khác nhau một hằng số.",
+      "Hai hàm c1 đều có đạo hàm $2x$ nhưng $f(x) - g(x) = 6 \\ne 0$.",
+      "Chọn c1."
+    ],
+    "solution": {
+      "text": "Với $f(x)=x^2+5$ và $g(x)=x^2-1$, ta có $f'(x)=g'(x)=2x$ mọi $x$, nhưng $f(x) \\ne g(x)$. (Hơn kém nhau hằng số $C=6$ — tiền đề của Nguyên hàm lớp 12!).",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Phản ví dụ tuyệt đẹp! Kết nối thẳng sang Chương IV lớp 12.",
+      "diagnostic_explanation": "Nếu $f'(x) = g'(x)$ thì chỉ suy ra được $f(x) = g(x) + C$ ($C$ là hằng số)."
+    }
+  },
+  {
+    "id": "v2_g11_c9_s3_5",
+    "type": "noise_filter_sufficiency",
+    "status": "published",
+    "topic_id": "g11-c9",
+    "stage": 3,
+    "metadata": {
+      "id6": "1D9V2-11",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 9,
+      "difficulty": "van_dung",
+      "content_focus": "tong_hop",
+      "xp_reward": 20,
+      "source": "SGK KNTT 2026 - Ôn tập C9",
+      "error_tags": [
+        "loc_nhieu"
+      ]
+    },
+    "prompt": {
+      "text": "Biết $y = \\dfrac{f(x)}{g(x)}$ ($g(1) \\ne 0$). Để tính **$y'(1)$**, hãy chọn **đúng các dữ kiện cần thiết** (bỏ qua dữ kiện nhiễu):",
+      "assets": []
+    },
+    "interaction_data": {
+      "segments": [
+        {
+          "id": "d1",
+          "text": "$f(1) = 4$ và $f'(1) = 2$.",
+          "is_essential": true
+        },
+        {
+          "id": "d2",
+          "text": "$g(1) = 2$ và $g'(1) = -1$.",
+          "is_essential": true
+        },
+        {
+          "id": "d3",
+          "text": "$f''(1) = 9$ và $g''(1) = 0$.",
+          "is_essential": false
+        },
+        {
+          "id": "d4",
+          "text": "$f(0) = 3$ và $g(0) = 5$.",
+          "is_essential": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Theo quy tắc thương: $y'(1) = \\dfrac{f'(1)g(1) - f(1)g'(1)}{[g(1)]^2}$.",
+      "Không cần đạo hàm cấp hai và không cần giá trị tại $x = 0$.",
+      "Chọn đúng 2 mục chứa 4 giá trị tại $x = 1$."
+    ],
+    "solution": {
+      "text": "Chỉ cần $f(1), f'(1), g(1), g'(1)$. Kết quả $y'(1) = \\dfrac{2\\cdot 2 - 4(-1)}{2^2} = \\dfrac{8}{4} = 2$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Lọc nhiễu siêu chuẩn!",
+      "diagnostic_explanation": "Mọi dữ kiện khác điểm $x = 1$ hoặc cấp 2 đều là thông tin nhiễu."
+    }
+  },
+  {
+    "id": "v2_g11_c9_s3_6",
+    "type": "ordering_steps",
+    "status": "published",
+    "topic_id": "g11-c9",
+    "stage": 3,
+    "metadata": {
+      "id6": "1D9V2-12",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 9,
+      "difficulty": "van_dung",
+      "content_focus": "tong_hop",
+      "xp_reward": 20,
+      "source": "SGK KNTT 2026 - Ôn tập C9",
+      "error_tags": [
+        "quy_trinh_tiep_tuyen"
+      ]
+    },
+    "prompt": {
+      "text": "Sắp xếp đúng thứ tự $4$ bước để **viết PT tiếp tuyến song song với đường thẳng $d: y = k_0 x + b$**:",
+      "assets": []
+    },
+    "interaction_data": {
+      "steps": [
+        {
+          "id": "st1",
+          "content": "Tính đạo hàm $y' = f'(x)$ và xác định hệ số góc $k_0$ của đường thẳng $d$."
+        },
+        {
+          "id": "st2",
+          "content": "Giải phương trình $f'(x_0) = k_0$ để tìm hoành độ tiếp điểm $x_0$."
+        },
+        {
+          "id": "st3",
+          "content": "Tính $y_0 = f(x_0)$ và lập phương trình $y = k_0(x - x_0) + y_0$."
+        },
+        {
+          "id": "st4",
+          "content": "Thu gọn phương trình và loại bỏ nếu trùng với đường thẳng $d$."
+        }
+      ],
+      "correct_order": [
+        "st1",
+        "st2",
+        "st3",
+        "st4"
+      ]
+    },
+    "socratic_hints": [
+      "Phải biết $k_0$ và $f'(x)$ mới lập được phương trình tìm $x_0$.",
+      "Sau khi có $x_0$, tính $y_0$ và lập phương trình.",
+      "Cuối cùng luôn kiểm tra không trùng $d$."
+    ],
+    "solution": {
+      "text": "Thứ tự chuẩn: Tìm $y', k_0$ $\\to$ Giải $f'(x_0)=k_0$ $\\to$ Lập PT tiếp tuyến $\\to$ Thu gọn & kiểm tra không trùng $d$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Quy trình chặt chẽ 100%!",
+      "diagnostic_explanation": "Bước kiểm tra \"không trùng $d$\" chính là chỗ hay mất $0{,}25$ điểm tự luận nhất."
+    }
+  },
+  {
+    "id": "v2_g11_c9_s3_7",
+    "type": "bucket_sorting",
+    "status": "published",
+    "topic_id": "g11-c9",
+    "stage": 3,
+    "metadata": {
+      "id6": "1D9V3-7",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 9,
+      "difficulty": "van_dung",
+      "content_focus": "tong_hop",
+      "xp_reward": 20,
+      "source": "SGK KNTT 2026 - Ôn tập C9",
+      "error_tags": [
+        "phan_loai_cong_thuc"
+      ]
+    },
+    "prompt": {
+      "text": "Phân loại các kết quả sau vào đúng nhóm **Đạo hàm cấp một của $f$** hay **Đạo hàm cấp hai của $f$**:",
+      "assets": []
+    },
+    "interaction_data": {
+      "buckets": [
+        {
+          "id": "c1",
+          "label": "Đạo hàm cấp một f'"
+        },
+        {
+          "id": "c2",
+          "label": "Đạo hàm cấp hai f''"
+        }
+      ],
+      "items": [
+        {
+          "id": "m1",
+          "correct_bucket_id": "c1",
+          "content": "$f(x) = \\sin(2x) \\to 2\\cos(2x)$"
+        },
+        {
+          "id": "m2",
+          "correct_bucket_id": "c2",
+          "content": "$f(x) = \\sin(2x) \\to -4\\sin(2x)$"
+        },
+        {
+          "id": "m3",
+          "correct_bucket_id": "c2",
+          "content": "$f(x) = x^3 \\to 6x$"
+        },
+        {
+          "id": "m4",
+          "correct_bucket_id": "c1",
+          "content": "$f(x) = x^3 \\to 3x^2$"
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Quan sát bậc giảm $1$ (cấp 1) hay giảm $2$ (cấp 2).",
+      "Với $\\sin(2x)$: lần 1 ra $\\cos$, lần 2 quay lại $-4\\sin$.",
+      "Xếp đúng 4 thẻ."
+    ],
+    "solution": {
+      "text": "m1, m4 là đạo hàm cấp một; m2, m3 là đạo hàm cấp hai.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác! Rất vững cả cấp 1 lẫn cấp 2.",
+      "diagnostic_explanation": "Mẹo nhìn nhanh: đa thức bậc $n$ sau cấp 1 còn $n-1$, sau cấp 2 còn $n-2$."
+    }
+  },
+  {
+    "id": "v2_g11_c9_s4_1",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-c9",
+    "stage": 4,
+    "metadata": {
+      "id6": "1D9C2-1",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 9,
+      "difficulty": "van_dung_cao",
+      "content_focus": "tong_hop",
+      "xp_reward": 25,
+      "source": "Đề phát triển C9 - Tham số m",
+      "error_tags": [
+        "tham_so_m"
+      ]
+    },
+    "prompt": {
+      "text": "Cho hàm số $f(x) = x^3 - 3mx^2 + 3(m^2 - 1)x + 2$. Tìm tham số $m$ để phương trình $f'(x) = 0$ có hai nghiệm phân biệt **cùng dương**.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Lời giải điền khuyết",
+        "lines": [
+          {
+            "text": "Đạo hàm: $f'(x) = 3x^2 - 6mx + 3(m^2 - 1) = 3[x^2 - 2mx + (m^2 - 1)]$."
+          },
+          {
+            "text": "Biệt thức của $x^2 - 2mx + (m^2 - 1) = 0$: $\\Delta' = m^2 - (m^2 - 1) = \\placeholder[s1]{} > 0$ (luôn có 2 nghiệm phân biệt)."
+          },
+          {
+            "text": "Theo Vi-ét, hai nghiệm cùng dương khi $S = 2m > 0$ và $P = m^2 - 1 > \\placeholder[s2]{}$."
+          },
+          {
+            "text": "Kết hợp điều kiện ($m > 0$ và $|m| > 1$): ta được $\\placeholder[s3]{}$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "1"
+            ],
+            "bank": [
+              "1",
+              "0",
+              "m > 1",
+              "m > 0"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "0"
+            ],
+            "bank": [
+              "1",
+              "0",
+              "m > 1",
+              "m > 0"
+            ]
+          },
+          "s3": {
+            "accepted": [
+              "m > 1"
+            ],
+            "bank": [
+              "1",
+              "0",
+              "m > 1",
+              "m > 0"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Rút gọn $m^2 - m^2 + 1 = 1 > 0$.",
+      "Hai nghiệm cùng dương cần $S > 0$ và $P > 0$.",
+      "Giao của $m > 0$ với ($m < -1$ hoặc $m > 1$) là $m > 1$."
+    ],
+    "solution": {
+      "text": "$f'(x)=0 \\iff x^2-2mx+(m^2-1)=0$ có 2 nghiệm $m-1$ và $m+1$. Hai nghiệm cùng dương $\\iff m-1 > 0 \\iff m > 1$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! Cực đẹp — hai nghiệm thực tế chính là $m - 1$ và $m + 1$!",
+      "diagnostic_explanation": "Không được quên giao với $m > 0$ để loại nhánh $m < -1$."
+    }
+  },
+  {
+    "id": "v2_g11_c9_s4_2",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-c9",
+    "stage": 4,
+    "metadata": {
+      "id6": "1D9C1-1",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 9,
+      "difficulty": "van_dung_cao",
+      "content_focus": "tong_hop",
+      "xp_reward": 25,
+      "source": "Đề phát triển C9 - Tham số m",
+      "error_tags": [
+        "tham_so_m",
+        "kha_vi_ham_tach_nhanh"
+      ]
+    },
+    "prompt": {
+      "text": "Cho hàm số $f(x) = \\begin{cases} ax^2 + bx & \\text{khi } x \\ge 1 \\\\ 2x - 1 & \\text{khi } x < 1 \\end{cases}$. Tìm các hằng số $a, b$ để $f$ **có đạo hàm tại $x_0 = 1$**.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Lời giải điền khuyết",
+        "lines": [
+          {
+            "text": "Điều kiện liên tục tại $x_0 = 1$: $f(1) = \\lim\\limits_{x \\to 1^-} (2x - 1) \\iff a + b = \\placeholder[s1]{}$."
+          },
+          {
+            "text": "Đạo hàm phải tại $1$: $f'_+(1) = 2a(1) + b = 2a + b$. Đạo hàm trái tại $1$: $f'_-(1) = \\placeholder[s2]{}$."
+          },
+          {
+            "text": "Cho $2a + b = 2$ kết hợp $a + b = 1$, trừ vế theo vế thu được $a = \\placeholder[s3]{}$ và $b = \\placeholder[s4]{}$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "1"
+            ],
+            "bank": [
+              "1",
+              "2",
+              "0"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "2"
+            ],
+            "bank": [
+              "1",
+              "2",
+              "0"
+            ]
+          },
+          "s3": {
+            "accepted": [
+              "1"
+            ],
+            "bank": [
+              "0",
+              "1",
+              "2"
+            ]
+          },
+          "s4": {
+            "accepted": [
+              "0"
+            ],
+            "bank": [
+              "0",
+              "1",
+              "-1"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Liên tục tại $x=1$: $a(1)^2 + b(1) = 2(1) - 1 = 1$.",
+      "Đạo hàm trái là hệ số góc của $2x - 1$, bằng $2$.",
+      "Giải hệ $a + b = 1$ và $2a + b = 2$."
+    ],
+    "solution": {
+      "text": "Hệ phương trình: $\\begin{cases} a + b = 1 \\\\ 2a + b = 2 \\end{cases} \\iff a = 1, b = 0$. (Khi đó $f(x)=x^2$ với $x\\ge 1$).",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Tuyệt vời! Ghép mượt mà giữa liên tục và đạo hàm hai bên.",
+      "diagnostic_explanation": "Kiểm tra lại với $a=1, b=0$: tại $x=1$, $f(1)=1$, $f'_+(1)=2=f'_-(1)$!"
+    }
+  },
+  {
+    "id": "v2_g11_c9_s4_3",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-c9",
+    "stage": 4,
+    "metadata": {
+      "id6": "1D9C2-2",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 9,
+      "difficulty": "van_dung_cao",
+      "content_focus": "tong_hop",
+      "xp_reward": 25,
+      "source": "SGK KNTT 2026 - Ôn tập C9",
+      "error_tags": [
+        "ham_hop_truu_tuong"
+      ]
+    },
+    "prompt": {
+      "text": "Cho hàm số $f$ có đạo hàm trên $\\mathbb{R}$ thỏa mãn $f(3) = 2$ và $f'(3) = -4$. Đặt $g(x) = x \\cdot f(2x - 1)$. Tính giá trị **$g'(2)$**.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Lời giải điền khuyết",
+        "lines": [
+          {
+            "text": "Áp dụng quy tắc tích và hàm hợp: $g'(x) = 1 \\cdot f(2x - 1) + x \\cdot \\placeholder[s1]{} \\cdot f'(2x - 1)$."
+          },
+          {
+            "text": "Thay $x = 2$ (lúc này $2x - 1 = 3$): $g'(2) = f(3) + 2 \\cdot 2 \\cdot f'(3)$."
+          },
+          {
+            "text": "Thay số: $g'(2) = 2 + 4 \\cdot (-4) = \\placeholder[s2]{}$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "2"
+            ],
+            "bank": [
+              "2",
+              "1",
+              "-14",
+              "-18"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "-14"
+            ],
+            "bank": [
+              "2",
+              "1",
+              "-14",
+              "-18"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "$(f(2x - 1))' = 2 f'(2x - 1)$ (đừng quên số $2$!).",
+      "Khi $x = 2$ ta được hệ số $x \\cdot 2 = 4$.",
+      "Tính $2 + (-16)$."
+    ],
+    "solution": {
+      "text": "$g'(x)=f(2x-1)+2xf'(2x-1) \\Rightarrow g'(2)=f(3)+4f'(3)=2+4(-4)=-14$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Xuất sắc! Phối hợp cả quy tắc tích lẫn hàm hợp trừu tượng.",
+      "diagnostic_explanation": "Lỗi thường gặp là thiếu thừa số $2$ của $(2x - 1)'$ ra $2 - 8 = -6$."
+    }
+  },
+  {
+    "id": "v2_g11_c9_s4_4",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-c9",
+    "stage": 4,
+    "metadata": {
+      "id6": "1D9C2-3",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 9,
+      "difficulty": "van_dung_cao",
+      "content_focus": "tong_hop",
+      "xp_reward": 25,
+      "source": "SGK KNTT 2026 - Ôn tập C9",
+      "error_tags": [
+        "dao_ham_tich_nhieu"
+      ]
+    },
+    "prompt": {
+      "text": "Cho $P(x) = (x - 1)(x - 2)(x - 3)(x - 4)(x - 5)$. Tính giá trị **$P'(3)$**.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Lời giải điền khuyết",
+        "lines": [
+          {
+            "text": "Tách nhân tử $(x - 3)$: $P(x) = (x - 3) \\cdot Q(x)$ với $Q(x) = (x-1)(x-2)(x-4)(x-5)$."
+          },
+          {
+            "text": "Tại $x = 3$: $P'(3) = Q(3) = (3-1)(3-2)(3-4)(3-5)$."
+          },
+          {
+            "text": "Tính tích: $P'(3) = 2 \\cdot 1 \\cdot (-1) \\cdot (-2) = \\placeholder[s1]{}$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "4"
+            ],
+            "bank": [
+              "4",
+              "-4",
+              "2",
+              "0"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Chỉ cần che nhân tử $(x - 3)$ rồi thay $x = 3$ vào các nhân tử còn lại.",
+      "Chú ý hai số âm nhân nhau $(-1)\\cdot(-2) = +2$.",
+      "Tính $2 \\cdot 1 \\cdot 2$."
+    ],
+    "solution": {
+      "text": "$P'(3) = Q(3) = 2\\cdot 1\\cdot(-1)\\cdot(-2) = 4$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Quá nhanh! Dùng mẹo che nhân tử là ra trong 3 giây.",
+      "diagnostic_explanation": "Kiểm tra dấu: có $2$ nhân tử âm nên tích dương."
+    }
+  },
+  {
+    "id": "v2_g11_c9_s4_5",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-c9",
+    "stage": 4,
+    "metadata": {
+      "id6": "1D9C3-1",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 9,
+      "difficulty": "van_dung_cao",
+      "content_focus": "tong_hop",
+      "xp_reward": 25,
+      "source": "SGK KNTT 2026 - Ôn tập C9",
+      "error_tags": [
+        "dang_thuc_vi_phan"
+      ]
+    },
+    "prompt": {
+      "text": "Cho hàm số $y = e^{2x} - 3e^{-x}$. Tính giá trị biểu thức $M = y'' - y' - 2y$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Lời giải điền khuyết",
+        "lines": [
+          {
+            "text": "Đạo hàm cấp một: $y' = 2e^{2x} + 3e^{-x}$."
+          },
+          {
+            "text": "Đạo hàm cấp hai: $y'' = \\placeholder[s1]{}e^{2x} - 3e^{-x}$."
+          },
+          {
+            "text": "Thay vào $M$: $(4 - 2 - 2)e^{2x} + (-3 - 3 + 6)e^{-x} = \\placeholder[s2]{}$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "4"
+            ],
+            "bank": [
+              "4",
+              "2",
+              "0",
+              "6"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "0"
+            ],
+            "bank": [
+              "4",
+              "2",
+              "0",
+              "6"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "$(2e^{2x})' = 4e^{2x}$ và $(3e^{-x})' = -3e^{-x}$.",
+      "Cộng hệ số của $e^{2x}$: $4 - 2 - 2$.",
+      "Cộng hệ số của $e^{-x}$: $-3 - 3 + 6$."
+    ],
+    "solution": {
+      "text": "$y'=2e^{2x}+3e^{-x}$, $y''=4e^{2x}-3e^{-x}$. Thay vào $M = y''-y'-2y = 0$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Hoàn hảo! Hai số mũ $2$ và $-1$ chính là nghiệm của phương trình đặc trưng $r^2 - r - 2 = 0$.",
+      "diagnostic_explanation": "Đúng dấu $(3e^{-x})' = -3e^{-x}$ là tự động triệt tiêu hết!"
+    }
+  },
+  {
+    "id": "v2_g11_c9_s4_6",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-c9",
+    "stage": 4,
+    "metadata": {
+      "id6": "1D9C2-4",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 9,
+      "difficulty": "van_dung_cao",
+      "content_focus": "tong_hop",
+      "xp_reward": 25,
+      "source": "SGK KNTT 2026 - Ôn tập C9",
+      "error_tags": [
+        "tiep_tuyen_k_max"
+      ]
+    },
+    "prompt": {
+      "text": "Tìm **giá trị lớn nhất** của hệ số góc tiếp tuyến của đồ thị hàm số $y = -x^3 + 3x^2 + 4x - 1$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Lời giải điền khuyết",
+        "lines": [
+          {
+            "text": "Hệ số góc tiếp tuyến tại hoành độ $x_0$ là $k = y'(x_0) = -3x_0^2 + 6x_0 + \\placeholder[s1]{}$."
+          },
+          {
+            "text": "Hoàn thành bình phương: $k = -3(x_0 - 1)^2 + \\placeholder[s2]{}$."
+          },
+          {
+            "text": "Vậy hệ số góc lớn nhất là $k_{\\max} = 7$ (đạt tại tiếp điểm $x_0 = 1$)."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "4"
+            ],
+            "bank": [
+              "4",
+              "3",
+              "7",
+              "1"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "7"
+            ],
+            "bank": [
+              "4",
+              "3",
+              "7",
+              "1"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "$y' = -3x^2 + 6x + 4$.",
+      "Khai triển $-3(x_0 - 1)^2 = -3x_0^2 + 6x_0 - 3$, vậy phải cộng thêm $7$ để bằng $+4$.",
+      "Bình phương luôn $\\le 0$ khi nhân với $-3$."
+    ],
+    "solution": {
+      "text": "$k = y'(x_0) = -3x_0^2 + 6x_0 + 4 = -3(x_0 - 1)^2 + 7 \\le 7$. Vậy $k_{\\max} = 7$ tại $x_0 = 1$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! Cũng có thể kiểm tra đỉnh parabol bằng $y''(x_0) = -6x_0 + 6 = 0 \\iff x_0 = 1$.",
+      "diagnostic_explanation": "Với hàm bậc 3, hệ số góc cực trị luôn đạt tại nghiệm của $y'' = 0$!"
+    }
+  },
+  {
+    "id": "v2_g11_c9_s4_7",
+    "type": "swipe_true_false",
+    "status": "published",
+    "topic_id": "g11-c9",
+    "stage": 4,
+    "metadata": {
+      "id6": "1D9C3-2",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 9,
+      "difficulty": "van_dung_cao",
+      "content_focus": "tong_hop",
+      "xp_reward": 25,
+      "source": "SGK KNTT 2026 - Chốt Chương IX",
+      "error_tags": [
+        "tong_hop_c9"
+      ]
+    },
+    "prompt": {
+      "text": "Cho hàm số $f(x) = \\dfrac{1}{3}x^3 - 2x^2 + 3x + 2$. Hoàn thành bước tính đạo hàm cấp một, cấp hai rồi xét Đúng/Sai 4 mệnh đề chốt toàn bộ Chương IX:",
+      "assets": []
+    },
+    "interaction_data": {
+      "proof_gate": {
+        "title": "Tính $f'(x)$ và $f''(x)$",
+        "lines": [
+          {
+            "text": "$f'(x) = x^2 - 4x + \\placeholder[g1]{}$."
+          },
+          {
+            "text": "$f''(x) = \\placeholder[g2]{}$."
+          }
+        ],
+        "slots": {
+          "g1": {
+            "accepted": [
+              "3"
+            ],
+            "bank": [
+              "3",
+              "2",
+              "2x - 4",
+              "2x + 4"
+            ]
+          },
+          "g2": {
+            "accepted": [
+              "2x - 4"
+            ],
+            "bank": [
+              "3",
+              "2",
+              "2x - 4",
+              "2x + 4"
+            ]
+          }
+        }
+      },
+      "statements": [
+        {
+          "stmt_id": "a",
+          "text": "Phương trình $f'(x) = 0$ có hai nghiệm là $x = 1$ và $x = 3$.",
+          "is_true": true
+        },
+        {
+          "stmt_id": "b",
+          "text": "Hệ số góc tiếp tuyến đạt giá trị nhỏ nhất tại $x_0 = 2$ và bằng $-1$.",
+          "is_true": true
+        },
+        {
+          "stmt_id": "c",
+          "text": "Tiếp tuyến tại $x_0 = 1$ nằm ngang và có phương trình $y = \\dfrac{10}{3}$.",
+          "is_true": true
+        },
+        {
+          "stmt_id": "d",
+          "text": "Bất phương trình $f''(x) > 0$ có nghiệm là $x < 2$.",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Kiểm tra $f'(2) = 4 - 8 + 3 = -1$.",
+      "Tính $f(1) = \\dfrac{1}{3} - 2 + 3 + 2 = \\dfrac{10}{3}$.",
+      "Giải $2x - 4 > 0$."
+    ],
+    "solution": {
+      "text": "(a) Đúng ($x^2-4x+3=0 \\iff x\\in\\{1;3\\}$). (b) Đúng ($f'(x)=(x-2)^2-1\\ge -1$). (c) Đúng ($f(1)=\\tfrac{10}{3}, f'(1)=0$). (d) Sai vì $2x-4>0 \\iff x>2$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chúc mừng! Bạn đã hoàn thành xuất sắc **Chương IX – Đạo hàm** và khép lại trọn bộ Toán 11!",
+      "diagnostic_explanation": "Cẩn thận chiều bất phương trình $2x - 4 > 0 \\iff x > 2$."
+    }
+  }
+]

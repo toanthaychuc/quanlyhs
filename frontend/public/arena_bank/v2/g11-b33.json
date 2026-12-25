@@ -1,0 +1,3010 @@
+[
+  {
+    "id": "v2_g11_b33_s1_1",
+    "type": "mcq",
+    "status": "published",
+    "topic_id": "g11-b33",
+    "stage": 1,
+    "metadata": {
+      "id6": "1D9N3-1",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 9,
+      "difficulty": "nhan_biet",
+      "content_focus": "dao_ham_cap_hai",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Bài 33",
+      "error_tags": [
+        "nham_dinh_nghia"
+      ]
+    },
+    "prompt": {
+      "text": "Đạo hàm cấp hai $f''(x)$ của hàm số $y = f(x)$ được định nghĩa là:",
+      "assets": []
+    },
+    "interaction_data": {
+      "layout": "grid",
+      "options": [
+        {
+          "id": "A",
+          "text": "$[f'(x)]'$",
+          "is_true": true
+        },
+        {
+          "id": "B",
+          "text": "$[f'(x)]^2$",
+          "is_true": false
+        },
+        {
+          "id": "C",
+          "text": "$2 f'(x)$",
+          "is_true": false
+        },
+        {
+          "id": "D",
+          "text": "$f(f'(x))$",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Lấy đạo hàm thêm một lần nữa từ hàm đạo hàm cấp một $f'(x)$.",
+      "Không phải bình phương $(f')^2$ hay nhân $2$.",
+      "Chọn A."
+    ],
+    "solution": {
+      "text": "Theo định nghĩa, đạo hàm cấp hai là đạo hàm của đạo hàm cấp một: $f''(x) = [f'(x)]'$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! Chỉ cần đạo hàm 2 lần liên tiếp.",
+      "diagnostic_explanation": "Tuyệt đối không nhầm kí hiệu $y''$ với $(y')^2$."
+    }
+  },
+  {
+    "id": "v2_g11_b33_s1_2",
+    "type": "speed_match",
+    "status": "published",
+    "topic_id": "g11-b33",
+    "stage": 1,
+    "metadata": {
+      "id6": "1D9N3-2",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 9,
+      "difficulty": "nhan_biet",
+      "content_focus": "dao_ham_cap_hai",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Bài 33",
+      "error_tags": [
+        "nham_y_nghia_co_hoc"
+      ]
+    },
+    "prompt": {
+      "text": "Dựa vào sơ đồ chuyển động, ghép mỗi **đại lượng** với **biểu thức toán học tương ứng**:",
+      "assets": [
+        "/arena_bank/v2/assets/g11-b33_sva_chain.svg"
+      ]
+    },
+    "interaction_data": {
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "Quãng đường",
+          "right": "$s(t)$ (đơn vị: m)"
+        },
+        {
+          "id": "p2",
+          "left": "Vận tốc tức thời",
+          "right": "$v(t) = s'(t)$ (đơn vị: m/s)"
+        },
+        {
+          "id": "p3",
+          "left": "Gia tốc tức thời",
+          "right": "$a(t) = v'(t) = s''(t)$ (đơn vị: m/s$^2$)"
+        },
+        {
+          "id": "p4",
+          "left": "Đạo hàm của vận tốc",
+          "right": "$v'(t) = a(t)$"
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Quan sát mũi tên đạo hàm từ trái sang phải trên hình.",
+      "Gia tốc là đạo hàm cấp hai của quãng đường theo thời gian.",
+      "Ghép đủ 4 cặp."
+    ],
+    "solution": {
+      "text": "Trong chuyển động thẳng: $s(t)$ là quãng đường, $v(t)=s'(t)$ là vận tốc tức thời, $a(t)=v'(t)=s''(t)$ là gia tốc tức thời.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Quá rõ ràng! Bộ ba $s \\to v \\to a$ là ứng dụng kinh điển nhất của Bài 33.",
+      "diagnostic_explanation": "Nhớ đơn vị gia tốc là $\\text{m/s}^2$, khác với vận tốc $\\text{m/s}$."
+    }
+  },
+  {
+    "id": "v2_g11_b33_s1_3",
+    "type": "mcq",
+    "status": "published",
+    "topic_id": "g11-b33",
+    "stage": 1,
+    "metadata": {
+      "id6": "1D9N3-3",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 9,
+      "difficulty": "nhan_biet",
+      "content_focus": "dao_ham_cap_hai",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Bài 33",
+      "error_tags": [
+        "bac_da_thuc"
+      ]
+    },
+    "prompt": {
+      "text": "Nếu $P(x)$ là một đa thức bậc $2$ (dạng $ax^2 + bx + c$ với $a \\ne 0$) thì đạo hàm cấp hai $P''(x)$ luôn bằng:",
+      "assets": []
+    },
+    "interaction_data": {
+      "layout": "grid",
+      "options": [
+        {
+          "id": "A",
+          "text": "$2a$",
+          "is_true": true
+        },
+        {
+          "id": "B",
+          "text": "$a$",
+          "is_true": false
+        },
+        {
+          "id": "C",
+          "text": "$0$",
+          "is_true": false
+        },
+        {
+          "id": "D",
+          "text": "$2ax + b$",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Tính $P'(x) = 2ax + b$.",
+      "Tiếp tục đạo hàm thêm một lần nữa.",
+      "Chọn A."
+    ],
+    "solution": {
+      "text": "$P'(x) = 2ax + b \\Rightarrow P''(x) = 2a$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! Mọi tam thức bậc hai đều có đạo hàm cấp hai là hằng số $2a$.",
+      "diagnostic_explanation": "Đó là lý do chuyển động $s(t)=\\tfrac{1}{2}at^2+v_0t+s_0$ có gia tốc $a$ không đổi!"
+    }
+  },
+  {
+    "id": "v2_g11_b33_s1_4",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g11-b33",
+    "stage": 1,
+    "metadata": {
+      "id6": "1D9N3-4",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 9,
+      "difficulty": "nhan_biet",
+      "content_focus": "dao_ham_cap_hai",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Bài 33",
+      "error_tags": [
+        "nham_cong_thuc"
+      ]
+    },
+    "prompt": {
+      "text": "Hoàn thành đạo hàm cấp hai của hàm **sin** và **cos** (bóc dấu cẩn thận):",
+      "assets": []
+    },
+    "interaction_data": {
+      "template": "(\\sin x)'' = (\\cos x)' = \\placeholder[s1]{} \\quad ; \\quad (\\cos x)'' = (-\\sin x)' = \\placeholder[s2]{}",
+      "slots": [
+        {
+          "slot_id": "s1",
+          "accepted_answers": [
+            "-\\sin x"
+          ]
+        },
+        {
+          "slot_id": "s2",
+          "accepted_answers": [
+            "-\\cos x"
+          ]
+        }
+      ],
+      "word_bank": [
+        "-\\sin x",
+        "\\sin x",
+        "-\\cos x",
+        "\\cos x"
+      ],
+      "mode": "drag_drop",
+      "renderer": "inline"
+    },
+    "socratic_hints": [
+      "Đạo hàm hai lần hàm $\\sin$ hay $\\cos$ đều quay lại **chính nó nhưng đổi dấu**!",
+      "$(\\cos x)' = -\\sin x$ và $(-\\sin x)' = -\\cos x$.",
+      "Điền 2 ô."
+    ],
+    "solution": {
+      "text": "$(\\sin x)'' = -\\sin x$ và $(\\cos x)'' = -\\cos x$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Tuyệt vời! Cả hai đều thỏa phương trình dao động điều hòa $y'' + y = 0$.",
+      "diagnostic_explanation": "Mẹo: đi 2 bước trên vòng tuần hoàn $\\sin \\to \\cos \\to -\\sin \\to -\\cos$ là đổi dấu."
+    }
+  },
+  {
+    "id": "v2_g11_b33_s1_5",
+    "type": "swipe_true_false",
+    "status": "published",
+    "topic_id": "g11-b33",
+    "stage": 1,
+    "metadata": {
+      "id6": "1D9N3-5",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 9,
+      "difficulty": "nhan_biet",
+      "content_focus": "dao_ham_cap_hai",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Bài 33",
+      "error_tags": [
+        "nham_cong_thuc"
+      ]
+    },
+    "prompt": {
+      "text": "Xét tính Đúng/Sai của các khẳng định sau về đạo hàm cấp hai:",
+      "assets": []
+    },
+    "interaction_data": {
+      "statements": [
+        {
+          "stmt_id": "a",
+          "text": "Với hàm $y = e^x$, ta luôn có $y'' = e^x$.",
+          "is_true": true
+        },
+        {
+          "stmt_id": "b",
+          "text": "Với mọi đa thức bậc $1$ dạng $y = ax + b$, ta có $y'' = 0$.",
+          "is_true": true
+        },
+        {
+          "stmt_id": "c",
+          "text": "Gia tốc tức thời $a(t)$ có thể mang giá trị âm (chuyển động chậm dần).",
+          "is_true": true
+        },
+        {
+          "stmt_id": "d",
+          "text": "Đạo hàm cấp hai của $y = x^2$ là $y'' = (2x)^2 = 4x^2$.",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Đạo hàm của $e^x$ không đổi dù lấy bao nhiêu lần.",
+      "Chú ý mệnh đề (d) đang nhầm định nghĩa $y''$ với $(y')^2$.",
+      "Vuốt từng mệnh đề."
+    ],
+    "solution": {
+      "text": "(a) Đúng. (b) Đúng vì $y'=a$ là hằng số nên $y''=0$. (c) Đúng (ví dụ khi hãm phanh). (d) Sai vì $(x^2)'' = (2x)' = 2$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác cả 4 mệnh đề!",
+      "diagnostic_explanation": "Gia tốc âm hoàn toàn có nghĩa vật lí (giảm tốc/hãm phanh)."
+    }
+  },
+  {
+    "id": "v2_g11_b33_s1_6",
+    "type": "mcq",
+    "status": "published",
+    "topic_id": "g11-b33",
+    "stage": 1,
+    "metadata": {
+      "id6": "1D9N3-6",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 9,
+      "difficulty": "nhan_biet",
+      "content_focus": "dao_ham_cap_hai",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Bài 33",
+      "error_tags": [
+        "nham_cong_thuc_mu"
+      ]
+    },
+    "prompt": {
+      "text": "Đạo hàm cấp hai của hàm số $y = e^{kx}$ ($k$ là hằng số) bằng:",
+      "assets": []
+    },
+    "interaction_data": {
+      "layout": "grid",
+      "options": [
+        {
+          "id": "A",
+          "text": "$k^2 e^{kx}$",
+          "is_true": true
+        },
+        {
+          "id": "B",
+          "text": "$k e^{kx}$",
+          "is_true": false
+        },
+        {
+          "id": "C",
+          "text": "$2k e^{kx}$",
+          "is_true": false
+        },
+        {
+          "id": "D",
+          "text": "$e^{kx}$",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Lần 1: $y' = k e^{kx}$.",
+      "Lần 2: tiếp tục nhân thêm $k$ nữa.",
+      "Chọn A."
+    ],
+    "solution": {
+      "text": "$y' = k e^{kx} \\Rightarrow y'' = k \\cdot (k e^{kx}) = k^2 e^{kx}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác! Mỗi lần đạo hàm $e^{kx}$ lại rơi thêm một thừa số $k$.",
+      "diagnostic_explanation": "Cẩn thận: $k \\cdot k = k^2$, không phải $2k$."
+    }
+  },
+  {
+    "id": "v2_g11_b33_s1_7",
+    "type": "bucket_sorting",
+    "status": "published",
+    "topic_id": "g11-b33",
+    "stage": 1,
+    "metadata": {
+      "id6": "1D9N3-7",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 9,
+      "difficulty": "nhan_biet",
+      "content_focus": "dao_ham_cap_hai",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Bài 33",
+      "error_tags": [
+        "nham_cap_dao_ham"
+      ]
+    },
+    "prompt": {
+      "text": "Phân loại các yêu cầu sau vào nhóm dùng **Đạo hàm cấp một ($f'$)** hoặc **Đạo hàm cấp hai ($f''$)** :",
+      "assets": []
+    },
+    "interaction_data": {
+      "buckets": [
+        {
+          "id": "c1",
+          "label": "Đạo hàm cấp một"
+        },
+        {
+          "id": "c2",
+          "label": "Đạo hàm cấp hai"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "correct_bucket_id": "c1",
+          "content": "Tìm hệ số góc tiếp tuyến của đồ thị tại $x_0$"
+        },
+        {
+          "id": "i2",
+          "correct_bucket_id": "c2",
+          "content": "Tìm gia tốc tức thời của vật khi biết $s(t)$"
+        },
+        {
+          "id": "i3",
+          "correct_bucket_id": "c1",
+          "content": "Tìm vận tốc tức thời khi biết $s(t)$"
+        },
+        {
+          "id": "i4",
+          "correct_bucket_id": "c2",
+          "content": "Kiểm chứng dao động điều hòa $x''(t) + \\omega^2 x(t) = 0$"
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Hệ số góc tiếp tuyến và vận tốc đều là đạo hàm cấp 1.",
+      "Gia tốc từ $s(t)$ và phương trình dao động điều hòa dùng đạo hàm cấp 2.",
+      "Xếp đúng 4 thẻ."
+    ],
+    "solution": {
+      "text": "Cấp một: hệ số góc tiếp tuyến, vận tốc tức thời. Cấp hai: gia tốc tức thời từ $s(t)$, phương trình dao động điều hòa.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác! Sẵn sàng bước vào chặng phản xạ tính nhanh.",
+      "diagnostic_explanation": "Chú ý: nếu đề cho sẵn $v(t)$ rồi hỏi gia tốc $a(t)$ thì chỉ cần đạo hàm cấp **một** của $v(t)$!"
+    }
+  },
+  {
+    "id": "v2_g11_b33_dr_1",
+    "type": "mcq",
+    "status": "published",
+    "topic_id": "g11-b33",
+    "stage": 1,
+    "metadata": {
+      "id6": "1D9H3-1",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 9,
+      "difficulty": "thong_hieu",
+      "content_focus": "dao_ham_cap_hai",
+      "xp_reward": 12,
+      "source": "SGK KNTT 2026 - Bài 33",
+      "error_tags": [
+        "da_thuc"
+      ],
+      "node_role": "drill"
+    },
+    "prompt": {
+      "text": "Đạo hàm cấp hai của hàm số $y = x^3 - 3x^2 + 5x - 1$ là:",
+      "assets": []
+    },
+    "interaction_data": {
+      "layout": "grid",
+      "options": [
+        {
+          "id": "A",
+          "text": "$6x - 6$",
+          "is_true": true
+        },
+        {
+          "id": "B",
+          "text": "$3x^2 - 6x + 5$",
+          "is_true": false
+        },
+        {
+          "id": "C",
+          "text": "$6x - 3$",
+          "is_true": false
+        },
+        {
+          "id": "D",
+          "text": "$6x + 5$",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Lần 1: $y' = 3x^2 - 6x + 5$.",
+      "Lần 2: đạo hàm tiếp $3x^2 - 6x + 5$.",
+      "Chọn A."
+    ],
+    "solution": {
+      "text": "$y' = 3x^2 - 6x + 5 \\Rightarrow y'' = 6x - 6$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Nhanh như chớp!",
+      "diagnostic_explanation": "Phương án B chỉ mới là đạo hàm cấp **một** $y'$ — đọc kỹ đề!"
+    }
+  },
+  {
+    "id": "v2_g11_b33_dr_2",
+    "type": "mcq",
+    "status": "published",
+    "topic_id": "g11-b33",
+    "stage": 1,
+    "metadata": {
+      "id6": "1D9H3-2",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 9,
+      "difficulty": "thong_hieu",
+      "content_focus": "dao_ham_cap_hai",
+      "xp_reward": 12,
+      "source": "SGK KNTT 2026 - Bài 33",
+      "error_tags": [
+        "tinh_tai_diem"
+      ],
+      "node_role": "drill"
+    },
+    "prompt": {
+      "text": "Cho $f(x) = x^5 - 2x^3 + x$. Giá trị của $f''(1)$ bằng:",
+      "assets": []
+    },
+    "interaction_data": {
+      "layout": "grid",
+      "options": [
+        {
+          "id": "A",
+          "text": "$8$",
+          "is_true": true
+        },
+        {
+          "id": "B",
+          "text": "$0$",
+          "is_true": false
+        },
+        {
+          "id": "C",
+          "text": "$12$",
+          "is_true": false
+        },
+        {
+          "id": "D",
+          "text": "$32$",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "$f'(x) = 5x^4 - 6x^2 + 1$.",
+      "$f''(x) = 20x^3 - 12x$.",
+      "Thay $x = 1$."
+    ],
+    "solution": {
+      "text": "$f'(x)=5x^4-6x^2+1 \\Rightarrow f''(x)=20x^3-12x \\Rightarrow f''(1)=20-12=8$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác! (Phương án B là $f'(1)=0$).",
+      "diagnostic_explanation": "Không được thay $x = 1$ vào $f'(x)$ rồi mới đạo hàm (ra $0$ là sai!)."
+    }
+  },
+  {
+    "id": "v2_g11_b33_dr_3",
+    "type": "mcq",
+    "status": "published",
+    "topic_id": "g11-b33",
+    "stage": 1,
+    "metadata": {
+      "id6": "1D9H3-3",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 9,
+      "difficulty": "thong_hieu",
+      "content_focus": "dao_ham_cap_hai",
+      "xp_reward": 12,
+      "source": "SGK KNTT 2026 - Bài 33",
+      "error_tags": [
+        "luong_giac"
+      ],
+      "node_role": "drill"
+    },
+    "prompt": {
+      "text": "Đạo hàm cấp hai của hàm số $y = \\sin(2x)$ là:",
+      "assets": []
+    },
+    "interaction_data": {
+      "layout": "grid",
+      "options": [
+        {
+          "id": "A",
+          "text": "$-4\\sin(2x)$",
+          "is_true": true
+        },
+        {
+          "id": "B",
+          "text": "$-2\\sin(2x)$",
+          "is_true": false
+        },
+        {
+          "id": "C",
+          "text": "$4\\sin(2x)$",
+          "is_true": false
+        },
+        {
+          "id": "D",
+          "text": "$2\\cos(2x)$",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "$y' = 2\\cos(2x)$.",
+      "Đạo hàm tiếp: $2 \\cdot (-2\\sin(2x))$.",
+      "Chọn A."
+    ],
+    "solution": {
+      "text": "$y' = 2\\cos(2x) \\Rightarrow y'' = -4\\sin(2x)$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! Cả bình phương hệ số $2^2=4$ lẫn dấu trừ đều chuẩn.",
+      "diagnostic_explanation": "Mẹo nhanh: $(\\sin(\\omega x))'' = -\\omega^2\\sin(\\omega x)$."
+    }
+  },
+  {
+    "id": "v2_g11_b33_dr_4",
+    "type": "mcq",
+    "status": "published",
+    "topic_id": "g11-b33",
+    "stage": 1,
+    "metadata": {
+      "id6": "1D9H3-4",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 9,
+      "difficulty": "thong_hieu",
+      "content_focus": "dao_ham_cap_hai",
+      "xp_reward": 12,
+      "source": "SGK KNTT 2026 - Bài 33",
+      "error_tags": [
+        "luong_giac"
+      ],
+      "node_role": "drill"
+    },
+    "prompt": {
+      "text": "Đạo hàm cấp hai của hàm số $y = \\cos(3x - 1)$ là:",
+      "assets": []
+    },
+    "interaction_data": {
+      "layout": "grid",
+      "options": [
+        {
+          "id": "A",
+          "text": "$-9\\cos(3x - 1)$",
+          "is_true": true
+        },
+        {
+          "id": "B",
+          "text": "$9\\cos(3x - 1)$",
+          "is_true": false
+        },
+        {
+          "id": "C",
+          "text": "$-3\\cos(3x - 1)$",
+          "is_true": false
+        },
+        {
+          "id": "D",
+          "text": "$-3\\sin(3x - 1)$",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Áp dụng $(\\cos(\\omega x + \\varphi))'' = -\\omega^2 \\cos(\\omega x + \\varphi)$.",
+      "Ở đây $\\omega = 3$ nên $-\\omega^2 = -9$.",
+      "Chọn A."
+    ],
+    "solution": {
+      "text": "$y' = -3\\sin(3x-1) \\Rightarrow y'' = -9\\cos(3x-1)$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Siêu tốc! Áp dụng ngay công thức vàng $-\\omega^2$.",
+      "diagnostic_explanation": "Chú ý dấu trừ của $-9$ không bị triệt tiêu."
+    }
+  },
+  {
+    "id": "v2_g11_b33_dr_5",
+    "type": "speed_match",
+    "status": "published",
+    "topic_id": "g11-b33",
+    "stage": 1,
+    "metadata": {
+      "id6": "1D9H3-5",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 9,
+      "difficulty": "thong_hieu",
+      "content_focus": "dao_ham_cap_hai",
+      "xp_reward": 12,
+      "source": "SGK KNTT 2026 - Bài 33",
+      "error_tags": [
+        "nham_cong_thuc"
+      ],
+      "node_role": "drill"
+    },
+    "prompt": {
+      "text": "Ghép mỗi **hàm số** với **đạo hàm cấp hai ($y''$)** đúng của nó:",
+      "assets": []
+    },
+    "interaction_data": {
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "$y = e^{-2x}$",
+          "right": "$4e^{-2x}$"
+        },
+        {
+          "id": "p2",
+          "left": "$y = \\ln x$ ($x > 0$)",
+          "right": "$-\\dfrac{1}{x^2}$"
+        },
+        {
+          "id": "p3",
+          "left": "$y = \\dfrac{1}{x}$ ($x \\ne 0$)",
+          "right": "$\\dfrac{2}{x^3}$"
+        },
+        {
+          "id": "p4",
+          "left": "$y = x^4$",
+          "right": "$12x^2$"
+        }
+      ]
+    },
+    "socratic_hints": [
+      "$(e^{-2x})'' = (-2)^2 e^{-2x} = 4e^{-2x}$.",
+      "$(\\ln x)' = \\dfrac{1}{x} \\Rightarrow (\\ln x)'' = -\\dfrac{1}{x^2}$.",
+      "$\\left(\\dfrac{1}{x}\\right)' = -\\dfrac{1}{x^2} \\Rightarrow \\left(\\dfrac{1}{x}\\right)'' = \\dfrac{2}{x^3}$."
+    ],
+    "solution": {
+      "text": "Lần lượt là $4e^{-2x}$; $-\\dfrac{1}{x^2}$; $\\dfrac{2}{x^3}$; $12x^2$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Phản xạ đỉnh cao cả 4 loại hàm!",
+      "diagnostic_explanation": "Lưu ý dấu $+$ của $4e^{-2x}$ vì $(-2)^2 = +4$."
+    }
+  },
+  {
+    "id": "v2_g11_b33_dr_6",
+    "type": "elimination_drill",
+    "status": "published",
+    "topic_id": "g11-b33",
+    "stage": 1,
+    "metadata": {
+      "id6": "1D9H3-6",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 9,
+      "difficulty": "thong_hieu",
+      "content_focus": "dao_ham_cap_hai",
+      "xp_reward": 12,
+      "source": "SGK KNTT 2026 - Bài 33",
+      "error_tags": [
+        "nham_dinh_nghia"
+      ],
+      "node_role": "drill"
+    },
+    "prompt": {
+      "text": "Cho $y = (2x + 1)^3$. Hãy **gạch bỏ 2 phương án chắc chắn sai** cho $y''$:",
+      "assets": []
+    },
+    "interaction_data": {
+      "options": [
+        {
+          "id": "o1",
+          "text": "$6(2x + 1)^2$",
+          "is_obviously_wrong": true
+        },
+        {
+          "id": "o2",
+          "text": "$24(2x + 1)$",
+          "is_obviously_wrong": false
+        },
+        {
+          "id": "o3",
+          "text": "$12(2x + 1)$",
+          "is_obviously_wrong": true
+        },
+        {
+          "id": "o4",
+          "text": "$48x + 24$",
+          "is_obviously_wrong": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "$y' = 3(2x+1)^2 \\cdot 2 = 6(2x+1)^2$.",
+      "Tiếp tục đạo hàm $y'' = 6 \\cdot 2(2x+1) \\cdot 2 = 24(2x+1)$.",
+      "Loại o1 (mới cấp 1) và o3 (quên nhân $2$ lần 2)."
+    ],
+    "solution": {
+      "text": "o1 chỉ là $y'$; o3 quên nhân $u' = 2$ ở lần đạo hàm thứ 2. Đáp án đúng là $24(2x+1) = 48x + 24$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Bắt gọn bẫy thiếu $u'$ lần hai!",
+      "diagnostic_explanation": "Mỗi lần đạo hàm hàm hợp $(ax+b)^n$ đều phải nhân thêm $a$."
+    }
+  },
+  {
+    "id": "v2_g11_b33_dr_7",
+    "type": "mcq",
+    "status": "published",
+    "topic_id": "g11-b33",
+    "stage": 1,
+    "metadata": {
+      "id6": "1D9H3-7",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 9,
+      "difficulty": "thong_hieu",
+      "content_focus": "dao_ham_cap_hai",
+      "xp_reward": 12,
+      "source": "SGK KNTT 2026 - Bài 33",
+      "error_tags": [
+        "gia_toc_co_ban"
+      ],
+      "node_role": "drill"
+    },
+    "prompt": {
+      "text": "Một vật chuyển động với phương trình $s(t) = 3t^2 + 4t + 1$ ($s$ tính bằng mét, $t$ bằng giây). **Gia tốc tức thời** của vật bằng:",
+      "assets": []
+    },
+    "interaction_data": {
+      "layout": "grid",
+      "options": [
+        {
+          "id": "A",
+          "text": "$6\\text{ m/s}^2$",
+          "is_true": true
+        },
+        {
+          "id": "B",
+          "text": "$3\\text{ m/s}^2$",
+          "is_true": false
+        },
+        {
+          "id": "C",
+          "text": "$(6t + 4)\\text{ m/s}^2$",
+          "is_true": false
+        },
+        {
+          "id": "D",
+          "text": "$4\\text{ m/s}^2$",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Tính $v(t) = s'(t) = 6t + 4$.",
+      "Tính $a(t) = v'(t) = s''(t)$.",
+      "Chọn A."
+    ],
+    "solution": {
+      "text": "$v(t) = 6t + 4 \\Rightarrow a(t) = 6\\text{ m/s}^2$ (chuyển động thẳng nhanh dần đều).",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác! (C là vận tốc, không phải gia tốc).",
+      "diagnostic_explanation": "Mẹo nhanh từ Vật lí: so sánh với $s = \\tfrac{1}{2}at^2 + v_0t + s_0 \\Rightarrow \\tfrac{1}{2}a = 3 \\Rightarrow a = 6$."
+    }
+  },
+  {
+    "id": "v2_g11_b33_p1_1",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b33",
+    "stage": 1,
+    "metadata": {
+      "id6": "1D9H3-8",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 9,
+      "difficulty": "thong_hieu",
+      "content_focus": "dao_ham_cap_hai",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Bài 33",
+      "error_tags": [
+        "da_thuc"
+      ],
+      "node_role": "practice_1"
+    },
+    "prompt": {
+      "text": "Tính đạo hàm cấp hai của hàm số $y = x^4 - 2x^3 + 3x^2 - 4x + 5$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Lời giải điền khuyết",
+        "lines": [
+          {
+            "text": "Đạo hàm cấp một: $y' = \\placeholder[s1]{}$."
+          },
+          {
+            "text": "Đạo hàm cấp hai: $y'' = (y')' = \\placeholder[s2]{}$."
+          },
+          {
+            "text": "Tính thêm giá trị tại $x = 1$: $y''(1) = 12 - 12 + 6 = \\placeholder[s3]{}$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "4x^3 - 6x^2 + 6x - 4"
+            ],
+            "bank": [
+              "4x^3 - 6x^2 + 6x - 4",
+              "4x^3 - 2x^2 + 6x - 4",
+              "12x^2 - 12x + 6",
+              "12x^2 - 6x + 6",
+              "6",
+              "12"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "12x^2 - 12x + 6"
+            ],
+            "bank": [
+              "4x^3 - 6x^2 + 6x - 4",
+              "4x^3 - 2x^2 + 6x - 4",
+              "12x^2 - 12x + 6",
+              "12x^2 - 6x + 6",
+              "6",
+              "12"
+            ]
+          },
+          "s3": {
+            "accepted": [
+              "6"
+            ],
+            "bank": [
+              "4x^3 - 6x^2 + 6x - 4",
+              "4x^3 - 2x^2 + 6x - 4",
+              "12x^2 - 12x + 6",
+              "12x^2 - 6x + 6",
+              "6",
+              "12"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Hạ mũ cẩn thận từng hạng tử: $-2x^3 \\to -6x^2 \\to -12x$.",
+      "Hằng số $-4$ khi lấy $y''$ biến mất về $0$.",
+      "Thay $x = 1$ vào $y''$."
+    ],
+    "solution": {
+      "text": "$y' = 4x^3 - 6x^2 + 6x - 4 \\Rightarrow y'' = 12x^2 - 12x + 6 \\Rightarrow y''(1) = 6$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! Trình bày sạch đẹp từng cấp.",
+      "diagnostic_explanation": "Kiểm tra lại bậc: bậc $4 \\to$ bậc $3 \\to$ bậc $2$."
+    }
+  },
+  {
+    "id": "v2_g11_b33_p1_2",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b33",
+    "stage": 1,
+    "metadata": {
+      "id6": "1D9H3-9",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 9,
+      "difficulty": "thong_hieu",
+      "content_focus": "dao_ham_cap_hai",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Bài 33",
+      "error_tags": [
+        "phan_thuc"
+      ],
+      "node_role": "practice_1"
+    },
+    "prompt": {
+      "text": "Tính đạo hàm cấp hai của hàm số $y = \\dfrac{1}{x - 2}$ (với $x \\ne 2$).",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Lời giải điền khuyết",
+        "lines": [
+          {
+            "text": "Đạo hàm cấp một: $y' = \\left(\\dfrac{1}{x - 2}\\right)' = \\placeholder[s1]{}$."
+          },
+          {
+            "text": "Đạo hàm cấp hai: $y'' = -\\left(\\dfrac{1}{(x - 2)^2}\\right)' = -\\left(-\\dfrac{2(x - 2)}{(x - 2)^4}\\right)$."
+          },
+          {
+            "text": "Rút gọn $(x - 2)$: $y'' = \\dfrac{\\placeholder[s2]{}}{(x - 2)^3}$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "-\\dfrac{1}{(x - 2)^2}"
+            ],
+            "bank": [
+              "-\\dfrac{1}{(x - 2)^2}",
+              "\\dfrac{1}{(x - 2)^2}",
+              "2",
+              "-2"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "2"
+            ],
+            "bank": [
+              "-\\dfrac{1}{(x - 2)^2}",
+              "\\dfrac{1}{(x - 2)^2}",
+              "2",
+              "-2"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Dùng $(1/v)' = -v'/v^2$ ở cả hai bước.",
+      "Chú ý hai dấu trừ nhân nhau thành dấu **cộng**!",
+      "Rút gọn $\\dfrac{x - 2}{(x - 2)^4} = \\dfrac{1}{(x - 2)^3}$."
+    ],
+    "solution": {
+      "text": "$y' = -\\dfrac{1}{(x-2)^2} \\Rightarrow y'' = \\dfrac{2}{(x-2)^3}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! Ghi nhớ quy luật: dấu của đạo hàm bậc chẵn là $+$, bậc lẻ là $-$.",
+      "diagnostic_explanation": "Thử thay $x = 3$ kiểm tra: $y''(3) = 2$."
+    }
+  },
+  {
+    "id": "v2_g11_b33_p1_3",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b33",
+    "stage": 1,
+    "metadata": {
+      "id6": "1D9H3-10",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 9,
+      "difficulty": "thong_hieu",
+      "content_focus": "dao_ham_cap_hai",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Bài 33",
+      "error_tags": [
+        "phan_thuc_bac_1"
+      ],
+      "node_role": "practice_1"
+    },
+    "prompt": {
+      "text": "Tính đạo hàm cấp hai của hàm số $y = \\dfrac{2x - 1}{x + 1}$ (với $x \\ne -1$).",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Lời giải điền khuyết",
+        "lines": [
+          {
+            "text": "Đạo hàm cấp một: $y' = \\dfrac{2\\cdot 1 - (-1)\\cdot 1}{(x + 1)^2} = \\dfrac{\\placeholder[s1]{}}{(x + 1)^2}$."
+          },
+          {
+            "text": "Đạo hàm cấp hai: $y'' = 3 \\cdot \\left(-\\dfrac{2(x + 1)}{(x + 1)^4}\\right)$."
+          },
+          {
+            "text": "Rút gọn: $y'' = \\dfrac{\\placeholder[s2]{}}{(x + 1)^3}$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "3"
+            ],
+            "bank": [
+              "3",
+              "1",
+              "-6",
+              "6"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "-6"
+            ],
+            "bank": [
+              "3",
+              "1",
+              "-6",
+              "6"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Tính $ad - bc = 2 - (-1) = 3$.",
+      "Nhân $3 \\cdot (-2) = -6$.",
+      "Rút gọn bậc $(x+1)$ ở tử và mẫu."
+    ],
+    "solution": {
+      "text": "$y' = \\dfrac{3}{(x+1)^2} \\Rightarrow y'' = \\dfrac{-6}{(x+1)^3}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Mượt mà! Mẹo nhanh: $\\left(\\dfrac{c}{(x+d)^2}\\right)' = \\dfrac{-2c}{(x+d)^3}$.",
+      "diagnostic_explanation": "Cẩn thận dấu âm của $-6$ ở trên tử."
+    }
+  },
+  {
+    "id": "v2_g11_b33_p1_4",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b33",
+    "stage": 1,
+    "metadata": {
+      "id6": "1D9H3-11",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 9,
+      "difficulty": "thong_hieu",
+      "content_focus": "dao_ham_cap_hai",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Bài 33",
+      "error_tags": [
+        "can_thuc"
+      ],
+      "node_role": "practice_1"
+    },
+    "prompt": {
+      "text": "Tính đạo hàm cấp hai của hàm số $y = \\sqrt{2x + 1}$ (với $x > -\\dfrac{1}{2}$).",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Lời giải điền khuyết",
+        "lines": [
+          {
+            "text": "Đạo hàm cấp một: $y' = \\dfrac{2}{2\\sqrt{2x + 1}} = \\dfrac{1}{\\sqrt{2x + 1}}$."
+          },
+          {
+            "text": "Đạo hàm cấp hai: $y'' = -\\dfrac{(\\sqrt{2x + 1})'}{(\\sqrt{2x + 1})^2} = -\\dfrac{\\tfrac{1}{\\sqrt{2x+1}}}{2x + 1}$."
+          },
+          {
+            "text": "Viết gọn: $y'' = \\placeholder[s1]{}$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "-\\dfrac{1}{(2x + 1)\\sqrt{2x + 1}}"
+            ],
+            "bank": [
+              "-\\dfrac{1}{(2x + 1)\\sqrt{2x + 1}}",
+              "\\dfrac{1}{(2x + 1)\\sqrt{2x + 1}}",
+              "-\\dfrac{2}{(2x + 1)\\sqrt{2x + 1}}"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Dùng $(1/v)' = -v'/v^2$ với $v = \\sqrt{2x+1}$.",
+      "Đã biết $v' = \\dfrac{1}{\\sqrt{2x+1}}$ và $v^2 = 2x + 1$.",
+      "Giữ đúng dấu trừ phía trước."
+    ],
+    "solution": {
+      "text": "$y' = \\dfrac{1}{\\sqrt{2x+1}} \\Rightarrow y'' = -\\dfrac{1}{(2x+1)\\sqrt{2x+1}}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! Rút gọn đẹp và giữ đúng dấu âm.",
+      "diagnostic_explanation": "Thử kiểm chứng bằng mũ hữu tỉ $(2x+1)^{1/2} \\to (2x+1)^{-1/2} \\to -(2x+1)^{-3/2}$."
+    }
+  },
+  {
+    "id": "v2_g11_b33_p1_5",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b33",
+    "stage": 1,
+    "metadata": {
+      "id6": "1D9H3-12",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 9,
+      "difficulty": "thong_hieu",
+      "content_focus": "dao_ham_cap_hai",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Bài 33",
+      "error_tags": [
+        "logarit"
+      ],
+      "node_role": "practice_1"
+    },
+    "prompt": {
+      "text": "Tính đạo hàm cấp hai của hàm số $y = \\ln(3x + 2)$ (với $x > -\\dfrac{2}{3}$).",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Lời giải điền khuyết",
+        "lines": [
+          {
+            "text": "Đạo hàm cấp một: $y' = \\dfrac{\\placeholder[s1]{}}{3x + 2}$."
+          },
+          {
+            "text": "Đạo hàm cấp hai: $y'' = 3 \\cdot \\left(-\\dfrac{3}{(3x + 2)^2}\\right) = \\dfrac{\\placeholder[s2]{}}{(3x + 2)^2}$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "3"
+            ],
+            "bank": [
+              "3",
+              "1",
+              "-9",
+              "-3"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "-9"
+            ],
+            "bank": [
+              "3",
+              "1",
+              "-9",
+              "-3"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "$(\\ln u)' = \\dfrac{u'}{u}$ với $u = 3x + 2$.",
+      "Khi đạo hàm cấp 2, tử nhân thêm $u' = 3$ và có dấu trừ.",
+      "Tính $-3 \\cdot 3 = -9$."
+    ],
+    "solution": {
+      "text": "$y' = \\dfrac{3}{3x+2} \\Rightarrow y'' = \\dfrac{-9}{(3x+2)^2}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác! (Dạng $\\ln(ax+b)$ luôn có $y'' = -\\dfrac{a^2}{(ax+b)^2}$).",
+      "diagnostic_explanation": "Đừng quên nhân thêm $3$ lần thứ hai!"
+    }
+  },
+  {
+    "id": "v2_g11_b33_p1_6",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b33",
+    "stage": 1,
+    "metadata": {
+      "id6": "1D9H3-13",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 9,
+      "difficulty": "thong_hieu",
+      "content_focus": "dao_ham_cap_hai",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Bài 33",
+      "error_tags": [
+        "ham_hop"
+      ],
+      "node_role": "practice_1"
+    },
+    "prompt": {
+      "text": "Tính đạo hàm cấp hai của hàm số $y = (2x - 1)^4$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Lời giải điền khuyết",
+        "lines": [
+          {
+            "text": "Đạo hàm cấp một: $y' = 4(2x - 1)^3 \\cdot 2 = \\placeholder[s1]{}(2x - 1)^3$."
+          },
+          {
+            "text": "Đạo hàm cấp hai: $y'' = 8 \\cdot 3(2x - 1)^2 \\cdot 2 = \\placeholder[s2]{}(2x - 1)^2$."
+          },
+          {
+            "text": "Suy ra $y''(1) = 48 \\cdot (1)^2 = 48$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "8"
+            ],
+            "bank": [
+              "8",
+              "4",
+              "48",
+              "24"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "48"
+            ],
+            "bank": [
+              "8",
+              "4",
+              "48",
+              "24"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Lần 1: $4 \\cdot 2 = 8$.",
+      "Lần 2: $8 \\cdot 3 \\cdot 2 = 48$.",
+      "Kiểm tra quy tắc tổng quát: $[(ax+b)^n]'' = n(n-1)a^2(ax+b)^{n-2}$."
+    ],
+    "solution": {
+      "text": "$y' = 8(2x-1)^3 \\Rightarrow y'' = 48(2x-1)^2$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Mượt mà! Kiểm tra: $4\\cdot 3\\cdot 2^2 = 48$.",
+      "diagnostic_explanation": "Hai lần bóc hàm hợp là phải nhân $2^2 = 4$."
+    }
+  },
+  {
+    "id": "v2_g11_b33_p1_7",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b33",
+    "stage": 1,
+    "metadata": {
+      "id6": "1D9H3-14",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 9,
+      "difficulty": "thong_hieu",
+      "content_focus": "dao_ham_cap_hai",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Bài 33",
+      "error_tags": [
+        "luong_giac"
+      ],
+      "node_role": "practice_1"
+    },
+    "prompt": {
+      "text": "Tính đạo hàm cấp hai của hàm số $y = \\sin^2 x$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Lời giải điền khuyết",
+        "lines": [
+          {
+            "text": "Đạo hàm cấp một: $y' = 2\\sin x \\cos x = \\placeholder[s1]{}$ (công thức nhân đôi)."
+          },
+          {
+            "text": "Đạo hàm cấp hai: $y'' = (\\sin 2x)' = \\placeholder[s2]{}$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "\\sin 2x"
+            ],
+            "bank": [
+              "\\sin 2x",
+              "\\cos 2x",
+              "2\\cos 2x",
+              "-2\\cos 2x"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "2\\cos 2x"
+            ],
+            "bank": [
+              "\\sin 2x",
+              "\\cos 2x",
+              "2\\cos 2x",
+              "-2\\cos 2x"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Thu gọn $y' = 2\\sin x\\cos x = \\sin 2x$ trước khi đạo hàm tiếp sẽ siêu gọn!",
+      "Đạo hàm của $\\sin 2x$ là $2\\cos 2x$.",
+      "Điền 2 ô."
+    ],
+    "solution": {
+      "text": "$y' = 2\\sin x\\cos x = \\sin 2x \\Rightarrow y'' = 2\\cos 2x$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Quá đẹp! (Không cần dùng quy tắc tích rườm rà cho $2\\sin x\\cos x$).",
+      "diagnostic_explanation": "Luôn thu gọn lượng giác giữa hai lần đạo hàm để tránh tính nhầm."
+    }
+  },
+  {
+    "id": "v2_g11_b33_s2_1",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b33",
+    "stage": 2,
+    "metadata": {
+      "id6": "1D9V3-1",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 9,
+      "difficulty": "van_dung",
+      "content_focus": "dao_ham_cap_hai",
+      "xp_reward": 18,
+      "source": "SGK KNTT 2026 - Bài 33",
+      "error_tags": [
+        "gia_toc"
+      ]
+    },
+    "prompt": {
+      "text": "Một vật chuyển động theo phương trình $s(t) = t^3 - 3t^2 + 2t$ ($s$ tính bằng mét, $t \\ge 0$ tính bằng giây). Tính **gia tốc tức thời** của vật tại thời điểm $t = 2$ giây.",
+      "assets": [
+        "/arena_bank/v2/assets/g11-b33_sva_chain.svg"
+      ]
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Lời giải điền khuyết",
+        "lines": [
+          {
+            "text": "Vận tốc tức thời: $v(t) = s'(t) = \\placeholder[s1]{}$."
+          },
+          {
+            "text": "Gia tốc tức thời: $a(t) = v'(t) = s''(t) = 6t - 6$."
+          },
+          {
+            "text": "Tại $t = 2$: $a(2) = 6\\cdot 2 - 6 = \\placeholder[s2]{}$ (m/s$^2$)."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "3t^2 - 6t + 2"
+            ],
+            "bank": [
+              "3t^2 - 6t + 2",
+              "3t^2 - 3t + 2",
+              "6",
+              "2"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "6"
+            ],
+            "bank": [
+              "3t^2 - 6t + 2",
+              "3t^2 - 3t + 2",
+              "6",
+              "2"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Lấy đạo hàm cấp một tìm $v(t)$.",
+      "Lấy đạo hàm cấp hai tìm $a(t) = 6t - 6$.",
+      "Thay $t = 2$."
+    ],
+    "solution": {
+      "text": "$v(t)=3t^2-6t+2 \\Rightarrow a(t)=6t-6 \\Rightarrow a(2)=6\\text{ m/s}^2$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! (Vận tốc tại $t=2$ là $v(2)=2\\text{ m/s}$).",
+      "diagnostic_explanation": "Phân biệt rõ: $s(2)=0\\text{ m}$, $v(2)=2\\text{ m/s}$ và $a(2)=6\\text{ m/s}^2$."
+    }
+  },
+  {
+    "id": "v2_g11_b33_s2_2",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b33",
+    "stage": 2,
+    "metadata": {
+      "id6": "1D9V3-2",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 9,
+      "difficulty": "van_dung",
+      "content_focus": "dao_ham_cap_hai",
+      "xp_reward": 18,
+      "source": "SGK KNTT 2026 - Bài 33",
+      "error_tags": [
+        "gia_toc"
+      ]
+    },
+    "prompt": {
+      "text": "Một chất điểm chuyển động theo quy luật $s(t) = -\\dfrac{1}{3}t^3 + 4t^2 + 5t$ ($t \\ge 0$, mét và giây). Tính **vận tốc tức thời** của chất điểm tại thời điểm **gia tốc triệt tiêu ($a = 0$)**.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Lời giải điền khuyết",
+        "lines": [
+          {
+            "text": "Vận tốc: $v(t) = s'(t) = -t^2 + 8t + 5$."
+          },
+          {
+            "text": "Gia tốc: $a(t) = v'(t) = \\placeholder[s1]{}$."
+          },
+          {
+            "text": "Gia tốc triệt tiêu khi $a(t) = 0 \\iff -2t + 8 = 0 \\iff t = \\placeholder[s2]{}$ (giây)."
+          },
+          {
+            "text": "Thay $t = 4$ vào $v(t)$: $v(4) = -16 + 32 + 5 = \\placeholder[s3]{}$ (m/s)."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "-2t + 8"
+            ],
+            "bank": [
+              "-2t + 8",
+              "-t + 8",
+              "4",
+              "8",
+              "21",
+              "16"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "4"
+            ],
+            "bank": [
+              "-2t + 8",
+              "-t + 8",
+              "4",
+              "8",
+              "21",
+              "16"
+            ]
+          },
+          "s3": {
+            "accepted": [
+              "21"
+            ],
+            "bank": [
+              "-2t + 8",
+              "-t + 8",
+              "4",
+              "8",
+              "21",
+              "16"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Tính $a(t) = (-t^2+8t+5)' = -2t + 8$.",
+      "Giải $a(t) = 0$ tìm được $t = 4$ s.",
+      "Thay lại vào **$v(t)$** — đó cũng chính là vận tốc lớn nhất của chất điểm!"
+    ],
+    "solution": {
+      "text": "$v(t)=-t^2+8t+5$, $a(t)=-2t+8$. Cho $a(t)=0 \\Rightarrow t=4$ s. Khi đó $v(4) = 21\\text{ m/s}$ (cũng là $v_{\\max}$).",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Tuyệt vời! Đây là dạng bài thực tế kinh điển của đề kiểm tra Chương IX.",
+      "diagnostic_explanation": "Bài toán \"tìm vận tốc lớn nhất\" chính là bước giải $a(t)=v'(t)=0$ rồi thế lại vào $v(t)$!"
+    }
+  },
+  {
+    "id": "v2_g11_b33_s2_3",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b33",
+    "stage": 2,
+    "metadata": {
+      "id6": "1D9V3-3",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 9,
+      "difficulty": "van_dung",
+      "content_focus": "dao_ham_cap_hai",
+      "xp_reward": 18,
+      "source": "SGK KNTT 2026 - Bài 33",
+      "error_tags": [
+        "gia_toc_ham_phanh"
+      ]
+    },
+    "prompt": {
+      "text": "Một ô tô đang chạy thì người lái đạp phanh; kể từ đó ô tô chuyển động chậm dần đều theo phương trình $s(t) = 20t - 2t^2$ ($t \\ge 0$, mét và giây). Tìm **gia tốc** của xe và **quãng đường** xe đi thêm cho tới khi dừng hẳn.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Lời giải điền khuyết",
+        "lines": [
+          {
+            "text": "Vận tốc: $v(t) = s'(t) = 20 - 4t$. Gia tốc: $a(t) = v'(t) = \\placeholder[s1]{}$ (m/s$^2$)."
+          },
+          {
+            "text": "Xe dừng hẳn khi $v(t) = 0 \\iff 20 - 4t = 0 \\iff t = \\placeholder[s2]{}$ (giây)."
+          },
+          {
+            "text": "Quãng đường đi thêm: $s(5) = 20\\cdot 5 - 2\\cdot 25 = \\placeholder[s3]{}$ (m)."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "-4"
+            ],
+            "bank": [
+              "-4",
+              "4",
+              "5",
+              "10",
+              "50",
+              "100"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "5"
+            ],
+            "bank": [
+              "-4",
+              "4",
+              "5",
+              "10",
+              "50",
+              "100"
+            ]
+          },
+          "s3": {
+            "accepted": [
+              "50"
+            ],
+            "bank": [
+              "-4",
+              "4",
+              "5",
+              "10",
+              "50",
+              "100"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Gia tốc mang dấu âm vì xe đang phanh.",
+      "Giải $20 - 4t = 0$ tìm thời gian dừng.",
+      "Thay $t = 5$ vào $s(t)$."
+    ],
+    "solution": {
+      "text": "$a(t) = -4\\text{ m/s}^2$. Xe dừng khi $v(t) = 0 \\iff t = 5$ s. Quãng đường phanh là $s(5) = 100 - 50 = 50$ m.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác! Rất gần gũi với bài toán an toàn giao thông.",
+      "diagnostic_explanation": "Chú ý giữ dấu âm của gia tốc $a = -4\\text{ m/s}^2$."
+    }
+  },
+  {
+    "id": "v2_g11_b33_s2_4",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b33",
+    "stage": 2,
+    "metadata": {
+      "id6": "1D9H3-15",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 9,
+      "difficulty": "thong_hieu",
+      "content_focus": "dao_ham_cap_hai",
+      "xp_reward": 16,
+      "source": "SGK KNTT 2026 - Bài 33",
+      "error_tags": [
+        "giai_pt_y2"
+      ]
+    },
+    "prompt": {
+      "text": "Cho hàm số $f(x) = x^4 - 6x^2 + 4x - 1$. Giải phương trình $f''(x) = 0$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Lời giải điền khuyết",
+        "lines": [
+          {
+            "text": "Đạo hàm cấp một: $f'(x) = 4x^3 - 12x + 4$."
+          },
+          {
+            "text": "Đạo hàm cấp hai: $f''(x) = \\placeholder[s1]{}$."
+          },
+          {
+            "text": "Giải $f''(x) = 0 \\iff 12(x^2 - 1) = 0 \\iff x = \\placeholder[s2]{}$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "12x^2 - 12"
+            ],
+            "bank": [
+              "12x^2 - 12",
+              "12x^2 - 6",
+              "\\pm 1",
+              "1"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "\\pm 1"
+            ],
+            "bank": [
+              "12x^2 - 12",
+              "12x^2 - 6",
+              "\\pm 1",
+              "1"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "$(4x^3 - 12x + 4)' = 12x^2 - 12$.",
+      "Giải $x^2 = 1$ có hai nghiệm đối nhau.",
+      "Điền 2 ô."
+    ],
+    "solution": {
+      "text": "$f''(x) = 12x^2 - 12 = 0 \\iff x = \\pm 1$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! Rất nhiều bạn quên nghiệm âm $x = -1$.",
+      "diagnostic_explanation": "Phương trình $x^2 = 1$ luôn có đủ 2 nghiệm $+1$ và $-1$."
+    }
+  },
+  {
+    "id": "v2_g11_b33_s2_5",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b33",
+    "stage": 2,
+    "metadata": {
+      "id6": "1D9H3-16",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 9,
+      "difficulty": "thong_hieu",
+      "content_focus": "dao_ham_cap_hai",
+      "xp_reward": 16,
+      "source": "SGK KNTT 2026 - Bài 33",
+      "error_tags": [
+        "giai_bpt_y2"
+      ]
+    },
+    "prompt": {
+      "text": "Cho hàm số $f(x) = x^3 - 6x^2 + 9x + 1$. Giải bất phương trình $f''(x) < 0$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Lời giải điền khuyết",
+        "lines": [
+          {
+            "text": "Đạo hàm cấp một: $f'(x) = 3x^2 - 12x + 9$."
+          },
+          {
+            "text": "Đạo hàm cấp hai: $f''(x) = \\placeholder[s1]{}$."
+          },
+          {
+            "text": "Giải $f''(x) < 0 \\iff 6x - 12 < 0 \\iff \\placeholder[s2]{}$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "6x - 12"
+            ],
+            "bank": [
+              "6x - 12",
+              "6x - 6",
+              "x < 2",
+              "x > 2"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "x < 2"
+            ],
+            "bank": [
+              "6x - 12",
+              "6x - 6",
+              "x < 2",
+              "x > 2"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "$(3x^2 - 12x + 9)' = 6x - 12$.",
+      "Chuyển $-12$ sang phải và chia $6$.",
+      "Điền 2 ô."
+    ],
+    "solution": {
+      "text": "$f''(x) = 6x - 12 < 0 \\iff x < 2$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Nhanh và gọn! (Trên $(-\\infty; 2)$ đồ thị hàm bậc 3 lồi/úp xuống).",
+      "diagnostic_explanation": "Kiểm tra thử $x = 0$: $f''(0) = -12 < 0$ đúng."
+    }
+  },
+  {
+    "id": "v2_g11_b33_s2_6",
+    "type": "mcq",
+    "status": "published",
+    "topic_id": "g11-b33",
+    "stage": 2,
+    "metadata": {
+      "id6": "1D9V3-4",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 9,
+      "difficulty": "van_dung",
+      "content_focus": "dao_ham_cap_hai",
+      "xp_reward": 18,
+      "source": "SGK KNTT 2026 - Bài 33",
+      "error_tags": [
+        "dao_dong_dieu_hoa"
+      ]
+    },
+    "prompt": {
+      "text": "Một vật dao động điều hòa có li độ $x(t) = 4\\cos(2t)$ ($x$ tính bằng cm, $t$ bằng giây). **Gia tốc** của vật tại $t = 0$ bằng:",
+      "assets": []
+    },
+    "interaction_data": {
+      "layout": "grid",
+      "options": [
+        {
+          "id": "A",
+          "text": "$-16\\text{ cm/s}^2$",
+          "is_true": true
+        },
+        {
+          "id": "B",
+          "text": "$16\\text{ cm/s}^2$",
+          "is_true": false
+        },
+        {
+          "id": "C",
+          "text": "$-8\\text{ cm/s}^2$",
+          "is_true": false
+        },
+        {
+          "id": "D",
+          "text": "$0\\text{ cm/s}^2$",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "$v(t) = x'(t) = -8\\sin(2t)$.",
+      "$a(t) = v'(t) = -16\\cos(2t)$.",
+      "Thay $t = 0$ (nhớ $\\cos 0 = 1$)."
+    ],
+    "solution": {
+      "text": "$a(t) = -16\\cos(2t) \\Rightarrow a(0) = -16\\cos 0 = -16\\text{ cm/s}^2$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! Rất khớp công thức Vật lí $a = -\\omega^2 x = -2^2 \\cdot 4 = -16$.",
+      "diagnostic_explanation": "Ở biên dương ($x = +4$), gia tốc luôn hướng về vị trí cân bằng nên mang dấu âm!"
+    }
+  },
+  {
+    "id": "v2_g11_b33_s2_7",
+    "type": "swipe_true_false",
+    "status": "published",
+    "topic_id": "g11-b33",
+    "stage": 2,
+    "metadata": {
+      "id6": "1D9V3-5",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 9,
+      "difficulty": "van_dung",
+      "content_focus": "dao_ham_cap_hai",
+      "xp_reward": 18,
+      "source": "SGK KNTT 2026 - Bài 33",
+      "error_tags": [
+        "tong_hop_b33"
+      ]
+    },
+    "prompt": {
+      "text": "Một vật chuyển động thẳng với $s(t) = t^3 - 6t^2 + 9t$ ($t \\ge 0$, mét và giây). Hoàn thành công thức vận tốc–gia tốc rồi xét Đúng/Sai 4 mệnh đề:",
+      "assets": []
+    },
+    "interaction_data": {
+      "proof_gate": {
+        "title": "Tính $v(t)$ và $a(t)$",
+        "lines": [
+          {
+            "text": "$v(t) = s'(t) = 3t^2 - 12t + \\placeholder[g1]{}$."
+          },
+          {
+            "text": "$a(t) = v'(t) = \\placeholder[g2]{}$."
+          }
+        ],
+        "slots": {
+          "g1": {
+            "accepted": [
+              "9"
+            ],
+            "bank": [
+              "9",
+              "6",
+              "6t - 12",
+              "6t + 12"
+            ]
+          },
+          "g2": {
+            "accepted": [
+              "6t - 12"
+            ],
+            "bank": [
+              "9",
+              "6",
+              "6t - 12",
+              "6t + 12"
+            ]
+          }
+        }
+      },
+      "statements": [
+        {
+          "stmt_id": "a",
+          "text": "Vật dừng lại tại $t = 1$ giây và $t = 3$ giây.",
+          "is_true": true
+        },
+        {
+          "stmt_id": "b",
+          "text": "Gia tốc của vật tại $t = 2$ giây bằng $0$.",
+          "is_true": true
+        },
+        {
+          "stmt_id": "c",
+          "text": "Tại $t = 0$, gia tốc của vật là $-12\\text{ m/s}^2$.",
+          "is_true": true
+        },
+        {
+          "stmt_id": "d",
+          "text": "Tại $t = 1$ giây, gia tốc của vật dương.",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Giải $v(t) = 3(t-1)(t-3) = 0$.",
+      "Thay $t = 2, 0, 1$ vào $a(t) = 6t - 12$.",
+      "Tính $a(1) = 6 - 12 = -6 < 0$."
+    ],
+    "solution": {
+      "text": "$v(t)=3(t-1)(t-3)=0 \\iff t\\in\\{1;3\\}$ (a Đúng); $a(2)=0$ (b Đúng); $a(0)=-12$ (c Đúng); $a(1)=-6<0$ (d Sai).",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác cả 4 mệnh đề!",
+      "diagnostic_explanation": "Kiểm tra lại $a(1) = 6(1) - 12 = -6 < 0$ (chuyển động đang chậm lại khi qua $t=1$)."
+    }
+  },
+  {
+    "id": "v2_g11_b33_s3_1",
+    "type": "spot_the_mistake",
+    "status": "published",
+    "topic_id": "g11-b33",
+    "stage": 3,
+    "metadata": {
+      "id6": "1D9V3-6",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 9,
+      "difficulty": "van_dung",
+      "content_focus": "dao_ham_cap_hai",
+      "xp_reward": 20,
+      "source": "SGK KNTT 2026 - Bài 33",
+      "error_tags": [
+        "nham_dinh_nghia"
+      ]
+    },
+    "prompt": {
+      "text": "Tính đạo hàm cấp hai của $y = x^2 + 3x$. **Bài giải này sai từ bước nào?**",
+      "assets": []
+    },
+    "interaction_data": {
+      "solution_lines": [
+        {
+          "id": "l1",
+          "content": "Tính đạo hàm cấp một: $y' = 2x + 3$."
+        },
+        {
+          "id": "l2",
+          "content": "Suy ra đạo hàm cấp hai: $y'' = (y')^2 = (2x + 3)^2$."
+        },
+        {
+          "id": "l3",
+          "content": "Khai triển: $y'' = 4x^2 + 12x + 9$."
+        },
+        {
+          "id": "l4",
+          "content": "Kết luận: $y'' = 4x^2 + 12x + 9$."
+        }
+      ],
+      "mistake_line_id": "l2"
+    },
+    "socratic_hints": [
+      "So sánh công thức ở dòng 2 với định nghĩa đạo hàm cấp hai.",
+      "Phải là $[y']'$ hay $(y')^2$?",
+      "Dòng 2 sai định nghĩa!"
+    ],
+    "solution": {
+      "text": "Dòng 2 nhầm $y''$ thành $(y')^2$. Đáp án đúng là $y'' = (2x + 3)' = 2$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Bắt gọn lỗi nhầm kí hiệu!",
+      "diagnostic_explanation": "Trong kí hiệu đạo hàm, dấu hai phẩy luôn là **đạo hàm 2 lần**, không phải mũ $2$."
+    }
+  },
+  {
+    "id": "v2_g11_b33_s3_2",
+    "type": "spot_the_mistake",
+    "status": "published",
+    "topic_id": "g11-b33",
+    "stage": 3,
+    "metadata": {
+      "id6": "1D9V3-7",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 9,
+      "difficulty": "van_dung",
+      "content_focus": "dao_ham_cap_hai",
+      "xp_reward": 20,
+      "source": "SGK KNTT 2026 - Bài 33",
+      "error_tags": [
+        "quen_u_phay"
+      ]
+    },
+    "prompt": {
+      "text": "Tính đạo hàm cấp hai của $y = \\cos(2x)$. **Bài giải này sai từ bước nào?**",
+      "assets": []
+    },
+    "interaction_data": {
+      "solution_lines": [
+        {
+          "id": "l1",
+          "content": "Đạo hàm cấp một: $y' = -\\sin(2x) \\cdot (2x)' = -2\\sin(2x)$."
+        },
+        {
+          "id": "l2",
+          "content": "Đạo hàm cấp hai: $y'' = -2\\cos(2x)$."
+        },
+        {
+          "id": "l3",
+          "content": "Tại $x = 0$: $y''(0) = -2$."
+        },
+        {
+          "id": "l4",
+          "content": "Kết luận: $y'' = -2\\cos(2x)$."
+        }
+      ],
+      "mistake_line_id": "l2"
+    },
+    "socratic_hints": [
+      "Dòng 1 đã tính rất chuẩn: $y' = -2\\sin(2x)$.",
+      "Khi lấy đạo hàm lần 2 của $\\sin(2x)$, phải nhân thêm bao nhiêu?",
+      "Dòng 2 quên nhân $u' = 2$ lần thứ hai!"
+    ],
+    "solution": {
+      "text": "Dòng 2 sai vì quên nhân $(2x)' = 2$ khi đạo hàm $\\sin(2x)$. Kết quả đúng: $y'' = -2 \\cdot 2\\cos(2x) = -4\\cos(2x)$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! Rất nhiều học sinh quên nhân $2$ ở lần đạo hàm thứ 2.",
+      "diagnostic_explanation": "Luôn kiểm tra bằng công thức nhanh $(\\cos \\omega x)'' = -\\omega^2 \\cos \\omega x$."
+    }
+  },
+  {
+    "id": "v2_g11_b33_s3_3",
+    "type": "spot_the_mistake",
+    "status": "published",
+    "topic_id": "g11-b33",
+    "stage": 3,
+    "metadata": {
+      "id6": "1D9V3-8",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 9,
+      "difficulty": "van_dung",
+      "content_focus": "dao_ham_cap_hai",
+      "xp_reward": 20,
+      "source": "SGK KNTT 2026 - Bài 33",
+      "error_tags": [
+        "tinh_tai_diem"
+      ]
+    },
+    "prompt": {
+      "text": "Cho $f(x) = x^3 - 2x$. Tính $f''(1)$. **Bài giải này sai từ bước nào?**",
+      "assets": []
+    },
+    "interaction_data": {
+      "solution_lines": [
+        {
+          "id": "l1",
+          "content": "Tính đạo hàm cấp một: $f'(x) = 3x^2 - 2$."
+        },
+        {
+          "id": "l2",
+          "content": "Thay $x = 1$ vào $f'(x)$ được $f'(1) = 3(1)^2 - 2 = 1$."
+        },
+        {
+          "id": "l3",
+          "content": "Đạo hàm số $1$ được $f''(1) = (1)' = 0$."
+        },
+        {
+          "id": "l4",
+          "content": "Kết luận: $f''(1) = 0$."
+        }
+      ],
+      "mistake_line_id": "l2"
+    },
+    "socratic_hints": [
+      "Muốn tính $f''(1)$, ta phải tìm hàm $f''(x)$ trước hay thay $x = 1$ trước?",
+      "Thay số vào $f'$ sẽ biến thành hằng số rồi đạo hàm luôn ra $0$!",
+      "Dòng 2 thay $x=1$ quá sớm."
+    ],
+    "solution": {
+      "text": "Dòng 2 sai quy trình vì thay $x = 1$ trước khi lấy đạo hàm cấp hai. Đúng: $f''(x) = 6x \\Rightarrow f''(1) = 6$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Bắt lỗi quá chuẩn! Quy tắc: **đạo hàm hết các cấp rồi mới thay số**.",
+      "diagnostic_explanation": "Thay số trước khi đạo hàm là lỗi kinh điển nhất khiến mọi kết quả đều biến thành $0$!"
+    }
+  },
+  {
+    "id": "v2_g11_b33_s3_4",
+    "type": "counterexample_hunter",
+    "status": "published",
+    "topic_id": "g11-b33",
+    "stage": 3,
+    "metadata": {
+      "id6": "1D9V3-9",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 9,
+      "difficulty": "van_dung",
+      "content_focus": "dao_ham_cap_hai",
+      "xp_reward": 20,
+      "source": "SGK KNTT 2026 - Bài 33",
+      "error_tags": [
+        "phan_vi_du"
+      ]
+    },
+    "prompt": {
+      "text": "Chọn **phản ví dụ** bác bỏ mệnh đề sai: *\"Nếu $f''(x_0) = 0$ thì hàm số $f$ phải có $f'(x_0) = 0$.\"*",
+      "assets": []
+    },
+    "interaction_data": {
+      "candidates": [
+        {
+          "id": "c1",
+          "is_counterexample": true,
+          "content": "$f(x) = x$ tại $x_0 = 0$"
+        },
+        {
+          "id": "c2",
+          "is_counterexample": false,
+          "content": "$f(x) = x^3$ tại $x_0 = 0$"
+        },
+        {
+          "id": "c3",
+          "is_counterexample": false,
+          "content": "$f(x) = 5$ tại $x_0 = 0$"
+        },
+        {
+          "id": "c4",
+          "is_counterexample": false,
+          "content": "$f(x) = x^4$ tại $x_0 = 0$"
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Cần tìm hàm có $f''(0) = 0$ NHƯNG $f'(0) \\ne 0$.",
+      "Với $f(x) = x$: $f'(0) = 1 \\ne 0$ còn $f''(0) = 0$.",
+      "Chọn c1."
+    ],
+    "solution": {
+      "text": "Với $f(x) = x$: $f''(x) = 0$ nên $f''(0) = 0$, nhưng $f'(0) = 1 \\ne 0$. Ba hàm còn lại đều cho $f'(0) = 0$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Phản ví dụ siêu đẹp và ngắn gọn!",
+      "diagnostic_explanation": "Mọi hàm bậc nhất $ax + b$ ($a \\ne 0$) đều có $f'' = 0$ nhưng $f' = a \\ne 0$."
+    }
+  },
+  {
+    "id": "v2_g11_b33_s3_5",
+    "type": "noise_filter_sufficiency",
+    "status": "published",
+    "topic_id": "g11-b33",
+    "stage": 3,
+    "metadata": {
+      "id6": "1D9V3-10",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 9,
+      "difficulty": "van_dung",
+      "content_focus": "dao_ham_cap_hai",
+      "xp_reward": 20,
+      "source": "SGK KNTT 2026 - Bài 33",
+      "error_tags": [
+        "loc_nhieu"
+      ]
+    },
+    "prompt": {
+      "text": "Để tính **gia tốc tức thời của một vật tại $t = 2$ giây**, hãy chọn **đúng các dữ kiện cần thiết** (bỏ qua dữ kiện nhiễu):",
+      "assets": []
+    },
+    "interaction_data": {
+      "segments": [
+        {
+          "id": "d1",
+          "text": "Phương trình chuyển động $s(t) = t^3 + 2t^2 - t + 5$ (mét, giây).",
+          "is_essential": true
+        },
+        {
+          "id": "d2",
+          "text": "Thời điểm cần xét là $t = 2$ giây.",
+          "is_essential": true
+        },
+        {
+          "id": "d3",
+          "text": "Vật có khối lượng $2{,}5$ kg và sơn màu đỏ.",
+          "is_essential": false
+        },
+        {
+          "id": "d4",
+          "text": "Đoạn đường dài tổng cộng $100$ mét.",
+          "is_essential": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Công thức là $a(2) = s''(2)$.",
+      "Chỉ cần biểu thức $s(t)$ và thời điểm $t = 2$.",
+      "Khối lượng và chiều dài đoạn đường là nhiễu."
+    ],
+    "solution": {
+      "text": "Chỉ cần $s(t)$ và $t = 2$. Ta tính $s'(t)=3t^2+4t-1 \\Rightarrow a(t)=s''(t)=6t+4 \\Rightarrow a(2)=16\\text{ m/s}^2$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Lọc nhiễu chuẩn xác!",
+      "diagnostic_explanation": "Đừng để các con số vật lí thừa như khối lượng làm rối phép tính."
+    }
+  },
+  {
+    "id": "v2_g11_b33_s3_6",
+    "type": "ordering_steps",
+    "status": "published",
+    "topic_id": "g11-b33",
+    "stage": 3,
+    "metadata": {
+      "id6": "1D9V3-11",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 9,
+      "difficulty": "van_dung",
+      "content_focus": "dao_ham_cap_hai",
+      "xp_reward": 20,
+      "source": "SGK KNTT 2026 - Bài 33",
+      "error_tags": [
+        "quy_trinh_tinh_y2"
+      ]
+    },
+    "prompt": {
+      "text": "Sắp xếp đúng thứ tự $4$ bước để **tính gia tốc tức thời $a(t_0)$** từ phương trình quãng đường $s(t)$:",
+      "assets": []
+    },
+    "interaction_data": {
+      "steps": [
+        {
+          "id": "st1",
+          "content": "Tính đạo hàm cấp một để tìm biểu thức vận tốc $v(t) = s'(t)$."
+        },
+        {
+          "id": "st2",
+          "content": "Tiếp tục lấy đạo hàm của $v(t)$ để tìm biểu thức gia tốc $a(t) = v'(t) = s''(t)$."
+        },
+        {
+          "id": "st3",
+          "content": "Thay giá trị $t = t_0$ vào biểu thức $a(t)$ vừa tìm được."
+        },
+        {
+          "id": "st4",
+          "content": "Ghi rõ đơn vị ($\\text{m/s}^2$) và kết luận."
+        }
+      ],
+      "correct_order": [
+        "st1",
+        "st2",
+        "st3",
+        "st4"
+      ]
+    },
+    "socratic_hints": [
+      "Phải tìm hàm $v(t)$ rồi mới đạo hàm ra hàm $a(t)$.",
+      "Chỉ thay $t = t_0$ sau khi đã có $a(t)$.",
+      "Kết luận kèm đơn vị."
+    ],
+    "solution": {
+      "text": "Thứ tự chuẩn: $v(t)=s'(t) \\to a(t)=v'(t) \\to$ thay $t=t_0 \\to$ ghi đơn vị & kết luận.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Quy trình chuẩn không cần chỉnh!",
+      "diagnostic_explanation": "Làm đúng thứ tự này bạn sẽ không bao giờ bị lỗi \"thay số trước khi đạo hàm\"."
+    }
+  },
+  {
+    "id": "v2_g11_b33_s3_7",
+    "type": "bucket_sorting",
+    "status": "published",
+    "topic_id": "g11-b33",
+    "stage": 3,
+    "metadata": {
+      "id6": "1D9V3-12",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 9,
+      "difficulty": "van_dung",
+      "content_focus": "dao_ham_cap_hai",
+      "xp_reward": 20,
+      "source": "SGK KNTT 2026 - Bài 33",
+      "error_tags": [
+        "phan_loai_dau_y2"
+      ]
+    },
+    "prompt": {
+      "text": "Phân loại các hàm số sau vào nhóm có **$y'' = 0$ với mọi $x$** hoặc **$y'' \\ne 0$ (không đồng nhất $0$)** :",
+      "assets": []
+    },
+    "interaction_data": {
+      "buckets": [
+        {
+          "id": "zero",
+          "label": "y'' ≡ 0 với mọi x"
+        },
+        {
+          "id": "nz",
+          "label": "y'' không đồng nhất 0"
+        }
+      ],
+      "items": [
+        {
+          "id": "k1",
+          "correct_bucket_id": "zero",
+          "content": "$y = 5x - 3$"
+        },
+        {
+          "id": "k2",
+          "correct_bucket_id": "zero",
+          "content": "$y = -7$"
+        },
+        {
+          "id": "k3",
+          "correct_bucket_id": "nz",
+          "content": "$y = x^2 + 1$"
+        },
+        {
+          "id": "k4",
+          "correct_bucket_id": "nz",
+          "content": "$y = \\sin x$"
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Mọi đa thức bậc $\\le 1$ đều có đạo hàm cấp hai bằng $0$.",
+      "$(x^2+1)'' = 2$ và $(\\sin x)'' = -\\sin x$.",
+      "Xếp đúng 4 thẻ."
+    ],
+    "solution": {
+      "text": "Hàm bậc nhất ($5x-3$) và hàm hằng ($-7$) có $y'' \\equiv 0$. Hàm $x^2+1$ ($y''=2$) và $\\sin x$ ($y''=-\\sin x$) không đồng nhất $0$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác! Hiểu rõ bậc $\\le 1$ sẽ triệt tiêu sau 2 lần đạo hàm.",
+      "diagnostic_explanation": "Một hàm đa thức chỉ có $y'' \\equiv 0$ khi và chỉ khi bậc của nó $\\le 1$."
+    }
+  },
+  {
+    "id": "v2_g11_b33_s4_1",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b33",
+    "stage": 4,
+    "metadata": {
+      "id6": "1D9C3-1",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 9,
+      "difficulty": "van_dung_cao",
+      "content_focus": "dao_ham_cap_hai",
+      "xp_reward": 25,
+      "source": "Đề phát triển Bài 33 - Tham số m",
+      "error_tags": [
+        "tham_so_m"
+      ]
+    },
+    "prompt": {
+      "text": "Cho hàm số $f(x) = \\dfrac{1}{12}x^4 - \\dfrac{m}{2}x^2 + (m + 3)x - 1$. Tìm tất cả các giá trị thực của tham số $m$ để $f''(x) \\ge 0$ với mọi $x \\in \\mathbb{R}$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Lời giải điền khuyết",
+        "lines": [
+          {
+            "text": "Đạo hàm cấp một: $f'(x) = \\dfrac{1}{3}x^3 - mx + m + 3$."
+          },
+          {
+            "text": "Đạo hàm cấp hai: $f''(x) = \\placeholder[s1]{}$."
+          },
+          {
+            "text": "Để $x^2 - m \\ge 0$ với mọi $x \\in \\mathbb{R}$ thì ta cần $\\placeholder[s2]{}$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "x^2 - m"
+            ],
+            "bank": [
+              "x^2 - m",
+              "x^2 + m",
+              "m \\le 0",
+              "m \\ge 0"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "m \\le 0"
+            ],
+            "bank": [
+              "x^2 - m",
+              "x^2 + m",
+              "m \\le 0",
+              "m \\ge 0"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Rút gọn $\\dfrac{1}{3} \\cdot 3 = 1$, nên $f''(x) = x^2 - m$.",
+      "Vì $x^2 \\ge 0$ mọi $x$, nên $x^2 - m \\ge 0 \\iff m \\le x^2$ mọi $x$.",
+      "Giá trị nhỏ nhất của $x^2$ là $0$."
+    ],
+    "solution": {
+      "text": "$f''(x) = x^2 - m \\ge 0, \\forall x \\in \\mathbb{R} \\iff m \\le \\min x^2 = 0 \\iff m \\le 0$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! Cẩn thận không đảo dấu thành $m \\ge 0$.",
+      "diagnostic_explanation": "Thử nhanh $m = -1$: $x^2 + 1 \\ge 0$ đúng; thử $m = 1$: tại $x=0$ được $-1 < 0$ sai."
+    }
+  },
+  {
+    "id": "v2_g11_b33_s4_2",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b33",
+    "stage": 4,
+    "metadata": {
+      "id6": "1D9C3-2",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 9,
+      "difficulty": "van_dung_cao",
+      "content_focus": "dao_ham_cap_hai",
+      "xp_reward": 25,
+      "source": "Đề phát triển Bài 33 - Tham số m",
+      "error_tags": [
+        "tham_so_m"
+      ]
+    },
+    "prompt": {
+      "text": "Cho hàm số $f(x) = x^3 - 3mx^2 + 5x + 1$. Tìm tham số $m$ sao cho $f''(1) = 12$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Lời giải điền khuyết",
+        "lines": [
+          {
+            "text": "Đạo hàm cấp một: $f'(x) = 3x^2 - 6mx + 5$."
+          },
+          {
+            "text": "Đạo hàm cấp hai: $f''(x) = \\placeholder[s1]{}$."
+          },
+          {
+            "text": "Thay $x = 1$: $f''(1) = 6 - 6m = 12 \\iff m = \\placeholder[s2]{}$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "6x - 6m"
+            ],
+            "bank": [
+              "6x - 6m",
+              "6x - 3m",
+              "-1",
+              "1"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "-1"
+            ],
+            "bank": [
+              "6x - 6m",
+              "6x - 3m",
+              "-1",
+              "1"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "$(-6mx)' = -6m$.",
+      "Giải phương trình $6 - 6m = 12$.",
+      "Chú ý dấu âm của $m$."
+    ],
+    "solution": {
+      "text": "$f''(x) = 6x - 6m \\Rightarrow f''(1) = 6 - 6m = 12 \\iff -6m = 6 \\iff m = -1$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác! Rất nhanh gọn.",
+      "diagnostic_explanation": "Thử lại $m = -1$: $f''(x) = 6x + 6 \\Rightarrow f''(1) = 12$ khớp!"
+    }
+  },
+  {
+    "id": "v2_g11_b33_s4_3",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b33",
+    "stage": 4,
+    "metadata": {
+      "id6": "1D9C3-3",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 9,
+      "difficulty": "van_dung_cao",
+      "content_focus": "dao_ham_cap_hai",
+      "xp_reward": 25,
+      "source": "SGK KNTT 2026 - Bài 33",
+      "error_tags": [
+        "dao_dong_dieu_hoa"
+      ]
+    },
+    "prompt": {
+      "text": "Cho hàm số $y = 3\\sin(2x) - 4\\cos(2x)$. Tính giá trị biểu thức $P = y'' + 4y$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Lời giải điền khuyết",
+        "lines": [
+          {
+            "text": "Đạo hàm cấp một: $y' = 6\\cos(2x) + 8\\sin(2x)$."
+          },
+          {
+            "text": "Đạo hàm cấp hai: $y'' = -12\\sin(2x) + 16\\cos(2x) = \\placeholder[s1]{} \\cdot y$."
+          },
+          {
+            "text": "Do đó $P = y'' + 4y = -4y + 4y = \\placeholder[s2]{}$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "-4"
+            ],
+            "bank": [
+              "-4",
+              "4",
+              "0",
+              "8y"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "0"
+            ],
+            "bank": [
+              "-4",
+              "4",
+              "0",
+              "8y"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Đặt $-4$ ra ngoài biểu thức $y''$.",
+      "Thay $y'' = -4y$ vào $y'' + 4y$.",
+      "Đây chính là phương trình vi phân dao động điều hòa!"
+    ],
+    "solution": {
+      "text": "$y'' = -4(3\\sin 2x - 4\\cos 2x) = -4y \\Rightarrow y'' + 4y = 0$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Quá đẹp! Mọi tổ hợp $A\\sin(\\omega x) + B\\cos(\\omega x)$ đều thỏa $y'' + \\omega^2 y = 0$.",
+      "diagnostic_explanation": "Dấu hiệu nhận biết ngay đáp số: $-\\omega^2 + \\omega^2 = 0$."
+    }
+  },
+  {
+    "id": "v2_g11_b33_s4_4",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b33",
+    "stage": 4,
+    "metadata": {
+      "id6": "1D9C3-4",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 9,
+      "difficulty": "van_dung_cao",
+      "content_focus": "dao_ham_cap_hai",
+      "xp_reward": 25,
+      "source": "SGK KNTT 2026 - Bài 33",
+      "error_tags": [
+        "dang_thuc_vi_phan"
+      ]
+    },
+    "prompt": {
+      "text": "Cho hàm số $y = x e^x$. Chứng minh đẳng thức $y'' - 2y' + y = 0$ bằng cách điền khuyết:",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Lời giải điền khuyết",
+        "lines": [
+          {
+            "text": "Đạo hàm cấp một: $y' = e^x + x e^x = (x + 1)e^x$."
+          },
+          {
+            "text": "Đạo hàm cấp hai: $y'' = e^x + (x + 1)e^x = (\\placeholder[s1]{})e^x$."
+          },
+          {
+            "text": "Thay vào vế trái: $[(x + 2) - 2(x + 1) + x]e^x = \\placeholder[s2]{} \\cdot e^x = 0$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "x + 2"
+            ],
+            "bank": [
+              "x + 2",
+              "x + 1",
+              "0",
+              "2"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "0"
+            ],
+            "bank": [
+              "x + 2",
+              "x + 1",
+              "0",
+              "2"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Áp dụng quy tắc tích cho $(x + 1)e^x$.",
+      "Rút gọn biểu thức trong ngoặc: $x + 2 - 2x - 2 + x$.",
+      "Điền 2 ô."
+    ],
+    "solution": {
+      "text": "$y'=(x+1)e^x$, $y''=(x+2)e^x$. Do đó $y''-2y'+y=[(x+2)-2(x+1)+x]e^x=0$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Hoàn hảo! Chứng minh cực kỳ mạch lạc.",
+      "diagnostic_explanation": "Khi tính đạo hàm cấp 2 của đa thức $\\times e^x$, luôn đặt $e^x$ làm nhân tử chung."
+    }
+  },
+  {
+    "id": "v2_g11_b33_s4_5",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b33",
+    "stage": 4,
+    "metadata": {
+      "id6": "1D9C3-5",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 9,
+      "difficulty": "van_dung_cao",
+      "content_focus": "dao_ham_cap_hai",
+      "xp_reward": 25,
+      "source": "SGK KNTT 2026 - Bài 33",
+      "error_tags": [
+        "logarit"
+      ]
+    },
+    "prompt": {
+      "text": "Cho hàm số $f(x) = \\ln(x^2 + 1)$. Tính giá trị **$f''(0)$**.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Lời giải điền khuyết",
+        "lines": [
+          {
+            "text": "Đạo hàm cấp một: $f'(x) = \\dfrac{2x}{x^2 + 1}$."
+          },
+          {
+            "text": "Áp dụng quy tắc thương: $f''(x) = \\dfrac{2(x^2 + 1) - 2x \\cdot 2x}{(x^2 + 1)^2} = \\dfrac{\\placeholder[s1]{}}{(x^2 + 1)^2}$."
+          },
+          {
+            "text": "Thay $x = 0$: $f''(0) = \\dfrac{2}{1^2} = \\placeholder[s2]{}$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "2 - 2x^2"
+            ],
+            "bank": [
+              "2 - 2x^2",
+              "2 + 2x^2",
+              "2",
+              "0"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "2"
+            ],
+            "bank": [
+              "2 - 2x^2",
+              "2 + 2x^2",
+              "2",
+              "0"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Thu gọn tử số: $2x^2 + 2 - 4x^2 = 2 - 2x^2$.",
+      "Thay $x = 0$ vào $f''(x)$.",
+      "Điền 2 ô."
+    ],
+    "solution": {
+      "text": "$f'(x)=\\dfrac{2x}{x^2+1} \\Rightarrow f''(x)=\\dfrac{2-2x^2}{(x^2+1)^2} \\Rightarrow f''(0)=2$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! (Và $f''(x) = 0 \\iff x = \\pm 1$).",
+      "diagnostic_explanation": "Chú ý phá đúng dấu $-4x^2$: $2x^2 - 4x^2 = -2x^2$."
+    }
+  },
+  {
+    "id": "v2_g11_b33_s4_6",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b33",
+    "stage": 4,
+    "metadata": {
+      "id6": "1D9C3-6",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 9,
+      "difficulty": "van_dung_cao",
+      "content_focus": "dao_ham_cap_hai",
+      "xp_reward": 25,
+      "source": "SGK KNTT 2026 - Bài 33",
+      "error_tags": [
+        "dang_thuc_vi_phan"
+      ]
+    },
+    "prompt": {
+      "text": "Cho hàm số $y = \\sqrt{x^2 + 1}$. Tìm giá trị biểu thức $T = y\\cdot y'' + (y')^2$ tại $x = 0$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Lời giải điền khuyết",
+        "lines": [
+          {
+            "text": "Nhận xét: bình phương hai vế được $y^2 = x^2 + 1$."
+          },
+          {
+            "text": "Đạo hàm hai vế lần 1: $2y y' = \\placeholder[s1]{} \\iff y y' = x$."
+          },
+          {
+            "text": "Đạo hàm hai vế lần 2 (quy tắc tích): $y'\\cdot y' + y\\cdot y'' = \\placeholder[s2]{}$."
+          },
+          {
+            "text": "Vậy $T = y y'' + (y')^2 = 1$ với mọi $x$, suy ra $T(0) = \\placeholder[s3]{}$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "2x"
+            ],
+            "bank": [
+              "x",
+              "2x",
+              "1"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "1"
+            ],
+            "bank": [
+              "0",
+              "1",
+              "2"
+            ]
+          },
+          "s3": {
+            "accepted": [
+              "1"
+            ],
+            "bank": [
+              "0",
+              "1",
+              "2"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Dùng $(y^2)' = 2y y'$ (quy tắc hàm hợp).",
+      "Chia $2$ hai vế được $y y' = x$, rồi tiếp tục đạo hàm vế trái theo quy tắc tích.",
+      "Đạo hàm của $x$ bằng $1$."
+    ],
+    "solution": {
+      "text": "$y^2=x^2+1 \\Rightarrow 2yy'=2x \\Rightarrow yy'=x \\Rightarrow (y')^2+yy''=1$. Vậy $T(0) = 1$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Kỹ thuật đạo hàm hàm ẩn siêu đỉnh! Tiết kiệm 5 dòng tính phân thức.",
+      "diagnostic_explanation": "Kiểm tra trực tiếp tại $x=0$: $y(0)=1, y'(0)=0, y''(0)=1 \\Rightarrow T = 1\\cdot 1 + 0^2 = 1$."
+    }
+  },
+  {
+    "id": "v2_g11_b33_s4_7",
+    "type": "swipe_true_false",
+    "status": "published",
+    "topic_id": "g11-b33",
+    "stage": 4,
+    "metadata": {
+      "id6": "1D9C3-7",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 9,
+      "difficulty": "van_dung_cao",
+      "content_focus": "dao_ham_cap_hai",
+      "xp_reward": 25,
+      "source": "SGK KNTT 2026 - Chốt Bài 33",
+      "error_tags": [
+        "tong_hop_b33"
+      ]
+    },
+    "prompt": {
+      "text": "Cho hàm số $f(x) = (x - 1)e^x$. Hoàn thành đạo hàm cấp một, cấp hai rồi xét Đúng/Sai 4 mệnh đề chốt Bài 33:",
+      "assets": []
+    },
+    "interaction_data": {
+      "proof_gate": {
+        "title": "Tính $f'(x)$ và $f''(x)$",
+        "lines": [
+          {
+            "text": "$f'(x) = e^x + (x - 1)e^x = \\placeholder[g1]{}$."
+          },
+          {
+            "text": "$f''(x) = (x e^x)' = (\\placeholder[g2]{})e^x$."
+          }
+        ],
+        "slots": {
+          "g1": {
+            "accepted": [
+              "x e^x"
+            ],
+            "bank": [
+              "x e^x",
+              "(x - 1)e^x",
+              "x + 1",
+              "x - 1"
+            ]
+          },
+          "g2": {
+            "accepted": [
+              "x + 1"
+            ],
+            "bank": [
+              "x e^x",
+              "(x - 1)e^x",
+              "x + 1",
+              "x - 1"
+            ]
+          }
+        }
+      },
+      "statements": [
+        {
+          "stmt_id": "a",
+          "text": "Giá trị $f'(0) = 0$.",
+          "is_true": true
+        },
+        {
+          "stmt_id": "b",
+          "text": "Giá trị $f''(0) = 1$.",
+          "is_true": true
+        },
+        {
+          "stmt_id": "c",
+          "text": "Phương trình $f''(x) = 0$ có nghiệm duy nhất $x = -1$.",
+          "is_true": true
+        },
+        {
+          "stmt_id": "d",
+          "text": "Đẳng thức $f''(x) - f'(x) = e^x$ sai với $x = 1$.",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "$f'(x) = xe^x$ và $f''(x) = (x+1)e^x$.",
+      "Thay $x = 0$ vào $f'$ và $f''$.",
+      "Tính $f''(x) - f'(x) = (x+1)e^x - xe^x = e^x$ với **mọi** $x$."
+    ],
+    "solution": {
+      "text": "(a) Đúng ($f'(0)=0$). (b) Đúng ($f''(0)=1$). (c) Đúng ($x+1=0 \\iff x=-1$). (d) Sai vì $f''(x)-f'(x) = [(x+1)-x]e^x = e^x$ luôn đúng với mọi $x \\in \\mathbb{R}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chúc mừng! Bạn đã chinh phục trọn vẹn **Bài 33 – Đạo hàm cấp hai**!",
+      "diagnostic_explanation": "Cẩn thận ở mệnh đề (d): thử $x=1$ thấy $2e - e = e = e^1$ vẫn đúng."
+    }
+  }
+]

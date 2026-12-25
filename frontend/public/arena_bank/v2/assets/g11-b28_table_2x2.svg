@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 156" width="380" height="156">
+  <rect x="0" y="0" width="380" height="156" rx="10" fill="#ffffff"/>
+  <rect x="16" y="16" width="348" height="124" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+  <rect x="16" y="16" width="348" height="36" rx="8" fill="#f1f5f9"/>
+  <rect x="16" y="36" width="348" height="16" fill="#f1f5f9"/>
+  <line x1="16" y1="52" x2="364" y2="52" stroke="#94a3b8" stroke-width="1.2"/>
+  <line x1="16" y1="82" x2="364" y2="82" stroke="#cbd5e1" stroke-width="1"/>
+  <line x1="16" y1="112" x2="364" y2="112" stroke="#94a3b8" stroke-width="1.2"/>
+  <line x1="112" y1="16" x2="112" y2="140" stroke="#94a3b8" stroke-width="1.2"/>
+  <line x1="202" y1="16" x2="202" y2="140" stroke="#cbd5e1" stroke-width="1"/>
+  <line x1="298" y1="16" x2="298" y2="140" stroke="#94a3b8" stroke-width="1.2"/>
+  <text x="64" y="39" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#334155" text-anchor="middle">Nhóm</text>
+  <text x="157" y="39" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#0f766e" text-anchor="middle">Thích Toán</text>
+  <text x="250" y="39" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#7c3d45" text-anchor="middle">Không thích</text>
+  <text x="331" y="39" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#334155" text-anchor="middle">Tổng</text>
+  <text x="64" y="72" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="600" fill="#1e293b" text-anchor="middle">Nam</text>
+  <text x="157" y="72" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="600" fill="#0f172a" text-anchor="middle">14</text>
+  <text x="250" y="72" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="600" fill="#0f172a" text-anchor="middle">6</text>
+  <text x="331" y="72" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" fill="#334155" text-anchor="middle">20</text>
+  <text x="64" y="102" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="600" fill="#1e293b" text-anchor="middle">Nữ</text>
+  <text x="157" y="102" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="600" fill="#0f172a" text-anchor="middle">12</text>
+  <text x="250" y="102" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="600" fill="#0f172a" text-anchor="middle">8</text>
+  <text x="331" y="102" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" fill="#334155" text-anchor="middle">20</text>
+  <text x="64" y="131" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#334155" text-anchor="middle">Tổng</text>
+  <text x="157" y="131" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" fill="#334155" text-anchor="middle">26</text>
+  <text x="250" y="131" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" fill="#334155" text-anchor="middle">14</text>
+  <text x="331" y="131" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" fill="#9d5c63" text-anchor="middle">40</text>
+</svg>

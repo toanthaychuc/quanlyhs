@@ -56,7 +56,7 @@ function makeG12Question({
     return {
       ...common,
       type: 'drag_drop_slots',
-      prompt: { text: `${titlePrompt} *(Bậc Tân binh)*`, assets: [] },
+      prompt: { text: titlePrompt, assets: [] },
       interaction_data: {
         mode: wordBank1.length > 0 ? 'hybrid' : 'type_input',
         renderer: 'mathlive',
@@ -72,7 +72,7 @@ function makeG12Question({
     return {
       ...common,
       type: 'drag_drop_slots',
-      prompt: { text: `${titlePrompt} *(Bậc Chiến binh)*`, assets: [] },
+      prompt: { text: titlePrompt, assets: [] },
       interaction_data: {
         mode: 'type_input',
         renderer: 'mathlive',
@@ -87,7 +87,7 @@ function makeG12Question({
   return {
     ...common,
     type: 'short_answer',
-    prompt: { text: `${titlePrompt} *(Bậc Tinh anh)*`, assets: [] },
+    prompt: { text: titlePrompt, assets: [] },
     interaction_data: {
       accepted_answers: shortAnswers,
       tolerance: 0.001,

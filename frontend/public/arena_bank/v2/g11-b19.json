@@ -255,7 +255,7 @@
   },
   {
     "id": "v2_g11_b19_s1_5",
-    "type": "mcq",
+    "type": "scaffolded_word_problem",
     "status": "published",
     "topic_id": "g11-b19",
     "stage": 1,
@@ -273,41 +273,53 @@
       ]
     },
     "prompt": {
-      "text": "Giá trị của $\\log_2 8$ bằng bao nhiêu?",
+      "text": "Hoàn thành các bước giải để tính giá trị của $\\log_2 8$:",
       "assets": []
     },
     "interaction_data": {
-      "layout": "list",
-      "options": [
-        {
-          "id": "A",
-          "text": "$3$",
-          "is_true": true
-        },
-        {
-          "id": "B",
-          "text": "$4$",
-          "is_true": false
-        },
-        {
-          "id": "C",
-          "text": "$2$",
-          "is_true": false
-        },
-        {
-          "id": "D",
-          "text": "$6$",
-          "is_true": false
+      "guided_proof": {
+        "title": "Lời giải điền khuyết",
+        "lines": [
+          {
+            "text": "Đưa $8$ về lũy thừa cơ số $2$: $8 = \\placeholder[s1]{}$."
+          },
+          {
+            "text": "Áp dụng công thức $\\log_a(a^\\alpha) = \\alpha$, suy ra $\\log_2 8 = \\placeholder[s2]{}$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "2^3"
+            ],
+            "bank": [
+              "2^3",
+              "2^4",
+              "2^2",
+              "4^2"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "3"
+            ],
+            "bank": [
+              "3",
+              "4",
+              "2",
+              "6"
+            ]
+          }
         }
-      ]
+      }
     },
     "socratic_hints": [
-      "Tự hỏi: $2$ mũ mấy thì bằng $8$?",
-      "$2^3 = 8$.",
-      "Chọn đáp án $3$."
+      "Tự hỏi: $2$ mũ mấy thì bằng $8$? ($2 \\cdot 2 \\cdot 2 = 8$).",
+      "Viết $8 = 2^3$ rồi dùng tính chất $\\log_2(2^3) = 3$.",
+      "Chọn $s_1 = 2^3$ và $s_2 = 3$."
     ],
     "solution": {
-      "text": "Vì $2^3 = 8$ nên $\\log_2 8 = 3$.",
+      "text": "Ta có $8 = 2^3$. Áp dụng $\\log_a(a^\\alpha) = \\alpha$ nên $\\log_2 8 = \\log_2(2^3) = 3$.",
       "assets": []
     },
     "feedback": {

@@ -55,7 +55,7 @@ function buildFadedQuestion({
     return {
       ...common,
       type: 'drag_drop_slots',
-      prompt: { text: `${titlePrompt} *(Bậc Tân binh: Điền các ô khuyết trọng yếu)*`, assets: [] },
+      prompt: { text: titlePrompt, assets: [] },
       interaction_data: {
         mode: 'hybrid',
         renderer: 'mathlive',
@@ -71,7 +71,7 @@ function buildFadedQuestion({
     return {
       ...common,
       type: 'drag_drop_slots',
-      prompt: { text: `${titlePrompt} *(Bậc Chiến binh: Tự lắp toàn bộ khung công thức)*`, assets: [] },
+      prompt: { text: titlePrompt, assets: [] },
       interaction_data: {
         mode: 'type_input',
         renderer: 'mathlive',
@@ -86,7 +86,7 @@ function buildFadedQuestion({
   return {
     ...common,
     type: 'short_answer',
-    prompt: { text: `${titlePrompt} *(Bậc Tinh anh: Tự tính đáp số)*`, assets: [] },
+    prompt: { text: titlePrompt, assets: [] },
     interaction_data: {
       accepted_answers: shortAnswers,
       tolerance: 0,

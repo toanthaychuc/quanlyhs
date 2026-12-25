@@ -1,0 +1,3599 @@
+[
+  {
+    "id": "v2_g11_b28_s1_1",
+    "type": "speed_match",
+    "status": "published",
+    "topic_id": "g11-b28",
+    "stage": 1,
+    "metadata": {
+      "id6": "1D8N1-1",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Bài 28",
+      "error_tags": [
+        "bay_ly_thuyet"
+      ]
+    },
+    "prompt": {
+      "text": "Ghép mỗi **ký hiệu biến cố** với **ý nghĩa tương ứng** của hai biến cố $A$ và $B$:",
+      "assets": []
+    },
+    "interaction_data": {
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "$A \\cup B$",
+          "right": "Biến cố hợp: \"$A$ hoặc $B$ xảy ra\""
+        },
+        {
+          "id": "p2",
+          "left": "$AB$ (hay $A \\cap B$)",
+          "right": "Biến cố giao: \"cả $A$ và $B$ đều xảy ra\""
+        },
+        {
+          "id": "p3",
+          "left": "$A \\cap B = \\emptyset$",
+          "right": "Hai biến cố xung khắc (không cùng xảy ra)"
+        },
+        {
+          "id": "p4",
+          "left": "$A, B$ độc lập",
+          "right": "$A$ xảy ra không ảnh hưởng xác suất của $B$"
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Dấu $\\cup$ đọc là \"hợp\" (tương ứng từ nối **hoặc**).",
+      "Dấu $\\cap$ (hoặc viết liền $AB$) đọc là \"giao\" (tương ứng từ nối **và**).",
+      "Phân biệt: $A\\cap B = \\emptyset$ là **xung khắc**, còn không ảnh hưởng nhau là **độc lập**."
+    ],
+    "solution": {
+      "text": "$A\\cup B$: $A$ hoặc $B$ xảy ra; $AB$: cả $A$ và $B$ xảy ra; $A\\cap B=\\emptyset$: xung khắc; độc lập: việc xảy ra biến cố này không làm thay đổi xác suất biến cố kia.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác! Nắm chắc 4 khái niệm gốc là làm chủ cả Chương VIII.",
+      "diagnostic_explanation": "Đừng bao giờ đánh đồng \"xung khắc\" với \"độc lập\" nhé!"
+    }
+  },
+  {
+    "id": "v2_g11_b28_s1_2",
+    "type": "mcq",
+    "status": "published",
+    "topic_id": "g11-b28",
+    "stage": 1,
+    "metadata": {
+      "id6": "1D8N1-2",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Bài 28",
+      "error_tags": [
+        "nham_hop_giao"
+      ]
+    },
+    "prompt": {
+      "text": "Biến cố hợp $A \\cup B$ xảy ra khi và chỉ khi:",
+      "assets": []
+    },
+    "interaction_data": {
+      "layout": "list",
+      "options": [
+        {
+          "id": "A",
+          "text": "Ít nhất một trong hai biến cố $A$ hoặc $B$ xảy ra",
+          "is_true": true
+        },
+        {
+          "id": "B",
+          "text": "Cả hai biến cố $A$ và $B$ đồng thời xảy ra",
+          "is_true": false
+        },
+        {
+          "id": "C",
+          "text": "Chỉ duy nhất biến cố $A$ xảy ra",
+          "is_true": false
+        },
+        {
+          "id": "D",
+          "text": "Cả hai biến cố $A$ và $B$ đều không xảy ra",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Từ khóa của biến cố **hợp** $A \\cup B$ là từ \"**hoặc**\".",
+      "Trong toán học, \"$A$ hoặc $B$\" bao gồm: chỉ $A$, chỉ $B$, hoặc **cả hai**.",
+      "Chọn đáp án A."
+    ],
+    "solution": {
+      "text": "Biến cố $A \\cup B$ xảy ra khi **ít nhất một** trong hai biến cố $A, B$ xảy ra.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! \"Hoặc\" trong Toán học luôn tính cả trường hợp cả hai cùng xảy ra.",
+      "diagnostic_explanation": "Phương án B là định nghĩa của biến cố **giao** $AB$, còn D là $\\overline{A\\cup B}$."
+    }
+  },
+  {
+    "id": "v2_g11_b28_s1_3",
+    "type": "mcq",
+    "status": "published",
+    "topic_id": "g11-b28",
+    "stage": 1,
+    "metadata": {
+      "id6": "1D8N1-3",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Bài 28",
+      "error_tags": [
+        "nham_hop_giao"
+      ]
+    },
+    "prompt": {
+      "text": "Gieo một con xúc xắc cân đối. Gọi $A$: \"xuất hiện mặt chẵn\", $B$: \"xuất hiện mặt chia hết cho $3$\". Tập kết quả thuận lợi của biến cố giao $AB$ là:",
+      "assets": []
+    },
+    "interaction_data": {
+      "layout": "grid",
+      "options": [
+        {
+          "id": "A",
+          "text": "$\\{6\\}$",
+          "is_true": true
+        },
+        {
+          "id": "B",
+          "text": "$\\{2;\\, 3;\\, 4;\\, 6\\}$",
+          "is_true": false
+        },
+        {
+          "id": "C",
+          "text": "$\\{2;\\, 4\\}$",
+          "is_true": false
+        },
+        {
+          "id": "D",
+          "text": "$\\{3\\}$",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Liệt kê: $A = \\{2; 4; 6\\}$ và $B = \\{3; 6\\}$.",
+      "Biến cố giao $AB = A \\cap B$ lấy các phần tử **chung** của cả $A$ và $B$.",
+      "Chỉ có mặt $6$ xuất hiện ở cả hai tập."
+    ],
+    "solution": {
+      "text": "$A = \\{2; 4; 6\\}$, $B = \\{3; 6\\} \\Rightarrow AB = A \\cap B = \\{6\\}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Rất gọn! Số $6$ vừa chẵn vừa chia hết cho $3$.",
+      "diagnostic_explanation": "Bẫy phổ biến là chọn B ($\\{2; 3; 4; 6\\}$) — đó là biến cố **hợp** $A \\cup B$."
+    }
+  },
+  {
+    "id": "v2_g11_b28_s1_4",
+    "type": "bucket_sorting",
+    "status": "published",
+    "topic_id": "g11-b28",
+    "stage": 1,
+    "metadata": {
+      "id6": "1D8N1-4",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Bài 28",
+      "error_tags": [
+        "nham_hop_giao"
+      ]
+    },
+    "prompt": {
+      "text": "Kéo mỗi biến cố lời văn (liên quan đến $A$ và $B$) vào đúng nhóm:",
+      "assets": []
+    },
+    "interaction_data": {
+      "buckets": [
+        {
+          "id": "hop",
+          "label": "Biến cố hợp ($A \\cup B$)"
+        },
+        {
+          "id": "giao",
+          "label": "Biến cố giao ($AB$)"
+        },
+        {
+          "id": "khac",
+          "label": "Không phải $A\\cup B$ hay $AB$"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "content": "Học sinh giỏi Toán **hoặc** giỏi Anh",
+          "correct_bucket_id": "hop"
+        },
+        {
+          "id": "i2",
+          "content": "Cả hai lần tung đồng xu đều sấp",
+          "correct_bucket_id": "giao"
+        },
+        {
+          "id": "i3",
+          "content": "Ít nhất một trong hai bóng đèn sáng",
+          "correct_bucket_id": "hop"
+        },
+        {
+          "id": "i4",
+          "content": "Xạ thủ 1 **và** xạ thủ 2 đều trúng",
+          "correct_bucket_id": "giao"
+        },
+        {
+          "id": "i5",
+          "content": "Không có bóng đèn nào sáng",
+          "correct_bucket_id": "khac"
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Từ khóa \"**hoặc**\", \"**ít nhất một**\" $\\Rightarrow A \\cup B$.",
+      "Từ khóa \"**và**\", \"**cả hai**\" $\\Rightarrow AB$.",
+      "\"Không có cái nào\" là biến cố đối $\\overline{A\\cup B}$."
+    ],
+    "solution": {
+      "text": "Hợp gắn với \"hoặc / ít nhất một\"; Giao gắn với \"và / cả hai\"; \"không cái nào\" là $\\overline{A\\cup B}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Phân loại rất nhạy! Từ khóa tiếng Việt giúp dịch sang ký hiệu cực nhanh.",
+      "diagnostic_explanation": "Chú ý chữ \"**ít nhất một**\" luôn là dấu hiệu của biến cố hợp $A \\cup B$."
+    }
+  },
+  {
+    "id": "v2_g11_b28_s1_5",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g11-b28",
+    "stage": 1,
+    "metadata": {
+      "id6": "1D8N1-5",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 12,
+      "source": "SGK KNTT 2026 - Bài 28",
+      "error_tags": [
+        "nham_bien_co_doi"
+      ]
+    },
+    "prompt": {
+      "text": "Hoàn thiện hai công thức **biến cố đối** của hợp và giao (luật De Morgan):",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "\\overline{A \\cup B} = \\placeholder[s1]{} \\qquad ; \\qquad \\overline{A \\cap B} = \\placeholder[s2]{}",
+      "word_bank": [
+        "\\overline{A} \\cap \\overline{B}",
+        "\\overline{A} \\cup \\overline{B}",
+        "A \\cap B",
+        "A \\cup B"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "accepted_answers": [
+            "\\overline{A} \\cap \\overline{B}"
+          ]
+        },
+        {
+          "slot_id": "s2",
+          "accepted_answers": [
+            "\\overline{A} \\cup \\overline{B}"
+          ]
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Phủ định của \"$A$ **hoặc** $B$ xảy ra\" là \"$A$ không xảy ra **và** $B$ không xảy ra\".",
+      "Phủ định của \"cả $A$ **và** $B$ xảy ra\" là \"$A$ không xảy ra **hoặc** $B$ không xảy ra\".",
+      "Mẹo nhớ: gạch ngang tách ra thì dấu **lật ngược** ($\\cup \\leftrightarrow \\cap$)."
+    ],
+    "solution": {
+      "text": "$\\overline{A\\cup B} = \\overline{A}\\cap\\overline{B}$ và $\\overline{A\\cap B} = \\overline{A}\\cup\\overline{B}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Tuyệt vời! Mẹo \"tách gạch ngang — lật dấu\" dùng mãi đến hết lớp 12.",
+      "diagnostic_explanation": "Sai lầm hay gặp là quên lật dấu $\\cup$ thành $\\cap$ và ngược lại."
+    }
+  },
+  {
+    "id": "v2_g11_b28_s1_6",
+    "type": "mcq",
+    "status": "published",
+    "topic_id": "g11-b28",
+    "stage": 1,
+    "metadata": {
+      "id6": "1D8N1-6",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Bài 28",
+      "error_tags": [
+        "nham_bieu_do_ven"
+      ]
+    },
+    "prompt": {
+      "text": "Quan sát biểu đồ Ven mô tả không gian mẫu $\\Omega$ và hai biến cố $A, B$. Tập hợp các phần tử thuộc biến cố giao $A \\cap B$ là:",
+      "assets": [
+        "/arena_bank/v2/assets/g11-b28_venn_overlap.svg"
+      ]
+    },
+    "interaction_data": {
+      "layout": "grid",
+      "options": [
+        {
+          "id": "A",
+          "text": "$\\{3;\\, 4\\}$",
+          "is_true": true
+        },
+        {
+          "id": "B",
+          "text": "$\\{1;\\, 2;\\, 3;\\, 4\\}$",
+          "is_true": false
+        },
+        {
+          "id": "C",
+          "text": "$\\{1;\\, 2;\\, 5;\\, 6\\}$",
+          "is_true": false
+        },
+        {
+          "id": "D",
+          "text": "$\\{7;\\, 8\\}$",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Quan sát phần hình tròn $A$ và hình tròn $B$ chồng lên nhau.",
+      "Những số nằm đồng thời trong **cả hai** vòng tròn thuộc $A \\cap B$.",
+      "Đọc hai số ở miền chính giữa."
+    ],
+    "solution": {
+      "text": "Miền giao nhau của $A$ và $B$ chứa đúng hai phần tử $3$ và $4$, nên $A\\cap B = \\{3; 4\\}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Nhìn biểu đồ Ven quá rõ ràng! Phần chung luôn là biến cố giao.",
+      "diagnostic_explanation": "Tập $\\{1;2;3;4\\}$ là $A$, còn $\\{7;8\\}$ là $\\overline{A\\cup B}$."
+    }
+  },
+  {
+    "id": "v2_g11_b28_s1_7",
+    "type": "swipe_true_false",
+    "status": "published",
+    "topic_id": "g11-b28",
+    "stage": 1,
+    "metadata": {
+      "id6": "1D8N1-7",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 12,
+      "source": "SGK KNTT 2026 - Bài 28",
+      "error_tags": [
+        "bay_ly_thuyet"
+      ]
+    },
+    "prompt": {
+      "text": "Xét hai biến cố $A$ và $B$ trong cùng một phép thử. Quẹt **Đúng / Sai** cho từng mệnh đề sau:",
+      "assets": []
+    },
+    "interaction_data": {
+      "statements": [
+        {
+          "stmt_id": "a",
+          "text": "Nếu $A$ xảy ra thì $A \\cup B$ chắc chắn xảy ra.",
+          "is_true": true
+        },
+        {
+          "stmt_id": "b",
+          "text": "Nếu $A \\cap B$ xảy ra thì $A$ và $B$ đều xảy ra.",
+          "is_true": true
+        },
+        {
+          "stmt_id": "c",
+          "text": "Mọi biến cố $A$ và biến cố đối $\\overline{A}$ đều là hai biến cố xung khắc.",
+          "is_true": true
+        },
+        {
+          "stmt_id": "d",
+          "text": "Hai biến cố xung khắc thì $A \\cup B = \\Omega$.",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Xét (a) và (b): dựa thẳng vào định nghĩa hợp và giao.",
+      "Xét (c): $A \\cap \\overline{A} = \\emptyset$ nên luôn xung khắc.",
+      "Xét (d): gieo xúc xắc, $A=\\{1\\}$, $B=\\{2\\}$ xung khắc nhưng $A\\cup B = \\{1;2\\} \\ne \\Omega$."
+    ],
+    "solution": {
+      "text": "(a) Đúng, (b) Đúng, (c) Đúng, (d) Sai (hai biến cố xung khắc không nhất thiết lấp đầy không gian mẫu $\\Omega$).",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Rất chắc lý thuyết! 3 câu đúng và bắt gọn 1 câu bẫy (d).",
+      "diagnostic_explanation": "Xung khắc chỉ yêu cầu $A\\cap B = \\emptyset$, còn $A\\cup B = \\Omega$ là điều kiện bổ sung riêng."
+    }
+  },
+  {
+    "id": "v2_g11_b28_drill_1",
+    "type": "mcq",
+    "status": "published",
+    "topic_id": "g11-b28",
+    "stage": 1,
+    "metadata": {
+      "id6": "1D8H1-1",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "thong_hieu",
+      "content_focus": "phan_xa",
+      "xp_reward": 12,
+      "source": "SGK KNTT 2026 - Bài 28",
+      "error_tags": [
+        "nham_bieu_do_ven"
+      ],
+      "node_role": "drill"
+    },
+    "prompt": {
+      "text": "Từ biểu đồ Ven đã cho, biến cố hợp $A \\cup B$ gồm các phần tử nào?",
+      "assets": [
+        "/arena_bank/v2/assets/g11-b28_venn_overlap.svg"
+      ]
+    },
+    "interaction_data": {
+      "layout": "list",
+      "options": [
+        {
+          "id": "A",
+          "text": "$\\{1;\\, 2;\\, 3;\\, 4;\\, 5;\\, 6\\}$",
+          "is_true": true
+        },
+        {
+          "id": "B",
+          "text": "$\\{1;\\, 2;\\, 5;\\, 6\\}$",
+          "is_true": false
+        },
+        {
+          "id": "C",
+          "text": "$\\{3;\\, 4\\}$",
+          "is_true": false
+        },
+        {
+          "id": "D",
+          "text": "$\\{1;\\, 2;\\, 3;\\, 4;\\, 5;\\, 6;\\, 7;\\, 8\\}$",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Biến cố hợp $A \\cup B$ lấy **toàn bộ** phần tử nằm trong vòng $A$ hoặc vòng $B$.",
+      "Không bỏ phần chung $\\{3; 4\\}$, và không lấy phần nằm ngoài $\\{7; 8\\}$.",
+      "Gộp $\\{1;2\\}, \\{3;4\\}, \\{5;6\\}$."
+    ],
+    "solution": {
+      "text": "$A = \\{1;2;3;4\\}$, $B = \\{3;4;5;6\\} \\Rightarrow A \\cup B = \\{1;2;3;4;5;6\\}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn phản xạ! Đọc Ven cực nhanh và không sót phần chung.",
+      "diagnostic_explanation": "Nhiều bạn chọn B vì nhầm bỏ mất phần giao $\\{3;4\\}$ ở giữa."
+    }
+  },
+  {
+    "id": "v2_g11_b28_drill_2",
+    "type": "mcq",
+    "status": "published",
+    "topic_id": "g11-b28",
+    "stage": 1,
+    "metadata": {
+      "id6": "1D8H1-2",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "thong_hieu",
+      "content_focus": "phan_xa",
+      "xp_reward": 12,
+      "source": "SGK KNTT 2026 - Bài 28",
+      "error_tags": [
+        "nham_xung_khac"
+      ],
+      "node_role": "drill"
+    },
+    "prompt": {
+      "text": "Quan sát biểu đồ Ven bên dưới. Khẳng định nào sau đây là **ĐÚNG** về hai biến cố $A$ và $B$?",
+      "assets": [
+        "/arena_bank/v2/assets/g11-b28_venn_disjoint.svg"
+      ]
+    },
+    "interaction_data": {
+      "layout": "list",
+      "options": [
+        {
+          "id": "A",
+          "text": "$A$ và $B$ là hai biến cố xung khắc ($A \\cap B = \\emptyset$)",
+          "is_true": true
+        },
+        {
+          "id": "B",
+          "text": "$A$ và $B$ là hai biến cố đối nhau ($B = \\overline{A}$)",
+          "is_true": false
+        },
+        {
+          "id": "C",
+          "text": "$A \\cup B = \\Omega$",
+          "is_true": false
+        },
+        {
+          "id": "D",
+          "text": "$A \\cap B = \\{3;\\, 4\\}$",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Hai vòng tròn $A$ và $B$ tách rời nhau hoàn toàn $\\Rightarrow$ không có phần tử chung.",
+      "Chú ý bên ngoài hai vòng tròn vẫn còn các phần tử $3$ và $4$!",
+      "Nên $A\\cup B \\ne \\Omega$ (không phải đối nhau), chỉ là **xung khắc**."
+    ],
+    "solution": {
+      "text": "Vì hai vòng $A$ và $B$ rời nhau nên $A\\cap B = \\emptyset$ ($A, B$ xung khắc). Do còn $\\{3;4\\}$ ở ngoài nên $B \\ne \\overline{A}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! Rất tỉnh táo khi không nhầm \"xung khắc\" thành \"đối nhau\".",
+      "diagnostic_explanation": "Hai biến cố đối nhau đòi hỏi cả $A\\cap B = \\emptyset$ **lẫn** $A\\cup B = \\Omega$."
+    }
+  },
+  {
+    "id": "v2_g11_b28_drill_3",
+    "type": "speed_match",
+    "status": "published",
+    "topic_id": "g11-b28",
+    "stage": 1,
+    "metadata": {
+      "id6": "1D8H1-3",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "thong_hieu",
+      "content_focus": "phan_xa",
+      "xp_reward": 12,
+      "source": "SGK KNTT 2026 - Bài 28",
+      "error_tags": [
+        "nham_bieu_dien_bien_co"
+      ],
+      "node_role": "drill"
+    },
+    "prompt": {
+      "text": "Ghép mỗi **biến cố bằng lời** với **biểu diễn qua $A, B, \\overline{A}, \\overline{B}$**:",
+      "assets": []
+    },
+    "interaction_data": {
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "Cả hai biến cố $A, B$ đều xảy ra",
+          "right": "$AB$"
+        },
+        {
+          "id": "p2",
+          "left": "Ít nhất một biến cố xảy ra",
+          "right": "$A \\cup B$"
+        },
+        {
+          "id": "p3",
+          "left": "Chỉ $A$ xảy ra, $B$ không xảy ra",
+          "right": "$A\\overline{B}$"
+        },
+        {
+          "id": "p4",
+          "left": "Không có biến cố nào xảy ra",
+          "right": "$\\overline{A}\\,\\overline{B}$"
+        }
+      ]
+    },
+    "socratic_hints": [
+      "\"$A$ xảy ra **và** $B$ không xảy ra\" viết là $A \\cap \\overline{B} = A\\overline{B}$.",
+      "\"Không có cái nào xảy ra\" tức là $\\overline{A}$ **và** $\\overline{B}$: $\\overline{A}\\,\\overline{B}$.",
+      "Ghép đúng 4 cặp."
+    ],
+    "solution": {
+      "text": "$AB$: cả hai; $A\\cup B$: ít nhất một; $A\\overline{B}$: chỉ $A$; $\\overline{A}\\,\\overline{B}$: không có cái nào.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Thuần thục cả 4 biểu diễn kinh điển của Bài 28!",
+      "diagnostic_explanation": "Nắm vững 4 cụm này thì sang Bài 29–30 sẽ giải đề nhẹ nhàng."
+    }
+  },
+  {
+    "id": "v2_g11_b28_drill_4",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g11-b28",
+    "stage": 1,
+    "metadata": {
+      "id6": "1D8H1-4",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "thong_hieu",
+      "content_focus": "phan_xa",
+      "xp_reward": 12,
+      "source": "SGK KNTT 2026 - Bài 28",
+      "error_tags": [
+        "nham_hop_giao"
+      ],
+      "node_role": "drill"
+    },
+    "prompt": {
+      "text": "Rút ngẫu nhiên $1$ thẻ từ hộp $10$ thẻ ghi số $1$ đến $10$. Gọi $A$: \"số chẵn\", $B$: \"số lớn hơn $6$\". Điền đúng tập kết quả:",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "A = \\{2;4;6;8;10\\},\\; B = \\placeholder[s1]{} \\Rightarrow AB = \\placeholder[s2]{}",
+      "word_bank": [
+        "\\{7;8;9;10\\}",
+        "\\{8;10\\}",
+        "\\{6;7;8;9;10\\}",
+        "\\{6;8;10\\}"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "accepted_answers": [
+            "\\{7;8;9;10\\}"
+          ]
+        },
+        {
+          "slot_id": "s2",
+          "accepted_answers": [
+            "\\{8;10\\}"
+          ]
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Từ khóa \"**lớn hơn $6$**\" là chặt ($x > 6$), **không** lấy số $6$.",
+      "Suy ra $B = \\{7; 8; 9; 10\\}$.",
+      "Lấy phần chung giữa $A=\\{2;4;6;8;10\\}$ và $B=\\{7;8;9;10\\}$."
+    ],
+    "solution": {
+      "text": "$B = \\{7;8;9;10\\}$ (không chứa $6$), nên giao $AB = \\{8; 10\\}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Rất cẩn thận! Không sập bẫy lấy nhầm số $6$ vào biến cố $B$.",
+      "diagnostic_explanation": "Phân biệt rõ \"lớn hơn $6$\" ($>6$) với \"không nhỏ hơn $6$\" ($\\ge 6$)."
+    }
+  },
+  {
+    "id": "v2_g11_b28_drill_5",
+    "type": "bucket_sorting",
+    "status": "published",
+    "topic_id": "g11-b28",
+    "stage": 1,
+    "metadata": {
+      "id6": "1D8H1-5",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "thong_hieu",
+      "content_focus": "phan_xa",
+      "xp_reward": 12,
+      "source": "SGK KNTT 2026 - Bài 28",
+      "error_tags": [
+        "nham_xung_khac"
+      ],
+      "node_role": "drill"
+    },
+    "prompt": {
+      "text": "Gieo một con xúc xắc cân đối. Phân loại mỗi **cặp biến cố** vào đúng nhóm:",
+      "assets": []
+    },
+    "interaction_data": {
+      "buckets": [
+        {
+          "id": "xk",
+          "label": "Xung khắc ($AB = \\emptyset$)"
+        },
+        {
+          "id": "kxk",
+          "label": "Không xung khắc ($AB \\ne \\emptyset$)"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "content": "Mặt chẵn và mặt lẻ",
+          "correct_bucket_id": "xk"
+        },
+        {
+          "id": "i2",
+          "content": "Mặt chẵn và mặt chia hết cho $3$",
+          "correct_bucket_id": "kxk"
+        },
+        {
+          "id": "i3",
+          "content": "Mặt nhỏ hơn $3$ và mặt lớn hơn $4$",
+          "correct_bucket_id": "xk"
+        },
+        {
+          "id": "i4",
+          "content": "Mặt lẻ và mặt là số nguyên tố",
+          "correct_bucket_id": "kxk"
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Hai biến cố xung khắc khi không thể tìm ra dù chỉ **1 mặt** thỏa cả hai điều kiện.",
+      "Chẵn $\\cap$ chia hết $3 = \\{6\\}$; lẻ $\\cap$ nguyên tố $= \\{3; 5\\}$.",
+      "Nhỏ hơn $3$ ($\\{1;2\\}$) và lớn hơn $4$ ($\\{5;6\\}$) không có phần tử chung."
+    ],
+    "solution": {
+      "text": "Chẵn–lẻ và ($<3$)–($>4$) là xung khắc; hai cặp còn lại có giao lần lượt là $\\{6\\}$ và $\\{3;5\\}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Kiểm tra phần tử chung siêu nhanh!",
+      "diagnostic_explanation": "Chỉ cần tồn tại 1 kết quả chung là cặp biến cố **không xung khắc**."
+    }
+  },
+  {
+    "id": "v2_g11_b28_drill_6",
+    "type": "mcq",
+    "status": "published",
+    "topic_id": "g11-b28",
+    "stage": 1,
+    "metadata": {
+      "id6": "1D8H1-6",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "thong_hieu",
+      "content_focus": "phan_xa",
+      "xp_reward": 12,
+      "source": "SGK KNTT 2026 - Bài 28",
+      "error_tags": [
+        "nham_bieu_do_ven"
+      ],
+      "node_role": "drill"
+    },
+    "prompt": {
+      "text": "Quan sát biểu đồ Ven của không gian mẫu $\\Omega = \\{1; 2; \\dots; 12\\}$. Số phần tử của biến cố $A \\cup B$ là:",
+      "assets": [
+        "/arena_bank/v2/assets/g11-b28_venn_numbers.svg"
+      ]
+    },
+    "interaction_data": {
+      "layout": "grid",
+      "options": [
+        {
+          "id": "A",
+          "text": "$8$",
+          "is_true": true
+        },
+        {
+          "id": "B",
+          "text": "$10$",
+          "is_true": false
+        },
+        {
+          "id": "C",
+          "text": "$6$",
+          "is_true": false
+        },
+        {
+          "id": "D",
+          "text": "$2$",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Đếm lần lượt 3 miền bên trong $A\\cup B$: chỉ $A$, phần chung, chỉ $B$.",
+      "Chỉ $A$: $\\{2;4;8;10\\}$ ($4$). Chung: $\\{6;12\\}$ ($2$). Chỉ $B$: $\\{3;9\\}$ ($2$).",
+      "Tổng cộng $4 + 2 + 2 = 8$."
+    ],
+    "solution": {
+      "text": "$n(A\\cup B) = 4 + 2 + 2 = 8$ (hoặc lấy $12 - 4 = 8$ vì ngoài có $4$ số $1,5,7,11$).",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác! Không bị đếm trùng hai số $6$ và $12$.",
+      "diagnostic_explanation": "Ai chọn $10$ là do lấy $n(A)+n(B)=6+4$ mà quên trừ $2$ phần tử chung!"
+    }
+  },
+  {
+    "id": "v2_g11_b28_drill_7",
+    "type": "elimination_drill",
+    "status": "published",
+    "topic_id": "g11-b28",
+    "stage": 1,
+    "metadata": {
+      "id6": "1D8H1-7",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "thong_hieu",
+      "content_focus": "phan_xa",
+      "xp_reward": 12,
+      "source": "SGK KNTT 2026 - Bài 28",
+      "error_tags": [
+        "nham_hop_giao"
+      ],
+      "node_role": "drill"
+    },
+    "prompt": {
+      "text": "Gieo một con xúc xắc cân đối. Gọi $A$: \"số chấm lớn hơn $2$\", $B$: \"số chấm là số lẻ\". Chọn loại **2 tập hợp SAI** khi mô tả biến cố giao $AB$:",
+      "assets": []
+    },
+    "interaction_data": {
+      "eliminate_count": 2,
+      "options": [
+        {
+          "id": "o1",
+          "text": "$\\{3;\\, 5\\}$",
+          "is_obviously_wrong": false
+        },
+        {
+          "id": "o2",
+          "text": "$\\{1;\\, 3;\\, 5\\}$",
+          "is_obviously_wrong": true
+        },
+        {
+          "id": "o3",
+          "text": "$\\{3;\\, 4;\\, 5;\\, 6\\}$",
+          "is_obviously_wrong": true
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Tìm $A = \\{3; 4; 5; 6\\}$ và $B = \\{1; 3; 5\\}$.",
+      "Loại tập chỉ là $B$ (chứa $1$ không lớn hơn $2$) và tập chỉ là $A$ (chứa $4, 6$ là số chẵn).",
+      "Phần tử chung đúng là $\\{3; 5\\}$."
+    ],
+    "solution": {
+      "text": "$AB = \\{3;4;5;6\\} \\cap \\{1;3;5\\} = \\{3;5\\}$, nên hai tập sai là $\\{1;3;5\\}$ và $\\{3;4;5;6\\}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Sàng lọc chuẩn xác! Đúng 2 tập bẫy đã bị loại.",
+      "diagnostic_explanation": "Trong bài giao $AB$, mọi phần tử đều phải thỏa **đồng thời** cả hai điều kiện."
+    }
+  },
+  {
+    "id": "v2_g11_b28_p1_1",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b28",
+    "stage": 2,
+    "metadata": {
+      "id6": "1D8H2-1",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "thong_hieu",
+      "content_focus": "luyen_tap",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Bài 28",
+      "error_tags": [
+        "tinh_xac_suat_sai"
+      ],
+      "node_role": "practice_1"
+    },
+    "prompt": {
+      "text": "Gieo một con xúc xắc cân đối. Gọi $A$: \"xuất hiện mặt chẵn\", $B$: \"xuất hiện mặt chia hết cho $3$\". Hãy hoàn thiện lời giải tính $P(AB)$ và $P(A \\cup B)$:",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Lời giải trình bày",
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Không gian mẫu có $n(\\Omega) = 6$. Ta có $A = \\{2;4;6\\}$ và $B = \\{3;6\\}$."
+          },
+          {
+            "kind": "math",
+            "text": "Biến cố giao: $AB = \\placeholder[ab]{} \\Rightarrow P(AB) = \\dfrac{\\placeholder[nab]{}}{6} = \\placeholder[pab]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Biến cố hợp: $A \\cup B = \\{2;3;4;6\\} \\Rightarrow n(A \\cup B) = \\placeholder[nu]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Vậy $P(A \\cup B) = \\dfrac{4}{6} = \\placeholder[pu]{}$."
+          }
+        ],
+        "slots": {
+          "ab": {
+            "accepted": [
+              "\\{6\\}"
+            ],
+            "bank": [
+              "\\{6\\}",
+              "1",
+              "\\dfrac{1}{6}",
+              "4",
+              "\\dfrac{2}{3}",
+              "5",
+              "\\dfrac{5}{6}"
+            ]
+          },
+          "nab": {
+            "accepted": [
+              "1"
+            ],
+            "bank": [
+              "\\{6\\}",
+              "1",
+              "\\dfrac{1}{6}",
+              "4",
+              "\\dfrac{2}{3}",
+              "5",
+              "\\dfrac{5}{6}"
+            ]
+          },
+          "pab": {
+            "accepted": [
+              "\\dfrac{1}{6}"
+            ],
+            "bank": [
+              "\\{6\\}",
+              "1",
+              "\\dfrac{1}{6}",
+              "4",
+              "\\dfrac{2}{3}",
+              "5",
+              "\\dfrac{5}{6}"
+            ]
+          },
+          "nu": {
+            "accepted": [
+              "4"
+            ],
+            "bank": [
+              "\\{6\\}",
+              "1",
+              "\\dfrac{1}{6}",
+              "4",
+              "\\dfrac{2}{3}",
+              "5",
+              "\\dfrac{5}{6}"
+            ]
+          },
+          "pu": {
+            "accepted": [
+              "\\dfrac{2}{3}"
+            ],
+            "bank": [
+              "\\{6\\}",
+              "1",
+              "\\dfrac{1}{6}",
+              "4",
+              "\\dfrac{2}{3}",
+              "5",
+              "\\dfrac{5}{6}"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Liệt kê giao $AB = \\{6\\}$ (1 phần tử) $\\Rightarrow P(AB) = \\dfrac{1}{6}$.",
+      "Hợp $A\\cup B = \\{2;3;4;6\\}$ có đúng $4$ phần tử (không đếm trùng $6$).",
+      "Rút gọn $\\dfrac{4}{6} = \\dfrac{2}{3}$."
+    ],
+    "solution": {
+      "text": "$AB=\\{6\\}\\Rightarrow P(AB)=\\dfrac{1}{6}$; $A\\cup B=\\{2;3;4;6\\}\\Rightarrow P(A\\cup B)=\\dfrac{4}{6}=\\dfrac{2}{3}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Rất gọn gàng! Làm thẳng bằng đếm cổ điển cực kỳ chính xác.",
+      "diagnostic_explanation": "Chú ý rút gọn phân số về dạng tối giản."
+    }
+  },
+  {
+    "id": "v2_g11_b28_p1_2",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b28",
+    "stage": 2,
+    "metadata": {
+      "id6": "1D8H2-2",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "thong_hieu",
+      "content_focus": "luyen_tap",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Bài 28",
+      "error_tags": [
+        "dem_trung_phan_tu"
+      ],
+      "node_role": "practice_1"
+    },
+    "prompt": {
+      "text": "Chọn ngẫu nhiên một thẻ từ $20$ thẻ đánh số từ $1$ đến $20$. Gọi $A$: \"số chia hết cho $2$\", $B$: \"số chia hết cho $5$\". Hoàn thiện lời giải tính $P(A \\cup B)$:",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Lời giải trình bày",
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Ta có $n(\\Omega) = 20$. Số thẻ chia hết cho $2$ là $n(A) = \\placeholder[na]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Số thẻ chia hết cho $5$ là $n(B) = \\placeholder[nb]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Các thẻ vừa chia hết cho $2$ vừa chia hết cho $5$ (bội của $10$) là $\\{10; 20\\}$ nên $n(AB) = \\placeholder[nab]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Suy ra $n(A \\cup B) = n(A) + n(B) - n(AB) = \\placeholder[nu]{} \\Rightarrow P(A \\cup B) = \\placeholder[pu]{}$."
+          }
+        ],
+        "slots": {
+          "na": {
+            "accepted": [
+              "10"
+            ],
+            "bank": [
+              "10",
+              "4",
+              "2",
+              "12",
+              "\\dfrac{3}{5}",
+              "14",
+              "\\dfrac{7}{10}"
+            ]
+          },
+          "nb": {
+            "accepted": [
+              "4"
+            ],
+            "bank": [
+              "10",
+              "4",
+              "2",
+              "12",
+              "\\dfrac{3}{5}",
+              "14",
+              "\\dfrac{7}{10}"
+            ]
+          },
+          "nab": {
+            "accepted": [
+              "2"
+            ],
+            "bank": [
+              "10",
+              "4",
+              "2",
+              "12",
+              "\\dfrac{3}{5}",
+              "14",
+              "\\dfrac{7}{10}"
+            ]
+          },
+          "nu": {
+            "accepted": [
+              "12"
+            ],
+            "bank": [
+              "10",
+              "4",
+              "2",
+              "12",
+              "\\dfrac{3}{5}",
+              "14",
+              "\\dfrac{7}{10}"
+            ]
+          },
+          "pu": {
+            "accepted": [
+              "\\dfrac{3}{5}"
+            ],
+            "bank": [
+              "10",
+              "4",
+              "2",
+              "12",
+              "\\dfrac{3}{5}",
+              "14",
+              "\\dfrac{7}{10}"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Từ $1$ đến $20$: có $20:2 = 10$ số chẵn và $20:5 = 4$ bội của $5$.",
+      "Hai số $10, 20$ bị đếm **2 lần** nên phải trừ $n(AB) = 2$.",
+      "$n(A\\cup B) = 10 + 4 - 2 = 12 \\Rightarrow P(A\\cup B) = \\dfrac{12}{20} = \\dfrac{3}{5}$."
+    ],
+    "solution": {
+      "text": "$n(A)=10,\\; n(B)=4,\\; n(AB)=2 \\Rightarrow n(A\\cup B)=12 \\Rightarrow P(A\\cup B)=\\dfrac{12}{20}=\\dfrac{3}{5}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Hoàn hảo! Nhờ trừ đúng phần trùng $\\{10; 20\\}$ nên không bị sai thành $14/20$.",
+      "diagnostic_explanation": "Quy tắc đếm hợp tập hợp: luôn trừ đi số phần tử giao nhau bị đếm lặp."
+    }
+  },
+  {
+    "id": "v2_g11_b28_p1_3",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b28",
+    "stage": 2,
+    "metadata": {
+      "id6": "1D8H2-3",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "thong_hieu",
+      "content_focus": "luyen_tap",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Bài 28",
+      "error_tags": [
+        "tinh_xac_suat_sai"
+      ],
+      "node_role": "practice_1"
+    },
+    "prompt": {
+      "text": "Gieo một đồng xu cân đối hai lần liên tiếp ($S$: sấp, $N$: ngửa). Gọi $A$: \"lần thứ nhất xuất hiện mặt ngửa\", $B$: \"có ít nhất một lần xuất hiện mặt sấp\". Hoàn thiện lời giải tính $P(AB)$ và $P(A \\cup B)$:",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Lời giải trình bày",
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Không gian mẫu $\\Omega = \\{SS;\\, SN;\\, NS;\\, NN\\}$, $n(\\Omega) = \\placeholder[no]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Ta có $A = \\{NS;\\, NN\\}$ và $B = \\{SS;\\, SN;\\, NS\\}$."
+          },
+          {
+            "kind": "math",
+            "text": "Biến cố giao: $AB = \\placeholder[ab]{} \\Rightarrow P(AB) = \\placeholder[pab]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Biến cố hợp: $A \\cup B = \\{SS;\\, SN;\\, NS;\\, NN\\} = \\Omega \\Rightarrow P(A \\cup B) = \\placeholder[pu]{}$."
+          }
+        ],
+        "slots": {
+          "no": {
+            "accepted": [
+              "4"
+            ],
+            "bank": [
+              "4",
+              "\\{NS\\}",
+              "\\dfrac{1}{4}",
+              "1",
+              "\\dfrac{3}{4}",
+              "\\{SN\\}"
+            ]
+          },
+          "ab": {
+            "accepted": [
+              "\\{NS\\}"
+            ],
+            "bank": [
+              "4",
+              "\\{NS\\}",
+              "\\dfrac{1}{4}",
+              "1",
+              "\\dfrac{3}{4}",
+              "\\{SN\\}"
+            ]
+          },
+          "pab": {
+            "accepted": [
+              "\\dfrac{1}{4}"
+            ],
+            "bank": [
+              "4",
+              "\\{NS\\}",
+              "\\dfrac{1}{4}",
+              "1",
+              "\\dfrac{3}{4}",
+              "\\{SN\\}"
+            ]
+          },
+          "pu": {
+            "accepted": [
+              "1"
+            ],
+            "bank": [
+              "4",
+              "\\{NS\\}",
+              "\\dfrac{1}{4}",
+              "1",
+              "\\dfrac{3}{4}",
+              "\\{SN\\}"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Lần 1 ngửa là ký tự **đầu tiên** bằng $N$: $A = \\{NS; NN\\}$.",
+      "Ít nhất 1 sấp là mọi cặp trừ $NN$.",
+      "Giao duy nhất là $NS$ ($1/4$), hợp lấp đầy cả 4 kết quả ($1$)."
+    ],
+    "solution": {
+      "text": "$AB = \\{NS\\} \\Rightarrow P(AB) = \\dfrac{1}{4}$; $A \\cup B = \\Omega \\Rightarrow P(A \\cup B) = 1$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! Phân biệt thứ tự $NS$ khác $SN$ giúp không bao giờ sót kết quả.",
+      "diagnostic_explanation": "Trong gieo 2 lần, luôn coi $(N,S)$ và $(S,N)$ là hai kết quả riêng biệt."
+    }
+  },
+  {
+    "id": "v2_g11_b28_p1_4",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b28",
+    "stage": 2,
+    "metadata": {
+      "id6": "1D8H2-4",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "thong_hieu",
+      "content_focus": "luyen_tap",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Bài 28",
+      "error_tags": [
+        "nham_bieu_do_ven"
+      ],
+      "node_role": "practice_1"
+    },
+    "prompt": {
+      "text": "Quan sát biểu đồ Ven với $\\Omega = \\{1; 2; \\dots; 12\\}$. Chọn ngẫu nhiên một số từ $\\Omega$. Hoàn thiện lời giải tính $P(AB)$, $P(A \\cup B)$ và $P(\\overline{A} \\cap B)$:",
+      "assets": [
+        "/arena_bank/v2/assets/g11-b28_venn_numbers.svg"
+      ]
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Lời giải trình bày",
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Từ hình vẽ: $n(\\Omega) = 12$ và $n(AB) = \\placeholder[nab]{} \\Rightarrow P(AB) = \\placeholder[pab]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Số phần tử thuộc $A \\cup B$ là $n(A \\cup B) = \\placeholder[nu]{} \\Rightarrow P(A \\cup B) = \\dfrac{8}{12} = \\placeholder[pu]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Miền chỉ thuộc $B$ (tức $\\overline{A} \\cap B$) là $\\{3; 9\\}$, suy ra $P(\\overline{A} \\cap B) = \\placeholder[pba]{}$."
+          }
+        ],
+        "slots": {
+          "nab": {
+            "accepted": [
+              "2"
+            ],
+            "bank": [
+              "2",
+              "\\dfrac{1}{6}",
+              "8",
+              "\\dfrac{2}{3}",
+              "4",
+              "\\dfrac{1}{3}"
+            ]
+          },
+          "pab": {
+            "accepted": [
+              "\\dfrac{1}{6}"
+            ],
+            "bank": [
+              "2",
+              "\\dfrac{1}{6}",
+              "8",
+              "\\dfrac{2}{3}",
+              "4",
+              "\\dfrac{1}{3}"
+            ]
+          },
+          "nu": {
+            "accepted": [
+              "8"
+            ],
+            "bank": [
+              "2",
+              "\\dfrac{1}{6}",
+              "8",
+              "\\dfrac{2}{3}",
+              "4",
+              "\\dfrac{1}{3}"
+            ]
+          },
+          "pu": {
+            "accepted": [
+              "\\dfrac{2}{3}"
+            ],
+            "bank": [
+              "2",
+              "\\dfrac{1}{6}",
+              "8",
+              "\\dfrac{2}{3}",
+              "4",
+              "\\dfrac{1}{3}"
+            ]
+          },
+          "pba": {
+            "accepted": [
+              "\\dfrac{1}{6}"
+            ],
+            "bank": [
+              "2",
+              "\\dfrac{1}{6}",
+              "8",
+              "\\dfrac{2}{3}",
+              "4",
+              "\\dfrac{1}{3}"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Phần chung $AB = \\{6; 12\\}$ có $2$ phần tử $\\Rightarrow \\dfrac{2}{12} = \\dfrac{1}{6}$.",
+      "Tổng 3 miền trong $A\\cup B$ là $4 + 2 + 2 = 8$.",
+      "Miền $\\overline{A}\\cap B = \\{3; 9\\}$ có $2$ phần tử $\\Rightarrow \\dfrac{2}{12} = \\dfrac{1}{6}$."
+    ],
+    "solution": {
+      "text": "$P(AB)=\\dfrac{2}{12}=\\dfrac{1}{6}$, $P(A\\cup B)=\\dfrac{8}{12}=\\dfrac{2}{3}$, $P(\\overline{A}\\cap B)=\\dfrac{2}{12}=\\dfrac{1}{6}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Đọc biểu đồ Ven chuẩn không cần chỉnh!",
+      "diagnostic_explanation": "Cẩn thận phân biệt $B$ (4 phần tử) với $\\overline{A}\\cap B$ (chỉ 2 phần tử)."
+    }
+  },
+  {
+    "id": "v2_g11_b28_p1_5",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b28",
+    "stage": 2,
+    "metadata": {
+      "id6": "1D8H2-5",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "thong_hieu",
+      "content_focus": "luyen_tap",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Bài 28",
+      "error_tags": [
+        "tinh_xac_suat_sai"
+      ],
+      "node_role": "practice_1"
+    },
+    "prompt": {
+      "text": "Bảng sau thống kê sở thích học Toán của $40$ học sinh. Chọn ngẫu nhiên $1$ học sinh. Gọi $A$: \"là học sinh nam\", $B$: \"thích học Toán\". Hoàn thiện lời giải tính $P(AB)$ và $P(A \\cup B)$:",
+      "assets": [
+        "/arena_bank/v2/assets/g11-b28_table_2x2.svg"
+      ]
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Lời giải trình bày",
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Từ bảng: $n(\\Omega) = 40$, $n(A) = 20$, $n(B) = \\placeholder[nb]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Học sinh vừa là nam vừa thích Toán: $n(AB) = \\placeholder[nab]{} \\Rightarrow P(AB) = \\placeholder[pab]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Số học sinh là nam **hoặc** thích Toán: $n(A \\cup B) = 14 + 6 + 12 = \\placeholder[nu]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Vậy $P(A \\cup B) = \\dfrac{32}{40} = \\placeholder[pu]{}$."
+          }
+        ],
+        "slots": {
+          "nb": {
+            "accepted": [
+              "26"
+            ],
+            "bank": [
+              "26",
+              "14",
+              "\\dfrac{7}{20}",
+              "32",
+              "\\dfrac{4}{5}",
+              "12",
+              "\\dfrac{3}{5}"
+            ]
+          },
+          "nab": {
+            "accepted": [
+              "14"
+            ],
+            "bank": [
+              "26",
+              "14",
+              "\\dfrac{7}{20}",
+              "32",
+              "\\dfrac{4}{5}",
+              "12",
+              "\\dfrac{3}{5}"
+            ]
+          },
+          "pab": {
+            "accepted": [
+              "\\dfrac{7}{20}"
+            ],
+            "bank": [
+              "26",
+              "14",
+              "\\dfrac{7}{20}",
+              "32",
+              "\\dfrac{4}{5}",
+              "12",
+              "\\dfrac{3}{5}"
+            ]
+          },
+          "nu": {
+            "accepted": [
+              "32"
+            ],
+            "bank": [
+              "26",
+              "14",
+              "\\dfrac{7}{20}",
+              "32",
+              "\\dfrac{4}{5}",
+              "12",
+              "\\dfrac{3}{5}"
+            ]
+          },
+          "pu": {
+            "accepted": [
+              "\\dfrac{4}{5}"
+            ],
+            "bank": [
+              "26",
+              "14",
+              "\\dfrac{7}{20}",
+              "32",
+              "\\dfrac{4}{5}",
+              "12",
+              "\\dfrac{3}{5}"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Nhìn cột **Thích Toán**: tổng là $14 + 12 = 26$.",
+      "Ô giao hàng **Nam** và cột **Thích Toán** là $14 \\Rightarrow \\dfrac{14}{40} = \\dfrac{7}{20}$.",
+      "Cộng 3 ô thỏa $A\\cup B$: $14 + 6 + 12 = 32 \\Rightarrow \\dfrac{32}{40} = \\dfrac{4}{5}$."
+    ],
+    "solution": {
+      "text": "$n(B)=26$, $n(AB)=14\\Rightarrow P(AB)=\\dfrac{7}{20}$; $n(A\\cup B)=32\\Rightarrow P(A\\cup B)=\\dfrac{4}{5}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Đọc bảng 2×2 rất mượt! Cộng trực tiếp 3 ô là không bao giờ đếm lặp.",
+      "diagnostic_explanation": "Sai lầm hay gặp là cộng $20 + 26 = 46 > 40$ vì quên trừ ô giao $14$."
+    }
+  },
+  {
+    "id": "v2_g11_b28_p1_6",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b28",
+    "stage": 2,
+    "metadata": {
+      "id6": "1D8H2-6",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "thong_hieu",
+      "content_focus": "luyen_tap",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Bài 28",
+      "error_tags": [
+        "to_hop_co_ban"
+      ],
+      "node_role": "practice_1"
+    },
+    "prompt": {
+      "text": "Một hộp có $3$ bi đỏ và $2$ bi xanh. Lấy ngẫu nhiên đồng thời $2$ bi. Gọi $A$: \"lấy được $2$ bi cùng màu\", $B$: \"có ít nhất $1$ bi xanh\". Hoàn thiện lời giải tính $P(AB)$ và $P(A \\cup B)$:",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Lời giải trình bày",
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Số cách lấy $2$ bi từ $5$ bi: $n(\\Omega) = C_5^2 = \\placeholder[no]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Biến cố $AB$: \"2 bi cùng màu **và** có ít nhất 1 bi xanh\", tức là lấy được $2$ bi $\\placeholder[color]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Suy ra $n(AB) = C_2^2 = \\placeholder[nab]{} \\Rightarrow P(AB) = \\dfrac{1}{10}$."
+          },
+          {
+            "kind": "math",
+            "text": "Biến cố $A \\cup B$ chứa mọi trường hợp (2 đỏ, 1 đỏ 1 xanh, 2 xanh), nên $P(A \\cup B) = \\placeholder[pu]{}$."
+          }
+        ],
+        "slots": {
+          "no": {
+            "accepted": [
+              "10"
+            ],
+            "bank": [
+              "10",
+              "xanh",
+              "đỏ",
+              "1",
+              "3",
+              "\\dfrac{7}{10}"
+            ]
+          },
+          "color": {
+            "accepted": [
+              "xanh"
+            ],
+            "bank": [
+              "10",
+              "xanh",
+              "đỏ",
+              "1",
+              "3",
+              "\\dfrac{7}{10}"
+            ]
+          },
+          "nab": {
+            "accepted": [
+              "1"
+            ],
+            "bank": [
+              "10",
+              "xanh",
+              "đỏ",
+              "1",
+              "3",
+              "\\dfrac{7}{10}"
+            ]
+          },
+          "pu": {
+            "accepted": [
+              "1"
+            ],
+            "bank": [
+              "10",
+              "xanh",
+              "đỏ",
+              "1",
+              "3",
+              "\\dfrac{7}{10}"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "$C_5^2 = \\dfrac{5\\cdot 4}{2} = 10$.",
+      "Cùng màu mà có ít nhất 1 bi xanh $\\Rightarrow$ bắt buộc cả $2$ bi đều màu **xanh**.",
+      "Xét cả 3 khả năng: (2 đỏ) $\\in A$; (1 đỏ 1 xanh) $\\in B$; (2 xanh) $\\in AB$. Nên $A\\cup B = \\Omega$."
+    ],
+    "solution": {
+      "text": "$n(\\Omega)=10$, $AB$ là lấy $2$ bi xanh nên $P(AB)=\\dfrac{1}{10}$; còn $A\\cup B = \\Omega \\Rightarrow P(A\\cup B)=1$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Phân tích tập hợp quá sắc sảo! Đôi khi hiểu bản chất ra đáp án trong 5 giây.",
+      "diagnostic_explanation": "Thử kiểm tra mọi trường hợp kết quả trước khi bấm máy tính tổ hợp."
+    }
+  },
+  {
+    "id": "v2_g11_b28_p1_7",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g11-b28",
+    "stage": 2,
+    "metadata": {
+      "id6": "1D8H2-7",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "thong_hieu",
+      "content_focus": "luyen_tap",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Bài 28",
+      "error_tags": [
+        "tinh_xac_suat_sai"
+      ],
+      "node_role": "practice_1"
+    },
+    "prompt": {
+      "text": "Rút ngẫu nhiên $1$ thẻ từ bộ $12$ thẻ ghi số $1; 2; \\dots; 12$. Gọi $A$: \"số nguyên tố\", $B$: \"số chia hết cho $3$\". Hoàn thiện chuỗi tính $P(A \\cup B)$:",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "A\\cup B = \\{2;3;5;6;7;9;11;12\\} \\Rightarrow P(A\\cup B) = \\dfrac{\\placeholder[s1]{}}{12} = \\placeholder[s2]{}",
+      "word_bank": [
+        "8",
+        "9",
+        "\\dfrac{2}{3}",
+        "\\dfrac{3}{4}",
+        "6"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "accepted_answers": [
+            "8"
+          ]
+        },
+        {
+          "slot_id": "s2",
+          "accepted_answers": [
+            "\\dfrac{2}{3}"
+          ]
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Nhớ số $1$ **không** phải số nguyên tố, số $2$ **là** số nguyên tố.",
+      "Đếm số phần tử trong $\\{2;3;5;6;7;9;11;12\\}$: chú ý số $3$ chỉ xuất hiện **1 lần**.",
+      "Có $8$ phần tử $\\Rightarrow \\dfrac{8}{12} = \\dfrac{2}{3}$."
+    ],
+    "solution": {
+      "text": "$A=\\{2;3;5;7;11\\}$ ($5$), $B=\\{3;6;9;12\\}$ ($4$), $AB=\\{3\\}$ ($1$) $\\Rightarrow n(A\\cup B)=8 \\Rightarrow P(A\\cup B)=\\dfrac{2}{3}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác! Số $3$ vừa nguyên tố vừa chia hết cho $3$ nên không đếm trùng.",
+      "diagnostic_explanation": "Nhiều bạn quên số $2$ là số nguyên tố hoặc lấy nhầm số $1$ vào $A$."
+    }
+  },
+  {
+    "id": "v2_g11_b28_s2_1",
+    "type": "mcq",
+    "status": "published",
+    "topic_id": "g11-b28",
+    "stage": 2,
+    "metadata": {
+      "id6": "1D8N2-1",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 12,
+      "source": "SGK KNTT 2026 - Bài 28",
+      "error_tags": [
+        "nham_doc_lap"
+      ]
+    },
+    "prompt": {
+      "text": "Theo SGK Toán 11, hai biến cố $A$ và $B$ được gọi là **độc lập** nếu:",
+      "assets": []
+    },
+    "interaction_data": {
+      "layout": "list",
+      "options": [
+        {
+          "id": "A",
+          "text": "Việc xảy ra hay không xảy ra của biến cố này không làm ảnh hưởng tới xác suất xảy ra của biến cố kia",
+          "is_true": true
+        },
+        {
+          "id": "B",
+          "text": "Hai biến cố này không thể cùng xảy ra trong một phép thử ($AB = \\emptyset$)",
+          "is_true": false
+        },
+        {
+          "id": "C",
+          "text": "Hợp của hai biến cố bằng không gian mẫu ($A \\cup B = \\Omega$)",
+          "is_true": false
+        },
+        {
+          "id": "D",
+          "text": "Hai biến cố luôn có xác suất bằng nhau ($P(A) = P(B)$)",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Phương án B là định nghĩa **xung khắc**, không phải độc lập!",
+      "Độc lập nói về việc **không ảnh hưởng xác suất** của nhau.",
+      "Chọn đáp án A."
+    ],
+    "solution": {
+      "text": "Hai biến cố $A, B$ độc lập khi việc xảy ra (hay không xảy ra) của biến cố này không làm thay đổi xác suất xảy ra của biến cố kia.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Đúng định nghĩa SGK! Phân biệt rất rõ độc lập với xung khắc.",
+      "diagnostic_explanation": "Đừng nhầm $AB=\\emptyset$ (xung khắc) với độc lập!"
+    }
+  },
+  {
+    "id": "v2_g11_b28_s2_2",
+    "type": "bucket_sorting",
+    "status": "published",
+    "topic_id": "g11-b28",
+    "stage": 2,
+    "metadata": {
+      "id6": "1D8H2-8",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "thong_hieu",
+      "content_focus": "phan_xa",
+      "xp_reward": 14,
+      "source": "SGK KNTT 2026 - Bài 28",
+      "error_tags": [
+        "nham_doc_lap"
+      ]
+    },
+    "prompt": {
+      "text": "Kéo mỗi cặp biến cố $(A, B)$ vào đúng nhóm **Độc lập** hoặc **Không độc lập**:",
+      "assets": []
+    },
+    "interaction_data": {
+      "buckets": [
+        {
+          "id": "dl",
+          "label": "Độc lập"
+        },
+        {
+          "id": "kdl",
+          "label": "Không độc lập"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "content": "Tung 2 đồng xu cân đối: $A$ đồng 1 ngửa, $B$ đồng 2 sấp",
+          "correct_bucket_id": "dl"
+        },
+        {
+          "id": "i2",
+          "content": "Rút lần lượt 2 bi **không hoàn lại**: $A$ lần 1 đỏ, $B$ lần 2 đỏ",
+          "correct_bucket_id": "kdl"
+        },
+        {
+          "id": "i3",
+          "content": "Rút lần lượt 2 bi **có hoàn lại**: $A$ lần 1 đỏ, $B$ lần 2 đỏ",
+          "correct_bucket_id": "dl"
+        },
+        {
+          "id": "i4",
+          "content": "2 học sinh khác trường làm bài riêng: $A$ bạn 1 đỗ, $B$ bạn 2 đỗ",
+          "correct_bucket_id": "dl"
+        },
+        {
+          "id": "i5",
+          "content": "Rút 2 lá bài **không trả lại**: $A$ lá 1 Át, $B$ lá 2 Át",
+          "correct_bucket_id": "kdl"
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Từ khóa vàng: **có hoàn lại** $\\Rightarrow$ trả lại trạng thái ban đầu $\\Rightarrow$ **độc lập**.",
+      "Từ khóa bẫy: **không hoàn lại / không trả lại** $\\Rightarrow$ làm thay đổi số phần tử còn lại $\\Rightarrow$ **không độc lập**.",
+      "Hai phép thử riêng rẽ (2 đồng xu, 2 học sinh khác trường) là độc lập."
+    ],
+    "solution": {
+      "text": "Có hoàn lại & hai phép thử độc lập không ảnh hưởng nhau; rút **không hoàn lại** làm thay đổi thành phần hộp/bộ bài nên phụ thuộc.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn không trượt phát nào! Nắm chắc cặp từ khóa \"có/không hoàn lại\".",
+      "diagnostic_explanation": "Mỗi khi thấy \"không hoàn lại\", lập tức nghĩ tới việc số lượng và xác suất lần 2 đã thay đổi."
+    }
+  },
+  {
+    "id": "v2_g11_b28_s2_3",
+    "type": "swipe_true_false",
+    "status": "published",
+    "topic_id": "g11-b28",
+    "stage": 2,
+    "metadata": {
+      "id6": "1D8H2-9",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 14,
+      "source": "SGK KNTT 2026 - Bài 28",
+      "error_tags": [
+        "nham_doc_lap",
+        "nham_xung_khac"
+      ]
+    },
+    "prompt": {
+      "text": "Quẹt **Đúng / Sai** cho các nhận định sau về mối liên hệ giữa **xung khắc** và **độc lập** (với $P(A) > 0,\\; P(B) > 0$):",
+      "assets": []
+    },
+    "interaction_data": {
+      "statements": [
+        {
+          "stmt_id": "a",
+          "text": "Nếu $A$ và $B$ độc lập thì $A$ và $\\overline{B}$ cũng độc lập.",
+          "is_true": true
+        },
+        {
+          "stmt_id": "b",
+          "text": "Nếu $A$ và $B$ xung khắc ($AB = \\emptyset$) thì $A$ và $B$ độc lập.",
+          "is_true": false
+        },
+        {
+          "stmt_id": "c",
+          "text": "Nếu $A$ và $B$ độc lập thì $A$ và $B$ có thể cùng xảy ra.",
+          "is_true": true
+        },
+        {
+          "stmt_id": "d",
+          "text": "Hai biến cố đối nhau $A$ và $\\overline{A}$ (với $0 < P(A) < 1$) là độc lập.",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Xét (b): nếu $A$ đã xảy ra mà $AB=\\emptyset$, thì xác suất để $B$ xảy ra tụt về **$0$** (thay đổi từ $P(B)>0$ về $0$)!",
+      "Xét (d): $A$ và $\\overline{A}$ xung khắc nên biết $A$ xảy ra là biết ngay $\\overline{A}$ **không** xảy ra.",
+      "Độc lập cho phép cả hai cùng xảy ra (c), và suy ra $(A, \\overline{B})$ cũng độc lập (a)."
+    ],
+    "solution": {
+      "text": "(a) Đúng, (b) Sai (xung khắc với xác suất dương thì phụ thuộc mạnh!), (c) Đúng, (d) Sai.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Tuyệt vời! Bạn đã phân biệt rạch ròi giữa xung khắc và độc lập.",
+      "diagnostic_explanation": "Nhớ câu thần chú: \"$P(A), P(B) > 0$ mà **xung khắc** thì **KHÔNG BAO GIỜ độc lập**!\""
+    }
+  },
+  {
+    "id": "v2_g11_b28_s2_4",
+    "type": "elimination_drill",
+    "status": "published",
+    "topic_id": "g11-b28",
+    "stage": 2,
+    "metadata": {
+      "id6": "1D8H2-10",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 14,
+      "source": "SGK KNTT 2026 - Bài 28",
+      "error_tags": [
+        "nham_doc_lap"
+      ]
+    },
+    "prompt": {
+      "text": "Chọn loại **2 cặp biến cố KHÔNG độc lập** trong các tình huống dưới đây:",
+      "assets": []
+    },
+    "interaction_data": {
+      "eliminate_count": 2,
+      "options": [
+        {
+          "id": "o1",
+          "text": "Lấy ngẫu nhiên 1 học sinh: $A$ \"bạn đó là lớp trưởng\", $B$ \"bạn đó đạt học sinh giỏi\"",
+          "is_obviously_wrong": true
+        },
+        {
+          "id": "o2",
+          "text": "Gieo một xúc xắc $2$ lần: $A$ \"lần 1 được mặt 6\", $B$ \"lần 2 được mặt chẵn\"",
+          "is_obviously_wrong": false
+        },
+        {
+          "id": "o3",
+          "text": "Trong hộp 5 trắng 3 đen, lấy lần lượt 2 bi không hoàn lại: $A$ \"lần 1 trắng\", $B$ \"lần 2 đen\"",
+          "is_obviously_wrong": true
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Gieo 1 xúc xắc 2 lần: kết quả lần 1 không hề ảnh hưởng đến lần 2.",
+      "Lớp trưởng thường có tỉ lệ học sinh giỏi khác mức trung bình (hoặc rút không hoàn lại làm đổi số bi trong hộp).",
+      "Loại o1 và o3."
+    ],
+    "solution": {
+      "text": "Chỉ có cặp o2 (2 lần gieo xúc xắc độc lập) là độc lập; o1 và o3 đều có sự phụ thuộc.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Loại bẫy cực chuẩn!",
+      "diagnostic_explanation": "Cặp sự kiện liên quan cùng một người hoặc rút không hoàn lại thường không độc lập."
+    }
+  },
+  {
+    "id": "v2_g11_b28_s2_5",
+    "type": "speed_match",
+    "status": "published",
+    "topic_id": "g11-b28",
+    "stage": 2,
+    "metadata": {
+      "id6": "1D8H2-11",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 14,
+      "source": "SGK KNTT 2026 - Bài 28",
+      "error_tags": [
+        "nham_doc_lap",
+        "nham_xung_khac"
+      ]
+    },
+    "prompt": {
+      "text": "Ghép mỗi **phép thử** với **nhận xét đúng nhất** về hai biến cố $A, B$:",
+      "assets": []
+    },
+    "interaction_data": {
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "Gieo 1 xúc xắc: $A$ \"mặt 1\", $B$ \"mặt 6\"",
+          "right": "Xung khắc (không độc lập)"
+        },
+        {
+          "id": "p2",
+          "left": "Tung 1 xu + 1 xúc xắc: $A$ \"xu sấp\", $B$ \"mặt 6\"",
+          "right": "Độc lập (không xung khắc)"
+        },
+        {
+          "id": "p3",
+          "left": "Gieo 1 xúc xắc: $A$ \"chẵn\", $B$ \"lẻ\"",
+          "right": "Hai biến cố đối nhau"
+        },
+        {
+          "id": "p4",
+          "left": "Rút 2 bi không hoàn lại: $A$ \"bi 1 đỏ\", $B$ \"bi 2 đỏ\"",
+          "right": "Không độc lập, không xung khắc"
+        }
+      ]
+    },
+    "socratic_hints": [
+      "p1: không thể vừa ra 1 vừa ra 6 $\\Rightarrow$ xung khắc.",
+      "p2: đồng xu và xúc xắc hoàn toàn tách biệt $\\Rightarrow$ độc lập.",
+      "p3: chẵn và lẻ vừa xung khắc vừa phủ kín $\\Omega$ $\\Rightarrow$ đối nhau."
+    ],
+    "solution": {
+      "text": "p1 xung khắc; p2 độc lập; p3 đối nhau; p4 không độc lập (và vẫn có thể cùng xảy ra nếu có $\\ge 2$ bi đỏ).",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Tư duy phân loại cực nét!",
+      "diagnostic_explanation": "Rút 2 bi đều đỏ vẫn xảy ra được (nếu có ít nhất 2 bi đỏ) nên không xung khắc, chỉ là không độc lập."
+    }
+  },
+  {
+    "id": "v2_g11_b28_s2_6",
+    "type": "counterexample_hunter",
+    "status": "published",
+    "topic_id": "g11-b28",
+    "stage": 2,
+    "metadata": {
+      "id6": "1D8V2-1",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "van_dung",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 16,
+      "source": "SGK KNTT 2026 - Bài 28",
+      "error_tags": [
+        "nham_doc_lap",
+        "nham_xung_khac"
+      ]
+    },
+    "prompt": {
+      "text": "Xét nhận định sai: *\"Nếu hai biến cố $A$ và $B$ xung khắc thì chúng luôn độc lập với nhau.\"* Hãy chọn **phản ví dụ đúng nhất** để bác bỏ:",
+      "assets": []
+    },
+    "interaction_data": {
+      "false_claim": "Hai biến cố xung khắc thì luôn độc lập với nhau.",
+      "candidates": [
+        {
+          "id": "c1",
+          "is_counterexample": true,
+          "content": "Gieo $1$ xúc xắc: $A$ \"mặt $1$\", $B$ \"mặt $2$\" (khi $A$ xảy ra thì xác suất của $B$ giảm từ $\\dfrac{1}{6}$ xuống $0$)"
+        },
+        {
+          "id": "c2",
+          "is_counterexample": false,
+          "content": "Tung $2$ đồng xu: $A$ \"xu 1 sấp\", $B$ \"xu 2 ngửa\" (hai biến cố này độc lập)"
+        },
+        {
+          "id": "c3",
+          "is_counterexample": false,
+          "content": "Gieo $1$ xúc xắc: $A$ \"mặt chẵn\", $B$ \"chia hết cho $3$\" (giao bằng $\\{6\\} \\ne \\emptyset$)"
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Phản ví dụ phải **thỏa giả thiết** (\"xung khắc\") nhưng **vi phạm kết luận** (\"độc lập\").",
+      "c2 không xung khắc; c3 cũng không xung khắc ($AB=\\{6\\}$).",
+      "Chỉ c1 vừa xung khắc vừa làm xác suất $B$ đổi từ $\\dfrac{1}{6}$ về $0$."
+    ],
+    "solution": {
+      "text": "Chọn c1: $A=\\{1\\}$ và $B=\\{2\\}$ xung khắc, nhưng khi $A$ xảy ra chắc chắn $B$ không xảy ra (xác suất $B$ tụt về $0$).",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Bắt phản ví dụ chuẩn sách giáo khoa!",
+      "diagnostic_explanation": "Phản ví dụ hợp lệ bắt buộc phải thỏa mãn đúng giả thiết ban đầu."
+    }
+  },
+  {
+    "id": "v2_g11_b28_s2_7",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b28",
+    "stage": 2,
+    "metadata": {
+      "id6": "1D8V2-2",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "van_dung",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 16,
+      "source": "SGK KNTT 2026 - Bài 28",
+      "error_tags": [
+        "nham_doc_lap"
+      ]
+    },
+    "prompt": {
+      "text": "Một hộp có $4$ bi đỏ và $6$ bi xanh. Lấy lần lượt $2$ bi **không hoàn lại**. Gọi $A$: \"lần 1 lấy được bi đỏ\", $B$: \"lần 2 lấy được bi xanh\". Hoàn thiện lời giải kiểm tra $A, B$ có độc lập không:",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Lời giải trình bày",
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Sau khi lấy $1$ bi ra ngoài (không trả lại), trong hộp còn lại $\\placeholder[rem]{}$ viên bi."
+          },
+          {
+            "kind": "math",
+            "text": "Nếu $A$ xảy ra (lần 1 là đỏ): còn $3$ đỏ, $6$ xanh $\\Rightarrow P(B) = \\dfrac{6}{9} = \\placeholder[pa]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Nếu $\\overline{A}$ xảy ra (lần 1 là xanh): còn $4$ đỏ, $5$ xanh $\\Rightarrow P(B) = \\placeholder[pna]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Vì $\\dfrac{2}{3} \\ne \\dfrac{5}{9}$ nên $A$ và $B$ là hai biến cố $\\placeholder[res]{}$."
+          }
+        ],
+        "slots": {
+          "rem": {
+            "accepted": [
+              "9"
+            ],
+            "bank": [
+              "9",
+              "\\dfrac{2}{3}",
+              "\\dfrac{5}{9}",
+              "không độc lập",
+              "độc lập",
+              "\\dfrac{6}{10}"
+            ]
+          },
+          "pa": {
+            "accepted": [
+              "\\dfrac{2}{3}"
+            ],
+            "bank": [
+              "9",
+              "\\dfrac{2}{3}",
+              "\\dfrac{5}{9}",
+              "không độc lập",
+              "độc lập",
+              "\\dfrac{6}{10}"
+            ]
+          },
+          "pna": {
+            "accepted": [
+              "\\dfrac{5}{9}"
+            ],
+            "bank": [
+              "9",
+              "\\dfrac{2}{3}",
+              "\\dfrac{5}{9}",
+              "không độc lập",
+              "độc lập",
+              "\\dfrac{6}{10}"
+            ]
+          },
+          "res": {
+            "accepted": [
+              "không độc lập"
+            ],
+            "bank": [
+              "9",
+              "\\dfrac{2}{3}",
+              "\\dfrac{5}{9}",
+              "không độc lập",
+              "độc lập",
+              "\\dfrac{6}{10}"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Ban đầu có $4 + 6 = 10$ bi; lấy không hoàn lại nên còn $9$ bi.",
+      "Nếu lần 1 đỏ thì số bi xanh vẫn là $6$: $\\dfrac{6}{9} = \\dfrac{2}{3}$.",
+      "Nếu lần 1 xanh thì số bi xanh còn $5$: $\\dfrac{5}{9}$. Hai giá trị khác nhau $\\Rightarrow$ **không độc lập**."
+    ],
+    "solution": {
+      "text": "Xác suất của $B$ thay đổi từ $\\dfrac{2}{3}$ (nếu $A$ xảy ra) sang $\\dfrac{5}{9}$ (nếu $\\overline{A}$ xảy ra), nên $A$ và $B$ **không độc lập**.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Cách kiểm tra định nghĩa trực quan quá thuyết phục!",
+      "diagnostic_explanation": "Chỉ cần xác suất của $B$ khác nhau ở hai nhánh $A$ và $\\overline{A}$ là kết luận phụ thuộc ngay."
+    }
+  },
+  {
+    "id": "v2_g11_b28_s3_1",
+    "type": "spot_the_mistake",
+    "status": "published",
+    "topic_id": "g11-b28",
+    "stage": 3,
+    "metadata": {
+      "id6": "1D8V3-1",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "van_dung",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 18,
+      "source": "SGK KNTT 2026 - Bài 28",
+      "error_tags": [
+        "dem_trung_phan_tu"
+      ]
+    },
+    "prompt": {
+      "text": "Xét lời giải bài toán: *\"Gieo 1 xúc xắc. Gọi $A$: mặt chẵn, $B$: mặt chia hết cho $3$. Tính $P(A \\cup B)$.\"* **Bài giải này sai từ bước nào?**",
+      "assets": []
+    },
+    "interaction_data": {
+      "solution_lines": [
+        {
+          "id": "l1",
+          "content": "Bước 1: $n(\\Omega) = 6$, $A = \\{2;4;6\\}$ nên $n(A) = 3$."
+        },
+        {
+          "id": "l2",
+          "content": "Bước 2: $B = \\{3;6\\}$ nên $n(B) = 2$."
+        },
+        {
+          "id": "l3",
+          "content": "Bước 3: Do đó $n(A \\cup B) = n(A) + n(B) = 3 + 2 = 5$."
+        },
+        {
+          "id": "l4",
+          "content": "Bước 4: Vậy $P(A \\cup B) = \\dfrac{5}{6}$."
+        }
+      ],
+      "mistake_line_id": "l3",
+      "corrected_line": "Bước 3: Vì $AB = \\{6\\}$ nên $n(A \\cup B) = 3 + 2 - 1 = 4$ (tập $\\{2;3;4;6\\}$)."
+    },
+    "socratic_hints": [
+      "Bước 1 và Bước 2 liệt kê $A, B$ hoàn toàn đúng.",
+      "Hãy kiểm tra xem $A$ và $B$ có phần tử chung không?",
+      "Mặt $6$ bị đếm **2 lần** ở Bước 3!"
+    ],
+    "solution": {
+      "text": "Sai từ Bước 3: số $6$ nằm trong cả $A$ lẫn $B$ nên $n(A\\cup B) = 4$, suy ra $P(A\\cup B) = \\dfrac{4}{6} = \\dfrac{2}{3}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Soi lỗi đếm lặp quá chuẩn! Rất nhiều học sinh mất điểm vì lỗi này.",
+      "diagnostic_explanation": "Trước khi cộng $n(A) + n(B)$, luôn tự hỏi: \"có phần tử chung nào không?\""
+    }
+  },
+  {
+    "id": "v2_g11_b28_s3_2",
+    "type": "spot_the_mistake",
+    "status": "published",
+    "topic_id": "g11-b28",
+    "stage": 3,
+    "metadata": {
+      "id6": "1D8V3-2",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "van_dung",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 18,
+      "source": "SGK KNTT 2026 - Bài 28",
+      "error_tags": [
+        "nham_doc_lap",
+        "nham_xung_khac"
+      ]
+    },
+    "prompt": {
+      "text": "Xét lời giải: *\"Tung 1 xúc xắc. Gọi $A$: mặt $1$, $B$: mặt chẵn. Kiểm tra $A$ và $B$ có độc lập không.\"* **Bài giải này sai từ bước nào?**",
+      "assets": []
+    },
+    "interaction_data": {
+      "solution_lines": [
+        {
+          "id": "l1",
+          "content": "Bước 1: Ta có $A = \\{1\\}$ và $B = \\{2;4;6\\}$."
+        },
+        {
+          "id": "l2",
+          "content": "Bước 2: Vì $A \\cap B = \\emptyset$ nên $A$ và $B$ không thể cùng xảy ra."
+        },
+        {
+          "id": "l3",
+          "content": "Bước 3: Do không liên quan tới nhau, suy ra $A$ và $B$ độc lập."
+        }
+      ],
+      "mistake_line_id": "l3",
+      "corrected_line": "Bước 3: Vì khi $A$ xảy ra thì xác suất của $B$ giảm từ $\\dfrac{1}{2}$ xuống $0$, nên $A$ và $B$ không độc lập."
+    },
+    "socratic_hints": [
+      "Bước 1 đúng; Bước 2 đúng ($A, B$ xung khắc).",
+      "Xung khắc có kéo theo độc lập không?",
+      "Không! Bước 3 suy luận sai bản chất."
+    ],
+    "solution": {
+      "text": "Sai từ Bước 3: $A$ và $B$ **xung khắc** nhưng **không độc lập** vì biết $A$ xảy ra lập tức khiến $B$ không thể xảy ra.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Bắt đúng lỗi tư duy kinh điển nhất Chương VIII!",
+      "diagnostic_explanation": "Cảnh giác tuyệt đối với câu suy luận \"vì $A\\cap B = \\emptyset$ nên độc lập\"."
+    }
+  },
+  {
+    "id": "v2_g11_b28_s3_3",
+    "type": "ordering_steps",
+    "status": "published",
+    "topic_id": "g11-b28",
+    "stage": 3,
+    "metadata": {
+      "id6": "1D8V3-3",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "van_dung",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 16,
+      "source": "SGK KNTT 2026 - Bài 28",
+      "error_tags": [
+        "thieu_buoc"
+      ]
+    },
+    "prompt": {
+      "text": "Sắp xếp **4 bước chuẩn** để tính $P(A \\cup B)$ bằng cách đếm trực tiếp phần tử:",
+      "assets": []
+    },
+    "interaction_data": {
+      "steps": [
+        {
+          "id": "st1",
+          "content": "Xác định không gian mẫu $\\Omega$ và đếm $n(\\Omega)$."
+        },
+        {
+          "id": "st2",
+          "content": "Liệt kê các kết quả thuận lợi của $A$, $B$ và tìm phần giao $AB$."
+        },
+        {
+          "id": "st3",
+          "content": "Tìm số phần tử $n(A \\cup B)$ (loại bỏ các phần tử chung bị lặp)."
+        },
+        {
+          "id": "st4",
+          "content": "Tính xác suất $P(A \\cup B) = \\dfrac{n(A \\cup B)}{n(\\Omega)}$ và rút gọn."
+        }
+      ],
+      "correct_order": [
+        "st1",
+        "st2",
+        "st3",
+        "st4"
+      ]
+    },
+    "socratic_hints": [
+      "Bắt đầu từ tổng thể không gian mẫu $\\Omega$.",
+      "Kế tiếp mới liệt kê $A, B$ và soi giao $AB$.",
+      "Đếm $n(A\\cup B)$ rồi cuối cùng chia cho $n(\\Omega)$."
+    ],
+    "solution": {
+      "text": "Quy trình chuẩn: $n(\\Omega) \\to$ liệt kê $A, B, AB \\to n(A\\cup B) \\to \\dfrac{n(A\\cup B)}{n(\\Omega)}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Lộ trình 4 bước gọn gàng, không bao giờ sót trường hợp!",
+      "diagnostic_explanation": "Làm đúng thứ tự giúp kiểm soát toàn bộ phần tử trùng."
+    }
+  },
+  {
+    "id": "v2_g11_b28_s3_4",
+    "type": "noise_filter_sufficiency",
+    "status": "published",
+    "topic_id": "g11-b28",
+    "stage": 3,
+    "metadata": {
+      "id6": "1D8V3-4",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "van_dung",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 16,
+      "source": "SGK KNTT 2026 - Bài 28",
+      "error_tags": [
+        "loc_nhieu"
+      ]
+    },
+    "prompt": {
+      "text": "Chạm chọn **đúng các dữ kiện cần thiết** để tính xác suất chọn trúng $1$ học sinh vừa thích Cờ vua **vừa** thích Bóng bàn:",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "select_essential",
+      "segments": [
+        {
+          "id": "s1",
+          "text": "Câu lạc bộ có tổng cộng $30$ học sinh.",
+          "is_essential": true
+        },
+        {
+          "id": "s2",
+          "text": "Phòng sinh hoạt CLB rộng $60\\text{ m}^2$ và họp chiều thứ Sáu.",
+          "is_essential": false
+        },
+        {
+          "id": "s3",
+          "text": "Có $6$ học sinh đăng ký cả Cờ vua lẫn Bóng bàn.",
+          "is_essential": true
+        },
+        {
+          "id": "s4",
+          "text": "Mỗi học sinh đóng quỹ $50\\,000$ đồng một tháng.",
+          "is_essential": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Muốn tính $P(AB) = \\dfrac{n(AB)}{n(\\Omega)}$, chỉ cần 2 con số!",
+      "Đó là tổng số học sinh ($n(\\Omega)$) và số em thích **cả hai** ($n(AB)$).",
+      "Loại các thông tin diện tích phòng và tiền quỹ."
+    ],
+    "solution": {
+      "text": "Chỉ cần $n(\\Omega) = 30$ và $n(AB) = 6$, suy ra ngay $P(AB) = \\dfrac{6}{30} = \\dfrac{1}{5}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Lọc nhiễu siêu nhanh! Đọc đề thực tế luôn bỏ ngay số liệu thừa.",
+      "diagnostic_explanation": "Không phải mọi con số xuất hiện trong đề đều cần dùng đến!"
+    }
+  },
+  {
+    "id": "v2_g11_b28_s3_5",
+    "type": "counterexample_hunter",
+    "status": "published",
+    "topic_id": "g11-b28",
+    "stage": 3,
+    "metadata": {
+      "id6": "1D8V3-5",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "van_dung",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 18,
+      "source": "SGK KNTT 2026 - Bài 28",
+      "error_tags": [
+        "nham_xung_khac"
+      ]
+    },
+    "prompt": {
+      "text": "Xét nhận định sai: *\"Nếu $A \\cup B = \\Omega$ thì $A$ và $B$ luôn là hai biến cố xung khắc (tức đối nhau).\"* Chọn **phản ví dụ đúng nhất**:",
+      "assets": []
+    },
+    "interaction_data": {
+      "false_claim": "Nếu $A \\cup B = \\Omega$ thì $A$ và $B$ luôn xung khắc.",
+      "candidates": [
+        {
+          "id": "c1",
+          "is_counterexample": true,
+          "content": "Gieo $1$ xúc xắc: $A = \\{1;2;3;4\\}$, $B = \\{3;4;5;6\\}$ (có $A\\cup B = \\Omega$ nhưng $AB = \\{3;4\\} \\ne \\emptyset$)"
+        },
+        {
+          "id": "c2",
+          "is_counterexample": false,
+          "content": "Gieo $1$ xúc xắc: $A = \\{1;2\\}$, $B = \\{5;6\\}$ ($A\\cup B \\ne \\Omega$)"
+        },
+        {
+          "id": "c3",
+          "is_counterexample": false,
+          "content": "Gieo $1$ xúc xắc: $A = \\{2;4;6\\}$, $B = \\{1;3;5\\}$ ($AB = \\emptyset$)"
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Cần tìm cặp $A, B$ có $A\\cup B = \\Omega$ **nhưng** vẫn giao nhau khác rỗng.",
+      "c2 không đủ $\\Omega$; c3 thỏa luôn xung khắc nên không bác bỏ được.",
+      "Chọn c1!"
+    ],
+    "solution": {
+      "text": "Với $A=\\{1;2;3;4\\}, B=\\{3;4;5;6\\}$, rõ ràng $A\\cup B = \\Omega$ nhưng $AB = \\{3;4\\} \\ne \\emptyset$ nên không xung khắc.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác! Muốn đối nhau phải đủ CẢ HAI điều kiện: $A\\cup B = \\Omega$ và $A\\cap B = \\emptyset$.",
+      "diagnostic_explanation": "Thiếu 1 trong 2 điều kiện là chưa đủ kết luận hai biến cố đối nhau."
+    }
+  },
+  {
+    "id": "v2_g11_b28_s3_6",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b28",
+    "stage": 3,
+    "metadata": {
+      "id6": "1D8V3-6",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "van_dung",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 18,
+      "source": "SGK KNTT 2026 - Bài 28",
+      "error_tags": [
+        "nham_bien_co_doi"
+      ]
+    },
+    "prompt": {
+      "text": "Từ bảng thống kê $40$ học sinh (gọi $A$: \"là học sinh nam\", $B$: \"thích học Toán\"), hoàn thiện lời giải tính $P(A\\overline{B})$ và $P(\\overline{A\\cup B})$:",
+      "assets": [
+        "/arena_bank/v2/assets/g11-b28_table_2x2.svg"
+      ]
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Lời giải trình bày",
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Biến cố $A\\overline{B}$ là \"học sinh nam **và không** thích Toán\", từ bảng có $n(A\\overline{B}) = \\placeholder[nab]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Suy ra $P(A\\overline{B}) = \\dfrac{6}{40} = \\placeholder[pab]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Biến cố $\\overline{A\\cup B} = \\overline{A}\\,\\overline{B}$ là \"học sinh $\\placeholder[who]{}$ và không thích Toán\", nên $n(\\overline{A\\cup B}) = \\placeholder[nn]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Vậy $P(\\overline{A\\cup B}) = \\dfrac{8}{40} = \\placeholder[pn]{}$."
+          }
+        ],
+        "slots": {
+          "nab": {
+            "accepted": [
+              "6"
+            ],
+            "bank": [
+              "6",
+              "\\dfrac{3}{20}",
+              "nữ",
+              "nam",
+              "8",
+              "\\dfrac{1}{5}"
+            ]
+          },
+          "pab": {
+            "accepted": [
+              "\\dfrac{3}{20}"
+            ],
+            "bank": [
+              "6",
+              "\\dfrac{3}{20}",
+              "nữ",
+              "nam",
+              "8",
+              "\\dfrac{1}{5}"
+            ]
+          },
+          "who": {
+            "accepted": [
+              "nữ"
+            ],
+            "bank": [
+              "6",
+              "\\dfrac{3}{20}",
+              "nữ",
+              "nam",
+              "8",
+              "\\dfrac{1}{5}"
+            ]
+          },
+          "nn": {
+            "accepted": [
+              "8"
+            ],
+            "bank": [
+              "6",
+              "\\dfrac{3}{20}",
+              "nữ",
+              "nam",
+              "8",
+              "\\dfrac{1}{5}"
+            ]
+          },
+          "pn": {
+            "accepted": [
+              "\\dfrac{1}{5}"
+            ],
+            "bank": [
+              "6",
+              "\\dfrac{3}{20}",
+              "nữ",
+              "nam",
+              "8",
+              "\\dfrac{1}{5}"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Ô giao hàng **Nam** – cột **Không thích** là $6$.",
+      "$\\overline{A}$ là học sinh **nữ**, $\\overline{B}$ là **không thích Toán**.",
+      "Ô giao hàng **Nữ** – cột **Không thích** là $8 \\Rightarrow \\dfrac{8}{40} = \\dfrac{1}{5}$."
+    ],
+    "solution": {
+      "text": "$n(A\\overline{B}) = 6 \\Rightarrow P = \\dfrac{3}{20}$; $n(\\overline{A}\\,\\overline{B}) = 8 \\Rightarrow P = \\dfrac{1}{5}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Rất mượt! Áp dụng luật De Morgan đọc thẳng từ bảng chỉ trong 10 giây.",
+      "diagnostic_explanation": "Kiểm tra lại: $14 + 6 + 12 + 8 = 40$, bốn ô phủ kín toàn bộ bảng."
+    }
+  },
+  {
+    "id": "v2_g11_b28_s3_7",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b28",
+    "stage": 3,
+    "metadata": {
+      "id6": "1D8V3-7",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "van_dung",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 20,
+      "source": "SGK KNTT 2026 - Bài 28",
+      "error_tags": [
+        "dem_trung_phan_tu"
+      ]
+    },
+    "prompt": {
+      "text": "Gieo hai con xúc xắc cân đối. Gọi $A$: \"tổng số chấm bằng $7$\", $B$: \"có ít nhất một mặt xuất hiện số $6$\". Hoàn thiện lời giải tính $P(AB)$ và $P(A \\cup B)$:",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Lời giải trình bày",
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Không gian mẫu có $n(\\Omega) = 6 \\cdot 6 = \\placeholder[no]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Tổng bằng $7$: $A = \\{(1;6),(2;5),(3;4),(4;3),(5;2),(6;1)\\} \\Rightarrow n(A) = \\placeholder[na]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Số cặp có ít nhất một mặt $6$ là $n(B) = 6 + 6 - 1 = \\placeholder[nb]{}$ (cặp $(6;6)$ đếm $1$ lần)."
+          },
+          {
+            "kind": "math",
+            "text": "Phần giao: $AB = \\{(1;6),\\,(6;1)\\} \\Rightarrow n(AB) = \\placeholder[nab]{}$ và $P(AB) = \\dfrac{2}{36} = \\dfrac{1}{18}$."
+          },
+          {
+            "kind": "math",
+            "text": "Suy ra $n(A \\cup B) = 6 + 11 - 2 = \\placeholder[nu]{} \\Rightarrow P(A \\cup B) = \\placeholder[pu]{}$."
+          }
+        ],
+        "slots": {
+          "no": {
+            "accepted": [
+              "36"
+            ],
+            "bank": [
+              "36",
+              "6",
+              "11",
+              "2",
+              "15",
+              "\\dfrac{5}{12}",
+              "12"
+            ]
+          },
+          "na": {
+            "accepted": [
+              "6"
+            ],
+            "bank": [
+              "36",
+              "6",
+              "11",
+              "2",
+              "15",
+              "\\dfrac{5}{12}",
+              "12"
+            ]
+          },
+          "nb": {
+            "accepted": [
+              "11"
+            ],
+            "bank": [
+              "36",
+              "6",
+              "11",
+              "2",
+              "15",
+              "\\dfrac{5}{12}",
+              "12"
+            ]
+          },
+          "nab": {
+            "accepted": [
+              "2"
+            ],
+            "bank": [
+              "36",
+              "6",
+              "11",
+              "2",
+              "15",
+              "\\dfrac{5}{12}",
+              "12"
+            ]
+          },
+          "nu": {
+            "accepted": [
+              "15"
+            ],
+            "bank": [
+              "36",
+              "6",
+              "11",
+              "2",
+              "15",
+              "\\dfrac{5}{12}",
+              "12"
+            ]
+          },
+          "pu": {
+            "accepted": [
+              "\\dfrac{5}{12}"
+            ],
+            "bank": [
+              "36",
+              "6",
+              "11",
+              "2",
+              "15",
+              "\\dfrac{5}{12}",
+              "12"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Mặt 6 ở xúc xắc 1: $6$ cặp; mặt 6 ở xúc xắc 2: $6$ cặp; trùng đúng $(6;6)$ $\\Rightarrow 11$ cặp.",
+      "Trong $A$ chỉ có $(1;6)$ và $(6;1)$ chứa số $6$.",
+      "$n(A\\cup B) = 6 + 11 - 2 = 15 \\Rightarrow \\dfrac{15}{36} = \\dfrac{5}{12}$."
+    ],
+    "solution": {
+      "text": "$n(\\Omega)=36, n(A)=6, n(B)=11, n(AB)=2 \\Rightarrow P(AB)=\\dfrac{1}{18}$ và $P(A\\cup B)=\\dfrac{15}{36}=\\dfrac{5}{12}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác tuyệt đối! Bài hai xúc xắc khó nhất đã xử lý gọn.",
+      "diagnostic_explanation": "Khi đếm cặp $(i;j)$, lỗi kinh điển nhất là đếm $(6;6)$ thành 2 lần (ra $12$ thay vì $11$)."
+    }
+  },
+  {
+    "id": "v2_g11_b28_s4_1",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b28",
+    "stage": 4,
+    "metadata": {
+      "id6": "1D8V4-1",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "van_dung",
+      "content_focus": "van_dung",
+      "xp_reward": 20,
+      "source": "SGK KNTT 2026 - Bài 28",
+      "error_tags": [
+        "dem_trung_phan_tu"
+      ]
+    },
+    "prompt": {
+      "text": "Chọn ngẫu nhiên một số tự nhiên từ $1$ đến $30$. Gọi $A$: \"số chia hết cho $2$\", $B$: \"số chia hết cho $5$\". Hoàn thiện lời giải tính $P(A \\cup B)$:",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Lời giải trình bày",
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Từ $1$ đến $30$: $n(A) = 30:2 = \\placeholder[na]{}$ và $n(B) = 30:5 = \\placeholder[nb]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Các số vừa chia hết cho $2$ vừa chia hết cho $5$ (chia hết cho $10$): $\\{10;20;30\\} \\Rightarrow n(AB) = \\placeholder[nab]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Vậy $n(A \\cup B) = 15 + 6 - 3 = \\placeholder[nu]{} \\Rightarrow P(A \\cup B) = \\dfrac{18}{30} = \\placeholder[pu]{}$."
+          }
+        ],
+        "slots": {
+          "na": {
+            "accepted": [
+              "15"
+            ],
+            "bank": [
+              "15",
+              "6",
+              "3",
+              "18",
+              "\\dfrac{3}{5}",
+              "21",
+              "\\dfrac{7}{10}"
+            ]
+          },
+          "nb": {
+            "accepted": [
+              "6"
+            ],
+            "bank": [
+              "15",
+              "6",
+              "3",
+              "18",
+              "\\dfrac{3}{5}",
+              "21",
+              "\\dfrac{7}{10}"
+            ]
+          },
+          "nab": {
+            "accepted": [
+              "3"
+            ],
+            "bank": [
+              "15",
+              "6",
+              "3",
+              "18",
+              "\\dfrac{3}{5}",
+              "21",
+              "\\dfrac{7}{10}"
+            ]
+          },
+          "nu": {
+            "accepted": [
+              "18"
+            ],
+            "bank": [
+              "15",
+              "6",
+              "3",
+              "18",
+              "\\dfrac{3}{5}",
+              "21",
+              "\\dfrac{7}{10}"
+            ]
+          },
+          "pu": {
+            "accepted": [
+              "\\dfrac{3}{5}"
+            ],
+            "bank": [
+              "15",
+              "6",
+              "3",
+              "18",
+              "\\dfrac{3}{5}",
+              "21",
+              "\\dfrac{7}{10}"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "BCNN$(2,5) = 10$ nên bội chung trong $[1;30]$ là $\\{10;20;30\\}$.",
+      "Trừ đúng $3$ số bị đếm lặp: $15 + 6 - 3 = 18$.",
+      "Rút gọn $\\dfrac{18}{30} = \\dfrac{3}{5}$."
+    ],
+    "solution": {
+      "text": "$n(A)=15,\\; n(B)=6,\\; n(AB)=3 \\Rightarrow n(A\\cup B)=18 \\Rightarrow P(A\\cup B)=\\dfrac{18}{30}=\\dfrac{3}{5}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn bài đếm bội chung! Làm phát ăn ngay.",
+      "diagnostic_explanation": "Luôn tìm BCNN để xác định đúng số phần tử của giao $AB$."
+    }
+  },
+  {
+    "id": "v2_g11_b28_s4_2",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b28",
+    "stage": 4,
+    "metadata": {
+      "id6": "1D8C1-4",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "van_dung_cao",
+      "content_focus": "van_dung",
+      "xp_reward": 24,
+      "source": "Phát triển từ SGK KNTT 2026 - Bài 28",
+      "error_tags": [
+        "tham_so_m"
+      ]
+    },
+    "prompt": {
+      "text": "Cho tập $S = \\{1; 2; \\dots; 12\\}$. Chọn ngẫu nhiên $1$ số $x \\in S$. Gọi $A$: \"$x$ chia hết cho $3$\" và $B$: \"$x \\ge m$\" với $m$ là số nguyên thuộc $[1; 12]$. Tìm $m$ để $P(A \\cup B) = \\dfrac{3}{4}$:",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Lời giải trình bày",
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Từ $P(A \\cup B) = \\dfrac{3}{4}$ và $n(\\Omega) = 12 \\Rightarrow n(A \\cup B) = \\placeholder[nu]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Ta có $A = \\{3;\\,6;\\,9;\\,12\\}$. Với $m = 5$, ta có $B = \\{5;6;\\dots;12\\}$ gồm $\\placeholder[nb]{}$ phần tử."
+          },
+          {
+            "kind": "math",
+            "text": "Khi đó phần tử của $A$ nằm ngoài $B$ là $\\{3\\}$ ($1$ phần tử), suy ra $n(A \\cup B) = 8 + 1 = \\placeholder[chk]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Kiểm tra $m = 4$ cho $n(A\\cup B)=10$, $m=6$ cho $n(A\\cup B)=8$. Vậy duy nhất $m = \\placeholder[ans]{}$."
+          }
+        ],
+        "slots": {
+          "nu": {
+            "accepted": [
+              "9"
+            ],
+            "bank": [
+              "9",
+              "8",
+              "5",
+              "4",
+              "6",
+              "10"
+            ]
+          },
+          "nb": {
+            "accepted": [
+              "8"
+            ],
+            "bank": [
+              "9",
+              "8",
+              "5",
+              "4",
+              "6",
+              "10"
+            ]
+          },
+          "chk": {
+            "accepted": [
+              "9"
+            ],
+            "bank": [
+              "9",
+              "8",
+              "5",
+              "4",
+              "6",
+              "10"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "5"
+            ],
+            "bank": [
+              "9",
+              "8",
+              "5",
+              "4",
+              "6",
+              "10"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "$n(A\\cup B) = 12 \\cdot \\dfrac{3}{4} = 9$.",
+      "Thử $m=5$: $B$ có $12-5+1=8$ số, thêm số $3$ thuộc $A$ thành $9$ số!",
+      "Kiểm tra lân cận $m=4$ (ra $10$) và $m=6$ (ra $8$) $\\Rightarrow m=5$ duy nhất."
+    ],
+    "solution": {
+      "text": "$n(A\\cup B)=9$. Vì $n(A\\cup B)$ giảm ngặt khi $m$ tăng, kiểm tra trực tiếp cho $m=5$ ($B=\\{5;\\dots;12\\}$, $A\\cup B=\\{3;5;6;7;8;9;10;11;12\\}$ đúng $9$ phần tử).",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Câu tham số $m$ tuyệt đỉnh! Tư duy đơn điệu giúp chốt duy nhất $m=5$.",
+      "diagnostic_explanation": "Với bài tham số $m$ rời rạc, kiểm tra lân cận $m-1, m, m+1$ giúp tránh sót hoặc thừa nghiệm."
+    }
+  },
+  {
+    "id": "v2_g11_b28_s4_3",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b28",
+    "stage": 4,
+    "metadata": {
+      "id6": "1D8V4-3",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "van_dung",
+      "content_focus": "van_dung",
+      "xp_reward": 20,
+      "source": "SGK KNTT 2026 - Bài 28",
+      "error_tags": [
+        "bai_toan_thuc_te"
+      ]
+    },
+    "prompt": {
+      "text": "Lớp 11A có $40$ học sinh, trong đó $25$ em thích Bóng đá ($A$), $18$ em thích Cầu lông ($B$) và $8$ em thích cả hai môn. Chọn ngẫu nhiên $1$ em. Hoàn thiện lời giải tính xác suất em đó **chỉ thích đúng $1$ môn** và **không thích môn nào**:",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Lời giải trình bày",
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Số em chỉ thích Bóng đá: $n(A\\overline{B}) = 25 - 8 = \\placeholder[aonly]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Số em chỉ thích Cầu lông: $n(\\overline{A}B) = 18 - 8 = \\placeholder[bonly]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Số em chỉ thích đúng $1$ môn: $17 + 10 = \\placeholder[one]{} \\Rightarrow P = \\dfrac{27}{40}$."
+          },
+          {
+            "kind": "math",
+            "text": "Số em không thích môn nào: $n(\\overline{A\\cup B}) = 40 - (17 + 8 + 10) = \\placeholder[none]{} \\Rightarrow P = \\placeholder[pnone]{}$."
+          }
+        ],
+        "slots": {
+          "aonly": {
+            "accepted": [
+              "17"
+            ],
+            "bank": [
+              "17",
+              "10",
+              "27",
+              "5",
+              "\\dfrac{1}{8}",
+              "13",
+              "\\dfrac{13}{40}"
+            ]
+          },
+          "bonly": {
+            "accepted": [
+              "10"
+            ],
+            "bank": [
+              "17",
+              "10",
+              "27",
+              "5",
+              "\\dfrac{1}{8}",
+              "13",
+              "\\dfrac{13}{40}"
+            ]
+          },
+          "one": {
+            "accepted": [
+              "27"
+            ],
+            "bank": [
+              "17",
+              "10",
+              "27",
+              "5",
+              "\\dfrac{1}{8}",
+              "13",
+              "\\dfrac{13}{40}"
+            ]
+          },
+          "none": {
+            "accepted": [
+              "5"
+            ],
+            "bank": [
+              "17",
+              "10",
+              "27",
+              "5",
+              "\\dfrac{1}{8}",
+              "13",
+              "\\dfrac{13}{40}"
+            ]
+          },
+          "pnone": {
+            "accepted": [
+              "\\dfrac{1}{8}"
+            ],
+            "bank": [
+              "17",
+              "10",
+              "27",
+              "5",
+              "\\dfrac{1}{8}",
+              "13",
+              "\\dfrac{13}{40}"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Tách 4 vùng rời nhau: chỉ Bóng đá ($25-8$), cả hai ($8$), chỉ Cầu lông ($18-8$), không thích ($40-$tổng).",
+      "Chỉ thích đúng 1 môn = (chỉ Bóng đá) + (chỉ Cầu lông) = $17 + 10 = 27$.",
+      "Không thích = $40 - 35 = 5 \\Rightarrow \\dfrac{5}{40} = \\dfrac{1}{8}$."
+    ],
+    "solution": {
+      "text": "Chỉ 1 môn: $17+10=27$ ($P=\\dfrac{27}{40}$); không thích môn nào: $40-35=5$ ($P=\\dfrac{1}{8}$).",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chia 4 vùng Ven là tuyệt chiêu giải mọi bài khảo sát học sinh!",
+      "diagnostic_explanation": "Cẩn thận phân biệt \"thích ít nhất 1 môn\" ($35$) với \"chỉ thích đúng 1 môn\" ($27$)."
+    }
+  },
+  {
+    "id": "v2_g11_b28_s4_4",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b28",
+    "stage": 4,
+    "metadata": {
+      "id6": "1D8V4-4",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "van_dung",
+      "content_focus": "van_dung",
+      "xp_reward": 20,
+      "source": "SGK KNTT 2026 - Bài 28",
+      "error_tags": [
+        "nham_doc_lap"
+      ]
+    },
+    "prompt": {
+      "text": "Hộp có $5$ bi trắng và $5$ bi đen. Lấy lần lượt $2$ bi. So sánh tính độc lập của hai biến cố $A$: \"lần 1 trắng\" và $B$: \"lần 2 đen\" trong hai cách lấy:",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Lời giải trình bày",
+        "lines": [
+          {
+            "kind": "math",
+            "text": "**Cách 1 (có hoàn lại):** Lần 2 luôn có $5$ bi đen trên $10$ bi, nên $P(B)$ khi $A$ xảy ra bằng $\\placeholder[c1]{}$ và khi $\\overline{A}$ xảy ra bằng $\\dfrac{1}{2}$ $\\Rightarrow A, B$ **độc lập**."
+          },
+          {
+            "kind": "math",
+            "text": "**Cách 2 (không hoàn lại):** Nếu lần 1 trắng thì còn $5$ đen / $9$ bi ($P(B)=\\placeholder[c2a]{}$); nếu lần 1 đen thì còn $4$ đen / $9$ bi ($P(B)=\\placeholder[c2b]{}$)."
+          },
+          {
+            "kind": "math",
+            "text": "Vì $\\dfrac{5}{9} \\ne \\dfrac{4}{9}$ nên ở Cách 2, $A$ và $B$ là hai biến cố $\\placeholder[res]{}$."
+          }
+        ],
+        "slots": {
+          "c1": {
+            "accepted": [
+              "\\dfrac{1}{2}"
+            ],
+            "bank": [
+              "\\dfrac{1}{2}",
+              "\\dfrac{5}{9}",
+              "\\dfrac{4}{9}",
+              "không độc lập",
+              "xung khắc"
+            ]
+          },
+          "c2a": {
+            "accepted": [
+              "\\dfrac{5}{9}"
+            ],
+            "bank": [
+              "\\dfrac{1}{2}",
+              "\\dfrac{5}{9}",
+              "\\dfrac{4}{9}",
+              "không độc lập",
+              "xung khắc"
+            ]
+          },
+          "c2b": {
+            "accepted": [
+              "\\dfrac{4}{9}"
+            ],
+            "bank": [
+              "\\dfrac{1}{2}",
+              "\\dfrac{5}{9}",
+              "\\dfrac{4}{9}",
+              "không độc lập",
+              "xung khắc"
+            ]
+          },
+          "res": {
+            "accepted": [
+              "không độc lập"
+            ],
+            "bank": [
+              "\\dfrac{1}{2}",
+              "\\dfrac{5}{9}",
+              "\\dfrac{4}{9}",
+              "không độc lập",
+              "xung khắc"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Có hoàn lại: hộp vẫn nguyên $5$ trắng, $5$ đen $\\Rightarrow P(B) = \\dfrac{5}{10} = \\dfrac{1}{2}$.",
+      "Không hoàn lại: tổng còn $9$ bi, số bi đen thay đổi tùy kết quả lần 1 ($5$ hoặc $4$).",
+      "Xác suất khác nhau $\\Rightarrow$ không độc lập."
+    ],
+    "solution": {
+      "text": "Có hoàn lại thì $A, B$ độc lập ($P(B)=\\dfrac{1}{2}$ không đổi); không hoàn lại thì không độc lập ($\\dfrac{5}{9}\\ne\\dfrac{4}{9}$).",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "So sánh cực kỳ sáng rõ! Bản chất độc lập nằm ở việc xác suất có đổi hay không.",
+      "diagnostic_explanation": "Trong bài lấy bi/rút thẻ, luôn gạch chân cụm từ **có hoàn lại** hay **không hoàn lại**!"
+    }
+  },
+  {
+    "id": "v2_g11_b28_s4_5",
+    "type": "swipe_true_false",
+    "status": "published",
+    "topic_id": "g11-b28",
+    "stage": 4,
+    "metadata": {
+      "id6": "1D8V4-5",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "van_dung",
+      "content_focus": "van_dung",
+      "xp_reward": 22,
+      "source": "SGK KNTT 2026 - Bài 28",
+      "error_tags": [
+        "bai_toan_thuc_te"
+      ]
+    },
+    "prompt": {
+      "text": "Lớp 11B có $45$ học sinh: $24$ em thích Văn ($A$), $20$ em thích Anh ($B$), $9$ em thích cả hai. Chọn ngẫu nhiên $1$ em. Hoàn thiện số lượng từng vùng trước khi quẹt **Đúng / Sai**:",
+      "assets": []
+    },
+    "interaction_data": {
+      "proof_gate": {
+        "title": "Hoàn thiện 4 vùng biểu đồ Ven",
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Chỉ thích Văn: $n(A\\overline{B}) = 24 - 9 = \\placeholder[v1]{}$; chỉ thích Anh: $n(\\overline{A}B) = 20 - 9 = \\placeholder[v2]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Thích ít nhất $1$ môn: $n(A \\cup B) = 15 + 9 + 11 = \\placeholder[vu]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Không thích môn nào: $n(\\overline{A\\cup B}) = 45 - 35 = \\placeholder[vn]{}$."
+          }
+        ],
+        "slots": {
+          "v1": {
+            "accepted": [
+              "15"
+            ],
+            "bank": [
+              "15",
+              "11",
+              "35",
+              "10",
+              "44"
+            ]
+          },
+          "v2": {
+            "accepted": [
+              "11"
+            ],
+            "bank": [
+              "15",
+              "11",
+              "35",
+              "10",
+              "44"
+            ]
+          },
+          "vu": {
+            "accepted": [
+              "35"
+            ],
+            "bank": [
+              "15",
+              "11",
+              "35",
+              "10",
+              "44"
+            ]
+          },
+          "vn": {
+            "accepted": [
+              "10"
+            ],
+            "bank": [
+              "15",
+              "11",
+              "35",
+              "10",
+              "44"
+            ]
+          }
+        }
+      },
+      "statements": [
+        {
+          "stmt_id": "a",
+          "text": "Xác suất học sinh được chọn thích cả hai môn là $P(AB) = \\dfrac{1}{5}$.",
+          "is_true": true
+        },
+        {
+          "stmt_id": "b",
+          "text": "Xác suất học sinh được chọn thích ít nhất một môn là $P(A \\cup B) = \\dfrac{7}{9}$.",
+          "is_true": true
+        },
+        {
+          "stmt_id": "c",
+          "text": "Số học sinh chỉ thích Văn (không thích Anh) là $11$ em.",
+          "is_true": false
+        },
+        {
+          "stmt_id": "d",
+          "text": "Xác suất học sinh không thích môn nào trong hai môn là $\\dfrac{2}{9}$.",
+          "is_true": true
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Điền đủ 4 vùng Ven: chỉ Văn $15$, cả hai $9$, chỉ Anh $11$, không thích $10$.",
+      "Kiểm tra lại tổng: $15 + 9 + 11 + 10 = 45$.",
+      "Đối chiếu 4 mệnh đề: $\\dfrac{9}{45}=\\dfrac{1}{5}$, $\\dfrac{35}{45}=\\dfrac{7}{9}$, $\\dfrac{10}{45}=\\dfrac{2}{9}$."
+    ],
+    "solution": {
+      "text": "(a) Đúng ($9/45$), (b) Đúng ($35/45$), (c) Sai (chỉ thích Văn là $15$, còn $11$ là chỉ thích Anh), (d) Đúng ($10/45$).",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chốt hạ trọn vẹn bài Đúng/Sai 4 ý sau khi tự dựng xong bảng Ven!",
+      "diagnostic_explanation": "Cẩn thận đọc kỹ mệnh đề (c) tránh tráo số $15$ và $11$."
+    }
+  },
+  {
+    "id": "v2_g11_b28_s4_6",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g11-b28",
+    "stage": 4,
+    "metadata": {
+      "id6": "1D8V4-6",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "van_dung",
+      "content_focus": "van_dung",
+      "xp_reward": 18,
+      "source": "SGK KNTT 2026 - Bài 28",
+      "error_tags": [
+        "bai_toan_thuc_te"
+      ]
+    },
+    "prompt": {
+      "text": "Một mạch điện gồm hai công tắc độc lập $K_1, K_2$. Gọi $A$: \"$K_1$ đóng\", $B$: \"$K_2$ đóng\". Biểu diễn biến cố **\"mạch có dòng điện chạy qua\"** ở hai kiểu mắc:",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "\\text{Mắc nối tiếp: } \\placeholder[s1]{} \\qquad ; \\qquad \\text{Mắc song song: } \\placeholder[s2]{}",
+      "word_bank": [
+        "AB",
+        "A \\cup B",
+        "\\overline{A}\\,\\overline{B}",
+        "A\\overline{B}"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "accepted_answers": [
+            "AB"
+          ]
+        },
+        {
+          "slot_id": "s2",
+          "accepted_answers": [
+            "A \\cup B"
+          ]
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Mắc **nối tiếp**: dòng điện chỉ qua được khi **cả hai** công tắc cùng đóng.",
+      "Mắc **song song**: dòng điện qua được khi **ít nhất một** công tắc đóng.",
+      "Nối tiếp $\\leftrightarrow AB$, song song $\\leftrightarrow A\\cup B$."
+    ],
+    "solution": {
+      "text": "Mắc nối tiếp cần $K_1$ **và** $K_2$ đóng ($AB$); mắc song song chỉ cần $K_1$ **hoặc** $K_2$ đóng ($A\\cup B$).",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Ứng dụng Vật lý siêu hay! Nhớ ngay bản chất AND / OR.",
+      "diagnostic_explanation": "Ngược lại, mạch nối tiếp hỏng (mất điện) là $\\overline{AB} = \\overline{A}\\cup\\overline{B}$."
+    }
+  },
+  {
+    "id": "v2_g11_b28_s4_7",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b28",
+    "stage": 4,
+    "metadata": {
+      "id6": "1D8C1-7",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "van_dung_cao",
+      "content_focus": "van_dung",
+      "xp_reward": 24,
+      "source": "SGK KNTT 2026 - Bài 28",
+      "error_tags": [
+        "dem_trung_phan_tu",
+        "nham_bien_co_doi"
+      ]
+    },
+    "prompt": {
+      "text": "Gieo hai con xúc xắc cân đối. Gọi $A$: \"cả hai mặt đều chẵn\", $B$: \"tổng số chấm không nhỏ hơn $10$\". Hoàn thiện lời giải tính xác suất biến cố $\\overline{A \\cup B}$:",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Lời giải trình bày",
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Hai mặt đều chẵn ($\\{2;4;6\\} \\times \\{2;4;6\\}$) nên $n(A) = 3 \\cdot 3 = \\placeholder[na]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Tổng $\\ge 10$: $B = \\{(4;6),(5;5),(5;6),(6;4),(6;5),(6;6)\\} \\Rightarrow n(B) = \\placeholder[nb]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Phần giao: $AB = \\{(4;6),(6;4),(6;6)\\} \\Rightarrow n(AB) = \\placeholder[nab]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Do đó $n(A \\cup B) = 9 + 6 - 3 = \\placeholder[nu]{} \\Rightarrow n(\\overline{A \\cup B}) = 36 - 12 = 24$."
+          },
+          {
+            "kind": "math",
+            "text": "Vậy $P(\\overline{A \\cup B}) = \\dfrac{24}{36} = \\placeholder[ans]{}$."
+          }
+        ],
+        "slots": {
+          "na": {
+            "accepted": [
+              "9"
+            ],
+            "bank": [
+              "9",
+              "6",
+              "3",
+              "12",
+              "\\dfrac{2}{3}",
+              "\\dfrac{1}{3}",
+              "15"
+            ]
+          },
+          "nb": {
+            "accepted": [
+              "6"
+            ],
+            "bank": [
+              "9",
+              "6",
+              "3",
+              "12",
+              "\\dfrac{2}{3}",
+              "\\dfrac{1}{3}",
+              "15"
+            ]
+          },
+          "nab": {
+            "accepted": [
+              "3"
+            ],
+            "bank": [
+              "9",
+              "6",
+              "3",
+              "12",
+              "\\dfrac{2}{3}",
+              "\\dfrac{1}{3}",
+              "15"
+            ]
+          },
+          "nu": {
+            "accepted": [
+              "12"
+            ],
+            "bank": [
+              "9",
+              "6",
+              "3",
+              "12",
+              "\\dfrac{2}{3}",
+              "\\dfrac{1}{3}",
+              "15"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "\\dfrac{2}{3}"
+            ],
+            "bank": [
+              "9",
+              "6",
+              "3",
+              "12",
+              "\\dfrac{2}{3}",
+              "\\dfrac{1}{3}",
+              "15"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Mỗi xúc xắc có $3$ mặt chẵn $\\Rightarrow 3\\cdot 3 = 9$ cặp.",
+      "Tổng $10$: $(4;6),(5;5),(6;4)$; tổng $11$: $(5;6),(6;5)$; tổng $12$: $(6;6)$ ($6$ cặp).",
+      "Trừ $3$ cặp cùng chẵn trong $B$: $n(A\\cup B)=12 \\Rightarrow n(\\overline{A\\cup B})=24 \\Rightarrow \\dfrac{2}{3}$."
+    ],
+    "solution": {
+      "text": "$n(A)=9, n(B)=6, n(AB)=3 \\Rightarrow n(A\\cup B)=12 \\Rightarrow P(\\overline{A\\cup B}) = \\dfrac{36-12}{36} = \\dfrac{2}{3}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chặng Về đích hoàn thành xuất sắc! Bạn đã làm chủ hoàn toàn Bài 28!",
+      "diagnostic_explanation": "Cẩn thận loại trừ đúng $3$ cặp $(4;6),(6;4),(6;6)$ để không tính thừa $n(A\\cup B)$."
+    }
+  }
+]

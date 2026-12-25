@@ -1,0 +1,3470 @@
+[
+  {
+    "id": "v2_g11_b29_s1_1",
+    "type": "speed_match",
+    "status": "published",
+    "topic_id": "g11-b29",
+    "stage": 1,
+    "metadata": {
+      "id6": "1D8N2-1",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Bài 29",
+      "error_tags": [
+        "nham_cong_thuc"
+      ]
+    },
+    "prompt": {
+      "text": "Ghép mỗi **công thức xác suất** với **ý nghĩa tương ứng**:",
+      "assets": []
+    },
+    "interaction_data": {
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "$P(A \\cup B) = P(A) + P(B)$",
+          "right": "Chỉ đúng khi $A, B$ xung khắc"
+        },
+        {
+          "id": "p2",
+          "left": "$P(A \\cup B) = P(A) + P(B) - P(AB)$",
+          "right": "Công thức cộng tổng quát (mọi $A, B$)"
+        },
+        {
+          "id": "p3",
+          "left": "$P(AB) = P(A) + P(B) - P(A \\cup B)$",
+          "right": "Tìm xác suất biến cố giao"
+        },
+        {
+          "id": "p4",
+          "left": "$P(A\\overline{B}) = P(A) - P(AB)$",
+          "right": "Xác suất chỉ $A$ xảy ra"
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Công thức rút gọn $P(A)+P(B)$ chỉ áp dụng khi không có phần chung ($AB=\\emptyset$).",
+      "Khi có giao nhau, phải trừ $P(AB)$ để tránh cộng lặp.",
+      "Chuyển vế $P(AB)$ sang trái để tìm xác suất giao."
+    ],
+    "solution": {
+      "text": "Xung khắc: $P(A\\cup B)=P(A)+P(B)$; tổng quát: trừ thêm $P(AB)$; suy ra $P(AB)=P(A)+P(B)-P(A\\cup B)$ và $P(A\\overline{B})=P(A)-P(AB)$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Nắm trọn 4 công thức xương sống của Bài 29!",
+      "diagnostic_explanation": "Luôn kiểm tra xem hai biến cố có xung khắc không trước khi bỏ $-P(AB)$."
+    }
+  },
+  {
+    "id": "v2_g11_b29_s1_2",
+    "type": "mcq",
+    "status": "published",
+    "topic_id": "g11-b29",
+    "stage": 1,
+    "metadata": {
+      "id6": "1D8N2-2",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Bài 29",
+      "error_tags": [
+        "nham_cong_thuc"
+      ]
+    },
+    "prompt": {
+      "text": "Với hai biến cố $A$ và $B$ **bất kì**, khẳng định nào sau đây luôn đúng?",
+      "assets": []
+    },
+    "interaction_data": {
+      "layout": "list",
+      "options": [
+        {
+          "id": "A",
+          "text": "$P(A \\cup B) = P(A) + P(B) - P(AB)$",
+          "is_true": true
+        },
+        {
+          "id": "B",
+          "text": "$P(A \\cup B) = P(A) + P(B)$",
+          "is_true": false
+        },
+        {
+          "id": "C",
+          "text": "$P(A \\cup B) = P(A) + P(B) + P(AB)$",
+          "is_true": false
+        },
+        {
+          "id": "D",
+          "text": "$P(A \\cup B) = P(A) - P(B) + P(AB)$",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Vì phần giao $AB$ nằm trong cả $A$ và $B$ nên khi cộng $P(A)+P(B)$ ta đã cộng phần giao **2 lần**.",
+      "Do đó phải **trừ bớt** $1$ lần $P(AB)$.",
+      "Chọn đáp án A."
+    ],
+    "solution": {
+      "text": "Công thức cộng tổng quát: $P(A\\cup B) = P(A) + P(B) - P(AB)$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! Đúng dấu **trừ** $P(AB)$ để khử phần lặp.",
+      "diagnostic_explanation": "B chỉ đúng khi $A, B$ xung khắc; C lại cộng lặp $P(AB)$ thành 3 lần!"
+    }
+  },
+  {
+    "id": "v2_g11_b29_s1_3",
+    "type": "mcq",
+    "status": "published",
+    "topic_id": "g11-b29",
+    "stage": 1,
+    "metadata": {
+      "id6": "1D8N2-3",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Bài 29",
+      "error_tags": [
+        "nham_xung_khac"
+      ]
+    },
+    "prompt": {
+      "text": "Ta được phép dùng công thức rút gọn $P(A \\cup B) = P(A) + P(B)$ khi $A$ và $B$ thỏa mãn điều kiện nào?",
+      "assets": []
+    },
+    "interaction_data": {
+      "layout": "list",
+      "options": [
+        {
+          "id": "A",
+          "text": "$A$ và $B$ là hai biến cố xung khắc ($AB = \\emptyset$)",
+          "is_true": true
+        },
+        {
+          "id": "B",
+          "text": "$A$ và $B$ là hai biến cố độc lập",
+          "is_true": false
+        },
+        {
+          "id": "C",
+          "text": "$P(A) = P(B)$",
+          "is_true": false
+        },
+        {
+          "id": "D",
+          "text": "$A \\subset B$",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Khi nào thì phần trừ $-P(AB)$ trong công thức tổng quát bằng $0$?",
+      "Khi $AB = \\emptyset$, tức $A$ và $B$ **xung khắc**!",
+      "Độc lập KHÔNG kéo theo $P(AB) = 0$!"
+    ],
+    "solution": {
+      "text": "Khi $A$ và $B$ xung khắc thì $P(AB) = 0$, nên công thức tổng quát rút gọn thành $P(A\\cup B) = P(A) + P(B)$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Rất tỉnh táo! Đây là câu bẫy phân biệt \"xung khắc\" và \"độc lập\" hay thi nhất.",
+      "diagnostic_explanation": "Đừng nhầm dùng $P(A\\cup B) = P(A) + P(B)$ cho hai biến cố độc lập!"
+    }
+  },
+  {
+    "id": "v2_g11_b29_s1_4",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g11-b29",
+    "stage": 1,
+    "metadata": {
+      "id6": "1D8N2-4",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "nhan_biet",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Bài 29",
+      "error_tags": [
+        "nham_cong_thuc"
+      ]
+    },
+    "prompt": {
+      "text": "Hoàn thiện **công thức cộng tổng quát** và **công thức chuyển vế tìm giao**:",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "P(A\\cup B) = P(A) + P(B) - \\placeholder[s1]{} \\quad \\Rightarrow \\quad P(AB) = P(A) + P(B) - \\placeholder[s2]{}",
+      "word_bank": [
+        "P(AB)",
+        "P(A\\cup B)",
+        "P(\\overline{A})",
+        "P(B)"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "accepted_answers": [
+            "P(AB)"
+          ]
+        },
+        {
+          "slot_id": "s2",
+          "accepted_answers": [
+            "P(A\\cup B)"
+          ]
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Trong công thức hợp $P(A\\cup B)$, ta trừ phần giao $P(AB)$.",
+      "Đổi chỗ $P(A\\cup B)$ và $P(AB)$ cho nhau để được công thức tìm giao.",
+      "Điền `P(AB)` và `P(A∪B)`."
+    ],
+    "solution": {
+      "text": "$P(A\\cup B)=P(A)+P(B)-P(AB) \\Leftrightarrow P(AB)=P(A)+P(B)-P(A\\cup B)$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Mẹo hoán đổi 2 vế cực dễ nhớ!",
+      "diagnostic_explanation": "Cả hai công thức thực chất chỉ là 1 đẳng thức viết theo 2 góc nhìn."
+    }
+  },
+  {
+    "id": "v2_g11_b29_s1_5",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g11-b29",
+    "stage": 1,
+    "metadata": {
+      "id6": "1D8N2-5",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 12,
+      "source": "SGK KNTT 2026 - Bài 29",
+      "error_tags": [
+        "nham_bien_co_doi"
+      ]
+    },
+    "prompt": {
+      "text": "Hoàn thiện hai công thức suy ra về **chỉ $A$ xảy ra** và **không có biến cố nào xảy ra**:",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "P(A\\overline{B}) = P(A) - \\placeholder[s1]{} \\quad ; \\quad P(\\overline{A\\cup B}) = 1 - \\placeholder[s2]{}",
+      "word_bank": [
+        "P(AB)",
+        "P(A\\cup B)",
+        "P(B)",
+        "P(\\overline{A})"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "accepted_answers": [
+            "P(AB)"
+          ]
+        },
+        {
+          "slot_id": "s2",
+          "accepted_answers": [
+            "P(A\\cup B)"
+          ]
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Vòng $A$ gồm 2 mảnh rời nhau: $A\\overline{B}$ và $AB$.",
+      "Nên muốn tính chỉ $A$, lấy cả $P(A)$ trừ đi phần chung $P(AB)$.",
+      "Biến cố đối của $A\\cup B$ có xác suất bằng $1 - P(A\\cup B)$."
+    ],
+    "solution": {
+      "text": "$P(A\\overline{B}) = P(A) - P(AB)$ và $P(\\overline{A\\cup B}) = 1 - P(A\\cup B)$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Rất chắc chắn! Hai công thức này cực hay dùng trong bài khảo sát thực tế.",
+      "diagnostic_explanation": "Nhớ rằng $\\overline{A\\cup B} = \\overline{A}\\,\\overline{B}$ (\"không xảy ra cái nào\")."
+    }
+  },
+  {
+    "id": "v2_g11_b29_s1_6",
+    "type": "bucket_sorting",
+    "status": "published",
+    "topic_id": "g11-b29",
+    "stage": 1,
+    "metadata": {
+      "id6": "1D8N2-6",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 12,
+      "source": "SGK KNTT 2026 - Bài 29",
+      "error_tags": [
+        "bay_ly_thuyet"
+      ]
+    },
+    "prompt": {
+      "text": "Kéo mỗi đẳng thức vào đúng nhóm điều kiện áp dụng:",
+      "assets": []
+    },
+    "interaction_data": {
+      "buckets": [
+        {
+          "id": "all",
+          "label": "Luôn đúng với mọi $A, B$"
+        },
+        {
+          "id": "xk",
+          "label": "Chỉ đúng khi $A, B$ xung khắc"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "content": "$P(A \\cup B) = P(A) + P(B) - P(AB)$",
+          "correct_bucket_id": "all"
+        },
+        {
+          "id": "i2",
+          "content": "$P(A \\cup B) = P(A) + P(B)$",
+          "correct_bucket_id": "xk"
+        },
+        {
+          "id": "i3",
+          "content": "$P(A\\overline{B}) = P(A) - P(AB)$",
+          "correct_bucket_id": "all"
+        },
+        {
+          "id": "i4",
+          "content": "$P(A\\overline{B}) = P(A)$",
+          "correct_bucket_id": "xk"
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Khi $A, B$ xung khắc thì $P(AB) = 0$.",
+      "Thay $P(AB)=0$ vào 2 công thức tổng quát xem ra đẳng thức nào!",
+      "i2 và i4 chỉ đúng khi $P(AB) = 0$."
+    ],
+    "solution": {
+      "text": "i1, i3 đúng với mọi $A, B$; i2, i4 là dạng rút gọn khi $P(AB)=0$ (chẳng hạn $A, B$ xung khắc).",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Rất rõ bản chất! Nhìn dấu hiệu mất $-P(AB)$ là phân loại ra ngay.",
+      "diagnostic_explanation": "Hãy luôn kiểm tra giả thiết xung khắc trước khi rút gọn."
+    }
+  },
+  {
+    "id": "v2_g11_b29_s1_7",
+    "type": "swipe_true_false",
+    "status": "published",
+    "topic_id": "g11-b29",
+    "stage": 1,
+    "metadata": {
+      "id6": "1D8N2-7",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 12,
+      "source": "SGK KNTT 2026 - Bài 29",
+      "error_tags": [
+        "bay_ly_thuyet"
+      ]
+    },
+    "prompt": {
+      "text": "Cho hai biến cố $A$ và $B$ bất kì trong cùng phép thử. Quẹt **Đúng / Sai** cho từng mệnh đề:",
+      "assets": []
+    },
+    "interaction_data": {
+      "statements": [
+        {
+          "stmt_id": "a",
+          "text": "Luôn có $P(A \\cup B) \\le P(A) + P(B)$.",
+          "is_true": true
+        },
+        {
+          "stmt_id": "b",
+          "text": "Luôn có $P(A \\cup B) \\le 1$.",
+          "is_true": true
+        },
+        {
+          "stmt_id": "c",
+          "text": "Nếu $P(A) = 0{,}6$ và $P(B) = 0{,}7$ thì $A, B$ có thể xung khắc.",
+          "is_true": false
+        },
+        {
+          "stmt_id": "d",
+          "text": "Luôn có $P(A \\cup B) \\ge P(A)$ và $P(A \\cup B) \\ge P(B)$.",
+          "is_true": true
+        }
+      ]
+    },
+    "socratic_hints": [
+      "(a): vì $P(AB) \\ge 0$ nên $P(A)+P(B)-P(AB) \\le P(A)+P(B)$.",
+      "(c): nếu xung khắc thì $P(A\\cup B) = 0{,}6 + 0{,}7 = 1{,}3 > 1$ (vô lí!).",
+      "(d): $A \\subset A\\cup B$ và $B \\subset A\\cup B$."
+    ],
+    "solution": {
+      "text": "(a) Đúng, (b) Đúng, (c) Sai (tổng vượt $1$ nên chắc chắn phải giao nhau!), (d) Đúng.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Bắt gọn bất đẳng thức xác suất! Mẹo chặn miền giá trị cực lợi hại.",
+      "diagnostic_explanation": "Nếu $P(A)+P(B) > 1$ thì hai biến cố **không bao giờ** có thể xung khắc."
+    }
+  },
+  {
+    "id": "v2_g11_b29_drill_1",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g11-b29",
+    "stage": 1,
+    "metadata": {
+      "id6": "1D8H2-1",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "thong_hieu",
+      "content_focus": "phan_xa",
+      "xp_reward": 12,
+      "source": "SGK KNTT 2026 - Bài 29",
+      "error_tags": [
+        "tinh_xac_suat_sai"
+      ],
+      "node_role": "drill"
+    },
+    "prompt": {
+      "text": "Cho $P(A) = 0{,}4$; $P(B) = 0{,}5$ và $P(AB) = 0{,}2$. Tính nhanh $P(A \\cup B)$:",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "P(A\\cup B) = 0{,}4 + 0{,}5 - \\placeholder[s1]{} = \\placeholder[s2]{}",
+      "word_bank": [
+        "0{,}2",
+        "0{,}7",
+        "0{,}9",
+        "0{,}3"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "accepted_answers": [
+            "0{,}2"
+          ]
+        },
+        {
+          "slot_id": "s2",
+          "accepted_answers": [
+            "0{,}7"
+          ]
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Áp dụng công thức cộng tổng quát: $P(A)+P(B)-P(AB)$.",
+      "Trừ đi $0{,}2$.",
+      "$0{,}9 - 0{,}2 = 0{,}7$."
+    ],
+    "solution": {
+      "text": "$P(A\\cup B) = 0{,}4 + 0{,}5 - 0{,}2 = 0{,}7$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn phản xạ 3 giây!",
+      "diagnostic_explanation": "Không được cộng $0{,}4 + 0{,}5 = 0{,}9$ rồi quên trừ $0{,}2$."
+    }
+  },
+  {
+    "id": "v2_g11_b29_drill_2",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g11-b29",
+    "stage": 1,
+    "metadata": {
+      "id6": "1D8H2-2",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "thong_hieu",
+      "content_focus": "phan_xa",
+      "xp_reward": 12,
+      "source": "SGK KNTT 2026 - Bài 29",
+      "error_tags": [
+        "tinh_xac_suat_sai"
+      ],
+      "node_role": "drill"
+    },
+    "prompt": {
+      "text": "Cho hai biến cố **xung khắc** $A, B$ có $P(A) = \\dfrac{1}{3}$ và $P(B) = \\dfrac{1}{4}$. Tính $P(A \\cup B)$:",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "P(A\\cup B) = \\dfrac{1}{3} + \\dfrac{1}{4} = \\dfrac{\\placeholder[s1]{}}{12} = \\placeholder[s2]{}",
+      "word_bank": [
+        "7",
+        "2",
+        "\\dfrac{7}{12}",
+        "\\dfrac{1}{6}",
+        "5"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "accepted_answers": [
+            "7"
+          ]
+        },
+        {
+          "slot_id": "s2",
+          "accepted_answers": [
+            "\\dfrac{7}{12}"
+          ]
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Vì xung khắc nên $P(AB) = 0$, chỉ cần cộng trực tiếp.",
+      "Quy đồng mẫu $12$: $\\dfrac{4}{12} + \\dfrac{3}{12}$.",
+      "Tổng tử là $4+3=7$."
+    ],
+    "solution": {
+      "text": "$P(A\\cup B) = \\dfrac{4+3}{12} = \\dfrac{7}{12}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Gọn gàng và chính xác!",
+      "diagnostic_explanation": "Đừng cộng tử với tử, mẫu với mẫu nhé."
+    }
+  },
+  {
+    "id": "v2_g11_b29_drill_3",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g11-b29",
+    "stage": 1,
+    "metadata": {
+      "id6": "1D8H2-3",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "thong_hieu",
+      "content_focus": "phan_xa",
+      "xp_reward": 12,
+      "source": "SGK KNTT 2026 - Bài 29",
+      "error_tags": [
+        "nham_cong_thuc"
+      ],
+      "node_role": "drill"
+    },
+    "prompt": {
+      "text": "Cho $P(A) = 0{,}6$; $P(B) = 0{,}5$ và $P(A \\cup B) = 0{,}8$. Tính $P(AB)$:",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "P(AB) = 0{,}6 + 0{,}5 - \\placeholder[s1]{} = \\placeholder[s2]{}",
+      "word_bank": [
+        "0{,}8",
+        "0{,}3",
+        "0{,}2",
+        "1{,}1"
+      ],
+      "slots": [
+        {
+          "slot_id": "s1",
+          "accepted_answers": [
+            "0{,}8"
+          ]
+        },
+        {
+          "slot_id": "s2",
+          "accepted_answers": [
+            "0{,}3"
+          ]
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Dùng công thức chuyển vế $P(AB) = P(A) + P(B) - P(A\\cup B)$.",
+      "$0{,}6 + 0{,}5 = 1{,}1$.",
+      "Lấy $1{,}1 - 0{,}8 = 0{,}3$."
+    ],
+    "solution": {
+      "text": "$P(AB) = 0{,}6 + 0{,}5 - 0{,}8 = 0{,}3$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! Rất nhanh tay với dạng ngược tìm giao.",
+      "diagnostic_explanation": "Thử lại: $0{,}6 + 0{,}5 - 0{,}3 = 0{,}8$ (khớp 100%)."
+    }
+  },
+  {
+    "id": "v2_g11_b29_drill_4",
+    "type": "mcq",
+    "status": "published",
+    "topic_id": "g11-b29",
+    "stage": 1,
+    "metadata": {
+      "id6": "1D8H2-4",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "thong_hieu",
+      "content_focus": "phan_xa",
+      "xp_reward": 12,
+      "source": "SGK KNTT 2026 - Bài 29",
+      "error_tags": [
+        "nham_bieu_do_ven"
+      ],
+      "node_role": "drill"
+    },
+    "prompt": {
+      "text": "Quan sát biểu đồ Ven xác suất dưới đây. Giá trị của $P(A \\cup B)$ bằng:",
+      "assets": [
+        "/arena_bank/v2/assets/g11-b29_venn_prob.svg"
+      ]
+    },
+    "interaction_data": {
+      "layout": "grid",
+      "options": [
+        {
+          "id": "A",
+          "text": "$0{,}75$",
+          "is_true": true
+        },
+        {
+          "id": "B",
+          "text": "$0{,}90$",
+          "is_true": false
+        },
+        {
+          "id": "C",
+          "text": "$0{,}60$",
+          "is_true": false
+        },
+        {
+          "id": "D",
+          "text": "$0{,}15$",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Cộng trực tiếp 3 miền rời nhau trong $A\\cup B$: chỉ $A$, phần chung, chỉ $B$.",
+      "$0{,}35 + 0{,}15 + 0{,}25 = ?$",
+      "Hoặc lấy $1 - 0{,}25 = 0{,}75$."
+    ],
+    "solution": {
+      "text": "$P(A\\cup B) = 0{,}35 + 0{,}15 + 0{,}25 = 0{,}75$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Đọc Ven xác suất cực nhanh!",
+      "diagnostic_explanation": "Lưu ý $P(A) = 0{,}35+0{,}15 = 0{,}50$, $P(B) = 0{,}15+0{,}25 = 0{,}40$."
+    }
+  },
+  {
+    "id": "v2_g11_b29_drill_5",
+    "type": "mcq",
+    "status": "published",
+    "topic_id": "g11-b29",
+    "stage": 1,
+    "metadata": {
+      "id6": "1D8H2-5",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "thong_hieu",
+      "content_focus": "phan_xa",
+      "xp_reward": 12,
+      "source": "SGK KNTT 2026 - Bài 29",
+      "error_tags": [
+        "nham_bieu_do_ven"
+      ],
+      "node_role": "drill"
+    },
+    "prompt": {
+      "text": "Từ biểu đồ Ven hai vòng tách rời dưới đây, tính $P(A \\cup B)$:",
+      "assets": [
+        "/arena_bank/v2/assets/g11-b29_venn_prob_disjoint.svg"
+      ]
+    },
+    "interaction_data": {
+      "layout": "grid",
+      "options": [
+        {
+          "id": "A",
+          "text": "$0{,}75$",
+          "is_true": true
+        },
+        {
+          "id": "B",
+          "text": "$0{,}25$",
+          "is_true": false
+        },
+        {
+          "id": "C",
+          "text": "$0{,}55$",
+          "is_true": false
+        },
+        {
+          "id": "D",
+          "text": "$1$",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Hai vòng tròn rời nhau nên $A, B$ xung khắc ($P(AB) = 0$).",
+      "Cộng trực tiếp: $0{,}30 + 0{,}45$.",
+      "Hoặc lấy $1 - 0{,}25 = 0{,}75$."
+    ],
+    "solution": {
+      "text": "$P(A\\cup B) = P(A) + P(B) = 0{,}30 + 0{,}45 = 0{,}75$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác! Xung khắc nên không cần trừ phần giao.",
+      "diagnostic_explanation": "Kiểm tra tổng toàn không gian mẫu: $0{,}30 + 0{,}45 + 0{,}25 = 1$."
+    }
+  },
+  {
+    "id": "v2_g11_b29_drill_6",
+    "type": "speed_match",
+    "status": "published",
+    "topic_id": "g11-b29",
+    "stage": 1,
+    "metadata": {
+      "id6": "1D8H2-6",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "thong_hieu",
+      "content_focus": "phan_xa",
+      "xp_reward": 12,
+      "source": "SGK KNTT 2026 - Bài 29",
+      "error_tags": [
+        "tinh_xac_suat_sai"
+      ],
+      "node_role": "drill"
+    },
+    "prompt": {
+      "text": "Ghép mỗi **giả thiết** với **kết quả đúng**:",
+      "assets": []
+    },
+    "interaction_data": {
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "$P(A)=0{,}3;\\, P(B)=0{,}4$ (xung khắc)",
+          "right": "$P(A\\cup B) = 0{,}7$"
+        },
+        {
+          "id": "p2",
+          "left": "$P(A)=0{,}5;\\, P(B)=0{,}4;\\, P(AB)=0{,}1$",
+          "right": "$P(A\\cup B) = 0{,}8$"
+        },
+        {
+          "id": "p3",
+          "left": "$P(A)=0{,}5;\\, P(B)=0{,}6;\\, P(A\\cup B)=0{,}9$",
+          "right": "$P(AB) = 0{,}2$"
+        },
+        {
+          "id": "p4",
+          "left": "$P(A\\cup B)=0{,}65$",
+          "right": "$P(\\overline{A\\cup B}) = 0{,}35$"
+        }
+      ]
+    },
+    "socratic_hints": [
+      "p1 cộng thẳng; p2 cộng rồi trừ $0{,}1$.",
+      "p3: $0{,}5+0{,}6-0{,}9=0{,}2$.",
+      "p4: $1 - 0{,}65 = 0{,}35$."
+    ],
+    "solution": {
+      "text": "p1: $0{,}7$; p2: $0{,}8$; p3: $0{,}2$; p4: $0{,}35$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Phản xạ tính nhẩm quá mượt!",
+      "diagnostic_explanation": "Cứ viết nhẩm đúng công thức rồi thay số là không thể sai."
+    }
+  },
+  {
+    "id": "v2_g11_b29_drill_7",
+    "type": "elimination_drill",
+    "status": "published",
+    "topic_id": "g11-b29",
+    "stage": 1,
+    "metadata": {
+      "id6": "1D8H2-7",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "thong_hieu",
+      "content_focus": "phan_xa",
+      "xp_reward": 14,
+      "source": "SGK KNTT 2026 - Bài 29",
+      "error_tags": [
+        "bay_mien_gia_tri"
+      ],
+      "node_role": "drill"
+    },
+    "prompt": {
+      "text": "Biết $P(A) = 0{,}6$ và $P(B) = 0{,}5$. Chọn loại **2 giá trị KHÔNG THỂ** là $P(A \\cup B)$:",
+      "assets": []
+    },
+    "interaction_data": {
+      "eliminate_count": 2,
+      "options": [
+        {
+          "id": "o1",
+          "text": "$0{,}85$",
+          "is_obviously_wrong": false
+        },
+        {
+          "id": "o2",
+          "text": "$0{,}55$",
+          "is_obviously_wrong": true
+        },
+        {
+          "id": "o3",
+          "text": "$1{,}1$",
+          "is_obviously_wrong": true
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Luôn có $\\max(P(A), P(B)) \\le P(A\\cup B) \\le 1$.",
+      "Ở đây $0{,}6 \\le P(A\\cup B) \\le 1$.",
+      "Loại $0{,}55$ (nhỏ hơn $P(A)=0{,}6$) và $1{,}1$ (lớn hơn $1$)."
+    ],
+    "solution": {
+      "text": "Vì $0{,}6 \\le P(A\\cup B) \\le 1$ nên $0{,}55$ và $1{,}1$ đều không thể xảy ra.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Tuyệt vời! Bạn đã nắm kỹ thuật chặn miền xác suất.",
+      "diagnostic_explanation": "Xác suất của hợp không bao giờ nhỏ hơn xác suất của từng thành phần, và không bao giờ vượt $1$."
+    }
+  },
+  {
+    "id": "v2_g11_b29_p1_1",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b29",
+    "stage": 2,
+    "metadata": {
+      "id6": "1D8H2-8",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "thong_hieu",
+      "content_focus": "luyen_tap",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Bài 29",
+      "error_tags": [
+        "nham_xung_khac"
+      ],
+      "node_role": "practice_1"
+    },
+    "prompt": {
+      "text": "Một hộp có $5$ bi đỏ, $4$ bi xanh và $3$ bi vàng. Lấy ngẫu nhiên $1$ viên bi. Tính xác suất lấy được bi màu **đỏ hoặc vàng**:",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Lời giải trình bày",
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Tổng số bi: $n(\\Omega) = 5 + 4 + 3 = \\placeholder[n]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Gọi $A$: \"bi đỏ\", $B$: \"bi vàng\". Hai biến cố này **xung khắc** nên $P(A) = \\dfrac{5}{12}$ và $P(B) = \\placeholder[pb]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Áp dụng công thức cộng: $P(A \\cup B) = P(A) + P(B) = \\dfrac{\\placeholder[num]{}}{12} = \\placeholder[ans]{}$."
+          }
+        ],
+        "slots": {
+          "n": {
+            "accepted": [
+              "12"
+            ],
+            "bank": [
+              "12",
+              "\\dfrac{3}{12}",
+              "8",
+              "\\dfrac{2}{3}",
+              "9",
+              "\\dfrac{3}{4}"
+            ]
+          },
+          "pb": {
+            "accepted": [
+              "\\dfrac{3}{12}"
+            ],
+            "bank": [
+              "12",
+              "\\dfrac{3}{12}",
+              "8",
+              "\\dfrac{2}{3}",
+              "9",
+              "\\dfrac{3}{4}"
+            ]
+          },
+          "num": {
+            "accepted": [
+              "8"
+            ],
+            "bank": [
+              "12",
+              "\\dfrac{3}{12}",
+              "8",
+              "\\dfrac{2}{3}",
+              "9",
+              "\\dfrac{3}{4}"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "\\dfrac{2}{3}"
+            ],
+            "bank": [
+              "12",
+              "\\dfrac{3}{12}",
+              "8",
+              "\\dfrac{2}{3}",
+              "9",
+              "\\dfrac{3}{4}"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Một viên bi không thể vừa đỏ vừa vàng nên $A, B$ xung khắc.",
+      "$P(A)=\\dfrac{5}{12}$ và $P(B)=\\dfrac{3}{12}$.",
+      "Cộng lại: $\\dfrac{8}{12} = \\dfrac{2}{3}$."
+    ],
+    "solution": {
+      "text": "Vì $A, B$ xung khắc nên $P(A\\cup B) = \\dfrac{5}{12} + \\dfrac{3}{12} = \\dfrac{8}{12} = \\dfrac{2}{3}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! Áp dụng công thức cộng cho biến cố xung khắc quá gọn.",
+      "diagnostic_explanation": "Khi lấy 1 vật mang 1 màu duy nhất, các biến cố khác màu luôn xung khắc."
+    }
+  },
+  {
+    "id": "v2_g11_b29_p1_2",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b29",
+    "stage": 2,
+    "metadata": {
+      "id6": "1D8H2-9",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "thong_hieu",
+      "content_focus": "luyen_tap",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Bài 29",
+      "error_tags": [
+        "dem_trung_phan_tu"
+      ],
+      "node_role": "practice_1"
+    },
+    "prompt": {
+      "text": "Rút ngẫu nhiên $1$ lá bài từ bộ bài Tây $52$ lá. Tính xác suất rút được lá **chất Bích** ($A$) hoặc **lá Át** ($B$):",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Lời giải trình bày",
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Có $13$ lá Bích và $4$ lá Át nên $P(A) = \\dfrac{13}{52}$, $P(B) = \\dfrac{\\placeholder[nb]{}}{52}$."
+          },
+          {
+            "kind": "math",
+            "text": "Biến cố giao $AB$ là rút trúng lá **Át Bích** (chỉ có $1$ lá), suy ra $P(AB) = \\placeholder[pab]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Vậy $P(A \\cup B) = \\dfrac{13 + 4 - 1}{52} = \\dfrac{\\placeholder[num]{}}{52} = \\placeholder[ans]{}$."
+          }
+        ],
+        "slots": {
+          "nb": {
+            "accepted": [
+              "4"
+            ],
+            "bank": [
+              "4",
+              "\\dfrac{1}{52}",
+              "16",
+              "\\dfrac{4}{13}",
+              "17",
+              "\\dfrac{1}{4}"
+            ]
+          },
+          "pab": {
+            "accepted": [
+              "\\dfrac{1}{52}"
+            ],
+            "bank": [
+              "4",
+              "\\dfrac{1}{52}",
+              "16",
+              "\\dfrac{4}{13}",
+              "17",
+              "\\dfrac{1}{4}"
+            ]
+          },
+          "num": {
+            "accepted": [
+              "16"
+            ],
+            "bank": [
+              "4",
+              "\\dfrac{1}{52}",
+              "16",
+              "\\dfrac{4}{13}",
+              "17",
+              "\\dfrac{1}{4}"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "\\dfrac{4}{13}"
+            ],
+            "bank": [
+              "4",
+              "\\dfrac{1}{52}",
+              "16",
+              "\\dfrac{4}{13}",
+              "17",
+              "\\dfrac{1}{4}"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Mỗi bộ bài 52 lá có 4 chất (mỗi chất 13 lá) và 4 lá Át.",
+      "Lá Át Bích vừa mang chất Bích vừa là lá Át nên phải trừ $\\dfrac{1}{52}$.",
+      "Rút gọn $\\dfrac{16}{52} = \\dfrac{4}{13}$."
+    ],
+    "solution": {
+      "text": "$P(A\\cup B) = \\dfrac{13}{52} + \\dfrac{4}{52} - \\dfrac{1}{52} = \\dfrac{16}{52} = \\dfrac{4}{13}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn bài kinh điển bộ bài Tây! Không quên trừ lá Át Bích.",
+      "diagnostic_explanation": "Sai lầm hay gặp nhất là ra $\\dfrac{17}{52}$ vì quên trừ $1$ lá Át Bích."
+    }
+  },
+  {
+    "id": "v2_g11_b29_p1_3",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b29",
+    "stage": 2,
+    "metadata": {
+      "id6": "1D8H2-10",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "thong_hieu",
+      "content_focus": "luyen_tap",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Bài 29",
+      "error_tags": [
+        "dem_trung_phan_tu"
+      ],
+      "node_role": "practice_1"
+    },
+    "prompt": {
+      "text": "Chọn ngẫu nhiên $1$ thẻ từ $30$ thẻ đánh số từ $1$ đến $30$. Tính xác suất số ghi trên thẻ chia hết cho $3$ ($A$) **hoặc** chia hết cho $4$ ($B$):",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Lời giải trình bày",
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Số bội của $3$: $n(A) = 10 \\Rightarrow P(A) = \\dfrac{10}{30}$. Số bội của $4$: $n(B) = \\lfloor 30/4 \\rfloor = \\placeholder[nb]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Giao $AB$ là các số chia hết cho $12$ ($\\{12; 24\\}$), nên $P(AB) = \\dfrac{\\placeholder[nab]{}}{30}$."
+          },
+          {
+            "kind": "math",
+            "text": "Áp dụng công thức cộng: $P(A \\cup B) = \\dfrac{10 + 7 - 2}{30} = \\dfrac{15}{30} = \\placeholder[ans]{}$."
+          }
+        ],
+        "slots": {
+          "nb": {
+            "accepted": [
+              "7"
+            ],
+            "bank": [
+              "7",
+              "2",
+              "\\dfrac{1}{2}",
+              "8",
+              "1",
+              "\\dfrac{17}{30}"
+            ]
+          },
+          "nab": {
+            "accepted": [
+              "2"
+            ],
+            "bank": [
+              "7",
+              "2",
+              "\\dfrac{1}{2}",
+              "8",
+              "1",
+              "\\dfrac{17}{30}"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "\\dfrac{1}{2}"
+            ],
+            "bank": [
+              "7",
+              "2",
+              "\\dfrac{1}{2}",
+              "8",
+              "1",
+              "\\dfrac{17}{30}"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Từ $1$ đến $30$, bội của $4$ là $4,8,12,16,20,24,28$ ($7$ số).",
+      "BCNN$(3,4) = 12$ nên giao có $\\{12; 24\\}$ ($2$ số).",
+      "$10 + 7 - 2 = 15 \\Rightarrow \\dfrac{15}{30} = \\dfrac{1}{2}$."
+    ],
+    "solution": {
+      "text": "$P(A\\cup B) = \\dfrac{10}{30} + \\dfrac{7}{30} - \\dfrac{2}{30} = \\dfrac{15}{30} = \\dfrac{1}{2}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! Rút gọn đẹp ra đúng $\\dfrac{1}{2}$.",
+      "diagnostic_explanation": "Luôn tìm BCNN để xác định đúng số phần tử của biến cố giao."
+    }
+  },
+  {
+    "id": "v2_g11_b29_p1_4",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b29",
+    "stage": 2,
+    "metadata": {
+      "id6": "1D8H2-11",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "thong_hieu",
+      "content_focus": "luyen_tap",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Bài 29",
+      "error_tags": [
+        "bai_toan_thuc_te"
+      ],
+      "node_role": "practice_1"
+    },
+    "prompt": {
+      "text": "Khảo sát $100$ người: $60$ người thích cà phê ($A$), $50$ người thích trà ($B$), và $25$ người thích cả hai. Chọn ngẫu nhiên $1$ người. Tính $P(A \\cup B)$ và $P(\\overline{A \\cup B})$:",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Lời giải trình bày",
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Ta có $P(A) = 0{,}6$, $P(B) = 0{,}5$ và $P(AB) = \\placeholder[pab]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Xác suất thích ít nhất một loại đồ uống: $P(A \\cup B) = 0{,}6 + 0{,}5 - 0{,}25 = \\placeholder[pu]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Xác suất không thích cả hai loại: $P(\\overline{A \\cup B}) = 1 - P(A \\cup B) = \\placeholder[pn]{}$."
+          }
+        ],
+        "slots": {
+          "pab": {
+            "accepted": [
+              "0{,}25"
+            ],
+            "bank": [
+              "0{,}25",
+              "0{,}85",
+              "0{,}15",
+              "0{,}35",
+              "0{,}75"
+            ]
+          },
+          "pu": {
+            "accepted": [
+              "0{,}85"
+            ],
+            "bank": [
+              "0{,}25",
+              "0{,}85",
+              "0{,}15",
+              "0{,}35",
+              "0{,}75"
+            ]
+          },
+          "pn": {
+            "accepted": [
+              "0{,}15"
+            ],
+            "bank": [
+              "0{,}25",
+              "0{,}85",
+              "0{,}15",
+              "0{,}35",
+              "0{,}75"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "$25/100 = 0{,}25$.",
+      "$P(A\\cup B) = 0{,}6 + 0{,}5 - 0{,}25 = 0{,}85$.",
+      "$P(\\overline{A\\cup B}) = 1 - 0{,}85 = 0{,}15$."
+    ],
+    "solution": {
+      "text": "$P(A\\cup B) = 0{,}85$ và $P(\\overline{A\\cup B}) = 0{,}15$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Rất mạch lạc! Biến cố đối ra trong một nốt nhạc.",
+      "diagnostic_explanation": "Kiểm tra nhanh: $0{,}85 + 0{,}15 = 1$."
+    }
+  },
+  {
+    "id": "v2_g11_b29_p1_5",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b29",
+    "stage": 2,
+    "metadata": {
+      "id6": "1D8H2-12",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "thong_hieu",
+      "content_focus": "luyen_tap",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Bài 29",
+      "error_tags": [
+        "nham_cong_thuc"
+      ],
+      "node_role": "practice_1"
+    },
+    "prompt": {
+      "text": "Cho hai biến cố $A, B$ có $P(A) = 0{,}55$, $P(B) = 0{,}45$ và $P(A \\cup B) = 0{,}78$. Tính $P(AB)$ và $P(A\\overline{B})$:",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Lời giải trình bày",
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Từ công thức cộng: $P(AB) = P(A) + P(B) - P(A \\cup B) = 0{,}55 + 0{,}45 - \\placeholder[pu]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Tính được $P(AB) = \\placeholder[pab]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Suy ra xác suất chỉ $A$ xảy ra: $P(A\\overline{B}) = P(A) - P(AB) = 0{,}55 - 0{,}22 = \\placeholder[paonly]{}$."
+          }
+        ],
+        "slots": {
+          "pu": {
+            "accepted": [
+              "0{,}78"
+            ],
+            "bank": [
+              "0{,}78",
+              "0{,}22",
+              "0{,}33",
+              "0{,}23",
+              "0{,}67"
+            ]
+          },
+          "pab": {
+            "accepted": [
+              "0{,}22"
+            ],
+            "bank": [
+              "0{,}78",
+              "0{,}22",
+              "0{,}33",
+              "0{,}23",
+              "0{,}67"
+            ]
+          },
+          "paonly": {
+            "accepted": [
+              "0{,}33"
+            ],
+            "bank": [
+              "0{,}78",
+              "0{,}22",
+              "0{,}33",
+              "0{,}23",
+              "0{,}67"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Nhẩm $0{,}55 + 0{,}45 = 1$.",
+      "Suy ra $P(AB) = 1 - 0{,}78 = 0{,}22$.",
+      "Lấy $P(A) - P(AB) = 0{,}55 - 0{,}22 = 0{,}33$."
+    ],
+    "solution": {
+      "text": "$P(AB) = 0{,}22$ và $P(A\\overline{B}) = 0{,}55 - 0{,}22 = 0{,}33$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! Từng bước số thập phân rất gọn gàng.",
+      "diagnostic_explanation": "Cũng kiểm tra thêm được $P(\\overline{A}B) = 0{,}45 - 0{,}22 = 0{,}23$ và $0{,}33+0{,}22+0{,}23=0{,}78$."
+    }
+  },
+  {
+    "id": "v2_g11_b29_p1_6",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b29",
+    "stage": 2,
+    "metadata": {
+      "id6": "1D8V2-1",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "van_dung",
+      "content_focus": "luyen_tap",
+      "xp_reward": 18,
+      "source": "SGK KNTT 2026 - Bài 29",
+      "error_tags": [
+        "to_hop_co_ban"
+      ],
+      "node_role": "practice_1"
+    },
+    "prompt": {
+      "text": "Một hộp có $4$ bi đỏ và $3$ bi xanh. Lấy ngẫu nhiên đồng thời $2$ bi. Tính xác suất lấy được **$2$ bi cùng màu** bằng công thức cộng:",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Lời giải trình bày",
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Không gian mẫu: $n(\\Omega) = C_7^2 = \\placeholder[no]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Gọi $A$: \"2 bi đỏ\" $\\Rightarrow n(A) = C_4^2 = \\placeholder[na]{}$; $B$: \"2 bi xanh\" $\\Rightarrow n(B) = C_3^2 = \\placeholder[nb]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Vì $A, B$ xung khắc nên $P(A \\cup B) = \\dfrac{6 + 3}{21} = \\dfrac{9}{21} = \\placeholder[ans]{}$."
+          }
+        ],
+        "slots": {
+          "no": {
+            "accepted": [
+              "21"
+            ],
+            "bank": [
+              "21",
+              "6",
+              "3",
+              "\\dfrac{3}{7}",
+              "\\dfrac{4}{7}",
+              "12"
+            ]
+          },
+          "na": {
+            "accepted": [
+              "6"
+            ],
+            "bank": [
+              "21",
+              "6",
+              "3",
+              "\\dfrac{3}{7}",
+              "\\dfrac{4}{7}",
+              "12"
+            ]
+          },
+          "nb": {
+            "accepted": [
+              "3"
+            ],
+            "bank": [
+              "21",
+              "6",
+              "3",
+              "\\dfrac{3}{7}",
+              "\\dfrac{4}{7}",
+              "12"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "\\dfrac{3}{7}"
+            ],
+            "bank": [
+              "21",
+              "6",
+              "3",
+              "\\dfrac{3}{7}",
+              "\\dfrac{4}{7}",
+              "12"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "$C_7^2 = \\dfrac{7\\cdot 6}{2} = 21$.",
+      "$C_4^2 = 6$, $C_3^2 = 3$.",
+      "Hai trường hợp cùng màu hoàn toàn xung khắc: $\\dfrac{6+3}{21} = \\dfrac{3}{7}$."
+    ],
+    "solution": {
+      "text": "$P(A\\cup B) = \\dfrac{C_4^2}{C_7^2} + \\dfrac{C_3^2}{C_7^2} = \\dfrac{6+3}{21} = \\dfrac{3}{7}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Kết hợp tổ hợp và công thức cộng quá mượt!",
+      "diagnostic_explanation": "Mỗi khi chia các trường hợp rời nhau (\"TH1 hoặc TH2\"), chính là đang dùng công thức cộng xung khắc."
+    }
+  },
+  {
+    "id": "v2_g11_b29_p1_7",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b29",
+    "stage": 2,
+    "metadata": {
+      "id6": "1D8V2-2",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "van_dung",
+      "content_focus": "luyen_tap",
+      "xp_reward": 18,
+      "source": "SGK KNTT 2026 - Bài 29",
+      "error_tags": [
+        "to_hop_co_ban"
+      ],
+      "node_role": "practice_1"
+    },
+    "prompt": {
+      "text": "Chọn ngẫu nhiên $3$ học sinh từ tổ gồm $5$ nam và $4$ nữ. Tính xác suất chọn được **ít nhất $2$ nữ**:",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Lời giải trình bày",
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Số cách chọn $3$ học sinh từ $9$ học sinh: $n(\\Omega) = C_9^3 = \\placeholder[no]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "TH1 ($A$: $2$ nữ, $1$ nam): $n(A) = C_4^2 \\cdot C_5^1 = 6 \\cdot 5 = \\placeholder[na]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "TH2 ($B$: cả $3$ nữ): $n(B) = C_4^3 = \\placeholder[nb]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Do $A, B$ xung khắc nên $P(A \\cup B) = \\dfrac{30 + 4}{84} = \\placeholder[ans]{}$."
+          }
+        ],
+        "slots": {
+          "no": {
+            "accepted": [
+              "84"
+            ],
+            "bank": [
+              "84",
+              "30",
+              "4",
+              "\\dfrac{17}{42}",
+              "\\dfrac{15}{42}",
+              "34"
+            ]
+          },
+          "na": {
+            "accepted": [
+              "30"
+            ],
+            "bank": [
+              "84",
+              "30",
+              "4",
+              "\\dfrac{17}{42}",
+              "\\dfrac{15}{42}",
+              "34"
+            ]
+          },
+          "nb": {
+            "accepted": [
+              "4"
+            ],
+            "bank": [
+              "84",
+              "30",
+              "4",
+              "\\dfrac{17}{42}",
+              "\\dfrac{15}{42}",
+              "34"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "\\dfrac{17}{42}"
+            ],
+            "bank": [
+              "84",
+              "30",
+              "4",
+              "\\dfrac{17}{42}",
+              "\\dfrac{15}{42}",
+              "34"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "$C_9^3 = \\dfrac{9\\cdot 8\\cdot 7}{6} = 84$.",
+      "Ít nhất 2 nữ trong nhóm 3 người gồm 2 TH xung khắc: (2 nữ, 1 nam) và (3 nữ).",
+      "Rút gọn $\\dfrac{34}{84} = \\dfrac{17}{42}$."
+    ],
+    "solution": {
+      "text": "$P = \\dfrac{C_4^2 C_5^1 + C_4^3}{C_9^3} = \\dfrac{30 + 4}{84} = \\dfrac{34}{84} = \\dfrac{17}{42}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! Đã thành thạo chia trường hợp xung khắc với tổ hợp.",
+      "diagnostic_explanation": "Luôn kiểm tra đủ mọi trường hợp có thể của cụm \"ít nhất $k$\"."
+    }
+  },
+  {
+    "id": "v2_g11_b29_s2_1",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b29",
+    "stage": 2,
+    "metadata": {
+      "id6": "1D8H2-13",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 16,
+      "source": "SGK KNTT 2026 - Bài 29",
+      "error_tags": [
+        "nham_bieu_do_ven"
+      ]
+    },
+    "prompt": {
+      "text": "Quan sát biểu đồ Ven xác suất dưới đây. Hoàn thiện lời giải tính $P(A)$, $P(B)$, $P(A\\overline{B})$ và $P(\\overline{A \\cup B})$:",
+      "assets": [
+        "/arena_bank/v2/assets/g11-b29_venn_prob.svg"
+      ]
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Lời giải trình bày",
+        "lines": [
+          {
+            "kind": "math",
+            "text": "$P(A) = 0{,}35 + 0{,}15 = \\placeholder[pa]{}$ và $P(B) = 0{,}15 + 0{,}25 = \\placeholder[pb]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Xác suất chỉ $A$ xảy ra: $P(A\\overline{B}) = P(A) - P(AB) = \\placeholder[pab]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Xác suất không biến cố nào xảy ra: $P(\\overline{A\\cup B}) = 1 - 0{,}75 = \\placeholder[pn]{}$."
+          }
+        ],
+        "slots": {
+          "pa": {
+            "accepted": [
+              "0{,}50"
+            ],
+            "bank": [
+              "0{,}50",
+              "0{,}40",
+              "0{,}35",
+              "0{,}25",
+              "0{,}15"
+            ]
+          },
+          "pb": {
+            "accepted": [
+              "0{,}40"
+            ],
+            "bank": [
+              "0{,}50",
+              "0{,}40",
+              "0{,}35",
+              "0{,}25",
+              "0{,}15"
+            ]
+          },
+          "pab": {
+            "accepted": [
+              "0{,}35"
+            ],
+            "bank": [
+              "0{,}50",
+              "0{,}40",
+              "0{,}35",
+              "0{,}25",
+              "0{,}15"
+            ]
+          },
+          "pn": {
+            "accepted": [
+              "0{,}25"
+            ],
+            "bank": [
+              "0{,}50",
+              "0{,}40",
+              "0{,}35",
+              "0{,}25",
+              "0{,}15"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Vòng $A$ gồm hai miền $0{,}35$ và $0{,}15$.",
+      "Vòng $B$ gồm hai miền $0{,}15$ và $0{,}25$.",
+      "Chỉ $A$ là $0{,}35$; ngoài cả hai vòng là $0{,}25$."
+    ],
+    "solution": {
+      "text": "$P(A)=0{,}50$, $P(B)=0{,}40$, $P(A\\overline{B})=0{,}35$, $P(\\overline{A\\cup B})=0{,}25$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Đọc 4 chỉ số trên biểu đồ Ven chuẩn xác!",
+      "diagnostic_explanation": "Cẩn thận đừng nhầm $P(A)=0{,}50$ với miền chỉ $A$ ($0{,}35$)."
+    }
+  },
+  {
+    "id": "v2_g11_b29_s2_2",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b29",
+    "stage": 2,
+    "metadata": {
+      "id6": "1D8V2-3",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "van_dung",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 18,
+      "source": "SGK KNTT 2026 - Bài 29",
+      "error_tags": [
+        "nham_cong_thuc"
+      ]
+    },
+    "prompt": {
+      "text": "Cho hai biến cố $A, B$ có $P(A) = 0{,}6$, $P(B) = 0{,}5$ và $P(AB) = 0{,}3$. Tính xác suất để **đúng một trong hai** biến cố xảy ra:",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Lời giải trình bày",
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Chỉ $A$ xảy ra: $P(A\\overline{B}) = 0{,}6 - 0{,}3 = \\placeholder[aonly]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Chỉ $B$ xảy ra: $P(\\overline{A}B) = 0{,}5 - 0{,}3 = \\placeholder[bonly]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Hai biến cố này xung khắc nên $P(\\text{đúng 1}) = 0{,}3 + 0{,}2 = \\placeholder[ans]{}$."
+          }
+        ],
+        "slots": {
+          "aonly": {
+            "accepted": [
+              "0{,}3"
+            ],
+            "bank": [
+              "0{,}3",
+              "0{,}2",
+              "0{,}5",
+              "0{,}8",
+              "0{,}4"
+            ]
+          },
+          "bonly": {
+            "accepted": [
+              "0{,}2"
+            ],
+            "bank": [
+              "0{,}3",
+              "0{,}2",
+              "0{,}5",
+              "0{,}8",
+              "0{,}4"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "0{,}5"
+            ],
+            "bank": [
+              "0{,}3",
+              "0{,}2",
+              "0{,}5",
+              "0{,}8",
+              "0{,}4"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Công thức nhanh: \"đúng 1 trong 2\" $= P(A\\overline{B}) + P(\\overline{A}B)$.",
+      "$P(A\\overline{B}) = 0{,}6-0{,}3 = 0{,}3$; $P(\\overline{A}B) = 0{,}5-0{,}3 = 0{,}2$.",
+      "Cộng lại được $0{,}5$."
+    ],
+    "solution": {
+      "text": "$P(\\text{đúng 1}) = P(A\\overline{B}) + P(\\overline{A}B) = 0{,}3 + 0{,}2 = 0{,}5$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! Cũng bằng $P(A\\cup B) - P(AB) = 0{,}8 - 0{,}3 = 0{,}5$.",
+      "diagnostic_explanation": "Đừng nhầm \"đúng một\" ($0{,}5$) với \"ít nhất một\" ($P(A\\cup B)=0{,}8$)."
+    }
+  },
+  {
+    "id": "v2_g11_b29_s2_3",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b29",
+    "stage": 2,
+    "metadata": {
+      "id6": "1D8V2-4",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "van_dung",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 18,
+      "source": "SGK KNTT 2026 - Bài 29",
+      "error_tags": [
+        "nham_bien_co_doi"
+      ]
+    },
+    "prompt": {
+      "text": "Cho $P(A) = 0{,}52$, $P(B) = 0{,}38$ và $P(\\overline{A \\cup B}) = 0{,}24$. Hãy tính $P(A \\cup B)$ và $P(AB)$:",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Lời giải trình bày",
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Dùng biến cố đối: $P(A \\cup B) = 1 - P(\\overline{A \\cup B}) = 1 - 0{,}24 = \\placeholder[pu]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Suy ra $P(AB) = P(A) + P(B) - P(A \\cup B) = 0{,}52 + 0{,}38 - 0{,}76 = \\placeholder[pab]{}$."
+          }
+        ],
+        "slots": {
+          "pu": {
+            "accepted": [
+              "0{,}76"
+            ],
+            "bank": [
+              "0{,}76",
+              "0{,}14",
+              "0{,}90",
+              "0{,}24",
+              "0{,}10"
+            ]
+          },
+          "pab": {
+            "accepted": [
+              "0{,}14"
+            ],
+            "bank": [
+              "0{,}76",
+              "0{,}14",
+              "0{,}90",
+              "0{,}24",
+              "0{,}10"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Tính $P(A\\cup B)$ từ $1 - 0{,}24 = 0{,}76$.",
+      "Cộng $0{,}52 + 0{,}38 = 0{,}90$.",
+      "Trừ $0{,}90 - 0{,}76 = 0{,}14$."
+    ],
+    "solution": {
+      "text": "$P(A\\cup B) = 0{,}76$ và $P(AB) = 0{,}90 - 0{,}76 = 0{,}14$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Rất nhanh gọn! Phối hợp biến cố đối + công thức cộng cực mượt.",
+      "diagnostic_explanation": "Kiểm tra tổng: $0{,}38 + 0{,}14 + 0{,}24 + 0{,}24 = 1$."
+    }
+  },
+  {
+    "id": "v2_g11_b29_s2_4",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b29",
+    "stage": 2,
+    "metadata": {
+      "id6": "1D8V2-5",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "van_dung",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 18,
+      "source": "SGK KNTT 2026 - Bài 29",
+      "error_tags": [
+        "nham_cong_thuc"
+      ]
+    },
+    "prompt": {
+      "text": "Biết $P(A\\overline{B}) = 0{,}20$, $P(\\overline{A}B) = 0{,}35$ và $P(A \\cup B) = 0{,}80$. Tìm $P(AB)$ và $P(A)$:",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Lời giải trình bày",
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Vì $A\\cup B$ là hợp 3 miền xung khắc $A\\overline{B},\\; AB,\\; \\overline{A}B$ nên $P(AB) = 0{,}80 - (0{,}20 + 0{,}35) = \\placeholder[pab]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Do đó $P(A) = P(A\\overline{B}) + P(AB) = 0{,}20 + 0{,}25 = \\placeholder[pa]{}$."
+          }
+        ],
+        "slots": {
+          "pab": {
+            "accepted": [
+              "0{,}25"
+            ],
+            "bank": [
+              "0{,}25",
+              "0{,}45",
+              "0{,}55",
+              "0{,}60",
+              "0{,}15"
+            ]
+          },
+          "pa": {
+            "accepted": [
+              "0{,}45"
+            ],
+            "bank": [
+              "0{,}25",
+              "0{,}45",
+              "0{,}55",
+              "0{,}60",
+              "0{,}15"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Tách $A\\cup B$ thành 3 mảnh không giao nhau: chỉ $A$, cả hai, chỉ $B$.",
+      "Tổng 2 mảnh ngoài: $0{,}20 + 0{,}35 = 0{,}55 \\Rightarrow P(AB) = 0{,}25$.",
+      "Vòng $A$ = chỉ $A$ + chung = $0{,}20 + 0{,}25 = 0{,}45$."
+    ],
+    "solution": {
+      "text": "$P(AB) = 0{,}25$ và $P(A) = 0{,}20 + 0{,}25 = 0{,}45$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Cách tách 3 mảnh Ven giải mọi bài toán ngược cực dễ!",
+      "diagnostic_explanation": "Cẩn thận đừng quên cộng thêm $P(AB)$ khi tính $P(A)$."
+    }
+  },
+  {
+    "id": "v2_g11_b29_s2_5",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b29",
+    "stage": 2,
+    "metadata": {
+      "id6": "1D8V2-6",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "van_dung",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 18,
+      "source": "SGK KNTT 2026 - Bài 29",
+      "error_tags": [
+        "dem_trung_phan_tu"
+      ]
+    },
+    "prompt": {
+      "text": "Chọn ngẫu nhiên $1$ số tự nhiên từ $1$ đến $50$. Gọi $A$: \"chia hết cho $2$\", $B$: \"chia hết cho $5$\". Tính xác suất số được chọn **chỉ chia hết cho đúng $1$ trong $2$ số** $2$ hoặc $5$:",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Lời giải trình bày",
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Từ $1$ đến $50$: $n(A) = 25$, $n(B) = \\placeholder[nb]{}$, $n(AB) = \\placeholder[nab]{}$ (chia hết cho $10$)."
+          },
+          {
+            "kind": "math",
+            "text": "Suy ra $P(A\\overline{B}) = \\dfrac{25 - 5}{50} = \\dfrac{20}{50}$ và $P(\\overline{A}B) = \\dfrac{10 - 5}{50} = \\dfrac{5}{50}$."
+          },
+          {
+            "kind": "math",
+            "text": "Vậy xác suất cần tìm là $\\dfrac{20 + 5}{50} = \\placeholder[ans]{}$."
+          }
+        ],
+        "slots": {
+          "nb": {
+            "accepted": [
+              "10"
+            ],
+            "bank": [
+              "10",
+              "5",
+              "\\dfrac{1}{2}",
+              "\\dfrac{3}{5}",
+              "25",
+              "\\dfrac{2}{5}"
+            ]
+          },
+          "nab": {
+            "accepted": [
+              "5"
+            ],
+            "bank": [
+              "10",
+              "5",
+              "\\dfrac{1}{2}",
+              "\\dfrac{3}{5}",
+              "25",
+              "\\dfrac{2}{5}"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "\\dfrac{1}{2}"
+            ],
+            "bank": [
+              "10",
+              "5",
+              "\\dfrac{1}{2}",
+              "\\dfrac{3}{5}",
+              "25",
+              "\\dfrac{2}{5}"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Từ $1..50$: có $10$ bội của $5$ và $5$ bội của $10$.",
+      "Chỉ chia hết cho $2$: $25 - 5 = 20$. Chỉ chia hết cho $5$: $10 - 5 = 5$.",
+      "Tổng cộng $25/50 = \\dfrac{1}{2}$."
+    ],
+    "solution": {
+      "text": "$n(A\\overline{B})=20$, $n(\\overline{A}B)=5 \\Rightarrow P = \\dfrac{25}{50} = \\dfrac{1}{2}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Quá sắc nét! Tách rời 2 miền là không bao giờ sai.",
+      "diagnostic_explanation": "Nếu đề hỏi \"chia hết cho $2$ **hoặc** $5$\" thì ra $\\dfrac{30}{50}=\\dfrac{3}{5}$, khác với \"đúng $1$ trong $2$\"!"
+    }
+  },
+  {
+    "id": "v2_g11_b29_s2_6",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b29",
+    "stage": 2,
+    "metadata": {
+      "id6": "1D8H2-14",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "thong_hieu",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 16,
+      "source": "SGK KNTT 2026 - Bài 29",
+      "error_tags": [
+        "nham_xung_khac"
+      ]
+    },
+    "prompt": {
+      "text": "Cho hai biến cố **xung khắc** $A, B$ biết $P(A) = 0{,}4$ và $P(A \\cup B) = 0{,}75$. Tính $P(B)$ và $P(\\overline{B})$:",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Lời giải trình bày",
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Do $A, B$ xung khắc nên $P(A \\cup B) = P(A) + P(B) \\Rightarrow P(B) = 0{,}75 - 0{,}4 = \\placeholder[pb]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Xác suất biến cố đối: $P(\\overline{B}) = 1 - P(B) = \\placeholder[pnb]{}$."
+          }
+        ],
+        "slots": {
+          "pb": {
+            "accepted": [
+              "0{,}35"
+            ],
+            "bank": [
+              "0{,}35",
+              "0{,}65",
+              "0{,}25",
+              "0{,}40",
+              "0{,}60"
+            ]
+          },
+          "pnb": {
+            "accepted": [
+              "0{,}65"
+            ],
+            "bank": [
+              "0{,}35",
+              "0{,}65",
+              "0{,}25",
+              "0{,}40",
+              "0{,}60"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Vì xung khắc nên chỉ cần trừ $P(A\\cup B) - P(A)$.",
+      "$P(B) = 0{,}75 - 0{,}4 = 0{,}35$.",
+      "$P(\\overline{B}) = 1 - 0{,}35 = 0{,}65$."
+    ],
+    "solution": {
+      "text": "$P(B) = 0{,}35$ và $P(\\overline{B}) = 0{,}65$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Gọn gàng chuẩn SGK!",
+      "diagnostic_explanation": "Lưu ý $P(A)+P(B)=0{,}75 < 1$ hoàn toàn hợp lệ."
+    }
+  },
+  {
+    "id": "v2_g11_b29_s2_7",
+    "type": "swipe_true_false",
+    "status": "published",
+    "topic_id": "g11-b29",
+    "stage": 2,
+    "metadata": {
+      "id6": "1D8V2-7",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "van_dung",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 20,
+      "source": "SGK KNTT 2026 - Bài 29",
+      "error_tags": [
+        "nham_cong_thuc"
+      ]
+    },
+    "prompt": {
+      "text": "Cho hai biến cố $A, B$ có $P(A) = 0{,}65$; $P(B) = 0{,}45$ và $P(AB) = 0{,}25$. Hoàn thiện bảng tính xác suất trước khi quẹt **Đúng / Sai**:",
+      "assets": []
+    },
+    "interaction_data": {
+      "proof_gate": {
+        "title": "Hoàn thiện các xác suất cơ bản",
+        "lines": [
+          {
+            "kind": "math",
+            "text": "$P(A \\cup B) = 0{,}65 + 0{,}45 - 0{,}25 = \\placeholder[pu]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "$P(A\\overline{B}) = 0{,}65 - 0{,}25 = \\placeholder[aonly]{}$ ; $P(\\overline{A}B) = 0{,}45 - 0{,}25 = \\placeholder[bonly]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "$P(\\overline{A \\cup B}) = 1 - 0{,}85 = \\placeholder[pn]{}$."
+          }
+        ],
+        "slots": {
+          "pu": {
+            "accepted": [
+              "0{,}85"
+            ],
+            "bank": [
+              "0{,}85",
+              "0{,}40",
+              "0{,}20",
+              "0{,}15",
+              "0{,}60"
+            ]
+          },
+          "aonly": {
+            "accepted": [
+              "0{,}40"
+            ],
+            "bank": [
+              "0{,}85",
+              "0{,}40",
+              "0{,}20",
+              "0{,}15",
+              "0{,}60"
+            ]
+          },
+          "bonly": {
+            "accepted": [
+              "0{,}20"
+            ],
+            "bank": [
+              "0{,}85",
+              "0{,}40",
+              "0{,}20",
+              "0{,}15",
+              "0{,}60"
+            ]
+          },
+          "pn": {
+            "accepted": [
+              "0{,}15"
+            ],
+            "bank": [
+              "0{,}85",
+              "0{,}40",
+              "0{,}20",
+              "0{,}15",
+              "0{,}60"
+            ]
+          }
+        }
+      },
+      "statements": [
+        {
+          "stmt_id": "a",
+          "text": "Xác suất ít nhất một trong hai biến cố xảy ra là $0{,}85$.",
+          "is_true": true
+        },
+        {
+          "stmt_id": "b",
+          "text": "Xác suất để đúng một trong hai biến cố xảy ra là $0{,}60$.",
+          "is_true": true
+        },
+        {
+          "stmt_id": "c",
+          "text": "Hai biến cố $A$ và $B$ là xung khắc.",
+          "is_true": false
+        },
+        {
+          "stmt_id": "d",
+          "text": "Xác suất cả hai biến cố đều không xảy ra là $0{,}15$.",
+          "is_true": true
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Tính trước 4 con số: $P(A\\cup B)=0{,}85$, chỉ $A=0{,}40$, chỉ $B=0{,}20$, ngoài $=0{,}15$.",
+      "Đúng 1 biến cố = $0{,}40 + 0{,}20 = 0{,}60$.",
+      "$P(AB)=0{,}25 > 0$ nên chắc chắn không xung khắc."
+    ],
+    "solution": {
+      "text": "(a) Đúng, (b) Đúng ($0{,}40+0{,}20$), (c) Sai ($P(AB)=0{,}25\\ne 0$), (d) Đúng.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Hoàn hảo cả phần tính toán lẫn 4 mệnh đề Đúng/Sai!",
+      "diagnostic_explanation": "Dựng xong 4 miền xác suất thì mọi câu hỏi phụ đều đọc trong 2 giây."
+    }
+  },
+  {
+    "id": "v2_g11_b29_s3_1",
+    "type": "spot_the_mistake",
+    "status": "published",
+    "topic_id": "g11-b29",
+    "stage": 3,
+    "metadata": {
+      "id6": "1D8V3-1",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "van_dung",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 18,
+      "source": "SGK KNTT 2026 - Bài 29",
+      "error_tags": [
+        "nham_xung_khac"
+      ]
+    },
+    "prompt": {
+      "text": "Xét lời giải: *\"Biết $P(A)=0{,}7$, $P(B)=0{,}6$, $P(AB)=0{,}4$. Tính $P(A\\cup B)$.\"* **Bài giải này sai từ bước nào?**",
+      "assets": []
+    },
+    "interaction_data": {
+      "solution_lines": [
+        {
+          "id": "l1",
+          "content": "Bước 1: Ghi lại giả thiết $P(A)=0{,}7$, $P(B)=0{,}6$, $P(AB)=0{,}4$."
+        },
+        {
+          "id": "l2",
+          "content": "Bước 2: Áp dụng công thức cộng: $P(A \\cup B) = P(A) + P(B) = 0{,}7 + 0{,}6 = 1{,}3$."
+        },
+        {
+          "id": "l3",
+          "content": "Bước 3: Kết luận $P(A \\cup B) = 1{,}3$."
+        }
+      ],
+      "mistake_line_id": "l2",
+      "corrected_line": "Bước 2: Phải trừ phần giao: $P(A \\cup B) = 0{,}7 + 0{,}6 - 0{,}4 = 0{,}9$."
+    },
+    "socratic_hints": [
+      "Bước 1 chỉ ghi lại giả thiết.",
+      "Nhìn kết quả $1{,}3 > 1$ là thấy báo động đỏ ngay!",
+      "Bước 2 quên trừ $P(AB) = 0{,}4$."
+    ],
+    "solution": {
+      "text": "Sai từ Bước 2: $P(A\\cup B) = 0{,}7 + 0{,}6 - 0{,}4 = 0{,}9$ (xác suất không bao giờ vượt quá $1$!).",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Bắt lỗi nhanh như chớp! Cứ thấy xác suất $> 1$ là biết quên trừ giao.",
+      "diagnostic_explanation": "Thói quen kiểm tra $0 \\le P \\le 1$ giúp phát hiện lỗi ngay tức thì."
+    }
+  },
+  {
+    "id": "v2_g11_b29_s3_2",
+    "type": "spot_the_mistake",
+    "status": "published",
+    "topic_id": "g11-b29",
+    "stage": 3,
+    "metadata": {
+      "id6": "1D8V3-2",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "van_dung",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 18,
+      "source": "SGK KNTT 2026 - Bài 29",
+      "error_tags": [
+        "dem_trung_phan_tu"
+      ]
+    },
+    "prompt": {
+      "text": "Xét lời giải: *\"Rút 1 lá từ bộ bài 52 lá. Tính xác suất được lá chất Cơ ($A$) hoặc lá hình J/Q/K ($B$).\"* **Bài giải này sai từ bước nào?**",
+      "assets": []
+    },
+    "interaction_data": {
+      "solution_lines": [
+        {
+          "id": "l1",
+          "content": "Bước 1: Bộ bài có $13$ lá Cơ nên $P(A) = \\dfrac{13}{52}$."
+        },
+        {
+          "id": "l2",
+          "content": "Bước 2: Bộ bài có $12$ lá J, Q, K nên $P(B) = \\dfrac{12}{52}$."
+        },
+        {
+          "id": "l3",
+          "content": "Bước 3: Hai biến cố xung khắc nên $P(A \\cup B) = \\dfrac{13}{52} + \\dfrac{12}{52} = \\dfrac{25}{52}$."
+        }
+      ],
+      "mistake_line_id": "l3",
+      "corrected_line": "Bước 3: Giao $AB$ gồm $3$ lá (J Cơ, Q Cơ, K Cơ) nên $P(A \\cup B) = \\dfrac{13 + 12 - 3}{52} = \\dfrac{22}{52} = \\dfrac{11}{26}$."
+    },
+    "socratic_hints": [
+      "Có $13$ lá Cơ (Bước 1 đúng) và $4\\cdot 3 = 12$ lá J, Q, K (Bước 2 đúng).",
+      "Thử hỏi: lá **J Cơ** thuộc biến cố nào?",
+      "J Cơ, Q Cơ, K Cơ thuộc cả hai $\\Rightarrow$ không xung khắc!"
+    ],
+    "solution": {
+      "text": "Sai từ Bước 3: $A, B$ có $3$ lá chung (J, Q, K Cơ) nên đáp án đúng là $\\dfrac{22}{52} = \\dfrac{11}{26}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Soi cực tinh! Đã bắt gọn 3 lá hình chất Cơ bị đếm trùng.",
+      "diagnostic_explanation": "Khi tính xác suất bài Tây, luôn tự hỏi: \"chất đó có chứa lá số/hình đang xét không?\""
+    }
+  },
+  {
+    "id": "v2_g11_b29_s3_3",
+    "type": "ordering_steps",
+    "status": "published",
+    "topic_id": "g11-b29",
+    "stage": 3,
+    "metadata": {
+      "id6": "1D8V3-3",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "van_dung",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 16,
+      "source": "SGK KNTT 2026 - Bài 29",
+      "error_tags": [
+        "thieu_buoc"
+      ]
+    },
+    "prompt": {
+      "text": "Sắp xếp **4 bước chuẩn** để tính xác suất hợp $P(A \\cup B)$ bằng công thức cộng:",
+      "assets": []
+    },
+    "interaction_data": {
+      "steps": [
+        {
+          "id": "st1",
+          "content": "Gọi tên rõ ràng hai biến cố $A$, $B$ và biểu diễn biến cố cần tính."
+        },
+        {
+          "id": "st2",
+          "content": "Tính riêng $P(A)$, $P(B)$ và kiểm tra xem $A, B$ có xung khắc không."
+        },
+        {
+          "id": "st3",
+          "content": "Nếu không xung khắc, tìm thêm xác suất giao $P(AB)$."
+        },
+        {
+          "id": "st4",
+          "content": "Áp dụng công thức cộng $P(A\\cup B) = P(A) + P(B) - P(AB)$ và rút gọn."
+        }
+      ],
+      "correct_order": [
+        "st1",
+        "st2",
+        "st3",
+        "st4"
+      ]
+    },
+    "socratic_hints": [
+      "Đầu tiên phải đặt tên biến cố $A, B$.",
+      "Tiếp theo tính $P(A), P(B)$ và kiểm tra xung khắc.",
+      "Tính $P(AB)$ nếu cần, cuối cùng mới thay vào công thức cộng."
+    ],
+    "solution": {
+      "text": "Trình tự 4 bước chuẩn: gọi biến cố $\\to$ tính $P(A), P(B)$ & xét xung khắc $\\to$ tìm $P(AB)$ $\\to$ áp dụng công thức cộng.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Lộ trình giải sạch đẹp, không bao giờ bỏ sót bước kiểm tra giao!",
+      "diagnostic_explanation": "Bước xét xung khắc giúp quyết định ngay có cần trừ $P(AB)$ hay không."
+    }
+  },
+  {
+    "id": "v2_g11_b29_s3_4",
+    "type": "noise_filter_sufficiency",
+    "status": "published",
+    "topic_id": "g11-b29",
+    "stage": 3,
+    "metadata": {
+      "id6": "1D8V3-4",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "van_dung",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 16,
+      "source": "SGK KNTT 2026 - Bài 29",
+      "error_tags": [
+        "loc_nhieu"
+      ]
+    },
+    "prompt": {
+      "text": "Chạm chọn **đúng các dữ kiện cần thiết** để tính xác suất sản phẩm có **ít nhất một lỗi** (lỗi ngoại hình $A$ hoặc lỗi kỹ thuật $B$):",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "select_essential",
+      "segments": [
+        {
+          "id": "s1",
+          "text": "Tỉ lệ sản phẩm lỗi ngoại hình là $P(A) = 0{,}10$.",
+          "is_essential": true
+        },
+        {
+          "id": "s2",
+          "text": "Dây chuyền sản xuất chạy $3$ ca mỗi ngày.",
+          "is_essential": false
+        },
+        {
+          "id": "s3",
+          "text": "Tỉ lệ lỗi kỹ thuật là $P(B) = 0{,}06$ và cả hai lỗi là $P(AB) = 0{,}02$.",
+          "is_essential": true
+        },
+        {
+          "id": "s4",
+          "text": "Mỗi sản phẩm bán ra giá $250\\,000$ đồng.",
+          "is_essential": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Muốn tính $P(A\\cup B)$, chỉ cần đúng 3 giá trị $P(A)$, $P(B)$ và $P(AB)$.",
+      "Số ca làm việc và giá bán là thông tin gây nhiễu.",
+      "Chọn s1 và s3."
+    ],
+    "solution": {
+      "text": "Chỉ cần s1 và s3, tính được ngay $P(A\\cup B) = 0{,}10 + 0{,}06 - 0{,}02 = 0{,}14$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Lọc sạch thông tin nhiễu trong 3 giây!",
+      "diagnostic_explanation": "Với bài toán xác suất thực tế, gạch chân đúng các con số tỉ lệ/xác suất."
+    }
+  },
+  {
+    "id": "v2_g11_b29_s3_5",
+    "type": "counterexample_hunter",
+    "status": "published",
+    "topic_id": "g11-b29",
+    "stage": 3,
+    "metadata": {
+      "id6": "1D8V3-5",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "van_dung",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 18,
+      "source": "SGK KNTT 2026 - Bài 29",
+      "error_tags": [
+        "nham_cong_thuc"
+      ]
+    },
+    "prompt": {
+      "text": "Xét nhận định sai: *\"Với mọi hai biến cố $A, B$, ta luôn có $P(A \\cup B) = P(A) + P(B)$.\"* Hãy chọn **phản ví dụ đúng nhất** để bác bỏ:",
+      "assets": []
+    },
+    "interaction_data": {
+      "false_claim": "Mọi cặp biến cố đều thỏa $P(A \\cup B) = P(A) + P(B)$.",
+      "candidates": [
+        {
+          "id": "c1",
+          "is_counterexample": true,
+          "content": "Gieo $1$ xúc xắc: $A$: mặt chẵn ($\\dfrac{1}{2}$), $B$: mặt lớn hơn $3$ ($\\dfrac{1}{2}$) vì $P(A\\cup B)=\\dfrac{4}{6} \\ne 1$"
+        },
+        {
+          "id": "c2",
+          "is_counterexample": false,
+          "content": "Gieo $1$ xúc xắc: $A$: mặt chẵn ($\\dfrac{1}{2}$), $B$: mặt lẻ ($\\dfrac{1}{2}$)"
+        },
+        {
+          "id": "c3",
+          "is_counterexample": false,
+          "content": "Gieo $1$ xúc xắc: $A$: mặt $1$ ($\\dfrac{1}{6}$), $B$: mặt $6$ ($\\dfrac{1}{6}$)"
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Phản ví dụ phải là cặp $A, B$ có $P(AB) > 0$.",
+      "c2 và c3 đều xung khắc nên công thức rút gọn vẫn đúng!",
+      "Ở c1: $AB = \\{4; 6\\} \\Rightarrow P(AB) = \\dfrac{2}{6}$, nên $P(A\\cup B) = \\dfrac{4}{6} \\ne 1$."
+    ],
+    "solution": {
+      "text": "Chọn c1: $P(A)+P(B)=1$ nhưng $A\\cup B = \\{2;4;5;6\\}$ chỉ có xác suất $\\dfrac{4}{6}=\\dfrac{2}{3}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Phản ví dụ thuyết phục tuyệt đối!",
+      "diagnostic_explanation": "Cứ chỉ ra 1 trường hợp giao khác rỗng có xác suất dương là bác bỏ xong."
+    }
+  },
+  {
+    "id": "v2_g11_b29_s3_6",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b29",
+    "stage": 3,
+    "metadata": {
+      "id6": "1D8V3-6",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "van_dung",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 20,
+      "source": "SGK KNTT 2026 - Bài 29",
+      "error_tags": [
+        "bai_toan_thuc_te"
+      ]
+    },
+    "prompt": {
+      "text": "Một lô hàng có $P(\\text{lỗi A}) = 0{,}12$, $P(\\text{lỗi B}) = 0{,}08$ và $P(\\text{cả hai lỗi}) = 0{,}03$. Hoàn thiện lời giải tính xác suất sản phẩm **đạt chuẩn** (không lỗi nào) và **bị đúng $1$ lỗi**:",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Lời giải trình bày",
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Xác suất bị ít nhất một lỗi: $P(A \\cup B) = 0{,}12 + 0{,}08 - 0{,}03 = \\placeholder[pu]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Xác suất sản phẩm đạt chuẩn: $P(\\overline{A \\cup B}) = 1 - 0{,}17 = \\placeholder[ok]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Xác suất bị đúng $1$ lỗi: $P(A\\overline{B}) + P(\\overline{A}B) = 0{,}17 - 0{,}03 = \\placeholder[one]{}$."
+          }
+        ],
+        "slots": {
+          "pu": {
+            "accepted": [
+              "0{,}17"
+            ],
+            "bank": [
+              "0{,}17",
+              "0{,}83",
+              "0{,}14",
+              "0{,}20",
+              "0{,}80"
+            ]
+          },
+          "ok": {
+            "accepted": [
+              "0{,}83"
+            ],
+            "bank": [
+              "0{,}17",
+              "0{,}83",
+              "0{,}14",
+              "0{,}20",
+              "0{,}80"
+            ]
+          },
+          "one": {
+            "accepted": [
+              "0{,}14"
+            ],
+            "bank": [
+              "0{,}17",
+              "0{,}83",
+              "0{,}14",
+              "0{,}20",
+              "0{,}80"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "$P(A\\cup B) = 0{,}12 + 0{,}08 - 0{,}03 = 0{,}17$.",
+      "Đạt chuẩn = biến cố đối của \"có ít nhất 1 lỗi\" = $1 - 0{,}17 = 0{,}83$.",
+      "Đúng 1 lỗi = (ít nhất 1 lỗi) $-$ (cả 2 lỗi) = $0{,}17 - 0{,}03 = 0{,}14$."
+    ],
+    "solution": {
+      "text": "$P(A\\cup B)=0{,}17$; $P(\\text{đạt chuẩn})=0{,}83$; $P(\\text{đúng 1 lỗi})=0{,}14$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Cách trừ $P(A\\cup B) - P(AB)$ cho \"đúng 1 lỗi\" nhanh gấp đôi!",
+      "diagnostic_explanation": "Ba nhóm (không lỗi $0{,}83$ + đúng 1 lỗi $0{,}14$ + cả 2 lỗi $0{,}03$) cộng lại vừa khít $1$."
+    }
+  },
+  {
+    "id": "v2_g11_b29_s3_7",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b29",
+    "stage": 3,
+    "metadata": {
+      "id6": "1D8V3-7",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "van_dung",
+      "content_focus": "ly_thuyet",
+      "xp_reward": 20,
+      "source": "SGK KNTT 2026 - Bài 29",
+      "error_tags": [
+        "nham_xung_khac"
+      ]
+    },
+    "prompt": {
+      "text": "Một hộp chỉ gồm $4$ màu bi: trắng, đen, đỏ, xanh. Lấy ngẫu nhiên $1$ viên. Biết $P(\\text{trắng}) = 0{,}25$, $P(\\text{đen}) = 0{,}30$, $P(\\text{đỏ}) = 0{,}20$. Tính $P(\\text{xanh})$ và xác suất không lấy trúng bi đen:",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Lời giải trình bày",
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Bốn biến cố chọn màu đôi một xung khắc và phủ kín $\\Omega$, nên $P(\\text{xanh}) = 1 - (0{,}25 + 0{,}30 + 0{,}20) = \\placeholder[px]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Xác suất không lấy trúng bi đen là $P(\\text{trắng}) + P(\\text{đỏ}) + P(\\text{xanh}) = 1 - 0{,}30 = \\placeholder[pnd]{}$."
+          }
+        ],
+        "slots": {
+          "px": {
+            "accepted": [
+              "0{,}25"
+            ],
+            "bank": [
+              "0{,}25",
+              "0{,}70",
+              "0{,}75",
+              "0{,}30",
+              "0{,}20"
+            ]
+          },
+          "pnd": {
+            "accepted": [
+              "0{,}70"
+            ],
+            "bank": [
+              "0{,}25",
+              "0{,}70",
+              "0{,}75",
+              "0{,}30",
+              "0{,}20"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Tổng xác suất 4 màu bi phải bằng $1$.",
+      "$0{,}25 + 0{,}30 + 0{,}20 = 0{,}75 \\Rightarrow P(\\text{xanh}) = 0{,}25$.",
+      "Không lấy trúng đen = $1 - 0{,}30 = 0{,}70$."
+    ],
+    "solution": {
+      "text": "$P(\\text{xanh}) = 0{,}25$ và $P(\\text{không phải đen}) = 0{,}70$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! Mở rộng công thức cộng cho nhiều biến cố xung khắc đôi một.",
+      "diagnostic_explanation": "Kiểm tra nhanh: $0{,}25 + 0{,}30 + 0{,}20 + 0{,}25 = 1$."
+    }
+  },
+  {
+    "id": "v2_g11_b29_s4_1",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b29",
+    "stage": 4,
+    "metadata": {
+      "id6": "1D8C2-1",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "van_dung_cao",
+      "content_focus": "van_dung",
+      "xp_reward": 24,
+      "source": "Phát triển từ SGK KNTT 2026 - Bài 29",
+      "error_tags": [
+        "bay_mien_gia_tri"
+      ]
+    },
+    "prompt": {
+      "text": "Cho hai biến cố $A, B$ có $P(A) = 0{,}7$ và $P(B) = 0{,}6$. Tìm **giá trị nhỏ nhất** và **giá trị lớn nhất** có thể có của $P(AB)$:",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Lời giải trình bày",
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Từ $P(A \\cup B) = 0{,}7 + 0{,}6 - P(AB) \\le 1$, suy ra $P(AB) \\ge \\placeholder[minv]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Mặt khác $AB \\subset A$ và $AB \\subset B$, nên $P(AB) \\le \\min(0{,}7;\\, 0{,}6) = \\placeholder[maxv]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Vậy $P(AB) \\in [0{,}3;\\, 0{,}6]$ (tổng $\\min + \\max = \\placeholder[sumv]{}$)."
+          }
+        ],
+        "slots": {
+          "minv": {
+            "accepted": [
+              "0{,}3"
+            ],
+            "bank": [
+              "0{,}3",
+              "0{,}6",
+              "0{,}9",
+              "0{,}7",
+              "0{,}1",
+              "1"
+            ]
+          },
+          "maxv": {
+            "accepted": [
+              "0{,}6"
+            ],
+            "bank": [
+              "0{,}3",
+              "0{,}6",
+              "0{,}9",
+              "0{,}7",
+              "0{,}1",
+              "1"
+            ]
+          },
+          "sumv": {
+            "accepted": [
+              "0{,}9"
+            ],
+            "bank": [
+              "0{,}3",
+              "0{,}6",
+              "0{,}9",
+              "0{,}7",
+              "0{,}1",
+              "1"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Dùng $P(A\\cup B) \\le 1$: $1{,}3 - P(AB) \\le 1 \\Rightarrow P(AB) \\ge 0{,}3$.",
+      "Vì giao nằm gọn trong cả hai tập, xác suất giao không thể lớn hơn cái nhỏ hơn ($0{,}6$).",
+      "Tổng $0{,}3 + 0{,}6 = 0{,}9$."
+    ],
+    "solution": {
+      "text": "$0{,}3 \\le P(AB) \\le 0{,}6$, nên $\\min = 0{,}3$, $\\max = 0{,}6$, tổng $= 0{,}9$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Kỹ thuật chặn cực trị xác suất quá đẹp!",
+      "diagnostic_explanation": "Bất đẳng thức này hay xuất hiện trong các câu hỏi vận dụng cao THPTQG."
+    }
+  },
+  {
+    "id": "v2_g11_b29_s4_2",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b29",
+    "stage": 4,
+    "metadata": {
+      "id6": "1D8C2-2",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "van_dung_cao",
+      "content_focus": "van_dung",
+      "xp_reward": 24,
+      "source": "Phát triển từ SGK KNTT 2026 - Bài 29",
+      "error_tags": [
+        "tham_so_m"
+      ]
+    },
+    "prompt": {
+      "text": "Cho hai biến cố **xung khắc** $A, B$ có $P(A) = 0{,}3m + 0{,}1$ và $P(B) = 0{,}2m + 0{,}15$. Tìm tham số $m$ sao cho $P(A \\cup B) = 0{,}75$:",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Lời giải trình bày",
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Do $A, B$ xung khắc nên $P(A \\cup B) = P(A) + P(B) = \\placeholder[coef]{}m + 0{,}25$."
+          },
+          {
+            "kind": "math",
+            "text": "Theo giả thiết: $0{,}5m + 0{,}25 = 0{,}75 \\Leftrightarrow 0{,}5m = \\placeholder[rhs]{} \\Leftrightarrow m = \\placeholder[ans]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Thử lại: $P(A) = 0{,}4 \\in [0;1]$, $P(B) = 0{,}35 \\in [0;1]$ (thỏa mãn)."
+          }
+        ],
+        "slots": {
+          "coef": {
+            "accepted": [
+              "0{,}5"
+            ],
+            "bank": [
+              "0{,}5",
+              "1",
+              "0{,}25",
+              "2",
+              "0{,}6"
+            ]
+          },
+          "rhs": {
+            "accepted": [
+              "0{,}5"
+            ],
+            "bank": [
+              "0{,}5",
+              "1",
+              "0{,}25",
+              "2",
+              "0{,}6"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "1"
+            ],
+            "bank": [
+              "0{,}5",
+              "1",
+              "0{,}25",
+              "2",
+              "0{,}6"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Cộng hệ số $m$: $0{,}3m + 0{,}2m = 0{,}5m$; cộng số: $0{,}1 + 0{,}15 = 0{,}25$.",
+      "Giải $0{,}5m = 0{,}75 - 0{,}25 = 0{,}5$.",
+      "Thử lại điều kiện $0 \\le P(A), P(B) \\le 1$."
+    ],
+    "solution": {
+      "text": "$0{,}5m + 0{,}25 = 0{,}75 \\Rightarrow m = 1$ (kiểm tra $P(A)=0{,}4, P(B)=0{,}35$ đều hợp lệ).",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Hoàn chỉnh cả bước thử lại điều kiện xác suất!",
+      "diagnostic_explanation": "Mọi bài tham số $m$ xác suất đều phải kiểm tra $0 \\le P \\le 1$ sau khi giải."
+    }
+  },
+  {
+    "id": "v2_g11_b29_s4_3",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b29",
+    "stage": 4,
+    "metadata": {
+      "id6": "1D8C2-3",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "van_dung_cao",
+      "content_focus": "van_dung",
+      "xp_reward": 24,
+      "source": "Phát triển từ SGK KNTT 2026 - Bài 29",
+      "error_tags": [
+        "tham_so_m"
+      ]
+    },
+    "prompt": {
+      "text": "Cho hai biến cố $A, B$ có $P(A) = 0{,}6$; $P(B) = 0{,}5$; $P(AB) = 0{,}2m - 0{,}1$. Tìm tham số $m$ sao cho $P(A \\cup B) = 0{,}8$:",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Lời giải trình bày",
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Từ công thức cộng: $P(AB) = P(A) + P(B) - P(A \\cup B) = 0{,}6 + 0{,}5 - 0{,}8 = \\placeholder[pab]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Suy ra $0{,}2m - 0{,}1 = 0{,}3 \\Leftrightarrow 0{,}2m = \\placeholder[rhs]{} \\Leftrightarrow m = \\placeholder[ans]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Kiểm tra $P(AB) = 0{,}3 \\le \\min(0{,}6;\\,0{,}5)$ (thỏa mãn)."
+          }
+        ],
+        "slots": {
+          "pab": {
+            "accepted": [
+              "0{,}3"
+            ],
+            "bank": [
+              "0{,}3",
+              "0{,}4",
+              "2",
+              "1",
+              "0{,}2"
+            ]
+          },
+          "rhs": {
+            "accepted": [
+              "0{,}4"
+            ],
+            "bank": [
+              "0{,}3",
+              "0{,}4",
+              "2",
+              "1",
+              "0{,}2"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "2"
+            ],
+            "bank": [
+              "0{,}3",
+              "0{,}4",
+              "2",
+              "1",
+              "0{,}2"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Tính trước $P(AB) = 1{,}1 - 0{,}8 = 0{,}3$.",
+      "Giải phương trình $0{,}2m = 0{,}3 + 0{,}1 = 0{,}4$.",
+      "Suy ra $m = 2$."
+    ],
+    "solution": {
+      "text": "$P(AB) = 0{,}3 \\Rightarrow 0{,}2m - 0{,}1 = 0{,}3 \\Rightarrow m = 2$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Rất chắc tay! Tìm $P(AB)$ trước giúp phương trình ngắn hơn hẳn.",
+      "diagnostic_explanation": "Kiểm tra lại: $m=2 \\Rightarrow P(AB)=0{,}3 \\Rightarrow P(A\\cup B)=0{,}6+0{,}5-0{,}3=0{,}8$."
+    }
+  },
+  {
+    "id": "v2_g11_b29_s4_4",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b29",
+    "stage": 4,
+    "metadata": {
+      "id6": "1D8V4-1",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "van_dung",
+      "content_focus": "van_dung",
+      "xp_reward": 22,
+      "source": "SGK KNTT 2026 - Bài 29",
+      "error_tags": [
+        "bai_toan_thuc_te"
+      ]
+    },
+    "prompt": {
+      "text": "Khảo sát $200$ khách hàng: $120$ người dùng ứng dụng $A$, $95$ người dùng ứng dụng $B$, và $35$ người **không** dùng ứng dụng nào. Chọn ngẫu nhiên $1$ khách hàng. Tính xác suất người đó dùng **cả hai** ứng dụng:",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Lời giải trình bày",
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Số người dùng ít nhất $1$ ứng dụng: $n(A \\cup B) = 200 - 35 = \\placeholder[nu]{} \\Rightarrow P(A \\cup B) = \\dfrac{165}{200}$."
+          },
+          {
+            "kind": "math",
+            "text": "Ta có $P(A) = \\dfrac{120}{200}$, $P(B) = \\dfrac{95}{200}$."
+          },
+          {
+            "kind": "math",
+            "text": "Suy ra $P(AB) = \\dfrac{120 + 95 - 165}{200} = \\dfrac{\\placeholder[nab]{}}{200} = \\placeholder[ans]{}$."
+          }
+        ],
+        "slots": {
+          "nu": {
+            "accepted": [
+              "165"
+            ],
+            "bank": [
+              "165",
+              "50",
+              "\\dfrac{1}{4}",
+              "215",
+              "\\dfrac{1}{5}",
+              "35"
+            ]
+          },
+          "nab": {
+            "accepted": [
+              "50"
+            ],
+            "bank": [
+              "165",
+              "50",
+              "\\dfrac{1}{4}",
+              "215",
+              "\\dfrac{1}{5}",
+              "35"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "\\dfrac{1}{4}"
+            ],
+            "bank": [
+              "165",
+              "50",
+              "\\dfrac{1}{4}",
+              "215",
+              "\\dfrac{1}{5}",
+              "35"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Dùng biến cố đối để tìm $n(A\\cup B) = 200 - 35 = 165$.",
+      "Áp dụng công thức tìm giao: $120 + 95 - 165 = 50$.",
+      "Rút gọn $\\dfrac{50}{200} = \\dfrac{1}{4} = 0{,}25$."
+    ],
+    "solution": {
+      "text": "$n(A\\cup B)=165 \\Rightarrow n(AB)=120+95-165=50 \\Rightarrow P(AB) = \\dfrac{50}{200} = \\dfrac{1}{4}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Rất mượt! Kết hợp biến cố đối rồi rút ra giao cực gọn.",
+      "diagnostic_explanation": "Thử lại: $70$ chỉ A + $50$ cả hai + $45$ chỉ B + $35$ không dùng = $200$."
+    }
+  },
+  {
+    "id": "v2_g11_b29_s4_5",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b29",
+    "stage": 4,
+    "metadata": {
+      "id6": "1D8V4-2",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "van_dung",
+      "content_focus": "van_dung",
+      "xp_reward": 22,
+      "source": "SGK KNTT 2026 - Bài 29",
+      "error_tags": [
+        "to_hop_co_ban"
+      ]
+    },
+    "prompt": {
+      "text": "Trên kệ có $5$ sách Toán, $4$ sách Lý và $3$ sách Hóa. Chọn ngẫu nhiên $4$ cuốn sách. Tính xác suất cả $4$ cuốn được chọn đều **cùng môn**:",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Lời giải trình bày",
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Số cách chọn $4$ cuốn bất kì: $n(\\Omega) = C_{12}^4 = \\placeholder[no]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Chọn $4$ Toán: $C_5^4 = \\placeholder[nt]{}$; chọn $4$ Lý: $C_4^4 = \\placeholder[nl]{}$; không thể chọn $4$ Hóa (chỉ có $3$ cuốn)."
+          },
+          {
+            "kind": "math",
+            "text": "Các trường hợp xung khắc nên $P = \\dfrac{5 + 1}{495} = \\dfrac{6}{495} = \\placeholder[ans]{}$."
+          }
+        ],
+        "slots": {
+          "no": {
+            "accepted": [
+              "495"
+            ],
+            "bank": [
+              "495",
+              "5",
+              "1",
+              "\\dfrac{2}{165}",
+              "\\dfrac{1}{99}",
+              "6"
+            ]
+          },
+          "nt": {
+            "accepted": [
+              "5"
+            ],
+            "bank": [
+              "495",
+              "5",
+              "1",
+              "\\dfrac{2}{165}",
+              "\\dfrac{1}{99}",
+              "6"
+            ]
+          },
+          "nl": {
+            "accepted": [
+              "1"
+            ],
+            "bank": [
+              "495",
+              "5",
+              "1",
+              "\\dfrac{2}{165}",
+              "\\dfrac{1}{99}",
+              "6"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "\\dfrac{2}{165}"
+            ],
+            "bank": [
+              "495",
+              "5",
+              "1",
+              "\\dfrac{2}{165}",
+              "\\dfrac{1}{99}",
+              "6"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "$C_{12}^4 = \\dfrac{12\\cdot 11\\cdot 10\\cdot 9}{24} = 495$.",
+      "Sách Hóa chỉ có $3$ cuốn nên không thể chọn đủ $4$ cuốn Hóa.",
+      "Rút gọn $\\dfrac{6}{495}$ chia cả tử và mẫu cho $3$: $\\dfrac{2}{165}$."
+    ],
+    "solution": {
+      "text": "$P = \\dfrac{C_5^4 + C_4^4}{C_{12}^4} = \\dfrac{6}{495} = \\dfrac{2}{165}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác! Rút gọn phân số rất tinh mắt.",
+      "diagnostic_explanation": "Luôn kiểm tra số lượng từng nhóm có đủ $k$ phần tử để chọn không!"
+    }
+  },
+  {
+    "id": "v2_g11_b29_s4_6",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g11-b29",
+    "stage": 4,
+    "metadata": {
+      "id6": "1D8C2-4",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "van_dung_cao",
+      "content_focus": "van_dung",
+      "xp_reward": 24,
+      "source": "Phát triển từ SGK KNTT 2026 - Bài 29",
+      "error_tags": [
+        "nham_cong_thuc"
+      ]
+    },
+    "prompt": {
+      "text": "Cho hai biến cố $A, B$ thỏa $P(A) = 2P(B)$, $P(AB) = 0{,}15$ và $P(A \\cup B) = 0{,}75$. Tìm $P(B)$, $P(A)$ và $P(A\\overline{B})$:",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Lời giải trình bày",
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Thay $P(A) = 2P(B)$ vào công thức cộng: $3P(B) - 0{,}15 = 0{,}75 \\Rightarrow 3P(B) = \\placeholder[s1]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Suy ra $P(B) = \\placeholder[pb]{}$ và $P(A) = 2P(B) = \\placeholder[pa]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Vậy $P(A\\overline{B}) = P(A) - P(AB) = 0{,}60 - 0{,}15 = \\placeholder[ans]{}$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "0{,}90"
+            ],
+            "bank": [
+              "0{,}90",
+              "0{,}30",
+              "0{,}60",
+              "0{,}45",
+              "0{,}25"
+            ]
+          },
+          "pb": {
+            "accepted": [
+              "0{,}30"
+            ],
+            "bank": [
+              "0{,}90",
+              "0{,}30",
+              "0{,}60",
+              "0{,}45",
+              "0{,}25"
+            ]
+          },
+          "pa": {
+            "accepted": [
+              "0{,}60"
+            ],
+            "bank": [
+              "0{,}90",
+              "0{,}30",
+              "0{,}60",
+              "0{,}45",
+              "0{,}25"
+            ]
+          },
+          "ans": {
+            "accepted": [
+              "0{,}45"
+            ],
+            "bank": [
+              "0{,}90",
+              "0{,}30",
+              "0{,}60",
+              "0{,}45",
+              "0{,}25"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "$P(A) + P(B) = 2P(B) + P(B) = 3P(B)$.",
+      "$3P(B) = 0{,}75 + 0{,}15 = 0{,}90 \\Rightarrow P(B) = 0{,}30$.",
+      "Suy ra $P(A) = 0{,}60$ và $P(A\\overline{B}) = 0{,}45$."
+    ],
+    "solution": {
+      "text": "$P(B) = 0{,}30$, $P(A) = 0{,}60$ và $P(A\\overline{B}) = 0{,}45$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Biến đổi đại số + công thức cộng cực gọn!",
+      "diagnostic_explanation": "Kiểm tra lại: $0{,}60 + 0{,}30 - 0{,}15 = 0{,}75$."
+    }
+  },
+  {
+    "id": "v2_g11_b29_s4_7",
+    "type": "swipe_true_false",
+    "status": "published",
+    "topic_id": "g11-b29",
+    "stage": 4,
+    "metadata": {
+      "id6": "1D8V4-3",
+      "grade": 11,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "van_dung",
+      "content_focus": "van_dung",
+      "xp_reward": 24,
+      "source": "SGK KNTT 2026 - Bài 29",
+      "error_tags": [
+        "bai_toan_thuc_te"
+      ]
+    },
+    "prompt": {
+      "text": "Khảo sát $120$ sinh viên: $72$ học Python ($A$), $54$ học SQL ($B$) và $18$ không học cả hai. Chọn ngẫu nhiên $1$ sinh viên. Hoàn thiện 4 số liệu trước khi quẹt **Đúng / Sai**:",
+      "assets": []
+    },
+    "interaction_data": {
+      "proof_gate": {
+        "title": "Hoàn thiện bảng đếm & công thức cộng",
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Số SV học ít nhất $1$ môn: $n(A \\cup B) = 120 - 18 = \\placeholder[nu]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Số SV học cả hai môn: $n(AB) = 72 + 54 - 102 = \\placeholder[nab]{}$."
+          },
+          {
+            "kind": "math",
+            "text": "Chỉ học Python: $72 - 24 = \\placeholder[py]{}$; chỉ học SQL: $54 - 24 = \\placeholder[sq]{}$."
+          }
+        ],
+        "slots": {
+          "nu": {
+            "accepted": [
+              "102"
+            ],
+            "bank": [
+              "102",
+              "24",
+              "48",
+              "30",
+              "126"
+            ]
+          },
+          "nab": {
+            "accepted": [
+              "24"
+            ],
+            "bank": [
+              "102",
+              "24",
+              "48",
+              "30",
+              "126"
+            ]
+          },
+          "py": {
+            "accepted": [
+              "48"
+            ],
+            "bank": [
+              "102",
+              "24",
+              "48",
+              "30",
+              "126"
+            ]
+          },
+          "sq": {
+            "accepted": [
+              "30"
+            ],
+            "bank": [
+              "102",
+              "24",
+              "48",
+              "30",
+              "126"
+            ]
+          }
+        }
+      },
+      "statements": [
+        {
+          "stmt_id": "a",
+          "text": "Xác suất chọn được SV học cả Python và SQL là $P(AB) = 0{,}2$.",
+          "is_true": true
+        },
+        {
+          "stmt_id": "b",
+          "text": "Xác suất chọn được SV học ít nhất một môn là $P(A \\cup B) = 0{,}85$.",
+          "is_true": true
+        },
+        {
+          "stmt_id": "c",
+          "text": "Xác suất chọn được SV chỉ học đúng một môn là $0{,}65$.",
+          "is_true": true
+        },
+        {
+          "stmt_id": "d",
+          "text": "Số SV chỉ học SQL nhiều hơn số SV chỉ học Python.",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Dựng đủ 4 con số: hợp $102$, giao $24$, chỉ Python $48$, chỉ SQL $30$.",
+      "Tính xác suất: $24/120 = 0{,}2$; $102/120 = 0{,}85$; $(48+30)/120 = 78/120 = 0{,}65$.",
+      "So sánh $30$ (SQL) và $48$ (Python)."
+    ],
+    "solution": {
+      "text": "(a) Đúng ($24/120$), (b) Đúng ($102/120$), (c) Đúng ($78/120$), (d) Sai (chỉ SQL là $30 < 48$ chỉ Python).",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Hoàn thành xuất sắc chặng Về đích Bài 29! Công thức cộng nằm gọn trong tay!",
+      "diagnostic_explanation": "Cẩn thận kiểm tra lại từng tỉ lệ sau khi rút gọn."
+    }
+  }
+]
