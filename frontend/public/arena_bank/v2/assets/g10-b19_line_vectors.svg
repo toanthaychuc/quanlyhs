@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 340" width="420" height="340" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
+  <defs>
+    <marker id="arrAxis" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0,1 L7,4 L0,7 Z" fill="#475569"/>
+    </marker>
+    <marker id="arrN" markerWidth="9" markerHeight="9" refX="7.5" refY="4.5" orient="auto">
+      <path d="M0,1 L8,4.5 L0,8 Z" fill="#7A2E3A"/>
+    </marker>
+    <marker id="arrU" markerWidth="9" markerHeight="9" refX="7.5" refY="4.5" orient="auto">
+      <path d="M0,1 L8,4.5 L0,8 Z" fill="#1D4ED8"/>
+    </marker>
+  </defs>
+
+  <rect width="420" height="340" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+
+  <!-- Grid: x in [-1, 5], y in [-1, 5]; scale = 48px/unit; origin O at (90, 270) -->
+  <g stroke="#E2E8F0" stroke-width="1">
+    <!-- Vertical lines x = -1..5 -->
+    <line x1="42" y1="30" x2="42" y2="318"/>
+    <line x1="90" y1="30" x2="90" y2="318"/>
+    <line x1="138" y1="30" x2="138" y2="318"/>
+    <line x1="186" y1="30" x2="186" y2="318"/>
+    <line x1="234" y1="30" x2="234" y2="318"/>
+    <line x1="282" y1="30" x2="282" y2="318"/>
+    <line x1="330" y1="30" x2="330" y2="318"/>
+    <!-- Horizontal lines y = -1..5 -->
+    <line x1="42" y1="30" x2="360" y2="30"/>
+    <line x1="42" y1="78" x2="360" y2="78"/>
+    <line x1="42" y1="126" x2="360" y2="126"/>
+    <line x1="42" y1="174" x2="360" y2="174"/>
+    <line x1="42" y1="222" x2="360" y2="222"/>
+    <line x1="42" y1="270" x2="360" y2="270"/>
+    <line x1="42" y1="318" x2="360" y2="318"/>
+  </g>
+
+  <!-- Coordinate Axes -->
+  <line x1="34" y1="270" x2="372" y2="270" stroke="#475569" stroke-width="1.8" marker-end="url(#arrAxis)"/>
+  <line x1="90" y1="322" x2="90" y2="20" stroke="#475569" stroke-width="1.8" marker-end="url(#arrAxis)"/>
+  <text x="378" y="275" font-size="14" font-style="italic" font-weight="600" fill="#334155">x</text>
+  <text x="80" y="18" font-size="14" font-style="italic" font-weight="600" fill="#334155">y</text>
+  <text x="74" y="286" font-size="12" fill="#475569">O</text>
+
+  <!-- Axis ticks -->
+  <g font-size="11" fill="#64748B" text-anchor="middle">
+    <text x="138" y="285">1</text>
+    <text x="186" y="285">2</text>
+    <text x="234" y="285">3</text>
+    <text x="282" y="285">4</text>
+  </g>
+  <g font-size="11" fill="#64748B" text-anchor="end">
+    <text x="83" y="226">1</text>
+    <text x="83" y="178">2</text>
+    <text x="83" y="130">3</text>
+    <text x="83" y="82">4</text>
+  </g>
+
+  <!-- Line Delta: 2x + y - 4 = 0. From x=-0.5 (y=5) -> (66, 30) to x=2.5 (y=-1) -> (210, 318) -->
+  <line x1="66" y1="30" x2="210" y2="318" stroke="#0F172A" stroke-width="2.4"/>
+  <text x="196" y="310" font-size="14" font-weight="700" fill="#0F172A">Δ</text>
+
+  <!-- Right-angle marker at M(1, 2) = (138, 174) -->
+  <!-- unit vector along u=(1,-2)/sqrt(5) in SVG px: (1/sqrt(5), +2/sqrt(5))*12 = (5.37, 10.73) -->
+  <!-- unit vector along n=(2,1)/sqrt(5) in SVG px: (2/sqrt(5), -1/sqrt(5))*12 = (10.73, -5.37) -->
+  <polyline points="148.7,168.6 154.1,179.4 143.4,184.7" fill="none" stroke="#7A2E3A" stroke-width="1.6"/>
+
+  <!-- Normal vector n=(2,1) from M(1,2)=(138,174) to (3,3)=(234,126) -->
+  <line x1="138" y1="174" x2="234" y2="126" stroke="#7A2E3A" stroke-width="2.8" marker-end="url(#arrN)"/>
+  <rect x="236" y="106" width="90" height="24" rx="6" fill="#FDF2F4" stroke="#7A2E3A" stroke-width="1"/>
+  <text x="281" y="122" font-size="13" font-weight="700" fill="#7A2E3A" text-anchor="middle">n = (2; 1)</text>
+
+  <!-- Direction vector u=(1,-2) from M(1,2)=(138,174) to A(2,0)=(186,270) -->
+  <line x1="138" y1="174" x2="184" y2="266" stroke="#1D4ED8" stroke-width="2.8" marker-end="url(#arrU)"/>
+  <rect x="176" y="198" width="94" height="24" rx="6" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1"/>
+  <text x="223" y="214" font-size="13" font-weight="700" fill="#1D4ED8" text-anchor="middle">u = (1; −2)</text>
+
+  <!-- Key Points -->
+  <circle cx="90" cy="78" r="4.5" fill="#0F172A"/>
+  <text x="99" y="75" font-size="12" font-weight="600" fill="#0F172A">B(0; 4)</text>
+
+  <circle cx="138" cy="174" r="5" fill="#FFFFFF" stroke="#0F172A" stroke-width="2"/>
+  <text x="93" y="167" font-size="12" font-weight="700" fill="#0F172A">M(1; 2)</text>
+
+  <circle cx="186" cy="270" r="4.5" fill="#0F172A"/>
+  <text x="196" y="264" font-size="12" font-weight="600" fill="#0F172A">A(2; 0)</text>
+
+  <!-- Legend badge -->
+  <rect x="242" y="22" width="160" height="44" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="322" y="41" font-size="12" font-weight="700" fill="#0F172A" text-anchor="middle">Δ: 2x + y − 4 = 0</text>
+  <text x="322" y="57" font-size="11" fill="#475569" text-anchor="middle">n ⊥ Δ   •   u // Δ   •   n ⊥ u</text>
+</svg>

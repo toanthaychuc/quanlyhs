@@ -1,0 +1,3116 @@
+[
+  {
+    "id": "v2_g10_b25_s1_1",
+    "type": "speed_match",
+    "status": "published",
+    "topic_id": "g10-b25",
+    "stage": 1,
+    "metadata": {
+      "id6": "0D8N3-1",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "nhan_biet",
+      "content_focus": "nhi_thuc_newton",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Bài 25",
+      "error_tags": [
+        "nham_cong_thuc_b25"
+      ]
+    },
+    "prompt": {
+      "text": "Ghép mỗi **tính chất của nhị thức Newton $(a + b)^n$** với **biểu thức đúng**:",
+      "assets": []
+    },
+    "interaction_data": {
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "Số các số hạng trong khai triển",
+          "right": "$n + 1$"
+        },
+        {
+          "id": "p2",
+          "left": "Tổng $C_n^0 + C_n^1 + \\dots + C_n^n$",
+          "right": "$2^n$"
+        },
+        {
+          "id": "p3",
+          "left": "Tổng đan dấu $C_n^0 - C_n^1 + \\dots + (-1)^n C_n^n$",
+          "right": "$0$"
+        },
+        {
+          "id": "p4",
+          "left": "Tổng số mũ của $a$ và $b$ ở mỗi số hạng",
+          "right": "Luôn bằng $n$"
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Thay $a = b = 1$ được tổng $2^n$.",
+      "Thay $a = 1, b = -1$ được tổng $0$ (với $n \\ge 1$).",
+      "Ghép đúng 4 cặp."
+    ],
+    "solution": {
+      "text": "4 tính chất nền tảng của $(a + b)^n$: $n + 1$ số hạng; tổng hệ số $C_n^k$ bằng $2^n$; tổng đan dấu bằng $0$; tổng mũ $a, b$ luôn bằng $n$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Thuộc làu 4 tính chất vàng của Nhị thức Newton!",
+      "diagnostic_explanation": "Mẹo: muốn tìm tổng $C_n^k$ cứ thay **$a = 1, b = 1$**!"
+    }
+  },
+  {
+    "id": "v2_g10_b25_s1_2",
+    "type": "mcq",
+    "status": "published",
+    "topic_id": "g10-b25",
+    "stage": 1,
+    "metadata": {
+      "id6": "0D8N3-2",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "nhan_biet",
+      "content_focus": "nhi_thuc_newton",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Bài 25",
+      "error_tags": [
+        "tam_giac_pascal"
+      ]
+    },
+    "prompt": {
+      "text": "Quan sát **tam giác Pascal** trong hình minh họa. Dãy hệ số trong khai triển $(a + b)^5$ là:",
+      "assets": [
+        "/arena_bank/v2/assets/g10-b25_pascal_triangle.svg"
+      ]
+    },
+    "interaction_data": {
+      "layout": "grid",
+      "options": [
+        {
+          "id": "A",
+          "text": "$1;\\; 5;\\; 10;\\; 10;\\; 5;\\; 1$",
+          "is_true": true
+        },
+        {
+          "id": "B",
+          "text": "$1;\\; 4;\\; 6;\\; 4;\\; 1$",
+          "is_true": false
+        },
+        {
+          "id": "C",
+          "text": "$1;\\; 5;\\; 10;\\; 5;\\; 1$",
+          "is_true": false
+        },
+        {
+          "id": "D",
+          "text": "$1;\\; 5;\\; 15;\\; 15;\\; 5;\\; 1$",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Nhìn hàng cuối cùng (màu xanh dương, $n = 5$).",
+      "Có $5 + 1 = 6$ số hạng.",
+      "Chọn A."
+    ],
+    "solution": {
+      "text": "Hàng $n = 5$ của tam giác Pascal cho $6$ hệ số: $1; 5; 10; 10; 5; 1$ (tổng bằng $32 = 2^5$).",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác!",
+      "diagnostic_explanation": "Hàng $n$ luôn đối xứng qua chính giữa và có tổng bằng $2^n$."
+    }
+  },
+  {
+    "id": "v2_g10_b25_s1_3",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g10-b25",
+    "stage": 1,
+    "metadata": {
+      "id6": "0D8N3-3",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "nhan_biet",
+      "content_focus": "nhi_thuc_newton",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Bài 25",
+      "error_tags": [
+        "so_hang_tong_quat"
+      ]
+    },
+    "prompt": {
+      "text": "Điền vào chỗ trống để hoàn thành công thức **số hạng thứ $k + 1$** và **số các số hạng** của khai triển $(a + b)^n$:",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "T_{k+1} = \\placeholder[s1]{} \\cdot a^{n-k} b^k \\qquad ; \\qquad \\text{Số số hạng: } \\placeholder[s2]{}",
+      "slots": [
+        {
+          "slot_id": "s1",
+          "accepted_answers": [
+            "C_n^k"
+          ]
+        },
+        {
+          "slot_id": "s2",
+          "accepted_answers": [
+            "n+1"
+          ]
+        }
+      ],
+      "word_bank": [
+        "C_n^k",
+        "n+1",
+        "A_n^k",
+        "n"
+      ]
+    },
+    "socratic_hints": [
+      "Nhị thức Newton dùng **tổ hợp $C_n^k$** (không phải chỉnh hợp).",
+      "Vì $k$ chạy từ $0$ đến $n$ nên có $n + 1$ số hạng.",
+      "Điền $C_n^k$ và $n + 1$."
+    ],
+    "solution": {
+      "text": "Số hạng thứ $k + 1$: $T_{k+1} = C_n^k a^{n-k} b^k$. Khai triển có $n + 1$ số hạng.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác!",
+      "diagnostic_explanation": "Lưu ý chỉ số $k$ **bắt đầu từ $0$**, nên số hạng thứ $1$ ứng với $k = 0$!"
+    }
+  },
+  {
+    "id": "v2_g10_b25_s1_4",
+    "type": "swipe_true_false",
+    "status": "published",
+    "topic_id": "g10-b25",
+    "stage": 1,
+    "metadata": {
+      "id6": "0D8N3-4",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "nhan_biet",
+      "content_focus": "nhi_thuc_newton",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Bài 25",
+      "error_tags": [
+        "ly_thuyet_b25"
+      ]
+    },
+    "prompt": {
+      "text": "Xét tính **Đúng / Sai** của các mệnh đề sau về khai triển $(a + b)^n$ và $(a - b)^n$:",
+      "assets": []
+    },
+    "interaction_data": {
+      "statements": [
+        {
+          "stmt_id": "a",
+          "text": "Khai triển $(x + 2)^4$ có đúng $5$ số hạng.",
+          "is_true": true
+        },
+        {
+          "stmt_id": "b",
+          "text": "Tổng $C_4^0 + C_4^1 + C_4^2 + C_4^3 + C_4^4$ bằng $15$.",
+          "is_true": false
+        },
+        {
+          "stmt_id": "c",
+          "text": "Trong khai triển $(x - y)^5$, dấu của các số hạng đan xen $+, -, +, -, +, -$.",
+          "is_true": true
+        },
+        {
+          "stmt_id": "d",
+          "text": "Hệ số của $x^3$ trong $(x + 2)^4$ đúng bằng $C_4^1 = 4$.",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "b) $2^4 = 16$ (không phải $15$).",
+      "d) Hệ số của $x^3$ là $C_4^1 \\cdot 2^1 = 8$ (phải nhân thêm $2$!).",
+      "a) và c) đúng."
+    ],
+    "solution": {
+      "text": "a) Đúng ($4+1=5$). b) Sai ($2^4 = 16$). c) Đúng. d) Sai (phải là $C_4^1 \\cdot 2 = 8$).",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! Tránh ngay 2 bẫy hay gặp nhất của Bài 25.",
+      "diagnostic_explanation": "Đừng bao giờ quên luỹ thừa các hệ số đi kèm $x$ và $y$ (như $2^1$ trong $(x+2)^4$!)."
+    }
+  },
+  {
+    "id": "v2_g10_b25_s1_5",
+    "type": "mcq",
+    "status": "published",
+    "topic_id": "g10-b25",
+    "stage": 1,
+    "metadata": {
+      "id6": "0D8N3-5",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "nhan_biet",
+      "content_focus": "nhi_thuc_newton",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Bài 25",
+      "error_tags": [
+        "so_so_hang"
+      ]
+    },
+    "prompt": {
+      "text": "Khai triển $(x + 1)^4$ có tất cả bao nhiêu số hạng?",
+      "assets": []
+    },
+    "interaction_data": {
+      "layout": "grid",
+      "options": [
+        {
+          "id": "A",
+          "text": "$5$",
+          "is_true": true
+        },
+        {
+          "id": "B",
+          "text": "$4$",
+          "is_true": false
+        },
+        {
+          "id": "C",
+          "text": "$6$",
+          "is_true": false
+        },
+        {
+          "id": "D",
+          "text": "$16$",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Số số hạng của $(a + b)^n$ luôn là $n + 1$.",
+      "Với $n = 4$: $4 + 1 = 5$.",
+      "Chọn A."
+    ],
+    "solution": {
+      "text": "Khai triển $(x + 1)^4 = x^4 + 4x^3 + 6x^2 + 4x + 1$ có $5$ số hạng.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác!",
+      "diagnostic_explanation": "Phân biệt **số số hạng ($n+1=5$)** với **tổng hệ số ($2^n=16$)**."
+    }
+  },
+  {
+    "id": "v2_g10_b25_s1_6",
+    "type": "bucket_sorting",
+    "status": "published",
+    "topic_id": "g10-b25",
+    "stage": 1,
+    "metadata": {
+      "id6": "0D8N3-6",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "nhan_biet",
+      "content_focus": "nhi_thuc_newton",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Bài 25",
+      "error_tags": [
+        "dau_khai_trien"
+      ]
+    },
+    "prompt": {
+      "text": "Phân loại $4$ khai triển sau vào đúng nhóm **dấu của các số hạng** (giả sử $x > 0$):",
+      "assets": []
+    },
+    "interaction_data": {
+      "buckets": [
+        {
+          "id": "b1",
+          "label": "Tất cả số hạng mang dấu **$+$**"
+        },
+        {
+          "id": "b2",
+          "label": "Các số hạng **đan dấu** $+, -$"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "content": "$(x + 3)^4$",
+          "correct_bucket_id": "b1"
+        },
+        {
+          "id": "i2",
+          "content": "$(x - 2)^5$",
+          "correct_bucket_id": "b2"
+        },
+        {
+          "id": "i3",
+          "content": "$(2x + 1)^5$",
+          "correct_bucket_id": "b1"
+        },
+        {
+          "id": "i4",
+          "content": "$(3x - 1)^4$",
+          "correct_bucket_id": "b2"
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Hiệu $(a - b)^n$ luôn tạo dấu $(-1)^k$ đan xen $+, -, +, -$.",
+      "Tổng $(a + b)^n$ có mọi hệ số đều dương.",
+      "Xếp đúng 4 thẻ."
+    ],
+    "solution": {
+      "text": "i1, i3 có dấu $+$ ở giữa nên mọi số hạng dương. i2, i4 có dấu $-$ nên đan dấu.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Phân loại chuẩn xác 4/4!",
+      "diagnostic_explanation": "Nhớ dấu $(-1)^k$ ở số hạng lẻ ($k = 1, 3, 5$) luôn cho dấu **$-$**!"
+    }
+  },
+  {
+    "id": "v2_g10_b25_s1_7",
+    "type": "mcq",
+    "status": "published",
+    "topic_id": "g10-b25",
+    "stage": 1,
+    "metadata": {
+      "id6": "0D8N3-7",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "nhan_biet",
+      "content_focus": "nhi_thuc_newton",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Bài 25",
+      "error_tags": [
+        "tong_he_so_co_ban"
+      ]
+    },
+    "prompt": {
+      "text": "Giá trị của tổng $C_4^0 + C_4^1 + C_4^2 + C_4^3 + C_4^4$ bằng:",
+      "assets": []
+    },
+    "interaction_data": {
+      "layout": "grid",
+      "options": [
+        {
+          "id": "A",
+          "text": "$16$",
+          "is_true": true
+        },
+        {
+          "id": "B",
+          "text": "$8$",
+          "is_true": false
+        },
+        {
+          "id": "C",
+          "text": "$32$",
+          "is_true": false
+        },
+        {
+          "id": "D",
+          "text": "$15$",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Áp dụng công thức $\\sum C_n^k = 2^n$ (hoặc cộng hàng $n = 4$ của tam giác Pascal: $1+4+6+4+1$).",
+      "$2^4 = 16$.",
+      "Chọn A."
+    ],
+    "solution": {
+      "text": "$C_4^0 + C_4^1 + C_4^2 + C_4^3 + C_4^4 = (1 + 1)^4 = 2^4 = 16$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác!",
+      "diagnostic_explanation": "Cũng có thể nhìn cột phải \"Tổng hàng\" ở tam giác Pascal!"
+    }
+  },
+  {
+    "id": "v2_g10_b25_dr_1",
+    "type": "mcq",
+    "status": "published",
+    "topic_id": "g10-b25",
+    "stage": 1,
+    "metadata": {
+      "id6": "0D8H3-1",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "thong_hieu",
+      "content_focus": "nhi_thuc_newton",
+      "xp_reward": 12,
+      "source": "SGK KNTT 2026 - Bài 25",
+      "error_tags": [
+        "tam_giac_pascal"
+      ],
+      "node_role": "drill"
+    },
+    "prompt": {
+      "text": "Quan sát **tam giác Pascal** trong hình. Nếu viết thêm **hàng $n = 6$** ngay bên dưới hàng $n = 5$ ($1, 5, 10, 10, 5, 1$), thì $2$ số tiếp theo ngay sau số $1$ đầu tiên là:",
+      "assets": [
+        "/arena_bank/v2/assets/g10-b25_pascal_triangle.svg"
+      ]
+    },
+    "interaction_data": {
+      "layout": "grid",
+      "options": [
+        {
+          "id": "A",
+          "text": "$6$ và $15$",
+          "is_true": true
+        },
+        {
+          "id": "B",
+          "text": "$6$ và $20$",
+          "is_true": false
+        },
+        {
+          "id": "C",
+          "text": "$5$ và $15$",
+          "is_true": false
+        },
+        {
+          "id": "D",
+          "text": "$6$ và $10$",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Mỗi số ở hàng dưới bằng **tổng hai số kề ngay trên nó**.",
+      "$1 + 5 = 6$; $5 + 10 = 15$.",
+      "Chọn A."
+    ],
+    "solution": {
+      "text": "Hàng $n = 6$ là: $1;\\; (1+5);\\; (5+10);\\; (10+10);\\; (10+5);\\; (5+1);\\; 1 = 1;\\; 6;\\; 15;\\; 20;\\; 15;\\; 6;\\; 1$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác!",
+      "diagnostic_explanation": "Quy luật cộng chéo $C_{n-1}^{k-1} + C_{n-1}^k = C_n^k$ chính là linh hồn của tam giác Pascal!"
+    }
+  },
+  {
+    "id": "v2_g10_b25_dr_2",
+    "type": "mcq",
+    "status": "published",
+    "topic_id": "g10-b25",
+    "stage": 1,
+    "metadata": {
+      "id6": "0D8H3-2",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "thong_hieu",
+      "content_focus": "nhi_thuc_newton",
+      "xp_reward": 12,
+      "source": "SGK KNTT 2026 - Bài 25",
+      "error_tags": [
+        "he_so_dau_tien"
+      ],
+      "node_role": "drill"
+    },
+    "prompt": {
+      "text": "Trong khai triển $(x + 2)^4$, hệ số của số hạng chứa $x^4$ là:",
+      "assets": []
+    },
+    "interaction_data": {
+      "layout": "grid",
+      "options": [
+        {
+          "id": "A",
+          "text": "$1$",
+          "is_true": true
+        },
+        {
+          "id": "B",
+          "text": "$2$",
+          "is_true": false
+        },
+        {
+          "id": "C",
+          "text": "$4$",
+          "is_true": false
+        },
+        {
+          "id": "D",
+          "text": "$16$",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Số hạng chứa $x^4$ là $C_4^0 x^4 \\cdot 2^0$.",
+      "$C_4^0 = 1$ và $2^0 = 1$.",
+      "Chọn A."
+    ],
+    "solution": {
+      "text": "Số hạng đầu tiên là $x^4$, có hệ số bằng $1$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác!",
+      "diagnostic_explanation": "Còn $16 = 2^4$ là hệ số của số hạng cuối cùng (hệ số tự do)."
+    }
+  },
+  {
+    "id": "v2_g10_b25_dr_3",
+    "type": "mcq",
+    "status": "published",
+    "topic_id": "g10-b25",
+    "stage": 1,
+    "metadata": {
+      "id6": "0D8H3-3",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "thong_hieu",
+      "content_focus": "nhi_thuc_newton",
+      "xp_reward": 12,
+      "source": "SGK KNTT 2026 - Bài 25",
+      "error_tags": [
+        "dau_so_hang"
+      ],
+      "node_role": "drill"
+    },
+    "prompt": {
+      "text": "Trong khai triển $(x - 1)^5$, **hệ số** của số hạng chứa $x^2$ là:",
+      "assets": []
+    },
+    "interaction_data": {
+      "layout": "grid",
+      "options": [
+        {
+          "id": "A",
+          "text": "$-10$",
+          "is_true": true
+        },
+        {
+          "id": "B",
+          "text": "$10$",
+          "is_true": false
+        },
+        {
+          "id": "C",
+          "text": "$-5$",
+          "is_true": false
+        },
+        {
+          "id": "D",
+          "text": "$5$",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Để có $x^2$ thì mũ của $(-1)$ là $5 - 2 = 3$ (lẻ!).",
+      "$C_5^3 \\cdot (-1)^3 = 10 \\cdot (-1) = -10$.",
+      "Chọn A."
+    ],
+    "solution": {
+      "text": "Số hạng chứa $x^2$ là $C_5^3 x^2 (-1)^3 = -10 x^2$, nên hệ số là $-10$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! (Cẩn thận dấu âm của $(-1)^3$).",
+      "diagnostic_explanation": "Mũ của $(-1)$ **lẻ** cho dấu **$-$**, **chẵn** cho dấu **$+$**."
+    }
+  },
+  {
+    "id": "v2_g10_b25_dr_4",
+    "type": "elimination_drill",
+    "status": "published",
+    "topic_id": "g10-b25",
+    "stage": 1,
+    "metadata": {
+      "id6": "0D8H3-4",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "thong_hieu",
+      "content_focus": "nhi_thuc_newton",
+      "xp_reward": 12,
+      "source": "SGK KNTT 2026 - Bài 25",
+      "error_tags": [
+        "tong_he_so"
+      ],
+      "node_role": "drill"
+    },
+    "prompt": {
+      "text": "Tính **tổng tất cả các hệ số** của đa thức $P(x) = (2x - 1)^5$ (thay $x = 1$). Hãy **loại bỏ $2$ đáp án chắc chắn SAI**:",
+      "assets": []
+    },
+    "interaction_data": {
+      "eliminate_count": 2,
+      "options": [
+        {
+          "id": "o1",
+          "text": "$2^5 = 32$",
+          "is_obviously_wrong": true
+        },
+        {
+          "id": "o2",
+          "text": "$(2 - 1)^5 = 1$",
+          "is_obviously_wrong": false
+        },
+        {
+          "id": "o3",
+          "text": "$3^5 = 243$",
+          "is_obviously_wrong": true
+        },
+        {
+          "id": "o4",
+          "text": "$1$",
+          "is_obviously_wrong": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Tổng tất cả hệ số của $P(x)$ luôn bằng $P(1)$.",
+      "Thay $x = 1$: $(2\\cdot 1 - 1)^5 = 1^5 = 1$.",
+      "Loại $32$ và $243$."
+    ],
+    "solution": {
+      "text": "$P(1) = (2 - 1)^5 = 1$, nên tổng hệ số bằng $1$. Loại $32$ và $243$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Loại nhanh chính xác!",
+      "diagnostic_explanation": "Bất kì bài nào hỏi \"tổng tất cả hệ số của đa thức $P(x)$\", cứ thế **$x = 1$**!"
+    }
+  },
+  {
+    "id": "v2_g10_b25_dr_5",
+    "type": "speed_match",
+    "status": "published",
+    "topic_id": "g10-b25",
+    "stage": 1,
+    "metadata": {
+      "id6": "0D8H3-5",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "thong_hieu",
+      "content_focus": "nhi_thuc_newton",
+      "xp_reward": 12,
+      "source": "SGK KNTT 2026 - Bài 25",
+      "error_tags": [
+        "nham_nhanh_b25"
+      ],
+      "node_role": "drill"
+    },
+    "prompt": {
+      "text": "Ghép mỗi **yêu cầu** với **giá trị đúng**:",
+      "assets": []
+    },
+    "interaction_data": {
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "Số số hạng của $(x + 1)^5$",
+          "right": "$6$"
+        },
+        {
+          "id": "p2",
+          "left": "Tổng hệ số của $(2x + 1)^4$",
+          "right": "$81$"
+        },
+        {
+          "id": "p3",
+          "left": "Tổng hệ số của $(x - 1)^4$",
+          "right": "$0$"
+        },
+        {
+          "id": "p4",
+          "left": "Hệ số của $x$ trong $(x + 1)^5$",
+          "right": "$5$"
+        }
+      ]
+    },
+    "socratic_hints": [
+      "p2: $(2 + 1)^4 = 3^4 = 81$.",
+      "p3: $(1 - 1)^4 = 0$.",
+      "p4: $C_5^4 = C_5^1 = 5$."
+    ],
+    "solution": {
+      "text": "Kết quả lần lượt: $6$, $81$, $0$, $5$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Ghép chuẩn xác 4/4!",
+      "diagnostic_explanation": "Mẹo: tổng hệ số luôn tính bằng cách **thay $x = 1$**."
+    }
+  },
+  {
+    "id": "v2_g10_b25_dr_6",
+    "type": "mcq",
+    "status": "published",
+    "topic_id": "g10-b25",
+    "stage": 1,
+    "metadata": {
+      "id6": "0D8H3-6",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "thong_hieu",
+      "content_focus": "nhi_thuc_newton",
+      "xp_reward": 12,
+      "source": "SGK KNTT 2026 - Bài 25",
+      "error_tags": [
+        "tong_he_so"
+      ],
+      "node_role": "drill"
+    },
+    "prompt": {
+      "text": "Tổng tất cả các hệ số trong khai triển $(x + 2)^4$ bằng:",
+      "assets": []
+    },
+    "interaction_data": {
+      "layout": "grid",
+      "options": [
+        {
+          "id": "A",
+          "text": "$81$",
+          "is_true": true
+        },
+        {
+          "id": "B",
+          "text": "$16$",
+          "is_true": false
+        },
+        {
+          "id": "C",
+          "text": "$24$",
+          "is_true": false
+        },
+        {
+          "id": "D",
+          "text": "$32$",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Thay $x = 1$ vào $(x + 2)^4$.",
+      "$(1 + 2)^4 = 3^4 = 81$.",
+      "Chọn A."
+    ],
+    "solution": {
+      "text": "Tổng hệ số là $(1 + 2)^4 = 3^4 = 81$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! (Không bị lừa bởi $2^4 = 16$).",
+      "diagnostic_explanation": "Chỉ khi nhị thức là $(x + 1)^n$ thì tổng hệ số mới bằng $2^n$!"
+    }
+  },
+  {
+    "id": "v2_g10_b25_dr_7",
+    "type": "mcq",
+    "status": "published",
+    "topic_id": "g10-b25",
+    "stage": 1,
+    "metadata": {
+      "id6": "0D8H3-7",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "thong_hieu",
+      "content_focus": "nhi_thuc_newton",
+      "xp_reward": 12,
+      "source": "SGK KNTT 2026 - Bài 25",
+      "error_tags": [
+        "tim_he_so_co_ban"
+      ],
+      "node_role": "drill"
+    },
+    "prompt": {
+      "text": "Hệ số của $x^3$ trong khai triển $(x + 1)^5$ là:",
+      "assets": []
+    },
+    "interaction_data": {
+      "layout": "grid",
+      "options": [
+        {
+          "id": "A",
+          "text": "$10$",
+          "is_true": true
+        },
+        {
+          "id": "B",
+          "text": "$5$",
+          "is_true": false
+        },
+        {
+          "id": "C",
+          "text": "$20$",
+          "is_true": false
+        },
+        {
+          "id": "D",
+          "text": "$15$",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Số hạng chứa $x^3$ ứng với $C_5^2 x^3 \\cdot 1^2$.",
+      "$C_5^2 = 10$.",
+      "Chọn A."
+    ],
+    "solution": {
+      "text": "Hệ số của $x^3$ là $C_5^2 = 10$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác!",
+      "diagnostic_explanation": "Cũng đọc thẳng được ở hàng $n = 5$ tam giác Pascal: $1, 5, 10, 10, 5, 1$."
+    }
+  },
+  {
+    "id": "v2_g10_b25_p1_1",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g10-b25",
+    "stage": 2,
+    "metadata": {
+      "id6": "0D8H3-8",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "thong_hieu",
+      "content_focus": "nhi_thuc_newton",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Bài 25",
+      "error_tags": [
+        "khai_trien_bac_4"
+      ],
+      "node_role": "practice_1"
+    },
+    "prompt": {
+      "text": "Trong khai triển $(x + 2)^4$, tìm **hệ số của $x^2$** và **số hạng tự do** (không chứa $x$):",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Bài giải từng bước",
+        "lines": [
+          {
+            "label": "Bước 1",
+            "text": "Số hạng tổng quát: $C_4^k x^{4-k} 2^k$. Để có $x^2$, chọn $k = \\placeholder[s1]{}$."
+          },
+          {
+            "label": "Bước 2",
+            "text": "Hệ số của $x^2$ là $C_4^2 \\cdot 2^2 = 6 \\cdot 4 = \\placeholder[s2]{}$."
+          },
+          {
+            "label": "Kết luận",
+            "text": "Số hạng tự do (ứng với $k = 4$) là $C_4^4 \\cdot 2^4 = \\placeholder[s3]{}$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "2"
+            ],
+            "bank": [
+              "2",
+              "1",
+              "3",
+              "4"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "24"
+            ],
+            "bank": [
+              "24",
+              "12",
+              "6",
+              "16"
+            ]
+          },
+          "s3": {
+            "accepted": [
+              "16"
+            ],
+            "bank": [
+              "16",
+              "8",
+              "4",
+              "32"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Cho $4 - k = 2 \\implies k = 2$.",
+      "Tính $C_4^2 = 6$ và $2^2 = 4 \\implies 24$.",
+      "Số hạng tự do: $2^4 = 16$."
+    ],
+    "solution": {
+      "text": "Hệ số của $x^2$: $C_4^2 \\cdot 2^2 = 24$. Số hạng tự do: $2^4 = 16$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác!",
+      "diagnostic_explanation": "Mẹo tìm số hạng tự do nhanh: thay thẳng **$x = 0$** vào $(x + 2)^4$ được $16$!"
+    }
+  },
+  {
+    "id": "v2_g10_b25_p1_2",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g10-b25",
+    "stage": 2,
+    "metadata": {
+      "id6": "0D8H3-9",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "thong_hieu",
+      "content_focus": "nhi_thuc_newton",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Bài 25",
+      "error_tags": [
+        "tim_he_so_bac_5"
+      ],
+      "node_role": "practice_1"
+    },
+    "prompt": {
+      "text": "Tìm **hệ số của $x^3$** trong khai triển $(2x - 1)^5$:",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Bài giải từng bước",
+        "lines": [
+          {
+            "label": "Bước 1",
+            "text": "Số hạng tổng quát: $C_5^k (2x)^{5-k} (-1)^k$. Để có $x^3$, chọn $k = \\placeholder[s1]{}$."
+          },
+          {
+            "label": "Bước 2",
+            "text": "Tính từng thừa số: $C_5^2 = 10$, $2^3 = \\placeholder[s2]{}$, $(-1)^2 = 1$."
+          },
+          {
+            "label": "Kết luận",
+            "text": "Hệ số của $x^3$ là $10 \\cdot 8 \\cdot 1 = \\placeholder[s3]{}$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "2"
+            ],
+            "bank": [
+              "2",
+              "3",
+              "1",
+              "4"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "8"
+            ],
+            "bank": [
+              "8",
+              "6",
+              "4",
+              "2"
+            ]
+          },
+          "s3": {
+            "accepted": [
+              "80"
+            ],
+            "bank": [
+              "80",
+              "-80",
+              "20",
+              "40"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Cho $5 - k = 3 \\implies k = 2$.",
+      "Nhớ luỹ thừa cả số $2$: $(2x)^3 = 8x^3$.",
+      "$(-1)^2 = +1 \\implies$ kết quả dương $80$."
+    ],
+    "solution": {
+      "text": "Số hạng chứa $x^3$ ($k = 2$): $C_5^2 (2x)^3 (-1)^2 = 10 \\cdot 8x^3 = 80x^3$. Hệ số là $80$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác! (Nhớ tách riêng $C_n^k$, luỹ thừa hệ số, và dấu $(-1)^k$).",
+      "diagnostic_explanation": "Chỉ cần trả lời con số **$80$**, không kèm $x^3$ khi đề hỏi \"**hệ số**\"!"
+    }
+  },
+  {
+    "id": "v2_g10_b25_p1_3",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g10-b25",
+    "stage": 2,
+    "metadata": {
+      "id6": "0D8H3-10",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "thong_hieu",
+      "content_focus": "nhi_thuc_newton",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Bài 25",
+      "error_tags": [
+        "tim_he_so_hai_he_so"
+      ],
+      "node_role": "practice_1"
+    },
+    "prompt": {
+      "text": "Tìm **hệ số của $x^2$** trong khai triển $(3x - 2)^4$:",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Bài giải từng bước",
+        "lines": [
+          {
+            "label": "Bước 1",
+            "text": "Số hạng chứa $x^2$ ứng với $k = 2$: $C_4^2 (3x)^2 (-2)^2$."
+          },
+          {
+            "label": "Bước 2",
+            "text": "Tính: $C_4^2 = \\placeholder[s1]{}$, $3^2 = 9$ và $(-2)^2 = \\placeholder[s2]{}$."
+          },
+          {
+            "label": "Kết luận",
+            "text": "Hệ số của $x^2$ là $6 \\cdot 9 \\cdot 4 = \\placeholder[s3]{}$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "6"
+            ],
+            "bank": [
+              "6",
+              "4",
+              "12",
+              "8"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "4"
+            ],
+            "bank": [
+              "4",
+              "-4",
+              "2",
+              "-2"
+            ]
+          },
+          "s3": {
+            "accepted": [
+              "216"
+            ],
+            "bank": [
+              "216",
+              "-216",
+              "72",
+              "108"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Mũ chẵn $(-2)^2 = +4$ (dương!).",
+      "$C_4^2 = 6$, $3^2 = 9$.",
+      "Nhân nhanh: $6 \\cdot 4 = 24$; $24 \\cdot 9 = 216$."
+    ],
+    "solution": {
+      "text": "$C_4^2 \\cdot 3^2 \\cdot (-2)^2 = 6 \\cdot 9 \\cdot 4 = 216$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác!",
+      "diagnostic_explanation": "Cẩn thận: $(-2)^2 = +4$, còn $-2^2 = -4$ — luôn bọc ngoặc số âm!"
+    }
+  },
+  {
+    "id": "v2_g10_b25_p1_4",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g10-b25",
+    "stage": 2,
+    "metadata": {
+      "id6": "0D8H3-11",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "thong_hieu",
+      "content_focus": "nhi_thuc_newton",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Bài 25",
+      "error_tags": [
+        "tim_he_so_x_y"
+      ],
+      "node_role": "practice_1"
+    },
+    "prompt": {
+      "text": "Tìm **hệ số của $x^3 y^2$** trong khai triển $(x + 2y)^5$:",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Bài giải từng bước",
+        "lines": [
+          {
+            "label": "Bước 1",
+            "text": "Số hạng tổng quát: $C_5^k x^{5-k} (2y)^k$. Để có $x^3 y^2$, chọn $k = \\placeholder[s1]{}$."
+          },
+          {
+            "label": "Bước 2",
+            "text": "Thay $k = 2$: $C_5^2 \\cdot 2^2 = 10 \\cdot \\placeholder[s2]{}$."
+          },
+          {
+            "label": "Kết luận",
+            "text": "Hệ số của $x^3 y^2$ là $\\placeholder[s3]{}$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "2"
+            ],
+            "bank": [
+              "2",
+              "3",
+              "1",
+              "4"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "4"
+            ],
+            "bank": [
+              "4",
+              "2",
+              "8",
+              "16"
+            ]
+          },
+          "s3": {
+            "accepted": [
+              "40"
+            ],
+            "bank": [
+              "40",
+              "20",
+              "10",
+              "80"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "So sánh mũ của $y$: $k = 2$. (Kiểm tra mũ $x$: $5 - 2 = 3$ khớp!).",
+      "$C_5^2 = 10$ và $2^2 = 4$.",
+      "$10 \\cdot 4 = 40$."
+    ],
+    "solution": {
+      "text": "Số hạng chứa $x^3 y^2$ ($k = 2$): $C_5^2 x^3 (2y)^2 = 40 x^3 y^2$. Hệ số là $40$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác!",
+      "diagnostic_explanation": "Không được bỏ sót luỹ thừa $2^2 = 4$ đi kèm $y^2$!"
+    }
+  },
+  {
+    "id": "v2_g10_b25_p1_5",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g10-b25",
+    "stage": 2,
+    "metadata": {
+      "id6": "0D8V3-1",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "van_dung",
+      "content_focus": "nhi_thuc_newton",
+      "xp_reward": 16,
+      "source": "SGK KNTT 2026 - Bài 25",
+      "error_tags": [
+        "so_hang_khong_chua_x"
+      ],
+      "node_role": "practice_1"
+    },
+    "prompt": {
+      "text": "Tìm **số hạng không chứa $x$** trong khai triển $\\left(x + \\dfrac{1}{x}\\right)^4$ ($x \\neq 0$):",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Bài giải từng bước",
+        "lines": [
+          {
+            "label": "Bước 1",
+            "text": "Số hạng tổng quát: $C_4^k x^{4-k} \\cdot x^{-k} = C_4^k \\cdot \\placeholder[s1]{}$."
+          },
+          {
+            "label": "Bước 2",
+            "text": "Số hạng không chứa $x$ tương ứng mũ bằng $0$: $4 - 2k = 0 \\implies k = \\placeholder[s2]{}$."
+          },
+          {
+            "label": "Kết luận",
+            "text": "Số hạng không chứa $x$ là $C_4^2 = \\placeholder[s3]{}$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "x^{4-2k}"
+            ],
+            "bank": [
+              "x^{4-2k}",
+              "x^{4-k}",
+              "x^{4+2k}",
+              "x^{4k}"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "2"
+            ],
+            "bank": [
+              "2",
+              "1",
+              "3",
+              "4"
+            ]
+          },
+          "s3": {
+            "accepted": [
+              "6"
+            ],
+            "bank": [
+              "6",
+              "4",
+              "1",
+              "12"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Nhớ $\\dfrac{1}{x} = x^{-1}$, nên $\\left(\\dfrac{1}{x}\\right)^k = x^{-k}$.",
+      "Cộng số mũ: $(4 - k) + (-k) = 4 - 2k = 0 \\implies k = 2$.",
+      "$C_4^2 = 6$."
+    ],
+    "solution": {
+      "text": "Số hạng tổng quát: $C_4^k x^{4-2k}$. Cho $4 - 2k = 0 \\iff k = 2$. Số hạng cần tìm là $C_4^2 = 6$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác!",
+      "diagnostic_explanation": "Quy tắc bài tìm số hạng không chứa $x$: **đưa hết về luỹ thừa $x$, cho tổng số mũ $= 0$**!"
+    }
+  },
+  {
+    "id": "v2_g10_b25_p1_6",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g10-b25",
+    "stage": 2,
+    "metadata": {
+      "id6": "0D8V3-2",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "van_dung",
+      "content_focus": "nhi_thuc_newton",
+      "xp_reward": 16,
+      "source": "SGK KNTT 2026 - Bài 25",
+      "error_tags": [
+        "so_hang_chua_x_phan_thuc"
+      ],
+      "node_role": "practice_1"
+    },
+    "prompt": {
+      "text": "Tìm **hệ số của $x$** trong khai triển $\\left(x^2 + \\dfrac{1}{x}\\right)^5$ ($x \\neq 0$):",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Bài giải từng bước",
+        "lines": [
+          {
+            "label": "Bước 1",
+            "text": "Số hạng tổng quát: $C_5^k (x^2)^{5-k} (x^{-1})^k = C_5^k \\cdot \\placeholder[s1]{}$."
+          },
+          {
+            "label": "Bước 2",
+            "text": "Số hạng chứa $x = x^1$ ứng với $10 - 3k = 1 \\implies k = \\placeholder[s2]{}$."
+          },
+          {
+            "label": "Kết luận",
+            "text": "Hệ số của $x$ là $C_5^3 = \\placeholder[s3]{}$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "x^{10-3k}"
+            ],
+            "bank": [
+              "x^{10-3k}",
+              "x^{10-2k}",
+              "x^{10-k}",
+              "x^{5-3k}"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "3"
+            ],
+            "bank": [
+              "3",
+              "2",
+              "4",
+              "1"
+            ]
+          },
+          "s3": {
+            "accepted": [
+              "10"
+            ],
+            "bank": [
+              "10",
+              "5",
+              "20",
+              "15"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Nhân mũ: $(x^2)^{5-k} = x^{10 - 2k}$, nhân $x^{-k}$ được $x^{10 - 3k}$.",
+      "Cho $10 - 3k = 1 \\iff 3k = 9 \\iff k = 3$.",
+      "$C_5^3 = C_5^2 = 10$."
+    ],
+    "solution": {
+      "text": "Số hạng tổng quát $C_5^k x^{10-3k}$. Cho $10 - 3k = 1 \\iff k = 3$. Hệ số của $x$ là $C_5^3 = 10$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác!",
+      "diagnostic_explanation": "Luôn kiểm tra $k$ tìm được phải là **số nguyên** thoả $0 \\le k \\le n$."
+    }
+  },
+  {
+    "id": "v2_g10_b25_p1_7",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g10-b25",
+    "stage": 2,
+    "metadata": {
+      "id6": "0D8H3-12",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "thong_hieu",
+      "content_focus": "nhi_thuc_newton",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Bài 25",
+      "error_tags": [
+        "tong_he_so_va_tu_do"
+      ],
+      "node_role": "practice_1"
+    },
+    "prompt": {
+      "text": "Cho đa thức $P(x) = (3x - 2)^5$. Tìm **tổng tất cả các hệ số** và **hệ số tự do** của $P(x)$:",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Bài giải từng bước",
+        "lines": [
+          {
+            "label": "Bước 1",
+            "text": "Tổng tất cả các hệ số bằng $P(1) = (3 \\cdot 1 - 2)^5 = \\placeholder[s1]{}$."
+          },
+          {
+            "label": "Bước 2",
+            "text": "Hệ số tự do bằng $P(0) = (3 \\cdot 0 - 2)^5 = (-2)^5 = \\placeholder[s2]{}$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "1"
+            ],
+            "bank": [
+              "1",
+              "32",
+              "-1",
+              "5"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "-32"
+            ],
+            "bank": [
+              "-32",
+              "32",
+              "-10",
+              "10"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Tổng tất cả hệ số: thế $x = 1$.",
+      "Hệ số tự do (bậc $0$): thế $x = 0$.",
+      "Mũ lẻ $(-2)^5 = -32$."
+    ],
+    "solution": {
+      "text": "Tổng hệ số: $P(1) = 1^5 = 1$. Hệ số tự do: $P(0) = (-2)^5 = -32$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác!",
+      "diagnostic_explanation": "Hai mẹo thế nhanh $x = 1$ và $x = 0$ giải quyết ngay trong $2$ giây!"
+    }
+  },
+  {
+    "id": "v2_g10_b25_s2_1",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g10-b25",
+    "stage": 2,
+    "metadata": {
+      "id6": "0D8V3-3",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "van_dung",
+      "content_focus": "nhi_thuc_newton",
+      "xp_reward": 16,
+      "source": "SGK KNTT 2026 - Bài 25",
+      "error_tags": [
+        "tinh_can_newton"
+      ]
+    },
+    "prompt": {
+      "text": "Sử dụng công thức nhị thức Newton, tính giá trị biểu thức $(1 + \\sqrt{2})^4$ dưới dạng $a + b\\sqrt{2}$:",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Bài giải từng bước",
+        "lines": [
+          {
+            "label": "Bước 1",
+            "text": "Khai triển: $1 + 4\\sqrt{2} + 6(\\sqrt{2})^2 + 4(\\sqrt{2})^3 + (\\sqrt{2})^4$."
+          },
+          {
+            "label": "Bước 2",
+            "text": "Gom phần hữu tỉ: $1 + 6 \\cdot 2 + 4 = \\placeholder[s1]{}$."
+          },
+          {
+            "label": "Bước 3",
+            "text": "Gom phần chứa $\\sqrt{2}$: $(4 + 4 \\cdot 2)\\sqrt{2} = \\placeholder[s2]{}\\sqrt{2}$."
+          },
+          {
+            "label": "Kết luận",
+            "text": "Vậy $(1 + \\sqrt{2})^4 = 17 + 12\\sqrt{2}$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "17"
+            ],
+            "bank": [
+              "17",
+              "13",
+              "9",
+              "15"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "12"
+            ],
+            "bank": [
+              "12",
+              "8",
+              "6",
+              "16"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "$(\\sqrt{2})^2 = 2$, $(\\sqrt{2})^3 = 2\\sqrt{2}$, $(\\sqrt{2})^4 = 4$.",
+      "Cộng hữu tỉ: $1 + 12 + 4 = 17$.",
+      "Cộng vô tỉ: $4 + 8 = 12$."
+    ],
+    "solution": {
+      "text": "$(1+\\sqrt{2})^4 = 1 + 4\\sqrt{2} + 12 + 8\\sqrt{2} + 4 = 17 + 12\\sqrt{2}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! (Kiểm tra: $(3 + 2\\sqrt{2})^2 = 9 + 12\\sqrt{2} + 8 = 17 + 12\\sqrt{2}$).",
+      "diagnostic_explanation": "Mũ chẵn của $\\sqrt{2}$ ra số nguyên, mũ lẻ giữ $\\sqrt{2}$."
+    }
+  },
+  {
+    "id": "v2_g10_b25_s2_2",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g10-b25",
+    "stage": 2,
+    "metadata": {
+      "id6": "0D8V3-4",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "van_dung",
+      "content_focus": "nhi_thuc_newton",
+      "xp_reward": 16,
+      "source": "SGK KNTT 2026 - Bài 25",
+      "error_tags": [
+        "tinh_can_newton_tru"
+      ]
+    },
+    "prompt": {
+      "text": "Tính giá trị biểu thức $(2 - \\sqrt{3})^4$ dưới dạng $a + b\\sqrt{3}$:",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Bài giải từng bước",
+        "lines": [
+          {
+            "label": "Bước 1",
+            "text": "Khai triển: $2^4 - 4\\cdot 2^3\\sqrt{3} + 6\\cdot 2^2(\\sqrt{3})^2 - 4\\cdot 2(\\sqrt{3})^3 + (\\sqrt{3})^4$."
+          },
+          {
+            "label": "Bước 2",
+            "text": "Phần hữu tỉ: $16 + 72 + 9 = \\placeholder[s1]{}$."
+          },
+          {
+            "label": "Bước 3",
+            "text": "Phần chứa $\\sqrt{3}$: $(-32 - 24)\\sqrt{3} = \\placeholder[s2]{}\\sqrt{3}$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "97"
+            ],
+            "bank": [
+              "97",
+              "87",
+              "79",
+              "107"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "-56"
+            ],
+            "bank": [
+              "-56",
+              "56",
+              "-48",
+              "-24"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Tính từng số hạng: $6 \\cdot 4 \\cdot 3 = 72$; $(\\sqrt{3})^4 = 9$.",
+      "Số hạng chứa $\\sqrt{3}$: $-4\\cdot 8 = -32$ và $-4\\cdot 2\\cdot 3 = -24$.",
+      "Kết quả $97 - 56\\sqrt{3}$."
+    ],
+    "solution": {
+      "text": "$(2-\\sqrt{3})^4 = (16+72+9) + (-32-24)\\sqrt{3} = 97 - 56\\sqrt{3}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác! (Kiểm tra: $(7 - 4\\sqrt{3})^2 = 49 - 56\\sqrt{3} + 48 = 97 - 56\\sqrt{3}$).",
+      "diagnostic_explanation": "Cẩn thận dấu đan xen ở các số hạng chứa $\\sqrt{3}$!"
+    }
+  },
+  {
+    "id": "v2_g10_b25_s2_3",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g10-b25",
+    "stage": 2,
+    "metadata": {
+      "id6": "0D8V3-5",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "van_dung",
+      "content_focus": "nhi_thuc_newton",
+      "xp_reward": 16,
+      "source": "SGK KNTT 2026 - Bài 25",
+      "error_tags": [
+        "tinh_gan_dung_newton"
+      ]
+    },
+    "prompt": {
+      "text": "Dùng khai triển $(1 + 0,01)^4$ (giữ đến số hạng chứa $0,01^2$), tìm giá trị gần đúng của $1,01^4$:",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Bài giải từng bước",
+        "lines": [
+          {
+            "label": "Bước 1",
+            "text": "Khai triển: $1,01^4 = 1 + 4(0,01) + 6(0,01)^2 + \\dots$"
+          },
+          {
+            "label": "Bước 2",
+            "text": "Tính $4(0,01) = 0,04$ và $6(0,0001) = \\placeholder[s1]{}$."
+          },
+          {
+            "label": "Kết luận",
+            "text": "Vậy $1,01^4 \\approx \\placeholder[s2]{}$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "0,0006"
+            ],
+            "bank": [
+              "0,0006",
+              "0,006",
+              "0,06",
+              "0,0004"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "1,0406"
+            ],
+            "bank": [
+              "1,0406",
+              "1,046",
+              "1,406",
+              "1,04"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "$(0,01)^2 = 0,0001$ ($4$ chữ số sau dấu phẩy!).",
+      "$6 \\times 0,0001 = 0,0006$.",
+      "Cộng lại: $1 + 0,04 + 0,0006 = 1,0406$."
+    ],
+    "solution": {
+      "text": "$1,01^4 = (1 + 0,01)^4 \\approx 1 + 0,04 + 0,0006 = 1,0406$ (giá trị thật $1,04060401$).",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác đến tận chữ số thập phân thứ 5!",
+      "diagnostic_explanation": "Đây là ứng dụng thực tế nổi tiếng của nhị thức Newton trong tính lãi kép & sai số."
+    }
+  },
+  {
+    "id": "v2_g10_b25_s2_4",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g10-b25",
+    "stage": 2,
+    "metadata": {
+      "id6": "0D8H3-13",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "thong_hieu",
+      "content_focus": "nhi_thuc_newton",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Bài 25",
+      "error_tags": [
+        "khai_trien_bac_chan"
+      ]
+    },
+    "prompt": {
+      "text": "Tìm **hệ số của $x^4$** trong khai triển $(x^2 - 3)^4$:",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Bài giải từng bước",
+        "lines": [
+          {
+            "label": "Bước 1",
+            "text": "Số hạng tổng quát: $C_4^k (x^2)^{4-k} (-3)^k = C_4^k (-3)^k x^{8 - 2k}$."
+          },
+          {
+            "label": "Bước 2",
+            "text": "Để có $x^4$, giải $8 - 2k = 4 \\implies k = \\placeholder[s1]{}$."
+          },
+          {
+            "label": "Kết luận",
+            "text": "Hệ số của $x^4$ là $C_4^2 \\cdot (-3)^2 = 6 \\cdot 9 = \\placeholder[s2]{}$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "2"
+            ],
+            "bank": [
+              "2",
+              "4",
+              "1",
+              "3"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "54"
+            ],
+            "bank": [
+              "54",
+              "-54",
+              "18",
+              "36"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Cẩn thận: $x$ đang mang mũ $2$, nên muốn $x^4$ thì chọn $(x^2)^2$ ($k = 2$).",
+      "$(-3)^2 = +9$.",
+      "$6 \\cdot 9 = 54$."
+    ],
+    "solution": {
+      "text": "$8 - 2k = 4 \\implies k = 2$. Hệ số là $C_4^2 \\cdot (-3)^2 = 6 \\cdot 9 = 54$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác!",
+      "diagnostic_explanation": "Đừng nhầm chọn $k = 4$ (khi đó ra $x^0$, không phải $x^4$!)."
+    }
+  },
+  {
+    "id": "v2_g10_b25_s2_5",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g10-b25",
+    "stage": 2,
+    "metadata": {
+      "id6": "0D8V3-6",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "van_dung",
+      "content_focus": "nhi_thuc_newton",
+      "xp_reward": 16,
+      "source": "SGK KNTT 2026 - Bài 25",
+      "error_tags": [
+        "so_hang_dung_giua"
+      ]
+    },
+    "prompt": {
+      "text": "Tìm **số hạng đứng chính giữa** trong khai triển $(2x - 1)^4$:",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Bài giải từng bước",
+        "lines": [
+          {
+            "label": "Bước 1",
+            "text": "Khai triển có $4 + 1 = 5$ số hạng nên số hạng chính giữa là số hạng **thứ $3$**, ứng với $k = \\placeholder[s1]{}$."
+          },
+          {
+            "label": "Bước 2",
+            "text": "Thay $k = 2$: $C_4^2 (2x)^2 (-1)^2 = 6 \\cdot \\placeholder[s2]{} x^2$."
+          },
+          {
+            "label": "Kết luận",
+            "text": "Số hạng đứng chính giữa là $\\placeholder[s3]{}$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "2"
+            ],
+            "bank": [
+              "2",
+              "3",
+              "1",
+              "4"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "4"
+            ],
+            "bank": [
+              "4",
+              "2",
+              "-4",
+              "8"
+            ]
+          },
+          "s3": {
+            "accepted": [
+              "24x^2"
+            ],
+            "bank": [
+              "24x^2",
+              "24",
+              "-24x^2",
+              "12x^2"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "5 số hạng: thứ 1 ($k=0$), thứ 2 ($k=1$), **thứ 3 ($k=2$)**, thứ 4 ($k=3$), thứ 5 ($k=4$).",
+      "Đề hỏi \"**số hạng**\" nên kết luận phải kèm cả phần biến $x^2$!",
+      "$6 \\cdot 4 x^2 = 24x^2$."
+    ],
+    "solution": {
+      "text": "Số hạng chính giữa là số hạng thứ $3$ ($k = 2$): $C_4^2 (2x)^2 (-1)^2 = 24x^2$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! (Nhớ phân biệt \"**hệ số**\" $= 24$ vs \"**số hạng**\" $= 24x^2$).",
+      "diagnostic_explanation": "Khi $n$ chẵn, số hạng chính giữa luôn ứng với $k = \\dfrac{n}{2}$."
+    }
+  },
+  {
+    "id": "v2_g10_b25_s2_6",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g10-b25",
+    "stage": 2,
+    "metadata": {
+      "id6": "0D8V3-7",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "van_dung",
+      "content_focus": "nhi_thuc_newton",
+      "xp_reward": 16,
+      "source": "SGK KNTT 2026 - Bài 25",
+      "error_tags": [
+        "rut_gon_tong_to_hop"
+      ]
+    },
+    "prompt": {
+      "text": "Sử dụng nhị thức Newton theo chiều ngược lại, tính giá trị của tổng $S = C_5^0 + 2C_5^1 + 4C_5^2 + 8C_5^3 + 16C_5^4 + 32C_5^5$:",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Bài giải từng bước",
+        "lines": [
+          {
+            "label": "Bước 1",
+            "text": "Nhận xét $2 = 2^1,\\; 4 = 2^2,\\; 8 = 2^3,\\; 16 = 2^4,\\; 32 = 2^5$."
+          },
+          {
+            "label": "Bước 2",
+            "text": "So sánh với $(a + b)^5$: nhận ra $a = 1$ và $b = \\placeholder[s1]{}$."
+          },
+          {
+            "label": "Kết luận",
+            "text": "Do đó $S = (1 + 2)^5 = 3^5 = \\placeholder[s2]{}$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "2"
+            ],
+            "bank": [
+              "2",
+              "3",
+              "1",
+              "5"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "243"
+            ],
+            "bank": [
+              "243",
+              "32",
+              "125",
+              "81"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Viết lại: $S = C_5^0 \\cdot 1^5 \\cdot 2^0 + C_5^1 \\cdot 1^4 \\cdot 2^1 + \\dots + C_5^5 \\cdot 1^0 \\cdot 2^5$.",
+      "Thu gọn thành $(1 + 2)^5 = 3^5$.",
+      "$3^4 = 81 \\implies 3^5 = 243$."
+    ],
+    "solution": {
+      "text": "$S = (1 + 2)^5 = 3^5 = 243$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Tuyệt vời! Tính gọn cả tổng $6$ số hạng trong $1$ dòng!",
+      "diagnostic_explanation": "Mỗi khi thấy $C_n^k \\cdot b^k$, hãy nghĩ ngay tới thu gọn thành **$(1 + b)^n$**!"
+    }
+  },
+  {
+    "id": "v2_g10_b25_s2_7",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g10-b25",
+    "stage": 2,
+    "metadata": {
+      "id6": "0D8V3-8",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "van_dung",
+      "content_focus": "nhi_thuc_newton",
+      "xp_reward": 18,
+      "source": "SGK KNTT 2026 - Bài 25",
+      "error_tags": [
+        "tong_he_so_bac_chan"
+      ]
+    },
+    "prompt": {
+      "text": "Cho $P(x) = (2x - 1)^4 = a_4 x^4 + a_3 x^3 + a_2 x^2 + a_1 x + a_0$. Tính **tổng các hệ số bậc chẵn** $S_{\\text{chẵn}} = a_4 + a_2 + a_0$:",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Chốt chặng (Proof Gate)",
+        "lines": [
+          {
+            "label": "Bước 1",
+            "text": "Thay $x = 1$: $P(1) = a_4 + a_3 + a_2 + a_1 + a_0 = (2 - 1)^4 = \\placeholder[s1]{}$."
+          },
+          {
+            "label": "Bước 2",
+            "text": "Thay $x = -1$: $P(-1) = a_4 - a_3 + a_2 - a_1 + a_0 = (-3)^4 = \\placeholder[s2]{}$."
+          },
+          {
+            "label": "Kết luận",
+            "text": "Cộng hai vế rồi chia $2$: $S_{\\text{chẵn}} = \\dfrac{1 + 81}{2} = \\placeholder[s3]{}$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "1"
+            ],
+            "bank": [
+              "1",
+              "-1",
+              "81",
+              "16"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "81"
+            ],
+            "bank": [
+              "81",
+              "-81",
+              "1",
+              "16"
+            ]
+          },
+          "s3": {
+            "accepted": [
+              "41"
+            ],
+            "bank": [
+              "41",
+              "82",
+              "40",
+              "42"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Cộng $P(1)$ và $P(-1)$ để triệt tiêu các hệ số bậc lẻ $a_3, a_1$.",
+      "$(-3)^4 = +81$.",
+      "$\\dfrac{1 + 81}{2} = 41$."
+    ],
+    "solution": {
+      "text": "$S_{\\text{chẵn}} = \\dfrac{P(1) + P(-1)}{2} = \\dfrac{1 + 81}{2} = 41$ (kiểm tra khai triển: $16 + 24 + 1 = 41$).",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Tuyệt vời! Vượt qua Proof Gate Chặng 4!",
+      "diagnostic_explanation": "Công thức vàng: **$S_{\\text{chẵn}} = \\dfrac{P(1)+P(-1)}{2}$**, **$S_{\\text{lẻ}} = \\dfrac{P(1)-P(-1)}{2}$**!"
+    }
+  },
+  {
+    "id": "v2_g10_b25_s3_1",
+    "type": "spot_the_mistake",
+    "status": "published",
+    "topic_id": "g10-b25",
+    "stage": 3,
+    "metadata": {
+      "id6": "0D8V3-9",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "van_dung",
+      "content_focus": "nhi_thuc_newton",
+      "xp_reward": 20,
+      "source": "SGK KNTT 2026 - Bài 25",
+      "error_tags": [
+        "quen_luy_thua_he_so"
+      ]
+    },
+    "prompt": {
+      "text": "Bạn An tìm hệ số của $x^3$ trong khai triển $(2x + 1)^5$. **Bài giải này sai từ bước nào?**",
+      "assets": []
+    },
+    "interaction_data": {
+      "mistake_line_id": "l2",
+      "solution_lines": [
+        {
+          "id": "l1",
+          "content": "Bước 1: Số hạng tổng quát là $C_5^k (2x)^{5-k} \\cdot 1^k$."
+        },
+        {
+          "id": "l2",
+          "content": "Bước 2: Với $k = 2$, hệ số của $x^3$ là $C_5^2 \\cdot 2$."
+        },
+        {
+          "id": "l3",
+          "content": "Bước 3: Kết luận hệ số bằng $20$."
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Kiểm tra biểu thức $(2x)^3$: số $2$ mang số mũ mấy?",
+      "$(2x)^3 = 2^3 x^3 = 8x^3$, không phải $2x^3$!",
+      "Sai từ Bước 2."
+    ],
+    "solution": {
+      "text": "Bước 2 quên nâng luỹ thừa cho hệ số $2$ ($2^3 = 8$, không phải $2$). Đáp án đúng là $C_5^2 \\cdot 8 = 80$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Mắt tinh lắm! Lỗi quên luỹ thừa hệ số là lỗi mất điểm số 1 ở Bài 25!",
+      "diagnostic_explanation": "Luôn tách rõ $(2x)^3 = 2^3 \\cdot x^3$ trước khi tính!"
+    }
+  },
+  {
+    "id": "v2_g10_b25_s3_2",
+    "type": "spot_the_mistake",
+    "status": "published",
+    "topic_id": "g10-b25",
+    "stage": 3,
+    "metadata": {
+      "id6": "0D8V3-10",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "van_dung",
+      "content_focus": "nhi_thuc_newton",
+      "xp_reward": 20,
+      "source": "SGK KNTT 2026 - Bài 25",
+      "error_tags": [
+        "sai_dau_khai_trien"
+      ]
+    },
+    "prompt": {
+      "text": "Bạn Bình khai triển $(x - 2)^4$. **Bài giải này sai từ bước nào?**",
+      "assets": []
+    },
+    "interaction_data": {
+      "mistake_line_id": "l2",
+      "solution_lines": [
+        {
+          "id": "l1",
+          "content": "Bước 1: Viết $(x - 2)^4 = [x + (-2)]^4$."
+        },
+        {
+          "id": "l2",
+          "content": "Bước 2: Khai triển: $x^4 + 4x^3(2) + 6x^2(-2)^2 + 4x(-2)^3 + (-2)^4$."
+        },
+        {
+          "id": "l3",
+          "content": "Bước 3: Thu gọn: $x^4 + 8x^3 + 24x^2 - 32x + 16$."
+        }
+      ]
+    },
+    "socratic_hints": [
+      "So sánh số hạng thứ hai: $4x^3(-2)$ hay $4x^3(2)$?",
+      "Bạn Bình làm mất dấu **$-$** ở $(-2)^1$!",
+      "Sai từ Bước 2."
+    ],
+    "solution": {
+      "text": "Bước 2 viết nhầm $4x^3(-2)$ thành $+4x^3(2)$. Đáp án đúng phải là $x^4 - 8x^3 + 24x^2 - 32x + 16$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác! (Luôn kiểm tra dấu các số hạng phải đan xen $+, -, +, -, +$).",
+      "diagnostic_explanation": "Một phép kiểm tra nhanh: sau khi khai triển $(a - b)^n$, các dấu phải **đổi liên tục**!"
+    }
+  },
+  {
+    "id": "v2_g10_b25_s3_3",
+    "type": "spot_the_mistake",
+    "status": "published",
+    "topic_id": "g10-b25",
+    "stage": 3,
+    "metadata": {
+      "id6": "0D8V3-11",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "van_dung",
+      "content_focus": "nhi_thuc_newton",
+      "xp_reward": 20,
+      "source": "SGK KNTT 2026 - Bài 25",
+      "error_tags": [
+        "nham_he_so_voi_so_hang"
+      ]
+    },
+    "prompt": {
+      "text": "Bạn Chi tìm **hệ số** của $x^2$ trong khai triển $(2x - 1)^4$. **Bài giải này sai từ bước nào?**",
+      "assets": []
+    },
+    "interaction_data": {
+      "mistake_line_id": "l3",
+      "solution_lines": [
+        {
+          "id": "l1",
+          "content": "Bước 1: Số hạng chứa $x^2$ ứng với $k = 2$."
+        },
+        {
+          "id": "l2",
+          "content": "Bước 2: Số hạng đó là $C_4^2 (2x)^2 (-1)^2 = 6 \\cdot 4x^2 = 24x^2$."
+        },
+        {
+          "id": "l3",
+          "content": "Bước 3: Kết luận hệ số của $x^2$ là $24x^2$."
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Bước 1 và Bước 2 đều đúng!",
+      "Đề hỏi \"**hệ số**\" hay \"**số hạng**\"?",
+      "Hệ số chỉ là con số **$24$**, không kèm $x^2$!"
+    ],
+    "solution": {
+      "text": "Bước 3 kết luận nhầm số hạng thành hệ số. Đáp án đúng là **$24$** (còn $24x^2$ gọi là số hạng chứa $x^2$).",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Tuyệt vời! Tránh hoàn toàn lỗi mất điểm oan trong câu trả lời ngắn.",
+      "diagnostic_explanation": "Ghi nhớ: **hệ số = phần số**; **số hạng = cả phần số lẫn phần biến**."
+    }
+  },
+  {
+    "id": "v2_g10_b25_s3_4",
+    "type": "counterexample_hunter",
+    "status": "published",
+    "topic_id": "g10-b25",
+    "stage": 3,
+    "metadata": {
+      "id6": "0D8V3-12",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "van_dung",
+      "content_focus": "nhi_thuc_newton",
+      "xp_reward": 20,
+      "source": "SGK KNTT 2026 - Bài 25",
+      "error_tags": [
+        "phan_vi_du_he_so"
+      ]
+    },
+    "prompt": {
+      "text": "Chọn **phản ví dụ** để bác bỏ mệnh đề sai sau: *\"Trong khai triển của mọi đa thức dạng $(ax + b)^n$ ($a, b > 0$), các hệ số luôn đúng bằng hàng $n$ của tam giác Pascal\"*:",
+      "assets": []
+    },
+    "interaction_data": {
+      "candidates": [
+        {
+          "id": "c1",
+          "content": "$(2x + 1)^4$",
+          "is_counterexample": true
+        },
+        {
+          "id": "c2",
+          "content": "$(x + 1)^4$",
+          "is_counterexample": false
+        },
+        {
+          "id": "c3",
+          "content": "$(x + 1)^5$",
+          "is_counterexample": false
+        },
+        {
+          "id": "c4",
+          "content": "$(x + 1)^3$",
+          "is_counterexample": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Hàng $n$ của tam giác Pascal chỉ là các $C_n^k$ (tức $a = b = 1$).",
+      "Với $(2x + 1)^4$, hệ số của $x^4$ là $16 \\neq 1$.",
+      "Chọn c1."
+    ],
+    "solution": {
+      "text": "Khai triển $(2x+1)^4 = 16x^4 + 32x^3 + 24x^2 + 8x + 1$ khác hẳn hàng $4$ của tam giác Pascal ($1, 4, 6, 4, 1$).",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Săn phản ví dụ chuẩn xác!",
+      "diagnostic_explanation": "Tam giác Pascal chỉ cho các hệ số tổ hợp $C_n^k$; cần nhân thêm $a^{n-k} b^k$!"
+    }
+  },
+  {
+    "id": "v2_g10_b25_s3_5",
+    "type": "noise_filter_sufficiency",
+    "status": "published",
+    "topic_id": "g10-b25",
+    "stage": 3,
+    "metadata": {
+      "id6": "0D8V3-13",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "van_dung",
+      "content_focus": "nhi_thuc_newton",
+      "xp_reward": 20,
+      "source": "SGK KNTT 2026 - Bài 25",
+      "error_tags": [
+        "loc_du_kien_nhieu"
+      ]
+    },
+    "prompt": {
+      "text": "Để tính **tổng tất cả các hệ số** của đa thức $P(x) = (ax + b)^n$, hãy chọn **đúng các dữ kiện cần thiết** (bỏ dữ kiện nhiễu):",
+      "assets": []
+    },
+    "interaction_data": {
+      "segments": [
+        {
+          "id": "g1",
+          "text": "Tổng $a + b$ của hai hệ số trong ngoặc",
+          "is_essential": true
+        },
+        {
+          "id": "g2",
+          "text": "Tên của biến là $x$ hay $t$",
+          "is_essential": false
+        },
+        {
+          "id": "g3",
+          "text": "Số mũ nguyên dương $n$",
+          "is_essential": true
+        },
+        {
+          "id": "g4",
+          "text": "Thứ tự viết tăng dần hay giảm dần theo luỹ thừa của $x$",
+          "is_essential": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Tổng hệ số $= P(1) = (a + b)^n$!",
+      "Chỉ cần biết $a + b$ và số mũ $n$.",
+      "Chọn 2 dữ kiện."
+    ],
+    "solution": {
+      "text": "Tổng tất cả các hệ số chỉ phụ thuộc vào $(a + b)$ và $n$: $P(1) = (a + b)^n$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Lọc nhiễu chuẩn xác!",
+      "diagnostic_explanation": "Thậm chí không cần biết riêng $a$ và $b$ — chỉ cần biết tổng $a + b$ là đủ!"
+    }
+  },
+  {
+    "id": "v2_g10_b25_s3_6",
+    "type": "ordering_steps",
+    "status": "published",
+    "topic_id": "g10-b25",
+    "stage": 3,
+    "metadata": {
+      "id6": "0D8V3-14",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "van_dung",
+      "content_focus": "nhi_thuc_newton",
+      "xp_reward": 20,
+      "source": "SGK KNTT 2026 - Bài 25",
+      "error_tags": [
+        "quy_trinh_tim_so_hang"
+      ]
+    },
+    "prompt": {
+      "text": "Sắp xếp đúng thứ tự $4$ bước tìm **số hạng không chứa $x$** trong khai triển $\\left(x + \\dfrac{1}{x}\\right)^4$:",
+      "assets": []
+    },
+    "interaction_data": {
+      "correct_order": [
+        "st1",
+        "st2",
+        "st3",
+        "st4"
+      ],
+      "steps": [
+        {
+          "id": "st3",
+          "content": "Giải phương trình cho số mũ của $x$ bằng $0$: $4 - 2k = 0 \\iff k = 2$."
+        },
+        {
+          "id": "st1",
+          "content": "Viết số hạng tổng quát $T_{k+1} = C_4^k x^{4-k} \\left(\\dfrac{1}{x}\\right)^k$."
+        },
+        {
+          "id": "st4",
+          "content": "Thay $k = 2$ trở lại để kết luận số hạng là $C_4^2 = 6$."
+        },
+        {
+          "id": "st2",
+          "content": "Gom phần luỹ thừa của biến $x$: $T_{k+1} = C_4^k x^{4-2k}$."
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Bắt đầu từ số hạng tổng quát $T_{k+1}$.",
+      "Gom mũ $x$, cho mũ bằng $0$ tìm $k$, rồi thay $k$ tính giá trị.",
+      "Xếp đúng 4 bước."
+    ],
+    "solution": {
+      "text": "Quy trình chuẩn: (1) Viết $T_{k+1}$ $\\to$ (2) Gom mũ $x$ $\\to$ (3) Cho mũ $= 0$ tìm $k$ $\\to$ (4) Thay $k$ kết luận.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Sắp xếp chuẩn quy trình!",
+      "diagnostic_explanation": "Bám đúng 4 bước này sẽ giải gọn mọi bài tìm hệ số của $x^m$!"
+    }
+  },
+  {
+    "id": "v2_g10_b25_s3_7",
+    "type": "bucket_sorting",
+    "status": "published",
+    "topic_id": "g10-b25",
+    "stage": 3,
+    "metadata": {
+      "id6": "0D8V3-15",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "van_dung",
+      "content_focus": "nhi_thuc_newton",
+      "xp_reward": 20,
+      "source": "SGK KNTT 2026 - Bài 25",
+      "error_tags": [
+        "tong_to_hop_dac_biet"
+      ]
+    },
+    "prompt": {
+      "text": "Phân loại $4$ tổng tổ hợp sau vào đúng nhóm **giá trị**:",
+      "assets": []
+    },
+    "interaction_data": {
+      "buckets": [
+        {
+          "id": "b1",
+          "label": "Bằng $2^n$ (nhiều hơn $0$)"
+        },
+        {
+          "id": "b2",
+          "label": "Bằng $0$ (đan dấu)"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "content": "$C_4^0 + C_4^1 + C_4^2 + C_4^3 + C_4^4$",
+          "correct_bucket_id": "b1"
+        },
+        {
+          "id": "i2",
+          "content": "$C_4^0 - C_4^1 + C_4^2 - C_4^3 + C_4^4$",
+          "correct_bucket_id": "b2"
+        },
+        {
+          "id": "i3",
+          "content": "$C_5^0 + C_5^1 + C_5^2 + C_5^3 + C_5^4 + C_5^5$",
+          "correct_bucket_id": "b1"
+        },
+        {
+          "id": "i4",
+          "content": "$C_5^0 - C_5^1 + C_5^2 - C_5^3 + C_5^4 - C_5^5$",
+          "correct_bucket_id": "b2"
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Tất cả dấu cộng: $(1 + 1)^n = 2^n$.",
+      "Dấu cộng trừ đan xen: $(1 - 1)^n = 0$.",
+      "Xếp đúng 4 thẻ."
+    ],
+    "solution": {
+      "text": "i1 ($16$) và i3 ($32$) bằng $2^n$. i2 và i4 đan dấu nên đều bằng $0$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Phân loại 4/4 chuẩn xác!",
+      "diagnostic_explanation": "Từ i2, i4 suy ra hệ quả cực hay: tổng $C_n^k$ chẵn luôn **bằng** tổng $C_n^k$ lẻ ($= 2^{n-1}$)!"
+    }
+  },
+  {
+    "id": "v2_g10_b25_s4_1",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g10-b25",
+    "stage": 4,
+    "metadata": {
+      "id6": "0D8C3-1",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "van_dung_cao",
+      "content_focus": "nhi_thuc_newton",
+      "xp_reward": 25,
+      "source": "SGK KNTT 2026 - Bài 25",
+      "error_tags": [
+        "he_so_tong_da_thuc"
+      ]
+    },
+    "prompt": {
+      "text": "Tìm **hệ số của $x^3$** trong khai triển $P(x) = (1 + x)^4 + (1 + 2x)^5$:",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Bài giải từng bước",
+        "lines": [
+          {
+            "label": "Bước 1",
+            "text": "Hệ số của $x^3$ trong $(1 + x)^4$ là $C_4^3 = \\placeholder[s1]{}$."
+          },
+          {
+            "label": "Bước 2",
+            "text": "Hệ số của $x^3$ trong $(1 + 2x)^5$ là $C_5^3 \\cdot 2^3 = 10 \\cdot 8 = \\placeholder[s2]{}$."
+          },
+          {
+            "label": "Kết luận",
+            "text": "Cộng lại, hệ số của $x^3$ trong $P(x)$ là $4 + 80 = \\placeholder[s3]{}$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "4"
+            ],
+            "bank": [
+              "4",
+              "6",
+              "1",
+              "10"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "80"
+            ],
+            "bank": [
+              "80",
+              "20",
+              "40",
+              "160"
+            ]
+          },
+          "s3": {
+            "accepted": [
+              "84"
+            ],
+            "bank": [
+              "84",
+              "24",
+              "90",
+              "76"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Tìm hệ số $x^3$ ở **từng** hạng tử rồi cộng lại.",
+      "$C_4^3 = 4$; $C_5^3 \\cdot 2^3 = 10 \\cdot 8 = 80$.",
+      "$4 + 80 = 84$."
+    ],
+    "solution": {
+      "text": "Hệ số của $x^3$ là $C_4^3 + C_5^3 \\cdot 2^3 = 4 + 80 = 84$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác!",
+      "diagnostic_explanation": "Không cần khai triển hết — chỉ nhặt đúng số hạng chứa $x^3$ ở mỗi nhị thức."
+    }
+  },
+  {
+    "id": "v2_g10_b25_s4_2",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g10-b25",
+    "stage": 4,
+    "metadata": {
+      "id6": "0D8C3-2",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "van_dung_cao",
+      "content_focus": "nhi_thuc_newton",
+      "xp_reward": 25,
+      "source": "SGK KNTT 2026 - Bài 25",
+      "error_tags": [
+        "he_so_tich_da_thuc"
+      ]
+    },
+    "prompt": {
+      "text": "Tìm **hệ số của $x^2$** trong khai triển $P(x) = (2x - 1)(x + 3)^4$:",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Bài giải từng bước",
+        "lines": [
+          {
+            "label": "Bước 1",
+            "text": "Trong $(x + 3)^4$: hệ số của $x^1$ là $C_4^3 \\cdot 3^3 = \\placeholder[s1]{}$; hệ số của $x^2$ là $C_4^2 \\cdot 3^2 = \\placeholder[s2]{}$."
+          },
+          {
+            "label": "Bước 2",
+            "text": "Để tạo $x^2$ từ tích $(2x - 1)(x + 3)^4$: lấy $2x$ nhân bậc $1$ và $-1$ nhân bậc $2$."
+          },
+          {
+            "label": "Kết luận",
+            "text": "Hệ số của $x^2$ là $2 \\cdot 108 - 54 = \\placeholder[s3]{}$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "108"
+            ],
+            "bank": [
+              "108",
+              "54",
+              "36",
+              "81"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "54"
+            ],
+            "bank": [
+              "54",
+              "108",
+              "18",
+              "36"
+            ]
+          },
+          "s3": {
+            "accepted": [
+              "162"
+            ],
+            "bank": [
+              "162",
+              "270",
+              "108",
+              "54"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "$4 \\cdot 27 = 108$ (hệ số $x^1$); $6 \\cdot 9 = 54$ (hệ số $x^2$).",
+      "$2(108) + (-1)(54) = 216 - 54 = 162$.",
+      "Điền đủ 3 ô."
+    ],
+    "solution": {
+      "text": "Hệ số của $x^2$ là $2\\cdot(C_4^3\\cdot 3^3) - 1\\cdot(C_4^2\\cdot 3^2) = 216 - 54 = 162$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác! (Một trong những dạng vận dụng cao phổ biến nhất!).",
+      "diagnostic_explanation": "Gặp $(ax + b)(cx + d)^n$: nhớ **ghép chéo** $ax$ với bậc $m-1$, và $b$ với bậc $m$!"
+    }
+  },
+  {
+    "id": "v2_g10_b25_s4_3",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g10-b25",
+    "stage": 4,
+    "metadata": {
+      "id6": "0D8C3-3",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "van_dung_cao",
+      "content_focus": "nhi_thuc_newton",
+      "xp_reward": 25,
+      "source": "SGK KNTT 2026 - Bài 25",
+      "error_tags": [
+        "he_so_lon_nhat"
+      ]
+    },
+    "prompt": {
+      "text": "Tìm **hệ số lớn nhất** trong khai triển $(1 + 2x)^5$:",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Bài giải từng bước",
+        "lines": [
+          {
+            "label": "Bước 1",
+            "text": "Tính các hệ số đầu: $a_0 = 1$, $a_1 = 5\\cdot 2 = 10$, $a_2 = 10\\cdot 4 = \\placeholder[s1]{}$."
+          },
+          {
+            "label": "Bước 2",
+            "text": "Tính các hệ số sau: $a_3 = 10\\cdot 8 = \\placeholder[s2]{}$, $a_4 = 5\\cdot 16 = 80$, $a_5 = 32$."
+          },
+          {
+            "label": "Kết luận",
+            "text": "Hệ số lớn nhất là $\\placeholder[s3]{}$ (đạt tại cả $x^3$ và $x^4$)."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "40"
+            ],
+            "bank": [
+              "40",
+              "20",
+              "10",
+              "80"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "80"
+            ],
+            "bank": [
+              "80",
+              "40",
+              "160",
+              "60"
+            ]
+          },
+          "s3": {
+            "accepted": [
+              "80"
+            ],
+            "bank": [
+              "80",
+              "160",
+              "40",
+              "32"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Dùng hàng $n = 5$ tam giác Pascal ($1, 5, 10, 10, 5, 1$) nhân lần lượt với $1, 2, 4, 8, 16, 32$.",
+      "Thu được $1, 10, 40, 80, 80, 32$.",
+      "Giá trị lớn nhất là $80$."
+    ],
+    "solution": {
+      "text": "Các hệ số lần lượt là $1; 10; 40; 80; 80; 32$. Vậy hệ số lớn nhất bằng $80$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! (Với $n = 5$, liệt kê thẳng ra là an toàn nhất!).",
+      "diagnostic_explanation": "Chú ý hệ số lớn nhất **không nhất thiết** nằm ở chính giữa khi có hệ số $2$ đi kèm $x$!"
+    }
+  },
+  {
+    "id": "v2_g10_b25_s4_4",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g10-b25",
+    "stage": 4,
+    "metadata": {
+      "id6": "0D8C3-4",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "van_dung_cao",
+      "content_focus": "nhi_thuc_newton",
+      "xp_reward": 25,
+      "source": "SGK KNTT 2026 - Bài 25",
+      "error_tags": [
+        "dem_tap_con_newton"
+      ]
+    },
+    "prompt": {
+      "text": "Một tập hợp $A$ có $5$ phần tử. Sử dụng nhị thức Newton, tính **tổng số tập con** và **số tập con khác rỗng** của $A$:",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Bài giải từng bước",
+        "lines": [
+          {
+            "label": "Bước 1",
+            "text": "Số tập con có $k$ phần tử là $C_5^k$ ($k = 0, 1, \\dots, 5$)."
+          },
+          {
+            "label": "Bước 2",
+            "text": "Tổng số tập con là $C_5^0 + C_5^1 + \\dots + C_5^5 = 2^5 = \\placeholder[s1]{}$."
+          },
+          {
+            "label": "Kết luận",
+            "text": "Trừ đi tập rỗng $\\emptyset$, số tập con khác rỗng là $\\placeholder[s2]{}$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "32"
+            ],
+            "bank": [
+              "32",
+              "16",
+              "64",
+              "31"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "31"
+            ],
+            "bank": [
+              "31",
+              "30",
+              "32",
+              "15"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Tập có $n$ phần tử luôn có **$2^n$** tập con (kể cả tập rỗng $\\emptyset$).",
+      "Với $n = 5$: $2^5 = 32$.",
+      "Tập con khác rỗng: $32 - 1 = 31$."
+    ],
+    "solution": {
+      "text": "Tổng số tập con là $2^5 = 32$; số tập con khác rỗng là $32 - 1 = 31$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác! (Cầu nối tuyệt đẹp giữa Tập hợp Chương I và Nhị thức Newton!).",
+      "diagnostic_explanation": "Nhớ đọc kỹ đề hỏi \"tập con\" ($2^n$) hay \"**tập con khác rỗng**\" ($2^n - 1$)."
+    }
+  },
+  {
+    "id": "v2_g10_b25_s4_5",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g10-b25",
+    "stage": 4,
+    "metadata": {
+      "id6": "0D8C3-5",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "van_dung_cao",
+      "content_focus": "nhi_thuc_newton",
+      "xp_reward": 25,
+      "source": "SGK KNTT 2026 - Bài 25",
+      "error_tags": [
+        "so_hang_tu_do_nang_cao"
+      ]
+    },
+    "prompt": {
+      "text": "Tìm **số hạng không chứa $x$** trong khai triển $\\left(2x^2 - \\dfrac{1}{x^2}\\right)^4$ ($x \\neq 0$):",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Bài giải từng bước",
+        "lines": [
+          {
+            "label": "Bước 1",
+            "text": "Số hạng tổng quát: $C_4^k (2x^2)^{4-k} (-x^{-2})^k = C_4^k 2^{4-k} (-1)^k \\cdot \\placeholder[s1]{}$."
+          },
+          {
+            "label": "Bước 2",
+            "text": "Cho số mũ bằng $0$: $8 - 4k = 0 \\implies k = \\placeholder[s2]{}$."
+          },
+          {
+            "label": "Kết luận",
+            "text": "Số hạng cần tìm là $C_4^2 \\cdot 2^2 \\cdot (-1)^2 = \\placeholder[s3]{}$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "x^{8-4k}"
+            ],
+            "bank": [
+              "x^{8-4k}",
+              "x^{8-2k}",
+              "x^{8-k}",
+              "x^{4-4k}"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "2"
+            ],
+            "bank": [
+              "2",
+              "1",
+              "4",
+              "3"
+            ]
+          },
+          "s3": {
+            "accepted": [
+              "24"
+            ],
+            "bank": [
+              "24",
+              "-24",
+              "12",
+              "48"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "$(x^2)^{4-k} = x^{8 - 2k}$; $(-x^{-2})^k = (-1)^k x^{-2k}$.",
+      "Cộng số mũ: $8 - 4k = 0 \\implies k = 2$.",
+      "$6 \\cdot 4 \\cdot 1 = 24$."
+    ],
+    "solution": {
+      "text": "$8 - 4k = 0 \\implies k = 2$. Số hạng không chứa $x$ là $C_4^2 \\cdot 2^2 \\cdot (-1)^2 = 24$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác!",
+      "diagnostic_explanation": "Mũ $k = 2$ chẵn nên $(-1)^2 = +1$."
+    }
+  },
+  {
+    "id": "v2_g10_b25_s4_6",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g10-b25",
+    "stage": 4,
+    "metadata": {
+      "id6": "0D8C3-6",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "van_dung_cao",
+      "content_focus": "nhi_thuc_newton",
+      "xp_reward": 25,
+      "source": "SGK KNTT 2026 - Bài 25",
+      "error_tags": [
+        "tong_he_so_bac_le"
+      ]
+    },
+    "prompt": {
+      "text": "Cho $P(x) = (x - 2)^5 = a_5 x^5 + a_4 x^4 + a_3 x^3 + a_2 x^2 + a_1 x + a_0$. Tính **tổng các hệ số bậc lẻ** $S_{\\text{lẻ}} = a_5 + a_3 + a_1$:",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Bài giải từng bước",
+        "lines": [
+          {
+            "label": "Bước 1",
+            "text": "Thay $x = 1$: $P(1) = (1 - 2)^5 = \\placeholder[s1]{}$."
+          },
+          {
+            "label": "Bước 2",
+            "text": "Thay $x = -1$: $P(-1) = (-1 - 2)^5 = (-3)^5 = \\placeholder[s2]{}$."
+          },
+          {
+            "label": "Kết luận",
+            "text": "Trừ hai vế rồi chia $2$: $S_{\\text{lẻ}} = \\dfrac{-1 - (-243)}{2} = \\placeholder[s3]{}$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "-1"
+            ],
+            "bank": [
+              "-1",
+              "1",
+              "-32",
+              "32"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "-243"
+            ],
+            "bank": [
+              "-243",
+              "243",
+              "-81",
+              "-1"
+            ]
+          },
+          "s3": {
+            "accepted": [
+              "121"
+            ],
+            "bank": [
+              "121",
+              "-121",
+              "122",
+              "-122"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Để giữ lại các hệ số bậc lẻ, ta **lấy $P(1) - P(-1)$ rồi chia $2$**!",
+      "Cẩn thận dấu: $-1 - (-243) = -1 + 243 = 242$.",
+      "$242 / 2 = 121$."
+    ],
+    "solution": {
+      "text": "$S_{\\text{lẻ}} = \\dfrac{P(1) - P(-1)}{2} = \\dfrac{-1 - (-243)}{2} = 121$ (kiểm tra: $1 + 40 + 80 = 121$).",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Tuyệt vời! Nắm chắc cả $S_{\\text{chẵn}}$ lẫn $S_{\\text{lẻ}}$!",
+      "diagnostic_explanation": "Mẹo: **Chẵn thì Cộng** $\\dfrac{P(1)+P(-1)}{2}$, **Lẻ thì Trừ** $\\dfrac{P(1)-P(-1)}{2}$!"
+    }
+  },
+  {
+    "id": "v2_g10_b25_s4_7",
+    "type": "swipe_true_false",
+    "status": "published",
+    "topic_id": "g10-b25",
+    "stage": 4,
+    "metadata": {
+      "id6": "0D8C3-7",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "van_dung_cao",
+      "content_focus": "nhi_thuc_newton",
+      "xp_reward": 25,
+      "source": "SGK KNTT 2026 - Bài 25",
+      "error_tags": [
+        "chot_bai_25"
+      ]
+    },
+    "prompt": {
+      "text": "**Về đích Bài 25:** Xét tính **Đúng / Sai** của $4$ khẳng định nâng cao sau:",
+      "assets": []
+    },
+    "interaction_data": {
+      "statements": [
+        {
+          "stmt_id": "a",
+          "text": "Một tập hợp gồm $5$ phần tử có đúng $32$ tập con (kể cả tập rỗng).",
+          "is_true": true
+        },
+        {
+          "stmt_id": "b",
+          "text": "Hệ số lớn nhất trong khai triển $(1 + 2x)^5$ bằng $80$.",
+          "is_true": true
+        },
+        {
+          "stmt_id": "c",
+          "text": "Với đa thức $P(x)$, tổng các hệ số bậc lẻ luôn bằng $\\dfrac{P(1) + P(-1)}{2}$.",
+          "is_true": false
+        },
+        {
+          "stmt_id": "d",
+          "text": "Tổng $C_5^0 + 2C_5^1 + 4C_5^2 + 8C_5^3 + 16C_5^4 + 32C_5^5 = 243$.",
+          "is_true": true
+        }
+      ]
+    },
+    "socratic_hints": [
+      "a) $2^5 = 32$ (Đúng).",
+      "b) $1, 10, 40, 80, 80, 32 \\implies \\max = 80$ (Đúng).",
+      "c) Tổng bậc lẻ phải là **dấu trừ** $\\dfrac{P(1) - P(-1)}{2}$! d) $(1+2)^5 = 3^5 = 243$ (Đúng)."
+    ],
+    "solution": {
+      "text": "a) Đúng. b) Đúng. c) Sai (dấu trừ mới là bậc lẻ). d) Đúng.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chúc mừng bạn đã hoàn thành trọn vẹn Bài 25: Nhị thức Newton!",
+      "diagnostic_explanation": "Còn đúng 1 bài nữa (`g10-c8`) là khép lại trọn bộ Chương VIII Lớp 10!"
+    }
+  }
+]

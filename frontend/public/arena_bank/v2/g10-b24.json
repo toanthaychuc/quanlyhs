@@ -1,0 +1,3119 @@
+[
+  {
+    "id": "v2_g10_b24_s1_1",
+    "type": "speed_match",
+    "status": "published",
+    "topic_id": "g10-b24",
+    "stage": 1,
+    "metadata": {
+      "id6": "0D8N2-1",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "nhan_biet",
+      "content_focus": "hoan_vi_chinh_hop_to_hop",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Bài 24",
+      "error_tags": [
+        "nham_cong_thuc_b24"
+      ]
+    },
+    "prompt": {
+      "text": "Ghép mỗi **đại lượng tổ hợp** với **công thức đúng**:",
+      "assets": []
+    },
+    "interaction_data": {
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "Số hoán vị $P_n$",
+          "right": "$n!$"
+        },
+        {
+          "id": "p2",
+          "left": "Số chỉnh hợp $A_n^k$",
+          "right": "$\\dfrac{n!}{(n - k)!}$"
+        },
+        {
+          "id": "p3",
+          "left": "Số tổ hợp $C_n^k$",
+          "right": "$\\dfrac{n!}{k!(n - k)!}$"
+        },
+        {
+          "id": "p4",
+          "left": "Tính chất đối xứng của tổ hợp",
+          "right": "$C_n^k = C_n^{n - k}$"
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Tổ hợp nhỏ hơn chỉnh hợp đúng $k!$ lần (chia thêm $k!$ ở mẫu).",
+      "Chọn $k$ phần tử bỏ lại $n - k$ phần tử nên $C_n^k = C_n^{n-k}$.",
+      "Ghép đúng 4 cặp."
+    ],
+    "solution": {
+      "text": "4 công thức nền tảng: $P_n = n!$, $A_n^k = \\dfrac{n!}{(n-k)!}$, $C_n^k = \\dfrac{n!}{k!(n-k)!}$, $C_n^k = C_n^{n-k}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Thuộc làu cả 4 công thức của Bài 24!",
+      "diagnostic_explanation": "Mẹo nhớ: **Tổ hợp có thêm $k!$ dưới mẫu** vì không phân biệt thứ tự."
+    }
+  },
+  {
+    "id": "v2_g10_b24_s1_2",
+    "type": "mcq",
+    "status": "published",
+    "topic_id": "g10-b24",
+    "stage": 1,
+    "metadata": {
+      "id6": "0D8N2-2",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "nhan_biet",
+      "content_focus": "hoan_vi_chinh_hop_to_hop",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Bài 24",
+      "error_tags": [
+        "phan_biet_a_c"
+      ]
+    },
+    "prompt": {
+      "text": "Quan sát bảng so sánh $P_3, A_3^2, C_3^2$ trên tập $\\{A; B; C\\}$. Vì sao $A_3^2 = 6$ gấp đôi $C_3^2 = 3$?",
+      "assets": [
+        "/arena_bank/v2/assets/g10-b24_p_a_c_compare.svg"
+      ]
+    },
+    "interaction_data": {
+      "layout": "grid",
+      "options": [
+        {
+          "id": "A",
+          "text": "Vì chỉnh hợp phân biệt thứ tự: $(A, B) \\neq (B, A)$",
+          "is_true": true
+        },
+        {
+          "id": "B",
+          "text": "Vì tổ hợp được phép chọn lặp phần tử",
+          "is_true": false
+        },
+        {
+          "id": "C",
+          "text": "Vì hoán vị và tổ hợp luôn bằng nhau",
+          "is_true": false
+        },
+        {
+          "id": "D",
+          "text": "Vì $C_3^2$ luôn chia cho $3!$",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Nhìn 2 cột xanh dương và xanh lá trên hình minh hoạ.",
+      "Mỗi tập con $2$ phần tử $\\{A, B\\}$ sinh ra $2! = 2$ cặp có thứ tự $(A, B)$ và $(B, A)$.",
+      "Chọn A."
+    ],
+    "solution": {
+      "text": "Mỗi tổ hợp chập $2$ tương ứng với $2! = 2$ chỉnh hợp chập $2$ do phân biệt thứ tự, nên $A_3^2 = 2! \\cdot C_3^2 = 6$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! Hiểu rõ bản chất thì không bao giờ nhầm $A$ với $C$!",
+      "diagnostic_explanation": "Quy tắc vàng: **đổi chỗ mà ra kết quả khác $\\implies$ dùng $A$**; **giống nhau $\\implies$ dùng $C$**."
+    }
+  },
+  {
+    "id": "v2_g10_b24_s1_3",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g10-b24",
+    "stage": 1,
+    "metadata": {
+      "id6": "0D8N2-3",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "nhan_biet",
+      "content_focus": "hoan_vi_chinh_hop_to_hop",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Bài 24",
+      "error_tags": [
+        "lien_he_a_c"
+      ]
+    },
+    "prompt": {
+      "text": "Điền vào chỗ trống để hoàn thành mối liên hệ giữa $A_n^k$ và $C_n^k$ cùng giá trị $C_n^0$:",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "A_n^k = \\placeholder[s1]{} \\cdot C_n^k \\qquad ; \\qquad C_n^0 = \\placeholder[s2]{}",
+      "slots": [
+        {
+          "slot_id": "s1",
+          "accepted_answers": [
+            "k!"
+          ]
+        },
+        {
+          "slot_id": "s2",
+          "accepted_answers": [
+            "1"
+          ]
+        }
+      ],
+      "word_bank": [
+        "k!",
+        "1",
+        "0",
+        "n!"
+      ]
+    },
+    "socratic_hints": [
+      "Chọn $k$ phần tử ($C_n^k$), sau đó hoán vị $k$ phần tử đó ($k!$) được $A_n^k$.",
+      "Quy ước $0! = 1 \\implies C_n^0 = \\dfrac{n!}{0! n!} = 1$.",
+      "Điền $k!$ và $1$."
+    ],
+    "solution": {
+      "text": "$A_n^k = k! \\cdot C_n^k$ và $C_n^0 = C_n^n = 1$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác!",
+      "diagnostic_explanation": "Chỉ có đúng $1$ cách chọn $0$ phần tử (tập rỗng)."
+    }
+  },
+  {
+    "id": "v2_g10_b24_s1_4",
+    "type": "swipe_true_false",
+    "status": "published",
+    "topic_id": "g10-b24",
+    "stage": 1,
+    "metadata": {
+      "id6": "0D8N2-4",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "nhan_biet",
+      "content_focus": "hoan_vi_chinh_hop_to_hop",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Bài 24",
+      "error_tags": [
+        "ly_thuyet_b24"
+      ]
+    },
+    "prompt": {
+      "text": "Xét tính **Đúng / Sai** của các mệnh đề sau:",
+      "assets": []
+    },
+    "interaction_data": {
+      "statements": [
+        {
+          "stmt_id": "a",
+          "text": "Theo quy ước, $0! = 1$.",
+          "is_true": true
+        },
+        {
+          "stmt_id": "b",
+          "text": "Chọn $3$ học sinh đi quét lớp (không phân vai) dùng chỉnh hợp $A_n^3$.",
+          "is_true": false
+        },
+        {
+          "stmt_id": "c",
+          "text": "Xếp $6$ quyển sách khác nhau lên kệ dài có $6! = 720$ cách.",
+          "is_true": true
+        },
+        {
+          "stmt_id": "d",
+          "text": "Mỗi cặp $2$ điểm phân biệt tạo ra duy nhất $1$ vectơ khác $\\vec{0}$.",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "b) Không phân vai $\\to$ dùng **tổ hợp $C_n^3$**.",
+      "d) $2$ điểm $A, B$ tạo ra **$2$ vectơ** khác nhau ($\\overrightarrow{AB}$ và $\\overrightarrow{BA}$)!",
+      "a) và c) đúng."
+    ],
+    "solution": {
+      "text": "a) Đúng. b) Sai (tổ hợp $C_n^3$). c) Đúng ($6!=720$). d) Sai (tạo $2$ vectơ ngược hướng).",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! Nắm chắc sự khác nhau giữa đoạn thẳng ($C$) và vectơ ($A$).",
+      "diagnostic_explanation": "Mẹo hình học: **Đoạn thẳng $\\to C_n^2$**; **Vectơ khác $\\vec{0} \\to A_n^2$**!"
+    }
+  },
+  {
+    "id": "v2_g10_b24_s1_5",
+    "type": "mcq",
+    "status": "published",
+    "topic_id": "g10-b24",
+    "stage": 1,
+    "metadata": {
+      "id6": "0D8N2-5",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "nhan_biet",
+      "content_focus": "hoan_vi_chinh_hop_to_hop",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Bài 24",
+      "error_tags": [
+        "hoan_vi_co_ban"
+      ]
+    },
+    "prompt": {
+      "text": "Có bao nhiêu cách xếp $5$ học sinh thành **một hàng dọc**?",
+      "assets": []
+    },
+    "interaction_data": {
+      "layout": "grid",
+      "options": [
+        {
+          "id": "A",
+          "text": "$120$",
+          "is_true": true
+        },
+        {
+          "id": "B",
+          "text": "$24$",
+          "is_true": false
+        },
+        {
+          "id": "C",
+          "text": "$25$",
+          "is_true": false
+        },
+        {
+          "id": "D",
+          "text": "$720$",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Xếp cả $5$ phần tử khác nhau thành hàng $\\to$ hoán vị $P_5 = 5!$.",
+      "$5! = 5 \\cdot 4 \\cdot 3 \\cdot 2 \\cdot 1 = 120$.",
+      "Chọn A."
+    ],
+    "solution": {
+      "text": "Số cách xếp là $P_5 = 5! = 120$ cách.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác!",
+      "diagnostic_explanation": "Nên nhớ thuộc các giai thừa nhỏ: $3!=6, 4!=24, 5!=120, 6!=720$."
+    }
+  },
+  {
+    "id": "v2_g10_b24_s1_6",
+    "type": "bucket_sorting",
+    "status": "published",
+    "topic_id": "g10-b24",
+    "stage": 1,
+    "metadata": {
+      "id6": "0D8N2-6",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "nhan_biet",
+      "content_focus": "hoan_vi_chinh_hop_to_hop",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Bài 24",
+      "error_tags": [
+        "phan_loai_a_c"
+      ]
+    },
+    "prompt": {
+      "text": "Phân loại $4$ tình huống sau vào đúng nhóm **Chỉnh hợp ($A_n^k$)** hoặc **Tổ hợp ($C_n^k$)**:",
+      "assets": []
+    },
+    "interaction_data": {
+      "buckets": [
+        {
+          "id": "b1",
+          "label": "Chỉnh hợp $A_n^k$ (CÓ thứ tự)"
+        },
+        {
+          "id": "b2",
+          "label": "Tổ hợp $C_n^k$ (KHÔNG thứ tự)"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "content": "Chọn $1$ lớp trưởng và $1$ lớp phó từ $10$ bạn",
+          "correct_bucket_id": "b1"
+        },
+        {
+          "id": "i2",
+          "content": "Chọn $2$ bạn đi dự đại hội từ $10$ bạn",
+          "correct_bucket_id": "b2"
+        },
+        {
+          "id": "i3",
+          "content": "Tạo vectơ khác $\\vec{0}$ từ $6$ điểm phân biệt",
+          "correct_bucket_id": "b1"
+        },
+        {
+          "id": "i4",
+          "content": "Chọn $3$ cuốn sách đọc hè từ $8$ cuốn khác nhau",
+          "correct_bucket_id": "b2"
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Thử hoán đổi $2$ phần tử vừa chọn: nếu kết quả **khác** $\\to A$; nếu **như cũ** $\\to C$.",
+      "Xếp đúng 4 thẻ."
+    ],
+    "solution": {
+      "text": "i1 (phân vai) và i3 (vectơ có hướng) dùng $A_n^k$. i2 và i4 không phân biệt thứ tự nên dùng $C_n^k$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Phân loại chuẩn xác 4/4!",
+      "diagnostic_explanation": "Phép thử nhanh nhất: **đổi chỗ 2 bạn vừa chọn xem có bị tính thành 2 cách không**."
+    }
+  },
+  {
+    "id": "v2_g10_b24_s1_7",
+    "type": "mcq",
+    "status": "published",
+    "topic_id": "g10-b24",
+    "stage": 1,
+    "metadata": {
+      "id6": "0D8N2-7",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "nhan_biet",
+      "content_focus": "hoan_vi_chinh_hop_to_hop",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Bài 24",
+      "error_tags": [
+        "to_hop_co_ban"
+      ]
+    },
+    "prompt": {
+      "text": "Có bao nhiêu cách chọn $3$ học sinh từ $10$ học sinh để đi trực nhật (cùng một nhiệm vụ)?",
+      "assets": []
+    },
+    "interaction_data": {
+      "layout": "grid",
+      "options": [
+        {
+          "id": "A",
+          "text": "$120$",
+          "is_true": true
+        },
+        {
+          "id": "B",
+          "text": "$720$",
+          "is_true": false
+        },
+        {
+          "id": "C",
+          "text": "$30$",
+          "is_true": false
+        },
+        {
+          "id": "D",
+          "text": "$45$",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Không phân vai $\\to$ dùng tổ hợp $C_{10}^3$.",
+      "$C_{10}^3 = \\dfrac{10 \\cdot 9 \\cdot 8}{3 \\cdot 2 \\cdot 1} = 120$.",
+      "Chọn A."
+    ],
+    "solution": {
+      "text": "Số cách chọn là $C_{10}^3 = \\dfrac{10 \\cdot 9 \\cdot 8}{6} = 120$ cách.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! (Không bị nhầm sang $A_{10}^3 = 720$).",
+      "diagnostic_explanation": "Dùng công thức rút gọn nhanh $C_{10}^3 = \\dfrac{10 \\cdot 9 \\cdot 8}{3!}$ thay vì tính $10!$."
+    }
+  },
+  {
+    "id": "v2_g10_b24_dr_1",
+    "type": "mcq",
+    "status": "published",
+    "topic_id": "g10-b24",
+    "stage": 1,
+    "metadata": {
+      "id6": "0D8H2-1",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "thong_hieu",
+      "content_focus": "hoan_vi_chinh_hop_to_hop",
+      "xp_reward": 12,
+      "source": "SGK KNTT 2026 - Bài 24",
+      "error_tags": [
+        "so_sanh_a_c"
+      ],
+      "node_role": "drill"
+    },
+    "prompt": {
+      "text": "Quan sát bảng minh hoạ trên tập $\\{A; B; C\\}$. Giá trị của hiệu $A_3^2 - C_3^2$ bằng bao nhiêu?",
+      "assets": [
+        "/arena_bank/v2/assets/g10-b24_p_a_c_compare.svg"
+      ]
+    },
+    "interaction_data": {
+      "layout": "grid",
+      "options": [
+        {
+          "id": "A",
+          "text": "$3$",
+          "is_true": true
+        },
+        {
+          "id": "B",
+          "text": "$0$",
+          "is_true": false
+        },
+        {
+          "id": "C",
+          "text": "$6$",
+          "is_true": false
+        },
+        {
+          "id": "D",
+          "text": "$2$",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Từ hình: $A_3^2 = 6$ và $C_3^2 = 3$.",
+      "$6 - 3 = 3$.",
+      "Chọn A."
+    ],
+    "solution": {
+      "text": "$A_3^2 - C_3^2 = 6 - 3 = 3$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Nhẩm siêu nhanh!",
+      "diagnostic_explanation": "Mỗi tập con $2$ phần tử sinh ra $1$ cặp ngược bị đếm thêm trong $A_3^2$."
+    }
+  },
+  {
+    "id": "v2_g10_b24_dr_2",
+    "type": "mcq",
+    "status": "published",
+    "topic_id": "g10-b24",
+    "stage": 1,
+    "metadata": {
+      "id6": "0D8H2-2",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "thong_hieu",
+      "content_focus": "hoan_vi_chinh_hop_to_hop",
+      "xp_reward": 12,
+      "source": "SGK KNTT 2026 - Bài 24",
+      "error_tags": [
+        "tinh_giai_thua"
+      ],
+      "node_role": "drill"
+    },
+    "prompt": {
+      "text": "Giá trị của $P_4 = 4!$ bằng:",
+      "assets": []
+    },
+    "interaction_data": {
+      "layout": "grid",
+      "options": [
+        {
+          "id": "A",
+          "text": "$24$",
+          "is_true": true
+        },
+        {
+          "id": "B",
+          "text": "$16$",
+          "is_true": false
+        },
+        {
+          "id": "C",
+          "text": "$12$",
+          "is_true": false
+        },
+        {
+          "id": "D",
+          "text": "$120$",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "$4! = 4 \\cdot 3 \\cdot 2 \\cdot 1$.",
+      "Chọn A."
+    ],
+    "solution": {
+      "text": "$P_4 = 4! = 24$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác!",
+      "diagnostic_explanation": "Ghi nhớ: $4! = 24$, $5! = 120$."
+    }
+  },
+  {
+    "id": "v2_g10_b24_dr_3",
+    "type": "mcq",
+    "status": "published",
+    "topic_id": "g10-b24",
+    "stage": 1,
+    "metadata": {
+      "id6": "0D8H2-3",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "thong_hieu",
+      "content_focus": "hoan_vi_chinh_hop_to_hop",
+      "xp_reward": 12,
+      "source": "SGK KNTT 2026 - Bài 24",
+      "error_tags": [
+        "tinh_chinh_hop"
+      ],
+      "node_role": "drill"
+    },
+    "prompt": {
+      "text": "Giá trị của chỉnh hợp $A_5^2$ bằng:",
+      "assets": []
+    },
+    "interaction_data": {
+      "layout": "grid",
+      "options": [
+        {
+          "id": "A",
+          "text": "$20$",
+          "is_true": true
+        },
+        {
+          "id": "B",
+          "text": "$10$",
+          "is_true": false
+        },
+        {
+          "id": "C",
+          "text": "$25$",
+          "is_true": false
+        },
+        {
+          "id": "D",
+          "text": "$60$",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "$A_5^2$ là tích của $2$ số nguyên giảm dần bắt đầu từ $5$: $5 \\cdot 4$.",
+      "Chọn A."
+    ],
+    "solution": {
+      "text": "$A_5^2 = 5 \\cdot 4 = 20$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác! (Không chia $2!$ vì đây là chỉnh hợp).",
+      "diagnostic_explanation": "Mẹo nhẩm: $A_n^k$ = tích $k$ số liên tiếp đi xuống từ $n$."
+    }
+  },
+  {
+    "id": "v2_g10_b24_dr_4",
+    "type": "elimination_drill",
+    "status": "published",
+    "topic_id": "g10-b24",
+    "stage": 1,
+    "metadata": {
+      "id6": "0D8H2-4",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "thong_hieu",
+      "content_focus": "hoan_vi_chinh_hop_to_hop",
+      "xp_reward": 12,
+      "source": "SGK KNTT 2026 - Bài 24",
+      "error_tags": [
+        "phan_vai_chinh_hop"
+      ],
+      "node_role": "drill"
+    },
+    "prompt": {
+      "text": "Chọn $2$ bạn từ $6$ bạn làm **$1$ lớp trưởng và $1$ lớp phó**. Hãy **loại bỏ $2$ đáp án chắc chắn SAI**:",
+      "assets": []
+    },
+    "interaction_data": {
+      "eliminate_count": 2,
+      "options": [
+        {
+          "id": "o1",
+          "text": "$C_6^2 = 15$",
+          "is_obviously_wrong": true
+        },
+        {
+          "id": "o2",
+          "text": "$A_6^2 = 30$",
+          "is_obviously_wrong": false
+        },
+        {
+          "id": "o3",
+          "text": "$6 + 5 = 11$",
+          "is_obviously_wrong": true
+        },
+        {
+          "id": "o4",
+          "text": "$6 \\cdot 5 = 30$",
+          "is_obviously_wrong": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Hai chức vụ khác nhau $\\implies$ CÓ phân biệt thứ tự ($A_6^2 = 6\\cdot 5 = 30$).",
+      "Loại tổ hợp $15$ và phép cộng $11$.",
+      "Chọn o1 và o3."
+    ],
+    "solution": {
+      "text": "Vì lớp trưởng và lớp phó là $2$ vai trò khác nhau, số cách là $A_6^2 = 30$. Loại $15$ và $11$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Loại nhanh chính xác!",
+      "diagnostic_explanation": "Thấy các chức danh cụ thể (lớp trưởng, lớp phó, thủ quỹ...) là bật ngay **$A_n^k$**!"
+    }
+  },
+  {
+    "id": "v2_g10_b24_dr_5",
+    "type": "speed_match",
+    "status": "published",
+    "topic_id": "g10-b24",
+    "stage": 1,
+    "metadata": {
+      "id6": "0D8H2-5",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "thong_hieu",
+      "content_focus": "hoan_vi_chinh_hop_to_hop",
+      "xp_reward": 12,
+      "source": "SGK KNTT 2026 - Bài 24",
+      "error_tags": [
+        "tinh_nhanh_b24"
+      ],
+      "node_role": "drill"
+    },
+    "prompt": {
+      "text": "Ghép mỗi **biểu thức** với **giá trị đúng**:",
+      "assets": []
+    },
+    "interaction_data": {
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "$0!$",
+          "right": "$1$"
+        },
+        {
+          "id": "p2",
+          "left": "$P_3$",
+          "right": "$6$"
+        },
+        {
+          "id": "p3",
+          "left": "$C_5^2$",
+          "right": "$10$"
+        },
+        {
+          "id": "p4",
+          "left": "$A_4^3$",
+          "right": "$24$"
+        }
+      ]
+    },
+    "socratic_hints": [
+      "$C_5^2 = \\dfrac{5\\cdot 4}{2} = 10$; $A_4^3 = 4\\cdot 3\\cdot 2 = 24$.",
+      "Ghép đúng 4 cặp."
+    ],
+    "solution": {
+      "text": "$0! = 1$, $P_3 = 6$, $C_5^2 = 10$, $A_4^3 = 24$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Ghép chuẩn xác 4/4!",
+      "diagnostic_explanation": "Những giá trị quen thuộc này sẽ giúp giải trắc nghiệm nhanh gấp đôi."
+    }
+  },
+  {
+    "id": "v2_g10_b24_dr_6",
+    "type": "mcq",
+    "status": "published",
+    "topic_id": "g10-b24",
+    "stage": 1,
+    "metadata": {
+      "id6": "0D8H2-6",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "thong_hieu",
+      "content_focus": "hoan_vi_chinh_hop_to_hop",
+      "xp_reward": 12,
+      "source": "SGK KNTT 2026 - Bài 24",
+      "error_tags": [
+        "doan_thang_to_hop"
+      ],
+      "node_role": "drill"
+    },
+    "prompt": {
+      "text": "Cho $6$ điểm phân biệt trên mặt phẳng (không có $3$ điểm nào thẳng hàng). Số **đoạn thẳng** tạo bởi $2$ trong $6$ điểm đó là:",
+      "assets": []
+    },
+    "interaction_data": {
+      "layout": "grid",
+      "options": [
+        {
+          "id": "A",
+          "text": "$15$",
+          "is_true": true
+        },
+        {
+          "id": "B",
+          "text": "$30$",
+          "is_true": false
+        },
+        {
+          "id": "C",
+          "text": "$20$",
+          "is_true": false
+        },
+        {
+          "id": "D",
+          "text": "$12$",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Đoạn thẳng $AB$ và $BA$ là **một** đoạn thẳng $\\to$ dùng tổ hợp $C_6^2$.",
+      "$C_6^2 = \\dfrac{6 \\cdot 5}{2} = 15$.",
+      "Chọn A."
+    ],
+    "solution": {
+      "text": "Số đoạn thẳng là $C_6^2 = 15$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác!",
+      "diagnostic_explanation": "Không phân biệt đầu mút $\\implies$ dùng **$C_n^2$**."
+    }
+  },
+  {
+    "id": "v2_g10_b24_dr_7",
+    "type": "mcq",
+    "status": "published",
+    "topic_id": "g10-b24",
+    "stage": 1,
+    "metadata": {
+      "id6": "0D8H2-7",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "thong_hieu",
+      "content_focus": "hoan_vi_chinh_hop_to_hop",
+      "xp_reward": 12,
+      "source": "SGK KNTT 2026 - Bài 24",
+      "error_tags": [
+        "vecto_chinh_hop"
+      ],
+      "node_role": "drill"
+    },
+    "prompt": {
+      "text": "Cho $5$ điểm phân biệt trên mặt phẳng. Số **vectơ khác $\\vec{0}$** có điểm đầu và điểm cuối là $2$ trong $5$ điểm đó là:",
+      "assets": []
+    },
+    "interaction_data": {
+      "layout": "grid",
+      "options": [
+        {
+          "id": "A",
+          "text": "$20$",
+          "is_true": true
+        },
+        {
+          "id": "B",
+          "text": "$10$",
+          "is_true": false
+        },
+        {
+          "id": "C",
+          "text": "$25$",
+          "is_true": false
+        },
+        {
+          "id": "D",
+          "text": "$12$",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Vectơ $\\overrightarrow{AB} \\neq \\overrightarrow{BA}$ (CÓ phân biệt thứ tự đầu–cuối).",
+      "Dùng chỉnh hợp $A_5^2 = 5 \\cdot 4 = 20$.",
+      "Chọn A."
+    ],
+    "solution": {
+      "text": "Số vectơ khác $\\vec{0}$ là $A_5^2 = 20$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác! (Gấp đôi số đoạn thẳng $C_5^2 = 10$).",
+      "diagnostic_explanation": "Với vectơ, chỉ cần $n$ điểm **phân biệt** (kể cả thẳng hàng vẫn ra $A_n^2$!)."
+    }
+  },
+  {
+    "id": "v2_g10_b24_p1_1",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g10-b24",
+    "stage": 2,
+    "metadata": {
+      "id6": "0D8H2-8",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "thong_hieu",
+      "content_focus": "hoan_vi_chinh_hop_to_hop",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Bài 24",
+      "error_tags": [
+        "xep_cho_ke_nhau"
+      ],
+      "node_role": "practice_1"
+    },
+    "prompt": {
+      "text": "Có bao nhiêu cách xếp $4$ bạn nam và $3$ bạn nữ thành một hàng ngang sao cho **$3$ bạn nữ luôn đứng kề nhau**?",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Bài giải từng bước",
+        "lines": [
+          {
+            "label": "Bước 1",
+            "text": "\"Buộc\" $3$ bạn nữ thành $1$ khối $X$. Xếp $4$ bạn nam và khối $X$ (tổng $\\placeholder[s1]{}$ phần tử) có $5! = 120$ cách."
+          },
+          {
+            "label": "Bước 2",
+            "text": "Hoán vị nội bộ $3$ bạn nữ trong khối $X$: có $3! = \\placeholder[s2]{}$ cách."
+          },
+          {
+            "label": "Kết luận",
+            "text": "Theo quy tắc nhân, có $120 \\cdot 6 = \\placeholder[s3]{}$ cách."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "5"
+            ],
+            "bank": [
+              "5",
+              "7",
+              "4",
+              "3"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "6"
+            ],
+            "bank": [
+              "6",
+              "3",
+              "2",
+              "24"
+            ]
+          },
+          "s3": {
+            "accepted": [
+              "720"
+            ],
+            "bank": [
+              "720",
+              "120",
+              "144",
+              "240"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Phương pháp \"buộc nhóm\": $4$ nam $+ 1$ khối $X = 5$ phần tử.",
+      "Đừng bao giờ quên nhân thêm **hoán vị nội bộ** $3!$ trong khối $X$!",
+      "$5! \\cdot 3! = 120 \\cdot 6 = 720$."
+    ],
+    "solution": {
+      "text": "Buộc $3$ nữ thành $1$ khối: xếp $5$ phần tử ($5! = 120$), hoán vị $3$ nữ ($3! = 6$). Tổng: $120 \\times 6 = 720$ cách.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! (Không quên bước hoán vị nội bộ $3!$).",
+      "diagnostic_explanation": "Nhớ quy tắc bài \"đứng kề nhau\": **Buộc khối $\\to$ Xếp ngoài $\\to$ Nhân hoán vị trong**!"
+    }
+  },
+  {
+    "id": "v2_g10_b24_p1_2",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g10-b24",
+    "stage": 2,
+    "metadata": {
+      "id6": "0D8H2-9",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "thong_hieu",
+      "content_focus": "hoan_vi_chinh_hop_to_hop",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Bài 24",
+      "error_tags": [
+        "xep_cho_xen_ke"
+      ],
+      "node_role": "practice_1"
+    },
+    "prompt": {
+      "text": "Có bao nhiêu cách xếp $3$ bạn nam và $3$ bạn nữ thành một hàng ngang sao cho **nam và nữ đứng xen kẽ nhau**?",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Bài giải từng bước",
+        "lines": [
+          {
+            "label": "TH1",
+            "text": "Nam đứng vị trí lẻ ($1, 3, 5$), nữ đứng vị trí chẵn ($2, 4, 6$): có $3! \\cdot 3! = \\placeholder[s1]{}$ cách."
+          },
+          {
+            "label": "TH2",
+            "text": "Nữ đứng vị trí lẻ, nam đứng vị trí chẵn: cũng có $\\placeholder[s2]{}$ cách."
+          },
+          {
+            "label": "Kết luận",
+            "text": "Tổng cộng có $36 + 36 = \\placeholder[s3]{}$ cách."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "36"
+            ],
+            "bank": [
+              "36",
+              "12",
+              "72",
+              "18"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "36"
+            ],
+            "bank": [
+              "36",
+              "12",
+              "6",
+              "18"
+            ]
+          },
+          "s3": {
+            "accepted": [
+              "72"
+            ],
+            "bank": [
+              "72",
+              "36",
+              "144",
+              "48"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Khi số nam **bằng** số nữ, có **2 cách** bố trí xen kẽ: (Nam–Nữ–...) hoặc (Nữ–Nam–...).",
+      "Mỗi cách xếp $3$ nam ($3! = 6$) và $3$ nữ ($3! = 6$) cho $36$ cách.",
+      "Cộng 2 TH: $36 + 36 = 72$."
+    ],
+    "solution": {
+      "text": "TH1 (nam đầu): $3!\\cdot 3! = 36$. TH2 (nữ đầu): $3!\\cdot 3! = 36$. Tổng: $72$ cách.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác! (Tránh ngay bẫy quên nhân $2$ cho TH nữ đứng đầu!).",
+      "diagnostic_explanation": "Chú ý: nếu $3$ nam và $3$ nữ xếp xen kẽ thì **phải nhân $2$**; nếu $4$ nam và $3$ nữ thì nam bắt buộc ở đầu nên chỉ có $1$ TH."
+    }
+  },
+  {
+    "id": "v2_g10_b24_p1_3",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g10-b24",
+    "stage": 2,
+    "metadata": {
+      "id6": "0D8H2-10",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "thong_hieu",
+      "content_focus": "hoan_vi_chinh_hop_to_hop",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Bài 24",
+      "error_tags": [
+        "chon_nhom_ket_hop"
+      ],
+      "node_role": "practice_1"
+    },
+    "prompt": {
+      "text": "Một tổ có $6$ bạn nam và $4$ bạn nữ. Có bao nhiêu cách chọn ra $4$ bạn sao cho có **đúng $2$ nam và $2$ nữ**?",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Bài giải từng bước",
+        "lines": [
+          {
+            "label": "Bước 1",
+            "text": "Chọn $2$ nam từ $6$ nam: $C_6^2 = \\placeholder[s1]{}$ cách."
+          },
+          {
+            "label": "Bước 2",
+            "text": "Chọn $2$ nữ từ $4$ nữ: $C_4^2 = \\placeholder[s2]{}$ cách."
+          },
+          {
+            "label": "Kết luận",
+            "text": "Theo quy tắc nhân, có $15 \\cdot 6 = \\placeholder[s3]{}$ cách."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "15"
+            ],
+            "bank": [
+              "15",
+              "30",
+              "12",
+              "20"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "6"
+            ],
+            "bank": [
+              "6",
+              "12",
+              "8",
+              "4"
+            ]
+          },
+          "s3": {
+            "accepted": [
+              "90"
+            ],
+            "bank": [
+              "90",
+              "21",
+              "180",
+              "45"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Không phân vai $\\to$ dùng tổ hợp $C$.",
+      "Hai bước liên tiếp (chọn nam **và** chọn nữ) $\\to$ nhân lại.",
+      "$C_6^2 = 15$, $C_4^2 = 6 \\implies 15 \\cdot 6 = 90$."
+    ],
+    "solution": {
+      "text": "Số cách chọn là $C_6^2 \\cdot C_4^2 = 15 \\cdot 6 = 90$ cách.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác!",
+      "diagnostic_explanation": "Cẩn thận: $C_6^2 \\cdot C_4^2$ dùng phép **nhân**, không phải cộng!"
+    }
+  },
+  {
+    "id": "v2_g10_b24_p1_4",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g10-b24",
+    "stage": 2,
+    "metadata": {
+      "id6": "0D8V2-1",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "van_dung",
+      "content_focus": "hoan_vi_chinh_hop_to_hop",
+      "xp_reward": 16,
+      "source": "SGK KNTT 2026 - Bài 24",
+      "error_tags": [
+        "chon_it_nhat_1_nu"
+      ],
+      "node_role": "practice_1"
+    },
+    "prompt": {
+      "text": "Một nhóm gồm $5$ nam và $4$ nữ. Có bao nhiêu cách chọn $3$ người sao cho có **ít nhất $1$ nữ**?",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Bài giải từng bước",
+        "lines": [
+          {
+            "label": "Bước 1",
+            "text": "Tổng số cách chọn $3$ người bất kì từ $9$ người là $C_9^3 = \\placeholder[s1]{}$."
+          },
+          {
+            "label": "Bước 2",
+            "text": "Số cách chọn $3$ người **không có nữ** (toàn nam) là $C_5^3 = \\placeholder[s2]{}$."
+          },
+          {
+            "label": "Kết luận",
+            "text": "Số cách chọn có ít nhất $1$ nữ: $84 - 10 = \\placeholder[s3]{}$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "84"
+            ],
+            "bank": [
+              "84",
+              "72",
+              "504",
+              "36"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "10"
+            ],
+            "bank": [
+              "10",
+              "20",
+              "60",
+              "6"
+            ]
+          },
+          "s3": {
+            "accepted": [
+              "74"
+            ],
+            "bank": [
+              "74",
+              "64",
+              "94",
+              "80"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Dùng đếm bù: phủ định của \"ít nhất $1$ nữ\" là \"**cả $3$ đều nam**\".",
+      "$C_9^3 = \\dfrac{9\\cdot 8\\cdot 7}{6} = 84$; $C_5^3 = C_5^2 = 10$.",
+      "$84 - 10 = 74$."
+    ],
+    "solution": {
+      "text": "Tổng $C_9^3 = 84$, toàn nam $C_5^3 = 10$. Kết quả: $84 - 10 = 74$ cách.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Tuyệt vời! (Nhanh gấp đôi cách cộng 3 TH: 1 nữ + 2 nữ + 3 nữ).",
+      "diagnostic_explanation": "Nhớ mẹo: $C_5^3 = C_5^2 = 10$!"
+    }
+  },
+  {
+    "id": "v2_g10_b24_p1_5",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g10-b24",
+    "stage": 2,
+    "metadata": {
+      "id6": "0D8H2-11",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "thong_hieu",
+      "content_focus": "hoan_vi_chinh_hop_to_hop",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Bài 24",
+      "error_tags": [
+        "dem_tam_giac"
+      ],
+      "node_role": "practice_1"
+    },
+    "prompt": {
+      "text": "Cho $10$ điểm phân biệt trong mặt phẳng, không có $3$ điểm nào thẳng hàng. Hỏi có thể lập được bao nhiêu **tam giác** có đỉnh là $3$ trong $10$ điểm đã cho?",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Bài giải từng bước",
+        "lines": [
+          {
+            "label": "Bước 1",
+            "text": "Mỗi tam giác ứng với một cách chọn $3$ điểm **không kể thứ tự** từ $10$ điểm: $C_{10}^3$."
+          },
+          {
+            "label": "Bước 2",
+            "text": "Tính $C_{10}^3 = \\dfrac{10 \\cdot 9 \\cdot 8}{\\placeholder[s1]{}} = \\placeholder[s2]{}$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "6"
+            ],
+            "bank": [
+              "6",
+              "3",
+              "2",
+              "24"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "120"
+            ],
+            "bank": [
+              "120",
+              "720",
+              "360",
+              "240"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Tam giác $ABC$ và $ACB$ là cùng một tam giác $\\to$ dùng tổ hợp $C_{10}^3$.",
+      "Dưới mẫu là $3! = 6$.",
+      "$\\dfrac{720}{6} = 120$."
+    ],
+    "solution": {
+      "text": "Vì không có $3$ điểm nào thẳng hàng, số tam giác là $C_{10}^3 = \\dfrac{10\\cdot 9\\cdot 8}{6} = 120$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác!",
+      "diagnostic_explanation": "Mẹo rút gọn: $9/3 = 3$ và $8/2 = 4$, nên $10 \\cdot 3 \\cdot 4 = 120$!"
+    }
+  },
+  {
+    "id": "v2_g10_b24_p1_6",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g10-b24",
+    "stage": 2,
+    "metadata": {
+      "id6": "0D8V2-2",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "van_dung",
+      "content_focus": "hoan_vi_chinh_hop_to_hop",
+      "xp_reward": 16,
+      "source": "SGK KNTT 2026 - Bài 24",
+      "error_tags": [
+        "dem_duong_cheo"
+      ],
+      "node_role": "practice_1"
+    },
+    "prompt": {
+      "text": "Đếm số **đường chéo** của một đa giác lồi $8$ cạnh (bát giác):",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Bài giải từng bước",
+        "lines": [
+          {
+            "label": "Bước 1",
+            "text": "Tổng số đoạn thẳng nối $2$ đỉnh bất kì của $8$ đỉnh là $C_8^2 = \\placeholder[s1]{}$."
+          },
+          {
+            "label": "Bước 2",
+            "text": "Trong đó có $\\placeholder[s2]{}$ đoạn là cạnh của đa giác (không phải đường chéo)."
+          },
+          {
+            "label": "Kết luận",
+            "text": "Số đường chéo của bát giác là $28 - 8 = \\placeholder[s3]{}$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "28"
+            ],
+            "bank": [
+              "28",
+              "56",
+              "16",
+              "24"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "8"
+            ],
+            "bank": [
+              "8",
+              "4",
+              "16",
+              "2"
+            ]
+          },
+          "s3": {
+            "accepted": [
+              "20"
+            ],
+            "bank": [
+              "20",
+              "28",
+              "16",
+              "48"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Mỗi đường chéo là đoạn thẳng nối $2$ đỉnh **không kề nhau**.",
+      "$C_8^2 = \\dfrac{8\\cdot 7}{2} = 28$.",
+      "Trừ đi $8$ cạnh của bát giác: $28 - 8 = 20$."
+    ],
+    "solution": {
+      "text": "Số đường chéo là $C_8^2 - 8 = 28 - 8 = 20$ (khớp công thức $\\dfrac{n(n-3)}{2} = \\dfrac{8\\cdot 5}{2} = 20$).",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác! (Công thức bỏ túi: **$C_n^2 - n = \\dfrac{n(n-3)}{2}$**).",
+      "diagnostic_explanation": "Đừng quên trừ đi **$n$ cạnh** của đa giác!"
+    }
+  },
+  {
+    "id": "v2_g10_b24_p1_7",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g10-b24",
+    "stage": 2,
+    "metadata": {
+      "id6": "0D8H2-12",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "thong_hieu",
+      "content_focus": "hoan_vi_chinh_hop_to_hop",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Bài 24",
+      "error_tags": [
+        "bai_toan_bat_tay"
+      ],
+      "node_role": "practice_1"
+    },
+    "prompt": {
+      "text": "Trong một buổi họp có $8$ đại biểu, mỗi người đều bắt tay với tất cả những người còn lại **đúng $1$ lần**. Hỏi có tổng cộng bao nhiêu cái bắt tay?",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Bài giải từng bước",
+        "lines": [
+          {
+            "label": "Bước 1",
+            "text": "$A$ bắt tay $B$ giống $B$ bắt tay $A$ nên không phân biệt thứ tự $\\implies$ dùng $\\placeholder[s1]{}$."
+          },
+          {
+            "label": "Bước 2",
+            "text": "Tính $C_8^2 = \\dfrac{8 \\cdot 7}{2} = \\placeholder[s2]{}$ cái bắt tay."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "C_8^2"
+            ],
+            "bank": [
+              "C_8^2",
+              "A_8^2",
+              "P_8",
+              "8^2"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "28"
+            ],
+            "bank": [
+              "28",
+              "56",
+              "16",
+              "36"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Mỗi cái bắt tay ứng với một cặp $2$ người không phân biệt thứ tự.",
+      "$C_8^2 = 28$.",
+      "Điền đủ 2 ô."
+    ],
+    "solution": {
+      "text": "Số cái bắt tay là $C_8^2 = \\dfrac{8\\cdot 7}{2} = 28$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! (Giống hệt bài toán vòng tròn $1$ lượt ở giải bóng đá!).",
+      "diagnostic_explanation": "So sánh: đá vòng tròn **$1$ lượt** $\\to C_n^2$; **$2$ lượt** (lượt đi – về) $\\to A_n^2$!"
+    }
+  },
+  {
+    "id": "v2_g10_b24_s2_1",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g10-b24",
+    "stage": 2,
+    "metadata": {
+      "id6": "0D8V2-3",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "van_dung",
+      "content_focus": "hoan_vi_chinh_hop_to_hop",
+      "xp_reward": 16,
+      "source": "SGK KNTT 2026 - Bài 24",
+      "error_tags": [
+        "hoan_vi_vong_quanh"
+      ]
+    },
+    "prompt": {
+      "text": "Có bao nhiêu cách xếp $5$ người ngồi xung quanh một **bàn tròn** (chỉ phân biệt vị trí tương đối giữa các người, không đánh số ghế)?",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Bài giải từng bước",
+        "lines": [
+          {
+            "label": "Bước 1",
+            "text": "Cố định $1$ người làm mốc trên bàn tròn để khử các cách xếp trùng nhau do xoay vòng."
+          },
+          {
+            "label": "Bước 2",
+            "text": "Xếp $\\placeholder[s1]{}$ người còn lại vào $4$ vị trí còn lại: có $4! = \\placeholder[s2]{}$ cách."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "4"
+            ],
+            "bank": [
+              "4",
+              "5",
+              "3",
+              "6"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "24"
+            ],
+            "bank": [
+              "24",
+              "120",
+              "12",
+              "6"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Bàn tròn không có đầu–cuối: xoay vòng $5$ lần ra cùng $1$ cách xếp!",
+      "Công thức hoán vị vòng quanh $n$ người: $(n - 1)!$.",
+      "$(5 - 1)! = 4! = 24$."
+    ],
+    "solution": {
+      "text": "Cố định $1$ người, xếp $4$ người còn lại có $(5 - 1)! = 4! = 24$ cách.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! (Đừng nhầm $5! = 120$ khi bàn tròn **không** đánh số ghế!).",
+      "diagnostic_explanation": "Nếu ghế **có đánh số**, bàn tròn lại trở thành hàng ngang bình thường ($n!$)."
+    }
+  },
+  {
+    "id": "v2_g10_b24_s2_2",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g10-b24",
+    "stage": 2,
+    "metadata": {
+      "id6": "0D8V2-4",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "van_dung",
+      "content_focus": "hoan_vi_chinh_hop_to_hop",
+      "xp_reward": 16,
+      "source": "SGK KNTT 2026 - Bài 24",
+      "error_tags": [
+        "tam_giac_2_dt_song_song"
+      ]
+    },
+    "prompt": {
+      "text": "Cho $2$ đường thẳng song song $d_1, d_2$. Trên $d_1$ lấy $4$ điểm phân biệt, trên $d_2$ lấy $5$ điểm phân biệt. Hỏi lập được bao nhiêu **tam giác** từ $9$ điểm này?",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Bài giải từng bước",
+        "lines": [
+          {
+            "label": "TH1",
+            "text": "Chọn $2$ điểm trên $d_1$ và $1$ điểm trên $d_2$: $C_4^2 \\cdot C_5^1 = 6 \\cdot 5 = \\placeholder[s1]{}$ tam giác."
+          },
+          {
+            "label": "TH2",
+            "text": "Chọn $1$ điểm trên $d_1$ và $2$ điểm trên $d_2$: $C_4^1 \\cdot C_5^2 = 4 \\cdot 10 = \\placeholder[s2]{}$ tam giác."
+          },
+          {
+            "label": "Kết luận",
+            "text": "Tổng cộng có $30 + 40 = \\placeholder[s3]{}$ tam giác."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "30"
+            ],
+            "bank": [
+              "30",
+              "20",
+              "15",
+              "60"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "40"
+            ],
+            "bank": [
+              "40",
+              "20",
+              "50",
+              "80"
+            ]
+          },
+          "s3": {
+            "accepted": [
+              "70"
+            ],
+            "bank": [
+              "70",
+              "84",
+              "60",
+              "50"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Không thể chọn $3$ điểm cùng nằm trên $1$ đường thẳng!",
+      "Hoặc (2 trên $d_1$, 1 trên $d_2$), hoặc (1 trên $d_1$, 2 trên $d_2$).",
+      "Kiểm tra đếm bù: $C_9^3 - C_4^3 - C_5^3 = 84 - 4 - 10 = 70$!"
+    ],
+    "solution": {
+      "text": "TH1: $C_4^2\\cdot C_5^1 = 30$. TH2: $C_4^1\\cdot C_5^2 = 40$. Tổng: $70$ tam giác.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác! (Cả cách trực tiếp lẫn đếm bù đều ra $70$).",
+      "diagnostic_explanation": "Cách đếm bù $C_9^3 - C_4^3 - C_5^3$ rất nhanh khi có nhiều đường thẳng!"
+    }
+  },
+  {
+    "id": "v2_g10_b24_s2_3",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g10-b24",
+    "stage": 2,
+    "metadata": {
+      "id6": "0D8V2-5",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "van_dung",
+      "content_focus": "hoan_vi_chinh_hop_to_hop",
+      "xp_reward": 16,
+      "source": "SGK KNTT 2026 - Bài 24",
+      "error_tags": [
+        "pt_chinh_hop"
+      ]
+    },
+    "prompt": {
+      "text": "Tìm số nguyên dương $n$ thỏa mãn phương trình $A_n^2 = 30$:",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Bài giải từng bước",
+        "lines": [
+          {
+            "label": "Bước 1",
+            "text": "Điều kiện: $n \\in \\mathbb{N},\\; n \\ge \\placeholder[s1]{}$."
+          },
+          {
+            "label": "Bước 2",
+            "text": "Khai triển: $n(n - 1) = 30 \\iff n^2 - n - 30 = 0$."
+          },
+          {
+            "label": "Kết luận",
+            "text": "Giải được $n = 6$ (nhận) hoặc $n = -5$ (loại). Vậy $n = \\placeholder[s2]{}$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "2"
+            ],
+            "bank": [
+              "2",
+              "1",
+              "0",
+              "3"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "6"
+            ],
+            "bank": [
+              "6",
+              "5",
+              "-5",
+              "7"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Điều kiện của $A_n^k$ là $n \\ge k$ và $n \\in \\mathbb{N}$.",
+      "Hai số tự nhiên liên tiếp có tích bằng $30$ là $6$ và $5$.",
+      "Vậy $n = 6$."
+    ],
+    "solution": {
+      "text": "$n \\ge 2$, $n(n-1) = 30 \\iff n = 6$ (nhận) hoặc $n = -5$ (loại).",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác!",
+      "diagnostic_explanation": "Mẹo nhẩm: phân tích $30 = 6 \\times 5$ ra ngay $n = 6$!"
+    }
+  },
+  {
+    "id": "v2_g10_b24_s2_4",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g10-b24",
+    "stage": 2,
+    "metadata": {
+      "id6": "0D8V2-6",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "van_dung",
+      "content_focus": "hoan_vi_chinh_hop_to_hop",
+      "xp_reward": 16,
+      "source": "SGK KNTT 2026 - Bài 24",
+      "error_tags": [
+        "pt_to_hop"
+      ]
+    },
+    "prompt": {
+      "text": "Tìm số nguyên dương $n$ thỏa mãn phương trình $C_n^2 = 21$:",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Bài giải từng bước",
+        "lines": [
+          {
+            "label": "Bước 1",
+            "text": "Điều kiện: $n \\in \\mathbb{N},\\; n \\ge 2$. Khai triển: $\\dfrac{n(n - 1)}{2} = 21$."
+          },
+          {
+            "label": "Bước 2",
+            "text": "Nhân chéo: $n(n - 1) = \\placeholder[s1]{}$."
+          },
+          {
+            "label": "Kết luận",
+            "text": "Nhận nghiệm $n = \\placeholder[s2]{}$ (vì $7 \\cdot 6 = 42$)."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "42"
+            ],
+            "bank": [
+              "42",
+              "21",
+              "14",
+              "30"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "7"
+            ],
+            "bank": [
+              "7",
+              "6",
+              "-6",
+              "8"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Nhân $2$ lên vế phải được $n(n - 1) = 42$.",
+      "$7 \\cdot 6 = 42 \\implies n = 7$.",
+      "Điền đủ 2 ô."
+    ],
+    "solution": {
+      "text": "$n \\ge 2$, $\\dfrac{n(n-1)}{2} = 21 \\iff n(n-1) = 42 \\iff n = 7$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác!",
+      "diagnostic_explanation": "Đừng quên nhân đôi $21$ lên $42$ trước khi tách tích hai số liên tiếp."
+    }
+  },
+  {
+    "id": "v2_g10_b24_s2_5",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g10-b24",
+    "stage": 2,
+    "metadata": {
+      "id6": "0D8V2-7",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "van_dung",
+      "content_focus": "hoan_vi_chinh_hop_to_hop",
+      "xp_reward": 16,
+      "source": "SGK KNTT 2026 - Bài 24",
+      "error_tags": [
+        "xep_cho_khong_ke_nhau"
+      ]
+    },
+    "prompt": {
+      "text": "Xếp $6$ học sinh (trong đó có An và Bình) thành một hàng ngang sao cho **An và Bình không đứng cạnh nhau**. Có bao nhiêu cách xếp?",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Bài giải từng bước",
+        "lines": [
+          {
+            "label": "Bước 1",
+            "text": "Tổng số cách xếp $6$ bạn tuỳ ý là $6! = \\placeholder[s1]{}$."
+          },
+          {
+            "label": "Bước 2",
+            "text": "Số cách xếp để An và Bình **đứng cạnh nhau**: buộc thành $1$ khối, xếp $5$ phần tử ($5!$) và đổi chỗ An–Bình ($2!$): $5! \\cdot 2! = \\placeholder[s2]{}$."
+          },
+          {
+            "label": "Kết luận",
+            "text": "Dùng đếm bù: $720 - 240 = \\placeholder[s3]{}$ cách."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "720"
+            ],
+            "bank": [
+              "720",
+              "120",
+              "360",
+              "5040"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "240"
+            ],
+            "bank": [
+              "240",
+              "120",
+              "60",
+              "480"
+            ]
+          },
+          "s3": {
+            "accepted": [
+              "480"
+            ],
+            "bank": [
+              "480",
+              "600",
+              "360",
+              "240"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Chỉ có **$2$ người** không cạnh nhau $\\implies$ dùng **đếm bù** là nhanh nhất!",
+      "Đứng cạnh nhau: $5! \\cdot 2! = 120 \\cdot 2 = 240$.",
+      "$720 - 240 = 480$."
+    ],
+    "solution": {
+      "text": "Tổng: $6! = 720$. Cạnh nhau: $5! \\cdot 2! = 240$. Không cạnh nhau: $720 - 240 = 480$ cách.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! (Lưu ý: cách đếm bù chỉ dùng gọn cho **$2$** người; từ $3$ người trở lên phải dùng khe hở!).",
+      "diagnostic_explanation": "Nhớ phân biệt: **$2$ người không kề $\to$ đếm bù**; **$\\ge 3$ người không kề $\to$ khe hở**!"
+    }
+  },
+  {
+    "id": "v2_g10_b24_s2_6",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g10-b24",
+    "stage": 2,
+    "metadata": {
+      "id6": "0D8H2-13",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "thong_hieu",
+      "content_focus": "hoan_vi_chinh_hop_to_hop",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Bài 24",
+      "error_tags": [
+        "ban_can_su_chinh_hop"
+      ]
+    },
+    "prompt": {
+      "text": "Một lớp cần chọn $1$ lớp trưởng, $1$ lớp phó và $1$ thủ quỹ (mỗi người giữ đúng $1$ chức vụ) từ $10$ học sinh. Tính số cách chọn:",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Bài giải từng bước",
+        "lines": [
+          {
+            "label": "Bước 1",
+            "text": "Vì $3$ chức vụ khác nhau nên có phân biệt thứ tự $\\implies$ dùng $\\placeholder[s1]{}$."
+          },
+          {
+            "label": "Bước 2",
+            "text": "Tính $A_{10}^3 = 10 \\cdot 9 \\cdot 8 = \\placeholder[s2]{}$ cách."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "A_{10}^3"
+            ],
+            "bank": [
+              "A_{10}^3",
+              "C_{10}^3",
+              "P_{10}",
+              "10^3"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "720"
+            ],
+            "bank": [
+              "720",
+              "120",
+              "1000",
+              "27"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "3 chức danh khác nhau $\\to$ chỉnh hợp $A_{10}^3$.",
+      "$10 \\cdot 9 \\cdot 8 = 720$.",
+      "Điền đủ 2 ô."
+    ],
+    "solution": {
+      "text": "Số cách chọn là $A_{10}^3 = 10 \\cdot 9 \\cdot 8 = 720$ cách.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác!",
+      "diagnostic_explanation": "Cứ 1 cách chọn ban cán sự $3$ bạn ($C_{10}^3 = 120$) sẽ có $3! = 6$ cách phân chức ($120\\cdot 6 = 720$)."
+    }
+  },
+  {
+    "id": "v2_g10_b24_s2_7",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g10-b24",
+    "stage": 2,
+    "metadata": {
+      "id6": "0D8V2-8",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "van_dung",
+      "content_focus": "hoan_vi_chinh_hop_to_hop",
+      "xp_reward": 18,
+      "source": "SGK KNTT 2026 - Bài 24",
+      "error_tags": [
+        "dem_hinh_chu_nhat"
+      ]
+    },
+    "prompt": {
+      "text": "Cho $5$ đường thẳng dọc song song cắt $4$ đường thẳng ngang song song. Hỏi tạo thành tất cả bao nhiêu **hình chữ nhật**?",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Chốt chặng (Proof Gate)",
+        "lines": [
+          {
+            "label": "Bước 1",
+            "text": "Mỗi hình chữ nhật được xác định bởi $2$ đường dọc và $2$ đường ngang."
+          },
+          {
+            "label": "Bước 2",
+            "text": "Chọn $2$ đường dọc từ $5$: $C_5^2 = \\placeholder[s1]{}$ cách. Chọn $2$ đường ngang từ $4$: $C_4^2 = \\placeholder[s2]{}$ cách."
+          },
+          {
+            "label": "Kết luận",
+            "text": "Theo quy tắc nhân, có $10 \\cdot 6 = \\placeholder[s3]{}$ hình chữ nhật."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "10"
+            ],
+            "bank": [
+              "10",
+              "20",
+              "5",
+              "15"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "6"
+            ],
+            "bank": [
+              "6",
+              "12",
+              "4",
+              "8"
+            ]
+          },
+          "s3": {
+            "accepted": [
+              "60"
+            ],
+            "bank": [
+              "60",
+              "16",
+              "240",
+              "30"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Chỉ cần chọn $2$ biên trái–phải ($C_5^2$) và $2$ biên trên–dưới ($C_4^2$) là ra duy nhất $1$ hình chữ nhật!",
+      "$C_5^2 = 10$ và $C_4^2 = 6$.",
+      "$10 \\cdot 6 = 60$."
+    ],
+    "solution": {
+      "text": "Số hình chữ nhật là $C_5^2 \\cdot C_4^2 = 10 \\cdot 6 = 60$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Tuyệt vời! Vượt qua Proof Gate Chặng 4!",
+      "diagnostic_explanation": "Mở rộng: $m$ đường song song cắt $n$ đường song song khác luôn tạo **$C_m^2 \\cdot C_n^2$** hình bình hành!"
+    }
+  },
+  {
+    "id": "v2_g10_b24_s3_1",
+    "type": "spot_the_mistake",
+    "status": "published",
+    "topic_id": "g10-b24",
+    "stage": 3,
+    "metadata": {
+      "id6": "0D8V2-9",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "van_dung",
+      "content_focus": "hoan_vi_chinh_hop_to_hop",
+      "xp_reward": 20,
+      "source": "SGK KNTT 2026 - Bài 24",
+      "error_tags": [
+        "nham_a_thay_c"
+      ]
+    },
+    "prompt": {
+      "text": "Bạn An tính số cách chọn $2$ bạn từ $10$ bạn đi lao động (cùng nhiệm vụ). **Bài giải này sai từ bước nào?**",
+      "assets": []
+    },
+    "interaction_data": {
+      "mistake_line_id": "l1",
+      "solution_lines": [
+        {
+          "id": "l1",
+          "content": "Bước 1: Số cách chọn là số chỉnh hợp $A_{10}^2$."
+        },
+        {
+          "id": "l2",
+          "content": "Bước 2: Áp dụng công thức $A_{10}^2 = 10 \\cdot 9$."
+        },
+        {
+          "id": "l3",
+          "content": "Bước 3: Kết luận có $90$ cách chọn."
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Chọn $2$ bạn cùng nhiệm vụ có phân biệt ai chọn trước, ai chọn sau không?",
+      "Không! Phải dùng **tổ hợp $C_{10}^2$**!",
+      "Sai ngay từ Bước 1."
+    ],
+    "solution": {
+      "text": "Bước 1 chọn sai mô hình: không phân vai nên phải dùng tổ hợp $C_{10}^2 = 45$ (chứ không phải $A_{10}^2 = 90$).",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Mắt tinh lắm! Không bị nhầm giữa $A$ và $C$.",
+      "diagnostic_explanation": "Chọn đi lao động/tham dự/trực nhật (giống nhau) luôn dùng **$C$**."
+    }
+  },
+  {
+    "id": "v2_g10_b24_s3_2",
+    "type": "spot_the_mistake",
+    "status": "published",
+    "topic_id": "g10-b24",
+    "stage": 3,
+    "metadata": {
+      "id6": "0D8V2-10",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "van_dung",
+      "content_focus": "hoan_vi_chinh_hop_to_hop",
+      "xp_reward": 20,
+      "source": "SGK KNTT 2026 - Bài 24",
+      "error_tags": [
+        "quen_tru_thang_hang"
+      ]
+    },
+    "prompt": {
+      "text": "Bạn Bình đếm số tam giác tạo bởi $10$ điểm phân biệt, trong đó có **đúng $4$ điểm thẳng hàng**. **Bài giải này sai từ bước nào?**",
+      "assets": []
+    },
+    "interaction_data": {
+      "mistake_line_id": "l2",
+      "solution_lines": [
+        {
+          "id": "l1",
+          "content": "Bước 1: Chọn tuỳ ý $3$ điểm từ $10$ điểm có $C_{10}^3 = 120$ cách."
+        },
+        {
+          "id": "l2",
+          "content": "Bước 2: Vì mỗi bộ $3$ điểm xác định $1$ tam giác nên có $120$ tam giác."
+        },
+        {
+          "id": "l3",
+          "content": "Bước 3: Kết luận lập được $120$ tam giác."
+        }
+      ]
+    },
+    "socratic_hints": [
+      "$3$ điểm cùng nằm trên $1$ đường thẳng có tạo thành tam giác không?",
+      "Không! Phải trừ đi $C_4^3 = 4$ bộ $3$ điểm thẳng hàng!",
+      "Sai từ Bước 2."
+    ],
+    "solution": {
+      "text": "Bước 2 quên loại $C_4^3 = 4$ bộ $3$ điểm lấy từ $4$ điểm thẳng hàng. Đáp án đúng: $C_{10}^3 - C_4^3 = 120 - 4 = 116$ tam giác.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác! (Luôn đọc kỹ có mấy điểm thẳng hàng trong đề!).",
+      "diagnostic_explanation": "Công thức nhanh: **$C_n^3 - C_k^3$** (nếu có đúng $k$ điểm thẳng hàng)."
+    }
+  },
+  {
+    "id": "v2_g10_b24_s3_3",
+    "type": "spot_the_mistake",
+    "status": "published",
+    "topic_id": "g10-b24",
+    "stage": 3,
+    "metadata": {
+      "id6": "0D8V2-11",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "van_dung",
+      "content_focus": "hoan_vi_chinh_hop_to_hop",
+      "xp_reward": 20,
+      "source": "SGK KNTT 2026 - Bài 24",
+      "error_tags": [
+        "quen_hoan_vi_noi_bo"
+      ]
+    },
+    "prompt": {
+      "text": "Bạn Chi xếp $3$ bạn nam và $3$ bạn nữ thành hàng ngang sao cho **$3$ bạn nữ đứng kề nhau**. **Bài giải này sai từ bước nào?**",
+      "assets": []
+    },
+    "interaction_data": {
+      "mistake_line_id": "l2",
+      "solution_lines": [
+        {
+          "id": "l1",
+          "content": "Bước 1: Buộc $3$ bạn nữ thành $1$ khối $X$, lúc này có $4$ phần tử."
+        },
+        {
+          "id": "l2",
+          "content": "Bước 2: Xếp $4$ phần tử thành hàng ngang có $4! = 24$ cách."
+        },
+        {
+          "id": "l3",
+          "content": "Bước 3: Kết luận có $24$ cách xếp."
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Trong khối $X$, $3$ bạn nữ có thể **đổi chỗ cho nhau** không?",
+      "Có $3! = 6$ cách hoán vị nội bộ trong khối $X$!",
+      "Sai ở Bước 2 (hoặc kết luận thiếu nhân $3!$)."
+    ],
+    "solution": {
+      "text": "Bước 2 chỉ xếp khối ngoài mà quên nhân hoán vị nội bộ $3! = 6$ của $3$ bạn nữ. Đáp án đúng là $4! \\cdot 3! = 144$ cách.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Tuyệt vời! Lỗi quên nhân hoán vị nội bộ là lỗi cực hay gặp!",
+      "diagnostic_explanation": "Cứ \"buộc\" $m$ bạn vào 1 nhóm là tự nhắc ngay: **phải nhân thêm $m!$**!"
+    }
+  },
+  {
+    "id": "v2_g10_b24_s3_4",
+    "type": "counterexample_hunter",
+    "status": "published",
+    "topic_id": "g10-b24",
+    "stage": 3,
+    "metadata": {
+      "id6": "0D8V2-12",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "van_dung",
+      "content_focus": "hoan_vi_chinh_hop_to_hop",
+      "xp_reward": 20,
+      "source": "SGK KNTT 2026 - Bài 24",
+      "error_tags": [
+        "phan_vi_du_a_c"
+      ]
+    },
+    "prompt": {
+      "text": "Chọn **phản ví dụ** để bác bỏ mệnh đề sai sau: *\"Với mọi số nguyên $n, k$ ($1 \\le k \\le n$), ta luôn có $A_n^k > C_n^k$\"*:",
+      "assets": []
+    },
+    "interaction_data": {
+      "candidates": [
+        {
+          "id": "c1",
+          "content": "$n = 4,\\; k = 1$",
+          "is_counterexample": true
+        },
+        {
+          "id": "c2",
+          "content": "$n = 4,\\; k = 2$",
+          "is_counterexample": false
+        },
+        {
+          "id": "c3",
+          "content": "$n = 5,\\; k = 3$",
+          "is_counterexample": false
+        },
+        {
+          "id": "c4",
+          "content": "$n = 3,\\; k = 3$",
+          "is_counterexample": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Ta có $A_n^k = k! \\cdot C_n^k$. Khi nào $k! = 1$?",
+      "Khi $k = 1$ (vì $1! = 1$): $A_4^1 = C_4^1 = 4$!",
+      "Chọn c1."
+    ],
+    "solution": {
+      "text": "Với $n = 4, k = 1$: $A_4^1 = 4$ và $C_4^1 = 4$ (bằng nhau, không lớn hơn hẳn), bác bỏ mệnh đề.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Săn phản ví dụ chuẩn xác!",
+      "diagnostic_explanation": "Mệnh đề đúng phải là $A_n^k \\ge C_n^k$; dấu bằng xảy ra khi $k = 0$ hoặc $k = 1$."
+    }
+  },
+  {
+    "id": "v2_g10_b24_s3_5",
+    "type": "noise_filter_sufficiency",
+    "status": "published",
+    "topic_id": "g10-b24",
+    "stage": 3,
+    "metadata": {
+      "id6": "0D8V2-13",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "van_dung",
+      "content_focus": "hoan_vi_chinh_hop_to_hop",
+      "xp_reward": 20,
+      "source": "SGK KNTT 2026 - Bài 24",
+      "error_tags": [
+        "loc_du_kien_nhieu"
+      ]
+    },
+    "prompt": {
+      "text": "Để tính **số đường chéo** của một đa giác lồi $n$ cạnh ($n \\ge 3$), hãy chọn **đúng dữ kiện cần thiết** (bỏ dữ kiện nhiễu):",
+      "assets": []
+    },
+    "interaction_data": {
+      "segments": [
+        {
+          "id": "g1",
+          "text": "Số cạnh (hoặc số đỉnh) $n$ của đa giác lồi",
+          "is_essential": true
+        },
+        {
+          "id": "g2",
+          "text": "Độ dài mỗi cạnh của đa giác",
+          "is_essential": false
+        },
+        {
+          "id": "g3",
+          "text": "Màu sắc của các đường chéo",
+          "is_essential": false
+        },
+        {
+          "id": "g4",
+          "text": "Chu vi của đa giác",
+          "is_essential": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Công thức số đường chéo là $\\dfrac{n(n - 3)}{2}$!",
+      "Chỉ phụ thuộc duy nhất vào $n$.",
+      "Chọn 1 dữ kiện."
+    ],
+    "solution": {
+      "text": "Số đường chéo của đa giác lồi chỉ phụ thuộc vào số đỉnh/cạnh $n$: $C_n^2 - n$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Lọc nhiễu chuẩn xác!",
+      "diagnostic_explanation": "Đa giác đều hay không đều, to hay nhỏ, miễn lồi và có $n$ đỉnh đều có đúng $\\dfrac{n(n-3)}{2}$ đường chéo."
+    }
+  },
+  {
+    "id": "v2_g10_b24_s3_6",
+    "type": "ordering_steps",
+    "status": "published",
+    "topic_id": "g10-b24",
+    "stage": 3,
+    "metadata": {
+      "id6": "0D8V2-14",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "van_dung",
+      "content_focus": "hoan_vi_chinh_hop_to_hop",
+      "xp_reward": 20,
+      "source": "SGK KNTT 2026 - Bài 24",
+      "error_tags": [
+        "quy_trinh_pt_to_hop"
+      ]
+    },
+    "prompt": {
+      "text": "Sắp xếp đúng thứ tự $4$ bước giải **phương trình chứa $A_n^k, C_n^k$**:",
+      "assets": []
+    },
+    "interaction_data": {
+      "correct_order": [
+        "st1",
+        "st2",
+        "st3",
+        "st4"
+      ],
+      "steps": [
+        {
+          "id": "st3",
+          "content": "Rút gọn giai thừa và giải phương trình đại số theo $n$."
+        },
+        {
+          "id": "st1",
+          "content": "Đặt điều kiện xác định ($n \\in \\mathbb{N}$, $n \\ge k$)."
+        },
+        {
+          "id": "st4",
+          "content": "Đối chiếu các nghiệm tìm được với điều kiện và kết luận."
+        },
+        {
+          "id": "st2",
+          "content": "Thay công thức khai triển của $A_n^k, C_n^k$ theo $n$."
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Luôn bắt đầu bằng đặt điều kiện cho ẩn $n$.",
+      "Sau đó khai triển công thức, giải phương trình, rồi đối chiếu điều kiện.",
+      "Xếp đúng 4 bước."
+    ],
+    "solution": {
+      "text": "Quy trình chuẩn: (1) Đặt ĐK $\\to$ (2) Khai triển công thức $\\to$ (3) Giải PT $\\to$ (4) Đối chiếu ĐK và kết luận.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Sắp xếp chuẩn quy trình!",
+      "diagnostic_explanation": "Không bao giờ quên bước đối chiếu điều kiện để loại nghiệm âm hoặc nghiệm lẻ!"
+    }
+  },
+  {
+    "id": "v2_g10_b24_s3_7",
+    "type": "bucket_sorting",
+    "status": "published",
+    "topic_id": "g10-b24",
+    "stage": 3,
+    "metadata": {
+      "id6": "0D8V2-15",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "van_dung",
+      "content_focus": "hoan_vi_chinh_hop_to_hop",
+      "xp_reward": 20,
+      "source": "SGK KNTT 2026 - Bài 24",
+      "error_tags": [
+        "phan_loai_dem_bu"
+      ]
+    },
+    "prompt": {
+      "text": "Phân loại $4$ yêu cầu chọn nhóm sau vào đúng nhóm **chiến thuật giải nhanh**:",
+      "assets": []
+    },
+    "interaction_data": {
+      "buckets": [
+        {
+          "id": "b1",
+          "label": "Dùng **Đếm bù** (Tổng − phần ngược)"
+        },
+        {
+          "id": "b2",
+          "label": "Tính **trực tiếp** $1$ bước"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "content": "Chọn $4$ bạn sao cho có **ít nhất $1$ nữ**",
+          "correct_bucket_id": "b1"
+        },
+        {
+          "id": "i2",
+          "content": "Chọn **đúng $2$ nam và $2$ nữ**",
+          "correct_bucket_id": "b2"
+        },
+        {
+          "id": "i3",
+          "content": "Xếp $6$ bạn sao cho **An, Bình không kề nhau**",
+          "correct_bucket_id": "b1"
+        },
+        {
+          "id": "i4",
+          "content": "Chọn $3$ bạn bất kì đi trực nhật",
+          "correct_bucket_id": "b2"
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Từ khoá \"**ít nhất**\" và \"**$2$ bạn không kề nhau**\" luôn ưu tiên đếm bù.",
+      "Còn lại tính trực tiếp cực gọn.",
+      "Xếp đúng 4 thẻ."
+    ],
+    "solution": {
+      "text": "i1 và i3 dùng đếm bù. i2 và i4 tính trực tiếp bằng $C$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Phân loại 4/4 chuẩn xác!",
+      "diagnostic_explanation": "Chọn đúng chiến thuật giúp rút ngắn $50\\%$ thời gian làm bài!"
+    }
+  },
+  {
+    "id": "v2_g10_b24_s4_1",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g10-b24",
+    "stage": 4,
+    "metadata": {
+      "id6": "0D8C2-1",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "van_dung_cao",
+      "content_focus": "hoan_vi_chinh_hop_to_hop",
+      "xp_reward": 25,
+      "source": "SGK KNTT 2026 - Bài 24",
+      "error_tags": [
+        "pt_to_hop_nang_cao"
+      ]
+    },
+    "prompt": {
+      "text": "Tìm số nguyên dương $n$ thỏa mãn phương trình $C_n^1 + C_n^2 = 55$:",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Bài giải từng bước",
+        "lines": [
+          {
+            "label": "Bước 1",
+            "text": "Điều kiện: $n \\in \\mathbb{N},\\; n \\ge 2$. Khai triển: $n + \\dfrac{n(n - 1)}{2} = 55$."
+          },
+          {
+            "label": "Bước 2",
+            "text": "Quy đồng: $2n + n^2 - n = 110 \\iff n^2 + n - \\placeholder[s1]{} = 0$."
+          },
+          {
+            "label": "Kết luận",
+            "text": "Giải ra $n = 10$ (nhận) hoặc $n = -11$ (loại). Vậy $n = \\placeholder[s2]{}$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "110"
+            ],
+            "bank": [
+              "110",
+              "55",
+              "-110",
+              "100"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "10"
+            ],
+            "bank": [
+              "10",
+              "11",
+              "-11",
+              "9"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Nhớ $C_n^1 = n$.",
+      "Nhân cả phương trình với $2$: $n^2 + n - 110 = 0$.",
+      "Tách $(n - 10)(n + 11) = 0 \\implies n = 10$."
+    ],
+    "solution": {
+      "text": "$n + \\dfrac{n(n-1)}{2} = 55 \\iff n^2 + n - 110 = 0 \\iff n = 10$ (kiểm tra: $10 + 45 = 55$).",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác!",
+      "diagnostic_explanation": "Kiểm tra nhanh bằng cách thế lại $n = 10$: $C_{10}^1 + C_{10}^2 = 10 + 45 = 55$!"
+    }
+  },
+  {
+    "id": "v2_g10_b24_s4_2",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g10-b24",
+    "stage": 4,
+    "metadata": {
+      "id6": "0D8C2-2",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "van_dung_cao",
+      "content_focus": "hoan_vi_chinh_hop_to_hop",
+      "xp_reward": 25,
+      "source": "SGK KNTT 2026 - Bài 24",
+      "error_tags": [
+        "pt_chinh_hop_nang_cao"
+      ]
+    },
+    "prompt": {
+      "text": "Tìm số nguyên dương $n$ thỏa mãn phương trình $A_n^3 = 5 A_n^2$:",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Bài giải từng bước",
+        "lines": [
+          {
+            "label": "Bước 1",
+            "text": "Điều kiện: $n \\in \\mathbb{N},\\; n \\ge \\placeholder[s1]{}$."
+          },
+          {
+            "label": "Bước 2",
+            "text": "Khai triển: $n(n - 1)(n - 2) = 5n(n - 1)$."
+          },
+          {
+            "label": "Bước 3",
+            "text": "Vì $n \\ge 3$ nên $n(n - 1) > 0$, chia hai vế cho $n(n - 1)$ được $n - 2 = \\placeholder[s2]{}$."
+          },
+          {
+            "label": "Kết luận",
+            "text": "Vậy $n = \\placeholder[s3]{}$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "3"
+            ],
+            "bank": [
+              "3",
+              "2",
+              "1",
+              "5"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "5"
+            ],
+            "bank": [
+              "5",
+              "3",
+              "2",
+              "6"
+            ]
+          },
+          "s3": {
+            "accepted": [
+              "7"
+            ],
+            "bank": [
+              "7",
+              "5",
+              "6",
+              "8"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Điều kiện lớn nhất: $n \\ge 3$.",
+      "Chia cả hai vế cho $n(n - 1) \\neq 0$ cho cực gọn!",
+      "$n - 2 = 5 \\implies n = 7$."
+    ],
+    "solution": {
+      "text": "$n \\ge 3$, rút gọn $n(n-1)$ được $n - 2 = 5 \\iff n = 7$. (Kiểm tra: $A_7^3 = 210 = 5 \\cdot 42$).",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác! (Không cần nhân phá ra bậc ba!).",
+      "diagnostic_explanation": "Khi gặp $A_n^{k+1}$ và $A_n^k$, hãy **chia bớt nhân tử chung** ngay ở Bước 2!"
+    }
+  },
+  {
+    "id": "v2_g10_b24_s4_3",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g10-b24",
+    "stage": 4,
+    "metadata": {
+      "id6": "0D8C2-3",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "van_dung_cao",
+      "content_focus": "hoan_vi_chinh_hop_to_hop",
+      "xp_reward": 25,
+      "source": "SGK KNTT 2026 - Bài 24",
+      "error_tags": [
+        "tim_so_canh_da_giac"
+      ]
+    },
+    "prompt": {
+      "text": "Một đa giác lồi có đúng **$35$ đường chéo**. Hỏi đa giác đó có bao nhiêu **cạnh**?",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Bài giải từng bước",
+        "lines": [
+          {
+            "label": "Bước 1",
+            "text": "Gọi $n$ ($n \\ge 3$) là số cạnh. Ta có $C_n^2 - n = 35 \\iff \\dfrac{n(n - 3)}{2} = \\placeholder[s1]{}$."
+          },
+          {
+            "label": "Bước 2",
+            "text": "Nhân chéo: $n(n - 3) = \\placeholder[s2]{} \\iff n^2 - 3n - 70 = 0$."
+          },
+          {
+            "label": "Kết luận",
+            "text": "Nhận nghiệm dương $n = \\placeholder[s3]{}$ (cạnh)."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "35"
+            ],
+            "bank": [
+              "35",
+              "70",
+              "17,5",
+              "40"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "70"
+            ],
+            "bank": [
+              "70",
+              "35",
+              "105",
+              "60"
+            ]
+          },
+          "s3": {
+            "accepted": [
+              "10"
+            ],
+            "bank": [
+              "10",
+              "7",
+              "-7",
+              "11"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Công thức: $C_n^2 - n = \\dfrac{n(n-1) - 2n}{2} = \\dfrac{n(n-3)}{2}$.",
+      "Nhân đôi $35$ được $70$. Tìm hai số cách nhau $3$ có tích $70$: $10$ và $7$!",
+      "Vậy $n = 10$."
+    ],
+    "solution": {
+      "text": "$\\dfrac{n(n-3)}{2} = 35 \\iff n(n-3) = 70 \\iff n = 10$ (loại $n = -7$). Đa giác có $10$ cạnh (thập giác).",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác!",
+      "diagnostic_explanation": "Mẹo nhẩm nhanh: tìm $n$ sao cho $n(n - 3) = 2 \\times \\text{số đường chéo}$."
+    }
+  },
+  {
+    "id": "v2_g10_b24_s4_4",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g10-b24",
+    "stage": 4,
+    "metadata": {
+      "id6": "0D8C2-4",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "van_dung_cao",
+      "content_focus": "hoan_vi_chinh_hop_to_hop",
+      "xp_reward": 25,
+      "source": "SGK KNTT 2026 - Bài 24",
+      "error_tags": [
+        "phuong_phap_khe_ho"
+      ]
+    },
+    "prompt": {
+      "text": "Có bao nhiêu cách xếp $5$ bạn nam và $3$ bạn nữ thành một hàng ngang sao cho **không có $2$ bạn nữ nào đứng cạnh nhau**?",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Bài giải từng bước",
+        "lines": [
+          {
+            "label": "Bước 1",
+            "text": "Xếp $5$ bạn nam thành hàng ngang trước: có $5! = \\placeholder[s1]{}$ cách."
+          },
+          {
+            "label": "Bước 2",
+            "text": "$5$ bạn nam tạo ra $\\placeholder[s2]{}$ khe hở (gồm $4$ khe ở giữa và $2$ khe ở hai đầu)."
+          },
+          {
+            "label": "Bước 3",
+            "text": "Chọn $3$ khe từ $6$ khe và xếp $3$ bạn nữ (có thứ tự): $A_6^3 = \\placeholder[s3]{}$ cách."
+          },
+          {
+            "label": "Kết luận",
+            "text": "Tổng số cách xếp là $120 \\cdot 120 = 14\\,400$ cách."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "120"
+            ],
+            "bank": [
+              "120",
+              "24",
+              "60",
+              "720"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "6"
+            ],
+            "bank": [
+              "6",
+              "4",
+              "5",
+              "7"
+            ]
+          },
+          "s3": {
+            "accepted": [
+              "120"
+            ],
+            "bank": [
+              "120",
+              "20",
+              "60",
+              "720"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Bài có **$3$ bạn nữ không kề nhau** $\\to$ dùng **phương pháp khe hở** (vách ngăn)!",
+      "$m$ bạn đứng trước luôn tạo **$m + 1$ khe hở**.",
+      "$A_6^3 = 6 \\cdot 5 \\cdot 4 = 120$."
+    ],
+    "solution": {
+      "text": "Xếp $5$ nam: $5! = 120$. Tạo $6$ khe hở, xếp $3$ nữ vào $3$ khe: $A_6^3 = 120$. Tổng: $14\\,400$ cách.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Tuyệt vời! Thành thạo ngay kỹ thuật khe hở kinh điển!",
+      "diagnostic_explanation": "Quy tắc khe hở: **$m$ người xếp trước tạo $m + 1$ khe hở**, sau đó nhân **$A_{m+1}^k$**!"
+    }
+  },
+  {
+    "id": "v2_g10_b24_s4_5",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g10-b24",
+    "stage": 4,
+    "metadata": {
+      "id6": "0D8C2-5",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "van_dung_cao",
+      "content_focus": "hoan_vi_chinh_hop_to_hop",
+      "xp_reward": 25,
+      "source": "SGK KNTT 2026 - Bài 24",
+      "error_tags": [
+        "chia_nhom_khac_nhau"
+      ]
+    },
+    "prompt": {
+      "text": "Có $6$ quyển sách **khác nhau** chia đều cho $3$ bạn An, Bình, Chi (mỗi bạn nhận đúng $2$ quyển). Có tất cả bao nhiêu cách chia?",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Bài giải từng bước",
+        "lines": [
+          {
+            "label": "Bước 1",
+            "text": "Chọn $2$ quyển cho An từ $6$ quyển: $C_6^2 = \\placeholder[s1]{}$ cách."
+          },
+          {
+            "label": "Bước 2",
+            "text": "Chọn $2$ quyển cho Bình từ $4$ quyển còn lại: $C_4^2 = \\placeholder[s2]{}$ cách; $2$ quyển còn lại cho Chi ($C_2^2 = 1$)."
+          },
+          {
+            "label": "Kết luận",
+            "text": "Tổng số cách chia: $15 \\cdot 6 \\cdot 1 = \\placeholder[s3]{}$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "15"
+            ],
+            "bank": [
+              "15",
+              "30",
+              "20",
+              "12"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "6"
+            ],
+            "bank": [
+              "6",
+              "12",
+              "4",
+              "8"
+            ]
+          },
+          "s3": {
+            "accepted": [
+              "90"
+            ],
+            "bank": [
+              "90",
+              "15",
+              "45",
+              "180"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "3 bạn **khác nhau** (có tên riêng An, Bình, Chi) nên không cần chia $3!$.",
+      "Chia lần lượt: $C_6^2 \\cdot C_4^2 \\cdot C_2^2$.",
+      "$15 \\cdot 6 \\cdot 1 = 90$."
+    ],
+    "solution": {
+      "text": "Số cách chia là $C_6^2 \\cdot C_4^2 \\cdot C_2^2 = 15 \\cdot 6 \\cdot 1 = 90$ cách.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác!",
+      "diagnostic_explanation": "Cần phân biệt rõ: chia cho $3$ người có tên (An, Bình, Chi) $\\to 90$ cách; chia thành $3$ phần vô danh $\\to 90 / 3! = 15$ cách!"
+    }
+  },
+  {
+    "id": "v2_g10_b24_s4_6",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g10-b24",
+    "stage": 4,
+    "metadata": {
+      "id6": "0D8C2-6",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "van_dung_cao",
+      "content_focus": "hoan_vi_chinh_hop_to_hop",
+      "xp_reward": 25,
+      "source": "SGK KNTT 2026 - Bài 24",
+      "error_tags": [
+        "chon_bi_du_3_mau"
+      ]
+    },
+    "prompt": {
+      "text": "Một hộp chứa $6$ bi đỏ, $5$ bi xanh và $4$ bi vàng (đôi một khác nhau). Có bao nhiêu cách lấy ra $4$ viên bi sao cho **có đủ cả $3$ màu**?",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Bài giải từng bước",
+        "lines": [
+          {
+            "label": "TH1",
+            "text": "$2$ đỏ, $1$ xanh, $1$ vàng: $C_6^2 \\cdot 5 \\cdot 4 = \\placeholder[s1]{}$ cách."
+          },
+          {
+            "label": "TH2",
+            "text": "$1$ đỏ, $2$ xanh, $1$ vàng: $6 \\cdot C_5^2 \\cdot 4 = \\placeholder[s2]{}$ cách."
+          },
+          {
+            "label": "TH3",
+            "text": "$1$ đỏ, $1$ xanh, $2$ vàng: $6 \\cdot 5 \\cdot C_4^2 = \\placeholder[s3]{}$ cách."
+          },
+          {
+            "label": "Kết luận",
+            "text": "Tổng cộng: $300 + 240 + 180 = \\placeholder[s4]{}$ cách."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "300"
+            ],
+            "bank": [
+              "300",
+              "150",
+              "120",
+              "240"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "240"
+            ],
+            "bank": [
+              "240",
+              "120",
+              "300",
+              "180"
+            ]
+          },
+          "s3": {
+            "accepted": [
+              "180"
+            ],
+            "bank": [
+              "180",
+              "90",
+              "240",
+              "360"
+            ]
+          },
+          "s4": {
+            "accepted": [
+              "720"
+            ],
+            "bank": [
+              "720",
+              "620",
+              "540",
+              "699"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Lấy $4$ bi có đủ $3$ màu $\\implies$ cấu trúc luôn là **(2 – 1 – 1)**.",
+      "Có $3$ trường hợp ứng với màu nào được lấy $2$ viên.",
+      "Tính từng trường hợp rồi cộng lại: $300 + 240 + 180 = 720$."
+    ],
+    "solution": {
+      "text": "TH1: $15\\cdot 20 = 300$. TH2: $6\\cdot 10\\cdot 4 = 240$. TH3: $30\\cdot 6 = 180$. Tổng: $720$ cách.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Xuất sắc! (Cách 2 – bao hàm loại trừ: $C_{15}^4 - (C_9^4+C_{10}^4+C_{11}^4) + (C_6^4+C_5^4+C_4^4) = 720$!).",
+      "diagnostic_explanation": "Chú ý không chọn $3$ bi cùng lúc rồi chọn thêm $1$ bi bất kì — cách đó bị **đếm trùng** rất nặng!"
+    }
+  },
+  {
+    "id": "v2_g10_b24_s4_7",
+    "type": "swipe_true_false",
+    "status": "published",
+    "topic_id": "g10-b24",
+    "stage": 4,
+    "metadata": {
+      "id6": "0D8C2-7",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "van_dung_cao",
+      "content_focus": "hoan_vi_chinh_hop_to_hop",
+      "xp_reward": 25,
+      "source": "SGK KNTT 2026 - Bài 24",
+      "error_tags": [
+        "chot_bai_24"
+      ]
+    },
+    "prompt": {
+      "text": "**Về đích Bài 24:** Xét tính **Đúng / Sai** của $4$ khẳng định nâng cao sau:",
+      "assets": []
+    },
+    "interaction_data": {
+      "statements": [
+        {
+          "stmt_id": "a",
+          "text": "Một đa giác lồi có đúng $35$ đường chéo thì có $10$ cạnh.",
+          "is_true": true
+        },
+        {
+          "stmt_id": "b",
+          "text": "Có $5! \\cdot A_6^3$ cách xếp $5$ nam và $3$ nữ thành hàng ngang sao cho không có $2$ nữ nào kề nhau.",
+          "is_true": true
+        },
+        {
+          "stmt_id": "c",
+          "text": "Xếp $5$ người quanh bàn tròn (không đánh số ghế) có $5! = 120$ cách.",
+          "is_true": false
+        },
+        {
+          "stmt_id": "d",
+          "text": "Trong một giải bóng đá có $8$ đội đá vòng tròn $2$ lượt (đi – về), số trận đấu là $A_8^2 = 56$.",
+          "is_true": true
+        }
+      ]
+    },
+    "socratic_hints": [
+      "a) $C_{10}^2 - 10 = 45 - 10 = 35$ (Đúng).",
+      "b) $5$ nam tạo $6$ khe hở (Đúng).",
+      "c) Bàn tròn không đánh số phải là $(5-1)! = 4! = 24$ (Sai). d) $2$ lượt có phân biệt sân nhà–khách nên dùng $A_8^2 = 56$ (Đúng)."
+    ],
+    "solution": {
+      "text": "a) Đúng. b) Đúng. c) Sai ($4! = 24$). d) Đúng ($A_8^2 = 56$).",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chúc mừng bạn đã hoàn thành trọn vẹn Bài 24: Hoán vị, chỉnh hợp và tổ hợp!",
+      "diagnostic_explanation": "Cẩn thận nhớ bàn tròn không đánh số dùng **$(n - 1)!$** và vòng tròn 2 lượt dùng **$A_n^2$**!"
+    }
+  }
+]

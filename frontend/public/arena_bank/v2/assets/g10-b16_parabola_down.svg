@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 260" width="420" height="260" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
+  <rect width="420" height="260" rx="14" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+  <!-- Origin (100, 120), unit x = 55, unit y = 32 -->
+  <g stroke="#E2E8F0" stroke-width="1">
+    <line x1="100" y1="40" x2="100" y2="225"/>
+    <line x1="155" y1="40" x2="155" y2="225"/>
+    <line x1="210" y1="40" x2="210" y2="225"/>
+    <line x1="265" y1="40" x2="265" y2="225"/>
+    <line x1="320" y1="40" x2="320" y2="225"/>
+    <line x1="65" y1="88" x2="355" y2="88"/>
+    <line x1="65" y1="120" x2="355" y2="120"/>
+    <line x1="65" y1="152" x2="355" y2="152"/>
+    <line x1="65" y1="184" x2="355" y2="184"/>
+    <line x1="65" y1="216" x2="355" y2="216"/>
+  </g>
+
+  <!-- Axis of symmetry x = 2 -->
+  <line x1="210" y1="36" x2="210" y2="226" stroke="#D97706" stroke-width="1.6" stroke-dasharray="6 4"/>
+
+  <!-- Axes -->
+  <line x1="55" y1="120" x2="375" y2="120" stroke="#334155" stroke-width="1.8"/>
+  <polygon points="375,120 367,115 367,125" fill="#334155"/>
+  <text x="382" y="124" font-size="13" font-style="italic" font-weight="700" fill="#334155">x</text>
+
+  <line x1="100" y1="230" x2="100" y2="24" stroke="#334155" stroke-width="1.8"/>
+  <polygon points="100,24 95,32 105,32" fill="#334155"/>
+  <text x="87" y="30" font-size="13" font-style="italic" font-weight="700" fill="#334155">y</text>
+
+  <!-- Labels -->
+  <g font-size="11.2" fill="#475569" font-weight="600">
+    <text x="90" y="136" text-anchor="end">O</text>
+    <text x="155" y="136" text-anchor="middle">1</text>
+    <text x="218" y="136" text-anchor="start">2</text>
+    <text x="265" y="136" text-anchor="middle">3</text>
+    <text x="320" y="136" text-anchor="middle">4</text>
+    <text x="92" y="92" text-anchor="end">1</text>
+    <text x="92" y="220" text-anchor="end">−3</text>
+  </g>
+
+  <!-- Exact parabola y = -x^2 + 4x - 3 on [0, 4] -->
+  <path d="M 100 216 Q 210 -40 320 216" fill="none" stroke="#0F766E" stroke-width="2.8" stroke-linecap="round"/>
+
+  <!-- Guides -->
+  <line x1="100" y1="88" x2="210" y2="88" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="4 3"/>
+
+  <!-- Points -->
+  <circle cx="155" cy="120" r="4.5" fill="#1D4ED8" stroke="#FFFFFF" stroke-width="1.4"/>
+  <circle cx="265" cy="120" r="4.5" fill="#1D4ED8" stroke="#FFFFFF" stroke-width="1.4"/>
+  <circle cx="100" cy="216" r="4.5" fill="#1D4ED8" stroke="#FFFFFF" stroke-width="1.4"/>
+  <circle cx="210" cy="88" r="5" fill="#DC2626" stroke="#FFFFFF" stroke-width="1.5"/>
+  <text x="210" y="76" text-anchor="middle" font-size="11.5" font-weight="700" fill="#DC2626">I(2; 1)</text>
+
+  <text x="210" y="248" text-anchor="middle" font-size="11.8" font-weight="600" fill="#334155">Đồ thị (P): y = ax² + bx + c úp xuống có đỉnh I(2; 1), cắt Oy tại (0; −3)</text>
+</svg>

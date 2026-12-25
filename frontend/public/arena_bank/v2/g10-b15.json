@@ -1,0 +1,3115 @@
+[
+  {
+    "id": "v2_g10_b15_s1_1",
+    "type": "mcq",
+    "status": "published",
+    "topic_id": "g10-b15",
+    "stage": 1,
+    "metadata": {
+      "id6": "0D6N1-1",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "nhan_biet",
+      "content_focus": "ham_so",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Bài 15",
+      "error_tags": [
+        "nham_dinh_nghia"
+      ]
+    },
+    "prompt": {
+      "text": "Quy tắc $f$ tương ứng mỗi $x \\in D$ với giá trị $y \\in \\mathbb{R}$ được gọi là **hàm số** xác định trên $D$ khi nào?",
+      "assets": []
+    },
+    "interaction_data": {
+      "layout": "list",
+      "options": [
+        {
+          "id": "A",
+          "text": "Mỗi $x \\in D$ tương ứng với **duy nhất một** giá trị $y \\in \\mathbb{R}$.",
+          "is_true": true
+        },
+        {
+          "id": "B",
+          "text": "Mỗi $x \\in D$ tương ứng với ít nhất hai giá trị $y \\in \\mathbb{R}$.",
+          "is_true": false
+        },
+        {
+          "id": "C",
+          "text": "Mỗi $y \\in \\mathbb{R}$ tương ứng với duy nhất một giá trị $x \\in D$.",
+          "is_true": false
+        },
+        {
+          "id": "D",
+          "text": "Tập $D$ bắt buộc phải bằng $\\mathbb{R}$.",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Từ khóa quan trọng nhất của định nghĩa hàm số là **duy nhất một $y$** ứng với mỗi $x$.",
+      "Hai giá trị $x$ khác nhau vẫn có thể cho cùng một giá trị $y$ (ví dụ $y = x^2$).",
+      "Chọn A."
+    ],
+    "solution": {
+      "text": "Hàm số $f$ trên tập $D$ là quy tắc cho tương ứng mỗi $x \\in D$ với **duy nhất một** giá trị $y \\in \\mathbb{R}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! Chú ý: 1 $x$ chỉ được 1 $y$, còn 1 $y$ có thể đến từ nhiều $x$.",
+      "diagnostic_explanation": "Đừng đảo nhầm điều kiện duy nhất từ $x \\to y$ thành $y \\to x$."
+    }
+  },
+  {
+    "id": "v2_g10_b15_s1_2",
+    "type": "mcq",
+    "status": "published",
+    "topic_id": "g10-b15",
+    "stage": 1,
+    "metadata": {
+      "id6": "0D6N1-2",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "nhan_biet",
+      "content_focus": "ham_so",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Bài 15",
+      "error_tags": [
+        "quy_tac_duong_thang_dung"
+      ]
+    },
+    "prompt": {
+      "text": "Quan sát hai hình minh họa dùng quy tắc đường thẳng đứng. Kết luận nào sau đây **đúng**?",
+      "assets": [
+        "/arena_bank/v2/assets/g10-b15_vertical_line_test.svg"
+      ]
+    },
+    "interaction_data": {
+      "layout": "list",
+      "options": [
+        {
+          "id": "A",
+          "text": "Chỉ **Hình (I)** là đồ thị của một hàm số $y = f(x)$.",
+          "is_true": true
+        },
+        {
+          "id": "B",
+          "text": "Chỉ **Hình (II)** là đồ thị của một hàm số $y = f(x)$.",
+          "is_true": false
+        },
+        {
+          "id": "C",
+          "text": "Cả hai hình đều là đồ thị của hàm số.",
+          "is_true": false
+        },
+        {
+          "id": "D",
+          "text": "Cả hai hình đều không phải đồ thị của hàm số.",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Kẻ đường thẳng đứng song song với $Oy$: nếu cắt đồ thị tại từ $2$ điểm trở lên thì một giá trị $x$ sinh ra nhiều $y$.",
+      "Hình (I) cắt đúng $1$ điểm; Hình (II) cắt $2$ điểm.",
+      "Chọn A."
+    ],
+    "solution": {
+      "text": "Hình (I) thỏa mãn mỗi $x$ chỉ ứng với $1$ giá trị $y$ nên là đồ thị hàm số. Hình (II) có $x_0$ ứng với $2$ giá trị $y$ nên **không** là đồ thị hàm số.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác! Quy tắc đường thẳng đứng kiểm tra đồ thị trong 1 giây.",
+      "diagnostic_explanation": "Đường tròn, elip hay parabol nằm ngang đều không phải đồ thị hàm số $y = f(x)$."
+    }
+  },
+  {
+    "id": "v2_g10_b15_s1_3",
+    "type": "speed_match",
+    "status": "published",
+    "topic_id": "g10-b15",
+    "stage": 1,
+    "metadata": {
+      "id6": "0D6N1-3",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "nhan_biet",
+      "content_focus": "ham_so",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Bài 15",
+      "error_tags": [
+        "nham_dkxd"
+      ]
+    },
+    "prompt": {
+      "text": "Ghép mỗi **biểu thức** với **điều kiện xác định tương ứng** của nó:",
+      "assets": []
+    },
+    "interaction_data": {
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "$y = \\dfrac{1}{A(x)}$",
+          "right": "$A(x) \\ne 0$"
+        },
+        {
+          "id": "p2",
+          "left": "$y = \\sqrt{A(x)}$",
+          "right": "$A(x) \\ge 0$"
+        },
+        {
+          "id": "p3",
+          "left": "$y = \\dfrac{1}{\\sqrt{A(x)}}$",
+          "right": "$A(x) > 0$"
+        },
+        {
+          "id": "p4",
+          "left": "$y = \\dfrac{A(x)}{\\text{hằng số} \\ne 0}$ (đa thức)",
+          "right": "$x \\in \\mathbb{R}$"
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Mẫu số phải khác $0$.",
+      "Trong căn bậc hai phải không âm ($\\ge 0$).",
+      "Căn nằm **dưới mẫu** thì gộp cả hai điều kiện thành **lớn hơn hẳn $0$**."
+    ],
+    "solution": {
+      "text": "Mẫu $\\ne 0$; căn bậc hai $\\ge 0$; căn dưới mẫu $> 0$; đa thức xác định trên toàn $\\mathbb{R}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Thuộc làu bộ 4 điều kiện tìm tập xác định!",
+      "diagnostic_explanation": "Cẩn thận nhất là căn dưới mẫu: phải lấy **$> 0$** (bỏ dấu $=$)."
+    }
+  },
+  {
+    "id": "v2_g10_b15_s1_4",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g10-b15",
+    "stage": 1,
+    "metadata": {
+      "id6": "0D6N1-4",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "nhan_biet",
+      "content_focus": "ham_so",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Bài 15",
+      "error_tags": [
+        "nham_don_dieu"
+      ]
+    },
+    "prompt": {
+      "text": "Với mọi $x_1, x_2 \\in (a; b)$ sao cho $x_1 < x_2$, điền dấu thích hợp vào định nghĩa hàm số **đồng biến** và **nghịch biến**:",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "\\text{Đồng biến: } f(x_1) \\placeholder[s1]{} f(x_2) \\quad ; \\quad \\text{Nghịch biến: } f(x_1) \\placeholder[s2]{} f(x_2)",
+      "slots": [
+        {
+          "slot_id": "s1",
+          "accepted_answers": [
+            "<"
+          ]
+        },
+        {
+          "slot_id": "s2",
+          "accepted_answers": [
+            ">"
+          ]
+        }
+      ],
+      "word_bank": [
+        "<",
+        ">",
+        "\\le",
+        "\\ge"
+      ]
+    },
+    "socratic_hints": [
+      "Đồng biến: $x$ tăng thì $y$ tăng (cùng chiều bất đẳng thức).",
+      "Nghịch biến: $x$ tăng thì $y$ giảm (ngược chiều bất đẳng thức).",
+      "Dùng dấu nghiêm ngặt ($<$ hoặc $>$)."
+    ],
+    "solution": {
+      "text": "Đồng biến trên $(a;b)$: $x_1 < x_2 \\Rightarrow f(x_1) < f(x_2)$. Nghịch biến trên $(a;b)$: $x_1 < x_2 \\Rightarrow f(x_1) > f(x_2)$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! \"Đồng\" = cùng chiều, \"Nghịch\" = ngược chiều.",
+      "diagnostic_explanation": "Trong SGK KNTT 2026, bất đẳng thức của đồng biến/nghịch biến là dấu **nghiêm ngặt** ($<, >$)."
+    }
+  },
+  {
+    "id": "v2_g10_b15_s1_5",
+    "type": "swipe_true_false",
+    "status": "published",
+    "topic_id": "g10-b15",
+    "stage": 1,
+    "metadata": {
+      "id6": "0D6N1-5",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "nhan_biet",
+      "content_focus": "ham_so",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Bài 15",
+      "error_tags": [
+        "nham_txd_tgt"
+      ]
+    },
+    "prompt": {
+      "text": "Xét tính Đúng/Sai của các phát biểu cơ bản về **tập xác định**, **tập giá trị** và **đồ thị hàm số**:",
+      "assets": []
+    },
+    "interaction_data": {
+      "statements": [
+        {
+          "stmt_id": "a",
+          "text": "Tập xác định $D$ là tập tất cả giá trị của biến số $x$ để biểu thức $f(x)$ có nghĩa.",
+          "is_true": true
+        },
+        {
+          "stmt_id": "b",
+          "text": "Tập giá trị $T$ là tập hợp các giá trị $y = f(x)$ khi $x$ thay đổi trong $D$.",
+          "is_true": true
+        },
+        {
+          "stmt_id": "c",
+          "text": "Điểm $M(x_0; y_0)$ thuộc đồ thị hàm số $y = f(x)$ khi và chỉ khi $x_0 \\in D$ và $y_0 = f(x_0)$.",
+          "is_true": true
+        },
+        {
+          "stmt_id": "d",
+          "text": "Hàm số $y = \\dfrac{1}{x}$ nghịch biến trên tập hợp $(-\\infty; 0) \\cup (0; +\\infty)$.",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Kiểm tra kỹ câu (d): thử $x_1 = -1 < x_2 = 1$ xem $f(-1)$ và $f(1)$ thế nào!",
+      "$f(-1) = -1 < 1 = f(1)$ nên **không** nghịch biến trên hợp hai khoảng.",
+      "Vuốt từng mệnh đề."
+    ],
+    "solution": {
+      "text": "(a), (b), (c) đều đúng theo định nghĩa SGK. (d) Sai: hàm $y=\\dfrac{1}{x}$ nghịch biến trên **từng khoảng** $(-\\infty;0)$ và $(0;+\\infty)$, **không** dùng kí hiệu $\\cup$!",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác! Bẫy kinh điển nhất về tính đơn điệu đã bị bạn chặn đứng.",
+      "diagnostic_explanation": "Luôn nói \"nghịch biến trên $(a;b)$ **và** $(c;d)$\", tuyệt đối không nối bằng dấu $\\cup$!"
+    }
+  },
+  {
+    "id": "v2_g10_b15_s1_6",
+    "type": "bucket_sorting",
+    "status": "published",
+    "topic_id": "g10-b15",
+    "stage": 1,
+    "metadata": {
+      "id6": "0D6N1-6",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "nhan_biet",
+      "content_focus": "ham_so",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Bài 15",
+      "error_tags": [
+        "nham_dinh_nghia"
+      ]
+    },
+    "prompt": {
+      "text": "Phân loại các hệ thức sau vào nhóm **Xác định được $y$ là hàm số của $x$** hay **Không phải hàm số của $x$**:",
+      "assets": []
+    },
+    "interaction_data": {
+      "buckets": [
+        {
+          "id": "yes",
+          "label": "Là hàm số y = f(x)"
+        },
+        {
+          "id": "no",
+          "label": "Không phải hàm số"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "content": "$y = 2x - 3$",
+          "correct_bucket_id": "yes"
+        },
+        {
+          "id": "i2",
+          "content": "$y^2 = x$ (với $x > 0$)",
+          "correct_bucket_id": "no"
+        },
+        {
+          "id": "i3",
+          "content": "$y = x^2$",
+          "correct_bucket_id": "yes"
+        },
+        {
+          "id": "i4",
+          "content": "$x^2 + y^2 = 1$",
+          "correct_bucket_id": "no"
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Thử chọn $x = 1$ (hoặc $x = 0$ với đường tròn) rồi xem tìm được mấy giá trị $y$.",
+      "Với $y^2 = 4$ thì $y = \\pm 2$ (hai giá trị!).",
+      "Xếp đúng 4 thẻ."
+    ],
+    "solution": {
+      "text": "$y=2x-3$ và $y=x^2$ cho duy nhất 1 giá trị $y$ với mỗi $x$. Còn $y^2=x$ (tại $x=4\\Rightarrow y=\\pm 2$) và $x^2+y^2=1$ (tại $x=0\\Rightarrow y=\\pm 1$) không phải hàm số.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác! Phân biệt rất nét $y = x^2$ (hàm số) và $y^2 = x$ (không phải).",
+      "diagnostic_explanation": "Mẹo nhìn nhanh: nếu $y$ nằm ở mũ chẵn ($y^2, y^4$) hay trị tuyệt đối ($|y|$) thì thường 1 $x$ sinh ra 2 giá trị $y$."
+    }
+  },
+  {
+    "id": "v2_g10_b15_s1_7",
+    "type": "mcq",
+    "status": "published",
+    "topic_id": "g10-b15",
+    "stage": 1,
+    "metadata": {
+      "id6": "0D6N1-7",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "nhan_biet",
+      "content_focus": "ham_so",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Bài 15",
+      "error_tags": [
+        "nham_don_dieu"
+      ]
+    },
+    "prompt": {
+      "text": "Trên đồ thị hàm số $y = f(x)$, khi xét theo chiều từ **trái sang phải**, đồ thị **đi lên** tương ứng với tính chất nào?",
+      "assets": []
+    },
+    "interaction_data": {
+      "layout": "grid",
+      "options": [
+        {
+          "id": "A",
+          "text": "Hàm số **đồng biến** trên khoảng đó",
+          "is_true": true
+        },
+        {
+          "id": "B",
+          "text": "Hàm số **nghịch biến** trên khoảng đó",
+          "is_true": false
+        },
+        {
+          "id": "C",
+          "text": "Hàm số **không đổi** trên khoảng đó",
+          "is_true": false
+        },
+        {
+          "id": "D",
+          "text": "Hàm số không xác định trên khoảng đó",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Từ trái sang phải nghĩa là $x$ đang tăng dần.",
+      "Đồ thị đi lên nghĩa là tung độ $y$ cũng tăng dần.",
+      "Chọn A."
+    ],
+    "solution": {
+      "text": "Đi từ trái sang phải ($x$ tăng) mà đồ thị đi lên ($y$ tăng) thì hàm số **đồng biến**; đi xuống thì **nghịch biến**.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Nhanh và chuẩn! Bạn đã sẵn sàng đọc đồ thị ở chặng 2.",
+      "diagnostic_explanation": "Luôn đọc đồ thị theo chiều mũi tên trục $Ox$ (từ trái sang phải)."
+    }
+  },
+  {
+    "id": "v2_g10_b15_dr_1",
+    "type": "mcq",
+    "status": "published",
+    "topic_id": "g10-b15",
+    "stage": 1,
+    "metadata": {
+      "id6": "0D6H1-1",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "thong_hieu",
+      "content_focus": "ham_so",
+      "xp_reward": 12,
+      "source": "SGK KNTT 2026 - Bài 15",
+      "error_tags": [
+        "doc_do_thi_sai"
+      ],
+      "node_role": "drill"
+    },
+    "prompt": {
+      "text": "Dựa vào đồ thị hàm số $y = f(x)$ trên đoạn $[-3; 4]$, giá trị của $f(-1) + f(2)$ bằng:",
+      "assets": [
+        "/arena_bank/v2/assets/g10-b15_piecewise_graph.svg"
+      ]
+    },
+    "interaction_data": {
+      "layout": "grid",
+      "options": [
+        {
+          "id": "A",
+          "text": "$2$",
+          "is_true": true
+        },
+        {
+          "id": "B",
+          "text": "$4$",
+          "is_true": false
+        },
+        {
+          "id": "C",
+          "text": "$3$",
+          "is_true": false
+        },
+        {
+          "id": "D",
+          "text": "$-1$",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Đọc tung độ điểm $B(-1; ?)$ trên hình.",
+      "Đọc tung độ điểm $C(2; ?)$ trên hình.",
+      "Cộng $f(-1) + f(2) = 3 + (-1)$."
+    ],
+    "solution": {
+      "text": "Từ đồ thị: $B(-1; 3) \\Rightarrow f(-1)=3$ và $C(2; -1) \\Rightarrow f(2)=-1$. Vậy $f(-1)+f(2)=3+(-1)=2$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Đọc tọa độ siêu chuẩn!",
+      "diagnostic_explanation": "Cẩn thận dấu âm của điểm $C(2; -1)$ nằm phía dưới trục $Ox$."
+    }
+  },
+  {
+    "id": "v2_g10_b15_dr_2",
+    "type": "mcq",
+    "status": "published",
+    "topic_id": "g10-b15",
+    "stage": 1,
+    "metadata": {
+      "id6": "0D6H1-2",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "thong_hieu",
+      "content_focus": "ham_so",
+      "xp_reward": 12,
+      "source": "SGK KNTT 2026 - Bài 15",
+      "error_tags": [
+        "nham_txd_tgt"
+      ],
+      "node_role": "drill"
+    },
+    "prompt": {
+      "text": "Từ đồ thị hàm số $y = f(x)$, **tập giá trị** $T$ của hàm số là:",
+      "assets": [
+        "/arena_bank/v2/assets/g10-b15_piecewise_graph.svg"
+      ]
+    },
+    "interaction_data": {
+      "layout": "grid",
+      "options": [
+        {
+          "id": "A",
+          "text": "$[-1; 3]$",
+          "is_true": true
+        },
+        {
+          "id": "B",
+          "text": "$[-3; 4]$",
+          "is_true": false
+        },
+        {
+          "id": "C",
+          "text": "$[1; 2]$",
+          "is_true": false
+        },
+        {
+          "id": "D",
+          "text": "$[-1; 4]$",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Tập giá trị được chiếu lên trục **tung $Oy$** (từ điểm thấp nhất đến điểm cao nhất).",
+      "Điểm thấp nhất là $C(2; -1)$, cao nhất là $B(-1; 3)$.",
+      "Chọn A."
+    ],
+    "solution": {
+      "text": "Chiếu toàn bộ đồ thị lên trục $Oy$ được đoạn $[-1; 3]$. (Còn $[-3; 4]$ là tập xác định chiếu lên $Ox$).",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác! Không bị nhầm giữa $D$ (chiếu $Ox$) và $T$ (chiếu $Oy$).",
+      "diagnostic_explanation": "Mẹo nhớ: **Xác định → $Ox$**, **Giá trị → $Oy$**."
+    }
+  },
+  {
+    "id": "v2_g10_b15_dr_3",
+    "type": "mcq",
+    "status": "published",
+    "topic_id": "g10-b15",
+    "stage": 1,
+    "metadata": {
+      "id6": "0D6H1-3",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "thong_hieu",
+      "content_focus": "ham_so",
+      "xp_reward": 12,
+      "source": "SGK KNTT 2026 - Bài 15",
+      "error_tags": [
+        "doc_don_dieu_sai"
+      ],
+      "node_role": "drill"
+    },
+    "prompt": {
+      "text": "Từ đồ thị hàm số $y = f(x)$, hàm số **nghịch biến** trên khoảng nào sau đây?",
+      "assets": [
+        "/arena_bank/v2/assets/g10-b15_piecewise_graph.svg"
+      ]
+    },
+    "interaction_data": {
+      "layout": "grid",
+      "options": [
+        {
+          "id": "A",
+          "text": "$(-1; 2)$",
+          "is_true": true
+        },
+        {
+          "id": "B",
+          "text": "$(-3; -1)$",
+          "is_true": false
+        },
+        {
+          "id": "C",
+          "text": "$(2; 4)$",
+          "is_true": false
+        },
+        {
+          "id": "D",
+          "text": "$(-1; 3)$",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Tìm đoạn đồ thị **đi xuống** từ trái sang phải.",
+      "Đoạn đi xuống là từ $B(-1; 3)$ xuống $C(2; -1)$.",
+      "Khoảng nghịch biến đọc theo **hoành độ $x$**!"
+    ],
+    "solution": {
+      "text": "Đoạn $BC$ đi xuống ứng với hoành độ $x \\in (-1; 2)$. (Bẫy D ghi $(-1; 3)$ là nhầm tung độ $3$ của $B$).",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! Rất nhiều học sinh đọc nhầm khoảng đơn điệu theo trục $Oy$.",
+      "diagnostic_explanation": "Khoảng đồng biến / nghịch biến **luôn** đọc theo **trục hoành $Ox$**."
+    }
+  },
+  {
+    "id": "v2_g10_b15_dr_4",
+    "type": "mcq",
+    "status": "published",
+    "topic_id": "g10-b15",
+    "stage": 1,
+    "metadata": {
+      "id6": "0D6H1-4",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "thong_hieu",
+      "content_focus": "ham_so",
+      "xp_reward": 12,
+      "source": "SGK KNTT 2026 - Bài 15",
+      "error_tags": [
+        "tuong_giao_do_thi"
+      ],
+      "node_role": "drill"
+    },
+    "prompt": {
+      "text": "Từ đồ thị hàm số $y = f(x)$, phương trình $f(x) = 1$ có bao nhiêu nghiệm trên đoạn $[-3; 4]$?",
+      "assets": [
+        "/arena_bank/v2/assets/g10-b15_piecewise_graph.svg"
+      ]
+    },
+    "interaction_data": {
+      "layout": "grid",
+      "options": [
+        {
+          "id": "A",
+          "text": "$3$",
+          "is_true": true
+        },
+        {
+          "id": "B",
+          "text": "$2$",
+          "is_true": false
+        },
+        {
+          "id": "C",
+          "text": "$1$",
+          "is_true": false
+        },
+        {
+          "id": "D",
+          "text": "$4$",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Kẻ đường thẳng nằm ngang $y = 1$ đi qua điểm $A(-3; 1)$.",
+      "Đếm số giao điểm của đường $y = 1$ với các đoạn $AB$, $BC$ và $CD$.",
+      "Chọn A."
+    ],
+    "solution": {
+      "text": "Đường ngang $y = 1$ đi qua $A(-3; 1)$, cắt đoạn $BC$ (vì $y$ đi từ $3$ xuống $-1$) và cắt đoạn $CD$ (vì $y$ đi từ $-1$ lên $2$). Tổng cộng có **$3$ nghiệm**.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Mắt nhìn đồ thị quá chuẩn!",
+      "diagnostic_explanation": "Cẩn thận đừng bỏ quên đầu mút $A(-3; 1)$ thuộc đồ thị!"
+    }
+  },
+  {
+    "id": "v2_g10_b15_dr_5",
+    "type": "speed_match",
+    "status": "published",
+    "topic_id": "g10-b15",
+    "stage": 1,
+    "metadata": {
+      "id6": "0D6H1-5",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "thong_hieu",
+      "content_focus": "ham_so",
+      "xp_reward": 12,
+      "source": "SGK KNTT 2026 - Bài 15",
+      "error_tags": [
+        "nham_dkxd"
+      ],
+      "node_role": "drill"
+    },
+    "prompt": {
+      "text": "Ghép nhanh mỗi **hàm số** với **tập xác định $D$** đúng của nó:",
+      "assets": []
+    },
+    "interaction_data": {
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "$y = \\dfrac{1}{x - 3}$",
+          "right": "$\\mathbb{R} \\setminus \\{3\\}$"
+        },
+        {
+          "id": "p2",
+          "left": "$y = \\sqrt{x - 3}$",
+          "right": "$[3; +\\infty)$"
+        },
+        {
+          "id": "p3",
+          "left": "$y = \\dfrac{1}{\\sqrt{x - 3}}$",
+          "right": "$(3; +\\infty)$"
+        },
+        {
+          "id": "p4",
+          "left": "$y = \\sqrt{3 - x}$",
+          "right": "$(-\\infty; 3]$"
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Chú ý phân biệt ngoặc vuông $[3;+\\infty)$ và ngoặc tròn $(3;+\\infty)$.",
+      "$3 - x \\ge 0 \\iff x \\le 3$.",
+      "Ghép đủ 4 cặp."
+    ],
+    "solution": {
+      "text": "Lần lượt là $\\mathbb{R}\\setminus\\{3\\}$; $[3;+\\infty)$; $(3;+\\infty)$; $(-\\infty;3]$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Phản xạ tập xác định cực nhanh!",
+      "diagnostic_explanation": "Chỉ cần phân biệt chính xác **mẫu khác $0$**, **căn $\\ge 0$**, **căn dưới mẫu $> 0$**."
+    }
+  },
+  {
+    "id": "v2_g10_b15_dr_6",
+    "type": "elimination_drill",
+    "status": "published",
+    "topic_id": "g10-b15",
+    "stage": 1,
+    "metadata": {
+      "id6": "0D6H1-6",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "thong_hieu",
+      "content_focus": "ham_so",
+      "xp_reward": 12,
+      "source": "SGK KNTT 2026 - Bài 15",
+      "error_tags": [
+        "diem_thuoc_do_thi"
+      ],
+      "node_role": "drill"
+    },
+    "prompt": {
+      "text": "Cho hàm số $y = 2x^2 - x + 1$. Hãy **gạch bỏ 2 điểm KHÔNG thuộc đồ thị** hàm số:",
+      "assets": []
+    },
+    "interaction_data": {
+      "options": [
+        {
+          "id": "o1",
+          "text": "$M(0; 0)$",
+          "is_obviously_wrong": true
+        },
+        {
+          "id": "o2",
+          "text": "$N(1; 2)$",
+          "is_obviously_wrong": false
+        },
+        {
+          "id": "o3",
+          "text": "$P(-1; 2)$",
+          "is_obviously_wrong": true
+        },
+        {
+          "id": "o4",
+          "text": "$Q(0; 1)$",
+          "is_obviously_wrong": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Thay hoành độ $x$ vào công thức rồi so sánh với tung độ $y$.",
+      "$f(0) = 1$, $f(1) = 2$, $f(-1) = 2 + 1 + 1 = 4$.",
+      "Loại 2 điểm cho $y \\ne f(x)$."
+    ],
+    "solution": {
+      "text": "o1 sai vì $f(0) = 1 \\ne 0$; o3 sai vì $f(-1) = 4 \\ne 2$. Hai điểm thuộc đồ thị là $N(1;2)$ và $Q(0;1)$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Kiểm tra tọa độ siêu nhanh!",
+      "diagnostic_explanation": "Chú ý dấu khi bình phương số âm: $(-1)^2 = +1$ và $-(-1) = +1$."
+    }
+  },
+  {
+    "id": "v2_g10_b15_dr_7",
+    "type": "mcq",
+    "status": "published",
+    "topic_id": "g10-b15",
+    "stage": 1,
+    "metadata": {
+      "id6": "0D6H1-7",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "thong_hieu",
+      "content_focus": "ham_so",
+      "xp_reward": 12,
+      "source": "SGK KNTT 2026 - Bài 15",
+      "error_tags": [
+        "ham_tach_nhanh"
+      ],
+      "node_role": "drill"
+    },
+    "prompt": {
+      "text": "Cho hàm số tách nhánh $f(x) = \\begin{cases} 2x + 1 & \\text{khi } x \\ge 1 \\\\ x^2 - 3 & \\text{khi } x < 1 \\end{cases}$. Giá trị của $f(2) + f(-2)$ bằng:",
+      "assets": []
+    },
+    "interaction_data": {
+      "layout": "grid",
+      "options": [
+        {
+          "id": "A",
+          "text": "$6$",
+          "is_true": true
+        },
+        {
+          "id": "B",
+          "text": "$2$",
+          "is_true": false
+        },
+        {
+          "id": "C",
+          "text": "$4$",
+          "is_true": false
+        },
+        {
+          "id": "D",
+          "text": "$-2$",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Vì $2 \\ge 1$, tính $f(2)$ bằng nhánh trên.",
+      "Vì $-2 < 1$, tính $f(-2)$ bằng nhánh dưới.",
+      "Cộng $5 + 1$."
+    ],
+    "solution": {
+      "text": "$f(2) = 2(2)+1 = 5$; $f(-2) = (-2)^2 - 3 = 1$. Vậy $f(2) + f(-2) = 6$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác! Luôn soi điều kiện nhánh trước khi thế số.",
+      "diagnostic_explanation": "Sai lầm hay gặp là thế nhầm $-2$ vào nhánh trên hoặc quên ngoặc $(-2)^2 = 4$."
+    }
+  },
+  {
+    "id": "v2_g10_b15_p1_1",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g10-b15",
+    "stage": 1,
+    "metadata": {
+      "id6": "0D6H1-8",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "thong_hieu",
+      "content_focus": "ham_so",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Bài 15",
+      "error_tags": [
+        "tim_txd"
+      ],
+      "node_role": "practice_1"
+    },
+    "prompt": {
+      "text": "Tìm tập xác định của hàm số $y = \\dfrac{2x + 1}{x^2 - 4}$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Lời giải điền khuyết",
+        "lines": [
+          {
+            "text": "Hàm số xác định khi mẫu số khác $0$: $x^2 - 4 \\ne \\placeholder[s1]{}$."
+          },
+          {
+            "text": "Giải điều kiện: $x^2 \\ne 4 \\iff x \\ne \\placeholder[s2]{}$."
+          },
+          {
+            "text": "Vậy tập xác định là $D = \\placeholder[s3]{}$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "0"
+            ],
+            "bank": [
+              "0",
+              "4",
+              "\\pm 2",
+              "2",
+              "\\mathbb{R} \\setminus \\{-2; 2\\}",
+              "\\mathbb{R} \\setminus \\{2\\}"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "\\pm 2"
+            ],
+            "bank": [
+              "0",
+              "4",
+              "\\pm 2",
+              "2",
+              "\\mathbb{R} \\setminus \\{-2; 2\\}",
+              "\\mathbb{R} \\setminus \\{2\\}"
+            ]
+          },
+          "s3": {
+            "accepted": [
+              "\\mathbb{R} \\setminus \\{-2; 2\\}"
+            ],
+            "bank": [
+              "0",
+              "4",
+              "\\pm 2",
+              "2",
+              "\\mathbb{R} \\setminus \\{-2; 2\\}",
+              "\\mathbb{R} \\setminus \\{2\\}"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Mẫu số $x^2 - 4 \\ne 0$.",
+      "Nhớ lấy đủ hai giá trị $+2$ và $-2$!",
+      "Dùng ký hiệu hiệu tập hợp $\\mathbb{R} \\setminus \\{-2; 2\\}$."
+    ],
+    "solution": {
+      "text": "Điều kiện $x^2 - 4 \\ne 0 \\iff x \\ne \\pm 2$. Vậy $D = \\mathbb{R} \\setminus \\{-2; 2\\}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! Không bao giờ bỏ sót nghiệm âm $-2$.",
+      "diagnostic_explanation": "Tập xác định phải viết rõ $\\mathbb{R} \\setminus \\{-2; 2\\}$ (không viết dạng đoạn)."
+    }
+  },
+  {
+    "id": "v2_g10_b15_p1_2",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g10-b15",
+    "stage": 1,
+    "metadata": {
+      "id6": "0D6H1-9",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "thong_hieu",
+      "content_focus": "ham_so",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Bài 15",
+      "error_tags": [
+        "tim_txd"
+      ],
+      "node_role": "practice_1"
+    },
+    "prompt": {
+      "text": "Tìm tập xác định của hàm số $y = \\sqrt{2x - 6} + \\sqrt{10 - 2x}$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Lời giải điền khuyết",
+        "lines": [
+          {
+            "text": "Hàm số xác định khi đồng thời: $2x - 6 \\ge 0$ và $10 - 2x \\ge 0$."
+          },
+          {
+            "text": "Giải bất phương trình thứ nhất: $x \\ge \\placeholder[s1]{}$."
+          },
+          {
+            "text": "Giải bất phương trình thứ hai: $x \\le \\placeholder[s2]{}$."
+          },
+          {
+            "text": "Giao hai điều kiện, tập xác định là $D = \\placeholder[s3]{}$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "3"
+            ],
+            "bank": [
+              "3",
+              "6",
+              "5",
+              "10",
+              "[3; 5]",
+              "(3; 5)"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "5"
+            ],
+            "bank": [
+              "3",
+              "6",
+              "5",
+              "10",
+              "[3; 5]",
+              "(3; 5)"
+            ]
+          },
+          "s3": {
+            "accepted": [
+              "[3; 5]"
+            ],
+            "bank": [
+              "3",
+              "6",
+              "5",
+              "10",
+              "[3; 5]",
+              "(3; 5)"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "$2x \\ge 6 \\iff x \\ge 3$.",
+      "$10 \\ge 2x \\iff x \\le 5$.",
+      "Cả hai điều kiện đều có dấu $=$ nên dùng ngoặc vuông."
+    ],
+    "solution": {
+      "text": "Điều kiện $\\begin{cases} x \\ge 3 \\\\ x \\le 5 \\end{cases} \\iff 3 \\le x \\le 5$. Vậy $D = [3; 5]$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Mượt mà! Chú ý đổi chiều khi chia cho $-2$ ở bất phương trình 2.",
+      "diagnostic_explanation": "Lấy giao hai miền bằng cách vẽ nháp trục số để không bao giờ nhầm đầu mút."
+    }
+  },
+  {
+    "id": "v2_g10_b15_p1_3",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g10-b15",
+    "stage": 1,
+    "metadata": {
+      "id6": "0D6H1-10",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "thong_hieu",
+      "content_focus": "ham_so",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Bài 15",
+      "error_tags": [
+        "tim_txd"
+      ],
+      "node_role": "practice_1"
+    },
+    "prompt": {
+      "text": "Tìm tập xác định của hàm số $y = \\dfrac{\\sqrt{x + 2}}{x - 1}$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Lời giải điền khuyết",
+        "lines": [
+          {
+            "text": "Hàm số xác định khi $\\begin{cases} x + 2 \\ge 0 \\\\ x - 1 \\ne 0 \\end{cases}$."
+          },
+          {
+            "text": "Tương đương với $x \\ge \\placeholder[s1]{}$ và $x \\ne \\placeholder[s2]{}$."
+          },
+          {
+            "text": "Vậy tập xác định là $D = \\placeholder[s3]{}$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "-2"
+            ],
+            "bank": [
+              "-2",
+              "2",
+              "1",
+              "-1",
+              "[-2; +\\infty) \\setminus \\{1\\}",
+              "(-2; +\\infty) \\setminus \\{1\\}"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "1"
+            ],
+            "bank": [
+              "-2",
+              "2",
+              "1",
+              "-1",
+              "[-2; +\\infty) \\setminus \\{1\\}",
+              "(-2; +\\infty) \\setminus \\{1\\}"
+            ]
+          },
+          "s3": {
+            "accepted": [
+              "[-2; +\\infty) \\setminus \\{1\\}"
+            ],
+            "bank": [
+              "-2",
+              "2",
+              "1",
+              "-1",
+              "[-2; +\\infty) \\setminus \\{1\\}",
+              "(-2; +\\infty) \\setminus \\{1\\}"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Căn nằm trên **tử** nên được phép bằng $0$ ($x \\ge -2$).",
+      "Mẫu số phải khác $0$ ($x \\ne 1$).",
+      "Kiểm tra xem $1$ có nằm trong $[-2; +\\infty)$ không: có! Nên phải loại ra."
+    ],
+    "solution": {
+      "text": "$\\begin{cases} x \\ge -2 \\\\ x \\ne 1 \\end{cases} \\Rightarrow D = [-2; +\\infty) \\setminus \\{1\\}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! Đủ cả ngoặc vuông tại $-2$ và loại phần tử $1$.",
+      "diagnostic_explanation": "Đừng quên kiểm tra phần tử bị loại có thực sự nằm trong nửa khoảng không."
+    }
+  },
+  {
+    "id": "v2_g10_b15_p1_4",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g10-b15",
+    "stage": 1,
+    "metadata": {
+      "id6": "0D6H1-11",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "thong_hieu",
+      "content_focus": "ham_so",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Bài 15",
+      "error_tags": [
+        "tim_txd"
+      ],
+      "node_role": "practice_1"
+    },
+    "prompt": {
+      "text": "Tìm tập xác định của hàm số $y = \\dfrac{x + 3}{\\sqrt{4 - x}}$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Lời giải điền khuyết",
+        "lines": [
+          {
+            "text": "Vì căn bậc hai nằm ở **mẫu số**, điều kiện xác định là $4 - x \\placeholder[s1]{} 0$."
+          },
+          {
+            "text": "Giải bất phương trình: $x < \\placeholder[s2]{}$."
+          },
+          {
+            "text": "Vậy tập xác định là $D = \\placeholder[s3]{}$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              ">"
+            ],
+            "bank": [
+              ">",
+              "\\ge",
+              "4",
+              "-4",
+              "(-\\infty; 4)",
+              "(-\\infty; 4]"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "4"
+            ],
+            "bank": [
+              ">",
+              "\\ge",
+              "4",
+              "-4",
+              "(-\\infty; 4)",
+              "(-\\infty; 4]"
+            ]
+          },
+          "s3": {
+            "accepted": [
+              "(-\\infty; 4)"
+            ],
+            "bank": [
+              ">",
+              "\\ge",
+              "4",
+              "-4",
+              "(-\\infty; 4)",
+              "(-\\infty; 4]"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Căn dưới mẫu vừa không âm vừa khác $0$, nên phải **lớn hơn hẳn $0$**.",
+      "Chuyển $-x$ sang phải: $4 > x \\iff x < 4$.",
+      "Dùng ngoặc tròn tại $4$."
+    ],
+    "solution": {
+      "text": "Điều kiện $4 - x > 0 \\iff x < 4$. Vậy $D = (-\\infty; 4)$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác! Rất nhiều học sinh bị mất điểm vì viết nhầm ngoặc vuông `]` tại $4$.",
+      "diagnostic_explanation": "Bẫy kinh điển: $\\dfrac{1}{\\sqrt{u}} \\Rightarrow u > 0$, không bao giờ lấy dấu $=$!"
+    }
+  },
+  {
+    "id": "v2_g10_b15_p1_5",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g10-b15",
+    "stage": 1,
+    "metadata": {
+      "id6": "0D6H1-12",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "thong_hieu",
+      "content_focus": "ham_so",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Bài 15",
+      "error_tags": [
+        "tim_txd"
+      ],
+      "node_role": "practice_1"
+    },
+    "prompt": {
+      "text": "Tìm tập xác định của hàm số $y = \\dfrac{\\sqrt{x + 5}}{x + 1} + \\dfrac{1}{\\sqrt{3 - x}}$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Lời giải điền khuyết",
+        "lines": [
+          {
+            "text": "Điều kiện xác định gồm 3 ý: $x + 5 \\ge 0$, $x + 1 \\ne 0$ và $3 - x > 0$."
+          },
+          {
+            "text": "Giải từng ý: $x \\ge -5$, $x \\ne -1$ và $x < \\placeholder[s1]{}$."
+          },
+          {
+            "text": "Giao lại: $x \\in [-5; 3)$ và loại $x = -1$, nên $D = \\placeholder[s2]{}$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "3"
+            ],
+            "bank": [
+              "3",
+              "-3",
+              "[-5; 3) \\setminus \\{-1\\}",
+              "[-5; 3] \\setminus \\{-1\\}"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "[-5; 3) \\setminus \\{-1\\}"
+            ],
+            "bank": [
+              "3",
+              "-3",
+              "[-5; 3) \\setminus \\{-1\\}",
+              "[-5; 3] \\setminus \\{-1\\}"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Kiểm tra từng đầu mút: $-5$ lấy được (ngoặc vuông); $3$ không lấy được (ngoặc tròn).",
+      "Số $-1$ nằm trong $[-5; 3)$ nên phải trừ ra.",
+      "Điền 2 ô."
+    ],
+    "solution": {
+      "text": "$\\begin{cases} x \\ge -5 \\\\ x \\ne -1 \\\\ x < 3 \\end{cases} \\Rightarrow D = [-5; 3) \\setminus \\{-1\\}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Xuất sắc! Xử lý gọn ghẽ 3 điều kiện kết hợp.",
+      "diagnostic_explanation": "Soi kỹ từng đầu mút: trái `[` (có dấu $=$), phải `)` (không có dấu $=$)."
+    }
+  },
+  {
+    "id": "v2_g10_b15_p1_6",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g10-b15",
+    "stage": 1,
+    "metadata": {
+      "id6": "0D6H1-13",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "thong_hieu",
+      "content_focus": "ham_so",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Bài 15",
+      "error_tags": [
+        "tim_txd"
+      ],
+      "node_role": "practice_1"
+    },
+    "prompt": {
+      "text": "Tìm tập xác định của hàm số $y = \\dfrac{3x - 1}{x^2 + 2x + 5}$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Lời giải điền khuyết",
+        "lines": [
+          {
+            "text": "Hàm số xác định khi mẫu số $x^2 + 2x + 5 \\ne 0$."
+          },
+          {
+            "text": "Biến đổi mẫu: $x^2 + 2x + 5 = (x + 1)^2 + \\placeholder[s1]{}$."
+          },
+          {
+            "text": "Vì $(x + 1)^2 + 4 \\ge 4 > 0$ với mọi $x \\in \\mathbb{R}$, nên tập xác định là $D = \\placeholder[s2]{}$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "4"
+            ],
+            "bank": [
+              "4",
+              "5",
+              "\\mathbb{R}",
+              "\\varnothing"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "\\mathbb{R}"
+            ],
+            "bank": [
+              "4",
+              "5",
+              "\\mathbb{R}",
+              "\\varnothing"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Hoàn thành bình phương: $x^2 + 2x + 1 = (x+1)^2$, còn dư lại $5 - 1 = 4$.",
+      "Mẫu số luôn dương, không bao giờ bằng $0$.",
+      "Do đó hàm xác định trên toàn trục số."
+    ],
+    "solution": {
+      "text": "$x^2 + 2x + 5 = (x+1)^2 + 4 \\ge 4 > 0, \\forall x \\in \\mathbb{R}$. Vậy $D = \\mathbb{R}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! Không phải phân thức nào cũng mất điểm xác định.",
+      "diagnostic_explanation": "Cũng có thể kiểm tra $\\Delta' = 1^2 - 5 = -4 < 0$ nên mẫu vô nghiệm."
+    }
+  },
+  {
+    "id": "v2_g10_b15_p1_7",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g10-b15",
+    "stage": 1,
+    "metadata": {
+      "id6": "0D6H1-14",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "thong_hieu",
+      "content_focus": "ham_so",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Bài 15",
+      "error_tags": [
+        "tim_txd"
+      ],
+      "node_role": "practice_1"
+    },
+    "prompt": {
+      "text": "Tìm tập xác định của hàm số $y = \\sqrt{x - 1} + \\dfrac{1}{\\sqrt{x^2 + 1}}$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Lời giải điền khuyết",
+        "lines": [
+          {
+            "text": "Hàm số xác định khi $x - 1 \\ge 0$ và $x^2 + 1 > 0$."
+          },
+          {
+            "text": "Vì $x^2 + 1 \\ge 1 > 0$ **luôn đúng** với mọi $x \\in \\mathbb{R}$, nên chỉ còn điều kiện $x \\ge \\placeholder[s1]{}$."
+          },
+          {
+            "text": "Vậy tập xác định là $D = \\placeholder[s2]{}$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "1"
+            ],
+            "bank": [
+              "1",
+              "-1",
+              "[1; +\\infty)",
+              "(1; +\\infty)"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "[1; +\\infty)"
+            ],
+            "bank": [
+              "1",
+              "-1",
+              "[1; +\\infty)",
+              "(1; +\\infty)"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Bình phương $x^2 \\ge 0 \\Rightarrow x^2 + 1 \\ge 1 > 0$ mọi $x$.",
+      "Điều kiện còn lại là $x - 1 \\ge 0 \\iff x \\ge 1$.",
+      "Điền 2 ô."
+    ],
+    "solution": {
+      "text": "Điều kiện $x^2+1>0$ luôn thỏa. Vậy $x \\ge 1 \\Rightarrow D = [1; +\\infty)$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Gọn gàng và chính xác!",
+      "diagnostic_explanation": "Phân tích điều kiện nào \"luôn đúng\" sẽ rút gọn bài toán rất nhanh."
+    }
+  },
+  {
+    "id": "v2_g10_b15_s2_1",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g10-b15",
+    "stage": 2,
+    "metadata": {
+      "id6": "0D6V1-1",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "van_dung",
+      "content_focus": "ham_so",
+      "xp_reward": 18,
+      "source": "SGK KNTT 2026 - Bài 15",
+      "error_tags": [
+        "chung_minh_don_dieu"
+      ]
+    },
+    "prompt": {
+      "text": "Chứng minh hàm số $f(x) = 3x - 2$ **đồng biến** trên $\\mathbb{R}$ bằng định nghĩa.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Lời giải điền khuyết",
+        "lines": [
+          {
+            "text": "Lấy bất kì $x_1, x_2 \\in \\mathbb{R}$ sao cho $x_1 < x_2$ (tức $x_2 - x_1 > 0$)."
+          },
+          {
+            "text": "Xét hiệu: $f(x_2) - f(x_1) = (3x_2 - 2) - (3x_1 - 2) = \\placeholder[s1]{}(x_2 - x_1)$."
+          },
+          {
+            "text": "Vì $3 > 0$ và $x_2 - x_1 > 0$ nên $f(x_2) - f(x_1) \\placeholder[s2]{} 0$, tức $f(x_1) < f(x_2)$."
+          },
+          {
+            "text": "Vậy $f(x) = 3x - 2$ đồng biến trên $\\mathbb{R}$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "3"
+            ],
+            "bank": [
+              "3",
+              "-3",
+              ">",
+              "<"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              ">"
+            ],
+            "bank": [
+              "3",
+              "-3",
+              ">",
+              "<"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Rút gọn $-2 - (-2) = 0$ và đặt $3$ làm nhân tử chung.",
+      "Tích hai số dương luôn lớn hơn $0$.",
+      "Điền 2 ô."
+    ],
+    "solution": {
+      "text": "Với $x_1 < x_2$, $f(x_2)-f(x_1) = 3(x_2-x_1) > 0 \\Rightarrow f(x_1) < f(x_2)$. Vậy $f$ đồng biến trên $\\mathbb{R}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác! Mọi hàm bậc nhất $ax + b$ đồng biến khi $a > 0$, nghịch biến khi $a < 0$.",
+      "diagnostic_explanation": "Tỉ số $T = \\dfrac{f(x_2)-f(x_1)}{x_2-x_1} = 3 > 0$ cũng cho cùng kết luận."
+    }
+  },
+  {
+    "id": "v2_g10_b15_s2_2",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g10-b15",
+    "stage": 2,
+    "metadata": {
+      "id6": "0D6V1-2",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "van_dung",
+      "content_focus": "ham_so",
+      "xp_reward": 18,
+      "source": "SGK KNTT 2026 - Bài 15",
+      "error_tags": [
+        "chung_minh_don_dieu"
+      ]
+    },
+    "prompt": {
+      "text": "Xét tính đơn điệu của hàm số $f(x) = \\dfrac{2}{x}$ trên khoảng $(0; +\\infty)$ bằng định nghĩa.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Lời giải điền khuyết",
+        "lines": [
+          {
+            "text": "Lấy $x_1, x_2 \\in (0; +\\infty)$ sao cho $x_1 < x_2$."
+          },
+          {
+            "text": "Xét hiệu: $f(x_2) - f(x_1) = \\dfrac{2}{x_2} - \\dfrac{2}{x_1} = \\dfrac{2(\\placeholder[s1]{})}{x_1 x_2}$."
+          },
+          {
+            "text": "Vì $x_1 < x_2$ nên $x_1 - x_2 < 0$, và $x_1 x_2 > 0$. Do đó $f(x_2) - f(x_1) \\placeholder[s2]{} 0$."
+          },
+          {
+            "text": "Vậy hàm số **nghịch biến** trên $(0; +\\infty)$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "x_1 - x_2"
+            ],
+            "bank": [
+              "x_1 - x_2",
+              "x_2 - x_1",
+              "<",
+              ">"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "<"
+            ],
+            "bank": [
+              "x_1 - x_2",
+              "x_2 - x_1",
+              "<",
+              ">"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Quy đồng $\\dfrac{2}{x_2} - \\dfrac{2}{x_1} = \\dfrac{2x_1 - 2x_2}{x_1 x_2}$.",
+      "Xét dấu tử ($< 0$) và mẫu ($> 0$ vì cùng dương).",
+      "Điền 2 ô."
+    ],
+    "solution": {
+      "text": "$f(x_2)-f(x_1)=\\dfrac{2(x_1-x_2)}{x_1x_2} < 0 \\Rightarrow f(x_1)>f(x_2)$. Vậy $f$ nghịch biến trên $(0;+\\infty)$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! Chú ý $x_1 x_2 > 0$ vẫn đúng trên $(-\\infty; 0)$ nên hàm cũng nghịch biến trên $(-\\infty; 0)$.",
+      "diagnostic_explanation": "Quy đồng cẩn thận để không đảo nhầm $x_1 - x_2$ thành $x_2 - x_1$."
+    }
+  },
+  {
+    "id": "v2_g10_b15_s2_3",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g10-b15",
+    "stage": 2,
+    "metadata": {
+      "id6": "0D6V1-3",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "van_dung",
+      "content_focus": "ham_so",
+      "xp_reward": 18,
+      "source": "SGK KNTT 2026 - Bài 15",
+      "error_tags": [
+        "tim_tgt"
+      ]
+    },
+    "prompt": {
+      "text": "Tìm **tập giá trị** $T$ của hàm số $y = x^2 + 3$ với $x \\in \\mathbb{R}$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Lời giải điền khuyết",
+        "lines": [
+          {
+            "text": "Với mọi $x \\in \\mathbb{R}$, ta luôn có $x^2 \\ge \\placeholder[s1]{}$."
+          },
+          {
+            "text": "Cộng $3$ vào hai vế: $y = x^2 + 3 \\ge \\placeholder[s2]{}$."
+          },
+          {
+            "text": "Dấu bằng xảy ra tại $x = 0$. Vậy tập giá trị là $T = \\placeholder[s3]{}$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "0"
+            ],
+            "bank": [
+              "0",
+              "1",
+              "3",
+              "-3",
+              "[3; +\\infty)",
+              "(3; +\\infty)"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "3"
+            ],
+            "bank": [
+              "0",
+              "1",
+              "3",
+              "-3",
+              "[3; +\\infty)",
+              "(3; +\\infty)"
+            ]
+          },
+          "s3": {
+            "accepted": [
+              "[3; +\\infty)"
+            ],
+            "bank": [
+              "0",
+              "1",
+              "3",
+              "-3",
+              "[3; +\\infty)",
+              "(3; +\\infty)"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Bình phương của mọi số thực đều $\\ge 0$.",
+      "Giá trị nhỏ nhất của $y$ là $3$, đạt được tại $x = 0$.",
+      "Dùng ngoặc vuông tại $3$."
+    ],
+    "solution": {
+      "text": "$x^2 \\ge 0 \\Rightarrow y = x^2 + 3 \\ge 3$ (dấu $=$ tại $x=0$). Vậy $T = [3; +\\infty)$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác! Rất gọn đẹp.",
+      "diagnostic_explanation": "Khi tìm tập giá trị, luôn chỉ ra **dấu bằng có xảy ra** tại một $x \\in D$."
+    }
+  },
+  {
+    "id": "v2_g10_b15_s2_4",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g10-b15",
+    "stage": 2,
+    "metadata": {
+      "id6": "0D6V1-4",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "van_dung",
+      "content_focus": "ham_so",
+      "xp_reward": 18,
+      "source": "SGK KNTT 2026 - Bài 15",
+      "error_tags": [
+        "tim_tgt"
+      ]
+    },
+    "prompt": {
+      "text": "Tìm **tập giá trị** $T$ của hàm số $y = 5 - 2\\sqrt{x}$ trên tập xác định $D = [0; +\\infty)$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Lời giải điền khuyết",
+        "lines": [
+          {
+            "text": "Với mọi $x \\ge 0$, ta có $\\sqrt{x} \\ge 0 \\Rightarrow -2\\sqrt{x} \\placeholder[s1]{} 0$."
+          },
+          {
+            "text": "Cộng $5$ vào hai vế: $y = 5 - 2\\sqrt{x} \\le \\placeholder[s2]{}$."
+          },
+          {
+            "text": "Dấu bằng xảy ra khi $x = 0$. Vậy tập giá trị là $T = \\placeholder[s3]{}$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "\\le"
+            ],
+            "bank": [
+              "\\le",
+              "\\ge",
+              "5",
+              "3",
+              "(-\\infty; 5]",
+              "[5; +\\infty)"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "5"
+            ],
+            "bank": [
+              "\\le",
+              "\\ge",
+              "5",
+              "3",
+              "(-\\infty; 5]",
+              "[5; +\\infty)"
+            ]
+          },
+          "s3": {
+            "accepted": [
+              "(-\\infty; 5]"
+            ],
+            "bank": [
+              "\\le",
+              "\\ge",
+              "5",
+              "3",
+              "(-\\infty; 5]",
+              "[5; +\\infty)"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Nhân hai vế với số âm $-2$ phải **đổi chiều** bất đẳng thức!",
+      "Vậy $5$ là giá trị **lớn nhất** của $y$.",
+      "Điền 3 ô."
+    ],
+    "solution": {
+      "text": "$-2\\sqrt{x} \\le 0 \\Rightarrow y \\le 5$ (dấu $=$ tại $x=0$). Khi $x \\to +\\infty$, $y \\to -\\infty$. Vậy $T = (-\\infty; 5]$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! Rất tỉnh táo đổi chiều khi nhân $-2$.",
+      "diagnostic_explanation": "Chú ý tập giá trị $(-\\infty; 5]$ viết từ nhỏ đến lớn."
+    }
+  },
+  {
+    "id": "v2_g10_b15_s2_5",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g10-b15",
+    "stage": 2,
+    "metadata": {
+      "id6": "0D6V1-5",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "van_dung",
+      "content_focus": "ham_so",
+      "xp_reward": 18,
+      "source": "SGK KNTT 2026 - Bài 15",
+      "error_tags": [
+        "toan_thuc_te_ham_so"
+      ]
+    },
+    "prompt": {
+      "text": "Một hãng taxi tính giá cước mở cửa là $15$ nghìn đồng cho $1$ km đầu tiên, và $12$ nghìn đồng cho mỗi km tiếp theo (với $x \\ge 1$). Viết hàm số $C(x)$ (nghìn đồng) và tính cước phí cho chuyến đi **$8$ km**.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Lời giải điền khuyết",
+        "lines": [
+          {
+            "text": "Với $x \\ge 1$, số km đi thêm sau km đầu tiên là $\\placeholder[s1]{}$."
+          },
+          {
+            "text": "Hàm số chi phí: $C(x) = 15 + 12(x - 1) = \\placeholder[s2]{}$ (nghìn đồng)."
+          },
+          {
+            "text": "Với $x = 8$ km: $C(8) = 12\\cdot 8 + 3 = \\placeholder[s3]{}$ (nghìn đồng)."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "x - 1"
+            ],
+            "bank": [
+              "x - 1",
+              "x",
+              "12x + 3",
+              "12x + 15",
+              "99",
+              "111"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "12x + 3"
+            ],
+            "bank": [
+              "x - 1",
+              "x",
+              "12x + 3",
+              "12x + 15",
+              "99",
+              "111"
+            ]
+          },
+          "s3": {
+            "accepted": [
+              "99"
+            ],
+            "bank": [
+              "x - 1",
+              "x",
+              "12x + 3",
+              "12x + 15",
+              "99",
+              "111"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Km đầu tiên đã trả riêng $15$ nghìn đồng nên chỉ còn $x - 1$ km tiếp theo.",
+      "Khai triển $15 + 12x - 12 = 12x + 3$.",
+      "Thay $x = 8$."
+    ],
+    "solution": {
+      "text": "$C(x) = 15 + 12(x-1) = 12x + 3$. Với $x = 8$: $C(8) = 96 + 3 = 99$ nghìn đồng.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác! Không bị tính trùng $1$ km đầu tiên.",
+      "diagnostic_explanation": "Thử kiểm chứng $x = 1$: $C(1) = 12(1) + 3 = 15$ nghìn đồng, đúng giá mở cửa!"
+    }
+  },
+  {
+    "id": "v2_g10_b15_s2_6",
+    "type": "mcq",
+    "status": "published",
+    "topic_id": "g10-b15",
+    "stage": 2,
+    "metadata": {
+      "id6": "0D6V1-6",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "van_dung",
+      "content_focus": "ham_so",
+      "xp_reward": 18,
+      "source": "SGK KNTT 2026 - Bài 15",
+      "error_tags": [
+        "diem_thuoc_do_thi"
+      ]
+    },
+    "prompt": {
+      "text": "Cho đồ thị hàm số $y = (a - 1)x + 3$. Tìm giá trị của hằng số $a$ để đồ thị đi qua điểm $A(2; 7)$:",
+      "assets": []
+    },
+    "interaction_data": {
+      "layout": "grid",
+      "options": [
+        {
+          "id": "A",
+          "text": "$3$",
+          "is_true": true
+        },
+        {
+          "id": "B",
+          "text": "$2$",
+          "is_true": false
+        },
+        {
+          "id": "C",
+          "text": "$1$",
+          "is_true": false
+        },
+        {
+          "id": "D",
+          "text": "$4$",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Thay $x = 2$ và $y = 7$ vào công thức hàm số.",
+      "Giải $7 = 2(a - 1) + 3$.",
+      "Tìm $a - 1 = 2$."
+    ],
+    "solution": {
+      "text": "$7 = 2(a - 1) + 3 \\iff 2(a - 1) = 4 \\iff a - 1 = 2 \\iff a = 3$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Nhanh gọn và chính xác!",
+      "diagnostic_explanation": "Thử lại $a = 3$: $y = 2x + 3$, tại $x = 2$ được $y = 7$ khớp!"
+    }
+  },
+  {
+    "id": "v2_g10_b15_s2_7",
+    "type": "swipe_true_false",
+    "status": "published",
+    "topic_id": "g10-b15",
+    "stage": 2,
+    "metadata": {
+      "id6": "0D6V1-7",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "van_dung",
+      "content_focus": "ham_so",
+      "xp_reward": 18,
+      "source": "SGK KNTT 2026 - Bài 15",
+      "error_tags": [
+        "tong_hop_do_thi"
+      ]
+    },
+    "prompt": {
+      "text": "Quan sát đồ thị hàm số $y = f(x)$ trên đoạn $[-3; 4]$. Hoàn thành bảng giá trị khóa rồi xét Đúng/Sai 4 mệnh đề:",
+      "assets": [
+        "/arena_bank/v2/assets/g10-b15_piecewise_graph.svg"
+      ]
+    },
+    "interaction_data": {
+      "proof_gate": {
+        "title": "Đọc các đỉnh trên đồ thị",
+        "lines": [
+          {
+            "text": "$f(-3) = 1$, $f(-1) = \\placeholder[g1]{}$, $f(2) = \\placeholder[g2]{}$, $f(4) = 2$."
+          }
+        ],
+        "slots": {
+          "g1": {
+            "accepted": [
+              "3"
+            ],
+            "bank": [
+              "3",
+              "2",
+              "-1",
+              "1"
+            ]
+          },
+          "g2": {
+            "accepted": [
+              "-1"
+            ],
+            "bank": [
+              "3",
+              "2",
+              "-1",
+              "1"
+            ]
+          }
+        }
+      },
+      "statements": [
+        {
+          "stmt_id": "a",
+          "text": "Tập xác định của hàm số là $D = [-3; 4]$.",
+          "is_true": true
+        },
+        {
+          "stmt_id": "b",
+          "text": "Hàm số đồng biến trên các khoảng $(-3; -1)$ và $(2; 4)$.",
+          "is_true": true
+        },
+        {
+          "stmt_id": "c",
+          "text": "Giá trị nhỏ nhất của hàm số trên $[-3; 4]$ bằng $-1$, đạt tại $x = 2$.",
+          "is_true": true
+        },
+        {
+          "stmt_id": "d",
+          "text": "Hàm số đồng biến trên hợp $(-3; -1) \\cup (2; 4)$.",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Nhìn đúng 4 đỉnh $A(-3;1)$, $B(-1;3)$, $C(2;-1)$, $D(4;2)$.",
+      "Thử câu (d) với $x_1 = -1$ và $x_2 = 2$? À thử $x_1 = -1{,}5$ ($y \\approx 2{,}5$) và $x_2 = 2{,}5$ ($y \\approx -0{,}25$)!",
+      "Không được nối hai khoảng đồng biến bằng dấu $\\cup$."
+    ],
+    "solution": {
+      "text": "(a) Đúng ($D=[-3;4]$). (b) Đúng (đoạn $AB$ và $CD$ đi lên). (c) Đúng (đỉnh $C$ thấp nhất). (d) Sai vì không dùng $\\cup$ để gộp hai khoảng đồng biến (thử $x_1=-1{,}5 < x_2=2{,}5$ có $f(x_1)>f(x_2)$).",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác cả 4 mệnh đề!",
+      "diagnostic_explanation": "Quy tắc vàng suốt THPT: viết \"đồng biến trên $(-3;-1)$ **và** $(2;4)$\", tuyệt đối không viết $\\cup$."
+    }
+  },
+  {
+    "id": "v2_g10_b15_s3_1",
+    "type": "spot_the_mistake",
+    "status": "published",
+    "topic_id": "g10-b15",
+    "stage": 3,
+    "metadata": {
+      "id6": "0D6V1-8",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "van_dung",
+      "content_focus": "ham_so",
+      "xp_reward": 20,
+      "source": "SGK KNTT 2026 - Bài 15",
+      "error_tags": [
+        "tim_txd"
+      ]
+    },
+    "prompt": {
+      "text": "Tìm tập xác định của hàm số $y = \\dfrac{2}{\\sqrt{x - 3}}$. **Bài giải này sai từ bước nào?**",
+      "assets": []
+    },
+    "interaction_data": {
+      "solution_lines": [
+        {
+          "id": "l1",
+          "content": "Hàm số xác định khi biểu thức trong căn không âm: $x - 3 \\ge 0$."
+        },
+        {
+          "id": "l2",
+          "content": "Giải bất phương trình: $x \\ge 3$."
+        },
+        {
+          "id": "l3",
+          "content": "Vậy tập xác định là $D = [3; +\\infty)$."
+        },
+        {
+          "id": "l4",
+          "content": "Thử lại: tại $x = 4$, $y = 2$ xác định."
+        }
+      ],
+      "mistake_line_id": "l1"
+    },
+    "socratic_hints": [
+      "Căn bậc hai nằm ở **tử số** hay **mẫu số**?",
+      "Thay $x = 3$ vào mẫu số xem có hợp lệ không!",
+      "Dòng 1 lấy sai dấu $\\ge$."
+    ],
+    "solution": {
+      "text": "Dòng 1 sai vì căn nằm **dưới mẫu**, nên phải đặt điều kiện $x - 3 > 0$ (không lấy dấu $=$). Tập xác định đúng là $D = (3; +\\infty)$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Bắt gọn lỗi căn dưới mẫu!",
+      "diagnostic_explanation": "Mỗi khi thấy căn nằm dưới mẫu, khoanh tròn ngay dấu `>` để không bao giờ viết nhầm `≥`."
+    }
+  },
+  {
+    "id": "v2_g10_b15_s3_2",
+    "type": "spot_the_mistake",
+    "status": "published",
+    "topic_id": "g10-b15",
+    "stage": 3,
+    "metadata": {
+      "id6": "0D6V1-9",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "van_dung",
+      "content_focus": "ham_so",
+      "xp_reward": 20,
+      "source": "SGK KNTT 2026 - Bài 15",
+      "error_tags": [
+        "doc_don_dieu_sai"
+      ]
+    },
+    "prompt": {
+      "text": "Dựa vào đồ thị hàm số $y = f(x)$, xác định khoảng đồng biến. **Bài giải này sai từ bước nào?**",
+      "assets": [
+        "/arena_bank/v2/assets/g10-b15_piecewise_graph.svg"
+      ]
+    },
+    "interaction_data": {
+      "solution_lines": [
+        {
+          "id": "l1",
+          "content": "Quan sát từ trái sang phải, đồ thị đi lên trên hai đoạn $AB$ và $CD$."
+        },
+        {
+          "id": "l2",
+          "content": "Với đoạn $AB$, hoành độ $x$ đi từ $-3$ đến $-1$; đoạn $CD$ đi từ $2$ đến $4$."
+        },
+        {
+          "id": "l3",
+          "content": "Kết luận: hàm số đồng biến trên $(-3; -1) \\cup (2; 4)$."
+        }
+      ],
+      "mistake_line_id": "l3"
+    },
+    "socratic_hints": [
+      "Dòng 1 và 2 đọc tọa độ rất chính xác.",
+      "Chú ý ký hiệu nối hai khoảng ở dòng 3!",
+      "Dùng \"và\" hay dùng \"$\\cup$\"?"
+    ],
+    "solution": {
+      "text": "Dòng 3 sai vì dùng ký hiệu hợp $\\cup$. Phải viết: hàm số đồng biến trên **các khoảng** $(-3; -1)$ **và** $(2; 4)$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Bắt lỗi quá chuẩn! Lỗi ký hiệu $\\cup$ trừ điểm cực nhiều trong đề thi.",
+      "diagnostic_explanation": "Lấy $x_1 = -1{,}5$ và $x_2 = 2{,}5$ cùng thuộc $(-3;-1)\\cup(2;4)$ sẽ thấy $f(x_1) > f(x_2)$!"
+    }
+  },
+  {
+    "id": "v2_g10_b15_s3_3",
+    "type": "spot_the_mistake",
+    "status": "published",
+    "topic_id": "g10-b15",
+    "stage": 3,
+    "metadata": {
+      "id6": "0D6V1-10",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "van_dung",
+      "content_focus": "ham_so",
+      "xp_reward": 20,
+      "source": "SGK KNTT 2026 - Bài 15",
+      "error_tags": [
+        "ham_tach_nhanh"
+      ]
+    },
+    "prompt": {
+      "text": "Cho $f(x) = \\begin{cases} 3x + 1 & \\text{khi } x \\ge 0 \\\\ x^2 - 2 & \\text{khi } x < 0 \\end{cases}$. Tính $f(-1)$. **Bài giải này sai từ bước nào?**",
+      "assets": []
+    },
+    "interaction_data": {
+      "solution_lines": [
+        {
+          "id": "l1",
+          "content": "Cần tính giá trị của hàm số tại $x = -1$."
+        },
+        {
+          "id": "l2",
+          "content": "Thay $x = -1$ vào công thức $f(x) = 3x + 1$."
+        },
+        {
+          "id": "l3",
+          "content": "Ta được $f(-1) = 3(-1) + 1 = -2$."
+        }
+      ],
+      "mistake_line_id": "l2"
+    },
+    "socratic_hints": [
+      "So sánh $x = -1$ với $0$.",
+      "Giá trị $-1$ thuộc nhánh trên ($x \\ge 0$) hay nhánh dưới ($x < 0$)?",
+      "Dòng 2 chọn sai nhánh."
+    ],
+    "solution": {
+      "text": "Dòng 2 sai vì $-1 < 0$ nên phải thay vào nhánh dưới: $f(-1) = (-1)^2 - 2 = -1$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác! Luôn đối chiếu điều kiện nhánh trước khi thế số.",
+      "diagnostic_explanation": "Kiểm tra $x = 0$ thì thay vào nhánh có dấu $\\ge$ hoặc $\\le$."
+    }
+  },
+  {
+    "id": "v2_g10_b15_s3_4",
+    "type": "counterexample_hunter",
+    "status": "published",
+    "topic_id": "g10-b15",
+    "stage": 3,
+    "metadata": {
+      "id6": "0D6V1-11",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "van_dung",
+      "content_focus": "ham_so",
+      "xp_reward": 20,
+      "source": "SGK KNTT 2026 - Bài 15",
+      "error_tags": [
+        "phan_vi_du"
+      ]
+    },
+    "prompt": {
+      "text": "Chọn **phản ví dụ** bác bỏ mệnh đề sai: *\"Nếu $f(1) < f(2)$ thì hàm số $f$ đồng biến trên khoảng $(0; 3)$.\"*",
+      "assets": []
+    },
+    "interaction_data": {
+      "candidates": [
+        {
+          "id": "c1",
+          "content": "$f(x) = (x - 1)^2$ (thử $f(0)=1, f(1)=0, f(2)=1$)",
+          "is_counterexample": true
+        },
+        {
+          "id": "c2",
+          "content": "$f(x) = 2x + 1$",
+          "is_counterexample": false
+        },
+        {
+          "id": "c3",
+          "content": "$f(x) = x^3$",
+          "is_counterexample": false
+        },
+        {
+          "id": "c4",
+          "content": "$f(x) = 5$ (hàm hằng)",
+          "is_counterexample": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Cần tìm hàm có $f(1) < f(2)$ NHƯNG **không** đồng biến trên toàn $(0; 3)$.",
+      "Kiểm tra c1: $f(1) = 0 < 1 = f(2)$, nhưng $f(0{,}5) = 0{,}25 > 0 = f(1)$!",
+      "Chọn c1."
+    ],
+    "solution": {
+      "text": "Với $f(x)=(x-1)^2$: $f(1)=0 < 1=f(2)$, nhưng trên $(0;1)$ hàm lại **giảm** ($f(0{,}5)=0{,}25 > 0=f(1)$) nên không đồng biến trên $(0;3)$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Phản ví dụ quá đỉnh! Chỉ kiểm tra 2 điểm không bao giờ kết luận được cả khoảng.",
+      "diagnostic_explanation": "Hàm đồng biến phải thỏa $f(x_1) < f(x_2)$ với **mọi** cặp $x_1 < x_2$ trong khoảng."
+    }
+  },
+  {
+    "id": "v2_g10_b15_s3_5",
+    "type": "noise_filter_sufficiency",
+    "status": "published",
+    "topic_id": "g10-b15",
+    "stage": 3,
+    "metadata": {
+      "id6": "0D6V1-12",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "van_dung",
+      "content_focus": "ham_so",
+      "xp_reward": 20,
+      "source": "SGK KNTT 2026 - Bài 15",
+      "error_tags": [
+        "loc_nhieu"
+      ]
+    },
+    "prompt": {
+      "text": "Để **tìm tập xác định** của hàm số $y = \\dfrac{\\sqrt{2x - 4}}{x - 5}$, hãy chọn **đúng các điều kiện cần thiết** (bỏ qua phát biểu thừa/sai):",
+      "assets": []
+    },
+    "interaction_data": {
+      "segments": [
+        {
+          "id": "d1",
+          "text": "Biểu thức trong căn không âm: $2x - 4 \\ge 0$.",
+          "is_essential": true
+        },
+        {
+          "id": "d2",
+          "text": "Mẫu số khác $0$: $x - 5 \\ne 0$.",
+          "is_essential": true
+        },
+        {
+          "id": "d3",
+          "text": "Biểu thức trong căn phải khác $0$: $2x - 4 \\ne 0$.",
+          "is_essential": false
+        },
+        {
+          "id": "d4",
+          "text": "Tử số phải lớn hơn mẫu số.",
+          "is_essential": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Căn ở trên tử nên vẫn được bằng $0$.",
+      "Mẫu số chỉ cần khác $0$.",
+      "Chọn đúng 2 điều kiện."
+    ],
+    "solution": {
+      "text": "Chỉ cần $2x - 4 \\ge 0$ và $x - 5 \\ne 0$, suy ra $D = [2; +\\infty) \\setminus \\{5\\}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Lọc nhiễu chuẩn xác!",
+      "diagnostic_explanation": "Không đặt điều kiện thừa $2x-4 \\ne 0$ kẻo làm mất giá trị $x = 2$ hợp lệ."
+    }
+  },
+  {
+    "id": "v2_g10_b15_s3_6",
+    "type": "ordering_steps",
+    "status": "published",
+    "topic_id": "g10-b15",
+    "stage": 3,
+    "metadata": {
+      "id6": "0D6V1-13",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "van_dung",
+      "content_focus": "ham_so",
+      "xp_reward": 20,
+      "source": "SGK KNTT 2026 - Bài 15",
+      "error_tags": [
+        "quy_trinh_txd"
+      ]
+    },
+    "prompt": {
+      "text": "Sắp xếp đúng thứ tự $4$ bước để **tìm tập xác định** của hàm số chứa cả phân thức lẫn căn bậc hai:",
+      "assets": []
+    },
+    "interaction_data": {
+      "steps": [
+        {
+          "id": "st1",
+          "content": "Nhận diện các thành phần gây mất xác định (mẫu số, căn bậc chẵn, căn dưới mẫu)."
+        },
+        {
+          "id": "st2",
+          "content": "Lập hệ điều kiện tương ứng (mẫu $\\ne 0$, căn tử $\\ge 0$, căn mẫu $> 0$)."
+        },
+        {
+          "id": "st3",
+          "content": "Giải từng điều kiện rồi lấy **giao** tất cả các miền nghiệm."
+        },
+        {
+          "id": "st4",
+          "content": "Kiểm tra các đầu mút / phần tử bị loại và kết luận $D$."
+        }
+      ],
+      "correct_order": [
+        "st1",
+        "st2",
+        "st3",
+        "st4"
+      ]
+    },
+    "socratic_hints": [
+      "Bắt đầu từ nhận diện mẫu và căn.",
+      "Lập hệ điều kiện, giải và lấy giao.",
+      "Cuối cùng kiểm tra đầu mút và kết luận."
+    ],
+    "solution": {
+      "text": "Quy trình 4 bước chuẩn: Nhận diện $\\to$ Lập hệ ĐK $\\to$ Giải & giao miền $\\to$ Kiểm tra đầu mút & kết luận.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Quy trình chuẩn không cần chỉnh!",
+      "diagnostic_explanation": "Rèn đúng 4 bước này bạn sẽ không bao giờ sót dấu ngoặc tròn/vuông."
+    }
+  },
+  {
+    "id": "v2_g10_b15_s3_7",
+    "type": "bucket_sorting",
+    "status": "published",
+    "topic_id": "g10-b15",
+    "stage": 3,
+    "metadata": {
+      "id6": "0D6V1-14",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "van_dung",
+      "content_focus": "ham_so",
+      "xp_reward": 20,
+      "source": "SGK KNTT 2026 - Bài 15",
+      "error_tags": [
+        "nham_don_dieu"
+      ]
+    },
+    "prompt": {
+      "text": "Phân loại các hàm số sau vào nhóm **Đồng biến trên $\\mathbb{R}$** hoặc **Nghịch biến trên $\\mathbb{R}$**:",
+      "assets": []
+    },
+    "interaction_data": {
+      "buckets": [
+        {
+          "id": "db",
+          "label": "Đồng biến trên ℝ"
+        },
+        {
+          "id": "nb",
+          "label": "Nghịch biến trên ℝ"
+        }
+      ],
+      "items": [
+        {
+          "id": "k1",
+          "content": "$y = 4x - 7$",
+          "correct_bucket_id": "db"
+        },
+        {
+          "id": "k2",
+          "content": "$y = -2x + 5$",
+          "correct_bucket_id": "nb"
+        },
+        {
+          "id": "k3",
+          "content": "$y = (\\sqrt{3} - 1)x + 2$",
+          "correct_bucket_id": "db"
+        },
+        {
+          "id": "k4",
+          "content": "$y = (1 - \\sqrt{2})x - 1$",
+          "correct_bucket_id": "nb"
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Hàm bậc nhất $y = ax + b$ đồng biến khi $a > 0$, nghịch biến khi $a < 0$.",
+      "So sánh $\\sqrt{3} > 1$ và $\\sqrt{2} > 1$.",
+      "Xếp đúng 4 thẻ."
+    ],
+    "solution": {
+      "text": "$4 > 0$ và $\\sqrt{3}-1 > 0$ (đồng biến); $-2 < 0$ và $1-\\sqrt{2} < 0$ (nghịch biến).",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác! Xét dấu nhanh hệ số góc $a$ cực chuẩn.",
+      "diagnostic_explanation": "Mẹo nhẩm: $\\sqrt{2} \\approx 1{,}41$ và $\\sqrt{3} \\approx 1{,}73$."
+    }
+  },
+  {
+    "id": "v2_g10_b15_s4_1",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g10-b15",
+    "stage": 4,
+    "metadata": {
+      "id6": "0D6C1-1",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "van_dung_cao",
+      "content_focus": "ham_so",
+      "xp_reward": 25,
+      "source": "Đề phát triển Bài 15 - Tham số m",
+      "error_tags": [
+        "tham_so_m"
+      ]
+    },
+    "prompt": {
+      "text": "Tìm tất cả giá trị của tham số $m$ để hàm số $y = \\sqrt{x - m} + \\dfrac{1}{\\sqrt{2m + 6 - x}}$ xác định trên **một khoảng (hoặc nửa khoảng) có độ dài khác $0$** — cụ thể là có $x$ thỏa mãn.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Lời giải điền khuyết",
+        "lines": [
+          {
+            "text": "Điều kiện xác định: $x - m \\ge 0$ và $2m + 6 - x > 0$, tức $\\placeholder[s1]{} \\le x < \\placeholder[s2]{}$."
+          },
+          {
+            "text": "Để tập xác định **khác rỗng** (tồn tại $x$), ta cần $m < 2m + 6$."
+          },
+          {
+            "text": "Giải bất phương trình thu được $\\placeholder[s3]{}$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "m"
+            ],
+            "bank": [
+              "m",
+              "-m",
+              "2m + 6",
+              "2m - 6",
+              "m > -6",
+              "m < -6"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "2m + 6"
+            ],
+            "bank": [
+              "m",
+              "-m",
+              "2m + 6",
+              "2m - 6",
+              "m > -6",
+              "m < -6"
+            ]
+          },
+          "s3": {
+            "accepted": [
+              "m > -6"
+            ],
+            "bank": [
+              "m",
+              "-m",
+              "2m + 6",
+              "2m - 6",
+              "m > -6",
+              "m < -6"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Viết lại hệ điều kiện dạng kẹp: $m \\le x < 2m + 6$.",
+      "Nửa khoảng $[a; b)$ khác rỗng khi và chỉ khi $a < b$ (nghiêm ngặt!).",
+      "Giải $m < 2m + 6 \\iff -6 < m$."
+    ],
+    "solution": {
+      "text": "TXĐ là $[m; 2m+6)$ (nếu $m < 2m+6$). Tập này khác rỗng $\\iff m < 2m + 6 \\iff m > -6$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! Dạng tìm $m$ để $[a; b) \\ne \\varnothing$ cực hay xuất hiện ở đề kiểm tra HK2.",
+      "diagnostic_explanation": "Nếu $m = 2m + 6$ (tức $m=-6$), ta có $-6 \\le x < -6$ — **vô lí** (rỗng)!"
+    }
+  },
+  {
+    "id": "v2_g10_b15_s4_2",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g10-b15",
+    "stage": 4,
+    "metadata": {
+      "id6": "0D6C1-2",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "van_dung_cao",
+      "content_focus": "ham_so",
+      "xp_reward": 25,
+      "source": "Đề phát triển Bài 15 - Tham số m",
+      "error_tags": [
+        "tham_so_m"
+      ]
+    },
+    "prompt": {
+      "text": "Tìm tất cả giá trị của tham số $m$ để hàm số $y = \\dfrac{x + 1}{x - m}$ xác định trên **nửa khoảng $[2; +\\infty)$**.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Lời giải điền khuyết",
+        "lines": [
+          {
+            "text": "Tập xác định của hàm số là $D = \\mathbb{R} \\setminus \\{\\placeholder[s1]{}\\}$."
+          },
+          {
+            "text": "Để hàm số xác định trên $[2; +\\infty)$, cần có $[2; +\\infty) \\subset D$, tức $m \\notin [2; +\\infty)$."
+          },
+          {
+            "text": "Vậy $\\placeholder[s2]{}$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "m"
+            ],
+            "bank": [
+              "m",
+              "-m",
+              "m < 2",
+              "m \\le 2"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "m < 2"
+            ],
+            "bank": [
+              "m",
+              "-m",
+              "m < 2",
+              "m \\le 2"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Phần tử bị loại là $x = m$.",
+      "Muốn $m$ KHÔNG thuộc $[2; +\\infty)$ thì $m$ phải nhỏ hơn hẳn $2$.",
+      "Kiểm tra $m = 2$: lúc này $x = 2 \\in [2; +\\infty)$ làm mẫu bằng $0$ (loại!)."
+    ],
+    "solution": {
+      "text": "$D = \\mathbb{R}\\setminus\\{m\\}$. $[2;+\\infty) \\subset D \\iff m \\notin [2;+\\infty) \\iff m < 2$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Quá chuẩn! Luôn thử lại trực tiếp tại biên $m = 2$.",
+      "diagnostic_explanation": "Đa số lỗi sai ở bài này đều là lấy thừa dấu $=$ ($m \\le 2$)."
+    }
+  },
+  {
+    "id": "v2_g10_b15_s4_3",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g10-b15",
+    "stage": 4,
+    "metadata": {
+      "id6": "0D6C1-3",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "van_dung_cao",
+      "content_focus": "ham_so",
+      "xp_reward": 25,
+      "source": "SGK KNTT 2026 - Bài 15",
+      "error_tags": [
+        "tham_so_m"
+      ]
+    },
+    "prompt": {
+      "text": "Tìm giá trị của tham số $m$ để hàm số $y = \\sqrt{x - m + 1} + \\sqrt{2m - x}$ xác định trên **đúng một điểm** (tức tập xác định chỉ có đúng $1$ phần tử).",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Lời giải điền khuyết",
+        "lines": [
+          {
+            "text": "Điều kiện xác định: $m - 1 \\le x \\le \\placeholder[s1]{}$."
+          },
+          {
+            "text": "Tập xác định có đúng $1$ phần tử khi hai đầu mút **trùng nhau**: $m - 1 = 2m$."
+          },
+          {
+            "text": "Giải phương trình thu được $m = \\placeholder[s2]{}$ (và lúc đó $D = \\{-2\\}$)."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "2m"
+            ],
+            "bank": [
+              "2m",
+              "m + 1",
+              "-1",
+              "1"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "-1"
+            ],
+            "bank": [
+              "2m",
+              "m + 1",
+              "-1",
+              "1"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Từ $2m - x \\ge 0$ suy ra $x \\le 2m$.",
+      "Đoạn $[a; b]$ có đúng 1 phần tử khi và chỉ khi $a = b$.",
+      "Giải $m - 1 = 2m$."
+    ],
+    "solution": {
+      "text": "Điều kiện $m-1 \\le x \\le 2m$. Để có đúng 1 phần tử: $m - 1 = 2m \\iff m = -1$. (Khi đó $D = \\{-2\\}$).",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! Lập luận cực sắc bén.",
+      "diagnostic_explanation": "Chú ý bài này cả hai đầu đều là dấu $\\le$ nên khi $a = b$ vẫn còn đúng 1 phần tử!"
+    }
+  },
+  {
+    "id": "v2_g10_b15_s4_4",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g10-b15",
+    "stage": 4,
+    "metadata": {
+      "id6": "0D6C1-4",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "van_dung_cao",
+      "content_focus": "ham_so",
+      "xp_reward": 25,
+      "source": "SGK KNTT 2026 - Bài 15",
+      "error_tags": [
+        "tim_tgt"
+      ]
+    },
+    "prompt": {
+      "text": "Tìm **giá trị lớn nhất** và **nhỏ nhất** của hàm số $y = |x - 2| + |x + 3|$ — cụ thể tính giá trị nhỏ nhất của $y$ trên $\\mathbb{R}$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Lời giải điền khuyết",
+        "lines": [
+          {
+            "text": "Dùng bất đẳng thức trị tuyệt đối $|A| + |B| \\ge |A + B|$ với $A = 2 - x$ và $B = x + 3$."
+          },
+          {
+            "text": "Ta có $|x - 2| + |x + 3| = |2 - x| + |x + 3| \\ge |(2 - x) + (x + 3)| = \\placeholder[s1]{}$."
+          },
+          {
+            "text": "Dấu bằng xảy ra khi $(2 - x)(x + 3) \\ge 0 \\iff -3 \\le x \\le \\placeholder[s2]{}$. Vậy $y_{\\min} = 5$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "5"
+            ],
+            "bank": [
+              "5",
+              "1",
+              "2",
+              "3"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "2"
+            ],
+            "bank": [
+              "5",
+              "1",
+              "2",
+              "3"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Nhớ $|x - 2| = |2 - x|$ để khử sạch biến $x$ khi cộng!",
+      "Tính $|(2 - x) + (x + 3)| = |5| = 5$.",
+      "Dấu bằng xảy ra trên cả đoạn $[-3; 2]$."
+    ],
+    "solution": {
+      "text": "$y = |2-x| + |x+3| \\ge |2-x+x+3| = 5$. Dấu $=$ xảy ra với mọi $x \\in [-3; 2]$. Vậy $y_{\\min} = 5$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Quá đẹp! (Thực ra đó chính là tổng khoảng cách từ $x$ đến $-3$ và $2$ trên trục số!).",
+      "diagnostic_explanation": "Kiểm tra nhanh tại $x = 0 \\in [-3; 2]$: $|-2| + |3| = 5$."
+    }
+  },
+  {
+    "id": "v2_g10_b15_s4_5",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g10-b15",
+    "stage": 4,
+    "metadata": {
+      "id6": "0D6C1-5",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "van_dung_cao",
+      "content_focus": "ham_so",
+      "xp_reward": 25,
+      "source": "SGK KNTT 2026 - Bài 15",
+      "error_tags": [
+        "ham_tach_nhanh"
+      ]
+    },
+    "prompt": {
+      "text": "Cho hàm số $f(x) = \\begin{cases} \\dfrac{2}{x - 1} & \\text{khi } x \\le 0 \\\\ \\sqrt{x + 2} & \\text{khi } x > 0 \\end{cases}$. Tìm **tập xác định $D$** của hàm số.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Lời giải điền khuyết",
+        "lines": [
+          {
+            "text": "Nhánh trên ($x \\le 0$): mẫu $x - 1 \\ne 0 \\iff x \\ne 1$. Vì $1 > 0$ nên nhánh này xác định với mọi $x \\in \\placeholder[s1]{}$."
+          },
+          {
+            "text": "Nhánh dưới ($x > 0$): $x + 2 \\ge 0 \\iff x \\ge -2$. Kết hợp $x > 0$, nhánh này xác định với mọi $x \\in \\placeholder[s2]{}$."
+          },
+          {
+            "text": "Hợp hai nhánh lại, tập xác định toàn hàm là $D = \\placeholder[s3]{}$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "(-\\infty; 0]"
+            ],
+            "bank": [
+              "(-\\infty; 0]",
+              "(0; +\\infty)",
+              "\\mathbb{R}",
+              "\\mathbb{R} \\setminus \\{1\\}"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "(0; +\\infty)"
+            ],
+            "bank": [
+              "(-\\infty; 0]",
+              "(0; +\\infty)",
+              "\\mathbb{R}",
+              "\\mathbb{R} \\setminus \\{1\\}"
+            ]
+          },
+          "s3": {
+            "accepted": [
+              "\\mathbb{R}"
+            ],
+            "bank": [
+              "(-\\infty; 0]",
+              "(0; +\\infty)",
+              "\\mathbb{R}",
+              "\\mathbb{R} \\setminus \\{1\\}"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Nhánh trên chỉ xét $x \\le 0$ nên không chạm tới $x = 1$!",
+      "Nhánh dưới chỉ xét $x > 0$ nên luôn có $x + 2 > 2 > 0$!",
+      "Hợp $(-\\infty; 0] \\cup (0; +\\infty)$."
+    ],
+    "solution": {
+      "text": "Nhánh trên xác định trên $(-\\infty; 0]$; nhánh dưới xác định trên $(0; +\\infty)$. Hợp lại được $D = \\mathbb{R}$!",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Tuyệt vời! Rất nhiều bạn bị lừa loại nhầm $x = 1$ hay $x < -2$.",
+      "diagnostic_explanation": "Với hàm tách nhánh, tìm TXĐ = **HỢP** hai tập xác định riêng (không phải giao!)."
+    }
+  },
+  {
+    "id": "v2_g10_b15_s4_6",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g10-b15",
+    "stage": 4,
+    "metadata": {
+      "id6": "0D6C1-6",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "van_dung_cao",
+      "content_focus": "ham_so",
+      "xp_reward": 25,
+      "source": "SGK KNTT 2026 - Bài 15",
+      "error_tags": [
+        "chung_minh_don_dieu"
+      ]
+    },
+    "prompt": {
+      "text": "Tìm các giá trị của tham số $m$ để hàm số $y = (m^2 - 4)x + 3$ **nghịch biến** trên $\\mathbb{R}$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Lời giải điền khuyết",
+        "lines": [
+          {
+            "text": "Hàm số bậc nhất $y = ax + b$ nghịch biến trên $\\mathbb{R}$ khi hệ số $a < 0$."
+          },
+          {
+            "text": "Ở đây $a = m^2 - 4$, nên cần $m^2 - 4 < \\placeholder[s1]{}$."
+          },
+          {
+            "text": "Giải bất phương trình: $m^2 < 4 \\iff \\placeholder[s2]{}$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "0"
+            ],
+            "bank": [
+              "0",
+              "1",
+              "-2 < m < 2",
+              "m < 2"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "-2 < m < 2"
+            ],
+            "bank": [
+              "0",
+              "1",
+              "-2 < m < 2",
+              "m < 2"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Khi $m = \\pm 2$ thì hàm trở thành hàm hằng $y = 3$ (không nghịch biến!).",
+      "Giải $m^2 < 4$ có cả chặn dưới $-2$.",
+      "Điền 2 ô."
+    ],
+    "solution": {
+      "text": "$a = m^2 - 4 < 0 \\iff m^2 < 4 \\iff -2 < m < 2$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! Rất tỉnh táo loại cả biên $\\pm 2$ và giữ chặn dưới $-2$.",
+      "diagnostic_explanation": "Thử kiểm tra $m = -3$: $a = 9 - 4 = 5 > 0$ (đồng biến, sai)."
+    }
+  },
+  {
+    "id": "v2_g10_b15_s4_7",
+    "type": "swipe_true_false",
+    "status": "published",
+    "topic_id": "g10-b15",
+    "stage": 4,
+    "metadata": {
+      "id6": "0D6C1-7",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "van_dung_cao",
+      "content_focus": "ham_so",
+      "xp_reward": 25,
+      "source": "SGK KNTT 2026 - Chốt Bài 15",
+      "error_tags": [
+        "tong_hop_b15"
+      ]
+    },
+    "prompt": {
+      "text": "Cho hàm số $f(x) = \\sqrt{x + 1} - \\sqrt{5 - x}$. Hoàn thành tìm tập xác định rồi xét Đúng/Sai 4 mệnh đề chốt Bài 15:",
+      "assets": []
+    },
+    "interaction_data": {
+      "proof_gate": {
+        "title": "Tìm tập xác định của $f$",
+        "lines": [
+          {
+            "text": "Điều kiện: $x + 1 \\ge 0$ và $5 - x \\ge 0 \\iff \\placeholder[g1]{} \\le x \\le \\placeholder[g2]{}$."
+          }
+        ],
+        "slots": {
+          "g1": {
+            "accepted": [
+              "-1"
+            ],
+            "bank": [
+              "-1",
+              "1",
+              "5",
+              "-5"
+            ]
+          },
+          "g2": {
+            "accepted": [
+              "5"
+            ],
+            "bank": [
+              "-1",
+              "1",
+              "5",
+              "-5"
+            ]
+          }
+        }
+      },
+      "statements": [
+        {
+          "stmt_id": "a",
+          "text": "Tập xác định của hàm số là $D = [-1; 5]$.",
+          "is_true": true
+        },
+        {
+          "stmt_id": "b",
+          "text": "Giá trị $f(-1) = -\\sqrt{6}$ và $f(5) = \\sqrt{6}$.",
+          "is_true": true
+        },
+        {
+          "stmt_id": "c",
+          "text": "Hàm số $f$ đồng biến trên khoảng $(-1; 5)$.",
+          "is_true": true
+        },
+        {
+          "stmt_id": "d",
+          "text": "Điểm $M(2; 0)$ không thuộc đồ thị hàm số.",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Khi $x$ tăng: $\\sqrt{x+1}$ tăng và $-\\sqrt{5-x}$ cũng tăng!",
+      "Thay $x = 2$: $f(2) = \\sqrt{3} - \\sqrt{3}$.",
+      "Xét từng mệnh đề."
+    ],
+    "solution": {
+      "text": "(a) Đúng ($D=[-1;5]$). (b) Đúng ($f(-1)=-\\sqrt{6}, f(5)=\\sqrt{6}$). (c) Đúng (tổng hai hàm đồng biến). (d) Sai vì $f(2)=\\sqrt{3}-\\sqrt{3}=0$ nên $M(2;0)$ **thuộc** đồ thị.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chúc mừng! Bạn đã chinh phục trọn vẹn **Bài 15 – Hàm số (Toán 10)**!",
+      "diagnostic_explanation": "Mẹo cực hay ở (c): khi $x$ tăng, cả $\\sqrt{x+1}$ và $-\\sqrt{5-x}$ cùng tăng nên tổng của chúng chắc chắn đồng biến!"
+    }
+  }
+]

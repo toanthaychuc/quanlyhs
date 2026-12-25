@@ -1,0 +1,3722 @@
+[
+  {
+    "id": "v2_g10_b16_s1_1",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g10-b16",
+    "stage": 1,
+    "metadata": {
+      "id6": "0D6N2-1",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "nhan_biet",
+      "content_focus": "ham_so_bac_hai",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Bài 16",
+      "error_tags": [
+        "nham_dinh"
+      ]
+    },
+    "prompt": {
+      "text": "Điền công thức **tọa độ đỉnh $I$** và **phương trình trục đối xứng** của parabol $y = ax^2 + bx + c$ ($a \\ne 0$):",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "I\\left(\\placeholder[s1]{}\\;;\\; \\placeholder[s2]{}\\right) \\quad ; \\quad \\text{trục đối xứng } x = \\placeholder[s3]{}",
+      "slots": [
+        {
+          "slot_id": "s1",
+          "accepted_answers": [
+            "-\\dfrac{b}{2a}"
+          ]
+        },
+        {
+          "slot_id": "s2",
+          "accepted_answers": [
+            "-\\dfrac{\\Delta}{4a}"
+          ]
+        },
+        {
+          "slot_id": "s3",
+          "accepted_answers": [
+            "-\\dfrac{b}{2a}"
+          ]
+        }
+      ],
+      "word_bank": [
+        "-\\dfrac{b}{2a}",
+        "-\\dfrac{b}{a}",
+        "-\\dfrac{\\Delta}{4a}",
+        "\\dfrac{\\Delta}{4a}"
+      ]
+    },
+    "socratic_hints": [
+      "Hoành độ đỉnh là $x_I = -\\dfrac{b}{2a}$ — trùng với phương trình trục đối xứng.",
+      "Tung độ đỉnh là $y_I = -\\dfrac{\\Delta}{4a} = f(x_I)$.",
+      "Chú ý cả hai đều có **dấu trừ** phía trước."
+    ],
+    "solution": {
+      "text": "Parabol $y=ax^2+bx+c$ ($a\\ne 0$) có đỉnh $I\\left(-\\dfrac{b}{2a}; -\\dfrac{\\Delta}{4a}\\right)$ và trục đối xứng $x = -\\dfrac{b}{2a}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Thuộc làu công thức xương sống của Bài 16!",
+      "diagnostic_explanation": "Cẩn thận mẫu số: hoành độ là $2a$, tung độ là $4a$."
+    }
+  },
+  {
+    "id": "v2_g10_b16_s1_2",
+    "type": "speed_match",
+    "status": "published",
+    "topic_id": "g10-b16",
+    "stage": 1,
+    "metadata": {
+      "id6": "0D6N2-2",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "nhan_biet",
+      "content_focus": "ham_so_bac_hai",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Bài 16",
+      "error_tags": [
+        "nham_chieu_parabol"
+      ]
+    },
+    "prompt": {
+      "text": "Ghép mỗi **dấu hiệu** của parabol $y = ax^2 + bx + c$ ($a \\ne 0$) với **kết luận đúng**:",
+      "assets": []
+    },
+    "interaction_data": {
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "$a > 0$",
+          "right": "Bề lõm quay lên, $y_{\\min} = y_I$"
+        },
+        {
+          "id": "p2",
+          "left": "$a < 0$",
+          "right": "Bề lõm quay xuống, $y_{\\max} = y_I$"
+        },
+        {
+          "id": "p3",
+          "left": "Giao điểm với trục tung $Oy$",
+          "right": "Điểm $(0; c)$"
+        },
+        {
+          "id": "p4",
+          "left": "Trục đối xứng",
+          "right": "Đường thẳng $x = -\\dfrac{b}{2a}$"
+        }
+      ]
+    },
+    "socratic_hints": [
+      "$a > 0$ mặt cười ($\\smile$) $\\to$ có đáy thấp nhất.",
+      "$a < 0$ mặt buồn ($\\frown$) $\\to$ có đỉnh cao nhất.",
+      "Thay $x = 0$ vào $y = ax^2 + bx + c$."
+    ],
+    "solution": {
+      "text": "$a>0$: bề lõm hướng lên, $y_{\\min}=y_I$; $a<0$: hướng xuống, $y_{\\max}=y_I$; cắt $Oy$ tại $(0;c)$; trục đối xứng $x=-\\dfrac{b}{2a}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác cả 4 dấu hiệu vàng!",
+      "diagnostic_explanation": "Mẹo nhớ: $a > 0$ cười ($\\smile$), $a < 0$ buồn ($\\frown$)."
+    }
+  },
+  {
+    "id": "v2_g10_b16_s1_3",
+    "type": "mcq",
+    "status": "published",
+    "topic_id": "g10-b16",
+    "stage": 1,
+    "metadata": {
+      "id6": "0D6N2-3",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "nhan_biet",
+      "content_focus": "ham_so_bac_hai",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Bài 16",
+      "error_tags": [
+        "nham_ham_bac_2"
+      ]
+    },
+    "prompt": {
+      "text": "Trong các hàm số sau, hàm số nào là **hàm số bậc hai**?",
+      "assets": []
+    },
+    "interaction_data": {
+      "layout": "grid",
+      "options": [
+        {
+          "id": "A",
+          "text": "$y = -3x^2 + x - 1$",
+          "is_true": true
+        },
+        {
+          "id": "B",
+          "text": "$y = 2x - 5$",
+          "is_true": false
+        },
+        {
+          "id": "C",
+          "text": "$y = \\dfrac{1}{x^2} + 2$",
+          "is_true": false
+        },
+        {
+          "id": "D",
+          "text": "$y = x^3 - x^2 + 1$",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Hàm số bậc hai có dạng $y = ax^2 + bx + c$ với $a \\ne 0$.",
+      "Không có $x^3$ và không có $x$ dưới mẫu.",
+      "Chọn A."
+    ],
+    "solution": {
+      "text": "$y = -3x^2 + x - 1$ có $a = -3 \\ne 0, b = 1, c = -1$ đúng dạng hàm số bậc hai.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! (B là bậc nhất, C có $x$ ở mẫu, D là bậc ba).",
+      "diagnostic_explanation": "Đừng quên điều kiện $a \\ne 0$ khi xét hàm bậc hai có tham số!"
+    }
+  },
+  {
+    "id": "v2_g10_b16_s1_4",
+    "type": "swipe_true_false",
+    "status": "published",
+    "topic_id": "g10-b16",
+    "stage": 1,
+    "metadata": {
+      "id6": "0D6N2-4",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "nhan_biet",
+      "content_focus": "ham_so_bac_hai",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Bài 16",
+      "error_tags": [
+        "nham_don_dieu"
+      ]
+    },
+    "prompt": {
+      "text": "Cho hàm số bậc hai $y = ax^2 + bx + c$ có hoành độ đỉnh $x_I = -\\dfrac{b}{2a}$ và tung độ đỉnh $y_I$. Xét Đúng/Sai 4 mệnh đề:",
+      "assets": []
+    },
+    "interaction_data": {
+      "statements": [
+        {
+          "stmt_id": "a",
+          "text": "Khi $a > 0$, hàm số nghịch biến trên $(-\\infty; x_I)$ và đồng biến trên $(x_I; +\\infty)$.",
+          "is_true": true
+        },
+        {
+          "stmt_id": "b",
+          "text": "Khi $a < 0$, tập giá trị của hàm số là $T = (-\\infty; y_I]$.",
+          "is_true": true
+        },
+        {
+          "stmt_id": "c",
+          "text": "Tập xác định của mọi hàm số bậc hai là $D = \\mathbb{R}$.",
+          "is_true": true
+        },
+        {
+          "stmt_id": "d",
+          "text": "Khi $a > 0$, giá trị nhỏ nhất của hàm số đạt được tại $x = y_I$.",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Vẽ nháp hình chữ $\\cup$ ($a > 0$) và $\\cap$ ($a < 0$).",
+      "Chú ý câu (d): giá trị nhỏ nhất là $y_I$, **đạt tại $x = x_I$**!",
+      "Vuốt đúng 4 mệnh đề."
+    ],
+    "solution": {
+      "text": "(a), (b), (c) đều đúng. (d) Sai vì $y_{\\min} = y_I$ đạt được tại hoành độ $x = x_I$, không phải $x = y_I$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Bắt đúng bẫy tráo $x_I$ và $y_I$!",
+      "diagnostic_explanation": "Luôn nói: \"$y_{\\min}$ **bằng** $y_I$ **tại** $x = x_I$\"."
+    }
+  },
+  {
+    "id": "v2_g10_b16_s1_5",
+    "type": "bucket_sorting",
+    "status": "published",
+    "topic_id": "g10-b16",
+    "stage": 1,
+    "metadata": {
+      "id6": "0D6N2-5",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "nhan_biet",
+      "content_focus": "ham_so_bac_hai",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Bài 16",
+      "error_tags": [
+        "nham_chieu_parabol"
+      ]
+    },
+    "prompt": {
+      "text": "Phân loại các parabol sau vào nhóm **Có giá trị nhỏ nhất ($a > 0$)** hay **Có giá trị lớn nhất ($a < 0$)**:",
+      "assets": []
+    },
+    "interaction_data": {
+      "buckets": [
+        {
+          "id": "min",
+          "label": "Có GTNN (bề lõm quay lên)"
+        },
+        {
+          "id": "max",
+          "label": "Có GTLN (bề lõm quay xuống)"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "content": "$y = 2x^2 - 4x + 1$",
+          "correct_bucket_id": "min"
+        },
+        {
+          "id": "i2",
+          "content": "$y = -x^2 + 6x - 5$",
+          "correct_bucket_id": "max"
+        },
+        {
+          "id": "i3",
+          "content": "$y = 5 + 3x - 2x^2$",
+          "correct_bucket_id": "max"
+        },
+        {
+          "id": "i4",
+          "content": "$y = (x - 1)(x + 3)$",
+          "correct_bucket_id": "min"
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Chỉ cần nhìn **hệ số đứng trước $x^2$** (đừng bị lừa bởi thứ tự viết ngược!).",
+      "Với $y = 5 + 3x - 2x^2$, hệ số $a = -2 < 0$.",
+      "Với $(x-1)(x+3) = x^2 + 2x - 3$, hệ số $a = 1 > 0$."
+    ],
+    "solution": {
+      "text": "$a > 0$: i1 ($a=2$), i4 ($a=1$). $a < 0$: i2 ($a=-1$), i3 ($a=-2$).",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác! Không bị lừa khi biểu thức viết đảo thứ tự.",
+      "diagnostic_explanation": "Luôn tìm đúng hệ số $a$ gắn với $x^2$, không phải số đứng đầu tiên!"
+    }
+  },
+  {
+    "id": "v2_g10_b16_s1_6",
+    "type": "mcq",
+    "status": "published",
+    "topic_id": "g10-b16",
+    "stage": 1,
+    "metadata": {
+      "id6": "0D6N2-6",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "nhan_biet",
+      "content_focus": "ham_so_bac_hai",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Bài 16",
+      "error_tags": [
+        "nham_dinh"
+      ]
+    },
+    "prompt": {
+      "text": "Nếu viết hàm số bậc hai dưới dạng đỉnh $y = a(x - h)^2 + k$ ($a \\ne 0$), thì **tọa độ đỉnh $I$** là:",
+      "assets": []
+    },
+    "interaction_data": {
+      "layout": "grid",
+      "options": [
+        {
+          "id": "A",
+          "text": "$I(h; k)$",
+          "is_true": true
+        },
+        {
+          "id": "B",
+          "text": "$I(-h; k)$",
+          "is_true": false
+        },
+        {
+          "id": "C",
+          "text": "$I(h; -k)$",
+          "is_true": false
+        },
+        {
+          "id": "D",
+          "text": "$I(k; h)$",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Biểu thức $(x - h)^2$ bằng $0$ khi $x = h$.",
+      "Lúc đó $y = a\\cdot 0 + k = k$.",
+      "Chọn A."
+    ],
+    "solution": {
+      "text": "Dạng đỉnh $y = a(x - h)^2 + k$ có đỉnh ngay là $I(h; k)$ và trục đối xứng $x = h$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! (Ví dụ $y = 2(x + 3)^2 - 5$ có đỉnh $I(-3; -5)$).",
+      "diagnostic_explanation": "Cẩn thận dấu trong ngoặc: $(x - h)^2 \\to x_I = +h$; $(x + h)^2 \\to x_I = -h$."
+    }
+  },
+  {
+    "id": "v2_g10_b16_s1_7",
+    "type": "mcq",
+    "status": "published",
+    "topic_id": "g10-b16",
+    "stage": 1,
+    "metadata": {
+      "id6": "0D6N2-7",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "nhan_biet",
+      "content_focus": "ham_so_bac_hai",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Bài 16",
+      "error_tags": [
+        "nham_dau_abc"
+      ]
+    },
+    "prompt": {
+      "text": "Với parabol $y = ax^2 + bx + c$, nếu **hoành độ đỉnh $x_I > 0$** và **bề lõm quay lên ($a > 0$)** thì dấu của hệ số $b$ là:",
+      "assets": []
+    },
+    "interaction_data": {
+      "layout": "grid",
+      "options": [
+        {
+          "id": "A",
+          "text": "$b < 0$",
+          "is_true": true
+        },
+        {
+          "id": "B",
+          "text": "$b > 0$",
+          "is_true": false
+        },
+        {
+          "id": "C",
+          "text": "$b = 0$",
+          "is_true": false
+        },
+        {
+          "id": "D",
+          "text": "Không xác định được",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Dùng công thức $x_I = -\\dfrac{b}{2a} > 0$.",
+      "Vì $a > 0$ nên muốn $-\\dfrac{b}{2a} > 0$ thì $b$ phải mang dấu gì?",
+      "Chọn A."
+    ],
+    "solution": {
+      "text": "Từ $-\\dfrac{b}{2a} > 0$ và $2a > 0$, suy ra $-b > 0 \\iff b < 0$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Tuyệt vời! Mẹo nhớ nhanh: **\"Đỉnh phải thì $a, b$ trái dấu; đỉnh trái thì $a, b$ cùng dấu\"**.",
+      "diagnostic_explanation": "Kiểm tra thử $y = x^2 - 2x - 3$: $a=1>0$, $b=-2<0$, đỉnh $x_I = 1 > 0$!"
+    }
+  },
+  {
+    "id": "v2_g10_b16_dr_1",
+    "type": "mcq",
+    "status": "published",
+    "topic_id": "g10-b16",
+    "stage": 1,
+    "metadata": {
+      "id6": "0D6H2-1",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "thong_hieu",
+      "content_focus": "ham_so_bac_hai",
+      "xp_reward": 12,
+      "source": "SGK KNTT 2026 - Bài 16",
+      "error_tags": [
+        "nham_dau_abc"
+      ],
+      "node_role": "drill"
+    },
+    "prompt": {
+      "text": "Quan sát đồ thị $(P): y = ax^2 + bx + c$ có đỉnh $I(1; -4)$ và cắt $Oy$ tại $(0; -3)$. Bộ dấu của $(a, b, c)$ là:",
+      "assets": [
+        "/arena_bank/v2/assets/g10-b16_parabola_up.svg"
+      ]
+    },
+    "interaction_data": {
+      "layout": "grid",
+      "options": [
+        {
+          "id": "A",
+          "text": "$a > 0,\\; b < 0,\\; c < 0$",
+          "is_true": true
+        },
+        {
+          "id": "B",
+          "text": "$a > 0,\\; b > 0,\\; c < 0$",
+          "is_true": false
+        },
+        {
+          "id": "C",
+          "text": "$a < 0,\\; b > 0,\\; c < 0$",
+          "is_true": false
+        },
+        {
+          "id": "D",
+          "text": "$a > 0,\\; b < 0,\\; c > 0$",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Bề lõm quay lên $\\Rightarrow a > 0$.",
+      "Giao với $Oy$ ở dưới trục hoành $(0; -3) \\Rightarrow c < 0$.",
+      "Đỉnh nằm bên phải trục $Oy$ ($x_I = 1 > 0$) $\\Rightarrow a, b$ trái dấu."
+    ],
+    "solution": {
+      "text": "Bề lõm lên: $a > 0$. Cắt $Oy$ tại $-3$: $c < 0$. Đỉnh bên phải ($x_I = -\\dfrac{b}{2a} = 1 > 0$): $b < 0$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Đọc dấu siêu nhanh! (Đây là đồ thị $y = x^2 - 2x - 3$).",
+      "diagnostic_explanation": "Nhớ mẹo: **Lên/xuống $\\to a$; Cắt $Oy \\to c$; Đỉnh trái/phải $\\to b$**."
+    }
+  },
+  {
+    "id": "v2_g10_b16_dr_2",
+    "type": "mcq",
+    "status": "published",
+    "topic_id": "g10-b16",
+    "stage": 1,
+    "metadata": {
+      "id6": "0D6H2-2",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "thong_hieu",
+      "content_focus": "ham_so_bac_hai",
+      "xp_reward": 12,
+      "source": "SGK KNTT 2026 - Bài 16",
+      "error_tags": [
+        "nham_dau_abc"
+      ],
+      "node_role": "drill"
+    },
+    "prompt": {
+      "text": "Quan sát đồ thị $(P)$ úp xuống có đỉnh $I(2; 1)$ và cắt $Oy$ tại $(0; -3)$. Bộ dấu của $(a, b, c)$ là:",
+      "assets": [
+        "/arena_bank/v2/assets/g10-b16_parabola_down.svg"
+      ]
+    },
+    "interaction_data": {
+      "layout": "grid",
+      "options": [
+        {
+          "id": "A",
+          "text": "$a < 0,\\; b > 0,\\; c < 0$",
+          "is_true": true
+        },
+        {
+          "id": "B",
+          "text": "$a < 0,\\; b < 0,\\; c < 0$",
+          "is_true": false
+        },
+        {
+          "id": "C",
+          "text": "$a < 0,\\; b > 0,\\; c > 0$",
+          "is_true": false
+        },
+        {
+          "id": "D",
+          "text": "$a > 0,\\; b < 0,\\; c < 0$",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Bề lõm quay xuống $\\Rightarrow a < 0$.",
+      "Giao $Oy$ tại $(0; -3) \\Rightarrow c < 0$.",
+      "Đỉnh bên phải ($x_I = 2 > 0$) nên $a, b$ **trái dấu** $\\Rightarrow b > 0$."
+    ],
+    "solution": {
+      "text": "$a < 0$, $c = -3 < 0$, và $-\\dfrac{b}{2a} = 2 > 0$ kết hợp $a < 0$ cho $b > 0$. (Đồ thị là $y = -x^2 + 4x - 3$).",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Tuyệt vời! Rất tỉnh táo khi $a < 0$.",
+      "diagnostic_explanation": "Nhiều học sinh thấy $x_I > 0$ là auto chọn $b < 0$ mà quên mất $a$ đang **âm**!"
+    }
+  },
+  {
+    "id": "v2_g10_b16_dr_3",
+    "type": "mcq",
+    "status": "published",
+    "topic_id": "g10-b16",
+    "stage": 1,
+    "metadata": {
+      "id6": "0D6H2-3",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "thong_hieu",
+      "content_focus": "ham_so_bac_hai",
+      "xp_reward": 12,
+      "source": "SGK KNTT 2026 - Bài 16",
+      "error_tags": [
+        "doc_don_dieu_sai"
+      ],
+      "node_role": "drill"
+    },
+    "prompt": {
+      "text": "Từ đồ thị $(P)$ có đỉnh $I(1; -4)$, hàm số **đồng biến** trên khoảng nào?",
+      "assets": [
+        "/arena_bank/v2/assets/g10-b16_parabola_up.svg"
+      ]
+    },
+    "interaction_data": {
+      "layout": "grid",
+      "options": [
+        {
+          "id": "A",
+          "text": "$(1; +\\infty)$",
+          "is_true": true
+        },
+        {
+          "id": "B",
+          "text": "$(-\\infty; 1)$",
+          "is_true": false
+        },
+        {
+          "id": "C",
+          "text": "$(-4; +\\infty)$",
+          "is_true": false
+        },
+        {
+          "id": "D",
+          "text": "$(-1; 3)$",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Tìm nhánh đồ thị đi lên từ trái sang phải.",
+      "Nhánh bên phải đỉnh $I(1; -4)$ đi lên.",
+      "Đọc theo hoành độ $x$."
+    ],
+    "solution": {
+      "text": "Từ đỉnh $x_I = 1$ sang phải đồ thị đi lên, nên hàm đồng biến trên $(1; +\\infty)$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Nhanh và chuẩn! (Bẫy C ghi tung độ $-4$).",
+      "diagnostic_explanation": "Khoảng đồng biến luôn bắt đầu từ **hoành độ đỉnh $x_I = 1$**."
+    }
+  },
+  {
+    "id": "v2_g10_b16_dr_4",
+    "type": "speed_match",
+    "status": "published",
+    "topic_id": "g10-b16",
+    "stage": 1,
+    "metadata": {
+      "id6": "0D6H2-4",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "thong_hieu",
+      "content_focus": "ham_so_bac_hai",
+      "xp_reward": 12,
+      "source": "SGK KNTT 2026 - Bài 16",
+      "error_tags": [
+        "nham_dinh"
+      ],
+      "node_role": "drill"
+    },
+    "prompt": {
+      "text": "Ghép nhanh mỗi **parabol** với **phương trình trục đối xứng** đúng của nó:",
+      "assets": []
+    },
+    "interaction_data": {
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "$y = x^2 - 6x + 5$",
+          "right": "$x = 3$"
+        },
+        {
+          "id": "p2",
+          "left": "$y = -x^2 - 4x + 1$",
+          "right": "$x = -2$"
+        },
+        {
+          "id": "p3",
+          "left": "$y = 2x^2 - 8x + 3$",
+          "right": "$x = 2$"
+        },
+        {
+          "id": "p4",
+          "left": "$y = 3x^2 + 5$",
+          "right": "$x = 0$"
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Dùng công thức $x = -\\dfrac{b}{2a}$ cho từng hàm.",
+      "Với $y = 3x^2 + 5$, hệ số $b = 0$ nên trục là $Oy$ ($x = 0$).",
+      "Ghép đúng 4 cặp."
+    ],
+    "solution": {
+      "text": "Lần lượt là $x=3$; $x=-\\tfrac{-4}{-2}=-2$; $x=-\\tfrac{-8}{4}=2$; $x=0$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Nhẩm trục đối xứng cực nhanh!",
+      "diagnostic_explanation": "Cẩn thận dấu âm ở $y=-x^2-4x+1$: cả $a$ và $b$ đều âm nên $-\\tfrac{b}{2a} = -2$."
+    }
+  },
+  {
+    "id": "v2_g10_b16_dr_5",
+    "type": "mcq",
+    "status": "published",
+    "topic_id": "g10-b16",
+    "stage": 1,
+    "metadata": {
+      "id6": "0D6H2-5",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "thong_hieu",
+      "content_focus": "ham_so_bac_hai",
+      "xp_reward": 12,
+      "source": "SGK KNTT 2026 - Bài 16",
+      "error_tags": [
+        "nham_tgt"
+      ],
+      "node_role": "drill"
+    },
+    "prompt": {
+      "text": "Từ đồ thị $(P)$ úp xuống có đỉnh $I(2; 1)$, **tập giá trị** $T$ của hàm số trên $\\mathbb{R}$ là:",
+      "assets": [
+        "/arena_bank/v2/assets/g10-b16_parabola_down.svg"
+      ]
+    },
+    "interaction_data": {
+      "layout": "grid",
+      "options": [
+        {
+          "id": "A",
+          "text": "$(-\\infty; 1]$",
+          "is_true": true
+        },
+        {
+          "id": "B",
+          "text": "$[1; +\\infty)$",
+          "is_true": false
+        },
+        {
+          "id": "C",
+          "text": "$(-\\infty; 2]$",
+          "is_true": false
+        },
+        {
+          "id": "D",
+          "text": "$[-3; 1]$",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Nhìn theo trục tung $Oy$: hai nhánh kéo dài xuống $-\\infty$, điểm cao nhất là đỉnh $I(2; 1)$.",
+      "Giá trị lớn nhất bằng $1$ (tung độ đỉnh).",
+      "Chọn A."
+    ],
+    "solution": {
+      "text": "Hàm có $y_{\\max} = 1$ (đạt tại $x=2$), hai nhánh xuống $-\\infty$ nên tập giá trị là $T = (-\\infty; 1]$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! (C nhầm hoành độ đỉnh $2$).",
+      "diagnostic_explanation": "Dù hình vẽ chỉ cắt ở $y = -3$, đồ thị parabol trên $\\mathbb{R}$ vẫn đi xuống tới $-\\infty$."
+    }
+  },
+  {
+    "id": "v2_g10_b16_dr_6",
+    "type": "elimination_drill",
+    "status": "published",
+    "topic_id": "g10-b16",
+    "stage": 1,
+    "metadata": {
+      "id6": "0D6H2-6",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "thong_hieu",
+      "content_focus": "ham_so_bac_hai",
+      "xp_reward": 12,
+      "source": "SGK KNTT 2026 - Bài 16",
+      "error_tags": [
+        "nham_dinh"
+      ],
+      "node_role": "drill"
+    },
+    "prompt": {
+      "text": "Cho hàm số $y = (x - 3)^2 + 2$. Hãy **gạch bỏ 2 phương án chắc chắn sai** về đồ thị của hàm số:",
+      "assets": []
+    },
+    "interaction_data": {
+      "options": [
+        {
+          "id": "o1",
+          "text": "Đỉnh là $I(-3; 2)$",
+          "is_obviously_wrong": true
+        },
+        {
+          "id": "o2",
+          "text": "Đỉnh là $I(3; 2)$",
+          "is_obviously_wrong": false
+        },
+        {
+          "id": "o3",
+          "text": "Bề lõm quay xuống dưới",
+          "is_obviously_wrong": true
+        },
+        {
+          "id": "o4",
+          "text": "Giá trị nhỏ nhất bằng $2$",
+          "is_obviously_wrong": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "So sánh với dạng đỉnh $y = a(x - h)^2 + k$.",
+      "Ở đây $a = 1 > 0$, $h = 3$, $k = 2$.",
+      "Gạch bỏ 2 phát biểu sai."
+    ],
+    "solution": {
+      "text": "o1 sai dấu hoành độ đỉnh (phải là $+3$); o3 sai vì $a = 1 > 0$ bề lõm quay lên.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Loại bẫy cực chuẩn!",
+      "diagnostic_explanation": "Thay $x = 3$ vào $y$ thấy ngay $y = 2$ là giá trị nhỏ nhất."
+    }
+  },
+  {
+    "id": "v2_g10_b16_dr_7",
+    "type": "mcq",
+    "status": "published",
+    "topic_id": "g10-b16",
+    "stage": 1,
+    "metadata": {
+      "id6": "0D6H2-7",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "thong_hieu",
+      "content_focus": "ham_so_bac_hai",
+      "xp_reward": 12,
+      "source": "SGK KNTT 2026 - Bài 16",
+      "error_tags": [
+        "tinh_doi_xung"
+      ],
+      "node_role": "drill"
+    },
+    "prompt": {
+      "text": "Biết parabol $y = ax^2 + bx + c$ có trục đối xứng $x = 3$ và đi qua điểm $M(1; 4)$. Điểm **đối xứng** với $M$ qua trục đối xứng nằm trên parabol là:",
+      "assets": []
+    },
+    "interaction_data": {
+      "layout": "grid",
+      "options": [
+        {
+          "id": "A",
+          "text": "$M'(5; 4)$",
+          "is_true": true
+        },
+        {
+          "id": "B",
+          "text": "$M'(-1; 4)$",
+          "is_true": false
+        },
+        {
+          "id": "C",
+          "text": "$M'(3; 4)$",
+          "is_true": false
+        },
+        {
+          "id": "D",
+          "text": "$M'(5; -4)$",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Hai điểm đối xứng qua đường thẳng đứng $x = 3$ có **cùng tung độ** $y = 4$.",
+      "Trung điểm hoành độ bằng $3$: $\\dfrac{1 + x'}{2} = 3$.",
+      "Giải tìm $x'$."
+    ],
+    "solution": {
+      "text": "Tung độ giữ nguyên $y' = 4$; hoành độ thỏa $\\dfrac{1 + x'}{2} = 3 \\iff x' = 5$. Vậy $M'(5; 4)$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác! Tính đối xứng giúp kiểm tra bài vẽ đồ thị parabol siêu nhanh.",
+      "diagnostic_explanation": "Công thức nhanh: đối xứng qua $x = h$ biến $(x_0; y_0)$ thành $(2h - x_0; y_0)$."
+    }
+  },
+  {
+    "id": "v2_g10_b16_p1_1",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g10-b16",
+    "stage": 1,
+    "metadata": {
+      "id6": "0D6H2-8",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "thong_hieu",
+      "content_focus": "ham_so_bac_hai",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Bài 16",
+      "error_tags": [
+        "tim_dinh"
+      ],
+      "node_role": "practice_1"
+    },
+    "prompt": {
+      "text": "Tìm tọa độ đỉnh $I$ và tập giá trị của hàm số $y = x^2 - 4x + 7$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Lời giải điền khuyết",
+        "lines": [
+          {
+            "text": "Ta có $a = 1, b = -4, c = 7$. Hoành độ đỉnh: $x_I = -\\dfrac{-4}{2\\cdot 1} = \\placeholder[s1]{}$."
+          },
+          {
+            "text": "Tung độ đỉnh: $y_I = f(2) = 2^2 - 4\\cdot 2 + 7 = \\placeholder[s2]{}$. Vậy $I(2; 3)$."
+          },
+          {
+            "text": "Vì $a = 1 > 0$, tập giá trị của hàm số là $T = \\placeholder[s3]{}$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "2"
+            ],
+            "bank": [
+              "2",
+              "-2",
+              "3",
+              "-3",
+              "[3; +\\infty)",
+              "(-\\infty; 3]"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "3"
+            ],
+            "bank": [
+              "2",
+              "-2",
+              "3",
+              "-3",
+              "[3; +\\infty)",
+              "(-\\infty; 3]"
+            ]
+          },
+          "s3": {
+            "accepted": [
+              "[3; +\\infty)"
+            ],
+            "bank": [
+              "2",
+              "-2",
+              "3",
+              "-3",
+              "[3; +\\infty)",
+              "(-\\infty; 3]"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "$-\\dfrac{-4}{2} = 2$.",
+      "Thay $x = 2$ vào công thức để tìm $y_I$ (nhanh hơn tính $\\Delta$!).",
+      "$a > 0$ nên $T = [y_I; +\\infty)$."
+    ],
+    "solution": {
+      "text": "$x_I = 2$, $y_I = 4 - 8 + 7 = 3 \\Rightarrow I(2;3)$ và $T = [3; +\\infty)$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! Mẹo: tính $y_I = f(x_I)$ luôn nhanh và ít sai dấu hơn $-\\Delta/(4a)$.",
+      "diagnostic_explanation": "Kiểm chứng dạng đỉnh: $y = (x - 2)^2 + 3$."
+    }
+  },
+  {
+    "id": "v2_g10_b16_p1_2",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g10-b16",
+    "stage": 1,
+    "metadata": {
+      "id6": "0D6H2-9",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "thong_hieu",
+      "content_focus": "ham_so_bac_hai",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Bài 16",
+      "error_tags": [
+        "tim_dinh"
+      ],
+      "node_role": "practice_1"
+    },
+    "prompt": {
+      "text": "Tìm tọa độ đỉnh $I$ và giá trị lớn nhất của hàm số $y = -2x^2 + 4x + 1$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Lời giải điền khuyết",
+        "lines": [
+          {
+            "text": "Ta có $a = -2, b = 4, c = 1$. Hoành độ đỉnh: $x_I = -\\dfrac{4}{2(-2)} = \\placeholder[s1]{}$."
+          },
+          {
+            "text": "Tung độ đỉnh: $y_I = f(1) = -2 + 4 + 1 = \\placeholder[s2]{}$."
+          },
+          {
+            "text": "Vì $a = -2 < 0$, giá trị lớn nhất của hàm số bằng $3$ và tập giá trị là $T = \\placeholder[s3]{}$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "1"
+            ],
+            "bank": [
+              "1",
+              "-1",
+              "3",
+              "5",
+              "(-\\infty; 3]",
+              "[3; +\\infty)"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "3"
+            ],
+            "bank": [
+              "1",
+              "-1",
+              "3",
+              "5",
+              "(-\\infty; 3]",
+              "[3; +\\infty)"
+            ]
+          },
+          "s3": {
+            "accepted": [
+              "(-\\infty; 3]"
+            ],
+            "bank": [
+              "1",
+              "-1",
+              "3",
+              "5",
+              "(-\\infty; 3]",
+              "[3; +\\infty)"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "$-\\dfrac{4}{-4} = +1$ (hai dấu trừ triệt tiêu).",
+      "Thay $x = 1$ vào $y$.",
+      "$a < 0$ nên $T = (-\\infty; y_I]$."
+    ],
+    "solution": {
+      "text": "$x_I=1, y_I=3 \\Rightarrow I(1;3)$. Do $a=-2<0$, $y_{\\max}=3$ và $T=(-\\infty;3]$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác! Rất vững dấu âm khi $a < 0$.",
+      "diagnostic_explanation": "Chú ý thứ tự viết tập giá trị: $(-\\infty; 3]$."
+    }
+  },
+  {
+    "id": "v2_g10_b16_p1_3",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g10-b16",
+    "stage": 1,
+    "metadata": {
+      "id6": "0D6H2-10",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "thong_hieu",
+      "content_focus": "ham_so_bac_hai",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Bài 16",
+      "error_tags": [
+        "tim_gtnn_gtln_doan"
+      ],
+      "node_role": "practice_1"
+    },
+    "prompt": {
+      "text": "Tìm **giá trị lớn nhất và nhỏ nhất** của hàm số $y = x^2 - 2x - 1$ trên đoạn $[0; 3]$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Lời giải điền khuyết",
+        "lines": [
+          {
+            "text": "Hoành độ đỉnh: $x_I = 1 \\in [0; 3]$, với $a = 1 > 0$."
+          },
+          {
+            "text": "Tính giá trị tại đỉnh và hai đầu mút: $f(0) = -1$, $f(1) = \\placeholder[s1]{}$, $f(3) = \\placeholder[s2]{}$."
+          },
+          {
+            "text": "So sánh 3 số trên: $y_{\\min} = -2$ (tại $x = 1$) và $y_{\\max} = \\placeholder[s3]{}$ (tại $x = 3$)."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "-2"
+            ],
+            "bank": [
+              "-2",
+              "0",
+              "-1"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "2"
+            ],
+            "bank": [
+              "1",
+              "2",
+              "4"
+            ]
+          },
+          "s3": {
+            "accepted": [
+              "2"
+            ],
+            "bank": [
+              "1",
+              "2",
+              "3"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Tính $f(1) = 1 - 2 - 1 = -2$ và $f(3) = 9 - 6 - 1 = 2$.",
+      "Vì đỉnh $x_I = 1$ nằm trong đoạn $[0; 3]$ nên so sánh cả 3 giá trị $f(0), f(1), f(3)$.",
+      "Lấy số nhỏ nhất và lớn nhất."
+    ],
+    "solution": {
+      "text": "$f(0)=-1$, $f(1)=-2$, $f(3)=2 \\Rightarrow y_{\\min}=-2$ (tại $x=1$) và $y_{\\max}=2$ (tại $x=3$).",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! Mẹo: trên đoạn chứa đỉnh, GTLN đạt tại đầu mút **xa đỉnh hơn** ($|3-1|=2 > |0-1|=1$).",
+      "diagnostic_explanation": "Đừng quên kiểm tra xem $x_I$ có thuộc đoạn $[0; 3]$ hay không!"
+    }
+  },
+  {
+    "id": "v2_g10_b16_p1_4",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g10-b16",
+    "stage": 1,
+    "metadata": {
+      "id6": "0D6H2-11",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "thong_hieu",
+      "content_focus": "ham_so_bac_hai",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Bài 16",
+      "error_tags": [
+        "tim_gtnn_gtln_doan"
+      ],
+      "node_role": "practice_1"
+    },
+    "prompt": {
+      "text": "Tìm **giá trị nhỏ nhất** của hàm số $y = x^2 - 6x + 5$ trên đoạn $[4; 6]$ (đoạn **không** chứa đỉnh).",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Lời giải điền khuyết",
+        "lines": [
+          {
+            "text": "Hoành độ đỉnh: $x_I = 3$. Vì $a = 1 > 0$, hàm số **đồng biến** trên $[3; +\\infty)$, nên đồng biến trên $[4; 6]$."
+          },
+          {
+            "text": "Do đó trên $[4; 6]$, $y_{\\min} = f(\\placeholder[s1]{})$ và $y_{\\max} = f(6)$."
+          },
+          {
+            "text": "Thay số: $y_{\\min} = 4^2 - 6\\cdot 4 + 5 = \\placeholder[s2]{}$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "4"
+            ],
+            "bank": [
+              "4",
+              "3",
+              "-3",
+              "-4"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "-3"
+            ],
+            "bank": [
+              "4",
+              "3",
+              "-3",
+              "-4"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Cẩn thận! Đỉnh $x_I = 3$ **nằm ngoài** đoạn $[4; 6]$!",
+      "Trên đoạn hàm đồng biến, GTNN đạt ở đầu mút **trái** ($x = 4$).",
+      "Tính $16 - 24 + 5$."
+    ],
+    "solution": {
+      "text": "Vì $x_I = 3 \\notin [4; 6]$ và hàm đồng biến trên $[4; 6]$ nên $y_{\\min} = f(4) = 16 - 24 + 5 = -3$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Bắt gọn bẫy đỉnh ngoài đoạn! Rất nhiều bạn lấy nhầm $f(3) = -4$.",
+      "diagnostic_explanation": "Luôn kiểm tra $x_I \\in [p; q]$ trước khi dùng giá trị đỉnh!"
+    }
+  },
+  {
+    "id": "v2_g10_b16_p1_5",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g10-b16",
+    "stage": 1,
+    "metadata": {
+      "id6": "0D6H2-12",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "thong_hieu",
+      "content_focus": "ham_so_bac_hai",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Bài 16",
+      "error_tags": [
+        "giao_truc_toa_do"
+      ],
+      "node_role": "practice_1"
+    },
+    "prompt": {
+      "text": "Tìm tọa độ giao điểm của parabol $y = x^2 - 5x + 6$ với hai trục tọa độ $Ox$ và $Oy$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Lời giải điền khuyết",
+        "lines": [
+          {
+            "text": "Giao với trục tung $Oy$ ($x = 0$): $y = 6$, điểm là $(0; \\placeholder[s1]{})$."
+          },
+          {
+            "text": "Giao với trục hoành $Ox$ ($y = 0$): giải $x^2 - 5x + 6 = 0 \\iff (x - 2)(x - 3) = 0$."
+          },
+          {
+            "text": "Hai giao điểm với $Ox$ là $(2; 0)$ và $(\\placeholder[s2]{}; 0)$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "6"
+            ],
+            "bank": [
+              "6",
+              "5",
+              "3",
+              "-3"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "3"
+            ],
+            "bank": [
+              "6",
+              "5",
+              "3",
+              "-3"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Giao $Oy$: cho $x = 0$.",
+      "Giao $Ox$: cho $y = 0$ và giải phương trình bậc hai.",
+      "Điền 2 ô."
+    ],
+    "solution": {
+      "text": "Cắt $Oy$ tại $(0; 6)$; cắt $Ox$ tại $(2; 0)$ và $(3; 0)$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! Rất đầy đủ giao điểm cả hai trục.",
+      "diagnostic_explanation": "Nhớ viết rõ tọa độ cặp $(x; y)$, không chỉ ghi mỗi con số."
+    }
+  },
+  {
+    "id": "v2_g10_b16_p1_6",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g10-b16",
+    "stage": 1,
+    "metadata": {
+      "id6": "0D6H2-13",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "thong_hieu",
+      "content_focus": "ham_so_bac_hai",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Bài 16",
+      "error_tags": [
+        "tuong_giao"
+      ],
+      "node_role": "practice_1"
+    },
+    "prompt": {
+      "text": "Tìm tọa độ giao điểm của parabol $(P): y = x^2 - 2x$ và đường thẳng $d: y = x + 4$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Lời giải điền khuyết",
+        "lines": [
+          {
+            "text": "Phương trình hoành độ giao điểm: $x^2 - 2x = x + 4 \\iff x^2 - 3x - 4 = \\placeholder[s1]{}$."
+          },
+          {
+            "text": "Phân tích $(x + 1)(x - 4) = 0 \\iff x = -1$ hoặc $x = \\placeholder[s2]{}$."
+          },
+          {
+            "text": "Thay vào $d: y = x + 4$: hai giao điểm là $(-1; 3)$ và $(4; \\placeholder[s3]{})$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "0"
+            ],
+            "bank": [
+              "0",
+              "4",
+              "-4"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "4"
+            ],
+            "bank": [
+              "2",
+              "4",
+              "-4"
+            ]
+          },
+          "s3": {
+            "accepted": [
+              "8"
+            ],
+            "bank": [
+              "4",
+              "8",
+              "12"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Chuyển vế $x + 4$ sang trái.",
+      "Hai nghiệm là $-1$ và $4$.",
+      "Thay $x = 4$ vào đường thẳng $y = x + 4$ (nhanh hơn parabol)."
+    ],
+    "solution": {
+      "text": "Nghiệm $x = -1 \\Rightarrow y = 3$; $x = 4 \\Rightarrow y = 8$. Hai giao điểm là $(-1; 3)$ và $(4; 8)$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Mượt mà! Thế vào đường thẳng luôn giúp tránh nhầm phép tính.",
+      "diagnostic_explanation": "Kiểm tra lại $x=4$ trên parabol: $4^2 - 2(4) = 8$, khớp hoàn toàn!"
+    }
+  },
+  {
+    "id": "v2_g10_b16_p1_7",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g10-b16",
+    "stage": 1,
+    "metadata": {
+      "id6": "0D6H2-14",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "thong_hieu",
+      "content_focus": "ham_so_bac_hai",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Bài 16",
+      "error_tags": [
+        "tim_dinh"
+      ],
+      "node_role": "practice_1"
+    },
+    "prompt": {
+      "text": "Viết hàm số $y = 2x^2 + 8x + 5$ về **dạng đỉnh** $y = a(x - h)^2 + k$ để suy ra ngay tọa độ đỉnh $I$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Lời giải điền khuyết",
+        "lines": [
+          {
+            "text": "Đặt $2$ ra ngoài hai hạng tử đầu: $y = 2(x^2 + 4x) + 5$."
+          },
+          {
+            "text": "Thêm bớt $4$ trong ngoặc: $y = 2(x^2 + 4x + 4 - 4) + 5 = 2(x + 2)^2 - \\placeholder[s1]{} + 5$."
+          },
+          {
+            "text": "Thu gọn: $y = 2(x + 2)^2 - 3$. Vậy đỉnh là $I(\\placeholder[s2]{}; -3)$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "8"
+            ],
+            "bank": [
+              "8",
+              "4",
+              "-2",
+              "2"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "-2"
+            ],
+            "bank": [
+              "8",
+              "4",
+              "-2",
+              "2"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Khi đưa $-4$ ra ngoài ngoặc phải nhân hệ số $2$: $2 \\cdot (-4) = -8$.",
+      "So sánh $(x + 2)^2 = (x - (-2))^2$.",
+      "Điền 2 ô."
+    ],
+    "solution": {
+      "text": "$y = 2(x+2)^2 - 8 + 5 = 2(x+2)^2 - 3$, đỉnh $I(-2; -3)$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! Rất nhiều bạn quên nhân $2$ cho $-4$ khi phá ngoặc.",
+      "diagnostic_explanation": "Kiểm chứng nhanh bằng công thức: $x_I = -\\dfrac{8}{2\\cdot 2} = -2$, $y_I = 8 - 16 + 5 = -3$."
+    }
+  },
+  {
+    "id": "v2_g10_b16_s2_1",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g10-b16",
+    "stage": 2,
+    "metadata": {
+      "id6": "0D6V2-1",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "van_dung",
+      "content_focus": "ham_so_bac_hai",
+      "xp_reward": 18,
+      "source": "SGK KNTT 2026 - Bài 16",
+      "error_tags": [
+        "xac_dinh_parabol"
+      ]
+    },
+    "prompt": {
+      "text": "Xác định parabol $(P): y = ax^2 + bx + c$ biết $(P)$ có **đỉnh $I(1; 2)$** và đi qua điểm $A(2; 5)$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Lời giải điền khuyết",
+        "lines": [
+          {
+            "text": "Dùng dạng đỉnh cho siêu nhanh: vì đỉnh là $I(1; 2)$ nên $(P)$ có dạng $y = a(x - \\placeholder[s1]{})^2 + 2$."
+          },
+          {
+            "text": "Thay tọa độ $A(2; 5)$: $5 = a(2 - 1)^2 + 2 \\iff a = \\placeholder[s2]{}$."
+          },
+          {
+            "text": "Khai triển $y = 3(x - 1)^2 + 2 = \\placeholder[s3]{}$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "1"
+            ],
+            "bank": [
+              "1",
+              "2",
+              "3",
+              "-3",
+              "3x^2 - 6x + 5",
+              "3x^2 - 3x + 5"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "3"
+            ],
+            "bank": [
+              "1",
+              "2",
+              "3",
+              "-3",
+              "3x^2 - 6x + 5",
+              "3x^2 - 3x + 5"
+            ]
+          },
+          "s3": {
+            "accepted": [
+              "3x^2 - 6x + 5"
+            ],
+            "bank": [
+              "1",
+              "2",
+              "3",
+              "-3",
+              "3x^2 - 6x + 5",
+              "3x^2 - 3x + 5"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Dùng dạng đỉnh $y = a(x - x_I)^2 + y_I$ khỏi phải giải hệ 3 ẩn!",
+      "Giải $5 = a(1)^2 + 2$.",
+      "Khai triển $3(x^2 - 2x + 1) + 2$."
+    ],
+    "solution": {
+      "text": "$y = a(x-1)^2 + 2$. Qua $A(2;5) \\Rightarrow a = 3$. Vậy $(P): y = 3x^2 - 6x + 5$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Tuyệt kỹ dạng đỉnh quá nhanh và sạch!",
+      "diagnostic_explanation": "Kiểm tra đỉnh $I$: $-\\dfrac{-6}{6}=1$, $y(1)=3-6+5=2$, qua $A(2;5)$: $12-12+5=5$."
+    }
+  },
+  {
+    "id": "v2_g10_b16_s2_2",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g10-b16",
+    "stage": 2,
+    "metadata": {
+      "id6": "0D6V2-2",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "van_dung",
+      "content_focus": "ham_so_bac_hai",
+      "xp_reward": 18,
+      "source": "SGK KNTT 2026 - Bài 16",
+      "error_tags": [
+        "xac_dinh_parabol"
+      ]
+    },
+    "prompt": {
+      "text": "Xác định parabol $(P): y = x^2 + bx + c$ biết $(P)$ đi qua hai điểm $A(0; -3)$ và $B(2; -3)$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Lời giải điền khuyết",
+        "lines": [
+          {
+            "text": "Vì $(P)$ đi qua $A(0; -3)$ nên $c = \\placeholder[s1]{}$."
+          },
+          {
+            "text": "Thay $B(2; -3)$ vào $y = x^2 + bx - 3$: $-3 = 4 + 2b - 3 \\iff 2b = -4 \\iff b = \\placeholder[s2]{}$."
+          },
+          {
+            "text": "Vậy $(P): y = x^2 - 2x - 3$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "-3"
+            ],
+            "bank": [
+              "-3",
+              "3",
+              "-2",
+              "2"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "-2"
+            ],
+            "bank": [
+              "-3",
+              "3",
+              "-2",
+              "2"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Điểm trên trục tung $Oy$ luôn cho trực tiếp giá trị $c$.",
+      "Giải $4 + 2b = 0$.",
+      "Nhận xét: $A(0;-3)$ và $B(2;-3)$ đối xứng nhau nên trục đối xứng là $x = 1$."
+    ],
+    "solution": {
+      "text": "$c = -3$. Thay $B(2;-3)$ được $2b + 4 = 0 \\iff b = -2$. Vậy $y = x^2 - 2x - 3$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! Mẹo: $A, B$ cùng tung độ nên trục $x_I = \\tfrac{0+2}{2}=1 \\Rightarrow -\\tfrac{b}{2}=1 \\Rightarrow b=-2$.",
+      "diagnostic_explanation": "Tận dụng ngay điểm $(0; c)$ để rút bớt 1 ẩn!"
+    }
+  },
+  {
+    "id": "v2_g10_b16_s2_3",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g10-b16",
+    "stage": 2,
+    "metadata": {
+      "id6": "0D6V2-3",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "van_dung",
+      "content_focus": "ham_so_bac_hai",
+      "xp_reward": 18,
+      "source": "SGK KNTT 2026 - Bài 16",
+      "error_tags": [
+        "xac_dinh_parabol"
+      ]
+    },
+    "prompt": {
+      "text": "Xác định parabol $(P): y = ax^2 + bx + 2$ biết $(P)$ có **trục đối xứng $x = -1$** và đi qua điểm $M(1; 6)$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Lời giải điền khuyết",
+        "lines": [
+          {
+            "text": "Trục đối xứng $x = -1 \\iff -\\dfrac{b}{2a} = -1 \\iff b = \\placeholder[s1]{}$."
+          },
+          {
+            "text": "Đi qua $M(1; 6)$: $a + b + 2 = 6 \\iff a + b = \\placeholder[s2]{}$."
+          },
+          {
+            "text": "Thay $b = 2a$ được $3a = 4 \\iff a = \\dfrac{4}{3}$, và $b = \\placeholder[s3]{}$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "2a"
+            ],
+            "bank": [
+              "2a",
+              "-2a",
+              "4",
+              "6",
+              "\\dfrac{8}{3}",
+              "\\dfrac{4}{3}"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "4"
+            ],
+            "bank": [
+              "2a",
+              "-2a",
+              "4",
+              "6",
+              "\\dfrac{8}{3}",
+              "\\dfrac{4}{3}"
+            ]
+          },
+          "s3": {
+            "accepted": [
+              "\\dfrac{8}{3}"
+            ],
+            "bank": [
+              "2a",
+              "-2a",
+              "4",
+              "6",
+              "\\dfrac{8}{3}",
+              "\\dfrac{4}{3}"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Từ $-\\dfrac{b}{2a} = -1$, nhân hai vế với $-2a$ được $b = 2a$.",
+      "Thay $M(1; 6)$ vào $y = ax^2 + bx + 2$.",
+      "Thay $a = \\dfrac{4}{3}$ vào $b = 2a$."
+    ],
+    "solution": {
+      "text": "$\\begin{cases} b = 2a \\\\ a + b = 4 \\end{cases} \\iff a = \\dfrac{4}{3}, b = \\dfrac{8}{3}$. Vậy $y = \\dfrac{4}{3}x^2 + \\dfrac{8}{3}x + 2$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! Xử lý mượt mà cả khi hệ số là phân số.",
+      "diagnostic_explanation": "Kiểm tra lại $x_I = -\\dfrac{8/3}{8/3} = -1$ và $y(1) = \\dfrac{4+8+6}{3} = 6$!"
+    }
+  },
+  {
+    "id": "v2_g10_b16_s2_4",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g10-b16",
+    "stage": 2,
+    "metadata": {
+      "id6": "0D6V2-4",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "van_dung",
+      "content_focus": "ham_so_bac_hai",
+      "xp_reward": 18,
+      "source": "SGK KNTT 2026 - Bài 16",
+      "error_tags": [
+        "xac_dinh_parabol"
+      ]
+    },
+    "prompt": {
+      "text": "Biết parabol $(P): y = ax^2 + bx + c$ cắt trục $Ox$ tại $x = 1$ và $x = 3$, đồng thời đi qua $M(0; -3)$ (xem hình). Tìm hệ số $a$ của $(P)$.",
+      "assets": [
+        "/arena_bank/v2/assets/g10-b16_parabola_down.svg"
+      ]
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Lời giải điền khuyết",
+        "lines": [
+          {
+            "text": "Vì $(P)$ cắt $Ox$ tại $x = 1$ và $x = 3$, viết dạng nhân tử: $y = a(x - 1)(x - \\placeholder[s1]{})$."
+          },
+          {
+            "text": "Thay điểm $M(0; -3)$: $-3 = a(-1)(-3) = \\placeholder[s2]{}$."
+          },
+          {
+            "text": "Suy ra $a = \\placeholder[s3]{}$, và $(P): y = -x^2 + 4x - 3$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "3"
+            ],
+            "bank": [
+              "3",
+              "2",
+              "3a",
+              "-3a",
+              "-1",
+              "1"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "3a"
+            ],
+            "bank": [
+              "3",
+              "2",
+              "3a",
+              "-3a",
+              "-1",
+              "1"
+            ]
+          },
+          "s3": {
+            "accepted": [
+              "-1"
+            ],
+            "bank": [
+              "3",
+              "2",
+              "3a",
+              "-3a",
+              "-1",
+              "1"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Dạng nhân tử khi biết 2 nghiệm $x_1, x_2$: $y = a(x - x_1)(x - x_2)$.",
+      "Tính $(-1)\\cdot(-3) = +3$.",
+      "Giải $3a = -3$."
+    ],
+    "solution": {
+      "text": "$y = a(x-1)(x-3)$. Qua $(0;-3) \\Rightarrow 3a = -3 \\iff a = -1$. Vậy $y = -x^2 + 4x - 3$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Tuyệt kỹ dạng nhân tử! Khỏi cần lập hệ phương trình 3 ẩn.",
+      "diagnostic_explanation": "Khớp hoàn toàn với đồ thị $y = -x^2 + 4x - 3$ có đỉnh $I(2; 1)$!"
+    }
+  },
+  {
+    "id": "v2_g10_b16_s2_5",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g10-b16",
+    "stage": 2,
+    "metadata": {
+      "id6": "0D6V2-5",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "van_dung",
+      "content_focus": "ham_so_bac_hai",
+      "xp_reward": 18,
+      "source": "SGK KNTT 2026 - Bài 16",
+      "error_tags": [
+        "xac_dinh_parabol"
+      ]
+    },
+    "prompt": {
+      "text": "Xác định parabol $(P): y = ax^2 + bx + c$ đi qua $3$ điểm $A(0; 1)$, $B(1; 0)$ và $C(-1; 4)$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Lời giải điền khuyết",
+        "lines": [
+          {
+            "text": "Từ $A(0; 1)$ suy ra ngay $c = \\placeholder[s1]{}$."
+          },
+          {
+            "text": "Từ $B(1; 0)$ và $C(-1; 4)$ có hệ: $\\begin{cases} a + b + 1 = 0 \\\\ a - b + 1 = 4 \\end{cases} \\iff \\begin{cases} a + b = -1 \\\\ a - b = 3 \\end{cases}$."
+          },
+          {
+            "text": "Cộng hai phương trình: $2a = 2 \\iff a = \\placeholder[s2]{}$, suy ra $b = \\placeholder[s3]{}$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "1"
+            ],
+            "bank": [
+              "0",
+              "1",
+              "-1"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "1"
+            ],
+            "bank": [
+              "1",
+              "2",
+              "-1"
+            ]
+          },
+          "s3": {
+            "accepted": [
+              "-2"
+            ],
+            "bank": [
+              "-2",
+              "-1",
+              "2"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Điểm $(0; 1)$ cho trực tiếp $c = 1$.",
+      "Cộng vế theo vế $a+b=-1$ và $a-b=3$.",
+      "Thay $a = 1$ vào $a + b = -1$."
+    ],
+    "solution": {
+      "text": "$c = 1$, $a = 1$, $b = -2$. Vậy $(P): y = x^2 - 2x + 1 = (x - 1)^2$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! (Cộng trừ khử ngay hệ 2 ẩn cực nhanh).",
+      "diagnostic_explanation": "Kiểm tra $C(-1;4)$: $(-1-1)^2 = 4$, chuẩn!"
+    }
+  },
+  {
+    "id": "v2_g10_b16_s2_6",
+    "type": "mcq",
+    "status": "published",
+    "topic_id": "g10-b16",
+    "stage": 2,
+    "metadata": {
+      "id6": "0D6V2-6",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "van_dung",
+      "content_focus": "ham_so_bac_hai",
+      "xp_reward": 18,
+      "source": "SGK KNTT 2026 - Bài 16",
+      "error_tags": [
+        "xac_dinh_parabol"
+      ]
+    },
+    "prompt": {
+      "text": "Biết $(P): y = x^2 + bx + c$ có đỉnh $I(3; -4)$. Giá trị của tổng $b + c$ bằng:",
+      "assets": []
+    },
+    "interaction_data": {
+      "layout": "grid",
+      "options": [
+        {
+          "id": "A",
+          "text": "$-1$",
+          "is_true": true
+        },
+        {
+          "id": "B",
+          "text": "$11$",
+          "is_true": false
+        },
+        {
+          "id": "C",
+          "text": "$-11$",
+          "is_true": false
+        },
+        {
+          "id": "D",
+          "text": "$1$",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Dùng dạng đỉnh $y = (x - 3)^2 - 4$.",
+      "Khai triển $x^2 - 6x + 9 - 4 = x^2 - 6x + 5$.",
+      "Cộng $b + c = -6 + 5$."
+    ],
+    "solution": {
+      "text": "$y = (x-3)^2 - 4 = x^2 - 6x + 5 \\Rightarrow b = -6, c = 5 \\Rightarrow b + c = -1$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Nhanh và gọn!",
+      "diagnostic_explanation": "Mẹo khác: $1 + b + c = f(1) = (1-3)^2 - 4 = 0 \\Rightarrow b + c = -1$!"
+    }
+  },
+  {
+    "id": "v2_g10_b16_s2_7",
+    "type": "swipe_true_false",
+    "status": "published",
+    "topic_id": "g10-b16",
+    "stage": 2,
+    "metadata": {
+      "id6": "0D6V2-7",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "van_dung",
+      "content_focus": "ham_so_bac_hai",
+      "xp_reward": 18,
+      "source": "SGK KNTT 2026 - Bài 16",
+      "error_tags": [
+        "tong_hop_b16"
+      ]
+    },
+    "prompt": {
+      "text": "Cho parabol $(P): y = -x^2 + 4x - 3$. Hoàn thành tìm đỉnh và giao điểm $Oy$ rồi xét Đúng/Sai 4 mệnh đề:",
+      "assets": [
+        "/arena_bank/v2/assets/g10-b16_parabola_down.svg"
+      ]
+    },
+    "interaction_data": {
+      "proof_gate": {
+        "title": "Tìm đỉnh và giao điểm $Oy$",
+        "lines": [
+          {
+            "text": "Hoành độ đỉnh $x_I = -\\dfrac{4}{2(-1)} = \\placeholder[g1]{}$, tung độ đỉnh $y_I = f(2) = \\placeholder[g2]{}$."
+          }
+        ],
+        "slots": {
+          "g1": {
+            "accepted": [
+              "2"
+            ],
+            "bank": [
+              "2",
+              "-2",
+              "1",
+              "-3"
+            ]
+          },
+          "g2": {
+            "accepted": [
+              "1"
+            ],
+            "bank": [
+              "2",
+              "-2",
+              "1",
+              "-3"
+            ]
+          }
+        }
+      },
+      "statements": [
+        {
+          "stmt_id": "a",
+          "text": "Trục đối xứng của $(P)$ là đường thẳng $x = 2$.",
+          "is_true": true
+        },
+        {
+          "stmt_id": "b",
+          "text": "Hàm số đồng biến trên $(-\\infty; 2)$ và nghịch biến trên $(2; +\\infty)$.",
+          "is_true": true
+        },
+        {
+          "stmt_id": "c",
+          "text": "Đồ thị cắt trục hoành tại hai điểm $(1; 0)$ và $(3; 0)$.",
+          "is_true": true
+        },
+        {
+          "stmt_id": "d",
+          "text": "Trên đoạn $[0; 3]$, giá trị nhỏ nhất của hàm số bằng $0$.",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Kiểm tra $f(0) = -3$, $f(2) = 1$, $f(3) = 0$.",
+      "So sánh cả 3 giá trị tại đầu mút và đỉnh.",
+      "Chú ý $f(0) = -3 < 0$."
+    ],
+    "solution": {
+      "text": "(a), (b), (c) đều đúng. (d) Sai vì trên $[0; 3]$, $f(0) = -3 < 0 = f(3)$ nên $y_{\\min} = -3$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác cả 4 mệnh đề!",
+      "diagnostic_explanation": "Không được bỏ sót giá trị ở đầu mút $x = 0$ khi tìm GTNN trên $[0; 3]$."
+    }
+  },
+  {
+    "id": "v2_g10_b16_lf_1",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g10-b16",
+    "stage": 2,
+    "metadata": {
+      "id6": "0D6V2-8",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "van_dung",
+      "content_focus": "ham_so_bac_hai",
+      "xp_reward": 18,
+      "source": "SGK KNTT 2026 - Bài 16",
+      "error_tags": [
+        "toi_uu_dien_tich"
+      ],
+      "node_role": "leapfrog"
+    },
+    "prompt": {
+      "text": "Bác An có $40$ m lưới để rào một mảnh vườn hình chữ nhật **áp vào một bức tường thẳng** (chỉ rào $3$ cạnh: $2$ chiều rộng $x$ và $1$ chiều dài). Tìm diện tích **lớn nhất** của mảnh vườn.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Lời giải điền khuyết",
+        "lines": [
+          {
+            "text": "Gọi chiều rộng vuông góc tường là $x$ ($0 < x < 20$). Chiều dài song song tường là $\\placeholder[s1]{}$."
+          },
+          {
+            "text": "Diện tích mảnh vườn: $S(x) = x(40 - 2x) = -2x^2 + 40x$."
+          },
+          {
+            "text": "Đỉnh parabol: $x_I = -\\dfrac{40}{2(-2)} = \\placeholder[s2]{}$ (m)."
+          },
+          {
+            "text": "Vậy diện tích lớn nhất là $S_{\\max} = S(10) = \\placeholder[s3]{}$ (m$^2$)."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "40 - 2x"
+            ],
+            "bank": [
+              "40 - 2x",
+              "20 - x",
+              "10",
+              "20",
+              "200",
+              "100"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "10"
+            ],
+            "bank": [
+              "40 - 2x",
+              "20 - x",
+              "10",
+              "20",
+              "200",
+              "100"
+            ]
+          },
+          "s3": {
+            "accepted": [
+              "200"
+            ],
+            "bank": [
+              "40 - 2x",
+              "20 - x",
+              "10",
+              "20",
+              "200",
+              "100"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Chỉ rào 3 cạnh nên $2x + L = 40 \\Rightarrow L = 40 - 2x$.",
+      "Diện tích là parabol úp xuống ($a = -2 < 0$).",
+      "Thay $x = 10$ vào $S(x) = 10(40 - 20)$."
+    ],
+    "solution": {
+      "text": "$S(x) = -2x^2 + 40x = -2(x-10)^2 + 200 \\le 200$. Đạt lớn nhất $200\\text{ m}^2$ khi rộng $10$ m, dài $20$ m.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Tuyệt vời! (Đừng nhầm với rào 4 cạnh ra hình vuông $10\\times 10 = 100\\text{ m}^2$).",
+      "diagnostic_explanation": "Chú ý chữ **áp vào bức tường** $\\Rightarrow$ chỉ có $1$ chiều dài!"
+    }
+  },
+  {
+    "id": "v2_g10_b16_lf_2",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g10-b16",
+    "stage": 2,
+    "metadata": {
+      "id6": "0D6V2-9",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "van_dung",
+      "content_focus": "ham_so_bac_hai",
+      "xp_reward": 18,
+      "source": "SGK KNTT 2026 - Bài 16",
+      "error_tags": [
+        "quy_dao_parabol"
+      ],
+      "node_role": "leapfrog"
+    },
+    "prompt": {
+      "text": "Một quả bóng được đá lên với độ cao $h(t) = -5t^2 + 10t + 1{,}5$ ($h$ tính bằng mét, $t$ bằng giây). Hỏi sau bao lâu bóng đạt **độ cao lớn nhất** và độ cao đó bằng bao nhiêu?",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Lời giải điền khuyết",
+        "lines": [
+          {
+            "text": "Vì $a = -5 < 0$, độ cao lớn nhất đạt tại thời điểm đỉnh $t_I = -\\dfrac{10}{2(-5)} = \\placeholder[s1]{}$ (giây)."
+          },
+          {
+            "text": "Độ cao lớn nhất là $h_{\\max} = h(1) = -5 + 10 + 1{,}5 = \\placeholder[s2]{}$ (m)."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "1"
+            ],
+            "bank": [
+              "1",
+              "2",
+              "6{,}5",
+              "5"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "6{,}5"
+            ],
+            "bank": [
+              "1",
+              "2",
+              "6{,}5",
+              "5"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Tính hoành độ đỉnh $t_I = -\\dfrac{b}{2a}$.",
+      "Thay $t = 1$ vào $h(t)$.",
+      "Điền 2 ô."
+    ],
+    "solution": {
+      "text": "$t_I = 1$ s; $h_{\\max} = h(1) = 6{,}5$ m.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! Rất nhanh gọn với công thức đỉnh parabol.",
+      "diagnostic_explanation": "Đừng quên cộng thêm độ cao ban đầu $1{,}5$ m!"
+    }
+  },
+  {
+    "id": "v2_g10_b16_lf_3",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g10-b16",
+    "stage": 2,
+    "metadata": {
+      "id6": "0D6V2-10",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "van_dung",
+      "content_focus": "ham_so_bac_hai",
+      "xp_reward": 18,
+      "source": "SGK KNTT 2026 - Bài 16",
+      "error_tags": [
+        "cong_parabol"
+      ],
+      "node_role": "leapfrog"
+    },
+    "prompt": {
+      "text": "Một cổng chào hình parabol có chiều rộng chân cổng là $8$ m và chiều cao đỉnh cổng là $4$ m. Chọn hệ trục $Oxy$ sao cho **gốc $O$ tại đỉnh cổng** (cổng mở xuống dưới, phương trình $y = ax^2$). Tìm phương trình parabol và chiều cao cổng tại điểm cách trục đối xứng **$2$ m**.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Lời giải điền khuyết",
+        "lines": [
+          {
+            "text": "Với đỉnh tại $O(0; 0)$, chân cổng cách trục $4$ m và thấp hơn đỉnh $4$ m nên có tọa độ $(4; -4)$."
+          },
+          {
+            "text": "Thay $(4; -4)$ vào $y = ax^2$: $-4 = 16a \\iff a = \\placeholder[s1]{}$."
+          },
+          {
+            "text": "Tại $x = 2$: $y = -\\dfrac{1}{4}(2^2) = -1$, nên độ cao cổng cách mặt đất là $4 - 1 = \\placeholder[s2]{}$ (m)."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "-\\dfrac{1}{4}"
+            ],
+            "bank": [
+              "-\\dfrac{1}{4}",
+              "-1",
+              "3",
+              "1"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "3"
+            ],
+            "bank": [
+              "-\\dfrac{1}{4}",
+              "-1",
+              "3",
+              "1"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Rộng $8$ m chia đôi mỗi bên $4$ m, nên chân cổng là $(\\pm 4; -4)$.",
+      "Tính $a = -\\dfrac{4}{16}$.",
+      "Chú ý độ cao tính từ **mặt đất** là $4 - |y|$!"
+    ],
+    "solution": {
+      "text": "$a = -\\dfrac{1}{4}$, phương trình $y = -\\dfrac{1}{4}x^2$. Tại $x = 2$, $y = -1$ nên cách mặt đất $4 - 1 = 3$ m.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác! Rất nhiều học sinh dừng ở $y = -1$ mà quên lấy $4 - 1 = 3$ m.",
+      "diagnostic_explanation": "Chọn gốc tọa độ ngay tại đỉnh cổng luôn cho phương trình cực đẹp $y = ax^2$."
+    }
+  },
+  {
+    "id": "v2_g10_b16_lf_4",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g10-b16",
+    "stage": 2,
+    "metadata": {
+      "id6": "0D6V2-11",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "van_dung",
+      "content_focus": "ham_so_bac_hai",
+      "xp_reward": 18,
+      "source": "SGK KNTT 2026 - Bài 16",
+      "error_tags": [
+        "toi_uu_doanh_thu"
+      ],
+      "node_role": "leapfrog"
+    },
+    "prompt": {
+      "text": "Một rạp chiếu phim bán vé giá $100$ nghìn đồng thì trung bình có $200$ khách mỗi suất. Nếu **giảm giá vé $x$ nghìn đồng** thì lượng khách tăng thêm $4x$ người. Tìm **giá vé** để doanh thu đạt lớn nhất.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Lời giải điền khuyết",
+        "lines": [
+          {
+            "text": "Sau khi giảm giá $x$ nghìn, giá mỗi vé là $100 - x$ và số khách là $\\placeholder[s1]{}$."
+          },
+          {
+            "text": "Doanh thu: $R(x) = (100 - x)(200 + 4x) = -4x^2 + 200x + 20000$."
+          },
+          {
+            "text": "Doanh thu cực đại tại đỉnh $x_I = -\\dfrac{200}{2(-4)} = \\placeholder[s2]{}$ (nghìn đồng)."
+          },
+          {
+            "text": "Vậy **giá vé tối ưu** là $100 - 25 = \\placeholder[s3]{}$ nghìn đồng."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "200 + 4x"
+            ],
+            "bank": [
+              "200 + 4x",
+              "200 - 4x",
+              "25",
+              "50",
+              "75",
+              "125"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "25"
+            ],
+            "bank": [
+              "200 + 4x",
+              "200 - 4x",
+              "25",
+              "50",
+              "75",
+              "125"
+            ]
+          },
+          "s3": {
+            "accepted": [
+              "75"
+            ],
+            "bank": [
+              "200 + 4x",
+              "200 - 4x",
+              "25",
+              "50",
+              "75",
+              "125"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Giảm giá $x$ nghìn thì số khách tăng thêm $4x$.",
+      "Khai triển $(100 - x)(200 + 4x) = 20000 + 400x - 200x - 4x^2$.",
+      "Đề hỏi **giá vé** ($100 - x$), không hỏi mức giảm $x$!"
+    ],
+    "solution": {
+      "text": "$x_I = 25$ nghìn đồng. Giá vé tối ưu là $100 - 25 = 75$ nghìn đồng (doanh thu $R_{\\max} = 22{,}5$ triệu đồng).",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Quá hay! Đọc kỹ câu hỏi \"giá vé\" hay \"mức giảm\" để không mất điểm oan.",
+      "diagnostic_explanation": "Kiểm tra nhanh: $75 \\times 300 = 22\\,500$ nghìn đồng $> 100 \\times 200 = 20\\,000$ nghìn đồng!"
+    }
+  },
+  {
+    "id": "v2_g10_b16_lf_5",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g10-b16",
+    "stage": 2,
+    "metadata": {
+      "id6": "0D6V2-12",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "van_dung",
+      "content_focus": "ham_so_bac_hai",
+      "xp_reward": 18,
+      "source": "SGK KNTT 2026 - Bài 16",
+      "error_tags": [
+        "toi_uu_dien_tich"
+      ],
+      "node_role": "leapfrog"
+    },
+    "prompt": {
+      "text": "Trong các cặp số thực $(x; y)$ có **tổng bằng $16$** ($x + y = 16$), tìm **tích lớn nhất** của chúng.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Lời giải điền khuyết",
+        "lines": [
+          {
+            "text": "Rút $y = 16 - x$, biểu diễn tích $P(x) = x(16 - x) = -x^2 + \\placeholder[s1]{}x$."
+          },
+          {
+            "text": "Vì $a = -1 < 0$, $P(x)$ đạt giá trị lớn nhất tại $x_I = \\placeholder[s2]{}$."
+          },
+          {
+            "text": "Vậy tích lớn nhất là $P_{\\max} = 8 \\cdot (16 - 8) = \\placeholder[s3]{}$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "16"
+            ],
+            "bank": [
+              "8",
+              "16",
+              "32"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "8"
+            ],
+            "bank": [
+              "4",
+              "8",
+              "16"
+            ]
+          },
+          "s3": {
+            "accepted": [
+              "64"
+            ],
+            "bank": [
+              "32",
+              "64",
+              "128"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Biểu diễn $P$ theo một biến $x$.",
+      "Tìm hoành độ đỉnh $x_I = -\\dfrac{16}{-2} = 8$.",
+      "Tính $8 \\cdot 8$."
+    ],
+    "solution": {
+      "text": "$P(x) = -x^2 + 16x = -(x - 8)^2 + 64 \\le 64$. Tích lớn nhất bằng $64$ khi $x = y = 8$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! Đúng với tinh thần BĐT AM–GM: tổng không đổi thì tích lớn nhất khi hai số bằng nhau.",
+      "diagnostic_explanation": "Thử kiểm chứng cặp lệch: $7\\cdot 9 = 63 < 64$."
+    }
+  },
+  {
+    "id": "v2_g10_b16_lf_6",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g10-b16",
+    "stage": 2,
+    "metadata": {
+      "id6": "0D6V2-13",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "van_dung",
+      "content_focus": "ham_so_bac_hai",
+      "xp_reward": 18,
+      "source": "SGK KNTT 2026 - Bài 16",
+      "error_tags": [
+        "cong_parabol"
+      ],
+      "node_role": "leapfrog"
+    },
+    "prompt": {
+      "text": "Một cây cầu treo có dây cáp chính dạng parabol nối hai đỉnh tháp cao $20$ m cách nhau $100$ m; điểm thấp nhất của dây cáp nằm ở giữa cầu, cao **$4$ m** so với mặt cầu. Đặt gốc $O$ tại trung điểm cầu (mặt cầu là trục $Ox$), viết phương trình parabol của dây cáp.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Lời giải điền khuyết",
+        "lines": [
+          {
+            "text": "Điểm thấp nhất ở giữa cầu có tọa độ $I(0; \\placeholder[s1]{})$, nên parabol có dạng $y = ax^2 + 4$."
+          },
+          {
+            "text": "Đỉnh tháp bên phải có tọa độ $(50; 20)$. Thay vào phương trình: $20 = 2500a + 4 \\iff 2500a = \\placeholder[s2]{}$."
+          },
+          {
+            "text": "Vậy $a = \\dfrac{16}{2500} = \\placeholder[s3]{}$ (tức $y = 0{,}0064x^2 + 4$)."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "4"
+            ],
+            "bank": [
+              "4",
+              "0",
+              "16",
+              "20",
+              "\\dfrac{4}{625}",
+              "\\dfrac{1}{625}"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "16"
+            ],
+            "bank": [
+              "4",
+              "0",
+              "16",
+              "20",
+              "\\dfrac{4}{625}",
+              "\\dfrac{1}{625}"
+            ]
+          },
+          "s3": {
+            "accepted": [
+              "\\dfrac{4}{625}"
+            ],
+            "bank": [
+              "4",
+              "0",
+              "16",
+              "20",
+              "\\dfrac{4}{625}",
+              "\\dfrac{1}{625}"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Khoảng cách hai tháp $100$ m $\\Rightarrow$ mỗi bên $50$ m.",
+      "Chuyển $4$ sang trái: $20 - 4 = 16$.",
+      "Rút gọn $\\dfrac{16}{2500}$ cho $4$."
+    ],
+    "solution": {
+      "text": "Dây cáp qua đỉnh $I(0;4)$ và $(50;20) \\Rightarrow 2500a = 16 \\iff a = \\dfrac{4}{625} = 0{,}0064$. Vậy $y = \\dfrac{4}{625}x^2 + 4$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! Đã làm chủ kỹ năng chọn hệ trục tối ưu cho bài thực tế.",
+      "diagnostic_explanation": "Kiểm tra $x = 50$: $\\dfrac{4}{625}\\cdot 2500 + 4 = 16 + 4 = 20$ m."
+    }
+  },
+  {
+    "id": "v2_g10_b16_lf_7",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g10-b16",
+    "stage": 2,
+    "metadata": {
+      "id6": "0D6V2-14",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "van_dung",
+      "content_focus": "ham_so_bac_hai",
+      "xp_reward": 18,
+      "source": "SGK KNTT 2026 - Bài 16",
+      "error_tags": [
+        "toi_uu_doanh_thu"
+      ],
+      "node_role": "leapfrog"
+    },
+    "prompt": {
+      "text": "Lợi nhuận (triệu đồng) khi sản xuất $x$ nghìn sản phẩm là $L(x) = -x^2 + 14x - 24$ ($x > 0$). Tìm **mức sản lượng** để lợi nhuận tối đa và **lợi nhuận tối đa** đó.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Lời giải điền khuyết",
+        "lines": [
+          {
+            "text": "Vì $a = -1 < 0$, lợi nhuận lớn nhất đạt tại $x_I = -\\dfrac{14}{2(-1)} = \\placeholder[s1]{}$ (nghìn sản phẩm)."
+          },
+          {
+            "text": "Thay $x = 7$: $L_{\\max} = -49 + 98 - 24 = \\placeholder[s2]{}$ (triệu đồng)."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "7"
+            ],
+            "bank": [
+              "7",
+              "14",
+              "25",
+              "49"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "25"
+            ],
+            "bank": [
+              "7",
+              "14",
+              "25",
+              "49"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Tính hoành độ đỉnh $x_I = 7$.",
+      "Tính $-7^2 + 14(7) - 24 = 49 - 24$.",
+      "Chú ý dấu trừ trước $7^2$ là $-(7^2) = -49$."
+    ],
+    "solution": {
+      "text": "$x_I = 7$ nghìn sản phẩm; $L_{\\max} = L(7) = 25$ triệu đồng.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! Cẩn thận không tính nhầm $(-7)^2 = +49$.",
+      "diagnostic_explanation": "Rất nhiều bạn bấm máy thiếu dấu ngoặc: $-x^2$ tại $x=7$ là $-49$, không phải $+49$!"
+    }
+  },
+  {
+    "id": "v2_g10_b16_s3_1",
+    "type": "spot_the_mistake",
+    "status": "published",
+    "topic_id": "g10-b16",
+    "stage": 3,
+    "metadata": {
+      "id6": "0D6V2-15",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "van_dung",
+      "content_focus": "ham_so_bac_hai",
+      "xp_reward": 20,
+      "source": "SGK KNTT 2026 - Bài 16",
+      "error_tags": [
+        "nham_dinh"
+      ]
+    },
+    "prompt": {
+      "text": "Tìm tọa độ đỉnh của parabol $y = -x^2 + 4x - 1$. **Bài giải này sai từ bước nào?**",
+      "assets": []
+    },
+    "interaction_data": {
+      "solution_lines": [
+        {
+          "id": "l1",
+          "content": "Xác định các hệ số: $a = -1,\\; b = 4,\\; c = -1$."
+        },
+        {
+          "id": "l2",
+          "content": "Hoành độ đỉnh: $x_I = -\\dfrac{b}{2a} = -\\dfrac{4}{2(-1)} = 2$."
+        },
+        {
+          "id": "l3",
+          "content": "Tung độ đỉnh: $y_I = (-2)^2 + 4(2) - 1 = 4 + 8 - 1 = 11$."
+        },
+        {
+          "id": "l4",
+          "content": "Kết luận: đỉnh $I(2; 11)$."
+        }
+      ],
+      "mistake_line_id": "l3"
+    },
+    "socratic_hints": [
+      "Kiểm tra dòng 3: biểu thức gốc là $-x^2$ hay $(-x)^2$?",
+      "Thay $x = 2$ vào $-x^2$ phải được $-(2^2) = -4$!",
+      "Dòng 3 sai dấu bình phương."
+    ],
+    "solution": {
+      "text": "Dòng 3 sai vì tính $-2^2$ thành $(-2)^2 = +4$. Giá trị đúng là $y_I = -4 + 8 - 1 = 3$, nên đỉnh $I(2; 3)$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Bắt gọn lỗi dấu kinh điển `−x²` vs `(−x)²`!",
+      "diagnostic_explanation": "Cũng có thể kiểm tra bằng $-\\dfrac{\\Delta}{4a} = -\\dfrac{16-4}{-4} = 3$."
+    }
+  },
+  {
+    "id": "v2_g10_b16_s3_2",
+    "type": "spot_the_mistake",
+    "status": "published",
+    "topic_id": "g10-b16",
+    "stage": 3,
+    "metadata": {
+      "id6": "0D6V2-16",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "van_dung",
+      "content_focus": "ham_so_bac_hai",
+      "xp_reward": 20,
+      "source": "SGK KNTT 2026 - Bài 16",
+      "error_tags": [
+        "tim_gtnn_gtln_doan"
+      ]
+    },
+    "prompt": {
+      "text": "Tìm giá trị nhỏ nhất của hàm số $y = x^2 - 2x + 3$ trên đoạn $[2; 4]$. **Bài giải này sai từ bước nào?**",
+      "assets": []
+    },
+    "interaction_data": {
+      "solution_lines": [
+        {
+          "id": "l1",
+          "content": "Ta có $a = 1 > 0$, hoành độ đỉnh $x_I = -\\dfrac{-2}{2} = 1$."
+        },
+        {
+          "id": "l2",
+          "content": "Tính tung độ đỉnh: $y_I = 1^2 - 2(1) + 3 = 2$."
+        },
+        {
+          "id": "l3",
+          "content": "Vì $a > 0$, kết luận giá trị nhỏ nhất trên $[2; 4]$ là $y_{\\min} = 2$."
+        }
+      ],
+      "mistake_line_id": "l3"
+    },
+    "socratic_hints": [
+      "Kiểm tra xem $x_I = 1$ có nằm trong đoạn $[2; 4]$ không!",
+      "Hàm số đồng biến trên $[2; 4]$ nên GTNN đạt ở $x = 2$.",
+      "Dòng 3 kết luận vội bằng tung độ đỉnh."
+    ],
+    "solution": {
+      "text": "Dòng 3 sai vì $x_I = 1 \\notin [2; 4]$. Trên $[2; 4]$ hàm đồng biến nên $y_{\\min} = f(2) = 4 - 4 + 3 = 3$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Bắt lỗi quá chuẩn! Không bao giờ bỏ qua bước so $x_I \\in [p; q]$.",
+      "diagnostic_explanation": "Chỉ khi $x_I$ **thuộc** đoạn $[p; q]$ mới được lấy $y_I$ làm cực trị!"
+    }
+  },
+  {
+    "id": "v2_g10_b16_s3_3",
+    "type": "spot_the_mistake",
+    "status": "published",
+    "topic_id": "g10-b16",
+    "stage": 3,
+    "metadata": {
+      "id6": "0D6V2-17",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "van_dung",
+      "content_focus": "ham_so_bac_hai",
+      "xp_reward": 20,
+      "source": "SGK KNTT 2026 - Bài 16",
+      "error_tags": [
+        "nham_dinh"
+      ]
+    },
+    "prompt": {
+      "text": "Tìm trục đối xứng của parabol $y = 2x^2 + 6x - 5$. **Bài giải này sai từ bước nào?**",
+      "assets": []
+    },
+    "interaction_data": {
+      "solution_lines": [
+        {
+          "id": "l1",
+          "content": "Xác định $a = 2, b = 6, c = -5$."
+        },
+        {
+          "id": "l2",
+          "content": "Trục đối xứng là đường thẳng $x = -\\dfrac{b}{a} = -\\dfrac{6}{2} = -3$."
+        },
+        {
+          "id": "l3",
+          "content": "Kết luận: trục đối xứng $x = -3$."
+        }
+      ],
+      "mistake_line_id": "l2"
+    },
+    "socratic_hints": [
+      "So sánh công thức ở dòng 2 với công thức chuẩn của trục đối xứng.",
+      "Dưới mẫu là $a$ hay $2a$?",
+      "Dòng 2 thiếu số $2$ dưới mẫu!"
+    ],
+    "solution": {
+      "text": "Dòng 2 sai vì viết thiếu số $2$ dưới mẫu. Đúng phải là $x = -\\dfrac{b}{2a} = -\\dfrac{6}{4} = -\\dfrac{3}{2}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! Rất nhiều học sinh nhầm với tổng hai nghiệm Vi-ét $-\\dfrac{b}{a}$.",
+      "diagnostic_explanation": "Mẹo nhớ: trục đối xứng là **trung điểm** hai nghiệm nên phải chia $2$: $-\\dfrac{b}{2a}$."
+    }
+  },
+  {
+    "id": "v2_g10_b16_s3_4",
+    "type": "counterexample_hunter",
+    "status": "published",
+    "topic_id": "g10-b16",
+    "stage": 3,
+    "metadata": {
+      "id6": "0D6V2-18",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "van_dung",
+      "content_focus": "ham_so_bac_hai",
+      "xp_reward": 20,
+      "source": "SGK KNTT 2026 - Bài 16",
+      "error_tags": [
+        "phan_vi_du"
+      ]
+    },
+    "prompt": {
+      "text": "Chọn **phản ví dụ** bác bỏ mệnh đề sai: *\"Mọi parabol $y = ax^2 + bx + c$ ($a \\ne 0$) đều cắt trục hoành $Ox$ tại ít nhất một điểm.\"*",
+      "assets": []
+    },
+    "interaction_data": {
+      "candidates": [
+        {
+          "id": "c1",
+          "content": "$y = x^2 + 1$",
+          "is_counterexample": true
+        },
+        {
+          "id": "c2",
+          "content": "$y = x^2 - 4$",
+          "is_counterexample": false
+        },
+        {
+          "id": "c3",
+          "content": "$y = x^2 - 2x + 1$",
+          "is_counterexample": false
+        },
+        {
+          "id": "c4",
+          "content": "$y = -x^2 + 2x$",
+          "is_counterexample": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Cần tìm parabol không có nghiệm thực nào cho $y = 0$.",
+      "Với $y = x^2 + 1$, ta luôn có $y \\ge 1 > 0$ mọi $x$.",
+      "Chọn c1."
+    ],
+    "solution": {
+      "text": "Parabol $y = x^2 + 1$ có đỉnh $I(0;1)$ và quay lên nên nằm hoàn toàn phía trên trục $Ox$ (vô nghiệm $y=0$). Ba parabol còn lại đều cắt hoặc tiếp xúc $Ox$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Phản ví dụ siêu đẹp và rõ ràng!",
+      "diagnostic_explanation": "Cắt $Ox$ $\\iff$ phương trình $ax^2 + bx + c = 0$ có nghiệm ($\\Delta \\ge 0$)."
+    }
+  },
+  {
+    "id": "v2_g10_b16_s3_5",
+    "type": "noise_filter_sufficiency",
+    "status": "published",
+    "topic_id": "g10-b16",
+    "stage": 3,
+    "metadata": {
+      "id6": "0D6V2-19",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "van_dung",
+      "content_focus": "ham_so_bac_hai",
+      "xp_reward": 20,
+      "source": "SGK KNTT 2026 - Bài 16",
+      "error_tags": [
+        "loc_nhieu"
+      ]
+    },
+    "prompt": {
+      "text": "Để **tìm trục đối xứng** của parabol $y = ax^2 + bx + c$ ($a \\ne 0$), hãy chọn **đúng các dữ kiện cần thiết** (bỏ qua dữ kiện nhiễu):",
+      "assets": []
+    },
+    "interaction_data": {
+      "segments": [
+        {
+          "id": "d1",
+          "text": "Giá trị hệ số $a$ (đứng trước $x^2$).",
+          "is_essential": true
+        },
+        {
+          "id": "d2",
+          "text": "Giá trị hệ số $b$ (đứng trước $x$).",
+          "is_essential": true
+        },
+        {
+          "id": "d3",
+          "text": "Giá trị hệ số tự do $c$.",
+          "is_essential": false
+        },
+        {
+          "id": "d4",
+          "text": "Tọa độ giao điểm với trục tung $Oy$.",
+          "is_essential": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Nhìn công thức trục đối xứng $x = -\\dfrac{b}{2a}$.",
+      "Hằng số $c$ chỉ dịch chuyển parabol lên/xuống, không đổi trục đối xứng!",
+      "Chọn đúng 2 dữ kiện."
+    ],
+    "solution": {
+      "text": "Chỉ cần $a$ và $b$. Việc thay đổi $c$ chỉ tịnh tiến đồ thị dọc theo trục $Oy$, trục đối xứng giữ nguyên.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Lọc nhiễu chuẩn xác!",
+      "diagnostic_explanation": "Tất cả parabol $y = 2x^2 - 4x + c$ đều có chung trục đối xứng $x = 1$."
+    }
+  },
+  {
+    "id": "v2_g10_b16_s3_6",
+    "type": "ordering_steps",
+    "status": "published",
+    "topic_id": "g10-b16",
+    "stage": 3,
+    "metadata": {
+      "id6": "0D6V2-20",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "van_dung",
+      "content_focus": "ham_so_bac_hai",
+      "xp_reward": 20,
+      "source": "SGK KNTT 2026 - Bài 16",
+      "error_tags": [
+        "quy_trinh_ve_parabol"
+      ]
+    },
+    "prompt": {
+      "text": "Sắp xếp đúng thứ tự $4$ bước để **khảo sát và vẽ đồ thị parabol $y = ax^2 + bx + c$**:",
+      "assets": []
+    },
+    "interaction_data": {
+      "steps": [
+        {
+          "id": "st1",
+          "content": "Xác định tọa độ đỉnh $I\\left(-\\dfrac{b}{2a}; -\\dfrac{\\Delta}{4a}\\right)$ và trục đối xứng $x = -\\dfrac{b}{2a}$."
+        },
+        {
+          "id": "st2",
+          "content": "Xác định chiều bề lõm dựa vào dấu hệ số $a$ và lập bảng biến thiên."
+        },
+        {
+          "id": "st3",
+          "content": "Lập bảng giá trị (thêm giao với $Oy, Ox$ và các điểm đối xứng qua trục)."
+        },
+        {
+          "id": "st4",
+          "content": "Biểu diễn các điểm lên mặt phẳng tọa độ và vẽ đường parabol trơn qua các điểm."
+        }
+      ],
+      "correct_order": [
+        "st1",
+        "st2",
+        "st3",
+        "st4"
+      ]
+    },
+    "socratic_hints": [
+      "Bước 1 luôn là tìm đỉnh và trục đối xứng.",
+      "Sau đó xét hướng bề lõm / BBT.",
+      "Rồi lấy thêm điểm đối xứng và vẽ đồ thị."
+    ],
+    "solution": {
+      "text": "Thứ tự chuẩn SGK: Đỉnh & trục $\\to$ Bề lõm & BBT $\\to$ Điểm đặc biệt/đối xứng $\\to$ Vẽ parabol.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Quy trình mạch lạc 100%!",
+      "diagnostic_explanation": "Lấy ít nhất 5 điểm đối xứng qua trục để vẽ parabol thật cân đối."
+    }
+  },
+  {
+    "id": "v2_g10_b16_s3_7",
+    "type": "bucket_sorting",
+    "status": "published",
+    "topic_id": "g10-b16",
+    "stage": 3,
+    "metadata": {
+      "id6": "0D6V2-21",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "van_dung",
+      "content_focus": "ham_so_bac_hai",
+      "xp_reward": 20,
+      "source": "SGK KNTT 2026 - Bài 16",
+      "error_tags": [
+        "nham_so_giao_diem"
+      ]
+    },
+    "prompt": {
+      "text": "Phân loại các parabol sau theo **số giao điểm với trục hoành $Ox$**:",
+      "assets": []
+    },
+    "interaction_data": {
+      "buckets": [
+        {
+          "id": "two",
+          "label": "Cắt Ox tại 2 điểm"
+        },
+        {
+          "id": "zero",
+          "label": "Không cắt Ox (0 điểm)"
+        }
+      ],
+      "items": [
+        {
+          "id": "m1",
+          "content": "$y = x^2 - 1$",
+          "correct_bucket_id": "two"
+        },
+        {
+          "id": "m2",
+          "content": "$y = x^2 + 4$",
+          "correct_bucket_id": "zero"
+        },
+        {
+          "id": "m3",
+          "content": "$y = -x^2 - 2$",
+          "correct_bucket_id": "zero"
+        },
+        {
+          "id": "m4",
+          "content": "$y = -x^2 + 9$",
+          "correct_bucket_id": "two"
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Cho $y = 0$ xem có nghiệm thực không.",
+      "$x^2 + 4 > 0$ và $-x^2 - 2 < 0$ đều vô nghiệm.",
+      "Xếp đúng 4 thẻ."
+    ],
+    "solution": {
+      "text": "Cắt $Ox$ 2 điểm: $x^2-1$ ($\\pm 1$), $-x^2+9$ ($\\pm 3$). Không cắt $Ox$: $x^2+4$, $-x^2-2$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác! (Dấu hiệu nhanh: $a$ và $c$ trái dấu thì luôn cắt $Ox$ tại 2 điểm!).",
+      "diagnostic_explanation": "Dùng $y = 0$ hoặc dấu của $y_I$ cùng chiều $a$ để kiểm tra cực nhanh."
+    }
+  },
+  {
+    "id": "v2_g10_b16_s4_1",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g10-b16",
+    "stage": 4,
+    "metadata": {
+      "id6": "0D6C2-1",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "van_dung_cao",
+      "content_focus": "ham_so_bac_hai",
+      "xp_reward": 25,
+      "source": "Đề phát triển Bài 16 - Tham số m",
+      "error_tags": [
+        "tham_so_m"
+      ]
+    },
+    "prompt": {
+      "text": "Tìm tham số $m$ để hàm số bậc hai $y = x^2 - 2mx + 3$ **đồng biến trên khoảng $(2; +\\infty)$**.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Lời giải điền khuyết",
+        "lines": [
+          {
+            "text": "Vì $a = 1 > 0$ và hoành độ đỉnh là $x_I = \\placeholder[s1]{}$, nên hàm đồng biến trên $(m; +\\infty)$."
+          },
+          {
+            "text": "Để hàm đồng biến trên $(2; +\\infty)$, ta cần $(2; +\\infty) \\subset (m; +\\infty)$, tức $m \\le \\placeholder[s2]{}$."
+          },
+          {
+            "text": "Vậy tất cả giá trị thỏa mãn là $\\placeholder[s3]{}$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "m"
+            ],
+            "bank": [
+              "m",
+              "2m",
+              "2",
+              "-2",
+              "m \\le 2",
+              "m \\ge 2"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "2"
+            ],
+            "bank": [
+              "m",
+              "2m",
+              "2",
+              "-2",
+              "m \\le 2",
+              "m \\ge 2"
+            ]
+          },
+          "s3": {
+            "accepted": [
+              "m \\le 2"
+            ],
+            "bank": [
+              "m",
+              "2m",
+              "2",
+              "-2",
+              "m \\le 2",
+              "m \\ge 2"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Tính $x_I = -\\dfrac{-2m}{2} = m$.",
+      "Vẽ trục số: muốn khoảng $(2; +\\infty)$ nằm hoàn toàn bên phải đỉnh $m$ thì $m \\le 2$.",
+      "Kiểm tra $m = 2$: hàm đồng biến đúng trên $(2; +\\infty)$ (nhận!)."
+    ],
+    "solution": {
+      "text": "$x_I = m$. Hàm đồng biến trên $(m;+\\infty)$ chứa $(2;+\\infty) \\iff m \\le 2$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! Chú ý bài này **lấy được dấu $=$** ($m = 2$).",
+      "diagnostic_explanation": "Mẹo không bao giờ ngược: luôn vẽ nhanh khoảng $(m; +\\infty)$ chứa $(2; +\\infty)$."
+    }
+  },
+  {
+    "id": "v2_g10_b16_s4_2",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g10-b16",
+    "stage": 4,
+    "metadata": {
+      "id6": "0D6C2-2",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "van_dung_cao",
+      "content_focus": "ham_so_bac_hai",
+      "xp_reward": 25,
+      "source": "Đề phát triển Bài 16 - Tham số m",
+      "error_tags": [
+        "tham_so_m"
+      ]
+    },
+    "prompt": {
+      "text": "Tìm tham số $m$ để parabol $(P): y = -x^2 + 4x + m$ có **giá trị lớn nhất trên $\\mathbb{R}$ bằng $7$**.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Lời giải điền khuyết",
+        "lines": [
+          {
+            "text": "Vì $a = -1 < 0$, giá trị lớn nhất đạt tại đỉnh $x_I = -\\dfrac{4}{2(-1)} = \\placeholder[s1]{}$."
+          },
+          {
+            "text": "Tung độ đỉnh: $y_I = f(2) = -4 + 8 + m = \\placeholder[s2]{}$."
+          },
+          {
+            "text": "Theo đề bài: $m + 4 = 7 \\iff m = \\placeholder[s3]{}$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "2"
+            ],
+            "bank": [
+              "2",
+              "-2",
+              "m + 4",
+              "m + 12",
+              "3",
+              "-3"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "m + 4"
+            ],
+            "bank": [
+              "2",
+              "-2",
+              "m + 4",
+              "m + 12",
+              "3",
+              "-3"
+            ]
+          },
+          "s3": {
+            "accepted": [
+              "3"
+            ],
+            "bank": [
+              "2",
+              "-2",
+              "m + 4",
+              "m + 12",
+              "3",
+              "-3"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Tính $x_I = 2$.",
+      "Cẩn thận $-x^2$ tại $x = 2$ là $-4$ (không phải $+4$).",
+      "Giải $m + 4 = 7$."
+    ],
+    "solution": {
+      "text": "$x_I = 2$, $y_{\\max} = f(2) = 4 + m = 7 \\iff m = 3$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác! Rất nhanh gọn và sạch lỗi dấu.",
+      "diagnostic_explanation": "Kiểm tra lại $y = -x^2 + 4x + 3 = -(x - 2)^2 + 7 \\le 7$."
+    }
+  },
+  {
+    "id": "v2_g10_b16_s4_3",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g10-b16",
+    "stage": 4,
+    "metadata": {
+      "id6": "0D6C2-3",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "van_dung_cao",
+      "content_focus": "ham_so_bac_hai",
+      "xp_reward": 25,
+      "source": "Đề phát triển Bài 16 - Tham số m",
+      "error_tags": [
+        "tham_so_m"
+      ]
+    },
+    "prompt": {
+      "text": "Tìm tham số $m$ để đường thẳng $d: y = 2x + m$ **tiếp xúc** với parabol $(P): y = x^2 - 2x + 5$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Lời giải điền khuyết",
+        "lines": [
+          {
+            "text": "Phương trình hoành độ giao điểm: $x^2 - 2x + 5 = 2x + m \\iff x^2 - 4x + (5 - m) = 0$."
+          },
+          {
+            "text": "Để $d$ tiếp xúc với $(P)$, phương trình phải có **nghiệm kép**, tức $\\Delta' = 0$."
+          },
+          {
+            "text": "Tính $\\Delta' = (-2)^2 - (5 - m) = m - \\placeholder[s1]{} = 0 \\iff m = \\placeholder[s2]{}$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "1"
+            ],
+            "bank": [
+              "1",
+              "4",
+              "-1",
+              "2"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "1"
+            ],
+            "bank": [
+              "1",
+              "4",
+              "-1",
+              "2"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Chuyển $2x + m$ sang vế trái được $x^2 - 4x + (5 - m) = 0$.",
+      "Tính $\\Delta' = 4 - 5 + m = m - 1$.",
+      "Cho $\\Delta' = 0$."
+    ],
+    "solution": {
+      "text": "$\\Delta' = 4 - (5 - m) = m - 1 = 0 \\iff m = 1$. (Khi đó tiếp điểm là $(2; 5)$).",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! Tiếp xúc $\\iff$ phương trình hoành độ có nghiệm kép ($\\Delta = 0$).",
+      "diagnostic_explanation": "Kiểm tra lại với $m=1$: $x^2-4x+4=(x-2)^2=0$ có nghiệm kép $x=2$!"
+    }
+  },
+  {
+    "id": "v2_g10_b16_s4_4",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g10-b16",
+    "stage": 4,
+    "metadata": {
+      "id6": "0D6C2-4",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "van_dung_cao",
+      "content_focus": "ham_so_bac_hai",
+      "xp_reward": 25,
+      "source": "SGK KNTT 2026 - Bài 16",
+      "error_tags": [
+        "tim_tgt"
+      ]
+    },
+    "prompt": {
+      "text": "Tìm **giá trị nhỏ nhất** của hàm số $y = (x^2 - 2x)^2 - 2(x^2 - 2x) + 4$ trên $\\mathbb{R}$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Lời giải điền khuyết",
+        "lines": [
+          {
+            "text": "Đặt ẩn phụ $t = x^2 - 2x = (x - 1)^2 - 1$, suy ra điều kiện $t \\ge \\placeholder[s1]{}$."
+          },
+          {
+            "text": "Hàm trở thành $g(t) = t^2 - 2t + 4$ với $t \\ge -1$. Hoành độ đỉnh $t_I = 1 \\ge -1$ (nhận)."
+          },
+          {
+            "text": "Vậy $y_{\\min} = g(1) = 1 - 2 + 4 = \\placeholder[s2]{}$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "-1"
+            ],
+            "bank": [
+              "-1",
+              "0",
+              "3",
+              "7"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "3"
+            ],
+            "bank": [
+              "-1",
+              "0",
+              "3",
+              "7"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Hoàn thành bình phương $x^2 - 2x = (x - 1)^2 - 1 \\ge -1$.",
+      "Kiểm tra xem đỉnh $t_I = 1$ có thỏa mãn $t \\ge -1$ không.",
+      "Tính $g(1)$."
+    ],
+    "solution": {
+      "text": "Đặt $t = x^2 - 2x \\ge -1$. $g(t) = (t-1)^2 + 3 \\ge 3$, đạt bằng $3$ khi $t = 1$ (tức $x = 1 \\pm \\sqrt{2}$). Vậy $y_{\\min} = 3$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Tuyệt kỹ đặt ẩn phụ siêu mượt! (Luôn kiểm tra điều kiện của $t$!).",
+      "diagnostic_explanation": "Rất nhiều bài nâng cao cho $t_I$ nằm ngoài miền của $t$ — luôn check $t_I$ trước."
+    }
+  },
+  {
+    "id": "v2_g10_b16_s4_5",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g10-b16",
+    "stage": 4,
+    "metadata": {
+      "id6": "0D6C2-5",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "van_dung_cao",
+      "content_focus": "ham_so_bac_hai",
+      "xp_reward": 25,
+      "source": "SGK KNTT 2026 - Bài 16",
+      "error_tags": [
+        "xac_dinh_parabol"
+      ]
+    },
+    "prompt": {
+      "text": "Biết parabol $(P): y = ax^2 + bx + c$ cắt $Oy$ tại $(0; 2)$, đạt GTNN bằng $-2$ và đi qua $M(4; 2)$. Tính tổng $a + b + c$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Lời giải điền khuyết",
+        "lines": [
+          {
+            "text": "Hai điểm $(0; 2)$ và $(4; 2)$ có cùng tung độ nên trục đối xứng là $x_I = \\dfrac{0 + 4}{2} = \\placeholder[s1]{}$."
+          },
+          {
+            "text": "Vì GTNN bằng $-2$ nên đỉnh là $I(2; -2)$, dạng đỉnh $y = a(x - 2)^2 - 2$."
+          },
+          {
+            "text": "Thay $(0; 2)$: $2 = 4a - 2 \\iff a = \\placeholder[s2]{}$. Suy ra $y = (x - 2)^2 - 2 = x^2 - 4x + 2$."
+          },
+          {
+            "text": "Tổng $a + b + c = f(1) = 1 - 4 + 2 = \\placeholder[s3]{}$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "2"
+            ],
+            "bank": [
+              "1",
+              "2",
+              "4"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "1"
+            ],
+            "bank": [
+              "1",
+              "2",
+              "-1"
+            ]
+          },
+          "s3": {
+            "accepted": [
+              "-1"
+            ],
+            "bank": [
+              "-1",
+              "1",
+              "3"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Tận dụng ngay tính đối xứng của $(0;2)$ và $(4;2)$ để lấy $x_I = 2$.",
+      "Thế $(0; 2)$ vào dạng đỉnh $y = a(x - 2)^2 - 2$.",
+      "Nhớ mẹo: $a + b + c = f(1)$!"
+    ],
+    "solution": {
+      "text": "$I(2;-2)$, $a=1 \\Rightarrow y=x^2-4x+2 \\Rightarrow a+b+c = 1-4+2 = -1$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Quá đẹp! Gần như không cần giải hệ phương trình nào.",
+      "diagnostic_explanation": "Kiểm chứng nhanh: $f(1) = (1-2)^2 - 2 = -1$."
+    }
+  },
+  {
+    "id": "v2_g10_b16_s4_6",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g10-b16",
+    "stage": 4,
+    "metadata": {
+      "id6": "0D6C2-6",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "van_dung_cao",
+      "content_focus": "ham_so_bac_hai",
+      "xp_reward": 25,
+      "source": "SGK KNTT 2026 - Bài 16",
+      "error_tags": [
+        "tim_gtnn_gtln_doan"
+      ]
+    },
+    "prompt": {
+      "text": "Biết hàm số $y = x^2 - 2x + c$ có **giá trị lớn nhất trên đoạn $[0; 3]$ bằng $6$**. Tìm giá trị của hằng số $c$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Lời giải điền khuyết",
+        "lines": [
+          {
+            "text": "Hoành độ đỉnh $x_I = 1 \\in [0; 3]$ và $a = 1 > 0$."
+          },
+          {
+            "text": "So sánh tại hai đầu mút: $f(0) = c$, $f(3) = \\placeholder[s1]{}$, còn tại đỉnh $f(1) = c - 1$."
+          },
+          {
+            "text": "Vì $c + 3$ lớn nhất trong 3 số, cho $c + 3 = 6 \\iff c = \\placeholder[s2]{}$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "c + 3"
+            ],
+            "bank": [
+              "c + 3",
+              "c - 3",
+              "3",
+              "9"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "3"
+            ],
+            "bank": [
+              "c + 3",
+              "c - 3",
+              "3",
+              "9"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Tính $f(3) = 9 - 6 + c = c + 3$.",
+      "Trong 3 số $c-1 < c < c+3$, số lớn nhất rõ ràng là $c + 3$.",
+      "Giải $c + 3 = 6$."
+    ],
+    "solution": {
+      "text": "$f(1)=c-1, f(0)=c, f(3)=c+3$. Do đó $y_{\\max} = c + 3 = 6 \\iff c = 3$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! (Và GTNN trên $[0; 3]$ là $f(1) = 2$).",
+      "diagnostic_explanation": "Nếu đề hỏi GTNN trên $[0;3]$ thì mới cho $f(1) = c - 1$!"
+    }
+  },
+  {
+    "id": "v2_g10_b16_s4_7",
+    "type": "swipe_true_false",
+    "status": "published",
+    "topic_id": "g10-b16",
+    "stage": 4,
+    "metadata": {
+      "id6": "0D6C2-7",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "van_dung_cao",
+      "content_focus": "ham_so_bac_hai",
+      "xp_reward": 25,
+      "source": "SGK KNTT 2026 - Chốt Bài 16",
+      "error_tags": [
+        "tong_hop_b16"
+      ]
+    },
+    "prompt": {
+      "text": "Cho hàm số $f(x) = x^2 - 4x + 3$. Hoàn thành tìm đỉnh $I$ rồi xét Đúng/Sai 4 mệnh đề chốt Bài 16:",
+      "assets": []
+    },
+    "interaction_data": {
+      "proof_gate": {
+        "title": "Tìm tọa độ đỉnh của $f$",
+        "lines": [
+          {
+            "text": "Hoành độ đỉnh $x_I = \\placeholder[g1]{}$; tung độ đỉnh $y_I = f(2) = \\placeholder[g2]{}$."
+          }
+        ],
+        "slots": {
+          "g1": {
+            "accepted": [
+              "2"
+            ],
+            "bank": [
+              "2",
+              "-2",
+              "-1",
+              "3"
+            ]
+          },
+          "g2": {
+            "accepted": [
+              "-1"
+            ],
+            "bank": [
+              "2",
+              "-2",
+              "-1",
+              "3"
+            ]
+          }
+        }
+      },
+      "statements": [
+        {
+          "stmt_id": "a",
+          "text": "Tập giá trị của hàm số là $T = [-1; +\\infty)$.",
+          "is_true": true
+        },
+        {
+          "stmt_id": "b",
+          "text": "Đồ thị cắt trục hoành tại hai điểm $(1; 0)$ và $(3; 0)$.",
+          "is_true": true
+        },
+        {
+          "stmt_id": "c",
+          "text": "Phương trình $f(x) = 3$ có hai nghiệm là $x = 0$ và $x = 4$.",
+          "is_true": true
+        },
+        {
+          "stmt_id": "d",
+          "text": "Hàm số nghịch biến trên khoảng $(2; +\\infty)$.",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Dạng đỉnh: $f(x) = (x - 2)^2 - 1$.",
+      "Thử $f(x) = 3 \\iff x^2 - 4x = 0$.",
+      "Vì $a = 1 > 0$, trên $(2; +\\infty)$ hàm đi lên hay đi xuống?"
+    ],
+    "solution": {
+      "text": "(a) Đúng ($T=[-1;+\\infty)$). (b) Đúng ($x^2-4x+3=0\\iff x\\in\\{1;3\\}$). (c) Đúng ($x^2-4x=0\\iff x\\in\\{0;4\\}$). (d) Sai vì $a=1>0$ nên hàm **đồng biến** trên $(2;+\\infty)$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chúc mừng! Bạn đã chinh phục trọn vẹn **Bài 16 – Hàm số bậc hai (Toán 10)**!",
+      "diagnostic_explanation": "Cẩn thận chiều mũi tên ở bên phải đỉnh: $a > 0$ thì bên phải đi **lên** (đồng biến)."
+    }
+  }
+]

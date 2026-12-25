@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 430 270" width="430" height="270" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
+  <rect width="430" height="270" rx="14" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+  <!-- Origin (180, 155), unit = 40px -->
+  <!-- Grid: x in [-4..5] => 20..380; y in [-2..4] => 235..-5 -->
+  <g stroke="#E2E8F0" stroke-width="1">
+    <line x1="60" y1="35" x2="60" y2="225"/>
+    <line x1="100" y1="35" x2="100" y2="225"/>
+    <line x1="140" y1="35" x2="140" y2="225"/>
+    <line x1="180" y1="35" x2="180" y2="225"/>
+    <line x1="220" y1="35" x2="220" y2="225"/>
+    <line x1="260" y1="35" x2="260" y2="225"/>
+    <line x1="300" y1="35" x2="300" y2="225"/>
+    <line x1="340" y1="35" x2="340" y2="225"/>
+    <line x1="380" y1="35" x2="380" y2="225"/>
+
+    <line x1="40" y1="35" x2="380" y2="35"/>
+    <line x1="40" y1="75" x2="380" y2="75"/>
+    <line x1="40" y1="115" x2="380" y2="115"/>
+    <line x1="40" y1="155" x2="380" y2="155"/>
+    <line x1="40" y1="195" x2="380" y2="195"/>
+  </g>
+
+  <!-- Axes -->
+  <line x1="32" y1="155" x2="398" y2="155" stroke="#334155" stroke-width="1.8"/>
+  <polygon points="398,155 390,150 390,160" fill="#334155"/>
+  <text x="405" y="159" font-size="13" font-style="italic" font-weight="700" fill="#334155">x</text>
+
+  <line x1="180" y1="228" x2="180" y2="20" stroke="#334155" stroke-width="1.8"/>
+  <polygon points="180,20 175,28 185,28" fill="#334155"/>
+  <text x="166" y="27" font-size="13" font-style="italic" font-weight="700" fill="#334155">y</text>
+
+  <!-- Axis labels -->
+  <g font-size="11.5" fill="#475569" font-weight="600">
+    <text x="60" y="172" text-anchor="middle">−3</text>
+    <text x="100" y="172" text-anchor="middle">−2</text>
+    <text x="140" y="172" text-anchor="middle">−1</text>
+    <text x="171" y="172" text-anchor="end">O</text>
+    <text x="220" y="172" text-anchor="middle">1</text>
+    <text x="260" y="172" text-anchor="middle">2</text>
+    <text x="300" y="172" text-anchor="middle">3</text>
+    <text x="340" y="172" text-anchor="middle">4</text>
+
+    <text x="172" y="199" text-anchor="end">−1</text>
+    <text x="172" y="119" text-anchor="end">1</text>
+    <text x="172" y="79" text-anchor="end">2</text>
+    <text x="172" y="39" text-anchor="end">3</text>
+  </g>
+
+  <!-- Dashed guides for key points -->
+  <g stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="4 3">
+    <line x1="60" y1="115" x2="60" y2="155"/>
+    <line x1="60" y1="115" x2="180" y2="115"/>
+    <line x1="140" y1="35" x2="140" y2="155"/>
+    <line x1="140" y1="35" x2="180" y2="35"/>
+    <line x1="260" y1="195" x2="260" y2="155"/>
+    <line x1="260" y1="195" x2="180" y2="195"/>
+    <line x1="340" y1="75" x2="340" y2="155"/>
+    <line x1="340" y1="75" x2="180" y2="75"/>
+  </g>
+
+  <!-- Piecewise linear graph A(-3,1) -> B(-1,3) -> C(2,-1) -> D(4,2) -->
+  <polyline points="60,115 140,35 260,195 340,75" fill="none" stroke="#1D4ED8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Endpoints & vertices -->
+  <circle cx="60" cy="115" r="5" fill="#1D4ED8" stroke="#FFFFFF" stroke-width="1.6"/>
+  <text x="51" y="106" text-anchor="end" font-size="11.5" font-weight="700" fill="#1E3A8A">A</text>
+
+  <circle cx="140" cy="35" r="5" fill="#1D4ED8" stroke="#FFFFFF" stroke-width="1.6"/>
+  <text x="140" y="25" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1E3A8A">B</text>
+
+  <circle cx="260" cy="195" r="5" fill="#1D4ED8" stroke="#FFFFFF" stroke-width="1.6"/>
+  <text x="260" y="213" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1E3A8A">C</text>
+
+  <circle cx="340" cy="75" r="5" fill="#1D4ED8" stroke="#FFFFFF" stroke-width="1.6"/>
+  <text x="351" y="72" font-size="11.5" font-weight="700" fill="#1E3A8A">D</text>
+
+  <text x="215" y="255" text-anchor="middle" font-size="12" font-weight="600" fill="#334155">Đồ thị hàm số y = f(x) trên đoạn [−3; 4]</text>
+</svg>

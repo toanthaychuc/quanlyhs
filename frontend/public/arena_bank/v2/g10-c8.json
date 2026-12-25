@@ -1,0 +1,3787 @@
+[
+  {
+    "id": "v2_g10_c8_s1_1",
+    "type": "speed_match",
+    "status": "published",
+    "topic_id": "g10-c8",
+    "stage": 1,
+    "metadata": {
+      "id6": "0D8N1-1",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "nhan_biet",
+      "content_focus": "on_tap_chuong_8",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Ôn tập chương VIII",
+      "error_tags": [
+        "nham_cong_thuc_c8"
+      ]
+    },
+    "prompt": {
+      "text": "Ghép mỗi **quy tắc / công thức của Chương VIII** với **biểu thức đúng**:",
+      "assets": []
+    },
+    "interaction_data": {
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "Công việc qua $2$ bước liên tiếp ($m$ và $n$ cách)",
+          "right": "$m \\cdot n$"
+        },
+        {
+          "id": "p2",
+          "left": "Số chỉnh hợp chập $k$ của $n$",
+          "right": "$A_n^k = \\dfrac{n!}{(n - k)!}$"
+        },
+        {
+          "id": "p3",
+          "left": "Số tổ hợp chập $k$ của $n$",
+          "right": "$C_n^k = \\dfrac{n!}{k!(n - k)!}$"
+        },
+        {
+          "id": "p4",
+          "left": "Tổng $C_n^0 + C_n^1 + \\dots + C_n^n$",
+          "right": "$2^n$"
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Liên tiếp nhiều bước $\\to$ quy tắc nhân $m \\cdot n$.",
+      "Tổ hợp chia thêm $k!$ ở mẫu so với chỉnh hợp.",
+      "Ghép đúng 4 cặp."
+    ],
+    "solution": {
+      "text": "4 trụ cột Chương VIII: quy tắc nhân ($m\\cdot n$), chỉnh hợp ($A_n^k$), tổ hợp ($C_n^k$) và tổng hệ số tổ hợp ($2^n$).",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chắc lý thuyết cả 3 bài của Chương VIII!",
+      "diagnostic_explanation": "Cả Chương VIII xoay quanh $3$ câu hỏi: **Cộng hay Nhân? Có thứ tự hay Không? Mũ $k$ là mấy?**"
+    }
+  },
+  {
+    "id": "v2_g10_c8_s1_2",
+    "type": "mcq",
+    "status": "published",
+    "topic_id": "g10-c8",
+    "stage": 1,
+    "metadata": {
+      "id6": "0D8N1-2",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "nhan_biet",
+      "content_focus": "on_tap_chuong_8",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Ôn tập chương VIII",
+      "error_tags": [
+        "phan_biet_cong_nhan"
+      ]
+    },
+    "prompt": {
+      "text": "Từ thực đơn bữa sáng trong sơ đồ hình cây ($2$ món chính, $3$ đồ uống), nếu bạn **chỉ chọn đúng $1$ món** (hoặc món chính **hoặc** đồ uống) thì có bao nhiêu cách?",
+      "assets": [
+        "/arena_bank/v2/assets/g10-b23_tree_diagram.svg"
+      ]
+    },
+    "interaction_data": {
+      "layout": "grid",
+      "options": [
+        {
+          "id": "A",
+          "text": "$5$",
+          "is_true": true
+        },
+        {
+          "id": "B",
+          "text": "$6$",
+          "is_true": false
+        },
+        {
+          "id": "C",
+          "text": "$8$",
+          "is_true": false
+        },
+        {
+          "id": "D",
+          "text": "$9$",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Đọc kỹ đề: chọn **$1$ món duy nhất**, KHÔNG phải $1$ combo!",
+      "Dùng quy tắc cộng: $2 + 3 = 5$.",
+      "Chọn A."
+    ],
+    "solution": {
+      "text": "Chỉ chọn $1$ món (hoặc món chính hoặc đồ uống) nên theo quy tắc cộng có $2 + 3 = 5$ cách.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! (Không bị bẫy nhìn sơ đồ cây rồi chọn vội $6$).",
+      "diagnostic_explanation": "Sơ đồ cây đếm **combo ($2 \\times 3 = 6$)**, còn chọn **$1$ món** là **$2 + 3 = 5$**!"
+    }
+  },
+  {
+    "id": "v2_g10_c8_s1_3",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g10-c8",
+    "stage": 1,
+    "metadata": {
+      "id6": "0D8N2-1",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "nhan_biet",
+      "content_focus": "on_tap_chuong_8",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Ôn tập chương VIII",
+      "error_tags": [
+        "cong_thuc_dac_biet_c8"
+      ]
+    },
+    "prompt": {
+      "text": "Điền vào chỗ trống công thức **xếp bàn tròn** (không đánh số ghế) và **số đường chéo** của đa giác lồi $n$ cạnh:",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "\\text{Bàn tròn: } \\placeholder[s1]{} \\qquad ; \\qquad \\text{Số đường chéo: } \\placeholder[s2]{}",
+      "slots": [
+        {
+          "slot_id": "s1",
+          "accepted_answers": [
+            "(n-1)!"
+          ]
+        },
+        {
+          "slot_id": "s2",
+          "accepted_answers": [
+            "C_n^2 - n"
+          ]
+        }
+      ],
+      "word_bank": [
+        "(n-1)!",
+        "C_n^2 - n",
+        "n!",
+        "C_n^2"
+      ]
+    },
+    "socratic_hints": [
+      "Bàn tròn cố định $1$ người làm mốc nên còn $(n - 1)!$.",
+      "Đường chéo = tổng đoạn thẳng nối $2$ đỉnh trừ đi $n$ cạnh.",
+      "Điền $(n-1)!$ và $C_n^2 - n$."
+    ],
+    "solution": {
+      "text": "Hoán vị vòng quanh $n$ phần tử: $(n - 1)!$. Số đường chéo đa giác lồi $n$ cạnh: $C_n^2 - n = \\dfrac{n(n-3)}{2}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác!",
+      "diagnostic_explanation": "Hai công thức cực kỳ hay xuất hiện trong đề kiểm tra cuối chương VIII!"
+    }
+  },
+  {
+    "id": "v2_g10_c8_s1_4",
+    "type": "swipe_true_false",
+    "status": "published",
+    "topic_id": "g10-c8",
+    "stage": 1,
+    "metadata": {
+      "id6": "0D8N2-2",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "nhan_biet",
+      "content_focus": "on_tap_chuong_8",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Ôn tập chương VIII",
+      "error_tags": [
+        "ly_thuyet_tong_hop_c8"
+      ]
+    },
+    "prompt": {
+      "text": "Xét tính **Đúng / Sai** của các mệnh đề tổng hợp Chương VIII sau:",
+      "assets": []
+    },
+    "interaction_data": {
+      "statements": [
+        {
+          "stmt_id": "a",
+          "text": "Với mọi $0 \\le k \\le n$, ta luôn có $C_n^k = C_n^{n-k}$.",
+          "is_true": true
+        },
+        {
+          "stmt_id": "b",
+          "text": "Chọn $1$ lớp trưởng và $1$ bí thư từ $30$ học sinh dùng tổ hợp $C_{30}^2$.",
+          "is_true": false
+        },
+        {
+          "stmt_id": "c",
+          "text": "Khai triển $(2x - 3)^5$ có đúng $6$ số hạng.",
+          "is_true": true
+        },
+        {
+          "stmt_id": "d",
+          "text": "Từ $\\{0; 1; 2; 3\\}$, lập được $4 \\cdot 3 = 12$ số tự nhiên có $2$ chữ số khác nhau.",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "b) Có phân chức danh $\\to$ chỉnh hợp $A_{30}^2$.",
+      "d) Chữ số hàng chục $a \\neq 0$ nên chỉ có $3 \\cdot 3 = 9$ số!",
+      "a) và c) đúng."
+    ],
+    "solution": {
+      "text": "a) Đúng. b) Sai ($A_{30}^2$). c) Đúng ($5+1=6$). d) Sai ($3\\cdot 3 = 9$).",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Xuất sắc! Bắt trúng cả 2 bẫy lý thuyết kinh điển.",
+      "diagnostic_explanation": "Nhớ kiểm tra **chữ số $0$** và **có phân vai hay không**!"
+    }
+  },
+  {
+    "id": "v2_g10_c8_s1_5",
+    "type": "mcq",
+    "status": "published",
+    "topic_id": "g10-c8",
+    "stage": 1,
+    "metadata": {
+      "id6": "0D8N2-3",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "nhan_biet",
+      "content_focus": "on_tap_chuong_8",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Ôn tập chương VIII",
+      "error_tags": [
+        "lien_he_a_c"
+      ]
+    },
+    "prompt": {
+      "text": "Từ bảng so sánh $P_3, A_3^2, C_3^2$, nếu xét tập $4$ phần tử $\\{A; B; C; D\\}$ thì cặp giá trị $(A_4^2;\\; C_4^2)$ là:",
+      "assets": [
+        "/arena_bank/v2/assets/g10-b24_p_a_c_compare.svg"
+      ]
+    },
+    "interaction_data": {
+      "layout": "grid",
+      "options": [
+        {
+          "id": "A",
+          "text": "$(12;\\; 6)$",
+          "is_true": true
+        },
+        {
+          "id": "B",
+          "text": "$(6;\\; 12)$",
+          "is_true": false
+        },
+        {
+          "id": "C",
+          "text": "$(24;\\; 6)$",
+          "is_true": false
+        },
+        {
+          "id": "D",
+          "text": "$(12;\\; 4)$",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "$A_4^2 = 4 \\cdot 3 = 12$.",
+      "$C_4^2 = \\dfrac{A_4^2}{2!} = \\dfrac{12}{2} = 6$.",
+      "Chọn A."
+    ],
+    "solution": {
+      "text": "$A_4^2 = 12$ và $C_4^2 = 6$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác!",
+      "diagnostic_explanation": "Luôn nhớ $A_n^2 = 2 \\cdot C_n^2$."
+    }
+  },
+  {
+    "id": "v2_g10_c8_s1_6",
+    "type": "bucket_sorting",
+    "status": "published",
+    "topic_id": "g10-c8",
+    "stage": 1,
+    "metadata": {
+      "id6": "0D8N3-1",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "nhan_biet",
+      "content_focus": "on_tap_chuong_8",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Ôn tập chương VIII",
+      "error_tags": [
+        "phan_loai_cong_cu_c8"
+      ]
+    },
+    "prompt": {
+      "text": "Phân loại $4$ bài toán sau vào đúng nhóm **công cụ giải chính**:",
+      "assets": []
+    },
+    "interaction_data": {
+      "buckets": [
+        {
+          "id": "b1",
+          "label": "Hoán vị / Chỉnh hợp (CÓ thứ tự)"
+        },
+        {
+          "id": "b2",
+          "label": "Tổ hợp / Nhị thức Newton"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "content": "Xếp $6$ vận động viên vào $6$ làn bơi",
+          "correct_bucket_id": "b1"
+        },
+        {
+          "id": "i2",
+          "content": "Tìm hệ số của $x^3$ trong $(x + 2)^5$",
+          "correct_bucket_id": "b2"
+        },
+        {
+          "id": "i3",
+          "content": "Lập mã khoá $3$ chữ số khác nhau từ $\\{1;2;3;4;5\\}$",
+          "correct_bucket_id": "b1"
+        },
+        {
+          "id": "i4",
+          "content": "Chọn $4$ học sinh bất kì từ $20$ học sinh đi cắm trại",
+          "correct_bucket_id": "b2"
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Xếp chỗ và lập mã số có thứ tự $\\to$ hoán vị / chỉnh hợp.",
+      "Chọn nhóm không phân vai và khai triển nhị thức $\\to$ tổ hợp / Newton.",
+      "Xếp đúng 4 thẻ."
+    ],
+    "solution": {
+      "text": "i1, i3 có thứ tự (hoán vị / chỉnh hợp). i2, i4 dùng tổ hợp / nhị thức Newton.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Phân loại chuẩn xác 4/4!",
+      "diagnostic_explanation": "Đọc đề xong xác định đúng mô hình là giải được $80\\%$ bài toán!"
+    }
+  },
+  {
+    "id": "v2_g10_c8_s1_7",
+    "type": "mcq",
+    "status": "published",
+    "topic_id": "g10-c8",
+    "stage": 1,
+    "metadata": {
+      "id6": "0D8N3-2",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "nhan_biet",
+      "content_focus": "on_tap_chuong_8",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Ôn tập chương VIII",
+      "error_tags": [
+        "tam_giac_pascal"
+      ]
+    },
+    "prompt": {
+      "text": "Quan sát **tam giác Pascal** trong hình minh họa. Tổng tất cả các số trên **hàng $n = 4$** bằng:",
+      "assets": [
+        "/arena_bank/v2/assets/g10-b25_pascal_triangle.svg"
+      ]
+    },
+    "interaction_data": {
+      "layout": "grid",
+      "options": [
+        {
+          "id": "A",
+          "text": "$16$",
+          "is_true": true
+        },
+        {
+          "id": "B",
+          "text": "$32$",
+          "is_true": false
+        },
+        {
+          "id": "C",
+          "text": "$8$",
+          "is_true": false
+        },
+        {
+          "id": "D",
+          "text": "$15$",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Hàng $n = 4$ gồm: $1, 4, 6, 4, 1$.",
+      "$1 + 4 + 6 + 4 + 1 = 16 = 2^4$.",
+      "Chọn A."
+    ],
+    "solution": {
+      "text": "Tổng hàng $n = 4$ là $2^4 = 16$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác!",
+      "diagnostic_explanation": "Cũng đọc thẳng ở cột bên phải \"Tổng hàng ($2^n$)\"!"
+    }
+  },
+  {
+    "id": "v2_g10_c8_dr_1",
+    "type": "mcq",
+    "status": "published",
+    "topic_id": "g10-c8",
+    "stage": 1,
+    "metadata": {
+      "id6": "0D8H1-1",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "thong_hieu",
+      "content_focus": "on_tap_chuong_8",
+      "xp_reward": 12,
+      "source": "SGK KNTT 2026 - Ôn tập chương VIII",
+      "error_tags": [
+        "quy_tac_nhan"
+      ],
+      "node_role": "drill"
+    },
+    "prompt": {
+      "text": "Có $6$ quyển sách Toán và $4$ quyển sách Tiếng Anh khác nhau. Số cách chọn **$1$ quyển Toán và $1$ quyển Tiếng Anh** là:",
+      "assets": []
+    },
+    "interaction_data": {
+      "layout": "grid",
+      "options": [
+        {
+          "id": "A",
+          "text": "$24$",
+          "is_true": true
+        },
+        {
+          "id": "B",
+          "text": "$10$",
+          "is_true": false
+        },
+        {
+          "id": "C",
+          "text": "$45$",
+          "is_true": false
+        },
+        {
+          "id": "D",
+          "text": "$12$",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Phải chọn cả hai $\\to$ dùng quy tắc nhân: $6 \\times 4 = 24$.",
+      "Chọn A."
+    ],
+    "solution": {
+      "text": "Theo quy tắc nhân: $6 \\times 4 = 24$ cách.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Nhẩm siêu nhanh!",
+      "diagnostic_explanation": "Từ khoá \"**và**\" giữa $2$ công đoạn liên tiếp $\\implies$ nhân!"
+    }
+  },
+  {
+    "id": "v2_g10_c8_dr_2",
+    "type": "mcq",
+    "status": "published",
+    "topic_id": "g10-c8",
+    "stage": 1,
+    "metadata": {
+      "id6": "0D8H2-1",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "thong_hieu",
+      "content_focus": "on_tap_chuong_8",
+      "xp_reward": 12,
+      "source": "SGK KNTT 2026 - Ôn tập chương VIII",
+      "error_tags": [
+        "tinh_to_hop"
+      ],
+      "node_role": "drill"
+    },
+    "prompt": {
+      "text": "Giá trị của tổ hợp $C_6^2$ bằng:",
+      "assets": []
+    },
+    "interaction_data": {
+      "layout": "grid",
+      "options": [
+        {
+          "id": "A",
+          "text": "$15$",
+          "is_true": true
+        },
+        {
+          "id": "B",
+          "text": "$30$",
+          "is_true": false
+        },
+        {
+          "id": "C",
+          "text": "$12$",
+          "is_true": false
+        },
+        {
+          "id": "D",
+          "text": "$20$",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "$C_6^2 = \\dfrac{6 \\cdot 5}{2} = 15$.",
+      "Chọn A."
+    ],
+    "solution": {
+      "text": "$C_6^2 = \\dfrac{6\\cdot 5}{2} = 15$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác!",
+      "diagnostic_explanation": "Nhớ chia $2!$ để không nhầm với $A_6^2 = 30$."
+    }
+  },
+  {
+    "id": "v2_g10_c8_dr_3",
+    "type": "mcq",
+    "status": "published",
+    "topic_id": "g10-c8",
+    "stage": 1,
+    "metadata": {
+      "id6": "0D8H2-2",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "thong_hieu",
+      "content_focus": "on_tap_chuong_8",
+      "xp_reward": 12,
+      "source": "SGK KNTT 2026 - Ôn tập chương VIII",
+      "error_tags": [
+        "tinh_chinh_hop"
+      ],
+      "node_role": "drill"
+    },
+    "prompt": {
+      "text": "Giá trị của chỉnh hợp $A_6^2$ bằng:",
+      "assets": []
+    },
+    "interaction_data": {
+      "layout": "grid",
+      "options": [
+        {
+          "id": "A",
+          "text": "$30$",
+          "is_true": true
+        },
+        {
+          "id": "B",
+          "text": "$15$",
+          "is_true": false
+        },
+        {
+          "id": "C",
+          "text": "$36$",
+          "is_true": false
+        },
+        {
+          "id": "D",
+          "text": "$12$",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "$A_6^2 = 6 \\cdot 5 = 30$.",
+      "Chọn A."
+    ],
+    "solution": {
+      "text": "$A_6^2 = 6 \\cdot 5 = 30$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác!",
+      "diagnostic_explanation": "Chỉnh hợp không chia $2!$."
+    }
+  },
+  {
+    "id": "v2_g10_c8_dr_4",
+    "type": "elimination_drill",
+    "status": "published",
+    "topic_id": "g10-c8",
+    "stage": 1,
+    "metadata": {
+      "id6": "0D8H3-1",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "thong_hieu",
+      "content_focus": "on_tap_chuong_8",
+      "xp_reward": 12,
+      "source": "SGK KNTT 2026 - Ôn tập chương VIII",
+      "error_tags": [
+        "tong_he_so"
+      ],
+      "node_role": "drill"
+    },
+    "prompt": {
+      "text": "Tính **tổng tất cả các hệ số** của đa thức $P(x) = (3x - 2)^4$. Hãy **loại bỏ $2$ đáp án chắc chắn SAI**:",
+      "assets": []
+    },
+    "interaction_data": {
+      "eliminate_count": 2,
+      "options": [
+        {
+          "id": "o1",
+          "text": "$3^4 = 81$",
+          "is_obviously_wrong": true
+        },
+        {
+          "id": "o2",
+          "text": "$(3 - 2)^4 = 1$",
+          "is_obviously_wrong": false
+        },
+        {
+          "id": "o3",
+          "text": "$5^4 = 625$",
+          "is_obviously_wrong": true
+        },
+        {
+          "id": "o4",
+          "text": "$1$",
+          "is_obviously_wrong": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Thay $x = 1$: $P(1) = (3 - 2)^4 = 1$.",
+      "Loại $81$ và $625$.",
+      "Chọn o1 và o3."
+    ],
+    "solution": {
+      "text": "Tổng hệ số $= P(1) = (3 - 2)^4 = 1$. Loại $81$ và $625$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Loại nhanh chính xác!",
+      "diagnostic_explanation": "Cứ gặp \"tổng hệ số\", thế ngay $x = 1$!"
+    }
+  },
+  {
+    "id": "v2_g10_c8_dr_5",
+    "type": "speed_match",
+    "status": "published",
+    "topic_id": "g10-c8",
+    "stage": 1,
+    "metadata": {
+      "id6": "0D8H2-3",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "thong_hieu",
+      "content_focus": "on_tap_chuong_8",
+      "xp_reward": 12,
+      "source": "SGK KNTT 2026 - Ôn tập chương VIII",
+      "error_tags": [
+        "nham_nhanh_c8"
+      ],
+      "node_role": "drill"
+    },
+    "prompt": {
+      "text": "Ghép mỗi **biểu thức / yêu cầu** với **giá trị đúng**:",
+      "assets": []
+    },
+    "interaction_data": {
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "$C_7^1$",
+          "right": "$7$"
+        },
+        {
+          "id": "p2",
+          "left": "$C_5^0$",
+          "right": "$1$"
+        },
+        {
+          "id": "p3",
+          "left": "$P_4$",
+          "right": "$24$"
+        },
+        {
+          "id": "p4",
+          "left": "Số tập con của tập $4$ phần tử",
+          "right": "$16$"
+        }
+      ]
+    },
+    "socratic_hints": [
+      "$C_n^1 = n$, $C_n^0 = 1$, $4! = 24$, $2^4 = 16$.",
+      "Ghép đúng 4 cặp."
+    ],
+    "solution": {
+      "text": "Kết quả lần lượt: $7$, $1$, $24$, $16$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Ghép chuẩn xác 4/4!",
+      "diagnostic_explanation": "Phản xạ tính nhanh cực mượt."
+    }
+  },
+  {
+    "id": "v2_g10_c8_dr_6",
+    "type": "mcq",
+    "status": "published",
+    "topic_id": "g10-c8",
+    "stage": 1,
+    "metadata": {
+      "id6": "0D8H3-2",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "thong_hieu",
+      "content_focus": "on_tap_chuong_8",
+      "xp_reward": 12,
+      "source": "SGK KNTT 2026 - Ôn tập chương VIII",
+      "error_tags": [
+        "he_so_newton"
+      ],
+      "node_role": "drill"
+    },
+    "prompt": {
+      "text": "Hệ số của $x^2$ trong khai triển $(x + 1)^4$ là:",
+      "assets": []
+    },
+    "interaction_data": {
+      "layout": "grid",
+      "options": [
+        {
+          "id": "A",
+          "text": "$6$",
+          "is_true": true
+        },
+        {
+          "id": "B",
+          "text": "$4$",
+          "is_true": false
+        },
+        {
+          "id": "C",
+          "text": "$1$",
+          "is_true": false
+        },
+        {
+          "id": "D",
+          "text": "$12$",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Hàng $n = 4$ của tam giác Pascal: $1, 4, 6, 4, 1$.",
+      "Số chính giữa là $C_4^2 = 6$.",
+      "Chọn A."
+    ],
+    "solution": {
+      "text": "Hệ số của $x^2$ là $C_4^2 = 6$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác!",
+      "diagnostic_explanation": "Thuộc hàng $4$: $1 - 4 - 6 - 4 - 1$!"
+    }
+  },
+  {
+    "id": "v2_g10_c8_dr_7",
+    "type": "mcq",
+    "status": "published",
+    "topic_id": "g10-c8",
+    "stage": 1,
+    "metadata": {
+      "id6": "0D8H2-4",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "thong_hieu",
+      "content_focus": "on_tap_chuong_8",
+      "xp_reward": 12,
+      "source": "SGK KNTT 2026 - Ôn tập chương VIII",
+      "error_tags": [
+        "duong_cheo_luc_giac"
+      ],
+      "node_role": "drill"
+    },
+    "prompt": {
+      "text": "Số **đường chéo** của một hình **lục giác lồi** ($6$ cạnh) bằng:",
+      "assets": []
+    },
+    "interaction_data": {
+      "layout": "grid",
+      "options": [
+        {
+          "id": "A",
+          "text": "$9$",
+          "is_true": true
+        },
+        {
+          "id": "B",
+          "text": "$15$",
+          "is_true": false
+        },
+        {
+          "id": "C",
+          "text": "$6$",
+          "is_true": false
+        },
+        {
+          "id": "D",
+          "text": "$12$",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "$C_6^2 - 6 = 15 - 6 = 9$ (hoặc $\\dfrac{6 \\cdot 3}{2} = 9$).",
+      "Chọn A."
+    ],
+    "solution": {
+      "text": "Số đường chéo lục giác lồi là $C_6^2 - 6 = 9$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác!",
+      "diagnostic_explanation": "Không quên trừ $6$ cạnh của lục giác!"
+    }
+  },
+  {
+    "id": "v2_g10_c8_p1_1",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g10-c8",
+    "stage": 2,
+    "metadata": {
+      "id6": "0D8V1-1",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "van_dung",
+      "content_focus": "on_tap_chuong_8",
+      "xp_reward": 16,
+      "source": "SGK KNTT 2026 - Ôn tập chương VIII",
+      "error_tags": [
+        "lap_so_le_co_0"
+      ],
+      "node_role": "practice_1"
+    },
+    "prompt": {
+      "text": "Từ các chữ số $\\{0; 1; 2; 3; 4; 5\\}$, lập được bao nhiêu số tự nhiên **lẻ** có $3$ chữ số đôi một khác nhau?",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Bài giải từng bước",
+        "lines": [
+          {
+            "label": "Bước 1",
+            "text": "Chọn chữ số tận cùng lẻ $c \\in \\{1; 3; 5\\}$: có $\\placeholder[s1]{}$ cách (không dính số $0$!)."
+          },
+          {
+            "label": "Bước 2",
+            "text": "Chọn $a \\neq 0$ và $a \\neq c$: có $\\placeholder[s2]{}$ cách; chọn $b$ còn $4$ cách."
+          },
+          {
+            "label": "Kết luận",
+            "text": "Tổng cộng có $3 \\cdot 4 \\cdot 4 = \\placeholder[s3]{}$ số lẻ."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "3"
+            ],
+            "bank": [
+              "3",
+              "2",
+              "4",
+              "5"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "4"
+            ],
+            "bank": [
+              "4",
+              "5",
+              "3",
+              "2"
+            ]
+          },
+          "s3": {
+            "accepted": [
+              "48"
+            ],
+            "bank": [
+              "48",
+              "60",
+              "36",
+              "52"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Chữ số lẻ không bao giờ là $0$, nên **không cần chia trường hợp**!",
+      "$a$ loại $0$ và $c$ nên còn $6 - 2 = 4$ cách; $b$ lấy lại $0$ nên còn $4$ cách.",
+      "$3 \\cdot 4 \\cdot 4 = 48$."
+    ],
+    "solution": {
+      "text": "Chọn $c \\in \\{1;3;5\\}$: $3$ cách; $a$: $4$ cách; $b$: $4$ cách. Tổng: $48$ số lẻ.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! (Kiểm tra: $48$ lẻ $+ 52$ chẵn $= 100$ tổng số!).",
+      "diagnostic_explanation": "Khác với số chẵn, **số lẻ có chứa $0$ vẫn làm thẳng 1 bước**!"
+    }
+  },
+  {
+    "id": "v2_g10_c8_p1_2",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g10-c8",
+    "stage": 2,
+    "metadata": {
+      "id6": "0D8H1-2",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "thong_hieu",
+      "content_focus": "on_tap_chuong_8",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Ôn tập chương VIII",
+      "error_tags": [
+        "lap_so_chan_2_chu_so"
+      ],
+      "node_role": "practice_1"
+    },
+    "prompt": {
+      "text": "Từ các chữ số $\\{0; 1; 2; 3; 4\\}$, lập được bao nhiêu số tự nhiên **chẵn** có $2$ chữ số đôi một khác nhau?",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Bài giải từng bước",
+        "lines": [
+          {
+            "label": "TH1",
+            "text": "$b = 0$: chọn $a \\in \\{1;2;3;4\\}$ có $\\placeholder[s1]{}$ số."
+          },
+          {
+            "label": "TH2",
+            "text": "$b \\in \\{2; 4\\}$ ($2$ cách): chọn $a \\neq 0, b$ có $\\placeholder[s2]{}$ cách $\\implies 6$ số."
+          },
+          {
+            "label": "Kết luận",
+            "text": "Tổng cộng có $4 + 6 = \\placeholder[s3]{}$ số."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "4"
+            ],
+            "bank": [
+              "4",
+              "5",
+              "3",
+              "2"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "3"
+            ],
+            "bank": [
+              "3",
+              "4",
+              "2",
+              "5"
+            ]
+          },
+          "s3": {
+            "accepted": [
+              "10"
+            ],
+            "bank": [
+              "10",
+              "9",
+              "12",
+              "8"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Tách riêng $b = 0$ và $b \\in \\{2; 4\\}$.",
+      "TH1: $10, 20, 30, 40$ ($4$ số). TH2: $12, 14, 24, 32, 34, 42$ ($6$ số).",
+      "Tổng $= 10$."
+    ],
+    "solution": {
+      "text": "TH1 ($b=0$): $4$ số. TH2 ($b\\in\\{2;4\\}$): $2\\cdot 3 = 6$ số. Tổng: $10$ số.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác! (Có thể kiểm chứng bằng cách đếm trực tiếp).",
+      "diagnostic_explanation": "Luôn tách riêng trường hợp chữ số tận cùng bằng $0$!"
+    }
+  },
+  {
+    "id": "v2_g10_c8_p1_3",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g10-c8",
+    "stage": 2,
+    "metadata": {
+      "id6": "0D8H2-5",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "thong_hieu",
+      "content_focus": "on_tap_chuong_8",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Ôn tập chương VIII",
+      "error_tags": [
+        "chon_nam_nu"
+      ],
+      "node_role": "practice_1"
+    },
+    "prompt": {
+      "text": "Một đội gồm $7$ nam và $5$ nữ. Có bao nhiêu cách chọn $4$ người sao cho có **đúng $2$ nam và $2$ nữ**?",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Bài giải từng bước",
+        "lines": [
+          {
+            "label": "Bước 1",
+            "text": "Chọn $2$ nam từ $7$ nam: $C_7^2 = \\placeholder[s1]{}$ cách."
+          },
+          {
+            "label": "Bước 2",
+            "text": "Chọn $2$ nữ từ $5$ nữ: $C_5^2 = \\placeholder[s2]{}$ cách."
+          },
+          {
+            "label": "Kết luận",
+            "text": "Tổng cộng có $21 \\cdot 10 = \\placeholder[s3]{}$ cách."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "21"
+            ],
+            "bank": [
+              "21",
+              "42",
+              "14",
+              "35"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "10"
+            ],
+            "bank": [
+              "10",
+              "20",
+              "15",
+              "5"
+            ]
+          },
+          "s3": {
+            "accepted": [
+              "210"
+            ],
+            "bank": [
+              "210",
+              "31",
+              "420",
+              "105"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "$C_7^2 = \\dfrac{7\\cdot 6}{2} = 21$; $C_5^2 = \\dfrac{5\\cdot 4}{2} = 10$.",
+      "Nhân hai kết quả lại.",
+      "$21 \\cdot 10 = 210$."
+    ],
+    "solution": {
+      "text": "Số cách chọn là $C_7^2 \\cdot C_5^2 = 21 \\cdot 10 = 210$ cách.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác!",
+      "diagnostic_explanation": "Chọn nam VÀ chọn nữ là hai bước nối tiếp nên dùng phép **nhân**."
+    }
+  },
+  {
+    "id": "v2_g10_c8_p1_4",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g10-c8",
+    "stage": 2,
+    "metadata": {
+      "id6": "0D8V2-1",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "van_dung",
+      "content_focus": "on_tap_chuong_8",
+      "xp_reward": 16,
+      "source": "SGK KNTT 2026 - Ôn tập chương VIII",
+      "error_tags": [
+        "dem_bu_it_nhat_1"
+      ],
+      "node_role": "practice_1"
+    },
+    "prompt": {
+      "text": "Từ $6$ nam và $3$ nữ, chọn $3$ người sao cho có **ít nhất $1$ nam**:",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Bài giải từng bước",
+        "lines": [
+          {
+            "label": "Bước 1",
+            "text": "Tổng số cách chọn $3$ người từ $9$ người: $C_9^3 = \\placeholder[s1]{}$."
+          },
+          {
+            "label": "Bước 2",
+            "text": "Số cách chọn **toàn nữ** ($3$ nữ từ $3$ nữ): $C_3^3 = \\placeholder[s2]{}$."
+          },
+          {
+            "label": "Kết luận",
+            "text": "Số cách chọn có ít nhất $1$ nam: $84 - 1 = \\placeholder[s3]{}$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "84"
+            ],
+            "bank": [
+              "84",
+              "72",
+              "504",
+              "36"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "1"
+            ],
+            "bank": [
+              "1",
+              "3",
+              "6",
+              "0"
+            ]
+          },
+          "s3": {
+            "accepted": [
+              "83"
+            ],
+            "bank": [
+              "83",
+              "81",
+              "84",
+              "78"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Phủ định của \"ít nhất $1$ nam\" là \"**không có nam nào**\" (cả $3$ đều nữ).",
+      "$C_3^3 = 1$.",
+      "$84 - 1 = 83$."
+    ],
+    "solution": {
+      "text": "Tổng $C_9^3 = 84$, trừ $C_3^3 = 1$ (toàn nữ) được $83$ cách.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác! (Một dòng đếm bù thay cho $3$ trường hợp!).",
+      "diagnostic_explanation": "Nhớ $C_n^n = 1$, không phải $n$!"
+    }
+  },
+  {
+    "id": "v2_g10_c8_p1_5",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g10-c8",
+    "stage": 2,
+    "metadata": {
+      "id6": "0D8H2-6",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "thong_hieu",
+      "content_focus": "on_tap_chuong_8",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Ôn tập chương VIII",
+      "error_tags": [
+        "buoc_khoi_xep_sach"
+      ],
+      "node_role": "practice_1"
+    },
+    "prompt": {
+      "text": "Xếp $3$ cuốn sách Toán và $2$ cuốn sách Văn (đôi một khác nhau) lên một kệ ngang sao cho **$2$ cuốn Văn luôn đứng cạnh nhau**:",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Bài giải từng bước",
+        "lines": [
+          {
+            "label": "Bước 1",
+            "text": "Buộc $2$ cuốn Văn thành $1$ khối $V$. Xếp $3$ Toán + khối $V$ ($4$ phần tử): $4! = \\placeholder[s1]{}$ cách."
+          },
+          {
+            "label": "Bước 2",
+            "text": "Hoán vị nội bộ $2$ cuốn Văn: $2! = \\placeholder[s2]{}$ cách."
+          },
+          {
+            "label": "Kết luận",
+            "text": "Tổng số cách xếp: $24 \\cdot 2 = \\placeholder[s3]{}$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "24"
+            ],
+            "bank": [
+              "24",
+              "120",
+              "6",
+              "12"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "2"
+            ],
+            "bank": [
+              "2",
+              "1",
+              "4",
+              "6"
+            ]
+          },
+          "s3": {
+            "accepted": [
+              "48"
+            ],
+            "bank": [
+              "48",
+              "24",
+              "72",
+              "120"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Phương pháp buộc khối: $3 + 1 = 4$ phần tử.",
+      "Đừng quên nhân hoán vị nội bộ $2! = 2$.",
+      "$24 \\cdot 2 = 48$."
+    ],
+    "solution": {
+      "text": "Xếp $4$ phần tử ($4! = 24$), hoán vị $2$ cuốn Văn ($2! = 2$). Tổng: $48$ cách.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác!",
+      "diagnostic_explanation": "Cứ \"buộc $k$ vật\" $\\to$ nhớ nhân thêm **$k!$**."
+    }
+  },
+  {
+    "id": "v2_g10_c8_p1_6",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g10-c8",
+    "stage": 2,
+    "metadata": {
+      "id6": "0D8V2-2",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "van_dung",
+      "content_focus": "on_tap_chuong_8",
+      "xp_reward": 16,
+      "source": "SGK KNTT 2026 - Ôn tập chương VIII",
+      "error_tags": [
+        "tam_giac_co_diem_thang_hang"
+      ],
+      "node_role": "practice_1"
+    },
+    "prompt": {
+      "text": "Cho $8$ điểm phân biệt, trong đó có **đúng $3$ điểm thẳng hàng**. Hỏi lập được bao nhiêu **tam giác** từ $8$ điểm đó?",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Bài giải từng bước",
+        "lines": [
+          {
+            "label": "Bước 1",
+            "text": "Chọn tuỳ ý $3$ điểm từ $8$ điểm: $C_8^3 = \\placeholder[s1]{}$ bộ."
+          },
+          {
+            "label": "Bước 2",
+            "text": "Số bộ $3$ điểm thẳng hàng không tạo thành tam giác: $C_3^3 = \\placeholder[s2]{}$ bộ."
+          },
+          {
+            "label": "Kết luận",
+            "text": "Số tam giác lập được là $56 - 1 = \\placeholder[s3]{}$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "56"
+            ],
+            "bank": [
+              "56",
+              "336",
+              "28",
+              "48"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "1"
+            ],
+            "bank": [
+              "1",
+              "3",
+              "6",
+              "0"
+            ]
+          },
+          "s3": {
+            "accepted": [
+              "55"
+            ],
+            "bank": [
+              "55",
+              "53",
+              "56",
+              "50"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "$C_8^3 = \\dfrac{8\\cdot 7\\cdot 6}{6} = 56$.",
+      "Trừ đi $C_3^3 = 1$ bộ $3$ điểm thẳng hàng.",
+      "$56 - 1 = 55$."
+    ],
+    "solution": {
+      "text": "Số tam giác là $C_8^3 - C_3^3 = 56 - 1 = 55$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác!",
+      "diagnostic_explanation": "Mẹo: nếu đề cho $k$ điểm thẳng hàng thì nhớ trừ đi $C_k^3$."
+    }
+  },
+  {
+    "id": "v2_g10_c8_p1_7",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g10-c8",
+    "stage": 2,
+    "metadata": {
+      "id6": "0D8H2-7",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "thong_hieu",
+      "content_focus": "on_tap_chuong_8",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Ôn tập chương VIII",
+      "error_tags": [
+        "vong_tron_1_luot"
+      ],
+      "node_role": "practice_1"
+    },
+    "prompt": {
+      "text": "Một giải cờ vua có $10$ kỳ thủ thi đấu vòng tròn **$1$ lượt** (hai kỳ thủ bất kì gặp nhau đúng $1$ ván). Tính **tổng số ván cờ**:",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Bài giải từng bước",
+        "lines": [
+          {
+            "label": "Bước 1",
+            "text": "Đấu $1$ lượt không phân biệt thứ tự $\\implies$ dùng tổ hợp $\\placeholder[s1]{}$."
+          },
+          {
+            "label": "Bước 2",
+            "text": "Tính $C_{10}^2 = \\dfrac{10 \\cdot 9}{2} = \\placeholder[s2]{}$ ván cờ."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "C_{10}^2"
+            ],
+            "bank": [
+              "C_{10}^2",
+              "A_{10}^2",
+              "P_{10}",
+              "10^2"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "45"
+            ],
+            "bank": [
+              "45",
+              "90",
+              "20",
+              "100"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Mỗi cặp $2$ kỳ thủ đấu đúng $1$ ván $\\to C_{10}^2$.",
+      "$\\dfrac{90}{2} = 45$.",
+      "Điền đủ 2 ô."
+    ],
+    "solution": {
+      "text": "Tổng số ván cờ là $C_{10}^2 = 45$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác!",
+      "diagnostic_explanation": "Phân biệt: $1$ lượt dùng **$C_n^2$**, $2$ lượt (đi – về) dùng **$A_n^2$**."
+    }
+  },
+  {
+    "id": "v2_g10_c8_s2_1",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g10-c8",
+    "stage": 2,
+    "metadata": {
+      "id6": "0D8H3-3",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "thong_hieu",
+      "content_focus": "on_tap_chuong_8",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Ôn tập chương VIII",
+      "error_tags": [
+        "tim_he_so_x3"
+      ]
+    },
+    "prompt": {
+      "text": "Tìm **hệ số của $x^3$** trong khai triển $(x - 2)^5$:",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Bài giải từng bước",
+        "lines": [
+          {
+            "label": "Bước 1",
+            "text": "Số hạng tổng quát: $C_5^k x^{5-k} (-2)^k$. Để có $x^3$, chọn $k = \\placeholder[s1]{}$."
+          },
+          {
+            "label": "Bước 2",
+            "text": "Tính: $C_5^2 = 10$ và $(-2)^2 = \\placeholder[s2]{}$."
+          },
+          {
+            "label": "Kết luận",
+            "text": "Hệ số của $x^3$ là $10 \\cdot 4 = \\placeholder[s3]{}$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "2"
+            ],
+            "bank": [
+              "2",
+              "3",
+              "1",
+              "4"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "4"
+            ],
+            "bank": [
+              "4",
+              "-4",
+              "2",
+              "-2"
+            ]
+          },
+          "s3": {
+            "accepted": [
+              "40"
+            ],
+            "bank": [
+              "40",
+              "-40",
+              "20",
+              "-20"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Cho $5 - k = 3 \\implies k = 2$.",
+      "Mũ chẵn $(-2)^2 = +4$ (dương!).",
+      "$10 \\cdot 4 = 40$."
+    ],
+    "solution": {
+      "text": "Hệ số của $x^3$ ($k=2$) là $C_5^2 \\cdot (-2)^2 = 10 \\cdot 4 = 40$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác!",
+      "diagnostic_explanation": "Cẩn thận dấu: $(-2)^2 = +4$ nên hệ số dương."
+    }
+  },
+  {
+    "id": "v2_g10_c8_s2_2",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g10-c8",
+    "stage": 2,
+    "metadata": {
+      "id6": "0D8H3-4",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "thong_hieu",
+      "content_focus": "on_tap_chuong_8",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Ôn tập chương VIII",
+      "error_tags": [
+        "tim_he_so_x2"
+      ]
+    },
+    "prompt": {
+      "text": "Tìm **hệ số của $x^2$** trong khai triển $(2x + 3)^4$:",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Bài giải từng bước",
+        "lines": [
+          {
+            "label": "Bước 1",
+            "text": "Số hạng chứa $x^2$ ứng với $k = 2$: $C_4^2 (2x)^2 \\cdot 3^2$."
+          },
+          {
+            "label": "Bước 2",
+            "text": "Tính: $C_4^2 = 6$, $2^2 = 4$, $3^2 = \\placeholder[s1]{}$."
+          },
+          {
+            "label": "Kết luận",
+            "text": "Hệ số của $x^2$ là $6 \\cdot 4 \\cdot 9 = \\placeholder[s2]{}$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "9"
+            ],
+            "bank": [
+              "9",
+              "6",
+              "3",
+              "27"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "216"
+            ],
+            "bank": [
+              "216",
+              "36",
+              "108",
+              "54"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Nhớ luỹ thừa cả hai hệ số: $2^2 = 4$ và $3^2 = 9$.",
+      "$6 \\cdot 4 = 24$; $24 \\cdot 9 = 216$.",
+      "Điền đủ 2 ô."
+    ],
+    "solution": {
+      "text": "Hệ số của $x^2$ là $C_4^2 \\cdot 2^2 \\cdot 3^2 = 6 \\cdot 4 \\cdot 9 = 216$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác!",
+      "diagnostic_explanation": "Tách từng nhân tử ra tính giúp không bao giờ nhầm số."
+    }
+  },
+  {
+    "id": "v2_g10_c8_s2_3",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g10-c8",
+    "stage": 2,
+    "metadata": {
+      "id6": "0D8V3-1",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "van_dung",
+      "content_focus": "on_tap_chuong_8",
+      "xp_reward": 16,
+      "source": "SGK KNTT 2026 - Ôn tập chương VIII",
+      "error_tags": [
+        "so_hang_khong_chua_x"
+      ]
+    },
+    "prompt": {
+      "text": "Tìm **số hạng không chứa $x$** trong khai triển $\\left(x^3 + \\dfrac{1}{x}\\right)^4$ ($x \\neq 0$):",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Bài giải từng bước",
+        "lines": [
+          {
+            "label": "Bước 1",
+            "text": "Gom mũ $x$: $C_4^k (x^3)^{4-k} (x^{-1})^k = C_4^k \\cdot \\placeholder[s1]{}$."
+          },
+          {
+            "label": "Bước 2",
+            "text": "Cho số mũ bằng $0$: $12 - 4k = 0 \\implies k = \\placeholder[s2]{}$."
+          },
+          {
+            "label": "Kết luận",
+            "text": "Số hạng không chứa $x$ là $C_4^3 = \\placeholder[s3]{}$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "x^{12-4k}"
+            ],
+            "bank": [
+              "x^{12-4k}",
+              "x^{12-3k}",
+              "x^{12-2k}",
+              "x^{7-4k}"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "3"
+            ],
+            "bank": [
+              "3",
+              "2",
+              "1",
+              "4"
+            ]
+          },
+          "s3": {
+            "accepted": [
+              "4"
+            ],
+            "bank": [
+              "4",
+              "6",
+              "1",
+              "12"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "$(x^3)^{4-k} = x^{12 - 3k}$; nhân $x^{-k}$ được $x^{12 - 4k}$.",
+      "$12 - 4k = 0 \\implies k = 3$.",
+      "$C_4^3 = 4$."
+    ],
+    "solution": {
+      "text": "$12 - 4k = 0 \\iff k = 3 \\implies$ số hạng không chứa $x$ là $C_4^3 = 4$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác!",
+      "diagnostic_explanation": "Không lồng placeholder trong số mũ — viết cả luỹ thừa gọn rõ."
+    }
+  },
+  {
+    "id": "v2_g10_c8_s2_4",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g10-c8",
+    "stage": 2,
+    "metadata": {
+      "id6": "0D8V3-2",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "van_dung",
+      "content_focus": "on_tap_chuong_8",
+      "xp_reward": 16,
+      "source": "SGK KNTT 2026 - Ôn tập chương VIII",
+      "error_tags": [
+        "tinh_can_newton"
+      ]
+    },
+    "prompt": {
+      "text": "Tính giá trị biểu thức $(1 + \\sqrt{3})^4$ dưới dạng $a + b\\sqrt{3}$:",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Bài giải từng bước",
+        "lines": [
+          {
+            "label": "Bước 1",
+            "text": "Khai triển: $1 + 4\\sqrt{3} + 6(\\sqrt{3})^2 + 4(\\sqrt{3})^3 + (\\sqrt{3})^4$."
+          },
+          {
+            "label": "Bước 2",
+            "text": "Phần hữu tỉ: $1 + 18 + 9 = \\placeholder[s1]{}$."
+          },
+          {
+            "label": "Bước 3",
+            "text": "Phần chứa $\\sqrt{3}$: $(4 + 12)\\sqrt{3} = \\placeholder[s2]{}\\sqrt{3}$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "28"
+            ],
+            "bank": [
+              "28",
+              "22",
+              "19",
+              "31"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "16"
+            ],
+            "bank": [
+              "16",
+              "12",
+              "8",
+              "20"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "$(\\sqrt{3})^2 = 3$, $(\\sqrt{3})^3 = 3\\sqrt{3}$, $(\\sqrt{3})^4 = 9$.",
+      "Hữu tỉ: $1 + 6(3) + 9 = 28$; vô tỉ: $4 + 4(3) = 16$.",
+      "Kết quả $28 + 16\\sqrt{3}$."
+    ],
+    "solution": {
+      "text": "$(1+\\sqrt{3})^4 = 28 + 16\\sqrt{3}$. (Kiểm tra: $(4+2\\sqrt{3})^2 = 16 + 16\\sqrt{3} + 12 = 28 + 16\\sqrt{3}$).",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác!",
+      "diagnostic_explanation": "Cộng riêng phần mũ chẵn và phần mũ lẻ luôn sạch sẽ."
+    }
+  },
+  {
+    "id": "v2_g10_c8_s2_5",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g10-c8",
+    "stage": 2,
+    "metadata": {
+      "id6": "0D8V3-3",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "van_dung",
+      "content_focus": "on_tap_chuong_8",
+      "xp_reward": 16,
+      "source": "SGK KNTT 2026 - Ôn tập chương VIII",
+      "error_tags": [
+        "rut_gon_tong_to_hop"
+      ]
+    },
+    "prompt": {
+      "text": "Tính nhanh giá trị tổng $S = C_4^0 + 3C_4^1 + 9C_4^2 + 27C_4^3 + 81C_4^4$:",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Bài giải từng bước",
+        "lines": [
+          {
+            "label": "Bước 1",
+            "text": "Nhận xét $3 = 3^1,\\; 9 = 3^2,\\; 27 = 3^3,\\; 81 = 3^4$."
+          },
+          {
+            "label": "Bước 2",
+            "text": "Thu gọn thành $(1 + \\placeholder[s1]{})^4 = 4^4$."
+          },
+          {
+            "label": "Kết luận",
+            "text": "Vậy $S = \\placeholder[s2]{}$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "3"
+            ],
+            "bank": [
+              "3",
+              "2",
+              "4",
+              "9"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "256"
+            ],
+            "bank": [
+              "256",
+              "81",
+              "128",
+              "64"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Thu gọn theo chiều ngược lại của $(1 + b)^4$ với $b = 3$.",
+      "$4^4 = 16^2 = 256$.",
+      "Điền đủ 2 ô."
+    ],
+    "solution": {
+      "text": "$S = (1 + 3)^4 = 4^4 = 256$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác!",
+      "diagnostic_explanation": "Mẹo nhẩm $4^4 = (2^2)^4 = 2^8 = 256$!"
+    }
+  },
+  {
+    "id": "v2_g10_c8_s2_6",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g10-c8",
+    "stage": 2,
+    "metadata": {
+      "id6": "0D8V3-4",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "van_dung",
+      "content_focus": "on_tap_chuong_8",
+      "xp_reward": 16,
+      "source": "SGK KNTT 2026 - Ôn tập chương VIII",
+      "error_tags": [
+        "tinh_gan_dung_newton"
+      ]
+    },
+    "prompt": {
+      "text": "Dùng khai triển $(1 - 0,01)^4$ (giữ đến số hạng chứa $0,01^2$), tính gần đúng $0,99^4$:",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Bài giải từng bước",
+        "lines": [
+          {
+            "label": "Bước 1",
+            "text": "Khai triển: $0,99^4 = 1 - 4(0,01) + 6(0,01)^2 - \\dots$"
+          },
+          {
+            "label": "Bước 2",
+            "text": "Tính: $1 - 0,04 = 0,96$ và $6(0,0001) = \\placeholder[s1]{}$."
+          },
+          {
+            "label": "Kết luận",
+            "text": "Vậy $0,99^4 \\approx \\placeholder[s2]{}$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "0,0006"
+            ],
+            "bank": [
+              "0,0006",
+              "0,006",
+              "0,04",
+              "0,0004"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "0,9606"
+            ],
+            "bank": [
+              "0,9606",
+              "0,9594",
+              "0,966",
+              "0,96"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Lưu ý dấu **$+$** trước $6(0,01)^2$ vì $(-0,01)^2 = +0,0001$!",
+      "$0,96 + 0,0006 = 0,9606$.",
+      "Điền đủ 2 ô."
+    ],
+    "solution": {
+      "text": "$0,99^4 \\approx 1 - 0,04 + 0,0006 = 0,9606$ (giá trị thật $0,96059601$).",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác!",
+      "diagnostic_explanation": "Cẩn thận dấu cộng ở số hạng thứ ba!"
+    }
+  },
+  {
+    "id": "v2_g10_c8_s2_7",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g10-c8",
+    "stage": 2,
+    "metadata": {
+      "id6": "0D8V3-5",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "van_dung",
+      "content_focus": "on_tap_chuong_8",
+      "xp_reward": 18,
+      "source": "SGK KNTT 2026 - Ôn tập chương VIII",
+      "error_tags": [
+        "tong_he_so_bac_chan"
+      ]
+    },
+    "prompt": {
+      "text": "Cho $P(x) = (x - 3)^4 = a_4 x^4 + a_3 x^3 + a_2 x^2 + a_1 x + a_0$. Tính **tổng các hệ số bậc chẵn** $a_4 + a_2 + a_0$:",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Chốt chặng (Proof Gate)",
+        "lines": [
+          {
+            "label": "Bước 1",
+            "text": "Thay $x = 1$: $P(1) = (1 - 3)^4 = (-2)^4 = \\placeholder[s1]{}$."
+          },
+          {
+            "label": "Bước 2",
+            "text": "Thay $x = -1$: $P(-1) = (-1 - 3)^4 = (-4)^4 = \\placeholder[s2]{}$."
+          },
+          {
+            "label": "Kết luận",
+            "text": "Tổng hệ số bậc chẵn: $\\dfrac{P(1) + P(-1)}{2} = \\dfrac{16 + 256}{2} = \\placeholder[s3]{}$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "16"
+            ],
+            "bank": [
+              "16",
+              "-16",
+              "8",
+              "256"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "256"
+            ],
+            "bank": [
+              "256",
+              "-256",
+              "64",
+              "16"
+            ]
+          },
+          "s3": {
+            "accepted": [
+              "136"
+            ],
+            "bank": [
+              "136",
+              "120",
+              "272",
+              "128"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Mũ $4$ chẵn nên cả $(-2)^4$ lẫn $(-4)^4$ đều dương!",
+      "$16 + 256 = 272$.",
+      "$272 / 2 = 136$."
+    ],
+    "solution": {
+      "text": "$S_{\\text{chẵn}} = \\dfrac{16 + 256}{2} = 136$ (kiểm tra: $1 + 54 + 81 = 136$).",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Tuyệt vời! Vượt qua Proof Gate Chặng 4!",
+      "diagnostic_explanation": "Mẹo: **Chẵn cộng, Lẻ trừ**, rồi chia đôi!"
+    }
+  },
+  {
+    "id": "v2_g10_c8_lf_1",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g10-c8",
+    "stage": 2,
+    "metadata": {
+      "id6": "0D8V2-3",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "van_dung",
+      "content_focus": "on_tap_chuong_8",
+      "xp_reward": 16,
+      "source": "SGK KNTT 2026 - Ôn tập chương VIII",
+      "error_tags": [
+        "chon_roi_xep"
+      ],
+      "node_role": "leapfrog"
+    },
+    "prompt": {
+      "text": "Từ $8$ học sinh, chọn ra $3$ bạn rồi **xếp $3$ bạn đó vào $3$ ghế hàng đầu** (có phân biệt ghế). Tính số cách:",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Bài giải từng bước",
+        "lines": [
+          {
+            "label": "Bước 1",
+            "text": "Chọn $3$ bạn từ $8$ bạn: $C_8^3 = \\placeholder[s1]{}$ cách."
+          },
+          {
+            "label": "Bước 2",
+            "text": "Xếp $3$ bạn vào $3$ ghế: $3! = \\placeholder[s2]{}$ cách."
+          },
+          {
+            "label": "Kết luận",
+            "text": "Tổng số cách là $56 \\cdot 6 = \\placeholder[s3]{}$ (cũng bằng $A_8^3$)."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "56"
+            ],
+            "bank": [
+              "56",
+              "336",
+              "28",
+              "24"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "6"
+            ],
+            "bank": [
+              "6",
+              "3",
+              "2",
+              "24"
+            ]
+          },
+          "s3": {
+            "accepted": [
+              "336"
+            ],
+            "bank": [
+              "336",
+              "62",
+              "168",
+              "720"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Bước chọn ($C_8^3$) rồi bước xếp ($3!$) chính là $A_8^3 = 8\\cdot 7\\cdot 6$.",
+      "$56 \\cdot 6 = 336$.",
+      "Điền đủ 3 ô."
+    ],
+    "solution": {
+      "text": "$C_8^3 \\cdot 3! = A_8^3 = 8\\cdot 7\\cdot 6 = 336$ cách.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác!",
+      "diagnostic_explanation": "Phối hợp \"Chọn bằng $C$, xếp bằng $P$\" là chìa khoá của mọi bài tổ hợp phức tạp!"
+    }
+  },
+  {
+    "id": "v2_g10_c8_lf_2",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g10-c8",
+    "stage": 2,
+    "metadata": {
+      "id6": "0D8V2-4",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "van_dung",
+      "content_focus": "on_tap_chuong_8",
+      "xp_reward": 16,
+      "source": "SGK KNTT 2026 - Ôn tập chương VIII",
+      "error_tags": [
+        "chon_nam_nu_roi_xep"
+      ],
+      "node_role": "leapfrog"
+    },
+    "prompt": {
+      "text": "Từ $5$ nam và $4$ nữ, chọn **$2$ nam và $2$ nữ** rồi xếp $4$ bạn đó thành **một hàng ngang**. Tính số cách:",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Bài giải từng bước",
+        "lines": [
+          {
+            "label": "Bước 1",
+            "text": "Chọn $2$ nam ($C_5^2 = 10$) và $2$ nữ ($C_4^2 = 6$): có $\\placeholder[s1]{}$ cách chọn nhóm."
+          },
+          {
+            "label": "Bước 2",
+            "text": "Xếp $4$ bạn vừa chọn thành hàng ngang: $4! = \\placeholder[s2]{}$ cách."
+          },
+          {
+            "label": "Kết luận",
+            "text": "Tổng số cách là $60 \\cdot 24 = \\placeholder[s3]{}$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "60"
+            ],
+            "bank": [
+              "60",
+              "16",
+              "120",
+              "30"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "24"
+            ],
+            "bank": [
+              "24",
+              "12",
+              "4",
+              "120"
+            ]
+          },
+          "s3": {
+            "accepted": [
+              "1440"
+            ],
+            "bank": [
+              "1440",
+              "720",
+              "84",
+              "1200"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Nhớ nhân $C_5^2 \\cdot C_4^2 = 10 \\cdot 6 = 60$.",
+      "Xếp $4$ bạn: $4! = 24$.",
+      "$60 \\cdot 24 = 1440$."
+    ],
+    "solution": {
+      "text": "$C_5^2 \\cdot C_4^2 \\cdot 4! = 10 \\cdot 6 \\cdot 24 = 1440$ cách.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác!",
+      "diagnostic_explanation": "Không được bỏ sót bước nhân $4!$ khi đề có thêm chữ \"**xếp thành hàng**\"."
+    }
+  },
+  {
+    "id": "v2_g10_c8_lf_3",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g10-c8",
+    "stage": 2,
+    "metadata": {
+      "id6": "0D8V2-5",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "van_dung",
+      "content_focus": "on_tap_chuong_8",
+      "xp_reward": 16,
+      "source": "SGK KNTT 2026 - Ôn tập chương VIII",
+      "error_tags": [
+        "dem_hinh_binh_hanh"
+      ],
+      "node_role": "leapfrog"
+    },
+    "prompt": {
+      "text": "Cho $4$ đường thẳng song song cắt $6$ đường thẳng song song theo một phương khác. Hỏi tạo thành bao nhiêu **hình bình hành**?",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Bài giải từng bước",
+        "lines": [
+          {
+            "label": "Bước 1",
+            "text": "Chọn $2$ đường từ nhóm $4$ đường: $C_4^2 = \\placeholder[s1]{}$ cách."
+          },
+          {
+            "label": "Bước 2",
+            "text": "Chọn $2$ đường từ nhóm $6$ đường: $C_6^2 = \\placeholder[s2]{}$ cách."
+          },
+          {
+            "label": "Kết luận",
+            "text": "Số hình bình hành tạo thành là $6 \\cdot 15 = \\placeholder[s3]{}$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "6"
+            ],
+            "bank": [
+              "6",
+              "12",
+              "4",
+              "8"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "15"
+            ],
+            "bank": [
+              "15",
+              "30",
+              "6",
+              "20"
+            ]
+          },
+          "s3": {
+            "accepted": [
+              "90"
+            ],
+            "bank": [
+              "90",
+              "21",
+              "180",
+              "45"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Mỗi cặp $2$ đường nhóm 1 + $2$ đường nhóm 2 tạo duy nhất $1$ hình bình hành.",
+      "$C_4^2 = 6$, $C_6^2 = 15$.",
+      "$6 \\cdot 15 = 90$."
+    ],
+    "solution": {
+      "text": "Số hình bình hành là $C_4^2 \\cdot C_6^2 = 6 \\cdot 15 = 90$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác!",
+      "diagnostic_explanation": "Cùng một mô hình đếm với hình chữ nhật khi hai nhóm đường không vuông góc!"
+    }
+  },
+  {
+    "id": "v2_g10_c8_lf_4",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g10-c8",
+    "stage": 2,
+    "metadata": {
+      "id6": "0D8V2-6",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "van_dung",
+      "content_focus": "on_tap_chuong_8",
+      "xp_reward": 16,
+      "source": "SGK KNTT 2026 - Ôn tập chương VIII",
+      "error_tags": [
+        "pt_to_hop"
+      ],
+      "node_role": "leapfrog"
+    },
+    "prompt": {
+      "text": "Tìm số nguyên dương $n$ thỏa mãn $C_n^2 + C_n^1 = 28$:",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Bài giải từng bước",
+        "lines": [
+          {
+            "label": "Bước 1",
+            "text": "Điều kiện $n \\ge 2$. Khai triển: $\\dfrac{n(n - 1)}{2} + n = 28$."
+          },
+          {
+            "label": "Bước 2",
+            "text": "Quy đồng: $n^2 + n - \\placeholder[s1]{} = 0$."
+          },
+          {
+            "label": "Kết luận",
+            "text": "Giải được $n = 7$ (nhận) hoặc $n = -8$ (loại). Vậy $n = \\placeholder[s2]{}$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "56"
+            ],
+            "bank": [
+              "56",
+              "28",
+              "-56",
+              "42"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "7"
+            ],
+            "bank": [
+              "7",
+              "8",
+              "-8",
+              "6"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Nhân cả phương trình với $2$: $n^2 - n + 2n = 56 \\iff n^2 + n - 56 = 0$.",
+      "Hai số cách nhau $1$ có tích $56$ là $7$ và $8$.",
+      "Vậy $n = 7$."
+    ],
+    "solution": {
+      "text": "$n^2 + n - 56 = 0 \\iff n = 7$ (kiểm tra: $C_7^2 + C_7^1 = 21 + 7 = 28$).",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác!",
+      "diagnostic_explanation": "Luôn thử lại nghiệm $n = 7$ vào phương trình gốc để chắc chắn!"
+    }
+  },
+  {
+    "id": "v2_g10_c8_lf_5",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g10-c8",
+    "stage": 2,
+    "metadata": {
+      "id6": "0D8V2-7",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "van_dung",
+      "content_focus": "on_tap_chuong_8",
+      "xp_reward": 16,
+      "source": "SGK KNTT 2026 - Ôn tập chương VIII",
+      "error_tags": [
+        "pt_a_tru_c"
+      ],
+      "node_role": "leapfrog"
+    },
+    "prompt": {
+      "text": "Tìm số nguyên dương $n$ thỏa mãn $A_n^2 - C_n^2 = 15$:",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Bài giải từng bước",
+        "lines": [
+          {
+            "label": "Bước 1",
+            "text": "Nhận xét $A_n^2 = 2 C_n^2$, nên $A_n^2 - C_n^2 = C_n^2 = \\placeholder[s1]{}$."
+          },
+          {
+            "label": "Bước 2",
+            "text": "Giải $\\dfrac{n(n - 1)}{2} = 15 \\iff n(n - 1) = \\placeholder[s2]{}$."
+          },
+          {
+            "label": "Kết luận",
+            "text": "Vậy $n = \\placeholder[s3]{}$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "15"
+            ],
+            "bank": [
+              "15",
+              "30",
+              "7,5",
+              "10"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "30"
+            ],
+            "bank": [
+              "30",
+              "15",
+              "42",
+              "20"
+            ]
+          },
+          "s3": {
+            "accepted": [
+              "6"
+            ],
+            "bank": [
+              "6",
+              "5",
+              "7",
+              "-5"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Dùng nhanh $A_n^2 = 2 C_n^2$ để rút gọn ngay về $C_n^2 = 15$!",
+      "$6 \\cdot 5 = 30 \\implies n = 6$.",
+      "Điền đủ 3 ô."
+    ],
+    "solution": {
+      "text": "$A_n^2 - C_n^2 = C_n^2 = 15 \\iff n(n - 1) = 30 \\iff n = 6$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Rất gọn và thông minh!",
+      "diagnostic_explanation": "Kiểm tra: $A_6^2 - C_6^2 = 30 - 15 = 15$ $\\checkmark$."
+    }
+  },
+  {
+    "id": "v2_g10_c8_lf_6",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g10-c8",
+    "stage": 2,
+    "metadata": {
+      "id6": "0D8V3-6",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "van_dung",
+      "content_focus": "on_tap_chuong_8",
+      "xp_reward": 16,
+      "source": "SGK KNTT 2026 - Ôn tập chương VIII",
+      "error_tags": [
+        "tong_hai_nhi_thuc"
+      ],
+      "node_role": "leapfrog"
+    },
+    "prompt": {
+      "text": "Tìm **hệ số của $x^3$** trong khai triển $P(x) = (1 - x)^4 + (2 + x)^5$:",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Bài giải từng bước",
+        "lines": [
+          {
+            "label": "Bước 1",
+            "text": "Hệ số của $x^3$ trong $(1 - x)^4$ là $C_4^3 (-1)^3 = \\placeholder[s1]{}$."
+          },
+          {
+            "label": "Bước 2",
+            "text": "Hệ số của $x^3$ trong $(2 + x)^5$ là $C_5^3 \\cdot 2^2 = 10 \\cdot 4 = \\placeholder[s2]{}$."
+          },
+          {
+            "label": "Kết luận",
+            "text": "Cộng lại: $-4 + 40 = \\placeholder[s3]{}$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "-4"
+            ],
+            "bank": [
+              "-4",
+              "4",
+              "-6",
+              "6"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "40"
+            ],
+            "bank": [
+              "40",
+              "80",
+              "20",
+              "160"
+            ]
+          },
+          "s3": {
+            "accepted": [
+              "36"
+            ],
+            "bank": [
+              "36",
+              "44",
+              "84",
+              "24"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Ở $(1 - x)^4$: mũ của $(-x)$ là $3$ (lẻ) $\\implies -4$.",
+      "Ở $(2 + x)^5$: để có $x^3$ thì mũ của $2$ là $5 - 3 = 2 \\implies 2^2 = 4$.",
+      "$-4 + 40 = 36$."
+    ],
+    "solution": {
+      "text": "Hệ số của $x^3$ là $C_4^3(-1)^3 + C_5^3 \\cdot 2^2 = -4 + 40 = 36$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! (Cẩn thận cả dấu âm lẫn số mũ của $2$).",
+      "diagnostic_explanation": "Nhớ tổng số mũ ở mỗi số hạng luôn bằng $n$: $x^3$ đi với $2^{5-3} = 2^2$!"
+    }
+  },
+  {
+    "id": "v2_g10_c8_lf_7",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g10-c8",
+    "stage": 2,
+    "metadata": {
+      "id6": "0D8V1-2",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "van_dung",
+      "content_focus": "on_tap_chuong_8",
+      "xp_reward": 16,
+      "source": "SGK KNTT 2026 - Ôn tập chương VIII",
+      "error_tags": [
+        "dem_uoc_le"
+      ],
+      "node_role": "leapfrog"
+    },
+    "prompt": {
+      "text": "Đếm số **ước nguyên dương lẻ** của số $180$:",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Bài giải từng bước",
+        "lines": [
+          {
+            "label": "Bước 1",
+            "text": "Phân tích $180 = 2^2 \\cdot 3^2 \\cdot 5^1$."
+          },
+          {
+            "label": "Bước 2",
+            "text": "Để ước $2^x \\cdot 3^y \\cdot 5^z$ là số **lẻ**, bắt buộc $x = \\placeholder[s1]{}$ ($1$ cách)."
+          },
+          {
+            "label": "Kết luận",
+            "text": "Chọn $y \\in \\{0;1;2\\}$ ($3$ cách), $z \\in \\{0;1\\}$ ($2$ cách) $\\implies 3 \\cdot 2 = \\placeholder[s2]{}$ ước lẻ."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "0"
+            ],
+            "bank": [
+              "0",
+              "1",
+              "2",
+              "3"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "6"
+            ],
+            "bank": [
+              "6",
+              "12",
+              "18",
+              "9"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Ước lẻ nghĩa là KHÔNG chia hết cho $2$, nên số mũ của $2$ phải bằng $0$!",
+      "Chỉ nhân $(2+1)(1+1) = 6$.",
+      "Kiểm chứng trực tiếp: $1, 3, 5, 9, 15, 45$ (đúng $6$ ước!)."
+    ],
+    "solution": {
+      "text": "$180 = 2^2\\cdot 3^2\\cdot 5^1$. Cố định $x = 0$, số ước lẻ là $(2+1)(1+1) = 6$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác!",
+      "diagnostic_explanation": "Ước **lẻ**: bỏ hẳn thừa số nguyên tố $2$ rồi đếm như bình thường!"
+    }
+  },
+  {
+    "id": "v2_g10_c8_s3_1",
+    "type": "spot_the_mistake",
+    "status": "published",
+    "topic_id": "g10-c8",
+    "stage": 3,
+    "metadata": {
+      "id6": "0D8V1-3",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "van_dung",
+      "content_focus": "on_tap_chuong_8",
+      "xp_reward": 20,
+      "source": "SGK KNTT 2026 - Ôn tập chương VIII",
+      "error_tags": [
+        "sai_so_cach_b"
+      ]
+    },
+    "prompt": {
+      "text": "Bạn An đếm số tự nhiên có $3$ chữ số đôi một khác nhau từ $\\{0; 1; 2; 3; 4\\}$. **Bài giải này sai từ bước nào?**",
+      "assets": []
+    },
+    "interaction_data": {
+      "mistake_line_id": "l2",
+      "solution_lines": [
+        {
+          "id": "l1",
+          "content": "Bước 1: Chọn chữ số hàng trăm $a \\neq 0$ có $4$ cách."
+        },
+        {
+          "id": "l2",
+          "content": "Bước 2: Chọn $b$ khác $a$ và khác $0$ nên có $3$ cách."
+        },
+        {
+          "id": "l3",
+          "content": "Bước 3: Chọn $c$ có $2$ cách, kết luận $4 \\cdot 3 \\cdot 2 = 24$ số."
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Chữ số hàng chục $b$ có **bắt buộc** khác $0$ không?",
+      "Không! $b$ được phép bằng $0$, nên $b$ có **$4$ cách** (chứ không phải $3$)!",
+      "Sai từ Bước 2."
+    ],
+    "solution": {
+      "text": "Bước 2 sai điều kiện vì $b$ **được phép bằng $0$**. Đáp án đúng là $4 \\cdot 4 \\cdot 3 = 48$ số.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Mắt tinh lắm! (Lỗi này rất phổ biến vì quen tay giảm $4 \\to 3 \\to 2$).",
+      "diagnostic_explanation": "Chỉ có chữ số **đầu tiên $a$** mới bị cấm bằng $0$!"
+    }
+  },
+  {
+    "id": "v2_g10_c8_s3_2",
+    "type": "spot_the_mistake",
+    "status": "published",
+    "topic_id": "g10-c8",
+    "stage": 3,
+    "metadata": {
+      "id6": "0D8V2-8",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "van_dung",
+      "content_focus": "on_tap_chuong_8",
+      "xp_reward": 20,
+      "source": "SGK KNTT 2026 - Ôn tập chương VIII",
+      "error_tags": [
+        "nham_cong_thay_nhan"
+      ]
+    },
+    "prompt": {
+      "text": "Bạn Bình chọn **$2$ nam và $2$ nữ** từ $5$ nam và $4$ nữ. **Bài giải này sai từ bước nào?**",
+      "assets": []
+    },
+    "interaction_data": {
+      "mistake_line_id": "l2",
+      "solution_lines": [
+        {
+          "id": "l1",
+          "content": "Bước 1: Chọn $2$ nam có $C_5^2 = 10$ cách; chọn $2$ nữ có $C_4^2 = 6$ cách."
+        },
+        {
+          "id": "l2",
+          "content": "Bước 2: Áp dụng quy tắc cộng: có $10 + 6$ cách."
+        },
+        {
+          "id": "l3",
+          "content": "Bước 3: Kết luận có $16$ cách chọn."
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Đề yêu cầu chọn $2$ nam **VÀ** $2$ nữ (hai công đoạn liên tiếp).",
+      "Phải dùng **quy tắc nhân** ($10 \\cdot 6 = 60$).",
+      "Sai từ Bước 2."
+    ],
+    "solution": {
+      "text": "Bước 2 dùng nhầm quy tắc cộng thay vì quy tắc nhân. Đáp án đúng là $C_5^2 \\cdot C_4^2 = 60$ cách.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác!",
+      "diagnostic_explanation": "Chỉ cộng khi chia các trường hợp hoàn toàn **thay thế nhau**."
+    }
+  },
+  {
+    "id": "v2_g10_c8_s3_3",
+    "type": "spot_the_mistake",
+    "status": "published",
+    "topic_id": "g10-c8",
+    "stage": 3,
+    "metadata": {
+      "id6": "0D8V3-7",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "van_dung",
+      "content_focus": "on_tap_chuong_8",
+      "xp_reward": 20,
+      "source": "SGK KNTT 2026 - Ôn tập chương VIII",
+      "error_tags": [
+        "quen_luy_thua_he_so"
+      ]
+    },
+    "prompt": {
+      "text": "Bạn Chi tìm hệ số của $x^2$ trong khai triển $(2x - 1)^4$. **Bài giải này sai từ bước nào?**",
+      "assets": []
+    },
+    "interaction_data": {
+      "mistake_line_id": "l2",
+      "solution_lines": [
+        {
+          "id": "l1",
+          "content": "Bước 1: Số hạng chứa $x^2$ ứng với $k = 2$: $C_4^2 (2x)^2 (-1)^2$."
+        },
+        {
+          "id": "l2",
+          "content": "Bước 2: Tính hệ số: $C_4^2 \\cdot 2 \\cdot 1 = 6 \\cdot 2 = 12$."
+        },
+        {
+          "id": "l3",
+          "content": "Bước 3: Kết luận hệ số của $x^2$ bằng $12$."
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Trong $(2x)^2$, hệ số của $x^2$ là $2$ hay $2^2 = 4$?",
+      "Bạn Chi quên bình phương số $2$!",
+      "Sai từ Bước 2."
+    ],
+    "solution": {
+      "text": "Bước 2 quên bình phương $2^2 = 4$. Đáp án đúng là $C_4^2 \\cdot 4 \\cdot 1 = 24$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Tuyệt vời!",
+      "diagnostic_explanation": "Mỗi lần hạ ngoặc $(ax)^m$ luôn tách ngay thành $a^m \\cdot x^m$!"
+    }
+  },
+  {
+    "id": "v2_g10_c8_s3_4",
+    "type": "counterexample_hunter",
+    "status": "published",
+    "topic_id": "g10-c8",
+    "stage": 3,
+    "metadata": {
+      "id6": "0D8V3-8",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "van_dung",
+      "content_focus": "on_tap_chuong_8",
+      "xp_reward": 20,
+      "source": "SGK KNTT 2026 - Ôn tập chương VIII",
+      "error_tags": [
+        "phan_vi_du_tong_hs"
+      ]
+    },
+    "prompt": {
+      "text": "Chọn **phản ví dụ** để bác bỏ mệnh đề sai sau: *\"Với mọi đa thức $P(x) = (ax + b)^n$ ($n \\ge 1$), tổng tất cả các hệ số luôn bằng $2^n$\"*:",
+      "assets": []
+    },
+    "interaction_data": {
+      "candidates": [
+        {
+          "id": "c1",
+          "content": "$P(x) = (2x + 1)^4$",
+          "is_counterexample": true
+        },
+        {
+          "id": "c2",
+          "content": "$P(x) = (x + 1)^4$",
+          "is_counterexample": false
+        },
+        {
+          "id": "c3",
+          "content": "$P(x) = (x + 1)^5$",
+          "is_counterexample": false
+        },
+        {
+          "id": "c4",
+          "content": "$P(x) = (x + 1)^2$",
+          "is_counterexample": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Tổng hệ số là $P(1) = (a + b)^n$, chỉ bằng $2^n$ khi $a + b = 2$.",
+      "Với $(2x + 1)^4$: $P(1) = 3^4 = 81 \\neq 16$.",
+      "Chọn c1."
+    ],
+    "solution": {
+      "text": "$P(1) = (2 + 1)^4 = 81 \\neq 2^4 = 16$, bác bỏ mệnh đề.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Săn phản ví dụ chuẩn xác!",
+      "diagnostic_explanation": "Chỉ khi $a + b = 2$ (như $(x+1)^n$) tổng hệ số mới bằng $2^n$."
+    }
+  },
+  {
+    "id": "v2_g10_c8_s3_5",
+    "type": "noise_filter_sufficiency",
+    "status": "published",
+    "topic_id": "g10-c8",
+    "stage": 3,
+    "metadata": {
+      "id6": "0D8V2-9",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "van_dung",
+      "content_focus": "on_tap_chuong_8",
+      "xp_reward": 20,
+      "source": "SGK KNTT 2026 - Ôn tập chương VIII",
+      "error_tags": [
+        "loc_du_kien_nhieu"
+      ]
+    },
+    "prompt": {
+      "text": "Để tính số cách xếp $n$ người ngồi quanh một **bàn tròn không đánh số ghế**, hãy chọn **đúng dữ kiện cần thiết** (bỏ dữ kiện nhiễu):",
+      "assets": []
+    },
+    "interaction_data": {
+      "segments": [
+        {
+          "id": "g1",
+          "text": "Số lượng người $n$ tham gia ngồi bàn tròn",
+          "is_essential": true
+        },
+        {
+          "id": "g2",
+          "text": "Đường kính mặt bàn tròn tính bằng mét",
+          "is_essential": false
+        },
+        {
+          "id": "g3",
+          "text": "Màu sắc của khăn trải bàn",
+          "is_essential": false
+        },
+        {
+          "id": "g4",
+          "text": "Tên loại gỗ làm bàn tròn",
+          "is_essential": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Công thức hoán vị vòng quanh là $(n - 1)!$.",
+      "Chỉ phụ thuộc duy nhất vào số người $n$.",
+      "Chọn 1 dữ kiện."
+    ],
+    "solution": {
+      "text": "Số cách xếp chỉ phụ thuộc vào $n$: $(n - 1)!$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Lọc nhiễu chuẩn xác!",
+      "diagnostic_explanation": "Đọc lướt bỏ ngay các thông tin mô tả vật lí không ảnh hưởng bài đếm."
+    }
+  },
+  {
+    "id": "v2_g10_c8_s3_6",
+    "type": "ordering_steps",
+    "status": "published",
+    "topic_id": "g10-c8",
+    "stage": 3,
+    "metadata": {
+      "id6": "0D8V2-10",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "van_dung",
+      "content_focus": "on_tap_chuong_8",
+      "xp_reward": 20,
+      "source": "SGK KNTT 2026 - Ôn tập chương VIII",
+      "error_tags": [
+        "quy_trinh_dem_bu"
+      ]
+    },
+    "prompt": {
+      "text": "Sắp xếp đúng thứ tự $4$ bước dùng **nguyên lí đếm bù** cho bài toán *\"chọn $3$ học sinh sao cho có ít nhất $1$ nữ\"*:",
+      "assets": []
+    },
+    "interaction_data": {
+      "correct_order": [
+        "st1",
+        "st2",
+        "st3",
+        "st4"
+      ],
+      "steps": [
+        {
+          "id": "st3",
+          "content": "Đếm số cách chọn **toàn nam** (không có bạn nữ nào)."
+        },
+        {
+          "id": "st1",
+          "content": "Đếm tổng số cách chọn $3$ học sinh tuỳ ý."
+        },
+        {
+          "id": "st4",
+          "content": "Lấy tổng số cách trừ đi số cách toàn nam."
+        },
+        {
+          "id": "st2",
+          "content": "Xác định biến cố đối (phủ định): chọn cả $3$ bạn đều là nam."
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Bước 1: tính tổng tuỳ ý. Bước 2: nêu rõ phần phủ định.",
+      "Bước 3: tính số cách phần phủ định. Bước 4: lấy hiệu.",
+      "Xếp đúng 4 bước."
+    ],
+    "solution": {
+      "text": "Quy trình chuẩn: (1) Tổng tuỳ ý $\\to$ (2) Xác định phần đối $\\to$ (3) Đếm phần đối $\\to$ (4) Trừ đi.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Sắp xếp chuẩn quy trình!",
+      "diagnostic_explanation": "Luôn nêu rõ phần đối bằng lời trước khi trừ để tránh sót trường hợp."
+    }
+  },
+  {
+    "id": "v2_g10_c8_s3_7",
+    "type": "bucket_sorting",
+    "status": "published",
+    "topic_id": "g10-c8",
+    "stage": 3,
+    "metadata": {
+      "id6": "0D8V2-11",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "van_dung",
+      "content_focus": "on_tap_chuong_8",
+      "xp_reward": 20,
+      "source": "SGK KNTT 2026 - Ôn tập chương VIII",
+      "error_tags": [
+        "phan_loai_thu_tu"
+      ]
+    },
+    "prompt": {
+      "text": "Phân loại $4$ bài toán đếm sau vào đúng nhóm **có phân biệt thứ tự** hay **không**:",
+      "assets": []
+    },
+    "interaction_data": {
+      "buckets": [
+        {
+          "id": "b1",
+          "label": "CÓ thứ tự ($P_n, A_n^k$)"
+        },
+        {
+          "id": "b2",
+          "label": "KHÔNG thứ tự ($C_n^k$)"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "content": "Đấu bóng đá vòng tròn $2$ lượt (đi – về)",
+          "correct_bucket_id": "b1"
+        },
+        {
+          "id": "i2",
+          "content": "Đấu bóng đá vòng tròn $1$ lượt",
+          "correct_bucket_id": "b2"
+        },
+        {
+          "id": "i3",
+          "content": "Chọn $3$ điểm lập thành $1$ tam giác",
+          "correct_bucket_id": "b2"
+        },
+        {
+          "id": "i4",
+          "content": "Trao giải Nhất, Nhì, Ba cho $3$ bạn từ $10$ bạn",
+          "correct_bucket_id": "b1"
+        }
+      ]
+    },
+    "socratic_hints": [
+      "2 lượt (sân nhà–khách) và giải Nhất–Nhì–Ba có thứ tự.",
+      "1 lượt và lập tam giác không phân biệt thứ tự.",
+      "Xếp đúng 4 thẻ."
+    ],
+    "solution": {
+      "text": "i1, i4 dùng $A_n^k$. i2, i3 dùng $C_n^k$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Phân loại 4/4 chuẩn xác!",
+      "diagnostic_explanation": "Các cặp đối lập này là tinh hoa của Chương VIII!"
+    }
+  },
+  {
+    "id": "v2_g10_c8_s4_1",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g10-c8",
+    "stage": 4,
+    "metadata": {
+      "id6": "0D8C2-1",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "van_dung_cao",
+      "content_focus": "on_tap_chuong_8",
+      "xp_reward": 25,
+      "source": "SGK KNTT 2026 - Ôn tập chương VIII",
+      "error_tags": [
+        "chon_de_du_3_muc"
+      ]
+    },
+    "prompt": {
+      "text": "Một ngân hàng câu hỏi có $5$ câu Dễ, $4$ câu Trung bình và $3$ câu Khó. Có bao nhiêu cách chọn $4$ câu làm đề kiểm tra sao cho **có đủ cả $3$ mức độ**?",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Bài giải từng bước",
+        "lines": [
+          {
+            "label": "TH1",
+            "text": "$2$ Dễ, $1$ TB, $1$ Khó: $C_5^2 \\cdot 4 \\cdot 3 = \\placeholder[s1]{}$ cách."
+          },
+          {
+            "label": "TH2",
+            "text": "$1$ Dễ, $2$ TB, $1$ Khó: $5 \\cdot C_4^2 \\cdot 3 = \\placeholder[s2]{}$ cách."
+          },
+          {
+            "label": "TH3",
+            "text": "$1$ Dễ, $1$ TB, $2$ Khó: $5 \\cdot 4 \\cdot C_3^2 = \\placeholder[s3]{}$ cách."
+          },
+          {
+            "label": "Kết luận",
+            "text": "Tổng cộng có $120 + 90 + 60 = \\placeholder[s4]{}$ cách."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "120"
+            ],
+            "bank": [
+              "120",
+              "60",
+              "90",
+              "240"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "90"
+            ],
+            "bank": [
+              "90",
+              "120",
+              "60",
+              "180"
+            ]
+          },
+          "s3": {
+            "accepted": [
+              "60"
+            ],
+            "bank": [
+              "60",
+              "30",
+              "90",
+              "120"
+            ]
+          },
+          "s4": {
+            "accepted": [
+              "270"
+            ],
+            "bank": [
+              "270",
+              "240",
+              "300",
+              "210"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Chọn $4$ câu đủ $3$ mức $\\implies$ luôn có cấu trúc **(2 – 1 – 1)**.",
+      "Tính từng trường hợp: $10\\cdot 12 = 120$; $15\\cdot 6 = 90$; $20\\cdot 3 = 60$.",
+      "Cộng lại được $270$."
+    ],
+    "solution": {
+      "text": "TH1: $120$. TH2: $90$. TH3: $60$. Tổng: $270$ đề kiểm tra.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! (Không bị trùng như cách chọn $3$ câu trước rồi chọn thêm $1$!).",
+      "diagnostic_explanation": "Khi chọn $k + 1$ phần tử đủ $k$ loại, **luôn tách $k$ trường hợp $(2, 1, \\dots, 1)$**!"
+    }
+  },
+  {
+    "id": "v2_g10_c8_s4_2",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g10-c8",
+    "stage": 4,
+    "metadata": {
+      "id6": "0D8C2-2",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "van_dung_cao",
+      "content_focus": "on_tap_chuong_8",
+      "xp_reward": 25,
+      "source": "SGK KNTT 2026 - Ôn tập chương VIII",
+      "error_tags": [
+        "khe_ho_xep_sach"
+      ]
+    },
+    "prompt": {
+      "text": "Xếp $4$ quyển sách Toán khác nhau và $3$ quyển sách Lí khác nhau lên kệ ngang sao cho **không có $2$ quyển sách Lí nào đứng cạnh nhau**. Có bao nhiêu cách xếp?",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Bài giải từng bước",
+        "lines": [
+          {
+            "label": "Bước 1",
+            "text": "Xếp $4$ quyển sách Toán trước: có $4! = \\placeholder[s1]{}$ cách."
+          },
+          {
+            "label": "Bước 2",
+            "text": "$4$ quyển Toán tạo ra $\\placeholder[s2]{}$ khe hở (gồm $3$ khe giữa và $2$ khe hai đầu)."
+          },
+          {
+            "label": "Bước 3",
+            "text": "Chọn $3$ khe và xếp $3$ quyển Lí (có thứ tự): $A_5^3 = \\placeholder[s3]{}$ cách."
+          },
+          {
+            "label": "Kết luận",
+            "text": "Tổng số cách là $24 \\cdot 60 = 1440$ cách."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "24"
+            ],
+            "bank": [
+              "24",
+              "12",
+              "120",
+              "6"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "5"
+            ],
+            "bank": [
+              "5",
+              "3",
+              "4",
+              "6"
+            ]
+          },
+          "s3": {
+            "accepted": [
+              "60"
+            ],
+            "bank": [
+              "60",
+              "10",
+              "20",
+              "120"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Dùng phương pháp khe hở: $4$ Toán tạo $5$ khe.",
+      "$A_5^3 = 5 \\cdot 4 \\cdot 3 = 60$.",
+      "$24 \\cdot 60 = 1440$."
+    ],
+    "solution": {
+      "text": "Xếp $4$ Toán ($4! = 24$), xếp $3$ Lí vào $5$ khe hở ($A_5^3 = 60$). Tổng: $1440$ cách.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác!",
+      "diagnostic_explanation": "Cứ \"$m$ vật xếp trước tạo $m + 1$ khe hở\", sau đó nhân $A_{m+1}^k$!"
+    }
+  },
+  {
+    "id": "v2_g10_c8_s4_3",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g10-c8",
+    "stage": 4,
+    "metadata": {
+      "id6": "0D8C2-3",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "van_dung_cao",
+      "content_focus": "on_tap_chuong_8",
+      "xp_reward": 25,
+      "source": "SGK KNTT 2026 - Ôn tập chương VIII",
+      "error_tags": [
+        "tam_giac_khong_chung_canh"
+      ]
+    },
+    "prompt": {
+      "text": "Cho một đa giác đều $12$ cạnh. Đếm số **tam giác** có $3$ đỉnh là đỉnh của đa giác sao cho **không có cạnh nào** là cạnh của đa giác:",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Bài giải từng bước",
+        "lines": [
+          {
+            "label": "Bước 1",
+            "text": "Tổng số tam giác tạo từ $12$ đỉnh: $C_{12}^3 = \\placeholder[s1]{}$."
+          },
+          {
+            "label": "Bước 2",
+            "text": "Số tam giác có đúng **$2$ cạnh** là cạnh đa giác ($3$ đỉnh liên tiếp): có $\\placeholder[s2]{}$ tam giác."
+          },
+          {
+            "label": "Bước 3",
+            "text": "Số tam giác có đúng **$1$ cạnh** là cạnh đa giác: chọn $1$ cạnh ($12$ cách), đỉnh còn lại bỏ $2$ đầu mút và $2$ đỉnh kề nên còn $8$ cách $\\implies \\placeholder[s3]{}$ tam giác."
+          },
+          {
+            "label": "Kết luận",
+            "text": "Dùng đếm bù: $220 - 12 - 96 = \\placeholder[s4]{}$ tam giác."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "220"
+            ],
+            "bank": [
+              "220",
+              "132",
+              "66",
+              "330"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "12"
+            ],
+            "bank": [
+              "12",
+              "24",
+              "6",
+              "11"
+            ]
+          },
+          "s3": {
+            "accepted": [
+              "96"
+            ],
+            "bank": [
+              "96",
+              "120",
+              "108",
+              "84"
+            ]
+          },
+          "s4": {
+            "accepted": [
+              "112"
+            ],
+            "bank": [
+              "112",
+              "124",
+              "100",
+              "122"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Dùng đếm bù cực đẹp: Tổng − (loại 2 cạnh) − (loại 1 cạnh).",
+      "$12$ cạnh nên có đúng $12$ bộ $3$ đỉnh liên tiếp.",
+      "Chọn $1$ cạnh ($12$), đỉnh còn lại còn $12 - 4 = 8$ đỉnh $\\implies 96$."
+    ],
+    "solution": {
+      "text": "$C_{12}^3 - 12 - 12 \\cdot 8 = 220 - 12 - 96 = 112$ tam giác (khớp công thức $\\dfrac{n(n-4)(n-5)}{6} = 112$).",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Đỉnh cao! Hoàn thành bài toán đếm tam giác kinh điển của Chương VIII!",
+      "diagnostic_explanation": "Mẹo kiểm chứng: đa giác $n$ cạnh có đúng **$\\dfrac{n(n-4)(n-5)}{6}$** tam giác không chung cạnh!"
+    }
+  },
+  {
+    "id": "v2_g10_c8_s4_4",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g10-c8",
+    "stage": 4,
+    "metadata": {
+      "id6": "0D8C3-1",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "van_dung_cao",
+      "content_focus": "on_tap_chuong_8",
+      "xp_reward": 25,
+      "source": "SGK KNTT 2026 - Ôn tập chương VIII",
+      "error_tags": [
+        "tim_n_tu_he_so_newton"
+      ]
+    },
+    "prompt": {
+      "text": "Biết hệ số của $x^2$ trong khai triển $(1 + x)^n$ bằng $15$. Tìm $n$ và tính **hệ số của $x^3$** trong khai triển đó:",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Bài giải từng bước",
+        "lines": [
+          {
+            "label": "Bước 1",
+            "text": "Hệ số của $x^2$ là $C_n^2 = 15 \\iff \\dfrac{n(n - 1)}{2} = 15 \\iff n(n - 1) = \\placeholder[s1]{}$."
+          },
+          {
+            "label": "Bước 2",
+            "text": "Suy ra $n = \\placeholder[s2]{}$ (vì $6 \\cdot 5 = 30$)."
+          },
+          {
+            "label": "Kết luận",
+            "text": "Hệ số của $x^3$ là $C_6^3 = \\placeholder[s3]{}$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "30"
+            ],
+            "bank": [
+              "30",
+              "15",
+              "42",
+              "20"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "6"
+            ],
+            "bank": [
+              "6",
+              "5",
+              "7",
+              "4"
+            ]
+          },
+          "s3": {
+            "accepted": [
+              "20"
+            ],
+            "bank": [
+              "20",
+              "15",
+              "120",
+              "10"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "$n(n-1) = 30 \\implies n = 6$.",
+      "$C_6^3 = \\dfrac{6 \\cdot 5 \\cdot 4}{6} = 20$.",
+      "Điền đủ 3 ô."
+    ],
+    "solution": {
+      "text": "$C_n^2 = 15 \\iff n = 6$. Hệ số của $x^3$ là $C_6^3 = 20$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác!",
+      "diagnostic_explanation": "Phối hợp mượt mà phương trình tổ hợp (Bài 24) và nhị thức Newton (Bài 25)."
+    }
+  },
+  {
+    "id": "v2_g10_c8_s4_5",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g10-c8",
+    "stage": 4,
+    "metadata": {
+      "id6": "0D8C3-2",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "van_dung_cao",
+      "content_focus": "on_tap_chuong_8",
+      "xp_reward": 25,
+      "source": "SGK KNTT 2026 - Ôn tập chương VIII",
+      "error_tags": [
+        "he_so_tich_newton"
+      ]
+    },
+    "prompt": {
+      "text": "Tìm **hệ số của $x^3$** trong khai triển $P(x) = (x + 2)(1 - 2x)^4$:",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Bài giải từng bước",
+        "lines": [
+          {
+            "label": "Bước 1",
+            "text": "Trong $(1 - 2x)^4$: hệ số của $x^2$ là $C_4^2 (-2)^2 = \\placeholder[s1]{}$; hệ số của $x^3$ là $C_4^3 (-2)^3 = \\placeholder[s2]{}$."
+          },
+          {
+            "label": "Bước 2",
+            "text": "Để có $x^3$ từ tích $(x + 2)(1 - 2x)^4$: lấy $x$ nhân bậc $2$ và $2$ nhân bậc $3$."
+          },
+          {
+            "label": "Kết luận",
+            "text": "Hệ số của $x^3$ là $1 \\cdot 24 + 2 \\cdot (-32) = \\placeholder[s3]{}$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "24"
+            ],
+            "bank": [
+              "24",
+              "-24",
+              "12",
+              "16"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "-32"
+            ],
+            "bank": [
+              "-32",
+              "32",
+              "-8",
+              "-16"
+            ]
+          },
+          "s3": {
+            "accepted": [
+              "-40"
+            ],
+            "bank": [
+              "-40",
+              "40",
+              "-8",
+              "88"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "$C_4^2 \\cdot (-2)^2 = 6 \\cdot 4 = 24$; $C_4^3 \\cdot (-2)^3 = 4 \\cdot (-8) = -32$.",
+      "Ghép chéo: $24 + 2(-32) = 24 - 64 = -40$.",
+      "Điền đủ 3 ô."
+    ],
+    "solution": {
+      "text": "Hệ số của $x^3$ là $24 + 2(-32) = -40$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! (Cẩn thận giữ nguyên dấu âm ở $-32$!).",
+      "diagnostic_explanation": "Luôn viết dấu ngoặc cho số âm khi ghép chéo: `2 * (-32)`!"
+    }
+  },
+  {
+    "id": "v2_g10_c8_s4_6",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g10-c8",
+    "stage": 4,
+    "metadata": {
+      "id6": "0D8C3-3",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "van_dung_cao",
+      "content_focus": "on_tap_chuong_8",
+      "xp_reward": 25,
+      "source": "SGK KNTT 2026 - Ôn tập chương VIII",
+      "error_tags": [
+        "ket_hop_tong_he_so_va_so_hang"
+      ]
+    },
+    "prompt": {
+      "text": "Biết $C_n^0 + C_n^1 + \\dots + C_n^n = 64$. Tìm $n$ và **số hạng không chứa $x$** trong khai triển $\\left(x^2 + \\dfrac{1}{x}\\right)^n$:",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Bài giải từng bước",
+        "lines": [
+          {
+            "label": "Bước 1",
+            "text": "Từ tổng $2^n = 64 \\implies n = \\placeholder[s1]{}$."
+          },
+          {
+            "label": "Bước 2",
+            "text": "Số hạng tổng quát của $\\left(x^2 + \\dfrac{1}{x}\\right)^6$: $C_6^k (x^2)^{6-k} (x^{-1})^k = C_6^k \\cdot \\placeholder[s2]{}$."
+          },
+          {
+            "label": "Kết luận",
+            "text": "Cho $12 - 3k = 0 \\iff k = 4 \\implies$ số hạng cần tìm là $C_6^4 = \\placeholder[s3]{}$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "6"
+            ],
+            "bank": [
+              "6",
+              "5",
+              "7",
+              "8"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "x^{12-3k}"
+            ],
+            "bank": [
+              "x^{12-3k}",
+              "x^{12-2k}",
+              "x^{6-3k}",
+              "x^{12-4k}"
+            ]
+          },
+          "s3": {
+            "accepted": [
+              "15"
+            ],
+            "bank": [
+              "15",
+              "20",
+              "6",
+              "30"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "$2^6 = 64 \\implies n = 6$.",
+      "Gom mũ: $2(6 - k) - k = 12 - 3k$.",
+      "$C_6^4 = C_6^2 = 15$."
+    ],
+    "solution": {
+      "text": "$2^n = 64 \\iff n = 6$. Cho $12 - 3k = 0 \\iff k = 4 \\implies C_6^4 = 15$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác!",
+      "diagnostic_explanation": "Bước chuyển từ $2^n = 64$ sang khai triển $n = 6$ rất hay ra trong đề học kỳ!"
+    }
+  },
+  {
+    "id": "v2_g10_c8_s4_7",
+    "type": "swipe_true_false",
+    "status": "published",
+    "topic_id": "g10-c8",
+    "stage": 4,
+    "metadata": {
+      "id6": "0D8C3-4",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "van_dung_cao",
+      "content_focus": "on_tap_chuong_8",
+      "xp_reward": 25,
+      "source": "SGK KNTT 2026 - Ôn tập chương VIII",
+      "error_tags": [
+        "chot_chuong_8"
+      ]
+    },
+    "prompt": {
+      "text": "**Về đích Chương VIII:** Xét tính **Đúng / Sai** của $4$ khẳng định nâng cao sau:",
+      "assets": []
+    },
+    "interaction_data": {
+      "statements": [
+        {
+          "stmt_id": "a",
+          "text": "Chọn $4$ câu hỏi đủ $3$ mức từ $5$ Dễ, $4$ TB, $3$ Khó có đúng $270$ cách.",
+          "is_true": true
+        },
+        {
+          "stmt_id": "b",
+          "text": "Xếp $4$ Toán và $3$ Lí (khác nhau) sao cho không có $2$ Lí kề nhau có $4! \\cdot A_5^3 = 1440$ cách.",
+          "is_true": true
+        },
+        {
+          "stmt_id": "c",
+          "text": "Đa giác đều $12$ cạnh có đúng $124$ tam giác không có cạnh nào là cạnh của đa giác.",
+          "is_true": false
+        },
+        {
+          "stmt_id": "d",
+          "text": "Nếu $C_n^0 + C_n^1 + \\dots + C_n^n = 64$ thì $n = 6$.",
+          "is_true": true
+        }
+      ]
+    },
+    "socratic_hints": [
+      "a) $120 + 90 + 60 = 270$ (Đúng).",
+      "b) $24 \\cdot 60 = 1440$ (Đúng).",
+      "c) Đáp án đúng là **$112$** ($220 - 12 - 96$). d) $2^6 = 64$ (Đúng)."
+    ],
+    "solution": {
+      "text": "a) Đúng. b) Đúng. c) Sai (đáp án đúng là $112$). d) Đúng.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chúc mừng bạn đã hoàn thành trọn vẹn Bài tập cuối Chương VIII!",
+      "diagnostic_explanation": "Chương VIII (Đại số tổ hợp) là bệ phóng trực tiếp sang Chương IX (Xác suất cổ điển)!"
+    }
+  }
+]

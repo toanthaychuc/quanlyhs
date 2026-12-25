@@ -1,0 +1,3252 @@
+[
+  {
+    "id": "v2_g10_b23_s1_1",
+    "type": "speed_match",
+    "status": "published",
+    "topic_id": "g10-b23",
+    "stage": 1,
+    "metadata": {
+      "id6": "0D8N1-1",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "nhan_biet",
+      "content_focus": "quy_tac_dem",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Bài 23",
+      "error_tags": [
+        "nham_cong_nhan"
+      ]
+    },
+    "prompt": {
+      "text": "Ghép mỗi **quy tắc / công cụ đếm** với **mô tả đúng**:",
+      "assets": []
+    },
+    "interaction_data": {
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "Quy tắc **cộng**",
+          "right": "Chọn **1 phương án** trong các trường hợp rời nhau"
+        },
+        {
+          "id": "p2",
+          "left": "Quy tắc **nhân**",
+          "right": "Thực hiện **liên tiếp** nhiều công đoạn"
+        },
+        {
+          "id": "p3",
+          "left": "Sơ đồ hình cây",
+          "right": "Minh hoạ các nhánh lựa chọn liên tiếp"
+        },
+        {
+          "id": "p4",
+          "left": "Nguyên lí đếm bù",
+          "right": "Tổng số cách trừ số cách **không thoả**"
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Từ khoá \"**hoặc**\" (chia trường hợp rời nhau) $\\to$ quy tắc cộng.",
+      "Từ khoá \"**và**\" (nhiều bước liên tiếp) $\\to$ quy tắc nhân.",
+      "Ghép đúng 4 cặp."
+    ],
+    "solution": {
+      "text": "Quy tắc cộng dùng khi chia các phương án rời nhau; quy tắc nhân dùng khi công việc gồm nhiều bước liên tiếp; sơ đồ cây trực quan hoá các bước; đếm bù = tổng − phần không thoả.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Thuộc làu 4 nguyên lí đếm nền tảng của Bài 23!",
+      "diagnostic_explanation": "Cứ phân biệt **chia trường hợp (cộng)** vs **nối tiếp các bước (nhân)**."
+    }
+  },
+  {
+    "id": "v2_g10_b23_s1_2",
+    "type": "mcq",
+    "status": "published",
+    "topic_id": "g10-b23",
+    "stage": 1,
+    "metadata": {
+      "id6": "0D8N1-2",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "nhan_biet",
+      "content_focus": "quy_tac_dem",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Bài 23",
+      "error_tags": [
+        "so_do_hinh_cay"
+      ]
+    },
+    "prompt": {
+      "text": "Quan sát sơ đồ hình cây chọn **combo bữa sáng** ($1$ món chính và $1$ đồ uống). Có tất cả bao nhiêu combo khác nhau?",
+      "assets": [
+        "/arena_bank/v2/assets/g10-b23_tree_diagram.svg"
+      ]
+    },
+    "interaction_data": {
+      "layout": "grid",
+      "options": [
+        {
+          "id": "A",
+          "text": "$6$",
+          "is_true": true
+        },
+        {
+          "id": "B",
+          "text": "$5$",
+          "is_true": false
+        },
+        {
+          "id": "C",
+          "text": "$8$",
+          "is_true": false
+        },
+        {
+          "id": "D",
+          "text": "$9$",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Có $2$ cách chọn món chính, ứng với mỗi cách có $3$ cách chọn đồ uống.",
+      "Hai bước liên tiếp $\\implies$ dùng **quy tắc nhân**.",
+      "$2 \\times 3 = 6$ combo."
+    ],
+    "solution": {
+      "text": "Theo sơ đồ hình cây và quy tắc nhân: $2 \\times 3 = 6$ combo (được liệt kê từ (1) đến (6) bên phải).",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! (Không cộng $2 + 3 = 5$ vì phải chọn **cả hai** món!).",
+      "diagnostic_explanation": "Khi phải hoàn thành **tất cả** các bước, ta dùng **quy tắc nhân**."
+    }
+  },
+  {
+    "id": "v2_g10_b23_s1_3",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g10-b23",
+    "stage": 1,
+    "metadata": {
+      "id6": "0D8N1-3",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "nhan_biet",
+      "content_focus": "quy_tac_dem",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Bài 23",
+      "error_tags": [
+        "nham_cong_nhan"
+      ]
+    },
+    "prompt": {
+      "text": "Điền dấu phép tính thích hợp (**$+$** hoặc **$\\times$**) vào hai quy tắc đếm cơ bản:",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "\\text{Phương án A (m) HOẶC B (n): } m \\placeholder[s1]{} n \\quad ; \\quad \\text{Bước 1 (m) RỒI Bước 2 (n): } m \\placeholder[s2]{} n",
+      "slots": [
+        {
+          "slot_id": "s1",
+          "accepted_answers": [
+            "+"
+          ]
+        },
+        {
+          "slot_id": "s2",
+          "accepted_answers": [
+            "\\times"
+          ]
+        }
+      ],
+      "word_bank": [
+        "+",
+        "\\times",
+        "-",
+        "^"
+      ]
+    },
+    "socratic_hints": [
+      "\"HOẶC\" (rời nhau) $\\to$ cộng.",
+      "\"RỒI\" (liên tiếp) $\\to$ nhân.",
+      "Điền $+$ rồi $\\times$."
+    ],
+    "solution": {
+      "text": "Quy tắc cộng: $m + n$. Quy tắc nhân: $m \\times n$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác! Câu thần chú: **Hoặc thì Cộng, Và/Rồi thì Nhân**.",
+      "diagnostic_explanation": "Kiểm tra xem $2$ phương án có trùng nhau không trước khi cộng nhé!"
+    }
+  },
+  {
+    "id": "v2_g10_b23_s1_4",
+    "type": "swipe_true_false",
+    "status": "published",
+    "topic_id": "g10-b23",
+    "stage": 1,
+    "metadata": {
+      "id6": "0D8N1-4",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "nhan_biet",
+      "content_focus": "quy_tac_dem",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Bài 23",
+      "error_tags": [
+        "ly_thuyet_quy_tac_dem"
+      ]
+    },
+    "prompt": {
+      "text": "Xét tính **Đúng / Sai** của các mệnh đề sau:",
+      "assets": []
+    },
+    "interaction_data": {
+      "statements": [
+        {
+          "stmt_id": "a",
+          "text": "Chọn $1$ quyển sách từ $5$ sách Toán và $4$ sách Lí (đôi một khác nhau) có $5 + 4 = 9$ cách.",
+          "is_true": true
+        },
+        {
+          "stmt_id": "b",
+          "text": "Chọn $1$ sách Toán **và** $1$ sách Lí từ $5$ Toán, $4$ Lí có $5 + 4 = 9$ cách.",
+          "is_true": false
+        },
+        {
+          "stmt_id": "c",
+          "text": "Tung $1$ đồng xu $3$ lần liên tiếp có $2^3 = 8$ kết quả có thể xảy ra.",
+          "is_true": true
+        },
+        {
+          "stmt_id": "d",
+          "text": "Chữ số hàng đầu tiên của một số tự nhiên có $3$ chữ số có thể bằng $0$.",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "b) Chọn $1$ Toán **và** $1$ Lí là $2$ bước liên tiếp $\\implies 5 \\times 4 = 20$ cách.",
+      "c) Mỗi lần có $2$ mặt (S, N) $\\implies 2 \\cdot 2 \\cdot 2 = 8$.",
+      "d) Số có $3$ chữ số bắt buộc **chữ số hàng trăm khác $0$**."
+    ],
+    "solution": {
+      "text": "a) Đúng ($5+4=9$). b) Sai ($5\\times 4=20$). c) Đúng ($2^3=8$). d) Sai ($a \\neq 0$).",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! Nắm chắc 4 quy tắc cốt lõi.",
+      "diagnostic_explanation": "Khi lập số tự nhiên có từ $2$ chữ số trở lên, chữ số đầu tiên **luôn $\\neq 0$**!"
+    }
+  },
+  {
+    "id": "v2_g10_b23_s1_5",
+    "type": "mcq",
+    "status": "published",
+    "topic_id": "g10-b23",
+    "stage": 1,
+    "metadata": {
+      "id6": "0D8N1-5",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "nhan_biet",
+      "content_focus": "quy_tac_dem",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Bài 23",
+      "error_tags": [
+        "quy_tac_cong"
+      ]
+    },
+    "prompt": {
+      "text": "Bạn An có $5$ áo phông và $3$ áo sơ mi (đôi một khác nhau). An muốn chọn **$1$ chiếc áo** để mặc. Số cách chọn là:",
+      "assets": []
+    },
+    "interaction_data": {
+      "layout": "grid",
+      "options": [
+        {
+          "id": "A",
+          "text": "$8$",
+          "is_true": true
+        },
+        {
+          "id": "B",
+          "text": "$15$",
+          "is_true": false
+        },
+        {
+          "id": "C",
+          "text": "$2$",
+          "is_true": false
+        },
+        {
+          "id": "D",
+          "text": "$12$",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Chỉ chọn **$1$** chiếc áo: hoặc áo phông, hoặc áo sơ mi.",
+      "Áp dụng quy tắc cộng: $5 + 3 = 8$.",
+      "Chọn A."
+    ],
+    "solution": {
+      "text": "Phương án 1: chọn áo phông ($5$ cách). Phương án 2: chọn áo sơ mi ($3$ cách). Tổng cộng: $5 + 3 = 8$ cách.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác!",
+      "diagnostic_explanation": "Phân biệt: chọn $1$ áo ($5+3=8$) vs chọn $1$ bộ gồm áo phông và sơ mi ($5\\times 3=15$)."
+    }
+  },
+  {
+    "id": "v2_g10_b23_s1_6",
+    "type": "bucket_sorting",
+    "status": "published",
+    "topic_id": "g10-b23",
+    "stage": 1,
+    "metadata": {
+      "id6": "0D8N1-6",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "nhan_biet",
+      "content_focus": "quy_tac_dem",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Bài 23",
+      "error_tags": [
+        "phan_loai_cong_nhan"
+      ]
+    },
+    "prompt": {
+      "text": "Phân loại $4$ tình huống sau vào đúng **quy tắc đếm** cần áp dụng:",
+      "assets": []
+    },
+    "interaction_data": {
+      "buckets": [
+        {
+          "id": "b1",
+          "label": "Quy tắc CỘNG"
+        },
+        {
+          "id": "b2",
+          "label": "Quy tắc NHÂN"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "content": "Chọn $1$ cây bút từ $4$ bút xanh và $3$ bút đỏ",
+          "correct_bucket_id": "b1"
+        },
+        {
+          "id": "i2",
+          "content": "Chọn $1$ áo (trong $5$ áo) và $1$ quần (trong $3$ quần)",
+          "correct_bucket_id": "b2"
+        },
+        {
+          "id": "i3",
+          "content": "Gieo $1$ đồng xu rồi gieo $1$ con xúc xắc",
+          "correct_bucket_id": "b2"
+        },
+        {
+          "id": "i4",
+          "content": "Chọn $1$ bạn đi trực từ $10$ nam hoặc $12$ nữ",
+          "correct_bucket_id": "b1"
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Tìm xem hành động là chọn $1$ vật duy nhất (Cộng) hay thực hiện nhiều bước (Nhân).",
+      "Xếp đúng 4 thẻ."
+    ],
+    "solution": {
+      "text": "i1, i4 dùng quy tắc cộng (chọn $1$). i2, i3 dùng quy tắc nhân ($2$ bước liên tiếp).",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Phân loại chuẩn xác 4/4!",
+      "diagnostic_explanation": "Đọc kỹ câu hỏi: chọn **một** đối tượng hay **một bộ/cặp**?"
+    }
+  },
+  {
+    "id": "v2_g10_b23_s1_7",
+    "type": "mcq",
+    "status": "published",
+    "topic_id": "g10-b23",
+    "stage": 1,
+    "metadata": {
+      "id6": "0D8N1-7",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "nhan_biet",
+      "content_focus": "quy_tac_dem",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Bài 23",
+      "error_tags": [
+        "quy_tac_nhan"
+      ]
+    },
+    "prompt": {
+      "text": "Từ thành phố $A$ đến $B$ có $3$ con đường, từ $B$ đến $C$ có $4$ con đường. Số cách đi từ $A$ đến $C$ (bắt buộc qua $B$) là:",
+      "assets": []
+    },
+    "interaction_data": {
+      "layout": "grid",
+      "options": [
+        {
+          "id": "A",
+          "text": "$12$",
+          "is_true": true
+        },
+        {
+          "id": "B",
+          "text": "$7$",
+          "is_true": false
+        },
+        {
+          "id": "C",
+          "text": "$24$",
+          "is_true": false
+        },
+        {
+          "id": "D",
+          "text": "$10$",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Chặng 1 ($A \\to B$): $3$ cách. Chặng 2 ($B \\to C$): $4$ cách.",
+      "Hai chặng nối tiếp nhau $\\implies$ nhân: $3 \\times 4 = 12$.",
+      "Chọn A."
+    ],
+    "solution": {
+      "text": "Theo quy tắc nhân: $3 \\times 4 = 12$ cách đi từ $A$ đến $C$ qua $B$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác!",
+      "diagnostic_explanation": "Một hành trình gồm nhiều chặng liên tiếp luôn áp dụng quy tắc nhân."
+    }
+  },
+  {
+    "id": "v2_g10_b23_dr_1",
+    "type": "mcq",
+    "status": "published",
+    "topic_id": "g10-b23",
+    "stage": 1,
+    "metadata": {
+      "id6": "0D8H1-1",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "thong_hieu",
+      "content_focus": "quy_tac_dem",
+      "xp_reward": 12,
+      "source": "SGK KNTT 2026 - Bài 23",
+      "error_tags": [
+        "so_do_hinh_cay"
+      ],
+      "node_role": "drill"
+    },
+    "prompt": {
+      "text": "Trong sơ đồ cây bữa sáng ở hình trên ($2$ món chính, $3$ đồ uống), nếu quán **bổ sung thêm $1$ loại đồ uống mới** thì có tất cả bao nhiêu combo?",
+      "assets": [
+        "/arena_bank/v2/assets/g10-b23_tree_diagram.svg"
+      ]
+    },
+    "interaction_data": {
+      "layout": "grid",
+      "options": [
+        {
+          "id": "A",
+          "text": "$8$",
+          "is_true": true
+        },
+        {
+          "id": "B",
+          "text": "$7$",
+          "is_true": false
+        },
+        {
+          "id": "C",
+          "text": "$9$",
+          "is_true": false
+        },
+        {
+          "id": "D",
+          "text": "$6$",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Lúc này có $2$ món chính và $4$ đồ uống.",
+      "Mỗi nhánh món chính mọc thêm $1$ nhánh con $\\implies 2 \\times 4 = 8$.",
+      "Chọn A."
+    ],
+    "solution": {
+      "text": "Số combo mới là $2 \\times (3 + 1) = 8$ combo.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Nhẩm siêu nhanh!",
+      "diagnostic_explanation": "Mỗi lần thêm $1$ lựa chọn ở Bước 2, tổng số kết quả tăng thêm đúng bằng số lựa chọn ở Bước 1."
+    }
+  },
+  {
+    "id": "v2_g10_b23_dr_2",
+    "type": "mcq",
+    "status": "published",
+    "topic_id": "g10-b23",
+    "stage": 1,
+    "metadata": {
+      "id6": "0D8H1-2",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "thong_hieu",
+      "content_focus": "quy_tac_dem",
+      "xp_reward": 12,
+      "source": "SGK KNTT 2026 - Bài 23",
+      "error_tags": [
+        "quy_tac_nhan"
+      ],
+      "node_role": "drill"
+    },
+    "prompt": {
+      "text": "Gieo một con xúc xắc cân đối $2$ lần liên tiếp. Số kết quả có thể xảy ra là:",
+      "assets": []
+    },
+    "interaction_data": {
+      "layout": "grid",
+      "options": [
+        {
+          "id": "A",
+          "text": "$36$",
+          "is_true": true
+        },
+        {
+          "id": "B",
+          "text": "$12$",
+          "is_true": false
+        },
+        {
+          "id": "C",
+          "text": "$18$",
+          "is_true": false
+        },
+        {
+          "id": "D",
+          "text": "$6$",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Lần 1 có $6$ kết quả, lần 2 có $6$ kết quả.",
+      "$6 \\times 6 = 36$.",
+      "Chọn A."
+    ],
+    "solution": {
+      "text": "Theo quy tắc nhân: $6 \\times 6 = 36$ kết quả.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! (Không cộng $6 + 6 = 12$ nhé!).",
+      "diagnostic_explanation": "Gieo $n$ lần một xúc xắc luôn có $6^n$ kết quả."
+    }
+  },
+  {
+    "id": "v2_g10_b23_dr_3",
+    "type": "mcq",
+    "status": "published",
+    "topic_id": "g10-b23",
+    "stage": 1,
+    "metadata": {
+      "id6": "0D8H1-3",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "thong_hieu",
+      "content_focus": "quy_tac_dem",
+      "xp_reward": 12,
+      "source": "SGK KNTT 2026 - Bài 23",
+      "error_tags": [
+        "lap_so_co_lap"
+      ],
+      "node_role": "drill"
+    },
+    "prompt": {
+      "text": "Từ các chữ số $\\{1; 2; 3; 4; 5\\}$, lập được bao nhiêu số tự nhiên có $2$ chữ số (các chữ số **có thể giống nhau**)?",
+      "assets": []
+    },
+    "interaction_data": {
+      "layout": "grid",
+      "options": [
+        {
+          "id": "A",
+          "text": "$25$",
+          "is_true": true
+        },
+        {
+          "id": "B",
+          "text": "$20$",
+          "is_true": false
+        },
+        {
+          "id": "C",
+          "text": "$10$",
+          "is_true": false
+        },
+        {
+          "id": "D",
+          "text": "$15$",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Chữ số hàng chục có $5$ cách chọn; chữ số hàng đơn vị cũng có $5$ cách chọn (cho phép lặp).",
+      "$5 \\times 5 = 25$.",
+      "Chọn A."
+    ],
+    "solution": {
+      "text": "Có $5 \\times 5 = 25$ số tự nhiên có $2$ chữ số lập từ $\\{1; 2; 3; 4; 5\\}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác! (Nếu yêu cầu *khác nhau* mới là $5 \\times 4 = 20$).",
+      "diagnostic_explanation": "Đọc kỹ đề: có chữ \"**khác nhau**\" hay không!"
+    }
+  },
+  {
+    "id": "v2_g10_b23_dr_4",
+    "type": "elimination_drill",
+    "status": "published",
+    "topic_id": "g10-b23",
+    "stage": 1,
+    "metadata": {
+      "id6": "0D8H1-4",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "thong_hieu",
+      "content_focus": "quy_tac_dem",
+      "xp_reward": 12,
+      "source": "SGK KNTT 2026 - Bài 23",
+      "error_tags": [
+        "quy_tac_cong"
+      ],
+      "node_role": "drill"
+    },
+    "prompt": {
+      "text": "Bạn Minh có thể đi đến trường bằng $1$ trong $3$ tuyến xe buýt **hoặc** $2$ tuyến tàu điện. Hãy **loại bỏ $2$ đáp án sai hiển nhiên** (do dùng nhầm quy tắc):",
+      "assets": []
+    },
+    "interaction_data": {
+      "eliminate_count": 2,
+      "options": [
+        {
+          "id": "o1",
+          "text": "$3 \\times 2 = 6$",
+          "is_obviously_wrong": true
+        },
+        {
+          "id": "o2",
+          "text": "$3 + 2 = 5$",
+          "is_obviously_wrong": false
+        },
+        {
+          "id": "o3",
+          "text": "$3^2 = 9$",
+          "is_obviously_wrong": true
+        },
+        {
+          "id": "o4",
+          "text": "$5$ cách",
+          "is_obviously_wrong": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Đi xe buýt **hoặc** tàu điện là $2$ phương án rời nhau $\\to$ quy tắc cộng ($5$ cách).",
+      "Loại phép nhân $6$ và luỹ thừa $9$.",
+      "Chọn o1 và o3."
+    ],
+    "solution": {
+      "text": "Vì chỉ chọn $1$ tuyến duy nhất (hoặc buýt hoặc tàu), số cách là $3 + 2 = 5$. Loại $6$ và $9$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Loại nhanh chính xác!",
+      "diagnostic_explanation": "Phát hiện ngay từ khoá \"**hoặc**\" để chọn quy tắc cộng."
+    }
+  },
+  {
+    "id": "v2_g10_b23_dr_5",
+    "type": "speed_match",
+    "status": "published",
+    "topic_id": "g10-b23",
+    "stage": 1,
+    "metadata": {
+      "id6": "0D8H1-5",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "thong_hieu",
+      "content_focus": "quy_tac_dem",
+      "xp_reward": 12,
+      "source": "SGK KNTT 2026 - Bài 23",
+      "error_tags": [
+        "nham_nhanh_b23"
+      ],
+      "node_role": "drill"
+    },
+    "prompt": {
+      "text": "Ghép mỗi **bài toán đếm nhanh** với **kết quả đúng**:",
+      "assets": []
+    },
+    "interaction_data": {
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "Tung $3$ đồng xu liên tiếp",
+          "right": "$8$"
+        },
+        {
+          "id": "p2",
+          "left": "Chọn $1$ bạn từ $4$ nam, $5$ nữ",
+          "right": "$9$"
+        },
+        {
+          "id": "p3",
+          "left": "Chọn $1$ nam **và** $1$ nữ ($4$ nam, $5$ nữ)",
+          "right": "$20$"
+        },
+        {
+          "id": "p4",
+          "left": "Số có $2$ chữ số **khác nhau** từ $\\{1;2;3\\}$",
+          "right": "$6$"
+        }
+      ]
+    },
+    "socratic_hints": [
+      "p1: $2^3 = 8$; p2: $4 + 5 = 9$.",
+      "p3: $4 \\times 5 = 20$; p4: $3 \\times 2 = 6$.",
+      "Ghép đúng 4 cặp."
+    ],
+    "solution": {
+      "text": "Kết quả lần lượt: $8$, $9$, $20$, $6$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Ghép chuẩn xác 4/4!",
+      "diagnostic_explanation": "Tốc độ nhận diện quy tắc cộng/nhân cực tốt."
+    }
+  },
+  {
+    "id": "v2_g10_b23_dr_6",
+    "type": "mcq",
+    "status": "published",
+    "topic_id": "g10-b23",
+    "stage": 1,
+    "metadata": {
+      "id6": "0D8H1-6",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "thong_hieu",
+      "content_focus": "quy_tac_dem",
+      "xp_reward": 12,
+      "source": "SGK KNTT 2026 - Bài 23",
+      "error_tags": [
+        "lap_so_khac_nhau"
+      ],
+      "node_role": "drill"
+    },
+    "prompt": {
+      "text": "Từ tập $\\{1; 2; 3; 4\\}$, lập được bao nhiêu số tự nhiên có $3$ chữ số **đôi một khác nhau**?",
+      "assets": []
+    },
+    "interaction_data": {
+      "layout": "grid",
+      "options": [
+        {
+          "id": "A",
+          "text": "$24$",
+          "is_true": true
+        },
+        {
+          "id": "B",
+          "text": "$64$",
+          "is_true": false
+        },
+        {
+          "id": "C",
+          "text": "$12$",
+          "is_true": false
+        },
+        {
+          "id": "D",
+          "text": "$9$",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Chữ số 1: $4$ cách; chữ số 2: $3$ cách; chữ số 3: $2$ cách.",
+      "$4 \\times 3 \\times 2 = 24$.",
+      "Chọn A."
+    ],
+    "solution": {
+      "text": "Vì không có số $0$ và các chữ số đôi một khác nhau: $4 \\times 3 \\times 2 = 24$ số.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác!",
+      "diagnostic_explanation": "Mỗi vị trí tiếp theo bớt đi $1$ chữ số đã dùng ở trước."
+    }
+  },
+  {
+    "id": "v2_g10_b23_dr_7",
+    "type": "mcq",
+    "status": "published",
+    "topic_id": "g10-b23",
+    "stage": 1,
+    "metadata": {
+      "id6": "0D8H1-7",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "thong_hieu",
+      "content_focus": "quy_tac_dem",
+      "xp_reward": 12,
+      "source": "SGK KNTT 2026 - Bài 23",
+      "error_tags": [
+        "quy_tac_cong"
+      ],
+      "node_role": "drill"
+    },
+    "prompt": {
+      "text": "Một lớp học có $15$ học sinh nam và $18$ học sinh nữ. Giáo viên có bao nhiêu cách chọn **$1$ học sinh** làm lớp trưởng?",
+      "assets": []
+    },
+    "interaction_data": {
+      "layout": "grid",
+      "options": [
+        {
+          "id": "A",
+          "text": "$33$",
+          "is_true": true
+        },
+        {
+          "id": "B",
+          "text": "$270$",
+          "is_true": false
+        },
+        {
+          "id": "C",
+          "text": "$18$",
+          "is_true": false
+        },
+        {
+          "id": "D",
+          "text": "$15$",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Chỉ chọn $1$ bạn: hoặc nam ($15$ cách), hoặc nữ ($18$ cách).",
+      "$15 + 18 = 33$.",
+      "Chọn A."
+    ],
+    "solution": {
+      "text": "Theo quy tắc cộng: $15 + 18 = 33$ cách.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác!",
+      "diagnostic_explanation": "Đơn giản nhưng cần đọc kỹ \"chọn $1$ bạn\" để không nhân nhầm."
+    }
+  },
+  {
+    "id": "v2_g10_b23_p1_1",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g10-b23",
+    "stage": 2,
+    "metadata": {
+      "id6": "0D8H1-8",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "thong_hieu",
+      "content_focus": "quy_tac_dem",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Bài 23",
+      "error_tags": [
+        "lap_so_co_0_lap"
+      ],
+      "node_role": "practice_1"
+    },
+    "prompt": {
+      "text": "Từ các chữ số $\\{0; 1; 2; 3; 4\\}$, lập được bao nhiêu số tự nhiên có $3$ chữ số (**không nhất thiết khác nhau**)?",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Bài giải từng bước",
+        "lines": [
+          {
+            "label": "Bước 1",
+            "text": "Gọi số cần lập là $\\overline{abc}$ ($a \\neq 0$). Chọn $a \\in \\{1;2;3;4\\}$ có $\\placeholder[s1]{}$ cách."
+          },
+          {
+            "label": "Bước 2",
+            "text": "Do không yêu cầu khác nhau, chọn $b$ có $5$ cách và chọn $c$ có $\\placeholder[s2]{}$ cách."
+          },
+          {
+            "label": "Kết luận",
+            "text": "Theo quy tắc nhân, có $4 \\cdot 5 \\cdot 5 = \\placeholder[s3]{}$ số."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "4"
+            ],
+            "bank": [
+              "4",
+              "5",
+              "3",
+              "2"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "5"
+            ],
+            "bank": [
+              "5",
+              "4",
+              "3",
+              "6"
+            ]
+          },
+          "s3": {
+            "accepted": [
+              "100"
+            ],
+            "bank": [
+              "100",
+              "125",
+              "48",
+              "60"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Chữ số hàng trăm $a$ bắt buộc khác $0$ nên chỉ còn $4$ cách.",
+      "Hai chữ số sau $b, c$ được phép lấy cả số $0$ và lặp lại ($5$ cách mỗi vị trí).",
+      "$4 \\cdot 5 \\cdot 5 = 100$."
+    ],
+    "solution": {
+      "text": "Chọn $a$: $4$ cách; chọn $b$: $5$ cách; chọn $c$: $5$ cách. Tổng: $4 \\times 5 \\times 5 = 100$ số.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! (Tránh ngay bẫy $5^3 = 125$).",
+      "diagnostic_explanation": "Luôn ưu tiên chọn **chữ số có điều kiện ($a \\neq 0$)** trước tiên!"
+    }
+  },
+  {
+    "id": "v2_g10_b23_p1_2",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g10-b23",
+    "stage": 2,
+    "metadata": {
+      "id6": "0D8H1-9",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "thong_hieu",
+      "content_focus": "quy_tac_dem",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Bài 23",
+      "error_tags": [
+        "lap_so_co_0_khac_nhau"
+      ],
+      "node_role": "practice_1"
+    },
+    "prompt": {
+      "text": "Từ các chữ số $\\{0; 1; 2; 3; 4\\}$, lập được bao nhiêu số tự nhiên có $3$ chữ số **đôi một khác nhau**?",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Bài giải từng bước",
+        "lines": [
+          {
+            "label": "Bước 1",
+            "text": "Chọn $a \\neq 0$ từ $\\{1;2;3;4\\}$ có $\\placeholder[s1]{}$ cách."
+          },
+          {
+            "label": "Bước 2",
+            "text": "Chọn $b \\neq a$ (được phép chọn $0$) có $\\placeholder[s2]{}$ cách."
+          },
+          {
+            "label": "Bước 3",
+            "text": "Chọn $c$ khác $a$ và $b$ có $\\placeholder[s3]{}$ cách."
+          },
+          {
+            "label": "Kết luận",
+            "text": "Theo quy tắc nhân, có $4 \\cdot 4 \\cdot 3 = \\placeholder[s4]{}$ số."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "4"
+            ],
+            "bank": [
+              "4",
+              "5",
+              "3",
+              "2"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "4"
+            ],
+            "bank": [
+              "4",
+              "3",
+              "5",
+              "2"
+            ]
+          },
+          "s3": {
+            "accepted": [
+              "3"
+            ],
+            "bank": [
+              "3",
+              "4",
+              "2",
+              "5"
+            ]
+          },
+          "s4": {
+            "accepted": [
+              "48"
+            ],
+            "bank": [
+              "48",
+              "60",
+              "36",
+              "100"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Có $5$ chữ số tổng cộng. $a$ bỏ $0$ nên còn $4$ cách.",
+      "Sau khi chọn $a$, tập còn lại **có cả số $0$** nên $b$ vẫn có **$4$ cách**!",
+      "$c$ bớt thêm $1$ còn $3$ cách. Tích $4 \\cdot 4 \\cdot 3 = 48$."
+    ],
+    "solution": {
+      "text": "Chọn $a$: $4$ cách; chọn $b$: $4$ cách ($b \\neq a$, có thể bằng $0$); chọn $c$: $3$ cách. Tổng: $4 \\times 4 \\times 3 = 48$ số.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác! Rất nhiều bạn viết nhầm $4 \\cdot 3 \\cdot 2 = 24$!",
+      "diagnostic_explanation": "Cẩn thận: $0$ không được làm $a$, nhưng **$0$ được \"thả lại\"** để làm $b$ nên $b$ vẫn có $4$ cách!"
+    }
+  },
+  {
+    "id": "v2_g10_b23_p1_3",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g10-b23",
+    "stage": 2,
+    "metadata": {
+      "id6": "0D8H1-10",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "thong_hieu",
+      "content_focus": "quy_tac_dem",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Bài 23",
+      "error_tags": [
+        "lap_so_le"
+      ],
+      "node_role": "practice_1"
+    },
+    "prompt": {
+      "text": "Từ các chữ số $\\{1; 2; 3; 4; 5\\}$, lập được bao nhiêu số tự nhiên **lẻ** có $3$ chữ số đôi một khác nhau?",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Bài giải từng bước",
+        "lines": [
+          {
+            "label": "Bước 1",
+            "text": "Vì số lẻ nên chọn chữ số cuối $c \\in \\{1; 3; 5\\}$ có $\\placeholder[s1]{}$ cách."
+          },
+          {
+            "label": "Bước 2",
+            "text": "Chọn $a$ khác $c$ có $\\placeholder[s2]{}$ cách; chọn $b$ khác $a, c$ có $3$ cách."
+          },
+          {
+            "label": "Kết luận",
+            "text": "Tổng cộng có $3 \\cdot 4 \\cdot 3 = \\placeholder[s3]{}$ số lẻ."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "3"
+            ],
+            "bank": [
+              "3",
+              "2",
+              "4",
+              "5"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "4"
+            ],
+            "bank": [
+              "4",
+              "3",
+              "5",
+              "2"
+            ]
+          },
+          "s3": {
+            "accepted": [
+              "36"
+            ],
+            "bank": [
+              "36",
+              "24",
+              "48",
+              "60"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Ưu tiên chữ số bị ràng buộc chặt nhất: hàng đơn vị $c$ (lẻ).",
+      "Không có số $0$ nên sau khi chọn $c$, còn đúng $4$ số cho $a$ và $3$ số cho $b$.",
+      "$3 \\cdot 4 \\cdot 3 = 36$."
+    ],
+    "solution": {
+      "text": "Chọn $c \\in \\{1;3;5\\}$: $3$ cách; $a$: $4$ cách; $b$: $3$ cách. Tổng: $36$ số lẻ.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! (Kiểm tra: tổng số $5\\cdot 4\\cdot 3 = 60$, số chẵn $2\\cdot 4\\cdot 3 = 24$, $36 + 24 = 60$).",
+      "diagnostic_explanation": "Nguyên tắc vàng: **chọn vị trí có điều kiện khó nhất trước**!"
+    }
+  },
+  {
+    "id": "v2_g10_b23_p1_4",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g10-b23",
+    "stage": 2,
+    "metadata": {
+      "id6": "0D8V1-1",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "van_dung",
+      "content_focus": "quy_tac_dem",
+      "xp_reward": 16,
+      "source": "SGK KNTT 2026 - Bài 23",
+      "error_tags": [
+        "lap_so_chan_co_0"
+      ],
+      "node_role": "practice_1"
+    },
+    "prompt": {
+      "text": "Từ các chữ số $\\{0; 1; 2; 3; 4; 5\\}$, lập được bao nhiêu số tự nhiên **chẵn** có $3$ chữ số đôi một khác nhau?",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Bài giải từng bước",
+        "lines": [
+          {
+            "label": "TH1",
+            "text": "$c = 0$ ($1$ cách): chọn $a$ có $5$ cách, chọn $b$ có $4$ cách $\\implies \\placeholder[s1]{}$ số."
+          },
+          {
+            "label": "TH2",
+            "text": "$c \\in \\{2; 4\\}$ ($2$ cách): chọn $a \\neq 0, c$ có $\\placeholder[s2]{}$ cách, chọn $b$ có $4$ cách $\\implies 32$ số."
+          },
+          {
+            "label": "Kết luận",
+            "text": "Theo quy tắc cộng: $20 + 32 = \\placeholder[s3]{}$ số chẵn."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "20"
+            ],
+            "bank": [
+              "20",
+              "16",
+              "25",
+              "12"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "4"
+            ],
+            "bank": [
+              "4",
+              "5",
+              "3",
+              "2"
+            ]
+          },
+          "s3": {
+            "accepted": [
+              "52"
+            ],
+            "bank": [
+              "52",
+              "48",
+              "60",
+              "44"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Bắt buộc chia $2$ trường hợp vì $0$ ảnh hưởng trực tiếp tới số cách chọn $a$!",
+      "TH1 ($c=0$): $a$ còn $5$, $b$ còn $4 \\implies 20$ số.",
+      "TH2 ($c \\in \\{2;4\\}$): $a$ bỏ $0$ và $c$ nên còn $4$, $b$ có lại $0$ nên còn $4 \\implies 2\\cdot 4\\cdot 4 = 32$ số."
+    ],
+    "solution": {
+      "text": "TH1 ($c=0$): $5 \\cdot 4 = 20$. TH2 ($c \\in \\{2;4\\}$): $2 \\cdot 4 \\cdot 4 = 32$. Tổng: $20 + 32 = 52$ số chẵn.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Xuất sắc! Thành thạo ngay dạng bài kinh điển nhất của Bài 23!",
+      "diagnostic_explanation": "Mẹo kiểm tra bù: tổng số ($5\\cdot 5\\cdot 4 = 100$) trừ số lẻ ($3\\cdot 4\\cdot 4 = 48$) $= 52$!"
+    }
+  },
+  {
+    "id": "v2_g10_b23_p1_5",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g10-b23",
+    "stage": 2,
+    "metadata": {
+      "id6": "0D8H1-11",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "thong_hieu",
+      "content_focus": "quy_tac_dem",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Bài 23",
+      "error_tags": [
+        "lap_so_nho_hon"
+      ],
+      "node_role": "practice_1"
+    },
+    "prompt": {
+      "text": "Từ các chữ số $\\{1; 2; 3; 4; 5; 6\\}$, lập được bao nhiêu số có $3$ chữ số đôi một khác nhau và **nhỏ hơn $400$**?",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Bài giải từng bước",
+        "lines": [
+          {
+            "label": "Bước 1",
+            "text": "Vì số $< 400$ nên $a \\in \\{1; 2; 3\\}$ có $\\placeholder[s1]{}$ cách."
+          },
+          {
+            "label": "Bước 2",
+            "text": "Chọn $b$ khác $a$ có $\\placeholder[s2]{}$ cách; chọn $c$ khác $a, b$ có $4$ cách."
+          },
+          {
+            "label": "Kết luận",
+            "text": "Tổng cộng có $3 \\cdot 5 \\cdot 4 = \\placeholder[s3]{}$ số."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "3"
+            ],
+            "bank": [
+              "3",
+              "4",
+              "2",
+              "6"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "5"
+            ],
+            "bank": [
+              "5",
+              "4",
+              "6",
+              "3"
+            ]
+          },
+          "s3": {
+            "accepted": [
+              "60"
+            ],
+            "bank": [
+              "60",
+              "48",
+              "80",
+              "36"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Nhỏ hơn $400$ nên hàng trăm $a$ chỉ nhận $1, 2$ hoặc $3$ ($a$ không lấy $4$).",
+      "Còn $5$ chữ số cho $b$ và $4$ chữ số cho $c$.",
+      "$3 \\cdot 5 \\cdot 4 = 60$."
+    ],
+    "solution": {
+      "text": "Chọn $a \\in \\{1;2;3\\}$: $3$ cách; $b$: $5$ cách; $c$: $4$ cách. Tổng: $60$ số.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác!",
+      "diagnostic_explanation": "Cẩn thận dấu $< 400$ nên không lấy $a = 4$."
+    }
+  },
+  {
+    "id": "v2_g10_b23_p1_6",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g10-b23",
+    "stage": 2,
+    "metadata": {
+      "id6": "0D8V1-2",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "van_dung",
+      "content_focus": "quy_tac_dem",
+      "xp_reward": 16,
+      "source": "SGK KNTT 2026 - Bài 23",
+      "error_tags": [
+        "lap_so_chia_het_5"
+      ],
+      "node_role": "practice_1"
+    },
+    "prompt": {
+      "text": "Từ các chữ số $\\{0; 1; 2; 3; 4; 5\\}$, lập được bao nhiêu số có $3$ chữ số đôi một khác nhau và **chia hết cho $5$**?",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Bài giải từng bước",
+        "lines": [
+          {
+            "label": "TH1",
+            "text": "$c = 0$: chọn $a$ có $5$ cách, $b$ có $4$ cách $\\implies \\placeholder[s1]{}$ số."
+          },
+          {
+            "label": "TH2",
+            "text": "$c = 5$: chọn $a \\neq 0, 5$ có $\\placeholder[s2]{}$ cách, $b$ có $4$ cách $\\implies 16$ số."
+          },
+          {
+            "label": "Kết luận",
+            "text": "Tổng cộng có $20 + 16 = \\placeholder[s3]{}$ số."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "20"
+            ],
+            "bank": [
+              "20",
+              "16",
+              "25",
+              "12"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "4"
+            ],
+            "bank": [
+              "4",
+              "5",
+              "3",
+              "2"
+            ]
+          },
+          "s3": {
+            "accepted": [
+              "36"
+            ],
+            "bank": [
+              "36",
+              "40",
+              "32",
+              "28"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Số chia hết cho $5$ tận cùng là $0$ hoặc $5$.",
+      "Bắt buộc chia 2 TH ($c = 0$ và $c = 5$) vì có số $0$ ở hàng trăm cần loại.",
+      "$20 + 16 = 36$."
+    ],
+    "solution": {
+      "text": "TH1 ($c=0$): $5\\cdot 4 = 20$. TH2 ($c=5$): $4\\cdot 4 = 16$. Tổng: $36$ số.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác!",
+      "diagnostic_explanation": "Cứ gặp chữ số tận cùng chứa $0$ là phải **tách riêng $c = 0$**!"
+    }
+  },
+  {
+    "id": "v2_g10_b23_p1_7",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g10-b23",
+    "stage": 2,
+    "metadata": {
+      "id6": "0D8H1-12",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "thong_hieu",
+      "content_focus": "quy_tac_dem",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Bài 23",
+      "error_tags": [
+        "ung_dung_ma_bien_so"
+      ],
+      "node_role": "practice_1"
+    },
+    "prompt": {
+      "text": "Một mã thẻ gồm $1$ chữ cái đầu chọn từ $\\{A; B\\}$, theo sau là $3$ chữ số chọn từ $\\{0; 1; \\dots; 9\\}$ (các chữ số được phép giống nhau). Hỏi tạo được tất cả bao nhiêu mã thẻ?",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Bài giải từng bước",
+        "lines": [
+          {
+            "label": "Bước 1",
+            "text": "Chọn chữ cái đầu tiên: có $\\placeholder[s1]{}$ cách."
+          },
+          {
+            "label": "Bước 2",
+            "text": "Chọn $3$ chữ số tiếp theo (được lặp, kể cả $0$): mỗi vị trí có $\\placeholder[s2]{}$ cách."
+          },
+          {
+            "label": "Kết luận",
+            "text": "Tổng số mã thẻ tạo được là $2 \\cdot 10^3 = \\placeholder[s3]{}$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "2"
+            ],
+            "bank": [
+              "2",
+              "1",
+              "3",
+              "4"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "10"
+            ],
+            "bank": [
+              "10",
+              "9",
+              "8",
+              "5"
+            ]
+          },
+          "s3": {
+            "accepted": [
+              "2000"
+            ],
+            "bank": [
+              "2000",
+              "1800",
+              "1000",
+              "1458"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Lưu ý: **mã thẻ / biển số** khác số tự nhiên, chữ số đầu tiên sau chữ cái ĐƯỢC phép bằng $0$!",
+      "Nên cả $3$ vị trí chữ số đều có $10$ cách chọn.",
+      "$2 \\times 10 \\times 10 \\times 10 = 2000$."
+    ],
+    "solution": {
+      "text": "Có $2 \\times 10 \\times 10 \\times 10 = 2000$ mã thẻ khác nhau.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! (Không bị nhầm bỏ số $0$ ở vị trí chữ số đầu).",
+      "diagnostic_explanation": "Khác với số tự nhiên, **mã PIN / biển số xe** cho phép chữ số `0` đứng đầu."
+    }
+  },
+  {
+    "id": "v2_g10_b23_s2_1",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g10-b23",
+    "stage": 2,
+    "metadata": {
+      "id6": "0D8V1-3",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "van_dung",
+      "content_focus": "quy_tac_dem",
+      "xp_reward": 16,
+      "source": "SGK KNTT 2026 - Bài 23",
+      "error_tags": [
+        "mat_khau_ke_nhau"
+      ]
+    },
+    "prompt": {
+      "text": "Một mã PIN gồm $4$ chữ số từ $\\{0; 1; \\dots; 9\\}$ sao cho **không có $2$ chữ số đứng kề nhau nào giống nhau**. Có bao nhiêu mã PIN như vậy?",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Bài giải từng bước",
+        "lines": [
+          {
+            "label": "Bước 1",
+            "text": "Chữ số thứ nhất (được phép là $0$): có $\\placeholder[s1]{}$ cách chọn."
+          },
+          {
+            "label": "Bước 2",
+            "text": "Mỗi chữ số thứ $2, 3, 4$ chỉ cần khác chữ số ngay liền trước: có $\\placeholder[s2]{}$ cách mỗi vị trí."
+          },
+          {
+            "label": "Kết luận",
+            "text": "Tổng số mã PIN: $10 \\cdot 9^3 = \\placeholder[s3]{}$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "10"
+            ],
+            "bank": [
+              "10",
+              "9",
+              "8",
+              "4"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "9"
+            ],
+            "bank": [
+              "9",
+              "8",
+              "10",
+              "7"
+            ]
+          },
+          "s3": {
+            "accepted": [
+              "7290"
+            ],
+            "bank": [
+              "7290",
+              "5040",
+              "10000",
+              "6561"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Chỉ cần khác số **liền trước** (được phép trùng lại số cách xa nhau!).",
+      "Số cách lần lượt là $10, 9, 9, 9$.",
+      "$9^3 = 729 \\implies 10 \\cdot 729 = 7290$."
+    ],
+    "solution": {
+      "text": "Có $10 \\times 9 \\times 9 \\times 9 = 7290$ mã PIN thoả mãn.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác! (Đừng nhầm với \"đôi một khác nhau\" là $10\\cdot 9\\cdot 8\\cdot 7 = 5040$).",
+      "diagnostic_explanation": "Đọc kỹ từng chữ: \"**kề nhau khác nhau**\" khác hoàn toàn \"**đôi một khác nhau**\"!"
+    }
+  },
+  {
+    "id": "v2_g10_b23_s2_2",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g10-b23",
+    "stage": 2,
+    "metadata": {
+      "id6": "0D8V1-4",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "van_dung",
+      "content_focus": "quy_tac_dem",
+      "xp_reward": 16,
+      "source": "SGK KNTT 2026 - Bài 23",
+      "error_tags": [
+        "hanh_trinh_khu_hoi"
+      ]
+    },
+    "prompt": {
+      "text": "Từ $A$ đến $B$ có $3$ con đường, từ $B$ đến $C$ có $4$ con đường. Hỏi có bao nhiêu cách đi từ $A$ đến $C$ (qua $B$) rồi **quay về $A$** (qua $B$) mà **không đi lại con đường nào đã đi**?",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Bài giải từng bước",
+        "lines": [
+          {
+            "label": "Bước 1",
+            "text": "Lượt đi ($A \\to B \\to C$): có $3 \\cdot 4 = \\placeholder[s1]{}$ cách."
+          },
+          {
+            "label": "Bước 2",
+            "text": "Lượt về ($C \\to B$): bỏ $1$ đường đã đi còn $\\placeholder[s2]{}$ cách; ($B \\to A$) bỏ $1$ đường đã đi còn $\\placeholder[s3]{}$ cách."
+          },
+          {
+            "label": "Kết luận",
+            "text": "Tổng số cách đi khứ hồi là $12 \\cdot 3 \\cdot 2 = \\placeholder[s4]{}$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "12"
+            ],
+            "bank": [
+              "12",
+              "7",
+              "6",
+              "16"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "3"
+            ],
+            "bank": [
+              "3",
+              "4",
+              "2",
+              "1"
+            ]
+          },
+          "s3": {
+            "accepted": [
+              "2"
+            ],
+            "bank": [
+              "2",
+              "3",
+              "1",
+              "4"
+            ]
+          },
+          "s4": {
+            "accepted": [
+              "72"
+            ],
+            "bank": [
+              "72",
+              "144",
+              "96",
+              "36"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Lượt đi đã dùng $1$ đường $A-B$ và $1$ đường $B-C$.",
+      "Khi quay về: $C \\to B$ còn $4 - 1 = 3$ đường; $B \\to A$ còn $3 - 1 = 2$ đường.",
+      "$3 \\cdot 4 \\cdot 3 \\cdot 2 = 72$."
+    ],
+    "solution": {
+      "text": "Lượt đi: $3 \\cdot 4 = 12$. Lượt về: $3 \\cdot 2 = 6$. Tổng: $12 \\times 6 = 72$ cách.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác!",
+      "diagnostic_explanation": "Coi cả chuyến đi – về là $4$ chặng liên tiếp rồi nhân lại."
+    }
+  },
+  {
+    "id": "v2_g10_b23_s2_3",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g10-b23",
+    "stage": 2,
+    "metadata": {
+      "id6": "0D8V1-5",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "van_dung",
+      "content_focus": "quy_tac_dem",
+      "xp_reward": 16,
+      "source": "SGK KNTT 2026 - Bài 23",
+      "error_tags": [
+        "lap_so_lon_hon"
+      ]
+    },
+    "prompt": {
+      "text": "Từ các chữ số $\\{0; 1; 2; 3; 4\\}$, lập được bao nhiêu số có $3$ chữ số đôi một khác nhau có **chữ số hàng trăm lớn hơn $2$**?",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Bài giải từng bước",
+        "lines": [
+          {
+            "label": "Bước 1",
+            "text": "Chọn $a \\in \\{3; 4\\}$ có $\\placeholder[s1]{}$ cách."
+          },
+          {
+            "label": "Bước 2",
+            "text": "Chọn $b$ khác $a$ (được lấy $0$) có $\\placeholder[s2]{}$ cách; chọn $c$ còn $3$ cách."
+          },
+          {
+            "label": "Kết luận",
+            "text": "Tổng cộng có $2 \\cdot 4 \\cdot 3 = \\placeholder[s3]{}$ số."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "2"
+            ],
+            "bank": [
+              "2",
+              "3",
+              "4",
+              "1"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "4"
+            ],
+            "bank": [
+              "4",
+              "3",
+              "5",
+              "2"
+            ]
+          },
+          "s3": {
+            "accepted": [
+              "24"
+            ],
+            "bank": [
+              "24",
+              "36",
+              "18",
+              "12"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Lớn hơn $2$ nghĩa là chỉ nhận $3$ hoặc $4$ ($2$ cách).",
+      "Khi chọn $b$, số $0$ được dùng nên còn đúng $4$ chữ số.",
+      "$2 \\cdot 4 \\cdot 3 = 24$."
+    ],
+    "solution": {
+      "text": "Chọn $a \\in \\{3;4\\}$: $2$ cách; $b$: $4$ cách; $c$: $3$ cách. Tổng: $24$ số.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác!",
+      "diagnostic_explanation": "Không có rắc rối chia trường hợp vì $a$ đã tự động khác $0$!"
+    }
+  },
+  {
+    "id": "v2_g10_b23_s2_4",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g10-b23",
+    "stage": 2,
+    "metadata": {
+      "id6": "0D8V1-6",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "van_dung",
+      "content_focus": "quy_tac_dem",
+      "xp_reward": 16,
+      "source": "SGK KNTT 2026 - Bài 23",
+      "error_tags": [
+        "nguyen_li_dem_bu"
+      ]
+    },
+    "prompt": {
+      "text": "Từ các chữ số $\\{1; 2; 3; 4; 5\\}$, lập được bao nhiêu số có $3$ chữ số (cho phép lặp) sao cho **có ít nhất một chữ số $5$**?",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Bài giải từng bước",
+        "lines": [
+          {
+            "label": "Bước 1",
+            "text": "Tổng số có $3$ chữ số lập từ $\\{1;2;3;4;5\\}$ là $5^3 = \\placeholder[s1]{}$ số."
+          },
+          {
+            "label": "Bước 2",
+            "text": "Số các số **không chứa chữ số $5$** (lập từ $\\{1;2;3;4\\}$) là $4^3 = \\placeholder[s2]{}$ số."
+          },
+          {
+            "label": "Kết luận",
+            "text": "Số cần tìm (đếm bù): $125 - 64 = \\placeholder[s3]{}$ số."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "125"
+            ],
+            "bank": [
+              "125",
+              "60",
+              "25",
+              "150"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "64"
+            ],
+            "bank": [
+              "64",
+              "24",
+              "16",
+              "81"
+            ]
+          },
+          "s3": {
+            "accepted": [
+              "61"
+            ],
+            "bank": [
+              "61",
+              "36",
+              "75",
+              "51"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Mỗi khi thấy cụm từ \"**có ít nhất một**\", hãy nghĩ ngay tới **đếm bù**!",
+      "Phần đối lập của \"có ít nhất một số $5$\" là \"**không có số $5$ nào**\".",
+      "$125 - 64 = 61$."
+    ],
+    "solution": {
+      "text": "Tổng số: $5^3 = 125$. Số không chứa $5$: $4^3 = 64$. Kết quả: $125 - 64 = 61$ số.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Tuyệt vời! Đếm bù gọn gấp 3 lần cách chia 3 trường hợp!",
+      "diagnostic_explanation": "Phủ định của \"ít nhất một\" luôn là \"**không có cái nào**\"!"
+    }
+  },
+  {
+    "id": "v2_g10_b23_s2_5",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g10-b23",
+    "stage": 2,
+    "metadata": {
+      "id6": "0D8V1-7",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "van_dung",
+      "content_focus": "quy_tac_dem",
+      "xp_reward": 16,
+      "source": "SGK KNTT 2026 - Bài 23",
+      "error_tags": [
+        "chon_va_phan_vai"
+      ]
+    },
+    "prompt": {
+      "text": "Một đội văn nghệ có $5$ nam và $4$ nữ. Có bao nhiêu cách chọn một cặp song ca gồm **$1$ nam, $1$ nữ**, sau đó phân công **$1$ bạn hát chính** và **$1$ bạn hát phụ**?",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Bài giải từng bước",
+        "lines": [
+          {
+            "label": "Bước 1",
+            "text": "Chọn $1$ nam ($5$ cách) và $1$ nữ ($4$ cách): có $\\placeholder[s1]{}$ cách chọn cặp."
+          },
+          {
+            "label": "Bước 2",
+            "text": "Phân vai hát chính / hát phụ cho cặp vừa chọn: có $\\placeholder[s2]{}$ cách."
+          },
+          {
+            "label": "Kết luận",
+            "text": "Tổng số cách là $20 \\cdot 2 = \\placeholder[s3]{}$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "20"
+            ],
+            "bank": [
+              "20",
+              "9",
+              "10",
+              "40"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "2"
+            ],
+            "bank": [
+              "2",
+              "1",
+              "4",
+              "3"
+            ]
+          },
+          "s3": {
+            "accepted": [
+              "40"
+            ],
+            "bank": [
+              "40",
+              "20",
+              "18",
+              "80"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Nam có thể hát chính (nữ phụ), HOẶC nữ hát chính (nam phụ) $\\implies 2$ cách phân vai.",
+      "$5 \\times 4 \\times 2 = 40$.",
+      "Điền đủ 3 ô."
+    ],
+    "solution": {
+      "text": "Chọn cặp: $5 \\cdot 4 = 20$. Phân vai hát chính/phụ: $2$ cách. Tổng: $40$ cách.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! (Không bỏ quên bước phân vai hát chính/phụ!).",
+      "diagnostic_explanation": "Tách nhỏ thành từng công đoạn rõ ràng giúp không bao giờ đếm thiếu."
+    }
+  },
+  {
+    "id": "v2_g10_b23_s2_6",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g10-b23",
+    "stage": 2,
+    "metadata": {
+      "id6": "0D8V1-8",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "van_dung",
+      "content_focus": "quy_tac_dem",
+      "xp_reward": 16,
+      "source": "SGK KNTT 2026 - Bài 23",
+      "error_tags": [
+        "dem_so_uoc_duong"
+      ]
+    },
+    "prompt": {
+      "text": "Sử dụng quy tắc nhân, đếm **tất cả các ước nguyên dương** của số $72$:",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Bài giải từng bước",
+        "lines": [
+          {
+            "label": "Bước 1",
+            "text": "Phân tích $72$ ra thừa số nguyên tố: $72 = 2^3 \\cdot \\placeholder[s1]{}$."
+          },
+          {
+            "label": "Bước 2",
+            "text": "Mỗi ước dương có dạng $2^x \\cdot 3^y$ với $x \\in \\{0;1;2;3\\}$ ($4$ cách) và $y \\in \\{0;1;2\\}$ ($\\placeholder[s2]{}$ cách)."
+          },
+          {
+            "label": "Kết luận",
+            "text": "Số ước nguyên dương của $72$ là $4 \\cdot 3 = \\placeholder[s3]{}$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "3^2"
+            ],
+            "bank": [
+              "3^2",
+              "3^3",
+              "3^4",
+              "3"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "3"
+            ],
+            "bank": [
+              "3",
+              "2",
+              "4",
+              "1"
+            ]
+          },
+          "s3": {
+            "accepted": [
+              "12"
+            ],
+            "bank": [
+              "12",
+              "6",
+              "9",
+              "16"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "$72 = 8 \\times 9 = 2^3 \\cdot 3^2$.",
+      "Đừng quên số mũ có thể bằng **$0$**! Nên số cách chọn luôn bằng **(số mũ $+ 1$)**.",
+      "$(3 + 1)(2 + 1) = 4 \\cdot 3 = 12$."
+    ],
+    "solution": {
+      "text": "$72 = 2^3 \\cdot 3^2$ nên số ước nguyên dương là $(3+1)(2+1) = 12$ ước.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác! (Công thức bỏ túi cực hay cho mọi số $N = p_1^{a_1} p_2^{a_2} \\dots p_k^{a_k}$!).",
+      "diagnostic_explanation": "Nhớ cộng thêm **$1$** vào mỗi số mũ để tính cả trường hợp số mũ bằng $0$."
+    }
+  },
+  {
+    "id": "v2_g10_b23_s2_7",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g10-b23",
+    "stage": 2,
+    "metadata": {
+      "id6": "0D8V1-9",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "van_dung",
+      "content_focus": "quy_tac_dem",
+      "xp_reward": 18,
+      "source": "SGK KNTT 2026 - Bài 23",
+      "error_tags": [
+        "ket_hop_cong_va_nhan"
+      ]
+    },
+    "prompt": {
+      "text": "Từ $A$ đến $B$ có $3$ đường, từ $B$ đến $C$ có $2$ đường; ngoài ra có $4$ đường **đi thẳng** từ $A$ đến $C$ (không qua $B$). Có tất cả bao nhiêu cách đi từ $A$ đến $C$?",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Chốt chặng (Proof Gate)",
+        "lines": [
+          {
+            "label": "TH1",
+            "text": "Đi qua $B$ ($A \\to B \\to C$): dùng quy tắc nhân có $3 \\cdot 2 = \\placeholder[s1]{}$ cách."
+          },
+          {
+            "label": "TH2",
+            "text": "Đi thẳng từ $A$ đến $C$: có $\\placeholder[s2]{}$ cách."
+          },
+          {
+            "label": "Kết luận",
+            "text": "Hai phương án rời nhau, dùng quy tắc cộng: $6 + 4 = \\placeholder[s3]{}$ cách."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "6"
+            ],
+            "bank": [
+              "6",
+              "5",
+              "12",
+              "8"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "4"
+            ],
+            "bank": [
+              "4",
+              "2",
+              "3",
+              "24"
+            ]
+          },
+          "s3": {
+            "accepted": [
+              "10"
+            ],
+            "bank": [
+              "10",
+              "24",
+              "9",
+              "12"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Nhánh 1 (đi qua $B$): nhân $3 \\cdot 2 = 6$.",
+      "Nhánh 2 (đi thẳng): $4$.",
+      "Hai nhánh không trùng nhau $\\implies$ cộng $6 + 4 = 10$."
+    ],
+    "solution": {
+      "text": "TH1 (qua $B$): $3 \\cdot 2 = 6$ cách. TH2 (đi thẳng): $4$ cách. Tổng: $6 + 4 = 10$ cách.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Tuyệt vời! Vượt qua Proof Gate Chặng 4!",
+      "diagnostic_explanation": "Bài toán điển hình **phối hợp cả Quy tắc Nhân (trong từng nhánh) và Quy tắc Cộng (giữa các nhánh)**!"
+    }
+  },
+  {
+    "id": "v2_g10_b23_s3_1",
+    "type": "spot_the_mistake",
+    "status": "published",
+    "topic_id": "g10-b23",
+    "stage": 3,
+    "metadata": {
+      "id6": "0D8V1-10",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "van_dung",
+      "content_focus": "quy_tac_dem",
+      "xp_reward": 20,
+      "source": "SGK KNTT 2026 - Bài 23",
+      "error_tags": [
+        "quen_a_khac_0"
+      ]
+    },
+    "prompt": {
+      "text": "Bạn An đếm số tự nhiên có $3$ chữ số đôi một khác nhau từ $\\{0; 1; 2; 3; 4\\}$. **Bài giải này sai từ bước nào?**",
+      "assets": []
+    },
+    "interaction_data": {
+      "mistake_line_id": "l1",
+      "solution_lines": [
+        {
+          "id": "l1",
+          "content": "Bước 1: Chọn chữ số hàng trăm $a$ có $5$ cách chọn."
+        },
+        {
+          "id": "l2",
+          "content": "Bước 2: Chọn $b$ khác $a$ có $4$ cách, chọn $c$ khác $a, b$ có $3$ cách."
+        },
+        {
+          "id": "l3",
+          "content": "Bước 3: Kết luận có $5 \\cdot 4 \\cdot 3 = 60$ số."
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Chữ số hàng trăm $a$ có được phép bằng $0$ không?",
+      "Không! Tập có số $0$ nên $a$ chỉ có **$4$ cách** chọn!",
+      "Sai ngay từ Bước 1."
+    ],
+    "solution": {
+      "text": "Bước 1 sai ngay khi cho $a$ nhận cả chữ số $0$. Đáp án đúng là $4 \\cdot 4 \\cdot 3 = 48$ số.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Mắt tinh lắm! Luôn kiểm tra xem tập chữ số có chứa số $0$ không!",
+      "diagnostic_explanation": "Hễ thấy `0` trong tập chữ số, khoanh tròn cảnh báo **$a \\neq 0$** ngay."
+    }
+  },
+  {
+    "id": "v2_g10_b23_s3_2",
+    "type": "spot_the_mistake",
+    "status": "published",
+    "topic_id": "g10-b23",
+    "stage": 3,
+    "metadata": {
+      "id6": "0D8V1-11",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "van_dung",
+      "content_focus": "quy_tac_dem",
+      "xp_reward": 20,
+      "source": "SGK KNTT 2026 - Bài 23",
+      "error_tags": [
+        "gop_truong_hop_c_0"
+      ]
+    },
+    "prompt": {
+      "text": "Bạn Bình đếm số tự nhiên **chẵn** có $3$ chữ số đôi một khác nhau từ $\\{0; 1; 2; 3; 4\\}$. **Bài giải này sai từ bước nào?**",
+      "assets": []
+    },
+    "interaction_data": {
+      "mistake_line_id": "l2",
+      "solution_lines": [
+        {
+          "id": "l1",
+          "content": "Bước 1: Chọn chữ số tận cùng $c \\in \\{0; 2; 4\\}$ có $3$ cách."
+        },
+        {
+          "id": "l2",
+          "content": "Bước 2: Chọn chữ số hàng trăm $a$ khác $0$ và $c$ có $3$ cách."
+        },
+        {
+          "id": "l3",
+          "content": "Bước 3: Chọn $b$ có $3$ cách, kết luận có $3 \\cdot 3 \\cdot 3 = 27$ số."
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Nếu $c = 0$ thì điều kiện \"$a \\neq 0$ và $a \\neq c$\" cho mấy cách chọn $a$?",
+      "Nếu $c = 0$ thì $a$ có **$4$ cách**, còn $c \\in \\{2;4\\}$ thì $a$ mới có **$3$ cách**! Không được gộp chung!",
+      "Sai từ Bước 2."
+    ],
+    "solution": {
+      "text": "Bước 2 sai vì gộp chung $c = 0$ với $c \\in \\{2; 4\\}$. Đúng phải tách 2 TH: TH1 ($c=0$): $4\\cdot 3 = 12$; TH2 ($c\\in\\{2;4\\}$): $2\\cdot 3\\cdot 3 = 18$. Tổng: $12 + 18 = 30$ số.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác! Phát hiện ngay lỗi gộp trường hợp kinh điển!",
+      "diagnostic_explanation": "Mỗi khi **tập điều kiện của $c$ và $a$ giao nhau tại $0$**, bắt buộc tách riêng $c = 0$!"
+    }
+  },
+  {
+    "id": "v2_g10_b23_s3_3",
+    "type": "spot_the_mistake",
+    "status": "published",
+    "topic_id": "g10-b23",
+    "stage": 3,
+    "metadata": {
+      "id6": "0D8V1-12",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "van_dung",
+      "content_focus": "quy_tac_dem",
+      "xp_reward": 20,
+      "source": "SGK KNTT 2026 - Bài 23",
+      "error_tags": [
+        "nham_nhan_thay_cong"
+      ]
+    },
+    "prompt": {
+      "text": "Bạn Chi đếm số cách chọn **$1$ học sinh** làm trực nhật từ $5$ nam và $4$ nữ. **Bài giải này sai từ bước nào?**",
+      "assets": []
+    },
+    "interaction_data": {
+      "mistake_line_id": "l2",
+      "solution_lines": [
+        {
+          "id": "l1",
+          "content": "Bước 1: Chọn $1$ nam có $5$ cách; chọn $1$ nữ có $4$ cách."
+        },
+        {
+          "id": "l2",
+          "content": "Bước 2: Áp dụng quy tắc nhân: có $5 \\cdot 4$ cách chọn."
+        },
+        {
+          "id": "l3",
+          "content": "Bước 3: Kết luận có $20$ cách."
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Chỉ chọn **$1$ học sinh duy nhất** — chọn nam HOẶC chọn nữ.",
+      "Phải dùng **quy tắc cộng** ($5 + 4 = 9$), không phải quy tắc nhân!",
+      "Sai từ Bước 2."
+    ],
+    "solution": {
+      "text": "Bước 2 dùng nhầm quy tắc nhân thay vì quy tắc cộng. Đáp án đúng là $5 + 4 = 9$ cách.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Tuyệt vời! Không bao giờ nhầm \"Hoặc\" với \"Và\".",
+      "diagnostic_explanation": "Nhân cho $20$ là đếm số **cặp** $(1\\text{ nam}, 1\\text{ nữ})$ chứ không phải $1$ bạn!"
+    }
+  },
+  {
+    "id": "v2_g10_b23_s3_4",
+    "type": "counterexample_hunter",
+    "status": "published",
+    "topic_id": "g10-b23",
+    "stage": 3,
+    "metadata": {
+      "id6": "0D8V1-13",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "van_dung",
+      "content_focus": "quy_tac_dem",
+      "xp_reward": 20,
+      "source": "SGK KNTT 2026 - Bài 23",
+      "error_tags": [
+        "phan_vi_du_dem"
+      ]
+    },
+    "prompt": {
+      "text": "Chọn **phản ví dụ** để bác bỏ mệnh đề sai sau: *\"Số các số tự nhiên có $2$ chữ số khác nhau lập từ một tập gồm $n$ chữ số bất kì luôn bằng $n(n - 1)$\"*:",
+      "assets": []
+    },
+    "interaction_data": {
+      "candidates": [
+        {
+          "id": "c1",
+          "content": "Tập $A = \\{0; 1; 2\\}$ ($n = 3$)",
+          "is_counterexample": true
+        },
+        {
+          "id": "c2",
+          "content": "Tập $B = \\{1; 2; 3\\}$ ($n = 3$)",
+          "is_counterexample": false
+        },
+        {
+          "id": "c3",
+          "content": "Tập $C = \\{4; 5; 6; 7\\}$ ($n = 4$)",
+          "is_counterexample": false
+        },
+        {
+          "id": "c4",
+          "content": "Tập $D = \\{1; 2; 3; 4; 5\\}$ ($n = 5$)",
+          "is_counterexample": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Khi nào công thức $n(n-1)$ bị sai?",
+      "Khi trong tập có chứa **chữ số $0$** (vì hàng chục không được bằng $0$)!",
+      "Với $A = \\{0;1;2\\}$ chỉ lập được $10, 12, 20, 21$ ($4$ số $\\neq 3\\cdot 2 = 6$)."
+    ],
+    "solution": {
+      "text": "Tập $A = \\{0; 1; 2\\}$ chỉ lập được $2 \\cdot 2 = 4$ số (khác $3 \\cdot 2 = 6$), bác bỏ mệnh đề.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Săn phản ví dụ chuẩn xác!",
+      "diagnostic_explanation": "Công thức $n(n - 1)$ chỉ đúng khi tập **không chứa số $0$**."
+    }
+  },
+  {
+    "id": "v2_g10_b23_s3_5",
+    "type": "noise_filter_sufficiency",
+    "status": "published",
+    "topic_id": "g10-b23",
+    "stage": 3,
+    "metadata": {
+      "id6": "0D8V1-14",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "van_dung",
+      "content_focus": "quy_tac_dem",
+      "xp_reward": 20,
+      "source": "SGK KNTT 2026 - Bài 23",
+      "error_tags": [
+        "loc_du_kien_nhieu"
+      ]
+    },
+    "prompt": {
+      "text": "Để tính **số ước nguyên dương** của số $N = p^x \\cdot q^y$ (với $p, q$ là hai số nguyên tố phân biệt), hãy chọn **đúng các dữ kiện cần thiết** (bỏ dữ kiện nhiễu):",
+      "assets": []
+    },
+    "interaction_data": {
+      "segments": [
+        {
+          "id": "g1",
+          "text": "Số mũ $x$ của thừa số nguyên tố $p$",
+          "is_essential": true
+        },
+        {
+          "id": "g2",
+          "text": "Giá trị cụ thể của hai số nguyên tố $p$ và $q$",
+          "is_essential": false
+        },
+        {
+          "id": "g3",
+          "text": "Số mũ $y$ của thừa số nguyên tố $q$",
+          "is_essential": true
+        },
+        {
+          "id": "g4",
+          "text": "Thứ tự viết $p^x$ trước hay $q^y$ trước",
+          "is_essential": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Công thức số ước dương là $(x + 1)(y + 1)$!",
+      "Dù $p = 2, q = 3$ hay $p = 7, q = 11$, số ước vẫn hoàn toàn không đổi.",
+      "Chọn 2 dữ kiện."
+    ],
+    "solution": {
+      "text": "Số ước dương chỉ phụ thuộc vào **các số mũ $x$ và $y$**: $(x+1)(y+1)$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Lọc nhiễu chuẩn xác!",
+      "diagnostic_explanation": "Tư duy trừu tượng này giúp đếm ước của những số rất lớn cực kỳ nhanh!"
+    }
+  },
+  {
+    "id": "v2_g10_b23_s3_6",
+    "type": "ordering_steps",
+    "status": "published",
+    "topic_id": "g10-b23",
+    "stage": 3,
+    "metadata": {
+      "id6": "0D8V1-15",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "van_dung",
+      "content_focus": "quy_tac_dem",
+      "xp_reward": 20,
+      "source": "SGK KNTT 2026 - Bài 23",
+      "error_tags": [
+        "quy_trinh_dem_chan_co_0"
+      ]
+    },
+    "prompt": {
+      "text": "Sắp xếp đúng thứ tự $4$ bước đếm số **chẵn** có $3$ chữ số đôi một khác nhau từ tập **có chứa chữ số $0$**:",
+      "assets": []
+    },
+    "interaction_data": {
+      "correct_order": [
+        "st1",
+        "st2",
+        "st3",
+        "st4"
+      ],
+      "steps": [
+        {
+          "id": "st3",
+          "content": "Xét TH2: $c$ chẵn và $c \\neq 0$, chọn $a \\neq 0, c$ rồi chọn $b$."
+        },
+        {
+          "id": "st1",
+          "content": "Gọi số cần lập là $\\overline{abc}$ với $a \\neq 0$, $c$ chẵn."
+        },
+        {
+          "id": "st4",
+          "content": "Áp dụng quy tắc cộng để cộng kết quả TH1 và TH2."
+        },
+        {
+          "id": "st2",
+          "content": "Xét TH1: $c = 0$, chọn $a$ rồi chọn $b$ theo quy tắc nhân."
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Bước 1: đặt dạng $\\overline{abc}$ và nêu điều kiện.",
+      "Tách TH1 ($c = 0$) và TH2 ($c$ chẵn $\\neq 0$).",
+      "Cuối cùng dùng quy tắc cộng gộp hai trường hợp."
+    ],
+    "solution": {
+      "text": "Quy trình chuẩn: (1) Gọi $\\overline{abc}$ $\\to$ (2) Xét TH1 $c=0$ $\\to$ (3) Xét TH2 $c$ chẵn $\\neq 0$ $\\to$ (4) Cộng hai TH.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Sắp xếp chuẩn quy trình!",
+      "diagnostic_explanation": "Làm đúng 4 bước này đảm bảo không bao giờ sót hoặc đếm trùng!"
+    }
+  },
+  {
+    "id": "v2_g10_b23_s3_7",
+    "type": "bucket_sorting",
+    "status": "published",
+    "topic_id": "g10-b23",
+    "stage": 3,
+    "metadata": {
+      "id6": "0D8V1-16",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "van_dung",
+      "content_focus": "quy_tac_dem",
+      "xp_reward": 20,
+      "source": "SGK KNTT 2026 - Bài 23",
+      "error_tags": [
+        "phan_loai_chia_th"
+      ]
+    },
+    "prompt": {
+      "text": "Phân loại $4$ bài toán lập số **có $3$ chữ số đôi một khác nhau** sau vào đúng nhóm **cách làm**:",
+      "assets": []
+    },
+    "interaction_data": {
+      "buckets": [
+        {
+          "id": "b1",
+          "label": "Làm thẳng $1$ bước (quy tắc nhân)"
+        },
+        {
+          "id": "b2",
+          "label": "Phải tách $2$ TH ($c=0$ và $c\\neq 0$)"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "content": "Số chẵn từ $\\{1; 2; 3; 4; 5\\}$",
+          "correct_bucket_id": "b1"
+        },
+        {
+          "id": "i2",
+          "content": "Số chẵn từ $\\{0; 1; 2; 3; 4\\}$",
+          "correct_bucket_id": "b2"
+        },
+        {
+          "id": "i3",
+          "content": "Số chia hết cho $5$ từ $\\{0; 1; 2; 3; 5\\}$",
+          "correct_bucket_id": "b2"
+        },
+        {
+          "id": "i4",
+          "content": "Số lẻ từ $\\{1; 2; 3; 4; 5\\}$",
+          "correct_bucket_id": "b1"
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Chỉ phải tách 2 TH khi **tập chứa $0$** VÀ **$0$ thoả điều kiện chữ số cuối $c$**.",
+      "i1 và i4 không có số $0$ trong tập!",
+      "Xếp đúng 4 thẻ."
+    ],
+    "solution": {
+      "text": "i2 (chẵn, có $0$) và i3 (chia hết $5$, có $0$) bắt buộc tách 2 TH. i1 và i4 không chứa $0$ nên làm thẳng.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Phân loại chuẩn xác 4/4!",
+      "diagnostic_explanation": "Mẹo nhìn nhanh: **tập có `0` + tận cùng cho phép `0` $\\implies$ tách $c=0$ và $c\\neq 0$**!"
+    }
+  },
+  {
+    "id": "v2_g10_b23_s4_1",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g10-b23",
+    "stage": 4,
+    "metadata": {
+      "id6": "0D8C1-1",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "van_dung_cao",
+      "content_focus": "quy_tac_dem",
+      "xp_reward": 25,
+      "source": "SGK KNTT 2026 - Bài 23",
+      "error_tags": [
+        "dem_bu_co_mat_0"
+      ]
+    },
+    "prompt": {
+      "text": "Từ các chữ số $\\{0; 1; 2; 3; 4; 5\\}$, lập được bao nhiêu số tự nhiên có $4$ chữ số đôi một khác nhau sao cho **luôn có mặt chữ số $0$**?",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Bài giải từng bước",
+        "lines": [
+          {
+            "label": "Bước 1",
+            "text": "Tổng số có $4$ chữ số khác nhau từ $6$ chữ số: $5 \\cdot 5 \\cdot 4 \\cdot 3 = \\placeholder[s1]{}$ số."
+          },
+          {
+            "label": "Bước 2",
+            "text": "Số có $4$ chữ số khác nhau **không chứa số $0$** (từ $\\{1;2;3;4;5\\}$): $5 \\cdot 4 \\cdot 3 \\cdot 2 = \\placeholder[s2]{}$ số."
+          },
+          {
+            "label": "Kết luận",
+            "text": "Lấy tổng trừ phần bù: $300 - 120 = \\placeholder[s3]{}$ số."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "300"
+            ],
+            "bank": [
+              "300",
+              "360",
+              "240",
+              "180"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "120"
+            ],
+            "bank": [
+              "120",
+              "60",
+              "24",
+              "180"
+            ]
+          },
+          "s3": {
+            "accepted": [
+              "180"
+            ],
+            "bank": [
+              "180",
+              "240",
+              "120",
+              "200"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Tổng: $a$ có $5$ cách ($\\neq 0$), $b$ có $5$, $c$ có $4$, $d$ có $3 \\implies 300$.",
+      "Không có $0$: chỉ lấy từ $5$ số $\\{1;2;3;4;5\\} \\implies 5\\cdot 4\\cdot 3\\cdot 2 = 120$.",
+      "Hiệu: $300 - 120 = 180$."
+    ],
+    "solution": {
+      "text": "Tổng $300$ số trừ $120$ số không có $0$ được $180$ số. (Kiểm tra cách 2: chọn $3$ vị trí cho số $0$, xếp $3$ chữ số còn lại: $3 \\cdot 5 \\cdot 4 \\cdot 3 = 180$).",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Tuyệt vời! Cả đếm bù lẫn xếp vị trí đều ra đúng $180$!",
+      "diagnostic_explanation": "Mỗi khi đề yêu cầu \"**luôn có mặt chữ số $0$**\", đếm bù là nhanh và ít lỗi nhất."
+    }
+  },
+  {
+    "id": "v2_g10_b23_s4_2",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g10-b23",
+    "stage": 4,
+    "metadata": {
+      "id6": "0D8C1-2",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "van_dung_cao",
+      "content_focus": "quy_tac_dem",
+      "xp_reward": 25,
+      "source": "SGK KNTT 2026 - Bài 23",
+      "error_tags": [
+        "dem_so_lon_hon_chia_th"
+      ]
+    },
+    "prompt": {
+      "text": "Từ các chữ số $\\{0; 1; 2; 3; 4; 5\\}$, lập được bao nhiêu số tự nhiên có $3$ chữ số đôi một khác nhau và **lớn hơn $230$**?",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Bài giải từng bước",
+        "lines": [
+          {
+            "label": "TH1",
+            "text": "$a = 2,\\; b = 3$: chọn $c \\in \\{1; 4; 5\\}$ (vì $> 230$ và khác $2, 3$) có $\\placeholder[s1]{}$ số."
+          },
+          {
+            "label": "TH2",
+            "text": "$a = 2,\\; b \\in \\{4; 5\\}$ ($2$ cách): chọn $c$ còn $4$ cách $\\implies \\placeholder[s2]{}$ số."
+          },
+          {
+            "label": "TH3",
+            "text": "$a \\in \\{3; 4; 5\\}$ ($3$ cách): chọn $b$ ($5$ cách), $c$ ($4$ cách) $\\implies \\placeholder[s3]{}$ số."
+          },
+          {
+            "label": "Kết luận",
+            "text": "Tổng cộng có $3 + 8 + 60 = \\placeholder[s4]{}$ số."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "3"
+            ],
+            "bank": [
+              "3",
+              "4",
+              "2",
+              "1"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "8"
+            ],
+            "bank": [
+              "8",
+              "6",
+              "10",
+              "4"
+            ]
+          },
+          "s3": {
+            "accepted": [
+              "60"
+            ],
+            "bank": [
+              "60",
+              "48",
+              "75",
+              "36"
+            ]
+          },
+          "s4": {
+            "accepted": [
+              "71"
+            ],
+            "bank": [
+              "71",
+              "72",
+              "68",
+              "63"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Chia trường hợp từ chữ số cao nhất ($a$, rồi $b$, rồi $c$).",
+      "Với $a = 2, b = 3$, **loại $c = 0$** vì $230$ không lớn hơn hẳn $230$!",
+      "Cộng 3 trường hợp: $3 + 8 + 60 = 71$."
+    ],
+    "solution": {
+      "text": "TH1 ($23c, c\\neq 0$): $3$. TH2 ($24c, 25c$): $2\\cdot 4 = 8$. TH3 ($a \\ge 3$): $3\\cdot 5\\cdot 4 = 60$. Tổng: $71$ số.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Xuất sắc! Không bị bẫy lấy nhầm số $230$!",
+      "diagnostic_explanation": "Chiến thuật đếm số $> k$: **khớp từng chữ số của $k$ từ trái sang phải**."
+    }
+  },
+  {
+    "id": "v2_g10_b23_s4_3",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g10-b23",
+    "stage": 4,
+    "metadata": {
+      "id6": "0D8C1-3",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "van_dung_cao",
+      "content_focus": "quy_tac_dem",
+      "xp_reward": 25,
+      "source": "SGK KNTT 2026 - Bài 23",
+      "error_tags": [
+        "dem_uoc_chan"
+      ]
+    },
+    "prompt": {
+      "text": "Tìm số lượng **ước nguyên dương chẵn** của số $360$:",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Bài giải từng bước",
+        "lines": [
+          {
+            "label": "Bước 1",
+            "text": "Phân tích $360 = 2^3 \\cdot 3^2 \\cdot 5^1$."
+          },
+          {
+            "label": "Bước 2",
+            "text": "Để ước $2^x \\cdot 3^y \\cdot 5^z$ là số **chẵn**, cần $x \\in \\{1; 2; 3\\}$ ($\\placeholder[s1]{}$ cách)."
+          },
+          {
+            "label": "Bước 3",
+            "text": "Chọn $y \\in \\{0;1;2\\}$ ($3$ cách) và $z \\in \\{0;1\\}$ ($\\placeholder[s2]{}$ cách)."
+          },
+          {
+            "label": "Kết luận",
+            "text": "Số ước nguyên dương chẵn là $3 \\cdot 3 \\cdot 2 = \\placeholder[s3]{}$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "3"
+            ],
+            "bank": [
+              "3",
+              "4",
+              "2",
+              "1"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "2"
+            ],
+            "bank": [
+              "2",
+              "1",
+              "3",
+              "4"
+            ]
+          },
+          "s3": {
+            "accepted": [
+              "18"
+            ],
+            "bank": [
+              "18",
+              "24",
+              "12",
+              "6"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Ước chẵn $\\iff$ phải chia hết cho $2 \\iff x \\ge 1$ (không lấy $x = 0$!).",
+      "$y$ vẫn có $3$ cách, $z$ có $2$ cách.",
+      "$3 \\cdot 3 \\cdot 2 = 18$."
+    ],
+    "solution": {
+      "text": "$360 = 2^3\\cdot 3^2\\cdot 5^1$ có $24$ ước dương, trong đó $x\\ge 1$ cho $3\\cdot 3\\cdot 2 = 18$ ước chẵn (và $6$ ước lẻ).",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! (Cộng $18$ chẵn $+ 6$ lẻ $= 24$ tổng ước!).",
+      "diagnostic_explanation": "Muốn đếm ước **chẵn**: bỏ $x = 0$. Muốn đếm ước **lẻ**: cố định $x = 0$!"
+    }
+  },
+  {
+    "id": "v2_g10_b23_s4_4",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g10-b23",
+    "stage": 4,
+    "metadata": {
+      "id6": "0D8C1-4",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "van_dung_cao",
+      "content_focus": "quy_tac_dem",
+      "xp_reward": 25,
+      "source": "SGK KNTT 2026 - Bài 23",
+      "error_tags": [
+        "to_mau_ke_nhau"
+      ]
+    },
+    "prompt": {
+      "text": "Có $3$ màu khác nhau để tô $4$ ô vuông liên tiếp xếp thành hàng ngang (mỗi ô $1$ màu) sao cho **hai ô kề nhau luôn khác màu**. Có tất cả bao nhiêu cách tô?",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Bài giải từng bước",
+        "lines": [
+          {
+            "label": "Bước 1",
+            "text": "Tô ô thứ $1$: có $\\placeholder[s1]{}$ cách chọn màu."
+          },
+          {
+            "label": "Bước 2",
+            "text": "Ô thứ $2$ khác màu ô $1$; ô thứ $3$ khác ô $2$; ô thứ $4$ khác ô $3$: mỗi ô có $\\placeholder[s2]{}$ cách."
+          },
+          {
+            "label": "Kết luận",
+            "text": "Tổng số cách tô là $3 \\cdot 2^3 = \\placeholder[s3]{}$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "3"
+            ],
+            "bank": [
+              "3",
+              "2",
+              "4",
+              "1"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "2"
+            ],
+            "bank": [
+              "2",
+              "1",
+              "3",
+              "4"
+            ]
+          },
+          "s3": {
+            "accepted": [
+              "24"
+            ],
+            "bank": [
+              "24",
+              "12",
+              "81",
+              "18"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Ô 1 chọn tự do ($3$ màu).",
+      "Mỗi ô sau chỉ cần khác màu ô **ngay bên trái nó** ($2$ màu).",
+      "$3 \\cdot 2 \\cdot 2 \\cdot 2 = 24$."
+    ],
+    "solution": {
+      "text": "Ô 1: $3$ cách; ô 2, 3, 4 mỗi ô $2$ cách. Tổng: $3 \\times 2^3 = 24$ cách tô.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác! (Dạng bài tô màu chuỗi $n$ ô: $k \\cdot (k - 1)^{n - 1}$).",
+      "diagnostic_explanation": "Bài toán tô màu dãy ô giống hệt bài mã PIN \"2 chữ số kề nhau khác nhau\"!"
+    }
+  },
+  {
+    "id": "v2_g10_b23_s4_5",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g10-b23",
+    "stage": 4,
+    "metadata": {
+      "id6": "0D8C1-5",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "van_dung_cao",
+      "content_focus": "quy_tac_dem",
+      "xp_reward": 25,
+      "source": "SGK KNTT 2026 - Bài 23",
+      "error_tags": [
+        "dem_so_chia_het_3"
+      ]
+    },
+    "prompt": {
+      "text": "Từ tập $A = \\{1; 2; 3; 4; 5; 6\\}$, lập được bao nhiêu số tự nhiên có $3$ chữ số (cho phép lặp) **chia hết cho $3$**?",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Bài giải từng bước",
+        "lines": [
+          {
+            "label": "Bước 1",
+            "text": "Nhận xét tập $A$ chia đều $3$ nhóm dư khi chia $3$: dư $0$ là $\\{3;6\\}$, dư $1$ là $\\{1;4\\}$, dư $2$ là $\\{2;5\\}$ (mỗi nhóm $\\placeholder[s1]{}$ số)."
+          },
+          {
+            "label": "Bước 2",
+            "text": "Chọn tuỳ ý $a$ ($6$ cách) và $b$ ($6$ cách): có $\\placeholder[s2]{}$ cách."
+          },
+          {
+            "label": "Bước 3",
+            "text": "Để $a + b + c$ chia hết $3$, $c$ phải thuộc đúng $1$ nhóm dư thích hợp, luôn có $\\placeholder[s3]{}$ cách."
+          },
+          {
+            "label": "Kết luận",
+            "text": "Tổng cộng có $36 \\cdot 2 = \\placeholder[s4]{}$ số."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "2"
+            ],
+            "bank": [
+              "2",
+              "3",
+              "1",
+              "6"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "36"
+            ],
+            "bank": [
+              "36",
+              "30",
+              "12",
+              "18"
+            ]
+          },
+          "s3": {
+            "accepted": [
+              "2"
+            ],
+            "bank": [
+              "2",
+              "3",
+              "1",
+              "6"
+            ]
+          },
+          "s4": {
+            "accepted": [
+              "72"
+            ],
+            "bank": [
+              "72",
+              "36",
+              "108",
+              "54"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Dấu hiệu chia hết cho $3$: tổng các chữ số $a + b + c \\;\\vdots\\; 3$.",
+      "Với bất kỳ cặp $(a, b)$ nào, luôn có duy nhất một lớp đồng dư modulo $3$ cho $c$.",
+      "Do mỗi nhóm có $2$ số, $c$ luôn có đúng $2$ lựa chọn $\\implies 6\\cdot 6\\cdot 2 = 72$."
+    ],
+    "solution": {
+      "text": "Vì mỗi lớp dư mod $3$ có đúng $2$ phần tử, chọn $a, b$ tuỳ ý ($6\\cdot 6 = 36$ cách) rồi chọn $c$ đúng lớp dư ($2$ cách). Tổng: $72$ số.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Đỉnh cao! Dùng chia lớp đồng dư giải gọn trong 3 dòng!",
+      "diagnostic_explanation": "Thay vì liệt kê hàng chục bộ $(a,b,c)$, nhóm theo **số dư khi chia cho $3$** cực kỳ đẹp!"
+    }
+  },
+  {
+    "id": "v2_g10_b23_s4_6",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g10-b23",
+    "stage": 4,
+    "metadata": {
+      "id6": "0D8C1-6",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "van_dung_cao",
+      "content_focus": "quy_tac_dem",
+      "xp_reward": 25,
+      "source": "SGK KNTT 2026 - Bài 23",
+      "error_tags": [
+        "ma_bao_mat_ket_hop"
+      ]
+    },
+    "prompt": {
+      "text": "Một mã bảo mật gồm $2$ chữ cái **khác nhau** từ $\\{A; B; C; D\\}$, theo sau là $2$ chữ số **khác nhau** từ $\\{1; 2; 3; 4; 5\\}$ sao cho **chữ số cuối là số lẻ**. Có bao nhiêu mã bảo mật?",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Bài giải từng bước",
+        "lines": [
+          {
+            "label": "Bước 1",
+            "text": "Chọn $2$ chữ cái khác nhau (có thứ tự): $4 \\cdot 3 = \\placeholder[s1]{}$ cách."
+          },
+          {
+            "label": "Bước 2",
+            "text": "Chọn chữ số cuối lẻ ($\\in \\{1;3;5\\}$): $3$ cách; chữ số đầu (khác cuối): $4$ cách $\\implies \\placeholder[s2]{}$ cách."
+          },
+          {
+            "label": "Kết luận",
+            "text": "Tổng số mã bảo mật: $12 \\cdot 12 = \\placeholder[s3]{}$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "12"
+            ],
+            "bank": [
+              "12",
+              "16",
+              "7",
+              "6"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "12"
+            ],
+            "bank": [
+              "12",
+              "15",
+              "20",
+              "9"
+            ]
+          },
+          "s3": {
+            "accepted": [
+              "144"
+            ],
+            "bank": [
+              "144",
+              "24",
+              "120",
+              "180"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Hai phần độc lập: phần chữ ($4\\cdot 3 = 12$) và phần số ($3\\cdot 4 = 12$).",
+      "Nhân hai phần với nhau.",
+      "$12 \\times 12 = 144$."
+    ],
+    "solution": {
+      "text": "Phần chữ: $4\\cdot 3 = 12$. Phần số: $3\\cdot 4 = 12$. Tổng: $12 \\times 12 = 144$ mã.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác!",
+      "diagnostic_explanation": "Tách riêng phần chữ và phần số rồi nhân lại luôn dễ kiểm soát."
+    }
+  },
+  {
+    "id": "v2_g10_b23_s4_7",
+    "type": "swipe_true_false",
+    "status": "published",
+    "topic_id": "g10-b23",
+    "stage": 4,
+    "metadata": {
+      "id6": "0D8C1-7",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 8,
+      "difficulty": "van_dung_cao",
+      "content_focus": "quy_tac_dem",
+      "xp_reward": 25,
+      "source": "SGK KNTT 2026 - Bài 23",
+      "error_tags": [
+        "chot_bai_23"
+      ]
+    },
+    "prompt": {
+      "text": "**Về đích Bài 23:** Xét tính **Đúng / Sai** của $4$ khẳng định nâng cao sau:",
+      "assets": []
+    },
+    "interaction_data": {
+      "statements": [
+        {
+          "stmt_id": "a",
+          "text": "Số $360$ có đúng $18$ ước nguyên dương chẵn.",
+          "is_true": true
+        },
+        {
+          "stmt_id": "b",
+          "text": "Có $24$ cách tô $4$ ô vuông liên tiếp bằng $3$ màu sao cho hai ô kề nhau khác màu.",
+          "is_true": true
+        },
+        {
+          "stmt_id": "c",
+          "text": "Từ $\\{0;1;2;3;4;5\\}$, có $72$ số có $3$ chữ số đôi một khác nhau và lớn hơn $230$.",
+          "is_true": false
+        },
+        {
+          "stmt_id": "d",
+          "text": "Khi lập số chẵn có $3$ chữ số khác nhau từ tập chứa $0$, ta phải tách riêng trường hợp $c = 0$.",
+          "is_true": true
+        }
+      ]
+    },
+    "socratic_hints": [
+      "a) $360 = 2^3\\cdot 3^2\\cdot 5^1 \\implies 3\\cdot 3\\cdot 2 = 18$ ước chẵn.",
+      "b) $3\\cdot 2^3 = 24$.",
+      "c) Đáp án đúng là **$71$** (không được tính số $230$!)."
+    ],
+    "solution": {
+      "text": "a) Đúng. b) Đúng. c) Sai (chỉ có $71$ số vì $230$ không lớn hơn hẳn $230$). d) Đúng.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chúc mừng bạn đã hoàn thành trọn vẹn Bài 23: Quy tắc đếm!",
+      "diagnostic_explanation": "Cẩn thận từng dấu bằng/không bằng ở các bài toán \"lớn hơn $k$\"!"
+    }
+  }
+]

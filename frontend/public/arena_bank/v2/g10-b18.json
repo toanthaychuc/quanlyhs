@@ -1,0 +1,2946 @@
+[
+  {
+    "id": "v2_g10_b18_s1_1",
+    "type": "speed_match",
+    "status": "published",
+    "topic_id": "g10-b18",
+    "stage": 1,
+    "metadata": {
+      "id6": "0D6N4-1",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "nhan_biet",
+      "content_focus": "pt_quy_ve_bac_hai",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Bài 18",
+      "error_tags": [
+        "nham_dieu_kien"
+      ]
+    },
+    "prompt": {
+      "text": "Ghép mỗi **dạng phương trình** với **phương pháp giải chuẩn** theo SGK KNTT 2026:",
+      "assets": []
+    },
+    "interaction_data": {
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "$\\sqrt{f(x)} = \\sqrt{g(x)}$",
+          "right": "Bình phương $f(x) = g(x)$, rồi thử lại"
+        },
+        {
+          "id": "p2",
+          "left": "$\\sqrt{f(x)} = g(x)$",
+          "right": "Điều kiện $g(x) \\ge 0$ và $f(x) = [g(x)]^2$"
+        },
+        {
+          "id": "p3",
+          "left": "$\\sqrt{f(x)} = -3$",
+          "right": "Vô nghiệm ngay (vì $\\sqrt{f(x)} \\ge 0$)"
+        },
+        {
+          "id": "p4",
+          "left": "$\\sqrt{f(x)} = 0$",
+          "right": "Tương đương $f(x) = 0$"
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Bình phương hai vế chỉ cho phương trình **hệ quả** (có thể sinh nghiệm ngoại lai).",
+      "Với $\\sqrt{f(x)} = g(x)$, bắt buộc vế phải $g(x) \\ge 0$.",
+      "Ghép đúng 4 cặp."
+    ],
+    "solution": {
+      "text": "Dạng 1: $f(x)=g(x)$ kèm thử lại (hoặc $g(x)\\ge 0$). Dạng 2: $g(x)\\ge 0$ và $f(x)=[g(x)]^2$. Căn bậc hai không bao giờ bằng số âm.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Thuộc làu 4 quy tắc vàng của Bài 18!",
+      "diagnostic_explanation": "Không bao giờ quên bước **thử lại nghiệm** hoặc **kiểm tra $g(x) \\ge 0$**."
+    }
+  },
+  {
+    "id": "v2_g10_b18_s1_2",
+    "type": "mcq",
+    "status": "published",
+    "topic_id": "g10-b18",
+    "stage": 1,
+    "metadata": {
+      "id6": "0D6N4-2",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "nhan_biet",
+      "content_focus": "pt_quy_ve_bac_hai",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Bài 18",
+      "error_tags": [
+        "quen_dieu_kien_vp"
+      ]
+    },
+    "prompt": {
+      "text": "Phương trình $\\sqrt{f(x)} = g(x)$ **tương đương** với hệ nào sau đây?",
+      "assets": []
+    },
+    "interaction_data": {
+      "layout": "grid",
+      "options": [
+        {
+          "id": "A",
+          "text": "$\\begin{cases} g(x) \\ge 0 \\\\ f(x) = [g(x)]^2 \\end{cases}$",
+          "is_true": true
+        },
+        {
+          "id": "B",
+          "text": "$f(x) = [g(x)]^2$",
+          "is_true": false
+        },
+        {
+          "id": "C",
+          "text": "$\\begin{cases} f(x) \\ge 0 \\\\ f(x) = [g(x)]^2 \\end{cases}$",
+          "is_true": false
+        },
+        {
+          "id": "D",
+          "text": "$\\begin{cases} g(x) > 0 \\\\ f(x) = [g(x)]^2 \\end{cases}$",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Khi $f(x) = [g(x)]^2$, liệu $f(x) \\ge 0$ có tự động đúng rồi không?",
+      "Có! Nên chỉ cần đặt điều kiện cho vế phải **$g(x) \\ge 0$** (có cả dấu $=$!).",
+      "Chọn A."
+    ],
+    "solution": {
+      "text": "$\\sqrt{f(x)}=g(x) \\iff \\begin{cases} g(x)\\ge 0 \\\\ f(x)=[g(x)]^2 \\end{cases}$ (tự động kéo theo $f(x)\\ge 0$).",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! C không loại được nghiệm làm $g(x) < 0$ (ví dụ $\\sqrt{x^2}=-1$).",
+      "diagnostic_explanation": "Nhớ lấy dấu **$\\ge$** (không phải $>$) vì $\\sqrt{0} = 0$ hoàn toàn hợp lệ!"
+    }
+  },
+  {
+    "id": "v2_g10_b18_s1_3",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g10-b18",
+    "stage": 1,
+    "metadata": {
+      "id6": "0D6N4-3",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "nhan_biet",
+      "content_focus": "pt_quy_ve_bac_hai",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Bài 18",
+      "error_tags": [
+        "nham_dieu_kien"
+      ]
+    },
+    "prompt": {
+      "text": "Điền vào chỗ trống để hoàn thành phép biến đổi tương đương cho dạng $\\sqrt{f(x)} = \\sqrt{g(x)}$:",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "\\sqrt{f(x)} = \\sqrt{g(x)} \\iff f(x) = g(x) \\text{ và } f(x) \\placeholder[s1]{} \\placeholder[s2]{}",
+      "slots": [
+        {
+          "slot_id": "s1",
+          "accepted_answers": [
+            "\\ge"
+          ]
+        },
+        {
+          "slot_id": "s2",
+          "accepted_answers": [
+            "0"
+          ]
+        }
+      ],
+      "word_bank": [
+        "\\ge",
+        ">",
+        "0",
+        "1"
+      ]
+    },
+    "socratic_hints": [
+      "Khi $f(x) = g(x)$, ta chỉ cần **một** trong hai biểu thức không âm.",
+      "Biểu thức trong căn được phép bằng $0$.",
+      "Điền 2 ô."
+    ],
+    "solution": {
+      "text": "$\\sqrt{f(x)}=\\sqrt{g(x)} \\iff \\begin{cases} f(x)\\ge 0 \\text{ (hoặc } g(x)\\ge 0\\text{)} \\\\ f(x)=g(x) \\end{cases}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác! (Chỉ cần kiểm tra vế nào gọn hơn thôi).",
+      "diagnostic_explanation": "Khi $f(x)=g(x)$, nếu $f(x)\\ge 0$ thì tự động $g(x)\\ge 0$."
+    }
+  },
+  {
+    "id": "v2_g10_b18_s1_4",
+    "type": "swipe_true_false",
+    "status": "published",
+    "topic_id": "g10-b18",
+    "stage": 1,
+    "metadata": {
+      "id6": "0D6N4-4",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "nhan_biet",
+      "content_focus": "pt_quy_ve_bac_hai",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Bài 18",
+      "error_tags": [
+        "nghiem_ngoai_lai"
+      ]
+    },
+    "prompt": {
+      "text": "Xét tính Đúng/Sai của 4 mệnh đề về phương trình chứa căn thức:",
+      "assets": []
+    },
+    "interaction_data": {
+      "statements": [
+        {
+          "stmt_id": "a",
+          "text": "Bình phương hai vế một phương trình có thể xuất hiện nghiệm ngoại lai.",
+          "is_true": true
+        },
+        {
+          "stmt_id": "b",
+          "text": "Phương trình $\\sqrt{x^2 + 1} = -2$ có nghiệm thực.",
+          "is_true": false
+        },
+        {
+          "stmt_id": "c",
+          "text": "Khi giải $\\sqrt{f(x)} = \\sqrt{g(x)}$, ta có thể bình phương giải rồi thử lại nghiệm vào đề gốc.",
+          "is_true": true
+        },
+        {
+          "stmt_id": "d",
+          "text": "Với mọi số thực $a$, ta luôn có $\\sqrt{a^2} = a$.",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Nhớ $\\sqrt{a^2} = |a|$ (ví dụ $\\sqrt{(-3)^2} = 3 \\ne -3$).",
+      "Căn bậc hai số học luôn không âm.",
+      "Vuốt từng mệnh đề."
+    ],
+    "solution": {
+      "text": "(a) Đúng. (b) Sai vì $\\sqrt{x^2+1} \\ge 1 > -2$. (c) Đúng (đúng quy trình SGK KNTT). (d) Sai vì $\\sqrt{a^2} = |a|$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác cả 4 mệnh đề!",
+      "diagnostic_explanation": "Cẩn thận lỗi kinh điển $\\sqrt{a^2} = a$ khi $a < 0$."
+    }
+  },
+  {
+    "id": "v2_g10_b18_s1_5",
+    "type": "mcq",
+    "status": "published",
+    "topic_id": "g10-b18",
+    "stage": 1,
+    "metadata": {
+      "id6": "0D6N4-5",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "nhan_biet",
+      "content_focus": "pt_quy_ve_bac_hai",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Bài 18",
+      "error_tags": [
+        "nham_dieu_kien"
+      ]
+    },
+    "prompt": {
+      "text": "Khi giải phương trình $\\sqrt{x^2 - 1} = x - 2$, nếu bình phương hai vế thu được nghiệm $x = \\dfrac{5}{4}$, ta kết luận thế nào?",
+      "assets": []
+    },
+    "interaction_data": {
+      "layout": "list",
+      "options": [
+        {
+          "id": "A",
+          "text": "**Loại** vì thay vào vế phải được $\\dfrac{5}{4} - 2 = -\\dfrac{3}{4} < 0$.",
+          "is_true": true
+        },
+        {
+          "id": "B",
+          "text": "Nhận vì $\\left(\\dfrac{5}{4}\\right)^2 - 1 = \\dfrac{9}{16} > 0$.",
+          "is_true": false
+        },
+        {
+          "id": "C",
+          "text": "Nhận vì cả hai vế đều khác $0$.",
+          "is_true": false
+        },
+        {
+          "id": "D",
+          "text": "Không thể kết luận được.",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Thay $x = \\dfrac{5}{4}$ vào vế trái: $\\sqrt{\\dfrac{9}{16}} = +\\dfrac{3}{4}$.",
+      "Thay $x = \\dfrac{5}{4}$ vào vế phải: $\\dfrac{5}{4} - 2 = -\\dfrac{3}{4}$.",
+      "Hai vế có bằng nhau không?"
+    ],
+    "solution": {
+      "text": "VT $= +\\dfrac{3}{4} \\ne -\\dfrac{3}{4} =$ VP, nên $x = \\dfrac{5}{4}$ là **nghiệm ngoại lai**, phải loại!",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! Cả biểu thức trong căn dương nhưng vế phải âm thì vẫn phải loại.",
+      "diagnostic_explanation": "Luôn thay vào **cả hai vế** của phương trình gốc để thử lại."
+    }
+  },
+  {
+    "id": "v2_g10_b18_s1_6",
+    "type": "bucket_sorting",
+    "status": "published",
+    "topic_id": "g10-b18",
+    "stage": 1,
+    "metadata": {
+      "id6": "0D6N4-6",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "nhan_biet",
+      "content_focus": "pt_quy_ve_bac_hai",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Bài 18",
+      "error_tags": [
+        "phan_loai_nghiem"
+      ]
+    },
+    "prompt": {
+      "text": "Phân loại các phương trình sau vào nhóm **Có thể có nghiệm** hay **Chắc chắn vô nghiệm ngay**:",
+      "assets": []
+    },
+    "interaction_data": {
+      "buckets": [
+        {
+          "id": "may",
+          "label": "Có thể có nghiệm"
+        },
+        {
+          "id": "no",
+          "label": "Vô nghiệm ngay"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "content": "$\\sqrt{x + 1} = 2$",
+          "correct_bucket_id": "may"
+        },
+        {
+          "id": "i2",
+          "content": "$\\sqrt{x + 1} = -2$",
+          "correct_bucket_id": "no"
+        },
+        {
+          "id": "i3",
+          "content": "$\\sqrt{x^2 + 3} = -1$",
+          "correct_bucket_id": "no"
+        },
+        {
+          "id": "i4",
+          "content": "$\\sqrt{x - 3} = 0$",
+          "correct_bucket_id": "may"
+        }
+      ]
+    },
+    "socratic_hints": [
+      "So sánh vế phải với $0$.",
+      "Nếu vế phải là hằng số âm thì vô nghiệm lập tức.",
+      "Xếp đúng 4 thẻ."
+    ],
+    "solution": {
+      "text": "i1 ($x=3$), i4 ($x=3$) có nghiệm; i2, i3 có vế phải âm nên vô nghiệm ngay không cần bình phương.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Nhanh và chuẩn!",
+      "diagnostic_explanation": "Quan sát nhanh vế phải trước khi bình phương giúp tránh làm thừa."
+    }
+  },
+  {
+    "id": "v2_g10_b18_s1_7",
+    "type": "mcq",
+    "status": "published",
+    "topic_id": "g10-b18",
+    "stage": 1,
+    "metadata": {
+      "id6": "0D6N4-7",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "nhan_biet",
+      "content_focus": "pt_quy_ve_bac_hai",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Bài 18",
+      "error_tags": [
+        "nham_dieu_kien"
+      ]
+    },
+    "prompt": {
+      "text": "Phương trình $\\sqrt{x^2 - 1} = \\sqrt{1 - x^2}$ có tập nghiệm là:",
+      "assets": []
+    },
+    "interaction_data": {
+      "layout": "grid",
+      "options": [
+        {
+          "id": "A",
+          "text": "$\\{-1; 1\\}$",
+          "is_true": true
+        },
+        {
+          "id": "B",
+          "text": "$\\{1\\}$",
+          "is_true": false
+        },
+        {
+          "id": "C",
+          "text": "$\\varnothing$",
+          "is_true": false
+        },
+        {
+          "id": "D",
+          "text": "$[-1; 1]$",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Bình phương hai vế: $x^2 - 1 = 1 - x^2 \\iff 2x^2 = 2$.",
+      "Giải được $x = \\pm 1$.",
+      "Thử cả hai vào phương trình gốc: đều ra $\\sqrt{0} = \\sqrt{0}$."
+    ],
+    "solution": {
+      "text": "$x^2 - 1 = 1 - x^2 \\iff x^2 = 1 \\iff x = \\pm 1$. Thử lại đều thỏa mãn ($0 = 0$). Vậy $S = \\{-1; 1\\}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! Cả hai nghiệm đều hợp lệ.",
+      "diagnostic_explanation": "Đừng quên nghiệm âm $x = -1$ khi giải $x^2 = 1$."
+    }
+  },
+  {
+    "id": "v2_g10_b18_dr_1",
+    "type": "mcq",
+    "status": "published",
+    "topic_id": "g10-b18",
+    "stage": 1,
+    "metadata": {
+      "id6": "0D6H4-1",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "thong_hieu",
+      "content_focus": "pt_quy_ve_bac_hai",
+      "xp_reward": 12,
+      "source": "SGK KNTT 2026 - Bài 18",
+      "error_tags": [
+        "giai_pt_can"
+      ],
+      "node_role": "drill"
+    },
+    "prompt": {
+      "text": "Nghiệm của phương trình $\\sqrt{2x - 1} = \\sqrt{x + 3}$ là:",
+      "assets": []
+    },
+    "interaction_data": {
+      "layout": "grid",
+      "options": [
+        {
+          "id": "A",
+          "text": "$x = 4$",
+          "is_true": true
+        },
+        {
+          "id": "B",
+          "text": "$x = 2$",
+          "is_true": false
+        },
+        {
+          "id": "C",
+          "text": "$x = -4$",
+          "is_true": false
+        },
+        {
+          "id": "D",
+          "text": "Vô nghiệm",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Bình phương hai vế: $2x - 1 = x + 3$.",
+      "Giải được $x = 4$.",
+      "Thử lại: $\\sqrt{7} = \\sqrt{7}$ (đúng!)."
+    ],
+    "solution": {
+      "text": "$2x-1=x+3 \\iff x=4$. Thử lại: VT $=\\sqrt{7}$, VP $=\\sqrt{7}$ (nhận).",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Phản xạ siêu nhanh!",
+      "diagnostic_explanation": "Luôn thử lại để chắc chắn biểu thức trong căn không âm."
+    }
+  },
+  {
+    "id": "v2_g10_b18_dr_2",
+    "type": "mcq",
+    "status": "published",
+    "topic_id": "g10-b18",
+    "stage": 1,
+    "metadata": {
+      "id6": "0D6H4-2",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "thong_hieu",
+      "content_focus": "pt_quy_ve_bac_hai",
+      "xp_reward": 12,
+      "source": "SGK KNTT 2026 - Bài 18",
+      "error_tags": [
+        "nghiem_ngoai_lai"
+      ],
+      "node_role": "drill"
+    },
+    "prompt": {
+      "text": "Tập nghiệm của phương trình $\\sqrt{x + 2} = x$ là:",
+      "assets": []
+    },
+    "interaction_data": {
+      "layout": "grid",
+      "options": [
+        {
+          "id": "A",
+          "text": "$\\{2\\}$",
+          "is_true": true
+        },
+        {
+          "id": "B",
+          "text": "$\\{-1; 2\\}$",
+          "is_true": false
+        },
+        {
+          "id": "C",
+          "text": "$\\{-1\\}$",
+          "is_true": false
+        },
+        {
+          "id": "D",
+          "text": "$\\varnothing$",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Điều kiện vế phải: $x \\ge 0$.",
+      "Bình phương: $x + 2 = x^2 \\iff x^2 - x - 2 = 0$.",
+      "Loại nghiệm âm $x = -1$."
+    ],
+    "solution": {
+      "text": "$x \\ge 0$ và $x^2 - x - 2 = 0 \\iff x \\in \\{-1; 2\\}$. Loại $x = -1$, nhận $x = 2$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác! Không bị mắc bẫy chọn B $\\{-1; 2\\}$.",
+      "diagnostic_explanation": "Thử nhanh $x = -1$: $\\sqrt{1} = 1 \\ne -1$!"
+    }
+  },
+  {
+    "id": "v2_g10_b18_dr_3",
+    "type": "mcq",
+    "status": "published",
+    "topic_id": "g10-b18",
+    "stage": 1,
+    "metadata": {
+      "id6": "0D6H4-3",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "thong_hieu",
+      "content_focus": "pt_quy_ve_bac_hai",
+      "xp_reward": 12,
+      "source": "SGK KNTT 2026 - Bài 18",
+      "error_tags": [
+        "nham_dieu_kien"
+      ],
+      "node_role": "drill"
+    },
+    "prompt": {
+      "text": "Phương trình $\\sqrt{x^2 + 3} = -2$ có bao nhiêu nghiệm thực?",
+      "assets": []
+    },
+    "interaction_data": {
+      "layout": "grid",
+      "options": [
+        {
+          "id": "A",
+          "text": "$0$",
+          "is_true": true
+        },
+        {
+          "id": "B",
+          "text": "$1$",
+          "is_true": false
+        },
+        {
+          "id": "C",
+          "text": "$2$",
+          "is_true": false
+        },
+        {
+          "id": "D",
+          "text": "$3$",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Nhìn ngay vế phải là số $-2 < 0$.",
+      "Vế trái là căn bậc hai số học nên luôn $\\ge 0$.",
+      "Chọn A."
+    ],
+    "solution": {
+      "text": "Vì $\\sqrt{x^2 + 3} > 0 > -2$ với mọi $x \\in \\mathbb{R}$ nên phương trình vô nghiệm ($0$ nghiệm).",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Nhìn phát ra ngay — không tốn một nét nháp!",
+      "diagnostic_explanation": "Nếu bình phương ẩu sẽ ra $x^2 + 3 = 4 \\iff x = \\pm 1$ và dính ngay bẫy!"
+    }
+  },
+  {
+    "id": "v2_g10_b18_dr_4",
+    "type": "elimination_drill",
+    "status": "published",
+    "topic_id": "g10-b18",
+    "stage": 1,
+    "metadata": {
+      "id6": "0D6H4-4",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "thong_hieu",
+      "content_focus": "pt_quy_ve_bac_hai",
+      "xp_reward": 12,
+      "source": "SGK KNTT 2026 - Bài 18",
+      "error_tags": [
+        "nghiem_ngoai_lai"
+      ],
+      "node_role": "drill"
+    },
+    "prompt": {
+      "text": "Khi giải $\\sqrt{x + 6} = x$, hãy **gạch bỏ 2 giá trị chắc chắn KHÔNG thể là nghiệm** (chưa cần bình phương!):",
+      "assets": []
+    },
+    "interaction_data": {
+      "options": [
+        {
+          "id": "o1",
+          "text": "$x = -2$",
+          "is_obviously_wrong": true
+        },
+        {
+          "id": "o2",
+          "text": "$x = 3$",
+          "is_obviously_wrong": false
+        },
+        {
+          "id": "o3",
+          "text": "$x = -3$",
+          "is_obviously_wrong": true
+        },
+        {
+          "id": "o4",
+          "text": "$x = 0$",
+          "is_obviously_wrong": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Điều kiện vế phải $x \\ge 0$ loại ngay mọi số âm!",
+      "Hai số âm là $-2$ và $-3$.",
+      "Gạch bỏ 2 thẻ âm."
+    ],
+    "solution": {
+      "text": "Vì vế trái $\\sqrt{x+6} \\ge 0$ nên $x$ bắt buộc không âm. Loại ngay $x = -2$ và $x = -3$ (nghiệm thật là $x = 3$).",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Kỹ năng loại bẫy siêu nhanh!",
+      "diagnostic_explanation": "Trước khi làm bất kỳ bài trắc nghiệm nào dạng $\\sqrt{f}=g$, luôn loại trước các đáp án làm $g < 0$."
+    }
+  },
+  {
+    "id": "v2_g10_b18_dr_5",
+    "type": "speed_match",
+    "status": "published",
+    "topic_id": "g10-b18",
+    "stage": 1,
+    "metadata": {
+      "id6": "0D6H4-5",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "thong_hieu",
+      "content_focus": "pt_quy_ve_bac_hai",
+      "xp_reward": 12,
+      "source": "SGK KNTT 2026 - Bài 18",
+      "error_tags": [
+        "giai_pt_can"
+      ],
+      "node_role": "drill"
+    },
+    "prompt": {
+      "text": "Ghép mỗi **phương trình** với **tập nghiệm đúng** của nó:",
+      "assets": []
+    },
+    "interaction_data": {
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "$\\sqrt{x} = 3$",
+          "right": "$\\{9\\}$"
+        },
+        {
+          "id": "p2",
+          "left": "$\\sqrt{x} = -3$",
+          "right": "$\\varnothing$"
+        },
+        {
+          "id": "p3",
+          "left": "$\\sqrt{x^2} = 3$",
+          "right": "$\\{-3; 3\\}$"
+        },
+        {
+          "id": "p4",
+          "left": "$\\sqrt{x^2 - 9} = 0$",
+          "right": "$\\{-3; 3\\}$"
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Chú ý $\\sqrt{x^2} = |x| = 3 \\iff x = \\pm 3$.",
+      "Còn $\\sqrt{x} = -3$ vô nghiệm.",
+      "Ghép đúng 4 cặp."
+    ],
+    "solution": {
+      "text": "Lần lượt là $\\{9\\}$; $\\varnothing$; $\\{-3;3\\}$; $\\{-3;3\\}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Phản xạ quá chuẩn!",
+      "diagnostic_explanation": "Chú ý cặp p3 có cả hai nghiệm $\\pm 3$ vì $\\sqrt{(-3)^2} = \\sqrt{9} = 3$."
+    }
+  },
+  {
+    "id": "v2_g10_b18_dr_6",
+    "type": "mcq",
+    "status": "published",
+    "topic_id": "g10-b18",
+    "stage": 1,
+    "metadata": {
+      "id6": "0D6H4-6",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "thong_hieu",
+      "content_focus": "pt_quy_ve_bac_hai",
+      "xp_reward": 12,
+      "source": "SGK KNTT 2026 - Bài 18",
+      "error_tags": [
+        "giai_pt_can"
+      ],
+      "node_role": "drill"
+    },
+    "prompt": {
+      "text": "Phương trình $\\sqrt{x^2 - 4} = \\sqrt{3x}$ có nghiệm là:",
+      "assets": []
+    },
+    "interaction_data": {
+      "layout": "grid",
+      "options": [
+        {
+          "id": "A",
+          "text": "$x = 4$",
+          "is_true": true
+        },
+        {
+          "id": "B",
+          "text": "$x = -1$",
+          "is_true": false
+        },
+        {
+          "id": "C",
+          "text": "$x = -1$ hoặc $x = 4$",
+          "is_true": false
+        },
+        {
+          "id": "D",
+          "text": "Vô nghiệm",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Bình phương: $x^2 - 3x - 4 = 0 \\iff x \\in \\{-1; 4\\}$.",
+      "Thử $x = -1$ vào $\\sqrt{3x}$ được $\\sqrt{-3}$ (loại!).",
+      "Thử $x = 4$: $\\sqrt{12} = \\sqrt{12}$ (nhận!)."
+    ],
+    "solution": {
+      "text": "$x^2-3x-4=0 \\iff x=-1$ (loại vì $3x=-3<0$) hoặc $x=4$ (nhận). Vậy $x = 4$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! Thử lại đã cứu bạn khỏi bẫy C.",
+      "diagnostic_explanation": "Không bao giờ quên loại nghiệm làm biểu thức trong căn bị âm!"
+    }
+  },
+  {
+    "id": "v2_g10_b18_dr_7",
+    "type": "mcq",
+    "status": "published",
+    "topic_id": "g10-b18",
+    "stage": 1,
+    "metadata": {
+      "id6": "0D6H4-7",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "thong_hieu",
+      "content_focus": "pt_quy_ve_bac_hai",
+      "xp_reward": 12,
+      "source": "SGK KNTT 2026 - Bài 18",
+      "error_tags": [
+        "nham_dieu_kien"
+      ],
+      "node_role": "drill"
+    },
+    "prompt": {
+      "text": "Phương trình $\\sqrt{x - 1} = 1 - x$ có bao nhiêu nghiệm thực?",
+      "assets": []
+    },
+    "interaction_data": {
+      "layout": "grid",
+      "options": [
+        {
+          "id": "A",
+          "text": "$1$",
+          "is_true": true
+        },
+        {
+          "id": "B",
+          "text": "$2$",
+          "is_true": false
+        },
+        {
+          "id": "C",
+          "text": "$0$",
+          "is_true": false
+        },
+        {
+          "id": "D",
+          "text": "Vô số",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Trong căn: $x - 1 \\ge 0 \\iff x \\ge 1$.",
+      "Vế phải: $1 - x \\ge 0 \\iff x \\le 1$.",
+      "Kết hợp lại chỉ còn duy nhất $x = 1$ — thử lại xem có đúng không!"
+    ],
+    "solution": {
+      "text": "Kết hợp $x \\ge 1$ và $x \\le 1$ chỉ có $x = 1$. Thử lại: $\\sqrt{0} = 0 = 1 - 1$ (đúng). Có đúng **$1$** nghiệm.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Quá tinh tế! Xử đẹp bằng điều kiện không cần bình phương.",
+      "diagnostic_explanation": "Khi VT và VP ép $x$ về đúng 1 điểm, chỉ cần thử lại điểm đó là xong."
+    }
+  },
+  {
+    "id": "v2_g10_b18_p1_1",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g10-b18",
+    "stage": 1,
+    "metadata": {
+      "id6": "0D6H4-8",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "thong_hieu",
+      "content_focus": "pt_quy_ve_bac_hai",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Bài 18",
+      "error_tags": [
+        "giai_pt_can"
+      ],
+      "node_role": "practice_1"
+    },
+    "prompt": {
+      "text": "Giải phương trình $\\sqrt{2x^2 - 3x + 1} = \\sqrt{x^2 + x - 2}$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Lời giải điền khuyết",
+        "lines": [
+          {
+            "text": "Bình phương hai vế được phương trình hệ quả: $2x^2 - 3x + 1 = x^2 + x - 2$."
+          },
+          {
+            "text": "Chuyển vế thu gọn: $x^2 - 4x + 3 = 0 \\iff x = 1$ hoặc $x = \\placeholder[s1]{}$."
+          },
+          {
+            "text": "Thử lại vào đề gốc: $x = 1 \\to \\sqrt{0} = \\sqrt{0}$ (nhận); $x = 3 \\to \\sqrt{10} = \\sqrt{10}$ (nhận)."
+          },
+          {
+            "text": "Vậy tập nghiệm là $S = \\placeholder[s2]{}$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "3"
+            ],
+            "bank": [
+              "3",
+              "-3",
+              "\\{1; 3\\}",
+              "\\{3\\}"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "\\{1; 3\\}"
+            ],
+            "bank": [
+              "3",
+              "-3",
+              "\\{1; 3\\}",
+              "\\{3\\}"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Thu gọn $(2x^2-x^2)+(-3x-x)+(1+2)=0$.",
+      "Thử cả hai nghiệm $1$ và $3$ vào biểu thức trong căn.",
+      "Điền 2 ô."
+    ],
+    "solution": {
+      "text": "$x^2-4x+3=0 \\iff x\\in\\{1;3\\}$. Cả hai đều thỏa mãn biểu thức trong căn $\\ge 0$. Vậy $S = \\{1; 3\\}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! Trình bày sạch đẹp đúng chuẩn SGK.",
+      "diagnostic_explanation": "Lưu ý nghiệm làm căn bằng $0$ ($x=1$) vẫn là nghiệm **hợp lệ**!"
+    }
+  },
+  {
+    "id": "v2_g10_b18_p1_2",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g10-b18",
+    "stage": 1,
+    "metadata": {
+      "id6": "0D6H4-9",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "thong_hieu",
+      "content_focus": "pt_quy_ve_bac_hai",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Bài 18",
+      "error_tags": [
+        "nghiem_ngoai_lai"
+      ],
+      "node_role": "practice_1"
+    },
+    "prompt": {
+      "text": "Giải phương trình $\\sqrt{x^2 + 2x - 3} = \\sqrt{2x^2 - x - 3}$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Lời giải điền khuyết",
+        "lines": [
+          {
+            "text": "Bình phương hai vế: $x^2 + 2x - 3 = 2x^2 - x - 3 \\iff x^2 - 3x = 0$."
+          },
+          {
+            "text": "Giải ra $x = \\placeholder[s1]{}$ hoặc $x = 3$."
+          },
+          {
+            "text": "Thử lại: với $x = 0$, $x^2 + 2x - 3 = -3 < 0$ nên **loại**; với $x = 3$, hai vế đều bằng $\\sqrt{12}$ (nhận)."
+          },
+          {
+            "text": "Vậy tập nghiệm là $S = \\placeholder[s2]{}$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "0"
+            ],
+            "bank": [
+              "0",
+              "-3",
+              "\\{3\\}",
+              "\\{0; 3\\}"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "\\{3\\}"
+            ],
+            "bank": [
+              "0",
+              "-3",
+              "\\{3\\}",
+              "\\{0; 3\\}"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Phân tích $x(x - 3) = 0$.",
+      "Thử $x = 0$ vào $x^2 + 2x - 3$ được $-3 < 0$.",
+      "Loại $x = 0$, chỉ giữ $x = 3$."
+    ],
+    "solution": {
+      "text": "$x^2-3x=0 \\iff x\\in\\{0;3\\}$. Loại $x=0$ (căn âm), nhận $x=3$. Vậy $S = \\{3\\}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Tuyệt vời! Rất tỉnh táo loại nghiệm ngoại lai $x = 0$.",
+      "diagnostic_explanation": "Không thử lại là mất ngay điểm câu này!"
+    }
+  },
+  {
+    "id": "v2_g10_b18_p1_3",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g10-b18",
+    "stage": 1,
+    "metadata": {
+      "id6": "0D6H4-10",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "thong_hieu",
+      "content_focus": "pt_quy_ve_bac_hai",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Bài 18",
+      "error_tags": [
+        "giai_pt_can"
+      ],
+      "node_role": "practice_1"
+    },
+    "prompt": {
+      "text": "Giải phương trình $\\sqrt{2x^2 - 5x - 3} = \\sqrt{x^2 - 2x + 1}$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Lời giải điền khuyết",
+        "lines": [
+          {
+            "text": "Bình phương hai vế: $2x^2 - 5x - 3 = x^2 - 2x + 1 \\iff x^2 - 3x - 4 = 0$."
+          },
+          {
+            "text": "Hai nghiệm tìm được là $x = -1$ và $x = \\placeholder[s1]{}$."
+          },
+          {
+            "text": "Thử lại: với $x = -1$, hai vế đều bằng $\\sqrt{4} = 2$ (nhận); với $x = 4$, hai vế đều bằng $\\sqrt{9} = \\placeholder[s2]{}$ (nhận)."
+          },
+          {
+            "text": "Vậy $S = \\{-1; 4\\}$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "4"
+            ],
+            "bank": [
+              "4",
+              "-4",
+              "3",
+              "9"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "3"
+            ],
+            "bank": [
+              "4",
+              "-4",
+              "3",
+              "9"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Nhẩm $a - b + c = 1 - (-3) + (-4) = 0 \\Rightarrow x_1 = -1, x_2 = 4$.",
+      "Thay $x = 4$ vào $\\sqrt{x^2 - 2x + 1} = \\sqrt{9} = 3$.",
+      "Điền 2 ô."
+    ],
+    "solution": {
+      "text": "$x^2-3x-4=0 \\iff x\\in\\{-1;4\\}$. Thử lại đều thỏa mãn ($2=2$ và $3=3$). Vậy $S = \\{-1; 4\\}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! (Đừng vội loại $x = -1$ chỉ vì thấy nó âm — phải thử vào căn!).",
+      "diagnostic_explanation": "Nghiệm âm $x = -1$ hoàn toàn có thể nhận nếu biểu thức trong căn dương!"
+    }
+  },
+  {
+    "id": "v2_g10_b18_p1_4",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g10-b18",
+    "stage": 1,
+    "metadata": {
+      "id6": "0D6H4-11",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "thong_hieu",
+      "content_focus": "pt_quy_ve_bac_hai",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Bài 18",
+      "error_tags": [
+        "giai_pt_can"
+      ],
+      "node_role": "practice_1"
+    },
+    "prompt": {
+      "text": "Giải phương trình $\\sqrt{2x^2 - 3x + 2} = x$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Lời giải điền khuyết",
+        "lines": [
+          {
+            "text": "Điều kiện vế phải: $x \\ge 0$."
+          },
+          {
+            "text": "Bình phương hai vế: $2x^2 - 3x + 2 = x^2 \\iff x^2 - 3x + 2 = \\placeholder[s1]{}$."
+          },
+          {
+            "text": "Hai nghiệm là $x = 1$ và $x = 2$, đều thỏa mãn $x \\ge 0$. Vậy $S = \\placeholder[s2]{}$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "0"
+            ],
+            "bank": [
+              "0",
+              "2",
+              "\\{1; 2\\}",
+              "\\{2\\}"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "\\{1; 2\\}"
+            ],
+            "bank": [
+              "0",
+              "2",
+              "\\{1; 2\\}",
+              "\\{2\\}"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Chuyển $x^2$ sang vế trái: $2x^2 - x^2 = x^2$.",
+      "Cả $1$ và $2$ đều không âm nên đều nhận.",
+      "Thử lại: $\\sqrt{1}=1$ và $\\sqrt{4}=2$."
+    ],
+    "solution": {
+      "text": "$x \\ge 0$ và $x^2 - 3x + 2 = 0 \\iff x \\in \\{1; 2\\}$. Vậy $S = \\{1; 2\\}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác! Rất nhanh gọn.",
+      "diagnostic_explanation": "Khi VP $= x$, điều kiện cực dễ: $x \\ge 0$."
+    }
+  },
+  {
+    "id": "v2_g10_b18_p1_5",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g10-b18",
+    "stage": 1,
+    "metadata": {
+      "id6": "0D6H4-12",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "thong_hieu",
+      "content_focus": "pt_quy_ve_bac_hai",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Bài 18",
+      "error_tags": [
+        "giai_pt_can"
+      ],
+      "node_role": "practice_1"
+    },
+    "prompt": {
+      "text": "Giải phương trình $\\sqrt{x^2 + x - 2} = x - 1$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Lời giải điền khuyết",
+        "lines": [
+          {
+            "text": "Điều kiện vế phải: $x - 1 \\ge 0 \\iff x \\ge \\placeholder[s1]{}$."
+          },
+          {
+            "text": "Bình phương hai vế: $x^2 + x - 2 = x^2 - 2x + 1 \\iff 3x = 3 \\iff x = \\placeholder[s2]{}$."
+          },
+          {
+            "text": "Thử lại: VT $= \\sqrt{0} = 0$, VP $= 1 - 1 = 0$ (nhận). Vậy $S = \\{1\\}$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "1"
+            ],
+            "bank": [
+              "0",
+              "1",
+              "2"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "1"
+            ],
+            "bank": [
+              "0",
+              "1",
+              "-1"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Khai triển $(x - 1)^2 = x^2 - 2x + 1$.",
+      "Khử $x^2$ hai vế còn $3x = 3$.",
+      "Kiểm tra $x = 1$ thỏa điều kiện $x \\ge 1$."
+    ],
+    "solution": {
+      "text": "$x \\ge 1$ và $x^2+x-2=x^2-2x+1 \\iff 3x=3 \\iff x=1$ (nhận). Vậy $S = \\{1\\}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Mượt mà! Hạng tử $x^2$ hai vế tự triệt tiêu.",
+      "diagnostic_explanation": "Luôn nhớ $x - 1 \\ge 0$ có lấy dấu $=$ nên $x = 1$ hợp lệ!"
+    }
+  },
+  {
+    "id": "v2_g10_b18_p1_6",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g10-b18",
+    "stage": 1,
+    "metadata": {
+      "id6": "0D6H4-13",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "thong_hieu",
+      "content_focus": "pt_quy_ve_bac_hai",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Bài 18",
+      "error_tags": [
+        "nghiem_ngoai_lai"
+      ],
+      "node_role": "practice_1"
+    },
+    "prompt": {
+      "text": "Giải phương trình $\\sqrt{2x^2 - x + 1} = 2x - 1$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Lời giải điền khuyết",
+        "lines": [
+          {
+            "text": "Điều kiện vế phải: $2x - 1 \\ge 0 \\iff x \\ge \\placeholder[s1]{}$."
+          },
+          {
+            "text": "Bình phương hai vế: $2x^2 - x + 1 = 4x^2 - 4x + 1 \\iff 2x^2 - 3x = 0$."
+          },
+          {
+            "text": "Hai nghiệm là $x = 0$ (loại vì $< \\dfrac{1}{2}$) và $x = \\placeholder[s2]{}$ (nhận)."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "\\dfrac{1}{2}"
+            ],
+            "bank": [
+              "\\dfrac{1}{2}",
+              "1",
+              "\\dfrac{3}{2}",
+              "0"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "\\dfrac{3}{2}"
+            ],
+            "bank": [
+              "\\dfrac{1}{2}",
+              "1",
+              "\\dfrac{3}{2}",
+              "0"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Giải $2x - 1 \\ge 0 \\iff x \\ge \\dfrac{1}{2}$.",
+      "Phân tích $x(2x - 3) = 0$.",
+      "Đối chiếu với $x \\ge \\dfrac{1}{2}$ để loại $x = 0$."
+    ],
+    "solution": {
+      "text": "$x \\ge \\dfrac{1}{2}$ và $x(2x-3)=0 \\iff x \\in \\{0; \\dfrac{3}{2}\\}$. Loại $0$, nhận $x = \\dfrac{3}{2}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! Rất chuẩn bước đối chiếu điều kiện.",
+      "diagnostic_explanation": "Thử nhanh $x = 0$: VT $= 1$, VP $= -1$ (sai ngay!)."
+    }
+  },
+  {
+    "id": "v2_g10_b18_p1_7",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g10-b18",
+    "stage": 1,
+    "metadata": {
+      "id6": "0D6H4-14",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "thong_hieu",
+      "content_focus": "pt_quy_ve_bac_hai",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Bài 18",
+      "error_tags": [
+        "giai_pt_can"
+      ],
+      "node_role": "practice_1"
+    },
+    "prompt": {
+      "text": "Giải phương trình $\\sqrt{3x^2 - 2x + 1} = x + 1$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Lời giải điền khuyết",
+        "lines": [
+          {
+            "text": "Điều kiện vế phải: $x + 1 \\ge 0 \\iff x \\ge -1$."
+          },
+          {
+            "text": "Bình phương hai vế: $3x^2 - 2x + 1 = x^2 + 2x + 1 \\iff 2x^2 - 4x = \\placeholder[s1]{}$."
+          },
+          {
+            "text": "Giải ra $x = 0$ hoặc $x = 2$, cả hai đều $\\ge -1$. Vậy $S = \\placeholder[s2]{}$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "0"
+            ],
+            "bank": [
+              "0",
+              "2",
+              "\\{0; 2\\}",
+              "\\{2\\}"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "\\{0; 2\\}"
+            ],
+            "bank": [
+              "0",
+              "2",
+              "\\{0; 2\\}",
+              "\\{2\\}"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Chuyển hết sang trái: $2x^2 - 4x = 0$.",
+      "Phân tích $2x(x - 2) = 0$.",
+      "Cả $0$ và $2$ đều thỏa mãn $x \\ge -1$."
+    ],
+    "solution": {
+      "text": "$x \\ge -1$ và $2x(x-2)=0 \\iff x \\in \\{0; 2\\}$. Thử lại: $1=1$ và $3=3$. Vậy $S = \\{0; 2\\}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Hoàn hảo! Bạn đã thành thạo cả 2 dạng phương trình cơ bản.",
+      "diagnostic_explanation": "Nhớ khai triển đủ số hạng giữa $+2x$ trong $(x + 1)^2$!"
+    }
+  },
+  {
+    "id": "v2_g10_b18_s2_1",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g10-b18",
+    "stage": 2,
+    "metadata": {
+      "id6": "0D6V4-1",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "van_dung",
+      "content_focus": "pt_quy_ve_bac_hai",
+      "xp_reward": 18,
+      "source": "SGK KNTT 2026 - Bài 18",
+      "error_tags": [
+        "giai_pt_can"
+      ]
+    },
+    "prompt": {
+      "text": "Giải phương trình $\\sqrt{x^2 + 2x + 4} = 2 - x$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Lời giải điền khuyết",
+        "lines": [
+          {
+            "text": "Điều kiện vế phải: $2 - x \\ge 0 \\iff x \\le \\placeholder[s1]{}$."
+          },
+          {
+            "text": "Bình phương hai vế: $x^2 + 2x + 4 = 4 - 4x + x^2 \\iff 6x = 0$."
+          },
+          {
+            "text": "Thu được nghiệm $x = \\placeholder[s2]{}$ (thỏa mãn $x \\le 2$)."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "2"
+            ],
+            "bank": [
+              "2",
+              "-2",
+              "0",
+              "4"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "0"
+            ],
+            "bank": [
+              "2",
+              "-2",
+              "0",
+              "4"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "$2 - x \\ge 0 \\iff x \\le 2$.",
+      "Chuyển $-4x$ sang trái: $2x + 4x = 6x$.",
+      "Giải $6x = 0$."
+    ],
+    "solution": {
+      "text": "$x \\le 2$ và $6x = 0 \\iff x = 0$ (nhận: $\\sqrt{4} = 2$).",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! Rất gọn đẹp.",
+      "diagnostic_explanation": "Cẩn thận dấu khi chuyển $-4x$ sang vế trái."
+    }
+  },
+  {
+    "id": "v2_g10_b18_s2_2",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g10-b18",
+    "stage": 2,
+    "metadata": {
+      "id6": "0D6V4-2",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "van_dung",
+      "content_focus": "pt_quy_ve_bac_hai",
+      "xp_reward": 18,
+      "source": "SGK KNTT 2026 - Bài 18",
+      "error_tags": [
+        "giai_pt_can"
+      ]
+    },
+    "prompt": {
+      "text": "Giải phương trình $\\sqrt{x^2 - 3x + 2} = \\sqrt{2x^2 - 6x + 4}$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Lời giải điền khuyết",
+        "lines": [
+          {
+            "text": "Bình phương hai vế: $x^2 - 3x + 2 = 2(x^2 - 3x + 2) \\iff x^2 - 3x + 2 = \\placeholder[s1]{}$."
+          },
+          {
+            "text": "Phân tích $(x - 1)(x - 2) = 0 \\iff x = 1$ hoặc $x = \\placeholder[s2]{}$."
+          },
+          {
+            "text": "Thử lại cả hai đều cho $\\sqrt{0} = \\sqrt{0}$ (đúng). Vậy $S = \\{1; 2\\}$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "0"
+            ],
+            "bank": [
+              "0",
+              "1",
+              "2",
+              "3"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "2"
+            ],
+            "bank": [
+              "0",
+              "1",
+              "2",
+              "3"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Nhận xét vế phải gấp đúng $2$ lần biểu thức vế trái!",
+      "Đặt $A = x^2 - 3x + 2$: $A = 2A \\iff A = 0$.",
+      "Giải $x^2 - 3x + 2 = 0$."
+    ],
+    "solution": {
+      "text": "$x^2-3x+2 = 0 \\iff x\\in\\{1;2\\}$. Cả hai đều thỏa mãn ($0 = 0$).",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Quan sát quá tinh tế! Dùng $A = 2A \\iff A = 0$ chỉ mất 1 dòng.",
+      "diagnostic_explanation": "Luôn để ý tỉ lệ giữa hai biểu thức trong căn trước khi bung hết ra."
+    }
+  },
+  {
+    "id": "v2_g10_b18_s2_3",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g10-b18",
+    "stage": 2,
+    "metadata": {
+      "id6": "0D6V4-3",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "van_dung",
+      "content_focus": "pt_quy_ve_bac_hai",
+      "xp_reward": 18,
+      "source": "SGK KNTT 2026 - Bài 18",
+      "error_tags": [
+        "nghiem_ngoai_lai"
+      ]
+    },
+    "prompt": {
+      "text": "Giải phương trình $\\sqrt{2x^2 - 6x + 1} = x - 2$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Lời giải điền khuyết",
+        "lines": [
+          {
+            "text": "Điều kiện vế phải: $x \\ge \\placeholder[s1]{}$."
+          },
+          {
+            "text": "Bình phương: $2x^2 - 6x + 1 = x^2 - 4x + 4 \\iff x^2 - 2x - 3 = 0$."
+          },
+          {
+            "text": "Hai nghiệm là $x = -1$ (loại) và $x = \\placeholder[s2]{}$ (nhận). Vậy $S = \\{3\\}$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "2"
+            ],
+            "bank": [
+              "2",
+              "-2",
+              "3",
+              "-3"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "3"
+            ],
+            "bank": [
+              "2",
+              "-2",
+              "3",
+              "-3"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Điều kiện $x - 2 \\ge 0 \\iff x \\ge 2$.",
+      "Giải $x^2 - 2x - 3 = (x + 1)(x - 3) = 0$.",
+      "Loại $x = -1$, nhận $x = 3$."
+    ],
+    "solution": {
+      "text": "$x \\ge 2$ và $x \\in \\{-1; 3\\}$. Vậy nghiệm duy nhất là $x = 3$ (thử: $\\sqrt{1} = 1$).",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! Rất vững bước loại nghiệm.",
+      "diagnostic_explanation": "Đừng quên thử lại: tại $x=3$, $\\sqrt{18-18+1}=1=3-2$."
+    }
+  },
+  {
+    "id": "v2_g10_b18_s2_4",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g10-b18",
+    "stage": 2,
+    "metadata": {
+      "id6": "0D6V4-4",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "van_dung",
+      "content_focus": "pt_quy_ve_bac_hai",
+      "xp_reward": 18,
+      "source": "SGK KNTT 2026 - Bài 18",
+      "error_tags": [
+        "toan_thuc_te_can"
+      ]
+    },
+    "prompt": {
+      "text": "Một tam giác vuông có hai cạnh góc vuông là $x$ và $4$ (cm), cạnh huyền dài $x + 2$ (cm) ($x > 0$). Lập phương trình căn theo định lí Pythagoras và tìm $x$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Lời giải điền khuyết",
+        "lines": [
+          {
+            "text": "Theo định lí Pythagoras, cạnh huyền là $\\sqrt{x^2 + 16} = \\placeholder[s1]{}$."
+          },
+          {
+            "text": "Bình phương hai vế (đều dương với $x > 0$): $x^2 + 16 = x^2 + 4x + 4$."
+          },
+          {
+            "text": "Thu gọn: $4x = 12 \\iff x = \\placeholder[s2]{}$ (cm)."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "x + 2"
+            ],
+            "bank": [
+              "x + 2",
+              "x - 2",
+              "3",
+              "4"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "3"
+            ],
+            "bank": [
+              "x + 2",
+              "x - 2",
+              "3",
+              "4"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Cạnh huyền $= \\sqrt{x^2 + 4^2} = \\sqrt{x^2 + 16}$.",
+      "Cho bằng $x + 2$ rồi bình phương.",
+      "Đây chính là bộ ba Pythagoras quen thuộc $3 - 4 - 5$!"
+    ],
+    "solution": {
+      "text": "$\\sqrt{x^2+16} = x+2 \\iff 4x=12 \\iff x=3$ cm (tam giác vuông $3-4-5$).",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! Thực tế hình học gắn chặt với phương trình chứa căn.",
+      "diagnostic_explanation": "Cạnh huyền luôn dương nên điều kiện $x > 0$ đảm bảo cả hai vế đều dương."
+    }
+  },
+  {
+    "id": "v2_g10_b18_s2_5",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g10-b18",
+    "stage": 2,
+    "metadata": {
+      "id6": "0D6V4-5",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "van_dung",
+      "content_focus": "pt_quy_ve_bac_hai",
+      "xp_reward": 18,
+      "source": "SGK KNTT 2026 - Bài 18",
+      "error_tags": [
+        "toan_thuc_te_can"
+      ]
+    },
+    "prompt": {
+      "text": "Một người đứng ở $A$ cách bờ sông thẳng $3$ km (tại $H$), cần đến điểm $B$ trên bờ cách $H$ là $9$ km. Người đó đi đến điểm $M$ giữa $H$ và $B$ (đặt $HM = x$, $0 \\le x \\le 9$). Tìm $x$ sao cho **đoạn đường $AM$ bằng đoạn đường $MB$**.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Lời giải điền khuyết",
+        "lines": [
+          {
+            "text": "Ta có $AM = \\sqrt{x^2 + 9}$ và $MB = \\placeholder[s1]{}$."
+          },
+          {
+            "text": "Phương trình: $\\sqrt{x^2 + 9} = 9 - x$. Bình phương: $x^2 + 9 = 81 - 18x + x^2$."
+          },
+          {
+            "text": "Thu gọn: $18x = 72 \\iff x = \\placeholder[s2]{}$ (km, thỏa $0 \\le x \\le 9$)."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "9 - x"
+            ],
+            "bank": [
+              "9 - x",
+              "9 + x",
+              "4",
+              "5"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "4"
+            ],
+            "bank": [
+              "9 - x",
+              "9 + x",
+              "4",
+              "5"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Vì $M$ nằm giữa $H$ và $B$ ($HB = 9$), nên $MB = 9 - x$.",
+      "Khai triển $(9 - x)^2 = 81 - 18x + x^2$.",
+      "Kiểm tra $AM = \\sqrt{16+9} = 5 = 9 - 4 = MB$!"
+    ],
+    "solution": {
+      "text": "$\\sqrt{x^2+9}=9-x \\iff 18x=72 \\iff x=4$ km (khi đó $AM = MB = 5$ km).",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Tuyệt vời! Bộ ba $3 - 4 - 5$ xuất hiện một lần nữa.",
+      "diagnostic_explanation": "Điều kiện hình học $0 \\le x \\le 9$ tự động bảo đảm vế phải $9 - x \\ge 0$."
+    }
+  },
+  {
+    "id": "v2_g10_b18_s2_6",
+    "type": "mcq",
+    "status": "published",
+    "topic_id": "g10-b18",
+    "stage": 2,
+    "metadata": {
+      "id6": "0D6V4-6",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "van_dung",
+      "content_focus": "pt_quy_ve_bac_hai",
+      "xp_reward": 18,
+      "source": "SGK KNTT 2026 - Bài 18",
+      "error_tags": [
+        "giai_pt_can"
+      ]
+    },
+    "prompt": {
+      "text": "Số nghiệm thực của phương trình $\\sqrt{x^2 - 2x - 3} = x - 3$ là:",
+      "assets": []
+    },
+    "interaction_data": {
+      "layout": "grid",
+      "options": [
+        {
+          "id": "A",
+          "text": "$1$",
+          "is_true": true
+        },
+        {
+          "id": "B",
+          "text": "$0$",
+          "is_true": false
+        },
+        {
+          "id": "C",
+          "text": "$2$",
+          "is_true": false
+        },
+        {
+          "id": "D",
+          "text": "$3$",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Bình phương: $x^2 - 2x - 3 = x^2 - 6x + 9 \\iff 4x = 12$.",
+      "Giải được $x = 3$.",
+      "Thử lại: VT $= \\sqrt{0} = 0$, VP $= 3 - 3 = 0$ (đúng!)."
+    ],
+    "solution": {
+      "text": "$x \\ge 3$ và $4x = 12 \\iff x = 3$ (thỏa mãn $0 = 0$). Có đúng **$1$** nghiệm.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! Cả hai vế cùng bằng $0$ tại $x = 3$.",
+      "diagnostic_explanation": "Đừng loại nhầm $x = 3$ — nghiệm làm cả hai vế bằng $0$ hoàn toàn hợp lệ!"
+    }
+  },
+  {
+    "id": "v2_g10_b18_s2_7",
+    "type": "swipe_true_false",
+    "status": "published",
+    "topic_id": "g10-b18",
+    "stage": 2,
+    "metadata": {
+      "id6": "0D6V4-7",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "van_dung",
+      "content_focus": "pt_quy_ve_bac_hai",
+      "xp_reward": 18,
+      "source": "SGK KNTT 2026 - Bài 18",
+      "error_tags": [
+        "tong_hop_b18"
+      ]
+    },
+    "prompt": {
+      "text": "Cho phương trình $\\sqrt{2x^2 + 3x + 1} = x + 1$. Hoàn thành tìm nghiệm phương trình hệ quả rồi xét Đúng/Sai 4 mệnh đề:",
+      "assets": []
+    },
+    "interaction_data": {
+      "proof_gate": {
+        "title": "Giải phương trình hệ quả",
+        "lines": [
+          {
+            "text": "Bình phương: $2x^2 + 3x + 1 = x^2 + 2x + 1 \\iff x^2 + x = 0 \\iff x_1 = \\placeholder[g1]{},\\; x_2 = \\placeholder[g2]{}$."
+          }
+        ],
+        "slots": {
+          "g1": {
+            "accepted": [
+              "-1"
+            ],
+            "bank": [
+              "-1",
+              "1",
+              "0",
+              "2"
+            ]
+          },
+          "g2": {
+            "accepted": [
+              "0"
+            ],
+            "bank": [
+              "-1",
+              "1",
+              "0",
+              "2"
+            ]
+          }
+        }
+      },
+      "statements": [
+        {
+          "stmt_id": "a",
+          "text": "Điều kiện vế phải không âm là $x \\ge -1$.",
+          "is_true": true
+        },
+        {
+          "stmt_id": "b",
+          "text": "Nghiệm $x = -1$ thỏa mãn phương trình ban đầu.",
+          "is_true": true
+        },
+        {
+          "stmt_id": "c",
+          "text": "Tổng tất cả các nghiệm của phương trình bằng $-1$.",
+          "is_true": true
+        },
+        {
+          "stmt_id": "d",
+          "text": "Phương trình đã cho chỉ có duy nhất $1$ nghiệm thực.",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Kiểm tra $x = -1$: VT $= \\sqrt{2-3+1} = 0$, VP $= -1+1 = 0$ (nhận!).",
+      "Kiểm tra $x = 0$: VT $= \\sqrt{1} = 1$, VP $= 1$ (nhận!).",
+      "Vậy phương trình có đủ $2$ nghiệm."
+    ],
+    "solution": {
+      "text": "(a), (b), (c) đều đúng. (d) Sai vì cả $x=-1$ và $x=0$ đều thỏa mãn ($2$ nghiệm).",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác cả 4 mệnh đề!",
+      "diagnostic_explanation": "Không được loại nhầm $x = -1$ — nó thỏa mãn $x + 1 = 0 \\ge 0$!"
+    }
+  },
+  {
+    "id": "v2_g10_b18_s3_1",
+    "type": "spot_the_mistake",
+    "status": "published",
+    "topic_id": "g10-b18",
+    "stage": 3,
+    "metadata": {
+      "id6": "0D6V4-8",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "van_dung",
+      "content_focus": "pt_quy_ve_bac_hai",
+      "xp_reward": 20,
+      "source": "SGK KNTT 2026 - Bài 18",
+      "error_tags": [
+        "nghiem_ngoai_lai"
+      ]
+    },
+    "prompt": {
+      "text": "Giải phương trình $\\sqrt{x + 2} = x$. **Bài giải này sai từ bước nào?**",
+      "assets": []
+    },
+    "interaction_data": {
+      "solution_lines": [
+        {
+          "id": "l1",
+          "content": "Bình phương hai vế ta được $x + 2 = x^2$."
+        },
+        {
+          "id": "l2",
+          "content": "Thu gọn: $x^2 - x - 2 = 0 \\iff (x + 1)(x - 2) = 0$."
+        },
+        {
+          "id": "l3",
+          "content": "Kết luận: tập nghiệm là $S = \\{-1; 2\\}$."
+        }
+      ],
+      "mistake_line_id": "l3"
+    },
+    "socratic_hints": [
+      "Dòng 1 và 2 chỉ mới giải phương trình **hệ quả**.",
+      "Thử $x = -1$ vào phương trình gốc xem hai vế có bằng nhau không!",
+      "Dòng 3 kết luận mà quên thử lại!"
+    ],
+    "solution": {
+      "text": "Dòng 3 sai vì **không thử lại nghiệm** (hoặc thiếu ĐK $x \\ge 0$). Với $x = -1$: VT $= 1 \\ne -1 =$ VP nên phải loại. Tập nghiệm đúng: $S = \\{2\\}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Bắt gọn lỗi quên thử lại nghiệm ngoại lai!",
+      "diagnostic_explanation": "Dấu suy ra ($\\Rightarrow$) luôn buộc phải kèm bước **thử lại nghiệm** trước khi kết luận!"
+    }
+  },
+  {
+    "id": "v2_g10_b18_s3_2",
+    "type": "spot_the_mistake",
+    "status": "published",
+    "topic_id": "g10-b18",
+    "stage": 3,
+    "metadata": {
+      "id6": "0D6V4-9",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "van_dung",
+      "content_focus": "pt_quy_ve_bac_hai",
+      "xp_reward": 20,
+      "source": "SGK KNTT 2026 - Bài 18",
+      "error_tags": [
+        "nham_dieu_kien"
+      ]
+    },
+    "prompt": {
+      "text": "Giải phương trình $\\sqrt{2x - 3} = \\sqrt{x - 5}$. **Bài giải này sai từ bước nào?**",
+      "assets": []
+    },
+    "interaction_data": {
+      "solution_lines": [
+        {
+          "id": "l1",
+          "content": "Bình phương hai vế: $2x - 3 = x - 5$."
+        },
+        {
+          "id": "l2",
+          "content": "Giải ra: $x = -2$."
+        },
+        {
+          "id": "l3",
+          "content": "Kết luận: phương trình có nghiệm duy nhất $x = -2$."
+        }
+      ],
+      "mistake_line_id": "l3"
+    },
+    "socratic_hints": [
+      "Thay $x = -2$ vào biểu thức trong căn $2x - 3$ và $x - 5$!",
+      "Cả hai đều ra $-7 < 0$ — không xác định!",
+      "Dòng 3 kết luận mà chưa kiểm tra ĐKXĐ."
+    ],
+    "solution": {
+      "text": "Dòng 3 sai vì chưa kiểm tra nghiệm vào căn: $2(-2)-3 = -7 < 0$ (loại). Phương trình **vô nghiệm** ($S = \\varnothing$).",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! Cả hai vế bằng nhau nhưng cùng âm thì vẫn vô nghiệm.",
+      "diagnostic_explanation": "Phương trình hệ quả đúng nhưng phương trình căn gốc không tồn tại!"
+    }
+  },
+  {
+    "id": "v2_g10_b18_s3_3",
+    "type": "spot_the_mistake",
+    "status": "published",
+    "topic_id": "g10-b18",
+    "stage": 3,
+    "metadata": {
+      "id6": "0D6V4-10",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "van_dung",
+      "content_focus": "pt_quy_ve_bac_hai",
+      "xp_reward": 20,
+      "source": "SGK KNTT 2026 - Bài 18",
+      "error_tags": [
+        "sai_hang_dang_thuc"
+      ]
+    },
+    "prompt": {
+      "text": "Giải phương trình $\\sqrt{x^2 + 3} = x + 1$. **Bài giải này sai từ bước nào?**",
+      "assets": []
+    },
+    "interaction_data": {
+      "solution_lines": [
+        {
+          "id": "l1",
+          "content": "Điều kiện vế phải: $x + 1 \\ge 0 \\iff x \\ge -1$."
+        },
+        {
+          "id": "l2",
+          "content": "Bình phương hai vế: $x^2 + 3 = x^2 + 1$."
+        },
+        {
+          "id": "l3",
+          "content": "Rút gọn được $3 = 1$ (vô lí), kết luận vô nghiệm."
+        }
+      ],
+      "mistake_line_id": "l2"
+    },
+    "socratic_hints": [
+      "Kiểm tra cách bình phương $(x + 1)^2$ ở dòng 2!",
+      "$(x + 1)^2$ bằng $x^2 + 1$ hay $x^2 + 2x + 1$?",
+      "Dòng 2 quên số hạng giữa $+2x$!"
+    ],
+    "solution": {
+      "text": "Dòng 2 sai hằng đẳng thức: $(x+1)^2 = x^2 + 2x + 1$. Đúng: $x^2+3 = x^2+2x+1 \\iff 2x = 2 \\iff x = 1$ (nhận: $\\sqrt{4} = 2$).",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Bắt lỗi quá tinh! Sai 1 hằng đẳng thức là từ có nghiệm biến thành vô nghiệm.",
+      "diagnostic_explanation": "Không bao giờ quên $+2ab$ trong $(a + b)^2 = a^2 + 2ab + b^2$!"
+    }
+  },
+  {
+    "id": "v2_g10_b18_s3_4",
+    "type": "counterexample_hunter",
+    "status": "published",
+    "topic_id": "g10-b18",
+    "stage": 3,
+    "metadata": {
+      "id6": "0D6V4-11",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "van_dung",
+      "content_focus": "pt_quy_ve_bac_hai",
+      "xp_reward": 20,
+      "source": "SGK KNTT 2026 - Bài 18",
+      "error_tags": [
+        "phan_vi_du"
+      ]
+    },
+    "prompt": {
+      "text": "Chọn **phản ví dụ** bác bỏ mệnh đề sai: *\"Mọi phương trình dạng $\\sqrt{f(x)} = g(x)$ đều tương đương với $f(x) = [g(x)]^2$.\"*",
+      "assets": []
+    },
+    "interaction_data": {
+      "candidates": [
+        {
+          "id": "c1",
+          "content": "$\\sqrt{x + 2} = x$ (vô nghiệm $x=-1$ nhưng $x=-1$ thỏa $x+2=x^2$)",
+          "is_counterexample": true
+        },
+        {
+          "id": "c2",
+          "content": "$\\sqrt{x^2 + 1} = 2$",
+          "is_counterexample": false
+        },
+        {
+          "id": "c3",
+          "content": "$\\sqrt{x} = 0$",
+          "is_counterexample": false
+        },
+        {
+          "id": "c4",
+          "content": "$\\sqrt{x - 1} = 3$",
+          "is_counterexample": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Cần phương trình có $g(x)$ có thể âm nên bình phương sinh thêm nghiệm ngoại lai.",
+      "Ba phương án c2, c3, c4 đều có vế phải là hằng số $\\ge 0$ nên luôn tương đương!",
+      "Chọn c1."
+    ],
+    "solution": {
+      "text": "$\\sqrt{x+2}=x$ chỉ có nghiệm $x=2$, còn $x+2=x^2$ có thêm nghiệm ngoại lai $x=-1$ (do $g(-1)=-1<0$).",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Phản ví dụ kinh điển và sáng tỏ!",
+      "diagnostic_explanation": "Chỉ khi chắc chắn $g(x) \\ge 0$ với mọi $x$ thì phép bình phương mới là tương đương."
+    }
+  },
+  {
+    "id": "v2_g10_b18_s3_5",
+    "type": "noise_filter_sufficiency",
+    "status": "published",
+    "topic_id": "g10-b18",
+    "stage": 3,
+    "metadata": {
+      "id6": "0D6V4-12",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "van_dung",
+      "content_focus": "pt_quy_ve_bac_hai",
+      "xp_reward": 20,
+      "source": "SGK KNTT 2026 - Bài 18",
+      "error_tags": [
+        "loc_nhieu"
+      ]
+    },
+    "prompt": {
+      "text": "Để giải tương đương phương trình $\\sqrt{f(x)} = g(x)$, hãy chọn **đúng các điều kiện cần và đủ** (bỏ qua điều kiện thừa/sai):",
+      "assets": []
+    },
+    "interaction_data": {
+      "segments": [
+        {
+          "id": "d1",
+          "text": "$g(x) \\ge 0$",
+          "is_essential": true
+        },
+        {
+          "id": "d2",
+          "text": "$f(x) = [g(x)]^2$",
+          "is_essential": true
+        },
+        {
+          "id": "d3",
+          "text": "$f(x) \\ge 0$ (tự động đúng khi có $f = g^2$)",
+          "is_essential": false
+        },
+        {
+          "id": "d4",
+          "text": "$g(x) > 0$ (làm mất nghiệm $g = 0$)",
+          "is_essential": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Khi $f = g^2$ thì $f \\ge 0$ hiển nhiên đúng rồi (thừa).",
+      "Điều kiện $g > 0$ là sai vì thiếu trường hợp $g = 0$.",
+      "Chọn đúng 2 điều kiện."
+    ],
+    "solution": {
+      "text": "Hệ cần và đủ tối giản là $\\begin{cases} g(x) \\ge 0 \\\\ f(x) = [g(x)]^2 \\end{cases}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Lọc nhiễu chuẩn xác 100%!",
+      "diagnostic_explanation": "Giữ hệ tối giản giúp không tốn công giải thêm bất phương trình $f(x) \\ge 0$."
+    }
+  },
+  {
+    "id": "v2_g10_b18_s3_6",
+    "type": "ordering_steps",
+    "status": "published",
+    "topic_id": "g10-b18",
+    "stage": 3,
+    "metadata": {
+      "id6": "0D6V4-13",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "van_dung",
+      "content_focus": "pt_quy_ve_bac_hai",
+      "xp_reward": 20,
+      "source": "SGK KNTT 2026 - Bài 18",
+      "error_tags": [
+        "quy_trinh_giai_pt"
+      ]
+    },
+    "prompt": {
+      "text": "Sắp xếp đúng thứ tự $4$ bước để giải phương trình $\\sqrt{ax^2 + bx + c} = dx + e$ theo quy trình **bình phương & thử lại**:",
+      "assets": []
+    },
+    "interaction_data": {
+      "steps": [
+        {
+          "id": "st1",
+          "content": "Bình phương hai vế để được phương trình hệ quả $ax^2 + bx + c = (dx + e)^2$."
+        },
+        {
+          "id": "st2",
+          "content": "Khai triển, thu gọn về phương trình bậc hai (hoặc bậc nhất) và giải tìm các nghiệm."
+        },
+        {
+          "id": "st3",
+          "content": "Thử lại từng nghiệm vừa tìm vào **cả hai vế** của phương trình ban đầu để loại nghiệm ngoại lai."
+        },
+        {
+          "id": "st4",
+          "content": "Kết luận tập nghiệm $S$ của phương trình ban đầu."
+        }
+      ],
+      "correct_order": [
+        "st1",
+        "st2",
+        "st3",
+        "st4"
+      ]
+    },
+    "socratic_hints": [
+      "Bước 1 bình phương hai vế; bước 2 giải phương trình hệ quả.",
+      "Bước 3 bắt buộc thử lại trước khi kết luận ở bước 4.",
+      "Xếp đúng 4 thẻ."
+    ],
+    "solution": {
+      "text": "Thứ tự chuẩn SGK: Bình phương $\\to$ Giải PT hệ quả $\\to$ Thử lại vào đề gốc $\\to$ Kết luận $S$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Quy trình mạch lạc 100%!",
+      "diagnostic_explanation": "Dù giải theo cách đặt ĐK $dx+e\\ge 0$ hay thử lại trực tiếp, bước kiểm chứng cuối cùng không bao giờ được thiếu."
+    }
+  },
+  {
+    "id": "v2_g10_b18_s3_7",
+    "type": "bucket_sorting",
+    "status": "published",
+    "topic_id": "g10-b18",
+    "stage": 3,
+    "metadata": {
+      "id6": "0D6V4-14",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "van_dung",
+      "content_focus": "pt_quy_ve_bac_hai",
+      "xp_reward": 20,
+      "source": "SGK KNTT 2026 - Bài 18",
+      "error_tags": [
+        "nghiem_ngoai_lai"
+      ]
+    },
+    "prompt": {
+      "text": "Xét phương trình $\\sqrt{x + 2} = x$. Phân loại các giá trị $x$ sau vào nhóm **Là nghiệm đúng** hay **Không phải nghiệm (loại)**:",
+      "assets": []
+    },
+    "interaction_data": {
+      "buckets": [
+        {
+          "id": "ok",
+          "label": "Là nghiệm đúng"
+        },
+        {
+          "id": "bad",
+          "label": "Không phải nghiệm"
+        }
+      ],
+      "items": [
+        {
+          "id": "k1",
+          "content": "$x = 2$",
+          "correct_bucket_id": "ok"
+        },
+        {
+          "id": "k2",
+          "content": "$x = -1$",
+          "correct_bucket_id": "bad"
+        },
+        {
+          "id": "k3",
+          "content": "$x = -2$",
+          "correct_bucket_id": "bad"
+        },
+        {
+          "id": "k4",
+          "content": "$x = 0$",
+          "correct_bucket_id": "bad"
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Thay từng giá trị vào cả hai vế của $\\sqrt{x+2} = x$.",
+      "Chỉ có duy nhất $x = 2$ cho $\\sqrt{4} = 2$.",
+      "Xếp đúng 4 thẻ."
+    ],
+    "solution": {
+      "text": "Chỉ $x = 2$ đúng ($\\sqrt{4}=2$). Các giá trị $-1, -2$ làm VP âm; $x=0$ cho $\\sqrt{2}\\ne 0$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác! Rất vững thao tác thử nghiệm.",
+      "diagnostic_explanation": "Thử lại cả 2 vế tốn chỉ 5 giây nhưng đảm bảo chính xác tuyệt đối."
+    }
+  },
+  {
+    "id": "v2_g10_b18_s4_1",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g10-b18",
+    "stage": 4,
+    "metadata": {
+      "id6": "0D6C4-1",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "van_dung_cao",
+      "content_focus": "pt_quy_ve_bac_hai",
+      "xp_reward": 25,
+      "source": "Đề phát triển Bài 18 - Tham số m",
+      "error_tags": [
+        "tham_so_m"
+      ]
+    },
+    "prompt": {
+      "text": "Tìm tất cả giá trị của tham số $m$ để phương trình $\\sqrt{2x^2 + 1} = \\sqrt{x^2 + m}$ có **hai nghiệm thực phân biệt**.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Lời giải điền khuyết",
+        "lines": [
+          {
+            "text": "Vì $2x^2 + 1 \\ge 1 > 0$ mọi $x$, phương trình tương đương $2x^2 + 1 = x^2 + m$."
+          },
+          {
+            "text": "Thu gọn: $x^2 = \\placeholder[s1]{}$."
+          },
+          {
+            "text": "Để có hai nghiệm thực phân biệt thì $m - 1 > 0 \\iff \\placeholder[s2]{}$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "m - 1"
+            ],
+            "bank": [
+              "m - 1",
+              "1 - m",
+              "m > 1",
+              "m \\ge 1"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "m > 1"
+            ],
+            "bank": [
+              "m - 1",
+              "1 - m",
+              "m > 1",
+              "m \\ge 1"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Do $2x^2 + 1 > 0$ luôn đúng nên không cần thêm điều kiện cho $x^2 + m$!",
+      "Giải $x^2 = m - 1$ có 2 nghiệm phân biệt khi vế phải $> 0$.",
+      "Khi $m = 1$, phương trình chỉ có $1$ nghiệm $x = 0$."
+    ],
+    "solution": {
+      "text": "$2x^2+1 = x^2+m \\iff x^2 = m - 1$. Có 2 nghiệm phân biệt $\\iff m - 1 > 0 \\iff m > 1$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! (Đừng quên loại $m = 1$ vì lúc đó có nghiệm kép $x = 0$).",
+      "diagnostic_explanation": "Mẹo: khi một vế đã chắc chắn $> 0$, ta không lo nghiệm ngoại lai!"
+    }
+  },
+  {
+    "id": "v2_g10_b18_s4_2",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g10-b18",
+    "stage": 4,
+    "metadata": {
+      "id6": "0D6C4-2",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "van_dung_cao",
+      "content_focus": "pt_quy_ve_bac_hai",
+      "xp_reward": 25,
+      "source": "Đề phát triển Bài 18 - Tham số m",
+      "error_tags": [
+        "tham_so_m"
+      ]
+    },
+    "prompt": {
+      "text": "Tìm tất cả giá trị của tham số $m$ để phương trình $\\sqrt{x^2 + m} = x + 1$ **có nghiệm thực**.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Lời giải điền khuyết",
+        "lines": [
+          {
+            "text": "Hệ tương đương: $\\begin{cases} x + 1 \\ge 0 \\\\ x^2 + m = x^2 + 2x + 1 \\end{cases}$."
+          },
+          {
+            "text": "Từ phương trình dưới rút được $x = \\dfrac{m - 1}{\\placeholder[s1]{}}$."
+          },
+          {
+            "text": "Thế vào điều kiện $x \\ge -1$: $\\dfrac{m - 1}{2} \\ge -1 \\iff m - 1 \\ge -2 \\iff \\placeholder[s2]{}$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "2"
+            ],
+            "bank": [
+              "2",
+              "1",
+              "m \\ge -1",
+              "m > -1"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "m \\ge -1"
+            ],
+            "bank": [
+              "2",
+              "1",
+              "m \\ge -1",
+              "m > -1"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Khử $x^2$ hai vế còn $2x = m - 1$.",
+      "Thế $x = \\dfrac{m - 1}{2}$ vào $x \\ge -1$.",
+      "Kiểm tra $m = -1$: $x = -1$, VT $= \\sqrt{0} = 0 =$ VP (nhận!)."
+    ],
+    "solution": {
+      "text": "$x = \\dfrac{m-1}{2} \\ge -1 \\iff m \\ge -1$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác! Rất tỉnh táo lấy dấu $=$ tại $m = -1$.",
+      "diagnostic_explanation": "Thử kiểm chứng $m = -2$: $x = -1{,}5$ làm VP âm (vô nghiệm!)."
+    }
+  },
+  {
+    "id": "v2_g10_b18_s4_3",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g10-b18",
+    "stage": 4,
+    "metadata": {
+      "id6": "0D6C4-3",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "van_dung_cao",
+      "content_focus": "pt_quy_ve_bac_hai",
+      "xp_reward": 25,
+      "source": "SGK KNTT 2026 - Bài 18",
+      "error_tags": [
+        "dat_an_phu"
+      ]
+    },
+    "prompt": {
+      "text": "Giải phương trình $x^2 - 3x + \\sqrt{x^2 - 3x + 4} = 2$ bằng phương pháp **đặt ẩn phụ**.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Lời giải điền khuyết",
+        "lines": [
+          {
+            "text": "Đặt $t = \\sqrt{x^2 - 3x + 4}$ (điều kiện $t \\ge 0$). Khi đó $x^2 - 3x = t^2 - \\placeholder[s1]{}$."
+          },
+          {
+            "text": "Phương trình trở thành $t^2 + t - 6 = 0 \\iff t = 2$ (nhận) hoặc $t = -3$ (loại)."
+          },
+          {
+            "text": "Với $t = 2$: $x^2 - 3x + 4 = 4 \\iff x^2 - 3x = 0 \\iff x \\in \\placeholder[s2]{}$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "4"
+            ],
+            "bank": [
+              "4",
+              "2",
+              "\\{0; 3\\}",
+              "\\{0; 2\\}"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "\\{0; 3\\}"
+            ],
+            "bank": [
+              "4",
+              "2",
+              "\\{0; 3\\}",
+              "\\{0; 2\\}"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Từ $t^2 = x^2 - 3x + 4$, chuyển $4$ sang trái được $x^2 - 3x = t^2 - 4$.",
+      "Loại $t = -3$ vì căn bậc hai luôn $\\ge 0$.",
+      "Giải $x(x - 3) = 0$."
+    ],
+    "solution": {
+      "text": "$t = 2 \\Rightarrow x^2 - 3x = 0 \\iff x \\in \\{0; 3\\}$. Thử lại đều ra $0 + 2 = 2$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Tuyệt kỹ đặt ẩn phụ siêu mượt!",
+      "diagnostic_explanation": "Không được quên điều kiện $t \\ge 0$ để loại $t = -3$."
+    }
+  },
+  {
+    "id": "v2_g10_b18_s4_4",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g10-b18",
+    "stage": 4,
+    "metadata": {
+      "id6": "0D6C4-4",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "van_dung_cao",
+      "content_focus": "pt_quy_ve_bac_hai",
+      "xp_reward": 25,
+      "source": "SGK KNTT 2026 - Bài 18",
+      "error_tags": [
+        "giai_pt_tong_can"
+      ]
+    },
+    "prompt": {
+      "text": "Giải phương trình $\\sqrt{x + 3} + \\sqrt{6 - x} = 3$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Lời giải điền khuyết",
+        "lines": [
+          {
+            "text": "Điều kiện xác định: $-3 \\le x \\le 6$."
+          },
+          {
+            "text": "Bình phương hai vế (đều không âm): $9 + 2\\sqrt{(x + 3)(6 - x)} = \\placeholder[s1]{}$."
+          },
+          {
+            "text": "Rút gọn: $(x + 3)(6 - x) = 0 \\iff x = -3$ hoặc $x = \\placeholder[s2]{}$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "9"
+            ],
+            "bank": [
+              "9",
+              "3",
+              "6",
+              "-6"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "6"
+            ],
+            "bank": [
+              "9",
+              "3",
+              "6",
+              "-6"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Khai triển $(x+3) + (6-x) = 9$, và $3^2 = 9$.",
+      "Triệt tiêu $9$ hai vế còn $2\\sqrt{(x+3)(6-x)} = 0$.",
+      "Kiểm tra cả $-3$ và $6$ đều thỏa ĐKXĐ."
+    ],
+    "solution": {
+      "text": "Bình phương: $9 + 2\\sqrt{(x+3)(6-x)} = 9 \\iff (x+3)(6-x) = 0 \\iff x \\in \\{-3; 6\\}$ (thử lại đều ra $3=3$).",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! (Bài đẹp ở chỗ tổng hai biểu thức trong căn triệt tiêu hết $x$).",
+      "diagnostic_explanation": "Chỉ được bình phương trực tiếp khi cả hai vế chắc chắn $\\ge 0$!"
+    }
+  },
+  {
+    "id": "v2_g10_b18_s4_5",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g10-b18",
+    "stage": 4,
+    "metadata": {
+      "id6": "0D6C4-5",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "van_dung_cao",
+      "content_focus": "pt_quy_ve_bac_hai",
+      "xp_reward": 25,
+      "source": "SGK KNTT 2026 - Bài 18",
+      "error_tags": [
+        "nghiem_ngoai_lai"
+      ]
+    },
+    "prompt": {
+      "text": "Tìm **nghiệm duy nhất** của phương trình $\\sqrt{2x - 1} = x - 2$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Lời giải điền khuyết",
+        "lines": [
+          {
+            "text": "Điều kiện vế phải: $x - 2 \\ge 0 \\iff x \\ge \\placeholder[s1]{}$."
+          },
+          {
+            "text": "Bình phương hai vế: $2x - 1 = x^2 - 4x + 4 \\iff x^2 - 6x + 5 = 0$."
+          },
+          {
+            "text": "Hai nghiệm là $x = 1$ (loại vì $< 2$) và $x = \\placeholder[s2]{}$ (nhận)."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "2"
+            ],
+            "bank": [
+              "2",
+              "1",
+              "5",
+              "-5"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "5"
+            ],
+            "bank": [
+              "2",
+              "1",
+              "5",
+              "-5"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Khai triển $(x - 2)^2 = x^2 - 4x + 4$.",
+      "Giải $(x - 1)(x - 5) = 0$.",
+      "Thử $x = 5$: $\\sqrt{9} = 3 = 5 - 2$ (đúng!)."
+    ],
+    "solution": {
+      "text": "$x \\ge 2$ và $x \\in \\{1; 5\\}$. Loại $1$, nhận $x = 5$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác! Rất vững bước đối chiếu điều kiện vế phải.",
+      "diagnostic_explanation": "Thử lại $x = 1$: VT $= 1 \\ne -1 =$ VP (sai!)."
+    }
+  },
+  {
+    "id": "v2_g10_b18_s4_6",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g10-b18",
+    "stage": 4,
+    "metadata": {
+      "id6": "0D6C4-6",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "van_dung_cao",
+      "content_focus": "pt_quy_ve_bac_hai",
+      "xp_reward": 25,
+      "source": "SGK KNTT 2026 - Bài 18",
+      "error_tags": [
+        "giai_pt_can"
+      ]
+    },
+    "prompt": {
+      "text": "Giải phương trình $\\sqrt{x^2 - 4x + 4} = 2x - 1$.",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Lời giải điền khuyết",
+        "lines": [
+          {
+            "text": "Nhận xét: $\\sqrt{x^2 - 4x + 4} = |x - 2|$. Điều kiện vế phải: $x \\ge \\dfrac{1}{2}$."
+          },
+          {
+            "text": "Bình phương hai vế: $(x - 2)^2 - (2x - 1)^2 = 0 \\iff (-x - 1)(3x - 3) = \\placeholder[s1]{}$."
+          },
+          {
+            "text": "Hai nghiệm là $x = -1$ (loại) và $x = \\placeholder[s2]{}$ (nhận)."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "0"
+            ],
+            "bank": [
+              "0",
+              "1",
+              "-1"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "1"
+            ],
+            "bank": [
+              "1",
+              "2",
+              "-1"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Dùng hằng đẳng thức $A^2 - B^2 = (A - B)(A + B)$ khỏi phải khai triển dài!",
+      "Giải $-x - 1 = 0$ hoặc $3x - 3 = 0$.",
+      "Thử lại $x = 1$: $|1 - 2| = 1 = 2(1) - 1$ (đúng!)."
+    ],
+    "solution": {
+      "text": "$x \\ge \\dfrac{1}{2}$ và $(-x-1)(3x-3)=0 \\iff x=-1$ (loại) hoặc $x=1$ (nhận). Vậy $S = \\{1\\}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Mẹo $A^2 - B^2$ quá gọn đẹp!",
+      "diagnostic_explanation": "Không bao giờ quên $\\sqrt{(x-2)^2} = |x - 2|$ (có trị tuyệt đối!)."
+    }
+  },
+  {
+    "id": "v2_g10_b18_s4_7",
+    "type": "swipe_true_false",
+    "status": "published",
+    "topic_id": "g10-b18",
+    "stage": 4,
+    "metadata": {
+      "id6": "0D6C4-7",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 6,
+      "difficulty": "van_dung_cao",
+      "content_focus": "pt_quy_ve_bac_hai",
+      "xp_reward": 25,
+      "source": "SGK KNTT 2026 - Chốt Bài 18",
+      "error_tags": [
+        "tong_hop_b18"
+      ]
+    },
+    "prompt": {
+      "text": "Cho phương trình $\\sqrt{2x^2 - x - 1} = \\sqrt{x^2 + x + 2}$. Hoàn thành giải phương trình hệ quả rồi xét Đúng/Sai 4 mệnh đề chốt Bài 18:",
+      "assets": []
+    },
+    "interaction_data": {
+      "proof_gate": {
+        "title": "Giải phương trình hệ quả",
+        "lines": [
+          {
+            "text": "Bình phương: $2x^2 - x - 1 = x^2 + x + 2 \\iff x^2 - 2x - 3 = 0 \\iff x_1 = \\placeholder[g1]{},\\; x_2 = \\placeholder[g2]{}$."
+          }
+        ],
+        "slots": {
+          "g1": {
+            "accepted": [
+              "-1"
+            ],
+            "bank": [
+              "-1",
+              "1",
+              "3",
+              "-3"
+            ]
+          },
+          "g2": {
+            "accepted": [
+              "3"
+            ],
+            "bank": [
+              "-1",
+              "1",
+              "3",
+              "-3"
+            ]
+          }
+        }
+      },
+      "statements": [
+        {
+          "stmt_id": "a",
+          "text": "Biểu thức $x^2 + x + 2$ luôn dương với mọi $x \\in \\mathbb{R}$.",
+          "is_true": true
+        },
+        {
+          "stmt_id": "b",
+          "text": "Nghiệm $x = -1$ làm hai vế phương trình gốc cùng bằng $\\sqrt{2}$.",
+          "is_true": true
+        },
+        {
+          "stmt_id": "c",
+          "text": "Tích hai nghiệm của phương trình bằng $-3$.",
+          "is_true": true
+        },
+        {
+          "stmt_id": "d",
+          "text": "Nghiệm $x = -1$ là nghiệm ngoại lai nên phải loại.",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Tính $\\Delta$ của $x^2 + x + 2$: $\\Delta = 1 - 8 = -7 < 0$.",
+      "Thay $x = -1$ vào cả hai vế: cùng ra $\\sqrt{2}$.",
+      "Thay $x = 3$ vào cả hai vế: cùng ra $\\sqrt{14}$."
+    ],
+    "solution": {
+      "text": "(a) Đúng ($\\Delta=-7<0, a=1>0$). (b) Đúng ($\\sqrt{2}=\\sqrt{2}$). (c) Đúng ($(-1)\\cdot 3 = -3$). (d) Sai vì cả hai nghiệm đều hợp lệ!",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chúc mừng! Bạn đã chinh phục trọn vẹn **Bài 18 – Phương trình quy về phương trình bậc hai (Toán 10)**!",
+      "diagnostic_explanation": "Không bao giờ loại nghiệm chỉ vì dấu âm — luôn thử trực tiếp vào đề gốc!"
+    }
+  }
+]

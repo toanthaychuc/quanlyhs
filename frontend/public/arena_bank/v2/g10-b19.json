@@ -1,0 +1,3281 @@
+[
+  {
+    "id": "v2_g10_b19_s1_1",
+    "type": "speed_match",
+    "status": "published",
+    "topic_id": "g10-b19",
+    "stage": 1,
+    "metadata": {
+      "id6": "0H7N1-1",
+      "grade": 10,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "nhan_biet",
+      "content_focus": "pt_duong_thang",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Bài 19",
+      "error_tags": [
+        "nham_vtpt_vtcp"
+      ]
+    },
+    "prompt": {
+      "text": "Ghép mỗi **khái niệm / dạng phương trình** của đường thẳng với **biểu thức đúng**:",
+      "assets": []
+    },
+    "interaction_data": {
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "PT tổng quát qua $M(x_0; y_0)$, VTPT $\\vec{n}=(a;b)$",
+          "right": "$a(x-x_0) + b(y-y_0) = 0$"
+        },
+        {
+          "id": "p2",
+          "left": "PT tham số qua $M(x_0; y_0)$, VTCP $\\vec{u}=(u_1;u_2)$",
+          "right": "$\\begin{cases} x = x_0 + u_1 t \\\\ y = y_0 + u_2 t \\end{cases}$"
+        },
+        {
+          "id": "p3",
+          "left": "Nếu $\\vec{n} = (a; b)$ là VTPT thì một VTCP là",
+          "right": "$\\vec{u} = (-b; a)$"
+        },
+        {
+          "id": "p4",
+          "left": "PT đoạn chắn qua $A(a;0)$ và $B(0;b)$ ($a,b\\neq 0$)",
+          "right": "$\\dfrac{x}{a} + \\dfrac{y}{b} = 1$"
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Phương trình tổng quát gắn với **VTPT** $\\vec{n}$ (vuông góc).",
+      "Phương trình tham số gắn với **VTCP** $\\vec{u}$ (song song/trùng).",
+      "Kiểm tra $\\vec{n} \\cdot \\vec{u} = a(-b) + ba = 0$."
+    ],
+    "solution": {
+      "text": "Bốn công thức nền tảng của Bài 19: PTTQ ($a(x-x_0)+b(y-y_0)=0$), PTTS ($x=x_0+u_1 t, y=y_0+u_2 t$), đổi $\\vec{n}=(a;b) \\to \\vec{u}=(-b;a)$ và đoạn chắn $\\dfrac{x}{a}+\\dfrac{y}{b}=1$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Thuộc làu 4 công thức nền tảng của Bài 19!",
+      "diagnostic_explanation": "Luôn phân biệt rạch ròi: **PTTQ dùng VTPT $\\vec{n}$**, **PTTS dùng VTCP $\\vec{u}$**."
+    }
+  },
+  {
+    "id": "v2_g10_b19_s1_2",
+    "type": "mcq",
+    "status": "published",
+    "topic_id": "g10-b19",
+    "stage": 1,
+    "metadata": {
+      "id6": "0H7N1-2",
+      "grade": 10,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "nhan_biet",
+      "content_focus": "pt_duong_thang",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Bài 19",
+      "error_tags": [
+        "doc_vtpt_vtcp_hinh"
+      ]
+    },
+    "prompt": {
+      "text": "Quan sát hình minh họa đường thẳng $\\Delta: 2x + y - 4 = 0$. Cặp vectơ **pháp tuyến $\\vec{n}$** và **chỉ phương $\\vec{u}$** nào đúng?",
+      "assets": [
+        "/arena_bank/v2/assets/g10-b19_line_vectors.svg"
+      ]
+    },
+    "interaction_data": {
+      "layout": "grid",
+      "options": [
+        {
+          "id": "A",
+          "text": "$\\vec{n} = (2; 1)$ và $\\vec{u} = (1; -2)$",
+          "is_true": true
+        },
+        {
+          "id": "B",
+          "text": "$\\vec{n} = (1; -2)$ và $\\vec{u} = (2; 1)$",
+          "is_true": false
+        },
+        {
+          "id": "C",
+          "text": "$\\vec{n} = (2; 1)$ và $\\vec{u} = (1; 2)$",
+          "is_true": false
+        },
+        {
+          "id": "D",
+          "text": "$\\vec{n} = (2; -1)$ và $\\vec{u} = (1; 2)$",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Từ PTTQ $ax + by + c = 0$, đọc ngay VTPT là $\\vec{n} = (a; b)$.",
+      "Vectơ chỉ phương vuông góc với $\\vec{n}$ nên $\\vec{n} \\cdot \\vec{u} = 0$.",
+      "Chọn A."
+    ],
+    "solution": {
+      "text": "Từ $\\Delta: 2x + y - 4 = 0$ suy ra $\\vec{n} = (2; 1)$ vuông góc $\\Delta$, và $\\vec{u} = (1; -2)$ nằm dọc theo $\\Delta$ (vì $2\\cdot 1 + 1\\cdot(-2) = 0$).",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! Nhìn hình là thấy ngay $\\vec{n} \\perp \\Delta$ và $\\vec{u} \\parallel \\Delta$.",
+      "diagnostic_explanation": "Để đổi từ $\\vec{n}$ sang $\\vec{u}$: **đổi chỗ hai toạ độ và đổi dấu một trong hai**."
+    }
+  },
+  {
+    "id": "v2_g10_b19_s1_3",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g10-b19",
+    "stage": 1,
+    "metadata": {
+      "id6": "0H7N1-3",
+      "grade": 10,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "nhan_biet",
+      "content_focus": "pt_duong_thang",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Bài 19",
+      "error_tags": [
+        "nham_pt_tong_quat"
+      ]
+    },
+    "prompt": {
+      "text": "Điền vào chỗ trống để hoàn thành công thức **phương trình tổng quát** của đường thẳng đi qua $M(x_0; y_0)$ và nhận $\\vec{n} = (a; b)$ làm VTPT:",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "\\placeholder[s1]{}(x - x_0) + \\placeholder[s2]{}(y - y_0) = 0",
+      "slots": [
+        {
+          "slot_id": "s1",
+          "accepted_answers": [
+            "a"
+          ]
+        },
+        {
+          "slot_id": "s2",
+          "accepted_answers": [
+            "b"
+          ]
+        }
+      ],
+      "word_bank": [
+        "a",
+        "b",
+        "x_0",
+        "y_0"
+      ]
+    },
+    "socratic_hints": [
+      "Tích vô hướng $\\vec{n} \\cdot \\overrightarrow{MN} = 0$ với $N(x; y)$.",
+      "Hoành độ $\\vec{n}$ nhân $(x - x_0)$, tung độ $\\vec{n}$ nhân $(y - y_0)$.",
+      "Điền $a$ và $b$."
+    ],
+    "solution": {
+      "text": "Phương trình tổng quát: $a(x - x_0) + b(y - y_0) = 0$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác! Đây là tích vô hướng $\\vec{n} \\cdot \\overrightarrow{MN} = 0$.",
+      "diagnostic_explanation": "Đừng nhầm $a, b$ (toạ độ vectơ) với $x_0, y_0$ (toạ độ điểm đi qua)."
+    }
+  },
+  {
+    "id": "v2_g10_b19_s1_4",
+    "type": "swipe_true_false",
+    "status": "published",
+    "topic_id": "g10-b19",
+    "stage": 1,
+    "metadata": {
+      "id6": "0H7N1-4",
+      "grade": 10,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "nhan_biet",
+      "content_focus": "pt_duong_thang",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Bài 19",
+      "error_tags": [
+        "ly_thuyet_duong_thang"
+      ]
+    },
+    "prompt": {
+      "text": "Xét tính **Đúng / Sai** của các mệnh đề sau về đường thẳng trong mặt phẳng toạ độ:",
+      "assets": []
+    },
+    "interaction_data": {
+      "statements": [
+        {
+          "stmt_id": "a",
+          "text": "Một đường thẳng có vô số vectơ pháp tuyến, chúng đều cùng phương với nhau.",
+          "is_true": true
+        },
+        {
+          "stmt_id": "b",
+          "text": "Đường thẳng $3x - 2y + 5 = 0$ nhận $\\vec{n} = (3; 2)$ làm VTPT.",
+          "is_true": false
+        },
+        {
+          "stmt_id": "c",
+          "text": "Nếu $\\vec{u} = (u_1; u_2)$ ($u_1 \\neq 0$) là VTCP thì hệ số góc của đường thẳng là $k = \\dfrac{u_2}{u_1}$.",
+          "is_true": true
+        },
+        {
+          "stmt_id": "d",
+          "text": "Mọi đường thẳng đi qua gốc toạ độ $O$ đều viết được dưới dạng đoạn chắn $\\dfrac{x}{a} + \\dfrac{y}{b} = 1$.",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Hệ số trước $y$ là **$-2$** chứ không phải $2$.",
+      "Đường thẳng $y = kx + m$ có VTCP $(1; k)$ nên $k = \\dfrac{u_2}{u_1}$.",
+      "PT đoạn chắn đòi hỏi $a \\neq 0$ và $b \\neq 0$ (không đi qua gốc $O$)."
+    ],
+    "solution": {
+      "text": "a) Đúng ($k\\vec{n}$ với $k\\neq 0$). b) Sai ($\\vec{n}=(3;-2)$). c) Đúng ($k=u_2/u_1$). d) Sai (điều kiện $a,b\\neq 0$).",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! Nắm chắc từng bẫy lý thuyết của Bài 19.",
+      "diagnostic_explanation": "Chú ý dấu âm của hệ số $b$ khi đọc VTPT từ PTTQ!"
+    }
+  },
+  {
+    "id": "v2_g10_b19_s1_5",
+    "type": "mcq",
+    "status": "published",
+    "topic_id": "g10-b19",
+    "stage": 1,
+    "metadata": {
+      "id6": "0H7N1-5",
+      "grade": 10,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "nhan_biet",
+      "content_focus": "pt_duong_thang",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Bài 19",
+      "error_tags": [
+        "doc_vtcp_tu_ptts"
+      ]
+    },
+    "prompt": {
+      "text": "Đường thẳng $d: \\begin{cases} x = 2 - 3t \\\\ y = -1 + 5t \\end{cases}$ ($t \\in \\mathbb{R}$) có một **vectơ chỉ phương** là:",
+      "assets": []
+    },
+    "interaction_data": {
+      "layout": "grid",
+      "options": [
+        {
+          "id": "A",
+          "text": "$\\vec{u} = (-3; 5)$",
+          "is_true": true
+        },
+        {
+          "id": "B",
+          "text": "$\\vec{u} = (2; -1)$",
+          "is_true": false
+        },
+        {
+          "id": "C",
+          "text": "$\\vec{u} = (3; 5)$",
+          "is_true": false
+        },
+        {
+          "id": "D",
+          "text": "$\\vec{u} = (5; 3)$",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Trong PTTS, hệ số đi **kèm với $t$** là toạ độ VTCP.",
+      "Phần hằng số $(2; -1)$ là toạ độ một **điểm** thuộc đường thẳng.",
+      "Chọn A."
+    ],
+    "solution": {
+      "text": "Hệ số của $t$ lần lượt là $-3$ và $5$, nên một VTCP là $\\vec{u} = (-3; 5)$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác! Không bị lừa bởi điểm đi qua $(2; -1)$.",
+      "diagnostic_explanation": "Mẹo nhớ: **kèm $t$ là vectơ**, **đứng lẻ là điểm**."
+    }
+  },
+  {
+    "id": "v2_g10_b19_s1_6",
+    "type": "bucket_sorting",
+    "status": "published",
+    "topic_id": "g10-b19",
+    "stage": 1,
+    "metadata": {
+      "id6": "0H7N1-6",
+      "grade": 10,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "nhan_biet",
+      "content_focus": "pt_duong_thang",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Bài 19",
+      "error_tags": [
+        "phan_biet_vtpt_vtcp"
+      ]
+    },
+    "prompt": {
+      "text": "Cho đường thẳng $\\Delta: 2x - 3y + 5 = 0$. Hãy phân loại các vectơ sau thành **VTPT** hoặc **VTCP** của $\\Delta$:",
+      "assets": []
+    },
+    "interaction_data": {
+      "buckets": [
+        {
+          "id": "b1",
+          "label": "Vectơ pháp tuyến (VTPT)"
+        },
+        {
+          "id": "b2",
+          "label": "Vectơ chỉ phương (VTCP)"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "content": "$\\vec{v}_1 = (2; -3)$",
+          "correct_bucket_id": "b1"
+        },
+        {
+          "id": "i2",
+          "content": "$\\vec{v}_2 = (3; 2)$",
+          "correct_bucket_id": "b2"
+        },
+        {
+          "id": "i3",
+          "content": "$\\vec{v}_3 = (-4; 6)$",
+          "correct_bucket_id": "b1"
+        },
+        {
+          "id": "i4",
+          "content": "$\\vec{v}_4 = (-6; -4)$",
+          "correct_bucket_id": "b2"
+        }
+      ]
+    },
+    "socratic_hints": [
+      "VTPT phải cùng phương với $\\vec{n} = (2; -3)$.",
+      "VTCP phải vuông góc với $\\vec{n} = (2; -3)$, tức là cùng phương với $(3; 2)$.",
+      "Kiểm tra $(-4; 6) = -2(2; -3)$ và $(-6; -4) = -2(3; 2)$."
+    ],
+    "solution": {
+      "text": "$(2;-3)$ và $(-4;6) = -2(2;-3)$ là VTPT; $(3;2)$ và $(-6;-4) = -2(3;2)$ là VTCP.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Phân loại 4/4 cực chuẩn!",
+      "diagnostic_explanation": "Mọi bội số khác $0$ của VTPT vẫn là VTPT (tương tự với VTCP)."
+    }
+  },
+  {
+    "id": "v2_g10_b19_s1_7",
+    "type": "mcq",
+    "status": "published",
+    "topic_id": "g10-b19",
+    "stage": 1,
+    "metadata": {
+      "id6": "0H7N1-7",
+      "grade": 10,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "nhan_biet",
+      "content_focus": "pt_duong_thang",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Bài 19",
+      "error_tags": [
+        "pt_doan_chan"
+      ]
+    },
+    "prompt": {
+      "text": "Phương trình theo đoạn chắn của đường thẳng đi qua hai điểm $A(3; 0)$ và $B(0; -2)$ là:",
+      "assets": []
+    },
+    "interaction_data": {
+      "layout": "grid",
+      "options": [
+        {
+          "id": "A",
+          "text": "$\\dfrac{x}{3} + \\dfrac{y}{-2} = 1$",
+          "is_true": true
+        },
+        {
+          "id": "B",
+          "text": "$\\dfrac{x}{-2} + \\dfrac{y}{3} = 1$",
+          "is_true": false
+        },
+        {
+          "id": "C",
+          "text": "$\\dfrac{x}{3} + \\dfrac{y}{2} = 1$",
+          "is_true": false
+        },
+        {
+          "id": "D",
+          "text": "$\\dfrac{x}{3} + \\dfrac{y}{-2} = 0$",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Giao điểm với $Ox$ là $(a; 0) \\implies a = 3$ đi dưới $x$.",
+      "Giao điểm với $Oy$ là $(0; b) \\implies b = -2$ đi dưới $y$.",
+      "Vế phải luôn bằng **$1$** (không phải $0$)."
+    ],
+    "solution": {
+      "text": "Áp dụng công thức $\\dfrac{x}{a} + \\dfrac{y}{b} = 1$ với $a = 3, b = -2$: $\\dfrac{x}{3} + \\dfrac{y}{-2} = 1$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! (Kiểm tra: thay $(3;0)$ được $1+0=1$; thay $(0;-2)$ được $0+1=1$).",
+      "diagnostic_explanation": "Mẹo kiểm tra nhanh: thay thẳng hai điểm $A, B$ vào từng phương án."
+    }
+  },
+  {
+    "id": "v2_g10_b19_dr_1",
+    "type": "mcq",
+    "status": "published",
+    "topic_id": "g10-b19",
+    "stage": 1,
+    "metadata": {
+      "id6": "0H7H1-1",
+      "grade": 10,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "thong_hieu",
+      "content_focus": "pt_duong_thang",
+      "xp_reward": 12,
+      "source": "SGK KNTT 2026 - Bài 19",
+      "error_tags": [
+        "kiem_tra_diem_thuoc_dt"
+      ],
+      "node_role": "drill"
+    },
+    "prompt": {
+      "text": "Quan sát hình minh họa đường thẳng $\\Delta: 2x + y - 4 = 0$. Điểm nào sau đây **thuộc** đường thẳng $\\Delta$?",
+      "assets": [
+        "/arena_bank/v2/assets/g10-b19_line_vectors.svg"
+      ]
+    },
+    "interaction_data": {
+      "layout": "grid",
+      "options": [
+        {
+          "id": "A",
+          "text": "$M(1; 2)$",
+          "is_true": true
+        },
+        {
+          "id": "B",
+          "text": "$N(2; 2)$",
+          "is_true": false
+        },
+        {
+          "id": "C",
+          "text": "$P(3; 1)$",
+          "is_true": false
+        },
+        {
+          "id": "D",
+          "text": "$Q(0; 2)$",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Thay toạ độ điểm vào $2x + y - 4$, điểm nào cho kết quả bằng $0$ thì thuộc $\\Delta$.",
+      "Với $M(1; 2)$: $2(1) + 2 - 4 = 0$.",
+      "Chọn A."
+    ],
+    "solution": {
+      "text": "Thay $M(1; 2)$ vào $\\Delta$: $2\\cdot 1 + 2 - 4 = 0$ (đúng). Ba điểm còn lại đều không nằm trên $\\Delta$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! $M(1; 2)$ nằm ngay trên đường thẳng $\\Delta$ trong hình.",
+      "diagnostic_explanation": "Kiểm tra điểm thuộc đường thẳng chỉ mất 2 giây bằng phép thế trực tiếp."
+    }
+  },
+  {
+    "id": "v2_g10_b19_dr_2",
+    "type": "mcq",
+    "status": "published",
+    "topic_id": "g10-b19",
+    "stage": 1,
+    "metadata": {
+      "id6": "0H7H1-2",
+      "grade": 10,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "thong_hieu",
+      "content_focus": "pt_duong_thang",
+      "xp_reward": 12,
+      "source": "SGK KNTT 2026 - Bài 19",
+      "error_tags": [
+        "doi_vtpt_sang_vtcp"
+      ],
+      "node_role": "drill"
+    },
+    "prompt": {
+      "text": "Đường thẳng $\\Delta: 3x - 4y + 7 = 0$ có một **vectơ chỉ phương** là:",
+      "assets": []
+    },
+    "interaction_data": {
+      "layout": "grid",
+      "options": [
+        {
+          "id": "A",
+          "text": "$\\vec{u} = (4; 3)$",
+          "is_true": true
+        },
+        {
+          "id": "B",
+          "text": "$\\vec{u} = (3; -4)$",
+          "is_true": false
+        },
+        {
+          "id": "C",
+          "text": "$\\vec{u} = (4; -3)$",
+          "is_true": false
+        },
+        {
+          "id": "D",
+          "text": "$\\vec{u} = (3; 4)$",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Từ PTTQ đọc ra VTPT $\\vec{n} = (3; -4)$.",
+      "Đổi chỗ và đổi dấu 1 thành phần: $(3; -4) \\to (4; 3)$.",
+      "Kiểm tra tích vô hướng: $3\\cdot 4 + (-4)\\cdot 3 = 0$."
+    ],
+    "solution": {
+      "text": "VTPT là $\\vec{n}=(3;-4)$, suy ra một VTCP là $\\vec{u}=(4;3)$ (vì $\\vec{n}\\cdot\\vec{u}=12-12=0$).",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Phản xạ đổi $\\vec{n} \\to \\vec{u}$ cực nhanh!",
+      "diagnostic_explanation": "Luôn kiểm tra lại bằng tích vô hướng: $a u_1 + b u_2 = 0$."
+    }
+  },
+  {
+    "id": "v2_g10_b19_dr_3",
+    "type": "mcq",
+    "status": "published",
+    "topic_id": "g10-b19",
+    "stage": 1,
+    "metadata": {
+      "id6": "0H7H1-3",
+      "grade": 10,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "thong_hieu",
+      "content_focus": "pt_duong_thang",
+      "xp_reward": 12,
+      "source": "SGK KNTT 2026 - Bài 19",
+      "error_tags": [
+        "he_so_goc_duong_thang"
+      ],
+      "node_role": "drill"
+    },
+    "prompt": {
+      "text": "Hệ số góc $k$ của đường thẳng $\\Delta: 2x + y - 5 = 0$ bằng bao nhiêu?",
+      "assets": []
+    },
+    "interaction_data": {
+      "layout": "grid",
+      "options": [
+        {
+          "id": "A",
+          "text": "$k = -2$",
+          "is_true": true
+        },
+        {
+          "id": "B",
+          "text": "$k = 2$",
+          "is_true": false
+        },
+        {
+          "id": "C",
+          "text": "$k = -\\dfrac{1}{2}$",
+          "is_true": false
+        },
+        {
+          "id": "D",
+          "text": "$k = 5$",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Rút $y$ theo $x$: $y = -2x + 5$.",
+      "Hệ số đứng trước $x$ chính là hệ số góc $k$.",
+      "Chọn A."
+    ],
+    "solution": {
+      "text": "Chuyển về dạng $y = kx + m$: $2x + y - 5 = 0 \\iff y = -2x + 5$, nên $k = -2$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! Rút $y$ là ra ngay $k = -2$.",
+      "diagnostic_explanation": "Công thức nhanh: với $ax + by + c = 0$ ($b\\neq 0$), hệ số góc $k = -\\dfrac{a}{b}$."
+    }
+  },
+  {
+    "id": "v2_g10_b19_dr_4",
+    "type": "elimination_drill",
+    "status": "published",
+    "topic_id": "g10-b19",
+    "stage": 1,
+    "metadata": {
+      "id6": "0H7H1-4",
+      "grade": 10,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "thong_hieu",
+      "content_focus": "pt_duong_thang",
+      "xp_reward": 12,
+      "source": "SGK KNTT 2026 - Bài 19",
+      "error_tags": [
+        "kiem_tra_diem_thuoc_dt"
+      ],
+      "node_role": "drill"
+    },
+    "prompt": {
+      "text": "Cho đường thẳng $\\Delta: x - 2y + 4 = 0$. Hãy **loại bỏ $2$ điểm chắc chắn KHÔNG thuộc $\\Delta$**:",
+      "assets": []
+    },
+    "interaction_data": {
+      "eliminate_count": 2,
+      "options": [
+        {
+          "id": "o1",
+          "text": "$C(1; 1)$",
+          "is_obviously_wrong": true
+        },
+        {
+          "id": "o2",
+          "text": "$A(0; 2)$",
+          "is_obviously_wrong": false
+        },
+        {
+          "id": "o3",
+          "text": "$D(2; 0)$",
+          "is_obviously_wrong": true
+        },
+        {
+          "id": "o4",
+          "text": "$B(-4; 0)$",
+          "is_obviously_wrong": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Thay lần lượt từng điểm vào $x - 2y + 4$.",
+      "$A(0;2): 0 - 4 + 4 = 0$ (thuộc); $B(-4;0): -4 - 0 + 4 = 0$ (thuộc).",
+      "Loại $C(1; 1)$ và $D(2; 0)$."
+    ],
+    "solution": {
+      "text": "$C(1;1)$ cho $1 - 2 + 4 = 3 \\neq 0$ và $D(2;0)$ cho $2 - 0 + 4 = 6 \\neq 0$, nên $C$ và $D$ không thuộc $\\Delta$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác! Loại sạch 2 điểm sai.",
+      "diagnostic_explanation": "Kiểm tra $A, B$ cho $0$ nên đây cũng là 2 giao điểm với trục toạ độ."
+    }
+  },
+  {
+    "id": "v2_g10_b19_dr_5",
+    "type": "speed_match",
+    "status": "published",
+    "topic_id": "g10-b19",
+    "stage": 1,
+    "metadata": {
+      "id6": "0H7H1-5",
+      "grade": 10,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "thong_hieu",
+      "content_focus": "pt_duong_thang",
+      "xp_reward": 12,
+      "source": "SGK KNTT 2026 - Bài 19",
+      "error_tags": [
+        "nham_nhanh_dt"
+      ],
+      "node_role": "drill"
+    },
+    "prompt": {
+      "text": "Ghép mỗi **đường thẳng** ở cột trái với **đặc trưng đúng** ở cột phải:",
+      "assets": []
+    },
+    "interaction_data": {
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "$d_1: 2x - 5y + 1 = 0$",
+          "right": "VTPT $\\vec{n} = (2; -5)$"
+        },
+        {
+          "id": "p2",
+          "left": "$d_2: x = 3$",
+          "right": "Song song trục $Oy$"
+        },
+        {
+          "id": "p3",
+          "left": "$d_3: y = -2$",
+          "right": "Song song trục $Ox$"
+        },
+        {
+          "id": "p4",
+          "left": "$d_4: y = 4x - 1$",
+          "right": "Hệ số góc $k = 4$"
+        }
+      ]
+    },
+    "socratic_hints": [
+      "$x = 3$ là đường thẳng đứng (song song $Oy$).",
+      "$y = -2$ là đường nằm ngang (song song $Ox$).",
+      "Ghép đúng 4 cặp."
+    ],
+    "solution": {
+      "text": "$2x-5y+1=0$ có $\\vec{n}=(2;-5)$. $x=3 \\parallel Oy$. $y=-2 \\parallel Ox$. $y=4x-1$ có $k=4$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Ghép chuẩn xác 4/4!",
+      "diagnostic_explanation": "Hai đường đặc biệt $x = c$ ($parallel Oy$) và $y = c$ ($parallel Ox$) rất hay xuất hiện!"
+    }
+  },
+  {
+    "id": "v2_g10_b19_dr_6",
+    "type": "mcq",
+    "status": "published",
+    "topic_id": "g10-b19",
+    "stage": 1,
+    "metadata": {
+      "id6": "0H7H1-6",
+      "grade": 10,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "thong_hieu",
+      "content_focus": "pt_duong_thang",
+      "xp_reward": 12,
+      "source": "SGK KNTT 2026 - Bài 19",
+      "error_tags": [
+        "diem_tren_ptts"
+      ],
+      "node_role": "drill"
+    },
+    "prompt": {
+      "text": "Trên đường thẳng $d: \\begin{cases} x = 1 + 2t \\\\ y = 3 - t \\end{cases}$, điểm ứng với tham số $t = 2$ là:",
+      "assets": []
+    },
+    "interaction_data": {
+      "layout": "grid",
+      "options": [
+        {
+          "id": "A",
+          "text": "$(5; 1)$",
+          "is_true": true
+        },
+        {
+          "id": "B",
+          "text": "$(3; 2)$",
+          "is_true": false
+        },
+        {
+          "id": "C",
+          "text": "$(5; 5)$",
+          "is_true": false
+        },
+        {
+          "id": "D",
+          "text": "$(1; 3)$",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Thay $t = 2$ vào cả hai phương trình $x$ và $y$.",
+      "$x = 1 + 2(2) = 5$ và $y = 3 - 2 = 1$.",
+      "Chọn A."
+    ],
+    "solution": {
+      "text": "Với $t = 2$: $x = 1 + 4 = 5$, $y = 3 - 2 = 1 \\implies M(5; 1)$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Nhẩm cực nhanh!",
+      "diagnostic_explanation": "Cứ mỗi giá trị $t \\in \\mathbb{R}$ xác định duy nhất một điểm trên đường thẳng $d$."
+    }
+  },
+  {
+    "id": "v2_g10_b19_dr_7",
+    "type": "mcq",
+    "status": "published",
+    "topic_id": "g10-b19",
+    "stage": 1,
+    "metadata": {
+      "id6": "0H7H1-7",
+      "grade": 10,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "thong_hieu",
+      "content_focus": "pt_duong_thang",
+      "xp_reward": 12,
+      "source": "SGK KNTT 2026 - Bài 19",
+      "error_tags": [
+        "doc_vtpt_tu_hsg"
+      ],
+      "node_role": "drill"
+    },
+    "prompt": {
+      "text": "Đường thẳng $d: y = 3x - 2$ có một **vectơ pháp tuyến** là:",
+      "assets": []
+    },
+    "interaction_data": {
+      "layout": "grid",
+      "options": [
+        {
+          "id": "A",
+          "text": "$\\vec{n} = (3; -1)$",
+          "is_true": true
+        },
+        {
+          "id": "B",
+          "text": "$\\vec{n} = (3; 1)$",
+          "is_true": false
+        },
+        {
+          "id": "C",
+          "text": "$\\vec{n} = (1; 3)$",
+          "is_true": false
+        },
+        {
+          "id": "D",
+          "text": "$\\vec{n} = (3; -2)$",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Chuyển hết sang một vế: $3x - y - 2 = 0$.",
+      "Đọc hệ số trước $x$ và $y$: $(3; -1)$.",
+      "Chọn A."
+    ],
+    "solution": {
+      "text": "$y = 3x - 2 \\iff 3x - y - 2 = 0 \\implies \\vec{n} = (3; -1)$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! (Còn $(1; 3)$ là VTCP của $d$).",
+      "diagnostic_explanation": "Nhớ chuyển $y$ sang cùng vế với $x$ rồi mới đọc VTPT $(a; b)$."
+    }
+  },
+  {
+    "id": "v2_g10_b19_p1_1",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g10-b19",
+    "stage": 2,
+    "metadata": {
+      "id6": "0H7H1-8",
+      "grade": 10,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "thong_hieu",
+      "content_focus": "pt_duong_thang",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Bài 19",
+      "error_tags": [
+        "lap_pttq"
+      ],
+      "node_role": "practice_1"
+    },
+    "prompt": {
+      "text": "Viết phương trình tổng quát của đường thẳng $\\Delta$ đi qua $A(1; 2)$ và nhận $\\vec{n} = (3; -2)$ làm VTPT:",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Bài giải từng bước",
+        "lines": [
+          {
+            "label": "Bước 1",
+            "text": "Áp dụng công thức: $3(x - \\placeholder[s1]{}) - 2(y - \\placeholder[s2]{}) = 0$."
+          },
+          {
+            "label": "Bước 2",
+            "text": "Khai triển: $3x - 3 - 2y + \\placeholder[s3]{} = 0$."
+          },
+          {
+            "label": "Kết luận",
+            "text": "Phương trình tổng quát: $3x - 2y + \\placeholder[s4]{} = 0$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "1"
+            ],
+            "bank": [
+              "1",
+              "2",
+              "-1",
+              "3"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "2"
+            ],
+            "bank": [
+              "2",
+              "-2",
+              "1",
+              "-3"
+            ]
+          },
+          "s3": {
+            "accepted": [
+              "4"
+            ],
+            "bank": [
+              "4",
+              "-4",
+              "2",
+              "-2"
+            ]
+          },
+          "s4": {
+            "accepted": [
+              "1"
+            ],
+            "bank": [
+              "1",
+              "-7",
+              "-1",
+              "7"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Thay $x_0 = 1, y_0 = 2$ vào $a(x - x_0) + b(y - y_0) = 0$.",
+      "Cẩn thận dấu: $-2 \\cdot (-2) = +4$.",
+      "Rút gọn hằng số: $-3 + 4 = +1$."
+    ],
+    "solution": {
+      "text": "$3(x - 1) - 2(y - 2) = 0 \\iff 3x - 3 - 2y + 4 = 0 \\iff 3x - 2y + 1 = 0$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! (Thử lại: $3(1)-2(2)+1 = 0$).",
+      "diagnostic_explanation": "Rất dễ nhầm dấu khi nhân $-2$ với $-2$: âm nhân âm ra **dương** ($+4$)!"
+    }
+  },
+  {
+    "id": "v2_g10_b19_p1_2",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g10-b19",
+    "stage": 2,
+    "metadata": {
+      "id6": "0H7H1-9",
+      "grade": 10,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "thong_hieu",
+      "content_focus": "pt_duong_thang",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Bài 19",
+      "error_tags": [
+        "lap_ptts"
+      ],
+      "node_role": "practice_1"
+    },
+    "prompt": {
+      "text": "Viết phương trình tham số của đường thẳng $d$ đi qua $A(-2; 3)$ và có VTCP $\\vec{u} = (4; -1)$:",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Bài giải từng bước",
+        "lines": [
+          {
+            "label": "Bước 1",
+            "text": "Điểm đi qua là $x_0 = -2,\\; y_0 = \\placeholder[s1]{}$."
+          },
+          {
+            "label": "Bước 2",
+            "text": "Hệ số của $t$ là toạ độ VTCP: $u_1 = \\placeholder[s2]{},\\; u_2 = -1$."
+          },
+          {
+            "label": "Kết luận",
+            "text": "PTTS là $\\begin{cases} x = -2 + 4t \\\\ y = 3 \\placeholder[s3]{} t \\end{cases}$ ($t \\in \\mathbb{R}$)."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "3"
+            ],
+            "bank": [
+              "3",
+              "-3",
+              "-2",
+              "4"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "4"
+            ],
+            "bank": [
+              "4",
+              "-1",
+              "-2",
+              "3"
+            ]
+          },
+          "s3": {
+            "accepted": [
+              "-"
+            ],
+            "bank": [
+              "-",
+              "+",
+              "\\cdot",
+              "="
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Công thức: $x = x_0 + u_1 t$, $y = y_0 + u_2 t$.",
+      "Với $u_2 = -1$, ta viết $y = 3 - t$.",
+      "Điền đủ 3 chỗ trống."
+    ],
+    "solution": {
+      "text": "PTTS của $d$: $\\begin{cases} x = -2 + 4t \\\\ y = 3 - t \\end{cases}$ ($t \\in \\mathbb{R}$).",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác! (Thay $t = 0$ trả về đúng điểm $A(-2; 3)$).",
+      "diagnostic_explanation": "Toạ độ điểm nằm trước, toạ độ vectơ đi kèm $t$."
+    }
+  },
+  {
+    "id": "v2_g10_b19_p1_3",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g10-b19",
+    "stage": 2,
+    "metadata": {
+      "id6": "0H7H1-10",
+      "grade": 10,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "thong_hieu",
+      "content_focus": "pt_duong_thang",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Bài 19",
+      "error_tags": [
+        "lap_pttq_tu_vtcp"
+      ],
+      "node_role": "practice_1"
+    },
+    "prompt": {
+      "text": "Viết phương trình tổng quát của đường thẳng $\\Delta$ đi qua $A(2; -1)$ và có VTCP $\\vec{u} = (1; 3)$:",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Bài giải từng bước",
+        "lines": [
+          {
+            "label": "Bước 1",
+            "text": "Đổi VTCP $\\vec{u} = (1; 3)$ sang VTPT $\\vec{n} = (3; \\placeholder[s1]{})$."
+          },
+          {
+            "label": "Bước 2",
+            "text": "Áp dụng PTTQ qua $A(2; -1)$: $3(x - 2) - 1(y + \\placeholder[s2]{}) = 0$."
+          },
+          {
+            "label": "Kết luận",
+            "text": "Thu gọn: $3x - y - \\placeholder[s3]{} = 0$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "-1"
+            ],
+            "bank": [
+              "-1",
+              "1",
+              "3",
+              "-3"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "1"
+            ],
+            "bank": [
+              "1",
+              "-1",
+              "2",
+              "-2"
+            ]
+          },
+          "s3": {
+            "accepted": [
+              "7"
+            ],
+            "bank": [
+              "7",
+              "5",
+              "6",
+              "-7"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Từ $\\vec{u}=(1;3)$ đổi chỗ và đổi dấu 1 thành phần được $\\vec{n}=(3;-1)$.",
+      "Qua $A(2;-1)$: $y - (-1) = y + 1$.",
+      "Khai triển: $3x - 6 - y - 1 = 3x - y - 7 = 0$."
+    ],
+    "solution": {
+      "text": "$\\vec{n} = (3; -1) \\implies 3(x - 2) - (y + 1) = 0 \\iff 3x - y - 7 = 0$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! (Kiểm tra: $3(2) - (-1) - 7 = 0$).",
+      "diagnostic_explanation": "Không được đưa thẳng VTCP $(1;3)$ làm hệ số $a, b$ của PTTQ!"
+    }
+  },
+  {
+    "id": "v2_g10_b19_p1_4",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g10-b19",
+    "stage": 2,
+    "metadata": {
+      "id6": "0H7H1-11",
+      "grade": 10,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "thong_hieu",
+      "content_focus": "pt_duong_thang",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Bài 19",
+      "error_tags": [
+        "lap_pttq_qua_2_diem"
+      ],
+      "node_role": "practice_1"
+    },
+    "prompt": {
+      "text": "Viết phương trình tổng quát của đường thẳng $AB$ biết $A(1; 2)$ và $B(3; 6)$:",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Bài giải từng bước",
+        "lines": [
+          {
+            "label": "Bước 1",
+            "text": "Tính VTCP $\\overrightarrow{AB} = (2; 4) = 2(1; \\placeholder[s1]{})$, chọn $\\vec{u} = (1; 2)$."
+          },
+          {
+            "label": "Bước 2",
+            "text": "Suy ra một VTPT là $\\vec{n} = (2; \\placeholder[s2]{})$."
+          },
+          {
+            "label": "Bước 3",
+            "text": "Lập PTTQ qua $A(1; 2)$: $2(x - 1) - 1(y - 2) = 0$."
+          },
+          {
+            "label": "Kết luận",
+            "text": "Thu gọn: $\\placeholder[s3]{} = 0$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "2"
+            ],
+            "bank": [
+              "2",
+              "-2",
+              "4",
+              "1"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "-1"
+            ],
+            "bank": [
+              "-1",
+              "1",
+              "2",
+              "-2"
+            ]
+          },
+          "s3": {
+            "accepted": [
+              "2x-y"
+            ],
+            "bank": [
+              "2x-y",
+              "x-2y",
+              "2x+y-4",
+              "x+2y-5"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "$\\overrightarrow{AB} = (3-1; 6-2) = (2; 4)$, rút gọn cho $2$ được $(1; 2)$.",
+      "Đổi $\\vec{u}=(1;2)$ sang $\\vec{n}=(2;-1)$.",
+      "Khai triển: $2x - 2 - y + 2 = 2x - y = 0$."
+    ],
+    "solution": {
+      "text": "$\\overrightarrow{AB}=(2;4) \\parallel (1;2) \\implies \\vec{n}=(2;-1)$. Qua $A(1;2)$: $2(x-1)-(y-2)=0 \\iff 2x-y=0$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác! (Đường thẳng đi qua gốc toạ độ $O$).",
+      "diagnostic_explanation": "Rút gọn vectơ trước khi lập phương trình giúp tính nhẩm gọn gấp đôi!"
+    }
+  },
+  {
+    "id": "v2_g10_b19_p1_5",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g10-b19",
+    "stage": 2,
+    "metadata": {
+      "id6": "0H7H1-12",
+      "grade": 10,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "thong_hieu",
+      "content_focus": "pt_duong_thang",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Bài 19",
+      "error_tags": [
+        "chuyen_ptts_sang_pttq"
+      ],
+      "node_role": "practice_1"
+    },
+    "prompt": {
+      "text": "Chuyển phương trình tham số $d: \\begin{cases} x = 1 + 2t \\\\ y = -3 + 5t \\end{cases}$ về **phương trình tổng quát**:",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Bài giải từng bước",
+        "lines": [
+          {
+            "label": "Bước 1",
+            "text": "Từ PTTS đọc điểm $A(1; -3)$ và VTCP $\\vec{u} = (2; \\placeholder[s1]{})$."
+          },
+          {
+            "label": "Bước 2",
+            "text": "Đổi sang VTPT $\\vec{n} = (5; \\placeholder[s2]{})$."
+          },
+          {
+            "label": "Bước 3",
+            "text": "Viết PTTQ: $5(x - 1) - 2(y + 3) = 0$."
+          },
+          {
+            "label": "Kết luận",
+            "text": "Thu gọn: $5x - 2y - \\placeholder[s3]{} = 0$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "5"
+            ],
+            "bank": [
+              "5",
+              "-3",
+              "2",
+              "1"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "-2"
+            ],
+            "bank": [
+              "-2",
+              "2",
+              "5",
+              "-5"
+            ]
+          },
+          "s3": {
+            "accepted": [
+              "11"
+            ],
+            "bank": [
+              "11",
+              "1",
+              "-11",
+              "7"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Điểm ứng với $t=0$ là $(1; -3)$, hệ số $t$ là $(2; 5)$.",
+      "Đổi $(2; 5)$ thành $(5; -2)$.",
+      "Khai triển: $5x - 5 - 2y - 6 = 5x - 2y - 11 = 0$."
+    ],
+    "solution": {
+      "text": "$A(1;-3), \\vec{u}=(2;5) \\implies \\vec{n}=(5;-2)$. PTTQ: $5(x-1)-2(y+3)=0 \\iff 5x-2y-11=0$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! (Kiểm tra $t=1$: $(3;2) \\implies 15-4-11=0$).",
+      "diagnostic_explanation": "Thử thêm 1 điểm ứng với $t=1$ vào kết quả để chắc chắn 100% không sai dấu."
+    }
+  },
+  {
+    "id": "v2_g10_b19_p1_6",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g10-b19",
+    "stage": 2,
+    "metadata": {
+      "id6": "0H7H1-13",
+      "grade": 10,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "thong_hieu",
+      "content_focus": "pt_duong_thang",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Bài 19",
+      "error_tags": [
+        "chuyen_pttq_sang_ptts"
+      ],
+      "node_role": "practice_1"
+    },
+    "prompt": {
+      "text": "Chuyển phương trình tổng quát $\\Delta: x + 2y - 4 = 0$ về **phương trình tham số** (chọn điểm có $x = 0$):",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Bài giải từng bước",
+        "lines": [
+          {
+            "label": "Bước 1",
+            "text": "Cho $x = 0$, tìm $y$: $2y - 4 = 0 \\implies A(0; \\placeholder[s1]{})$."
+          },
+          {
+            "label": "Bước 2",
+            "text": "VTPT $\\vec{n} = (1; 2) \\implies$ chọn VTCP $\\vec{u} = (2; \\placeholder[s2]{})$."
+          },
+          {
+            "label": "Kết luận",
+            "text": "PTTS là $\\begin{cases} x = 2t \\\\ y = 2 \\placeholder[s3]{} t \\end{cases}$ ($t \\in \\mathbb{R}$)."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "2"
+            ],
+            "bank": [
+              "2",
+              "-2",
+              "4",
+              "0"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "-1"
+            ],
+            "bank": [
+              "-1",
+              "1",
+              "2",
+              "-2"
+            ]
+          },
+          "s3": {
+            "accepted": [
+              "-"
+            ],
+            "bank": [
+              "-",
+              "+",
+              "\\cdot",
+              "="
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Thay $x = 0$ vào $x + 2y - 4 = 0 \\implies y = 2$.",
+      "Đổi $\\vec{n} = (1; 2)$ thành $\\vec{u} = (2; -1)$.",
+      "Viết PTTS: $x = 0 + 2t$, $y = 2 - t$."
+    ],
+    "solution": {
+      "text": "Điểm $A(0; 2)$ và VTCP $\\vec{u} = (2; -1)$ cho PTTS: $\\begin{cases} x = 2t \\\\ y = 2 - t \\end{cases}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác! (Thay ngược $x+2y-4 = 2t + 4 - 2t - 4 = 0$).",
+      "diagnostic_explanation": "Đặt $x = t$ (hoặc $y = t$) cũng là cách chuyển cực nhanh từ PTTQ sang PTTS!"
+    }
+  },
+  {
+    "id": "v2_g10_b19_p1_7",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g10-b19",
+    "stage": 2,
+    "metadata": {
+      "id6": "0H7H1-14",
+      "grade": 10,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "thong_hieu",
+      "content_focus": "pt_duong_thang",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Bài 19",
+      "error_tags": [
+        "dt_vuong_goc"
+      ],
+      "node_role": "practice_1"
+    },
+    "prompt": {
+      "text": "Viết phương trình tổng quát của đường thẳng $\\Delta$ đi qua $M(2; 1)$ và **vuông góc** với $d: 2x - 3y + 5 = 0$:",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Bài giải từng bước",
+        "lines": [
+          {
+            "label": "Bước 1",
+            "text": "Vì $\\Delta \\perp d$, $\\Delta$ nhận VTCP của $d$ làm VTPT: $\\vec{n}_{\\Delta} = (3; \\placeholder[s1]{})$."
+          },
+          {
+            "label": "Bước 2",
+            "text": "Lập PTTQ qua $M(2; 1)$: $3(x - 2) + 2(y - 1) = 0$."
+          },
+          {
+            "label": "Kết luận",
+            "text": "Thu gọn: $3x + 2y - \\placeholder[s2]{} = 0$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "2"
+            ],
+            "bank": [
+              "2",
+              "-2",
+              "3",
+              "-3"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "8"
+            ],
+            "bank": [
+              "8",
+              "4",
+              "-8",
+              "5"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "$d$ có VTPT $(2; -3)$ nên VTCP là $(3; 2)$.",
+      "Vì $\\Delta \\perp d$ nên VTPT của $\\Delta$ chính là $(3; 2)$.",
+      "Khai triển: $3x - 6 + 2y - 2 = 3x + 2y - 8 = 0$."
+    ],
+    "solution": {
+      "text": "Mọi đường thẳng vuông góc với $2x - 3y + 5 = 0$ có dạng $3x + 2y + c = 0$. Qua $M(2; 1)$: $6 + 2 + c = 0 \\implies c = -8$. Vậy $\\Delta: 3x + 2y - 8 = 0$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! Mẹo nhanh: $\\perp (ax+by) \\implies (bx - ay + c = 0)$.",
+      "diagnostic_explanation": "Kiểm tra tích vô hướng hai VTPT: $2\\cdot 3 + (-3)\\cdot 2 = 0$ $\\checkmark$."
+    }
+  },
+  {
+    "id": "v2_g10_b19_s2_1",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g10-b19",
+    "stage": 2,
+    "metadata": {
+      "id6": "0H7V1-1",
+      "grade": 10,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "van_dung",
+      "content_focus": "pt_duong_thang",
+      "xp_reward": 16,
+      "source": "SGK KNTT 2026 - Bài 19",
+      "error_tags": [
+        "dt_song_song"
+      ]
+    },
+    "prompt": {
+      "text": "Viết phương trình tổng quát của đường thẳng $\\Delta$ đi qua $A(-1; 3)$ và **song song** với $d: 2x + 5y - 1 = 0$:",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Bài giải từng bước",
+        "lines": [
+          {
+            "label": "Bước 1",
+            "text": "Vì $\\Delta \\parallel d$, $\\Delta$ có dạng $2x + 5y + c = 0$ ($c \\neq \\placeholder[s1]{}$)."
+          },
+          {
+            "label": "Bước 2",
+            "text": "Thay $A(-1; 3) \\in \\Delta$: $2(-1) + 5(3) + c = 0 \\iff 13 + c = 0 \\implies c = \\placeholder[s2]{}$."
+          },
+          {
+            "label": "Kết luận",
+            "text": "Phương trình đường thẳng $\\Delta$ là $\\placeholder[s3]{} = 0$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "-1"
+            ],
+            "bank": [
+              "-1",
+              "1",
+              "2",
+              "5"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "-13"
+            ],
+            "bank": [
+              "-13",
+              "13",
+              "-17",
+              "17"
+            ]
+          },
+          "s3": {
+            "accepted": [
+              "2x+5y-13"
+            ],
+            "bank": [
+              "2x+5y-13",
+              "2x+5y+13",
+              "5x-2y+11",
+              "2x+5y-1"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Song song giữ nguyên $(a; b)$ và chỉ khác hằng số $c$.",
+      "Tính $2(-1) + 5(3) = -2 + 15 = 13 \\implies c = -13$.",
+      "Kiểm tra $c = -13 \\neq -1$ nên thực sự song song (không trùng)."
+    ],
+    "solution": {
+      "text": "$\\Delta \\parallel d \\implies \\Delta: 2x+5y+c=0$ ($c\\neq -1$). Thay $A(-1;3)$: $-2+15+c=0 \\implies c=-13$. Vậy $\\Delta: 2x+5y-13=0$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác! (Nhớ kiểm tra $c \\neq -1$ để tránh trường hợp trùng nhau).",
+      "diagnostic_explanation": "Dạng song song là dạng nhanh nhất: **giữ nguyên $ax + by$, chỉ tìm lại $c$**!"
+    }
+  },
+  {
+    "id": "v2_g10_b19_s2_2",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g10-b19",
+    "stage": 2,
+    "metadata": {
+      "id6": "0H7V1-2",
+      "grade": 10,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "van_dung",
+      "content_focus": "pt_duong_thang",
+      "xp_reward": 16,
+      "source": "SGK KNTT 2026 - Bài 19",
+      "error_tags": [
+        "duong_trung_truc"
+      ]
+    },
+    "prompt": {
+      "text": "Viết phương trình tổng quát **đường trung trực** của đoạn thẳng $AB$ biết $A(1; 3)$ và $B(5; -1)$:",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Bài giải từng bước",
+        "lines": [
+          {
+            "label": "Bước 1",
+            "text": "Trung điểm $M$ của $AB$ có toạ độ $M\\left(\\dfrac{1+5}{2}; \\dfrac{3-1}{2}\\right) = (3; \\placeholder[s1]{})$."
+          },
+          {
+            "label": "Bước 2",
+            "text": "Đường trung trực nhận $\\overrightarrow{AB} = (4; -4) = 4(1; \\placeholder[s2]{})$ làm hướng pháp tuyến $\\implies \\vec{n} = (1; -1)$."
+          },
+          {
+            "label": "Bước 3",
+            "text": "Lập PTTQ qua $M(3; 1)$: $1(x - 3) - 1(y - 1) = 0$."
+          },
+          {
+            "label": "Kết luận",
+            "text": "Thu gọn: $\\placeholder[s3]{} = 0$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "1"
+            ],
+            "bank": [
+              "1",
+              "-1",
+              "2",
+              "3"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "-1"
+            ],
+            "bank": [
+              "-1",
+              "1",
+              "-4",
+              "4"
+            ]
+          },
+          "s3": {
+            "accepted": [
+              "x-y-2"
+            ],
+            "bank": [
+              "x-y-2",
+              "x+y-4",
+              "x-y+2",
+              "x-y-4"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Trung điểm $M = \\left(\\dfrac{x_A+x_B}{2}; \\dfrac{y_A+y_B}{2}\\right) = (3; 1)$.",
+      "Trung trực **vuông góc** với $AB$ nên $\\overrightarrow{AB}$ chính là **VTPT**!",
+      "Khai triển: $x - 3 - y + 1 = x - y - 2 = 0$."
+    ],
+    "solution": {
+      "text": "Trung điểm $M(3; 1)$, VTPT $\\vec{n} = (1; -1)$ (cùng phương $\\overrightarrow{AB}=(4;-4)$). Phương trình trung trực: $x - 3 - (y - 1) = 0 \\iff x - y - 2 = 0$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! (Kiểm tra: $M(3;1)$ thoả $3-1-2=0$).",
+      "diagnostic_explanation": "Nhớ định nghĩa trung trực: **đi qua trung điểm $M$** và **nhận $\\overrightarrow{AB}$ làm VTPT**."
+    }
+  },
+  {
+    "id": "v2_g10_b19_s2_3",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g10-b19",
+    "stage": 2,
+    "metadata": {
+      "id6": "0H7V1-3",
+      "grade": 10,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "van_dung",
+      "content_focus": "pt_duong_thang",
+      "xp_reward": 16,
+      "source": "SGK KNTT 2026 - Bài 19",
+      "error_tags": [
+        "duong_cao_tam_giac"
+      ]
+    },
+    "prompt": {
+      "text": "Trong mặt phẳng toạ độ, cho $\\Delta ABC$ có $A(1; 2)$, $B(3; 0)$, $C(5; 4)$. Viết phương trình tổng quát **đường cao $AH$**:",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Bài giải từng bước",
+        "lines": [
+          {
+            "label": "Bước 1",
+            "text": "Đường cao $AH \\perp BC$ nên nhận $\\overrightarrow{BC} = (2; \\placeholder[s1]{})$ làm hướng pháp tuyến."
+          },
+          {
+            "label": "Bước 2",
+            "text": "Rút gọn $\\overrightarrow{BC} = 2(1; 2) \\implies$ chọn $\\vec{n} = (1; \\placeholder[s2]{})$."
+          },
+          {
+            "label": "Bước 3",
+            "text": "Viết PTTQ qua $A(1; 2)$: $1(x - 1) + 2(y - 2) = 0$."
+          },
+          {
+            "label": "Kết luận",
+            "text": "Thu gọn: $x + 2y - \\placeholder[s3]{} = 0$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "4"
+            ],
+            "bank": [
+              "4",
+              "-4",
+              "2",
+              "3"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "2"
+            ],
+            "bank": [
+              "2",
+              "-2",
+              "1",
+              "-1"
+            ]
+          },
+          "s3": {
+            "accepted": [
+              "5"
+            ],
+            "bank": [
+              "5",
+              "3",
+              "-5",
+              "4"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Tính $\\overrightarrow{BC} = (x_C - x_B; y_C - y_B) = (5-3; 4-0) = (2; 4)$.",
+      "Vì $AH \\perp BC$, $\\vec{n}_{AH}$ cùng phương $\\overrightarrow{BC}$, chọn $(1; 2)$.",
+      "Khai triển: $x - 1 + 2y - 4 = x + 2y - 5 = 0$."
+    ],
+    "solution": {
+      "text": "$\\overrightarrow{BC}=(2;4) \\parallel (1;2)$ là VTPT của $AH$. Qua $A(1;2)$: $1(x-1)+2(y-2)=0 \\iff x+2y-5=0$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác! (Thay $A(1;2)$ được $1+4-5=0$).",
+      "diagnostic_explanation": "Đường cao xuất phát từ $A$ luôn đi qua **$A$** và nhận **$\\overrightarrow{BC}$ làm VTPT**."
+    }
+  },
+  {
+    "id": "v2_g10_b19_s2_4",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g10-b19",
+    "stage": 2,
+    "metadata": {
+      "id6": "0H7V1-4",
+      "grade": 10,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "van_dung",
+      "content_focus": "pt_duong_thang",
+      "xp_reward": 16,
+      "source": "SGK KNTT 2026 - Bài 19",
+      "error_tags": [
+        "duong_trung_tuyen"
+      ]
+    },
+    "prompt": {
+      "text": "Cho $\\Delta ABC$ có $A(2; 1)$, $B(0; 3)$, $C(4; 5)$. Viết phương trình **đường trung tuyến $AM$** của tam giác:",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Bài giải từng bước",
+        "lines": [
+          {
+            "label": "Bước 1",
+            "text": "Trung điểm $M$ của $BC$ là $M\\left(\\dfrac{0+4}{2}; \\dfrac{3+5}{2}\\right) = (\\placeholder[s1]{}; 4)$."
+          },
+          {
+            "label": "Bước 2",
+            "text": "Vectơ chỉ phương $\\overrightarrow{AM} = (0; \\placeholder[s2]{})$ (song song trục $Oy$)."
+          },
+          {
+            "label": "Kết luận",
+            "text": "Phương trình đường trung tuyến $AM$ là $\\placeholder[s3]{}$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "2"
+            ],
+            "bank": [
+              "2",
+              "4",
+              "1",
+              "3"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "3"
+            ],
+            "bank": [
+              "3",
+              "-3",
+              "5",
+              "1"
+            ]
+          },
+          "s3": {
+            "accepted": [
+              "x=2"
+            ],
+            "bank": [
+              "x=2",
+              "y=2",
+              "x+y-3=0",
+              "y=4"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Trung điểm $M(2; 4)$ có cùng hoành độ $x = 2$ với điểm $A(2; 1)$.",
+      "Khi hai điểm có cùng hoành độ $x_0$, đường thẳng đi qua chúng là đường thẳng đứng $x = x_0$.",
+      "Kết luận $x = 2$."
+    ],
+    "solution": {
+      "text": "$M(2; 4)$ và $A(2; 1)$ đều có hoành độ $x = 2$ ($\\overrightarrow{AM} = (0; 3)$), nên trung tuyến $AM$ có phương trình $x = 2$ (tức $x - 2 = 0$).",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Rất nhạy! Nhận ra ngay đường thẳng đứng $x = 2$.",
+      "diagnostic_explanation": "Đừng lúng túng khi hoành độ VTCP bằng $0$ — đó chính là đường thẳng đứng $x = x_0$!"
+    }
+  },
+  {
+    "id": "v2_g10_b19_s2_5",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g10-b19",
+    "stage": 2,
+    "metadata": {
+      "id6": "0H7V1-5",
+      "grade": 10,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "van_dung",
+      "content_focus": "pt_duong_thang",
+      "xp_reward": 16,
+      "source": "SGK KNTT 2026 - Bài 19",
+      "error_tags": [
+        "pt_doan_chan_quy_dong"
+      ]
+    },
+    "prompt": {
+      "text": "Viết phương trình tổng quát của đường thẳng đi qua $M(2; 0)$ và $N(0; 6)$ bằng cách dùng phương trình đoạn chắn:",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Bài giải từng bước",
+        "lines": [
+          {
+            "label": "Bước 1",
+            "text": "Phương trình đoạn chắn: $\\dfrac{x}{\\placeholder[s1]{}} + \\dfrac{y}{\\placeholder[s2]{}} = 1$."
+          },
+          {
+            "label": "Bước 2",
+            "text": "Quy đồng hai vế với mẫu chung $6$: $3x + y = \\placeholder[s3]{}$."
+          },
+          {
+            "label": "Kết luận",
+            "text": "Phương trình tổng quát là $3x + y - 6 = 0$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "2"
+            ],
+            "bank": [
+              "2",
+              "6",
+              "-2",
+              "3"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "6"
+            ],
+            "bank": [
+              "6",
+              "2",
+              "-6",
+              "3"
+            ]
+          },
+          "s3": {
+            "accepted": [
+              "6"
+            ],
+            "bank": [
+              "6",
+              "12",
+              "1",
+              "-6"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Đi qua $(2; 0)$ trên $Ox \\implies a = 2$.",
+      "Đi qua $(0; 6)$ trên $Oy \\implies b = 6$.",
+      "Nhân cả hai vế của $\\dfrac{x}{2} + \\dfrac{y}{6} = 1$ với $6$."
+    ],
+    "solution": {
+      "text": "$\\dfrac{x}{2} + \\dfrac{y}{6} = 1 \\iff 3x + y = 6 \\iff 3x + y - 6 = 0$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác! Nhanh hơn hẳn cách tìm $\\overrightarrow{MN}$.",
+      "diagnostic_explanation": "Mỗi khi thấy $1$ điểm trên $Ox$ và $1$ điểm trên $Oy$, hãy nghĩ ngay tới **PT đoạn chắn**!"
+    }
+  },
+  {
+    "id": "v2_g10_b19_s2_6",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g10-b19",
+    "stage": 2,
+    "metadata": {
+      "id6": "0H7V1-6",
+      "grade": 10,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "van_dung",
+      "content_focus": "pt_duong_thang",
+      "xp_reward": 16,
+      "source": "SGK KNTT 2026 - Bài 19",
+      "error_tags": [
+        "ung_dung_chuyen_dong_ptts"
+      ]
+    },
+    "prompt": {
+      "text": "Một tàu thuỷ xuất phát từ cảng $A(1; 2)$ chuyển động thẳng đều với vectơ vận tốc $\\vec{v} = (3; 4)$ (đơn vị: hải lí/giờ). Tìm toạ độ tàu sau $2$ giờ và quãng đường tàu đi được:",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Bài giải từng bước",
+        "lines": [
+          {
+            "label": "Bước 1",
+            "text": "Phương trình tham số vị trí tàu: $\\begin{cases} x = 1 + 3t \\\\ y = 2 + 4t \\end{cases}$ ($t \\ge 0$)."
+          },
+          {
+            "label": "Bước 2",
+            "text": "Sau $t = 2$ giờ, tàu ở vị trí $B(\\placeholder[s1]{}; \\placeholder[s2]{})$."
+          },
+          {
+            "label": "Bước 3",
+            "text": "Quãng đường tàu đi được là $AB = |\\vec{v}|\\cdot 2 = \\sqrt{3^2 + 4^2} \\cdot 2 = \\placeholder[s3]{}$ (hải lí)."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "7"
+            ],
+            "bank": [
+              "7",
+              "6",
+              "5",
+              "4"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "10"
+            ],
+            "bank": [
+              "10",
+              "8",
+              "6",
+              "9"
+            ]
+          },
+          "s3": {
+            "accepted": [
+              "10"
+            ],
+            "bank": [
+              "10",
+              "5",
+              "14",
+              "25"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Thay $t = 2$ vào $x = 1 + 3t$ và $y = 2 + 4t$.",
+      "Độ dài vectơ vận tốc là $\\sqrt{3^2 + 4^2} = 5$ (bộ ba Pythagoras $3-4-5$).",
+      "Quãng đường $= 5 \\times 2 = 10$ hải lí."
+    ],
+    "solution": {
+      "text": "Sau $2$ giờ: $x = 1 + 6 = 7$, $y = 2 + 8 = 10 \\implies B(7; 10)$. Quãng đường $AB = 2\\sqrt{9+16} = 10$ hải lí.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! Đây là ứng dụng trực tiếp của PTTS trong hàng hải & radar.",
+      "diagnostic_explanation": "Trong bài toán chuyển động thẳng đều: **điểm đầu là $A$, vectơ vận tốc $\\vec{v}$ chính là VTCP**!"
+    }
+  },
+  {
+    "id": "v2_g10_b19_s2_7",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g10-b19",
+    "stage": 2,
+    "metadata": {
+      "id6": "0H7V1-7",
+      "grade": 10,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "van_dung",
+      "content_focus": "pt_duong_thang",
+      "xp_reward": 18,
+      "source": "SGK KNTT 2026 - Bài 19",
+      "error_tags": [
+        "giao_diem_duong_vuong_goc"
+      ]
+    },
+    "prompt": {
+      "text": "Tìm toạ độ hình chiếu vuông góc $H$ của điểm $A(1; 4)$ lên đường thẳng $d: x - y + 1 = 0$:",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Chốt chặng (Proof Gate)",
+        "lines": [
+          {
+            "label": "Bước 1",
+            "text": "Viết PT đường thẳng $\\Delta$ qua $A(1; 4)$ và $\\Delta \\perp d$: có $\\vec{n}_{\\Delta} = (1; \\placeholder[s1]{})$."
+          },
+          {
+            "label": "Bước 2",
+            "text": "PTTQ của $\\Delta$: $1(x - 1) + 1(y - 4) = 0 \\iff x + y - \\placeholder[s2]{} = 0$."
+          },
+          {
+            "label": "Bước 3",
+            "text": "Giải hệ $\\begin{cases} x - y = -1 \\\\ x + y = 5 \\end{cases}$ bằng cách cộng hai vế: $2x = 4 \\implies x = \\placeholder[s3]{}$."
+          },
+          {
+            "label": "Kết luận",
+            "text": "Thay lại được $y = 3$, vậy hình chiếu là $H(\\placeholder[s4]{}; 3)$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "1"
+            ],
+            "bank": [
+              "1",
+              "-1",
+              "0",
+              "4"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "5"
+            ],
+            "bank": [
+              "5",
+              "3",
+              "-5",
+              "4"
+            ]
+          },
+          "s3": {
+            "accepted": [
+              "2"
+            ],
+            "bank": [
+              "2",
+              "3",
+              "1",
+              "-2"
+            ]
+          },
+          "s4": {
+            "accepted": [
+              "2"
+            ],
+            "bank": [
+              "2",
+              "3",
+              "1",
+              "4"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "$d$ có VTPT $(1; -1)$ nên đường vuông góc $\\Delta$ có VTPT $(1; 1)$.",
+      "Qua $A(1; 4)$: $x + y = 1 + 4 = 5$.",
+      "Cộng $x - y = -1$ và $x + y = 5$ được $2x = 4 \\implies x = 2, y = 3$."
+    ],
+    "solution": {
+      "text": "$\\Delta: x + y - 5 = 0$. Giao điểm $H = d \\cap \\Delta$ giải hệ cho $H(2; 3)$. (Kiểm tra: $2-3+1=0$ và $\\overrightarrow{AH}=(1;-1)\\perp(1;1)$).",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Tuyệt vời! Vượt qua Proof Gate Chặng 4!",
+      "diagnostic_explanation": "Quy trình tìm hình chiếu $H$ của $A$ lên $d$: **Viết $\\Delta$ qua $A$ vuông góc $d$ $\\to$ Lấy giao điểm $d \\cap \\Delta$**."
+    }
+  },
+  {
+    "id": "v2_g10_b19_s3_1",
+    "type": "spot_the_mistake",
+    "status": "published",
+    "topic_id": "g10-b19",
+    "stage": 3,
+    "metadata": {
+      "id6": "0H7V1-8",
+      "grade": 10,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "van_dung",
+      "content_focus": "pt_duong_thang",
+      "xp_reward": 20,
+      "source": "SGK KNTT 2026 - Bài 19",
+      "error_tags": [
+        "nham_vtpt_lam_vtcp"
+      ]
+    },
+    "prompt": {
+      "text": "Bạn An viết phương trình tham số của đường thẳng qua $M(1; 2)$ và **song song** với $d: 2x - 3y + 1 = 0$. **Bài giải này sai từ bước nào?**",
+      "assets": []
+    },
+    "interaction_data": {
+      "mistake_line_id": "l1",
+      "solution_lines": [
+        {
+          "id": "l1",
+          "content": "Bước 1: Đường thẳng $d$ có vectơ chỉ phương là $\\vec{u}_d = (2; -3)$."
+        },
+        {
+          "id": "l2",
+          "content": "Bước 2: Vì $\\Delta \\parallel d$ nên $\\Delta$ nhận $\\vec{u} = (2; -3)$ làm VTCP."
+        },
+        {
+          "id": "l3",
+          "content": "Bước 3: Vậy PTTS là $\\begin{cases} x = 1 + 2t \\\\ y = 2 - 3t \\end{cases}$."
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Từ PTTQ $2x - 3y + 1 = 0$, cặp hệ số $(2; -3)$ là VTPT hay VTCP?",
+      "$(2; -3)$ là **VTPT**, còn **VTCP** phải là $(3; 2)$!",
+      "Sai ngay từ Bước 1."
+    ],
+    "solution": {
+      "text": "Bước 1 sai ngay từ đầu vì đọc nhầm VTPT $(2; -3)$ thành VTCP. Đúng ra $\\vec{u}_d = (3; 2)$ và PTTS phải là $\\begin{cases} x = 1 + 3t \\\\ y = 2 + 2t \\end{cases}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Mắt tinh lắm! Không bị lừa giữa hệ số PTTQ và VTCP.",
+      "diagnostic_explanation": "Nhớ câu thần chú: **PTTQ lộ $\\vec{n}$, PTTS lộ $\\vec{u}$**."
+    }
+  },
+  {
+    "id": "v2_g10_b19_s3_2",
+    "type": "spot_the_mistake",
+    "status": "published",
+    "topic_id": "g10-b19",
+    "stage": 3,
+    "metadata": {
+      "id6": "0H7V1-9",
+      "grade": 10,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "van_dung",
+      "content_focus": "pt_duong_thang",
+      "xp_reward": 20,
+      "source": "SGK KNTT 2026 - Bài 19",
+      "error_tags": [
+        "sai_dau_khai_trien"
+      ]
+    },
+    "prompt": {
+      "text": "Bạn Bình viết phương trình tổng quát của đường thẳng qua $M(1; -2)$ có VTPT $\\vec{n} = (2; -3)$. **Bài giải này sai từ bước nào?**",
+      "assets": []
+    },
+    "interaction_data": {
+      "mistake_line_id": "l2",
+      "solution_lines": [
+        {
+          "id": "l1",
+          "content": "Bước 1: Áp dụng công thức $2(x - 1) - 3(y + 2) = 0$."
+        },
+        {
+          "id": "l2",
+          "content": "Bước 2: Khai triển: $2x - 2 - 3y + 6 = 0$."
+        },
+        {
+          "id": "l3",
+          "content": "Bước 3: Thu gọn: $2x - 3y + 4 = 0$."
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Kiểm tra phép nhân phân phối $-3 \\cdot (+2)$.",
+      "$-3 \\cdot (+2) = -6$, không phải $+6$!",
+      "Sai từ Bước 2."
+    ],
+    "solution": {
+      "text": "Bước 2 sai dấu khi khai triển $-3(y + 2) = -3y - 6$ (không phải $-3y + 6$). Đáp án đúng: $2x - 3y - 8 = 0$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác! Phát hiện ngay lỗi dấu kinh điển.",
+      "diagnostic_explanation": "Thay lại điểm $M(1;-2)$ vào kết quả cuối để kiểm chứng: $2(1)-3(-2)+4=12 \\neq 0$ (phát hiện sai ngay!)."
+    }
+  },
+  {
+    "id": "v2_g10_b19_s3_3",
+    "type": "spot_the_mistake",
+    "status": "published",
+    "topic_id": "g10-b19",
+    "stage": 3,
+    "metadata": {
+      "id6": "0H7V1-10",
+      "grade": 10,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "van_dung",
+      "content_focus": "pt_duong_thang",
+      "xp_reward": 20,
+      "source": "SGK KNTT 2026 - Bài 19",
+      "error_tags": [
+        "sai_pt_doan_chan"
+      ]
+    },
+    "prompt": {
+      "text": "Bạn Chi viết phương trình đường thẳng đi qua $A(0; 4)$ và $B(-2; 0)$. **Bài giải này sai từ bước nào?**",
+      "assets": []
+    },
+    "interaction_data": {
+      "mistake_line_id": "l2",
+      "solution_lines": [
+        {
+          "id": "l1",
+          "content": "Bước 1: Đường thẳng cắt $Oy$ tại $A(0; 4)$ và cắt $Ox$ tại $B(-2; 0)$."
+        },
+        {
+          "id": "l2",
+          "content": "Bước 2: Áp dụng công thức đoạn chắn: $\\dfrac{x}{4} + \\dfrac{y}{-2} = 1$."
+        },
+        {
+          "id": "l3",
+          "content": "Bước 3: Quy đồng hai vế được $x - 2y - 4 = 0$."
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Trong công thức $\\dfrac{x}{a} + \\dfrac{y}{b} = 1$, $a$ là giao điểm với trục nào?",
+      "$a$ là **hoành độ** giao điểm với $Ox$ (tức $-2$), $b$ là **tung độ** giao điểm với $Oy$ (tức $4$).",
+      "Sai từ Bước 2 vì tráo ngược $a$ và $b$."
+    ],
+    "solution": {
+      "text": "Bước 2 tráo ngược mẫu số dưới $x$ và $y$. Đúng phải là $\\dfrac{x}{-2} + \\dfrac{y}{4} = 1 \\iff 2x - y + 4 = 0$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Tuyệt vời! (Đề bài cố tình viết $Oy$ trước $Ox$ để gài bẫy).",
+      "diagnostic_explanation": "Luôn gắn đúng: **$x$ chia giao điểm $Ox$**, **$y$ chia giao điểm $Oy$**."
+    }
+  },
+  {
+    "id": "v2_g10_b19_s3_4",
+    "type": "counterexample_hunter",
+    "status": "published",
+    "topic_id": "g10-b19",
+    "stage": 3,
+    "metadata": {
+      "id6": "0H7V1-11",
+      "grade": 10,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "van_dung",
+      "content_focus": "pt_duong_thang",
+      "xp_reward": 20,
+      "source": "SGK KNTT 2026 - Bài 19",
+      "error_tags": [
+        "phan_vi_du_dt"
+      ]
+    },
+    "prompt": {
+      "text": "Chọn **phản ví dụ** để bác bỏ mệnh đề sai sau: *\"Mọi đường thẳng trong mặt phẳng $Oxy$ đều có thể viết được dưới dạng $y = kx + m$\"*:",
+      "assets": []
+    },
+    "interaction_data": {
+      "candidates": [
+        {
+          "id": "c1",
+          "content": "$x - 3 = 0$",
+          "is_counterexample": true
+        },
+        {
+          "id": "c2",
+          "content": "$y - 2 = 0$",
+          "is_counterexample": false
+        },
+        {
+          "id": "c3",
+          "content": "$2x - y + 1 = 0$",
+          "is_counterexample": false
+        },
+        {
+          "id": "c4",
+          "content": "$x + y = 0$",
+          "is_counterexample": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Đường thẳng nào không có hệ số góc $k$ (không thể rút $y$ theo $x$)?",
+      "Đường thẳng có hệ số trước $y$ bằng $0$ ($b = 0$).",
+      "Chọn $x - 3 = 0$."
+    ],
+    "solution": {
+      "text": "Đường thẳng đứng $x - 3 = 0$ song song trục $Oy$ nên không có hệ số góc và không viết được dạng $y = kx + m$. Ba đường còn lại đều viết được ($y=2$, $y=2x+1$, $y=-x$).",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! (Còn $y = 2$ vẫn viết được với $k = 0, m = 2$).",
+      "diagnostic_explanation": "Chỉ khi $b = 0$ (đường thẳng đứng $x = c$) thì phương trình không có hệ số góc!"
+    }
+  },
+  {
+    "id": "v2_g10_b19_s3_5",
+    "type": "noise_filter_sufficiency",
+    "status": "published",
+    "topic_id": "g10-b19",
+    "stage": 3,
+    "metadata": {
+      "id6": "0H7V1-12",
+      "grade": 10,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "van_dung",
+      "content_focus": "pt_duong_thang",
+      "xp_reward": 20,
+      "source": "SGK KNTT 2026 - Bài 19",
+      "error_tags": [
+        "loc_du_kien_nhieu"
+      ]
+    },
+    "prompt": {
+      "text": "Để viết phương trình tổng quát **đường trung trực** của đoạn thẳng $AB$, hãy chọn **đúng các dữ kiện cần thiết** (bỏ dữ kiện nhiễu):",
+      "assets": []
+    },
+    "interaction_data": {
+      "segments": [
+        {
+          "id": "g1",
+          "text": "Toạ độ điểm $A(x_A; y_A)$",
+          "is_essential": true
+        },
+        {
+          "id": "g2",
+          "text": "Toạ độ điểm $B(x_B; y_B)$",
+          "is_essential": true
+        },
+        {
+          "id": "g3",
+          "text": "Màu mực dùng để vẽ đoạn thẳng $AB$",
+          "is_essential": false
+        },
+        {
+          "id": "g4",
+          "text": "Toạ độ một điểm $C$ không nằm trên $AB$",
+          "is_essential": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Chỉ cần biết $A$ và $B$ là tìm được cả trung điểm $M$ lẫn VTPT $\\overrightarrow{AB}$.",
+      "Màu mực và điểm $C$ ngoài bài toán là hoàn toàn thừa.",
+      "Chọn 2 dữ kiện."
+    ],
+    "solution": {
+      "text": "Từ $A$ và $B$ ta xác định ngay trung điểm $M$ và VTPT $\\vec{n} = \\overrightarrow{AB}$, đủ viết duy nhất đường trung trực.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Lọc nhiễu chuẩn xác!",
+      "diagnostic_explanation": "Không cần dữ kiện thứ ba nào để xác định trung trực của một đoạn thẳng."
+    }
+  },
+  {
+    "id": "v2_g10_b19_s3_6",
+    "type": "ordering_steps",
+    "status": "published",
+    "topic_id": "g10-b19",
+    "stage": 3,
+    "metadata": {
+      "id6": "0H7V1-13",
+      "grade": 10,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "van_dung",
+      "content_focus": "pt_duong_thang",
+      "xp_reward": 20,
+      "source": "SGK KNTT 2026 - Bài 19",
+      "error_tags": [
+        "quy_trinh_duong_cao"
+      ]
+    },
+    "prompt": {
+      "text": "Sắp xếp đúng thứ tự $4$ bước viết phương trình tổng quát **đường cao $AH$** của tam giác $ABC$:",
+      "assets": []
+    },
+    "interaction_data": {
+      "correct_order": [
+        "st1",
+        "st2",
+        "st3",
+        "st4"
+      ],
+      "steps": [
+        {
+          "id": "st3",
+          "content": "Áp dụng công thức $a(x - x_A) + b(y - y_A) = 0$ qua điểm $A$."
+        },
+        {
+          "id": "st1",
+          "content": "Tính toạ độ vectơ $\\overrightarrow{BC} = (x_C - x_B; y_C - y_B)$."
+        },
+        {
+          "id": "st4",
+          "content": "Khai triển và rút gọn về dạng $ax + by + c = 0$."
+        },
+        {
+          "id": "st2",
+          "content": "Xác định VTPT $\\vec{n} = (a; b)$ cùng phương với $\\overrightarrow{BC}$ (rút gọn nếu có)."
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Bước đầu tiên là tìm vectơ $\\overrightarrow{BC}$.",
+      "Chọn VTPT gọn nhất cùng phương $\\overrightarrow{BC}$, rồi mới thế vào công thức qua $A$.",
+      "Cuối cùng rút gọn về dạng tổng quát."
+    ],
+    "solution": {
+      "text": "Quy trình chuẩn: (1) Tính $\\overrightarrow{BC}$ $\\to$ (2) Chọn VTPT $\\vec{n}$ rút gọn $\\to$ (3) Viết PTTQ qua $A$ $\\to$ (4) Rút gọn.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Sắp xếp chuẩn quy trình!",
+      "diagnostic_explanation": "Làm đúng thứ tự 4 bước này đảm bảo trình bày sạch, ít nhầm dấu."
+    }
+  },
+  {
+    "id": "v2_g10_b19_s3_7",
+    "type": "bucket_sorting",
+    "status": "published",
+    "topic_id": "g10-b19",
+    "stage": 3,
+    "metadata": {
+      "id6": "0H7V1-14",
+      "grade": 10,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "van_dung",
+      "content_focus": "pt_duong_thang",
+      "xp_reward": 20,
+      "source": "SGK KNTT 2026 - Bài 19",
+      "error_tags": [
+        "phan_loai_song_song_vuong_goc"
+      ]
+    },
+    "prompt": {
+      "text": "Cho đường thẳng $d: 2x - y + 3 = 0$. Hãy phân loại các đường thẳng sau vào đúng nhóm **quan hệ với $d$**:",
+      "assets": []
+    },
+    "interaction_data": {
+      "buckets": [
+        {
+          "id": "b1",
+          "label": "Song song hoặc trùng với $d$"
+        },
+        {
+          "id": "b2",
+          "label": "Vuông góc với $d$"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "content": "$d_1: 4x - 2y + 5 = 0$",
+          "correct_bucket_id": "b1"
+        },
+        {
+          "id": "i2",
+          "content": "$d_2: x + 2y - 1 = 0$",
+          "correct_bucket_id": "b2"
+        },
+        {
+          "id": "i3",
+          "content": "$d_3: y = 2x - 7$",
+          "correct_bucket_id": "b1"
+        },
+        {
+          "id": "i4",
+          "content": "$d_4: -x - 2y + 4 = 0$",
+          "correct_bucket_id": "b2"
+        }
+      ]
+    },
+    "socratic_hints": [
+      "$d$ có VTPT $\\vec{n} = (2; -1)$ (hệ số góc $k = 2$).",
+      "Đường song song có VTPT tỉ lệ $(2; -1)$. Đường vuông góc có tích vô hướng $\\vec{n}\\cdot\\vec{n}'=0$.",
+      "Kiểm tra $d_2$: $2(1)+(-1)(2)=0$; $d_4$: $2(-1)+(-1)(-2)=0$."
+    ],
+    "solution": {
+      "text": "$d_1$ ($2x-y+2,5=0$) và $d_3$ ($2x-y-7=0$) song song $d$. $d_2$ và $d_4$ có VTPT vuông góc $\\vec{n}=(2;-1)$ nên vuông góc với $d$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Phân loại 4/4 chuẩn xác!",
+      "diagnostic_explanation": "Mẹo: song song thì $k_1 = k_2$; vuông góc thì $k_1 \\cdot k_2 = -1$."
+    }
+  },
+  {
+    "id": "v2_g10_b19_s4_1",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g10-b19",
+    "stage": 4,
+    "metadata": {
+      "id6": "0H7C1-1",
+      "grade": 10,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "van_dung_cao",
+      "content_focus": "pt_duong_thang",
+      "xp_reward": 25,
+      "source": "SGK KNTT 2026 - Bài 19",
+      "error_tags": [
+        "diem_co_dinh_tham_so_m"
+      ]
+    },
+    "prompt": {
+      "text": "Tìm toạ độ **điểm cố định** $I$ mà họ đường thẳng $\\Delta_m: (m + 1)x + (m - 2)y - 3 = 0$ luôn đi qua với **mọi** giá trị tham số $m$:",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Bài giải từng bước",
+        "lines": [
+          {
+            "label": "Bước 1",
+            "text": "Nhóm theo $m$: $m(x + y) + (x - 2y - \\placeholder[s1]{}) = 0,\\; \\forall m \\in \\mathbb{R}$."
+          },
+          {
+            "label": "Bước 2",
+            "text": "Điều kiện để đẳng thức đúng với mọi $m$ là $\\begin{cases} x + y = 0 \\\\ x - 2y - 3 = 0 \\end{cases}$."
+          },
+          {
+            "label": "Bước 3",
+            "text": "Từ phương trình (1): $y = -x$, thay vào (2): $x - 2(-x) = 3 \\iff 3x = 3 \\implies x = \\placeholder[s2]{}$."
+          },
+          {
+            "label": "Kết luận",
+            "text": "Điểm cố định cần tìm là $I(1; \\placeholder[s3]{})$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "3"
+            ],
+            "bank": [
+              "3",
+              "-3",
+              "2",
+              "1"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "1"
+            ],
+            "bank": [
+              "1",
+              "-1",
+              "3",
+              "0"
+            ]
+          },
+          "s3": {
+            "accepted": [
+              "-1"
+            ],
+            "bank": [
+              "-1",
+              "1",
+              "0",
+              "-2"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Gom tất cả hạng tử chứa $m$ làm nhân tử chung: $m(x + y)$.",
+      "Phương trình $Am + B = 0$ đúng $\\forall m \\iff A = 0$ và $B = 0$.",
+      "Giải hệ được $x = 1, y = -1$."
+    ],
+    "solution": {
+      "text": "Nhóm $m(x+y) + (x-2y-3) = 0, \\forall m \\iff x+y=0$ và $x-2y=3 \\iff x=1, y=-1$. Điểm cố định $I(1; -1)$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Xuất sắc! Đây là kỹ thuật tìm điểm cố định kinh điển cho họ đường thẳng.",
+      "diagnostic_explanation": "Kiểm tra ngược: thay $I(1;-1)$ vào $\\Delta_m$: $(m+1) - (m-2) - 3 = 0$ luôn đúng $\\forall m$!"
+    }
+  },
+  {
+    "id": "v2_g10_b19_s4_2",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g10-b19",
+    "stage": 4,
+    "metadata": {
+      "id6": "0H7C1-2",
+      "grade": 10,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "van_dung_cao",
+      "content_focus": "pt_duong_thang",
+      "xp_reward": 25,
+      "source": "SGK KNTT 2026 - Bài 19",
+      "error_tags": [
+        "duong_thang_tham_so_m"
+      ]
+    },
+    "prompt": {
+      "text": "Tìm tham số $m$ để đường thẳng $\\Delta_m: (2m - 1)x + (m + 2)y - 5 = 0$ đi qua điểm $A(2; -1)$, sau đó tính **hệ số góc $k$** của $\\Delta_m$ khi đó:",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Bài giải từng bước",
+        "lines": [
+          {
+            "label": "Bước 1",
+            "text": "Thay $A(2; -1)$ vào $\\Delta_m$: $2(2m - 1) - (m + 2) - 5 = 0 \\iff 3m - \\placeholder[s1]{} = 0$."
+          },
+          {
+            "label": "Bước 2",
+            "text": "Giải ra $m = \\placeholder[s2]{}$."
+          },
+          {
+            "label": "Bước 3",
+            "text": "Thay $m = 3$ vào $\\Delta_m$: $5x + 5y - 5 = 0 \\iff y = -x + 1$."
+          },
+          {
+            "label": "Kết luận",
+            "text": "Hệ số góc của $\\Delta_m$ khi đó là $k = \\placeholder[s3]{}$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "9"
+            ],
+            "bank": [
+              "9",
+              "5",
+              "7",
+              "-9"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "3"
+            ],
+            "bank": [
+              "3",
+              "-3",
+              "2",
+              "1"
+            ]
+          },
+          "s3": {
+            "accepted": [
+              "-1"
+            ],
+            "bank": [
+              "-1",
+              "1",
+              "5",
+              "-5"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Khai triển cẩn thận: $4m - 2 - m - 2 - 5 = 3m - 9 = 0$.",
+      "Suy ra $m = 3$.",
+      "Rút gọn $5x + 5y - 5 = 0$ chia cho $5$ được $x + y - 1 = 0 \\iff y = -x + 1$."
+    ],
+    "solution": {
+      "text": "Thay $A(2;-1)$: $3m - 9 = 0 \\iff m = 3$. Khi đó $\\Delta_3: x + y - 1 = 0 \\iff y = -x + 1$, có hệ số góc $k = -1$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! Rút gọn đẹp về $y = -x + 1$.",
+      "diagnostic_explanation": "Luôn chia cả phương trình cho ước chung ($5$) trước khi đọc hệ số góc."
+    }
+  },
+  {
+    "id": "v2_g10_b19_s4_3",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g10-b19",
+    "stage": 4,
+    "metadata": {
+      "id6": "0H7C1-3",
+      "grade": 10,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "van_dung_cao",
+      "content_focus": "pt_duong_thang",
+      "xp_reward": 25,
+      "source": "SGK KNTT 2026 - Bài 19",
+      "error_tags": [
+        "toi_uu_dien_tich_doan_chan"
+      ]
+    },
+    "prompt": {
+      "text": "Viết phương trình tổng quát đường thẳng $\\Delta$ đi qua $M(2; 1)$ và cắt hai **tia** $Ox, Oy$ tại $A(a; 0), B(0; b)$ ($a, b > 0$) sao cho **diện tích tam giác $OAB$ nhỏ nhất**:",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Bài giải từng bước",
+        "lines": [
+          {
+            "label": "Bước 1",
+            "text": "Dùng PT đoạn chắn $\\dfrac{x}{a} + \\dfrac{y}{b} = 1$. Vì $M(2; 1) \\in \\Delta$ nên $\\dfrac{2}{a} + \\dfrac{1}{b} = \\placeholder[s1]{}$."
+          },
+          {
+            "label": "Bước 2",
+            "text": "Áp dụng BĐT Cauchy ($a, b > 0$): $1 = \\dfrac{2}{a} + \\dfrac{1}{b} \\ge 2\\sqrt{\\dfrac{2}{ab}} \\implies ab \\ge \\placeholder[s2]{}$."
+          },
+          {
+            "label": "Bước 3",
+            "text": "Diện tích $S_{OAB} = \\dfrac{1}{2}ab \\ge 4$. Dấu $=$ xảy ra khi $\\dfrac{2}{a} = \\dfrac{1}{b} = \\dfrac{1}{2} \\implies a = 4,\\; b = \\placeholder[s3]{}$."
+          },
+          {
+            "label": "Kết luận",
+            "text": "Phương trình $\\Delta$ là $\\dfrac{x}{4} + \\dfrac{y}{2} = 1 \\iff \\placeholder[s4]{} = 0$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "1"
+            ],
+            "bank": [
+              "1",
+              "0",
+              "2",
+              "3"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "8"
+            ],
+            "bank": [
+              "8",
+              "4",
+              "2",
+              "16"
+            ]
+          },
+          "s3": {
+            "accepted": [
+              "2"
+            ],
+            "bank": [
+              "2",
+              "4",
+              "1",
+              "3"
+            ]
+          },
+          "s4": {
+            "accepted": [
+              "x+2y-4"
+            ],
+            "bank": [
+              "x+2y-4",
+              "2x+y-4",
+              "x+2y+4",
+              "x-2y-4"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Bình phương hai vế: $1 \\ge 4 \\cdot \\dfrac{2}{ab} = \\dfrac{8}{ab} \\implies ab \\ge 8$.",
+      "Dấu bằng xảy ra khi hai số hạng trong Cauchy bằng nhau: $\\dfrac{2}{a} = \\dfrac{1}{b} = \\dfrac{1}{2}$.",
+      "Quy đồng $\\dfrac{x}{4} + \\dfrac{y}{2} = 1$ nhân với $4$."
+    ],
+    "solution": {
+      "text": "$\\dfrac{2}{a}+\\dfrac{1}{b}=1 \\ge 2\\sqrt{\\dfrac{2}{ab}} \\implies ab \\ge 8 \\implies S_{\\min}=4$ khi $a=4, b=2$. Vậy $\\Delta: x + 2y - 4 = 0$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Đỉnh cao! Kết hợp mượt mà PT đoạn chắn và BĐT Cauchy.",
+      "diagnostic_explanation": "Mẹo nhớ nhanh: $M(x_0; y_0)$ ở góc phần tư I $\\implies S_{\\min} = 2x_0 y_0$ đạt tại $a = 2x_0, b = 2y_0$!"
+    }
+  },
+  {
+    "id": "v2_g10_b19_s4_4",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g10-b19",
+    "stage": 4,
+    "metadata": {
+      "id6": "0H7C1-4",
+      "grade": 10,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "van_dung_cao",
+      "content_focus": "pt_duong_thang",
+      "xp_reward": 25,
+      "source": "SGK KNTT 2026 - Bài 19",
+      "error_tags": [
+        "diem_cach_deu_2_diem"
+      ]
+    },
+    "prompt": {
+      "text": "Tìm toạ độ điểm $M$ nằm trên đường thẳng $d: x - y + 2 = 0$ sao cho $M$ **cách đều** hai điểm $A(1; 1)$ và $B(3; 3)$:",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Bài giải từng bước",
+        "lines": [
+          {
+            "label": "Bước 1",
+            "text": "Tập hợp điểm cách đều $A, B$ là **đường trung trực** $\\Delta$ của $AB$: trung điểm $I(2; 2)$, VTPT $\\vec{n} = (1; \\placeholder[s1]{})$."
+          },
+          {
+            "label": "Bước 2",
+            "text": "Phương trình trung trực $\\Delta$: $1(x - 2) + 1(y - 2) = 0 \\iff x + y - \\placeholder[s2]{} = 0$."
+          },
+          {
+            "label": "Bước 3",
+            "text": "Điểm $M = d \\cap \\Delta$ là nghiệm hệ $\\begin{cases} x - y = -2 \\\\ x + y = 4 \\end{cases} \\implies x = \\placeholder[s3]{},\\; y = 3$."
+          },
+          {
+            "label": "Kết luận",
+            "text": "Vậy $M(\\placeholder[s4]{}; 3)$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "1"
+            ],
+            "bank": [
+              "1",
+              "-1",
+              "2",
+              "0"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "4"
+            ],
+            "bank": [
+              "4",
+              "2",
+              "-4",
+              "0"
+            ]
+          },
+          "s3": {
+            "accepted": [
+              "1"
+            ],
+            "bank": [
+              "1",
+              "2",
+              "3",
+              "-1"
+            ]
+          },
+          "s4": {
+            "accepted": [
+              "1"
+            ],
+            "bank": [
+              "1",
+              "3",
+              "2",
+              "0"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "$\\overrightarrow{AB} = (2; 2) = 2(1; 1) \\implies$ chọn VTPT $\\vec{n} = (1; 1)$.",
+      "Cộng hai phương trình $x - y = -2$ và $x + y = 4$ được $2x = 2 \\implies x = 1$.",
+      "Kiểm tra $MA^2 = 0^2 + 2^2 = 4$ và $MB^2 = 2^2 + 0^2 = 4$."
+    ],
+    "solution": {
+      "text": "Trung trực của $AB$ là $\\Delta: x + y - 4 = 0$. Giao điểm $M = d \\cap \\Delta$ cho $x = 1, y = 3 \\implies M(1; 3)$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác! Giải bằng giao trung trực cực gọn.",
+      "diagnostic_explanation": "Thay vì đặt $M(t; t+2)$ rồi bình phương khoảng cách, dùng **đường trung trực** nhanh hơn gấp đôi!"
+    }
+  },
+  {
+    "id": "v2_g10_b19_s4_5",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g10-b19",
+    "stage": 4,
+    "metadata": {
+      "id6": "0H7C1-5",
+      "grade": 10,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "van_dung_cao",
+      "content_focus": "pt_duong_thang",
+      "xp_reward": 25,
+      "source": "SGK KNTT 2026 - Bài 19",
+      "error_tags": [
+        "hinh_chieu_vuong_goc"
+      ]
+    },
+    "prompt": {
+      "text": "Tìm toạ độ **hình chiếu vuông góc** $H$ của điểm $A(3; 1)$ lên đường thẳng $d: 2x + y - 2 = 0$:",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Bài giải từng bước",
+        "lines": [
+          {
+            "label": "Bước 1",
+            "text": "Đường thẳng $\\Delta$ qua $A(3; 1)$ và vuông góc với $d$ có VTPT $\\vec{n}_{\\Delta} = (1; \\placeholder[s1]{})$."
+          },
+          {
+            "label": "Bước 2",
+            "text": "PTTQ của $\\Delta$: $1(x - 3) - 2(y - 1) = 0 \\iff x - 2y - \\placeholder[s2]{} = 0$."
+          },
+          {
+            "label": "Bước 3",
+            "text": "Từ $d$ rút $y = 2 - 2x$, thay vào $\\Delta$: $x - 2(2 - 2x) - 1 = 0 \\iff 5x = 5 \\implies x = \\placeholder[s3]{}$."
+          },
+          {
+            "label": "Kết luận",
+            "text": "Suy ra $y = 0$, vậy hình chiếu là $H(1; \\placeholder[s4]{})$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "-2"
+            ],
+            "bank": [
+              "-2",
+              "2",
+              "1",
+              "-1"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "1"
+            ],
+            "bank": [
+              "1",
+              "5",
+              "-1",
+              "4"
+            ]
+          },
+          "s3": {
+            "accepted": [
+              "1"
+            ],
+            "bank": [
+              "1",
+              "0",
+              "-1",
+              "2"
+            ]
+          },
+          "s4": {
+            "accepted": [
+              "0"
+            ],
+            "bank": [
+              "0",
+              "1",
+              "-1",
+              "2"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "$d$ có VTPT $(2; 1)$ nên đường vuông góc $\\Delta$ có VTPT $(1; -2)$.",
+      "Khai triển: $x - 3 - 2y + 2 = x - 2y - 1 = 0$.",
+      "Thế $y = 2 - 2x$ được $x - 4 + 4x - 1 = 0 \\iff x = 1, y = 0$."
+    ],
+    "solution": {
+      "text": "$\\Delta: x - 2y - 1 = 0$. Giao điểm $H = d \\cap \\Delta$: $y = 2 - 2x \\implies 5x = 5 \\implies x = 1, y = 0$. Vậy $H(1; 0)$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! (Kiểm tra: $\\overrightarrow{AH} = (-2; -1) \\parallel (2; 1)$ và $H(1; 0) \\in d$).",
+      "diagnostic_explanation": "Tự kiểm tra 2 điều kiện của hình chiếu: **$H \\in d$** và **$\\overrightarrow{AH} \\perp d$**!"
+    }
+  },
+  {
+    "id": "v2_g10_b19_s4_6",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g10-b19",
+    "stage": 4,
+    "metadata": {
+      "id6": "0H7C1-6",
+      "grade": 10,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "van_dung_cao",
+      "content_focus": "pt_duong_thang",
+      "xp_reward": 25,
+      "source": "SGK KNTT 2026 - Bài 19",
+      "error_tags": [
+        "diem_doi_xung_qua_dt"
+      ]
+    },
+    "prompt": {
+      "text": "Biết hình chiếu vuông góc của điểm $A(3; 1)$ lên đường thẳng $d: 2x + y - 2 = 0$ là $H(1; 0)$. Tìm toạ độ **điểm đối xứng $A'$** của $A$ qua $d$:",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Bài giải từng bước",
+        "lines": [
+          {
+            "label": "Bước 1",
+            "text": "Vì $A'$ đối xứng với $A$ qua $d$ nên $H(1; 0)$ là **trung điểm** của đoạn $\\placeholder[s1]{}$."
+          },
+          {
+            "label": "Bước 2",
+            "text": "Dùng công thức trung điểm: $x_{A'} = 2x_H - x_A = 2(1) - 3 = \\placeholder[s2]{}$."
+          },
+          {
+            "label": "Bước 3",
+            "text": "Tương tự: $y_{A'} = 2y_H - y_A = 2(0) - 1 = \\placeholder[s3]{}$."
+          },
+          {
+            "label": "Kết luận",
+            "text": "Vậy $A'(-1; -1)$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "AA'"
+            ],
+            "bank": [
+              "AA'",
+              "AH",
+              "OH",
+              "HA'"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "-1"
+            ],
+            "bank": [
+              "-1",
+              "2",
+              "5",
+              "1"
+            ]
+          },
+          "s3": {
+            "accepted": [
+              "-1"
+            ],
+            "bank": [
+              "-1",
+              "1",
+              "0",
+              "-2"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "$x_H = \\dfrac{x_A + x_{A'}}{2} \\implies x_{A'} = 2x_H - x_A$.",
+      "Thay $H(1; 0)$ và $A(3; 1)$.",
+      "Kết quả $x_{A'} = -1, y_{A'} = -1$."
+    ],
+    "solution": {
+      "text": "Vì $H$ là trung điểm $AA'$: $x_{A'} = 2(1) - 3 = -1$ và $y_{A'} = 2(0) - 1 = -1$. Vậy $A'(-1; -1)$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác! (Kiểm tra: trung điểm của $(3;1)$ và $(-1;-1)$ đúng là $(1;0)$).",
+      "diagnostic_explanation": "Công thức cực nhanh khi có hình chiếu $H$: **$A' = 2H - A$**!"
+    }
+  },
+  {
+    "id": "v2_g10_b19_s4_7",
+    "type": "swipe_true_false",
+    "status": "published",
+    "topic_id": "g10-b19",
+    "stage": 4,
+    "metadata": {
+      "id6": "0H7C1-7",
+      "grade": 10,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "van_dung_cao",
+      "content_focus": "pt_duong_thang",
+      "xp_reward": 25,
+      "source": "SGK KNTT 2026 - Bài 19",
+      "error_tags": [
+        "chot_bai_19"
+      ]
+    },
+    "prompt": {
+      "text": "**Về đích Bài 19:** Xét tính **Đúng / Sai** của $4$ khẳng định vận dụng cao sau:",
+      "assets": []
+    },
+    "interaction_data": {
+      "statements": [
+        {
+          "stmt_id": "a",
+          "text": "Họ đường thẳng $(m+1)x + (m-2)y - 3 = 0$ luôn đi qua điểm cố định $I(1; -1)$.",
+          "is_true": true
+        },
+        {
+          "stmt_id": "b",
+          "text": "Mọi đường thẳng đi qua $M(2; 1)$ cắt hai tia $Ox, Oy$ tạo tam giác $OAB$ có diện tích nhỏ nhất bằng $4$.",
+          "is_true": true
+        },
+        {
+          "stmt_id": "c",
+          "text": "Nếu $H$ là hình chiếu của $A$ lên $d$ và $A'$ đối xứng với $A$ qua $d$ thì $A$ là trung điểm của $HA'$.",
+          "is_true": false
+        },
+        {
+          "stmt_id": "d",
+          "text": "Tập hợp các điểm cách đều hai điểm phân biệt $A, B$ là đường trung trực của đoạn $AB$.",
+          "is_true": true
+        }
+      ]
+    },
+    "socratic_hints": [
+      "a) Thay $(1; -1)$: $(m+1)-(m-2)-3 = 0$ luôn đúng.",
+      "b) $S_{\\min} = 2 x_0 y_0 = 2\\cdot 2\\cdot 1 = 4$.",
+      "c) **$H$** mới là trung điểm của $AA'$, không phải $A$!"
+    ],
+    "solution": {
+      "text": "a) Đúng. b) Đúng ($S_{\\min}=4$ tại $a=4, b=2$). c) Sai ($H$ là trung điểm $AA'$). d) Đúng.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chúc mừng bạn đã hoàn thành trọn vẹn Bài 19: Phương trình đường thẳng!",
+      "diagnostic_explanation": "Cẩn thận thứ tự điểm: $H$ nằm **giữa** $A$ và $A'$."
+    }
+  }
+]

@@ -1,0 +1,3132 @@
+[
+  {
+    "id": "v2_g10_b26_s1_1",
+    "type": "speed_match",
+    "status": "published",
+    "topic_id": "g10-b26",
+    "stage": 1,
+    "metadata": {
+      "id6": "0D9N1-1",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 9,
+      "difficulty": "nhan_biet",
+      "content_focus": "xac_suat_co_dien",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Bài 26",
+      "error_tags": [
+        "khai_niem_xac_suat"
+      ]
+    },
+    "prompt": {
+      "text": "Ghép mỗi **khái niệm xác suất** với **mô tả đúng**:",
+      "assets": []
+    },
+    "interaction_data": {
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "Không gian mẫu $\\Omega$",
+          "right": "Tập tất cả kết quả có thể xảy ra"
+        },
+        {
+          "id": "p2",
+          "left": "Biến cố không thể $\\emptyset$",
+          "right": "Xác suất luôn bằng $0$"
+        },
+        {
+          "id": "p3",
+          "left": "Biến cố chắc chắn $\\Omega$",
+          "right": "Xác suất luôn bằng $1$"
+        },
+        {
+          "id": "p4",
+          "left": "Biến cố đối $\\overline{A}$",
+          "right": "Tập $\\Omega \\setminus A$ (xảy ra khi $A$ không xảy ra)"
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Biến cố không thể là tập rỗng $\\emptyset$ $\\to P(\\emptyset) = 0$.",
+      "Biến cố đối của $A$ gồm mọi kết quả trong $\\Omega$ không thuộc $A$.",
+      "Ghép đúng 4 cặp."
+    ],
+    "solution": {
+      "text": "4 khái niệm nền tảng Bài 26: không gian mẫu $\\Omega$, biến cố không thể ($P=0$), biến cố chắc chắn ($P=1$), biến cố đối $\\overline{A} = \\Omega \\setminus A$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Thuộc làu 4 khái niệm nền tảng của Xác suất cổ điển!",
+      "diagnostic_explanation": "Mọi biến cố $A$ đều là một tập con của không gian mẫu $\\Omega$."
+    }
+  },
+  {
+    "id": "v2_g10_b26_s1_2",
+    "type": "mcq",
+    "status": "published",
+    "topic_id": "g10-b26",
+    "stage": 1,
+    "metadata": {
+      "id6": "0D9N1-2",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 9,
+      "difficulty": "nhan_biet",
+      "content_focus": "xac_suat_co_dien",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Bài 26",
+      "error_tags": [
+        "bien_co_doi"
+      ]
+    },
+    "prompt": {
+      "text": "Quan sát sơ đồ Ven gieo một con xúc xắc cân đối. Biến cố đối $\\overline{A}$ của biến cố $A =$ *\"Xuất hiện mặt chẵn\"* là:",
+      "assets": [
+        "/arena_bank/v2/assets/g10-b26_sample_space_venn.svg"
+      ]
+    },
+    "interaction_data": {
+      "layout": "grid",
+      "options": [
+        {
+          "id": "A",
+          "text": "$\\overline{A} = \\{1; 3; 5\\}$",
+          "is_true": true
+        },
+        {
+          "id": "B",
+          "text": "$\\overline{A} = \\{2; 4; 6\\}$",
+          "is_true": false
+        },
+        {
+          "id": "C",
+          "text": "$\\overline{A} = \\{1; 2; 3\\}$",
+          "is_true": false
+        },
+        {
+          "id": "D",
+          "text": "$\\overline{A} = \\emptyset$",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Nhìn phần nằm **ngoài** đường elip $A$ nhưng bên trong khung $\\Omega$.",
+      "Phần còn lại là các mặt lẻ $\\{1; 3; 5\\}$.",
+      "Chọn A."
+    ],
+    "solution": {
+      "text": "Với $\\Omega = \\{1;2;3;4;5;6\\}$ và $A = \\{2;4;6\\}$, biến cố đối là $\\overline{A} = \\Omega \\setminus A = \\{1;3;5\\}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác!",
+      "diagnostic_explanation": "Luôn có $A \\cup \\overline{A} = \\Omega$ và $A \\cap \\overline{A} = \\emptyset$."
+    }
+  },
+  {
+    "id": "v2_g10_b26_s1_3",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g10-b26",
+    "stage": 1,
+    "metadata": {
+      "id6": "0D9N1-3",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 9,
+      "difficulty": "nhan_biet",
+      "content_focus": "xac_suat_co_dien",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Bài 26",
+      "error_tags": [
+        "cong_thuc_xac_suat"
+      ]
+    },
+    "prompt": {
+      "text": "Điền vào chỗ trống công thức **xác suất cổ điển** và **xác suất biến cố đối**:",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "P(A) = \\dfrac{\\placeholder[s1]{}}{n(\\Omega)} \\qquad ; \\qquad P(\\overline{A}) = 1 - \\placeholder[s2]{}",
+      "slots": [
+        {
+          "slot_id": "s1",
+          "accepted_answers": [
+            "n(A)"
+          ]
+        },
+        {
+          "slot_id": "s2",
+          "accepted_answers": [
+            "P(A)"
+          ]
+        }
+      ],
+      "word_bank": [
+        "n(A)",
+        "P(A)",
+        "n(\\Omega)",
+        "0"
+      ]
+    },
+    "socratic_hints": [
+      "Tử số là số kết quả **thuận lợi** cho biến cố $A$: $n(A)$.",
+      "Tổng $P(A) + P(\\overline{A}) = 1 \\implies P(\\overline{A}) = 1 - P(A)$.",
+      "Điền $n(A)$ và $P(A)$."
+    ],
+    "solution": {
+      "text": "Định nghĩa cổ điển: $P(A) = \\dfrac{n(A)}{n(\\Omega)}$ (khi các kết quả đồng khả năng). Biến cố đối: $P(\\overline{A}) = 1 - P(A)$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác!",
+      "diagnostic_explanation": "Điều kiện bắt buộc để dùng $P(A) = \\dfrac{n(A)}{n(\\Omega)}$ là các kết quả trong $\\Omega$ phải **đồng khả năng**!"
+    }
+  },
+  {
+    "id": "v2_g10_b26_s1_4",
+    "type": "swipe_true_false",
+    "status": "published",
+    "topic_id": "g10-b26",
+    "stage": 1,
+    "metadata": {
+      "id6": "0D9N1-4",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 9,
+      "difficulty": "nhan_biet",
+      "content_focus": "xac_suat_co_dien",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Bài 26",
+      "error_tags": [
+        "tinh_chat_xac_suat"
+      ]
+    },
+    "prompt": {
+      "text": "Xét tính **Đúng / Sai** của các mệnh đề sau:",
+      "assets": []
+    },
+    "interaction_data": {
+      "statements": [
+        {
+          "stmt_id": "a",
+          "text": "Với mọi biến cố $A$, ta luôn có $0 \\le P(A) \\le 1$.",
+          "is_true": true
+        },
+        {
+          "stmt_id": "b",
+          "text": "Xác suất của một biến cố có thể bằng $1,5$ nếu biến cố đó rất dễ xảy ra.",
+          "is_true": false
+        },
+        {
+          "stmt_id": "c",
+          "text": "Luôn có $n(A) + n(\\overline{A}) = n(\\Omega)$.",
+          "is_true": true
+        },
+        {
+          "stmt_id": "d",
+          "text": "Khi gieo một con xúc xắc, biến cố \"ra mặt $7$ chấm\" có xác suất bằng $1$.",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Xác suất không bao giờ âm và không bao giờ vượt quá $1$.",
+      "Mặt $7$ chấm không tồn tại trên xúc xắc $\\implies$ biến cố không thể ($P = 0$).",
+      "a) và c) đúng."
+    ],
+    "solution": {
+      "text": "a) Đúng. b) Sai ($P(A) \\le 1$). c) Đúng. d) Sai ($P = 0$).",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! Nắm chắc khoảng giá trị $[0; 1]$ của xác suất.",
+      "diagnostic_explanation": "Hễ tính ra xác suất âm hoặc $> 1$ là biết chắc mình làm sai!"
+    }
+  },
+  {
+    "id": "v2_g10_b26_s1_5",
+    "type": "mcq",
+    "status": "published",
+    "topic_id": "g10-b26",
+    "stage": 1,
+    "metadata": {
+      "id6": "0D9N1-5",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 9,
+      "difficulty": "nhan_biet",
+      "content_focus": "xac_suat_co_dien",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Bài 26",
+      "error_tags": [
+        "dem_khong_gian_mau"
+      ]
+    },
+    "prompt": {
+      "text": "Tung một đồng xu cân đối **$2$ lần liên tiếp**. Số phần tử $n(\\Omega)$ của không gian mẫu là:",
+      "assets": []
+    },
+    "interaction_data": {
+      "layout": "grid",
+      "options": [
+        {
+          "id": "A",
+          "text": "$4$",
+          "is_true": true
+        },
+        {
+          "id": "B",
+          "text": "$3$",
+          "is_true": false
+        },
+        {
+          "id": "C",
+          "text": "$2$",
+          "is_true": false
+        },
+        {
+          "id": "D",
+          "text": "$6$",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Liệt kê đầy đủ (CÓ phân biệt thứ tự lần 1 – lần 2): $\\{SS; SN; NS; NN\\}$.",
+      "Hoặc dùng quy tắc nhân: $2 \\times 2 = 4$.",
+      "Chọn A."
+    ],
+    "solution": {
+      "text": "$\\Omega = \\{SS; SN; NS; NN\\}$ nên $n(\\Omega) = 4$ (các kết quả đồng khả năng).",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác! (Không bị bẫy gộp $SN$ và $NS$ thành $3$!).",
+      "diagnostic_explanation": "Muốn các kết quả **đồng khả năng**, phải phân biệt rõ thứ tự lần $1$ và lần $2$!"
+    }
+  },
+  {
+    "id": "v2_g10_b26_s1_6",
+    "type": "bucket_sorting",
+    "status": "published",
+    "topic_id": "g10-b26",
+    "stage": 1,
+    "metadata": {
+      "id6": "0D9N1-6",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 9,
+      "difficulty": "nhan_biet",
+      "content_focus": "xac_suat_co_dien",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Bài 26",
+      "error_tags": [
+        "phan_loai_bien_co"
+      ]
+    },
+    "prompt": {
+      "text": "Khi gieo ngẫu nhiên $1$ con xúc xắc cân đối, phân loại $4$ biến cố sau vào đúng nhóm:",
+      "assets": []
+    },
+    "interaction_data": {
+      "buckets": [
+        {
+          "id": "b1",
+          "label": "Chắc chắn hoặc Không thể ($P=1$ / $P=0$)"
+        },
+        {
+          "id": "b2",
+          "label": "Biến cố ngẫu nhiên ($0 < P < 1$)"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "content": "Số chấm nhỏ hơn $7$",
+          "correct_bucket_id": "b1"
+        },
+        {
+          "id": "i2",
+          "content": "Số chấm là số chẵn",
+          "correct_bucket_id": "b2"
+        },
+        {
+          "id": "i3",
+          "content": "Số chấm bằng $0$",
+          "correct_bucket_id": "b1"
+        },
+        {
+          "id": "i4",
+          "content": "Số chấm là số nguyên tố",
+          "correct_bucket_id": "b2"
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Xúc xắc có $6$ mặt từ $1$ đến $6$.",
+      "Nhỏ hơn $7$ luôn xảy ra ($P=1$); bằng $0$ không thể xảy ra ($P=0$).",
+      "Xếp đúng 4 thẻ."
+    ],
+    "solution": {
+      "text": "i1 (chắc chắn), i3 (không thể). i2 ($P=1/2$) và i4 ($P=1/2$) là biến cố ngẫu nhiên.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Phân loại chuẩn xác 4/4!",
+      "diagnostic_explanation": "Cần nhớ phân biệt $3$ loại: chắc chắn ($P=1$), không thể ($P=0$), ngẫu nhiên ($0<P<1$)."
+    }
+  },
+  {
+    "id": "v2_g10_b26_s1_7",
+    "type": "mcq",
+    "status": "published",
+    "topic_id": "g10-b26",
+    "stage": 1,
+    "metadata": {
+      "id6": "0D9N1-7",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 9,
+      "difficulty": "nhan_biet",
+      "content_focus": "xac_suat_co_dien",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Bài 26",
+      "error_tags": [
+        "xac_suat_bai_tay"
+      ]
+    },
+    "prompt": {
+      "text": "Rút ngẫu nhiên $1$ lá bài từ bộ bài Tây $52$ lá. Xác suất rút được lá bài **chất Cơ** bằng:",
+      "assets": []
+    },
+    "interaction_data": {
+      "layout": "grid",
+      "options": [
+        {
+          "id": "A",
+          "text": "$\\dfrac{1}{4}$",
+          "is_true": true
+        },
+        {
+          "id": "B",
+          "text": "$\\dfrac{1}{13}$",
+          "is_true": false
+        },
+        {
+          "id": "C",
+          "text": "$\\dfrac{1}{2}$",
+          "is_true": false
+        },
+        {
+          "id": "D",
+          "text": "$\\dfrac{4}{13}$",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Bộ bài Tây $52$ lá chia đều thành $4$ chất (Bích, Chuồn, Rô, Cơ), mỗi chất có $13$ lá.",
+      "$P = \\dfrac{13}{52} = \\dfrac{1}{4}$.",
+      "Chọn A."
+    ],
+    "solution": {
+      "text": "Có $13$ lá chất Cơ trong $52$ lá, nên $P = \\dfrac{13}{52} = \\dfrac{1}{4}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác!",
+      "diagnostic_explanation": "Thuộc cấu trúc bộ bài Tây: $52$ lá $= 4$ chất $\\times 13$ giá trị ($2$ màu Đỏ/Đen, mỗi màu $26$ lá)."
+    }
+  },
+  {
+    "id": "v2_g10_b26_dr_1",
+    "type": "mcq",
+    "status": "published",
+    "topic_id": "g10-b26",
+    "stage": 1,
+    "metadata": {
+      "id6": "0D9H1-1",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 9,
+      "difficulty": "thong_hieu",
+      "content_focus": "xac_suat_co_dien",
+      "xp_reward": 12,
+      "source": "SGK KNTT 2026 - Bài 26",
+      "error_tags": [
+        "xac_suat_xuc_xac"
+      ],
+      "node_role": "drill"
+    },
+    "prompt": {
+      "text": "Gieo ngẫu nhiên $1$ con xúc xắc cân đối. Xác suất của biến cố $B$: *\"Số chấm lớn hơn $4$\"* là:",
+      "assets": [
+        "/arena_bank/v2/assets/g10-b26_sample_space_venn.svg"
+      ]
+    },
+    "interaction_data": {
+      "layout": "grid",
+      "options": [
+        {
+          "id": "A",
+          "text": "$\\dfrac{1}{3}$",
+          "is_true": true
+        },
+        {
+          "id": "B",
+          "text": "$\\dfrac{1}{2}$",
+          "is_true": false
+        },
+        {
+          "id": "C",
+          "text": "$\\dfrac{2}{3}$",
+          "is_true": false
+        },
+        {
+          "id": "D",
+          "text": "$\\dfrac{1}{6}$",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Các mặt lớn hơn $4$ là $\\{5; 6\\}$ ($2$ kết quả).",
+      "$P(B) = \\dfrac{2}{6} = \\dfrac{1}{3}$.",
+      "Chọn A."
+    ],
+    "solution": {
+      "text": "$B = \\{5; 6\\} \\implies P(B) = \\dfrac{2}{6} = \\dfrac{1}{3}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Nhẩm siêu nhanh!",
+      "diagnostic_explanation": "Nhớ đọc kỹ \"lớn hơn $4$\" (không lấy mặt $4$!)."
+    }
+  },
+  {
+    "id": "v2_g10_b26_dr_2",
+    "type": "mcq",
+    "status": "published",
+    "topic_id": "g10-b26",
+    "stage": 1,
+    "metadata": {
+      "id6": "0D9H1-2",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 9,
+      "difficulty": "thong_hieu",
+      "content_focus": "xac_suat_co_dien",
+      "xp_reward": 12,
+      "source": "SGK KNTT 2026 - Bài 26",
+      "error_tags": [
+        "tinh_p_doi"
+      ],
+      "node_role": "drill"
+    },
+    "prompt": {
+      "text": "Biết xác suất của biến cố $A$ là $P(A) = 0,35$. Xác suất của biến cố đối $\\overline{A}$ bằng:",
+      "assets": []
+    },
+    "interaction_data": {
+      "layout": "grid",
+      "options": [
+        {
+          "id": "A",
+          "text": "$0,65$",
+          "is_true": true
+        },
+        {
+          "id": "B",
+          "text": "$0,35$",
+          "is_true": false
+        },
+        {
+          "id": "C",
+          "text": "$-0,35$",
+          "is_true": false
+        },
+        {
+          "id": "D",
+          "text": "$0,75$",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "$P(\\overline{A}) = 1 - P(A) = 1 - 0,35$.",
+      "Chọn A."
+    ],
+    "solution": {
+      "text": "$P(\\overline{A}) = 1 - 0,35 = 0,65$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác!",
+      "diagnostic_explanation": "Cẩn thận phép trừ nhẩm: $1 - 0,35 = 0,65$ (không phải $0,75$!)."
+    }
+  },
+  {
+    "id": "v2_g10_b26_dr_3",
+    "type": "mcq",
+    "status": "published",
+    "topic_id": "g10-b26",
+    "stage": 1,
+    "metadata": {
+      "id6": "0D9H1-3",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 9,
+      "difficulty": "thong_hieu",
+      "content_focus": "xac_suat_co_dien",
+      "xp_reward": 12,
+      "source": "SGK KNTT 2026 - Bài 26",
+      "error_tags": [
+        "khong_gian_mau_xuc_xac"
+      ],
+      "node_role": "drill"
+    },
+    "prompt": {
+      "text": "Gieo một con xúc xắc cân đối **$2$ lần liên tiếp**. Số phần tử $n(\\Omega)$ bằng:",
+      "assets": []
+    },
+    "interaction_data": {
+      "layout": "grid",
+      "options": [
+        {
+          "id": "A",
+          "text": "$36$",
+          "is_true": true
+        },
+        {
+          "id": "B",
+          "text": "$12$",
+          "is_true": false
+        },
+        {
+          "id": "C",
+          "text": "$21$",
+          "is_true": false
+        },
+        {
+          "id": "D",
+          "text": "$18$",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Theo quy tắc nhân: $6 \\times 6 = 36$.",
+      "Chọn A."
+    ],
+    "solution": {
+      "text": "$n(\\Omega) = 6 \\times 6 = 36$ cặp kết quả đồng khả năng $(i; j)$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác!",
+      "diagnostic_explanation": "Đừng nhầm gộp cặp $(1; 2)$ với $(2; 1)$ — phải giữ đủ $36$ cặp để đồng khả năng!"
+    }
+  },
+  {
+    "id": "v2_g10_b26_dr_4",
+    "type": "elimination_drill",
+    "status": "published",
+    "topic_id": "g10-b26",
+    "stage": 1,
+    "metadata": {
+      "id6": "0D9H1-4",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 9,
+      "difficulty": "thong_hieu",
+      "content_focus": "xac_suat_co_dien",
+      "xp_reward": 12,
+      "source": "SGK KNTT 2026 - Bài 26",
+      "error_tags": [
+        "khoang_gia_tri_xac_suat"
+      ],
+      "node_role": "drill"
+    },
+    "prompt": {
+      "text": "Hãy **loại bỏ $2$ con số chắc chắn KHÔNG thể** là xác suất của bất kì biến cố nào:",
+      "assets": []
+    },
+    "interaction_data": {
+      "eliminate_count": 2,
+      "options": [
+        {
+          "id": "o1",
+          "text": "$1,2$",
+          "is_obviously_wrong": true
+        },
+        {
+          "id": "o2",
+          "text": "$0,75$",
+          "is_obviously_wrong": false
+        },
+        {
+          "id": "o3",
+          "text": "$-0,3$",
+          "is_obviously_wrong": true
+        },
+        {
+          "id": "o4",
+          "text": "$0$",
+          "is_obviously_wrong": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Xác suất luôn thuộc đoạn $[0; 1]$.",
+      "Loại số $> 1$ và số $< 0$.",
+      "Chọn o1 và o3."
+    ],
+    "solution": {
+      "text": "Vì $0 \\le P(A) \\le 1$, hai giá trị $1,2$ và $-0,3$ chắc chắn sai.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Loại nhanh chính xác!",
+      "diagnostic_explanation": "Nhớ số $0$ (biến cố không thể) và số $1$ (biến cố chắc chắn) vẫn **hợp lệ**!"
+    }
+  },
+  {
+    "id": "v2_g10_b26_dr_5",
+    "type": "speed_match",
+    "status": "published",
+    "topic_id": "g10-b26",
+    "stage": 1,
+    "metadata": {
+      "id6": "0D9H1-5",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 9,
+      "difficulty": "thong_hieu",
+      "content_focus": "xac_suat_co_dien",
+      "xp_reward": 12,
+      "source": "SGK KNTT 2026 - Bài 26",
+      "error_tags": [
+        "dem_khong_gian_mau"
+      ],
+      "node_role": "drill"
+    },
+    "prompt": {
+      "text": "Ghép mỗi **phép thử ngẫu nhiên** với **số phần tử $n(\\Omega)$** tương ứng:",
+      "assets": []
+    },
+    "interaction_data": {
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "Gieo $1$ con xúc xắc",
+          "right": "$6$"
+        },
+        {
+          "id": "p2",
+          "left": "Tung $1$ đồng xu $3$ lần liên tiếp",
+          "right": "$8$"
+        },
+        {
+          "id": "p3",
+          "left": "Rút $1$ lá bài từ bộ bài Tây",
+          "right": "$52$"
+        },
+        {
+          "id": "p4",
+          "left": "Lấy ngẫu nhiên $2$ bi từ $5$ bi",
+          "right": "$10$"
+        }
+      ]
+    },
+    "socratic_hints": [
+      "p2: $2^3 = 8$. p4: $C_5^2 = 10$.",
+      "Ghép đúng 4 cặp."
+    ],
+    "solution": {
+      "text": "Kết quả: $6$, $8$, $52$, $10$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Ghép chuẩn xác 4/4!",
+      "diagnostic_explanation": "Tính đúng $n(\\Omega)$ là bước đầu tiên quyết định toàn bộ bài xác suất."
+    }
+  },
+  {
+    "id": "v2_g10_b26_dr_6",
+    "type": "mcq",
+    "status": "published",
+    "topic_id": "g10-b26",
+    "stage": 1,
+    "metadata": {
+      "id6": "0D9H1-6",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 9,
+      "difficulty": "thong_hieu",
+      "content_focus": "xac_suat_co_dien",
+      "xp_reward": 12,
+      "source": "SGK KNTT 2026 - Bài 26",
+      "error_tags": [
+        "xac_suat_rut_bi"
+      ],
+      "node_role": "drill"
+    },
+    "prompt": {
+      "text": "Một hộp chứa $3$ viên bi đỏ và $5$ viên bi xanh. Lấy ngẫu nhiên $1$ viên bi. Xác suất lấy được **bi đỏ** là:",
+      "assets": []
+    },
+    "interaction_data": {
+      "layout": "grid",
+      "options": [
+        {
+          "id": "A",
+          "text": "$\\dfrac{3}{8}$",
+          "is_true": true
+        },
+        {
+          "id": "B",
+          "text": "$\\dfrac{3}{5}$",
+          "is_true": false
+        },
+        {
+          "id": "C",
+          "text": "$\\dfrac{5}{8}$",
+          "is_true": false
+        },
+        {
+          "id": "D",
+          "text": "$\\dfrac{1}{3}$",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Tổng số bi là $3 + 5 = 8$ viên.",
+      "$P = \\dfrac{3}{8}$.",
+      "Chọn A."
+    ],
+    "solution": {
+      "text": "$n(\\Omega) = 8$, $n(A) = 3 \\implies P(A) = \\dfrac{3}{8}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! (Không bị nhầm mẫu số thành $5$).",
+      "diagnostic_explanation": "Mẫu số luôn là **tổng tất cả các bi trong hộp** ($3 + 5 = 8$)."
+    }
+  },
+  {
+    "id": "v2_g10_b26_dr_7",
+    "type": "mcq",
+    "status": "published",
+    "topic_id": "g10-b26",
+    "stage": 1,
+    "metadata": {
+      "id6": "0D9H1-7",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 9,
+      "difficulty": "thong_hieu",
+      "content_focus": "xac_suat_co_dien",
+      "xp_reward": 12,
+      "source": "SGK KNTT 2026 - Bài 26",
+      "error_tags": [
+        "xac_suat_so_nguyen_to"
+      ],
+      "node_role": "drill"
+    },
+    "prompt": {
+      "text": "Chọn ngẫu nhiên $1$ số trong tập $\\{1; 2; 3; \\dots; 10\\}$. Xác suất chọn được **số nguyên tố** là:",
+      "assets": []
+    },
+    "interaction_data": {
+      "layout": "grid",
+      "options": [
+        {
+          "id": "A",
+          "text": "$\\dfrac{2}{5}$",
+          "is_true": true
+        },
+        {
+          "id": "B",
+          "text": "$\\dfrac{1}{2}$",
+          "is_true": false
+        },
+        {
+          "id": "C",
+          "text": "$\\dfrac{3}{10}$",
+          "is_true": false
+        },
+        {
+          "id": "D",
+          "text": "$\\dfrac{3}{5}$",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Các số nguyên tố từ $1$ đến $10$ là $\\{2; 3; 5; 7\\}$ (số $1$ KHÔNG phải số nguyên tố!).",
+      "$P = \\dfrac{4}{10} = \\dfrac{2}{5}$.",
+      "Chọn A."
+    ],
+    "solution": {
+      "text": "Có $4$ số nguyên tố $\\{2; 3; 5; 7\\}$, nên $P = \\dfrac{4}{10} = \\dfrac{2}{5}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác! (Tránh ngay bẫy đếm nhầm số $1$ là số nguyên tố!).",
+      "diagnostic_explanation": "Ghi nhớ: **$1$ không phải số nguyên tố**, **$2$ là số nguyên tố chẵn duy nhất**!"
+    }
+  },
+  {
+    "id": "v2_g10_b26_p1_1",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g10-b26",
+    "stage": 2,
+    "metadata": {
+      "id6": "0D9H1-8",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 9,
+      "difficulty": "thong_hieu",
+      "content_focus": "xac_suat_co_dien",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Bài 26",
+      "error_tags": [
+        "tung_dong_xu_3_lan"
+      ],
+      "node_role": "practice_1"
+    },
+    "prompt": {
+      "text": "Tung một đồng xu cân đối **$3$ lần liên tiếp**. Tính xác suất của biến cố $A$: *\"Có đúng $2$ lần xuất hiện mặt ngửa\"*:",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Bài giải từng bước",
+        "lines": [
+          {
+            "label": "Bước 1",
+            "text": "Số phần tử không gian mẫu: $n(\\Omega) = 2^3 = \\placeholder[s1]{}$."
+          },
+          {
+            "label": "Bước 2",
+            "text": "Liệt kê biến cố $A = \\{NNS;\\; NSN;\\; SNN\\}$ $\\implies n(A) = \\placeholder[s2]{}$."
+          },
+          {
+            "label": "Kết luận",
+            "text": "Xác suất $P(A) = \\placeholder[s3]{}$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "8"
+            ],
+            "bank": [
+              "8",
+              "6",
+              "4",
+              "9"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "3"
+            ],
+            "bank": [
+              "3",
+              "2",
+              "4",
+              "6"
+            ]
+          },
+          "s3": {
+            "accepted": [
+              "\\dfrac{3}{8}"
+            ],
+            "bank": [
+              "\\dfrac{3}{8}",
+              "\\dfrac{1}{2}",
+              "\\dfrac{1}{4}",
+              "\\dfrac{5}{8}"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Mỗi lần có $2$ kết quả (S, N) nên $n(\\Omega) = 8$.",
+      "Chọn $1$ vị trí cho mặt Sấp trong $3$ lần tung có $3$ kết quả.",
+      "$P(A) = \\dfrac{3}{8}$."
+    ],
+    "solution": {
+      "text": "$n(\\Omega) = 8$, $A = \\{NNS; NSN; SNN\\}$ ($n(A) = 3$) $\\implies P(A) = \\dfrac{3}{8}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác!",
+      "diagnostic_explanation": "Cũng tính nhanh bằng tổ hợp: $n(A) = C_3^2 = 3$!"
+    }
+  },
+  {
+    "id": "v2_g10_b26_p1_2",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g10-b26",
+    "stage": 2,
+    "metadata": {
+      "id6": "0D9H1-9",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 9,
+      "difficulty": "thong_hieu",
+      "content_focus": "xac_suat_co_dien",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Bài 26",
+      "error_tags": [
+        "xuc_xac_tong_7"
+      ],
+      "node_role": "practice_1"
+    },
+    "prompt": {
+      "text": "Gieo một con xúc xắc cân đối $2$ lần liên tiếp. Tính xác suất để **tổng số chấm hai lần bằng $7$**:",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Bài giải từng bước",
+        "lines": [
+          {
+            "label": "Bước 1",
+            "text": "Không gian mẫu có $n(\\Omega) = 6 \\cdot 6 = \\placeholder[s1]{}$."
+          },
+          {
+            "label": "Bước 2",
+            "text": "Liệt kê các cặp tổng $7$: $(1;6), (2;5), (3;4), (4;3), (5;2), (6;1)$ $\\implies n(A) = \\placeholder[s2]{}$."
+          },
+          {
+            "label": "Kết luận",
+            "text": "Xác suất $P(A) = \\dfrac{6}{36} = \\placeholder[s3]{}$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "36"
+            ],
+            "bank": [
+              "36",
+              "12",
+              "21",
+              "18"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "6"
+            ],
+            "bank": [
+              "6",
+              "3",
+              "5",
+              "7"
+            ]
+          },
+          "s3": {
+            "accepted": [
+              "\\dfrac{1}{6}"
+            ],
+            "bank": [
+              "\\dfrac{1}{6}",
+              "\\dfrac{1}{12}",
+              "\\dfrac{7}{36}",
+              "\\dfrac{1}{3}"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Tổng $7$ là tổng có **nhiều cặp nhất** khi gieo $2$ xúc xắc ($6$ cặp).",
+      "Rút gọn $\\dfrac{6}{36} = \\dfrac{1}{6}$.",
+      "Điền đủ 3 ô."
+    ],
+    "solution": {
+      "text": "$n(\\Omega) = 36$, $n(A) = 6 \\implies P(A) = \\dfrac{6}{36} = \\dfrac{1}{6}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác!",
+      "diagnostic_explanation": "Mẹo: cặp $(3; 4)$ và $(4; 3)$ là $2$ kết quả **khác nhau**!"
+    }
+  },
+  {
+    "id": "v2_g10_b26_p1_3",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g10-b26",
+    "stage": 2,
+    "metadata": {
+      "id6": "0D9H1-10",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 9,
+      "difficulty": "thong_hieu",
+      "content_focus": "xac_suat_co_dien",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Bài 26",
+      "error_tags": [
+        "xuc_xac_giong_nhau"
+      ],
+      "node_role": "practice_1"
+    },
+    "prompt": {
+      "text": "Gieo một con xúc xắc cân đối $2$ lần liên tiếp. Tính xác suất để **hai lần xuất hiện cùng số chấm**:",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Bài giải từng bước",
+        "lines": [
+          {
+            "label": "Bước 1",
+            "text": "Ta có $n(\\Omega) = 36$."
+          },
+          {
+            "label": "Bước 2",
+            "text": "Các cặp cùng số chấm: $(1;1), (2;2), (3;3), (4;4), (5;5), (6;6)$ $\\implies n(A) = \\placeholder[s1]{}$."
+          },
+          {
+            "label": "Kết luận",
+            "text": "Xác suất $P(A) = \\placeholder[s2]{}$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "6"
+            ],
+            "bank": [
+              "6",
+              "1",
+              "12",
+              "3"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "\\dfrac{1}{6}"
+            ],
+            "bank": [
+              "\\dfrac{1}{6}",
+              "\\dfrac{1}{36}",
+              "\\dfrac{1}{3}",
+              "\\dfrac{1}{12}"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Có đúng $6$ cặp \"kép\" từ $(1;1)$ đến $(6;6)$.",
+      "$P = \\dfrac{6}{36} = \\dfrac{1}{6}$.",
+      "Điền đủ 2 ô."
+    ],
+    "solution": {
+      "text": "$n(A) = 6$, $n(\\Omega) = 36 \\implies P(A) = \\dfrac{1}{6}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác!",
+      "diagnostic_explanation": "Hiểu trực quan: lần $1$ ra gì cũng được, xác suất lần $2$ khớp lại đúng bằng $\\dfrac{1}{6}$!"
+    }
+  },
+  {
+    "id": "v2_g10_b26_p1_4",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g10-b26",
+    "stage": 2,
+    "metadata": {
+      "id6": "0D9H1-11",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 9,
+      "difficulty": "thong_hieu",
+      "content_focus": "xac_suat_co_dien",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Bài 26",
+      "error_tags": [
+        "xac_suat_lay_2_bi"
+      ],
+      "node_role": "practice_1"
+    },
+    "prompt": {
+      "text": "Một hộp chứa $4$ bi đỏ và $6$ bi xanh. Lấy ngẫu nhiên đồng thời $2$ bi. Tính xác suất để **$2$ bi lấy ra đều màu đỏ**:",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Bài giải từng bước",
+        "lines": [
+          {
+            "label": "Bước 1",
+            "text": "Lấy đồng thời $2$ bi từ $10$ bi: $n(\\Omega) = C_{10}^2 = \\placeholder[s1]{}$."
+          },
+          {
+            "label": "Bước 2",
+            "text": "Lấy $2$ bi đỏ từ $4$ bi đỏ: $n(A) = C_4^2 = \\placeholder[s2]{}$."
+          },
+          {
+            "label": "Kết luận",
+            "text": "Xác suất $P(A) = \\dfrac{6}{45} = \\placeholder[s3]{}$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "45"
+            ],
+            "bank": [
+              "45",
+              "90",
+              "20",
+              "100"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "6"
+            ],
+            "bank": [
+              "6",
+              "12",
+              "4",
+              "8"
+            ]
+          },
+          "s3": {
+            "accepted": [
+              "\\dfrac{2}{15}"
+            ],
+            "bank": [
+              "\\dfrac{2}{15}",
+              "\\dfrac{1}{15}",
+              "\\dfrac{4}{15}",
+              "\\dfrac{6}{25}"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Lấy đồng thời (không thứ tự) $\\to$ dùng tổ hợp $C$.",
+      "$C_{10}^2 = 45$, $C_4^2 = 6$.",
+      "Rút gọn $\\dfrac{6}{45}$ chia cả tử và mẫu cho $3$ được $\\dfrac{2}{15}$."
+    ],
+    "solution": {
+      "text": "$n(\\Omega) = C_{10}^2 = 45$, $n(A) = C_4^2 = 6 \\implies P(A) = \\dfrac{6}{45} = \\dfrac{2}{15}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác!",
+      "diagnostic_explanation": "Luôn **rút gọn phân số tối giản** ở bước kết luận!"
+    }
+  },
+  {
+    "id": "v2_g10_b26_p1_5",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g10-b26",
+    "stage": 2,
+    "metadata": {
+      "id6": "0D9H1-12",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 9,
+      "difficulty": "thong_hieu",
+      "content_focus": "xac_suat_co_dien",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Bài 26",
+      "error_tags": [
+        "xac_suat_chia_het_5"
+      ],
+      "node_role": "practice_1"
+    },
+    "prompt": {
+      "text": "Chọn ngẫu nhiên $1$ số tự nhiên có $2$ chữ số (từ $10$ đến $99$). Tính xác suất chọn được số **chia hết cho $5$**:",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Bài giải từng bước",
+        "lines": [
+          {
+            "label": "Bước 1",
+            "text": "Số lượng số có $2$ chữ số: $n(\\Omega) = 99 - 10 + 1 = \\placeholder[s1]{}$."
+          },
+          {
+            "label": "Bước 2",
+            "text": "Số chia hết cho $5$ (từ $10$ đến $95$): $n(A) = \\dfrac{95 - 10}{5} + 1 = \\placeholder[s2]{}$."
+          },
+          {
+            "label": "Kết luận",
+            "text": "Xác suất $P(A) = \\dfrac{18}{90} = \\placeholder[s3]{}$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "90"
+            ],
+            "bank": [
+              "90",
+              "89",
+              "100",
+              "99"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "18"
+            ],
+            "bank": [
+              "18",
+              "17",
+              "19",
+              "20"
+            ]
+          },
+          "s3": {
+            "accepted": [
+              "\\dfrac{1}{5}"
+            ],
+            "bank": [
+              "\\dfrac{1}{5}",
+              "\\dfrac{1}{6}",
+              "\\dfrac{2}{9}",
+              "\\dfrac{1}{10}"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Công thức đếm số phần tử dãy cách đều: $\\dfrac{\\text{cuối} - \\text{đầu}}{\\text{bước nhảy}} + 1$.",
+      "Có $90$ số có $2$ chữ số và $18$ số chia hết cho $5$.",
+      "$\\dfrac{18}{90} = \\dfrac{1}{5}$."
+    ],
+    "solution": {
+      "text": "$n(\\Omega) = 90$, $n(A) = 18 \\implies P(A) = \\dfrac{18}{90} = \\dfrac{1}{5}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! (Cũng thấy ngay cứ $5$ số liên tiếp có đúng $1$ số chia hết cho $5$).",
+      "diagnostic_explanation": "Nhớ cộng **$+1$** khi đếm số trong đoạn $[10; 99]$!"
+    }
+  },
+  {
+    "id": "v2_g10_b26_p1_6",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g10-b26",
+    "stage": 2,
+    "metadata": {
+      "id6": "0D9V1-1",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 9,
+      "difficulty": "van_dung",
+      "content_focus": "xac_suat_co_dien",
+      "xp_reward": 16,
+      "source": "SGK KNTT 2026 - Bài 26",
+      "error_tags": [
+        "xuc_xac_lon_hon"
+      ],
+      "node_role": "practice_1"
+    },
+    "prompt": {
+      "text": "Gieo một con xúc xắc cân đối $2$ lần liên tiếp. Tính xác suất để **số chấm lần $1$ lớn hơn số chấm lần $2$**:",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Bài giải từng bước",
+        "lines": [
+          {
+            "label": "Bước 1",
+            "text": "Trong $36$ cặp kết quả, có $6$ cặp **bằng nhau**, còn lại $\\placeholder[s1]{}$ cặp khác nhau."
+          },
+          {
+            "label": "Bước 2",
+            "text": "Vì tính đối xứng, số cặp (lần $1 >$ lần $2$) bằng số cặp (lần $1 <$ lần $2$): $n(A) = \\dfrac{30}{2} = \\placeholder[s2]{}$."
+          },
+          {
+            "label": "Kết luận",
+            "text": "Xác suất $P(A) = \\dfrac{15}{36} = \\placeholder[s3]{}$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "30"
+            ],
+            "bank": [
+              "30",
+              "36",
+              "24",
+              "15"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "15"
+            ],
+            "bank": [
+              "15",
+              "18",
+              "12",
+              "21"
+            ]
+          },
+          "s3": {
+            "accepted": [
+              "\\dfrac{5}{12}"
+            ],
+            "bank": [
+              "\\dfrac{5}{12}",
+              "\\dfrac{1}{2}",
+              "\\dfrac{1}{3}",
+              "\\dfrac{7}{12}"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Dùng đối xứng thông minh thay vì liệt kê $15$ cặp!",
+      "Bỏ $6$ cặp bằng nhau còn $30$ cặp; đúng một nửa có lần $1 >$ lần $2$.",
+      "$\\dfrac{15}{36} = \\dfrac{5}{12}$."
+    ],
+    "solution": {
+      "text": "$n(A) = \\dfrac{36 - 6}{2} = 15 \\implies P(A) = \\dfrac{15}{36} = \\dfrac{5}{12}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Rất thông minh! Tư duy đối xứng giải xong bài trong 10 giây.",
+      "diagnostic_explanation": "Cũng tính được bằng $C_6^2 = 15$ (chọn $2$ số phân biệt, số lớn gán lần $1$, số nhỏ gán lần $2$)!"
+    }
+  },
+  {
+    "id": "v2_g10_b26_p1_7",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g10-b26",
+    "stage": 2,
+    "metadata": {
+      "id6": "0D9V1-2",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 9,
+      "difficulty": "van_dung",
+      "content_focus": "xac_suat_co_dien",
+      "xp_reward": 16,
+      "source": "SGK KNTT 2026 - Bài 26",
+      "error_tags": [
+        "xac_suat_khong_trung"
+      ],
+      "node_role": "practice_1"
+    },
+    "prompt": {
+      "text": "Rút ngẫu nhiên $1$ lá bài từ bộ bài Tây $52$ lá. Tính xác suất rút được **lá Át hoặc lá chất Bích**:",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Bài giải từng bước",
+        "lines": [
+          {
+            "label": "Bước 1",
+            "text": "Có $4$ lá Át và $13$ lá chất Bích, trong đó có $\\placeholder[s1]{}$ lá bị đếm trùng (lá Át Bích)."
+          },
+          {
+            "label": "Bước 2",
+            "text": "Số lá thuận lợi là $n(A) = 4 + 13 - 1 = \\placeholder[s2]{}$."
+          },
+          {
+            "label": "Kết luận",
+            "text": "Xác suất $P(A) = \\dfrac{16}{52} = \\placeholder[s3]{}$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "1"
+            ],
+            "bank": [
+              "1",
+              "2",
+              "4",
+              "0"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "16"
+            ],
+            "bank": [
+              "16",
+              "17",
+              "15",
+              "13"
+            ]
+          },
+          "s3": {
+            "accepted": [
+              "\\dfrac{4}{13}"
+            ],
+            "bank": [
+              "\\dfrac{4}{13}",
+              "\\dfrac{17}{52}",
+              "\\dfrac{1}{4}",
+              "\\dfrac{3}{13}"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Cẩn thận lá **Át Bích** nằm trong cả nhóm Át lẫn nhóm Bích!",
+      "Dùng công thức bù trừ: $4 + 13 - 1 = 16$.",
+      "Rút gọn $\\dfrac{16}{52}$ chia cho $4$ được $\\dfrac{4}{13}$."
+    ],
+    "solution": {
+      "text": "$n(A) = 4 + 13 - 1 = 16 \\implies P(A) = \\dfrac{16}{52} = \\dfrac{4}{13}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác! (Thoát ngoạn mục bẫy đếm trùng lá Át Bích!).",
+      "diagnostic_explanation": "Gặp chữ \"**hoặc**\" khi hai tập có phần chung: luôn nhớ **$n(A \\cup B) = n(A) + n(B) - n(A \\cap B)$**!"
+    }
+  },
+  {
+    "id": "v2_g10_b26_s2_1",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g10-b26",
+    "stage": 2,
+    "metadata": {
+      "id6": "0D9H1-13",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 9,
+      "difficulty": "thong_hieu",
+      "content_focus": "xac_suat_co_dien",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Bài 26",
+      "error_tags": [
+        "bien_co_doi_dong_xu"
+      ]
+    },
+    "prompt": {
+      "text": "Tung một đồng xu cân đối $3$ lần liên tiếp. Dùng **biến cố đối**, tính xác suất để có **ít nhất $1$ lần mặt sấp**:",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Bài giải từng bước",
+        "lines": [
+          {
+            "label": "Bước 1",
+            "text": "Biến cố đối $\\overline{A}$: *\"cả $3$ lần đều mặt ngửa\"*, chỉ có $\\placeholder[s1]{}$ kết quả ($NNN$)."
+          },
+          {
+            "label": "Bước 2",
+            "text": "Suy ra $P(\\overline{A}) = \\dfrac{1}{8}$."
+          },
+          {
+            "label": "Kết luận",
+            "text": "Vậy $P(A) = 1 - \\dfrac{1}{8} = \\placeholder[s2]{}$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "1"
+            ],
+            "bank": [
+              "1",
+              "3",
+              "2",
+              "4"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "\\dfrac{7}{8}"
+            ],
+            "bank": [
+              "\\dfrac{7}{8}",
+              "\\dfrac{1}{8}",
+              "\\dfrac{3}{4}",
+              "\\dfrac{5}{8}"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Phủ định của \"ít nhất $1$ mặt sấp\" là \"cả $3$ lần đều ngửa\".",
+      "$1 - \\dfrac{1}{8} = \\dfrac{7}{8}$.",
+      "Điền đủ 2 ô."
+    ],
+    "solution": {
+      "text": "$P(\\overline{A}) = \\dfrac{1}{8} \\implies P(A) = 1 - \\dfrac{1}{8} = \\dfrac{7}{8}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác!",
+      "diagnostic_explanation": "Cứ thấy \"**ít nhất $1$**\" là bật ngay công thức $1 - P(\\overline{A})$!"
+    }
+  },
+  {
+    "id": "v2_g10_b26_s2_2",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g10-b26",
+    "stage": 2,
+    "metadata": {
+      "id6": "0D9V1-3",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 9,
+      "difficulty": "van_dung",
+      "content_focus": "xac_suat_co_dien",
+      "xp_reward": 16,
+      "source": "SGK KNTT 2026 - Bài 26",
+      "error_tags": [
+        "bien_co_doi_xuc_xac"
+      ]
+    },
+    "prompt": {
+      "text": "Gieo một con xúc xắc cân đối $2$ lần liên tiếp. Tính xác suất để có **ít nhất $1$ lần xuất hiện mặt $6$ chấm**:",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Bài giải từng bước",
+        "lines": [
+          {
+            "label": "Bước 1",
+            "text": "Biến cố đối $\\overline{A}$: *\"cả $2$ lần đều không ra mặt $6$\"* $\\implies n(\\overline{A}) = 5 \\cdot 5 = \\placeholder[s1]{}$."
+          },
+          {
+            "label": "Bước 2",
+            "text": "Do $n(\\Omega) = 36$, ta có $P(\\overline{A}) = \\dfrac{25}{36}$."
+          },
+          {
+            "label": "Kết luận",
+            "text": "Vậy $P(A) = 1 - \\dfrac{25}{36} = \\placeholder[s2]{}$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "25"
+            ],
+            "bank": [
+              "25",
+              "11",
+              "30",
+              "20"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "\\dfrac{11}{36}"
+            ],
+            "bank": [
+              "\\dfrac{11}{36}",
+              "\\dfrac{1}{3}",
+              "\\dfrac{12}{36}",
+              "\\dfrac{25}{36}"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Mỗi lần không ra $6$ có $5$ cách ($1, 2, 3, 4, 5$).",
+      "$n(\\overline{A}) = 25 \\implies P(A) = \\dfrac{36 - 25}{36} = \\dfrac{11}{36}$.",
+      "Điền đủ 2 ô."
+    ],
+    "solution": {
+      "text": "$n(\\overline{A}) = 5 \\cdot 5 = 25 \\implies P(A) = 1 - \\dfrac{25}{36} = \\dfrac{11}{36}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác! (Tránh ngay bẫy cộng $\\dfrac{1}{6} + \\dfrac{1}{6} = \\dfrac{12}{36}$ do trùng cặp $(6; 6)$!).",
+      "diagnostic_explanation": "Đáp số đúng là $\\dfrac{11}{36}$ chứ không phải $\\dfrac{12}{36}$!"
+    }
+  },
+  {
+    "id": "v2_g10_b26_s2_3",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g10-b26",
+    "stage": 2,
+    "metadata": {
+      "id6": "0D9V1-4",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 9,
+      "difficulty": "van_dung",
+      "content_focus": "xac_suat_co_dien",
+      "xp_reward": 16,
+      "source": "SGK KNTT 2026 - Bài 26",
+      "error_tags": [
+        "bien_co_doi_san_pham"
+      ]
+    },
+    "prompt": {
+      "text": "Một hộp có $5$ sản phẩm tốt và $3$ sản phẩm lỗi. Lấy ngẫu nhiên $2$ sản phẩm. Tính xác suất để có **ít nhất $1$ sản phẩm tốt**:",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Bài giải từng bước",
+        "lines": [
+          {
+            "label": "Bước 1",
+            "text": "Không gian mẫu: $n(\\Omega) = C_8^2 = \\placeholder[s1]{}$."
+          },
+          {
+            "label": "Bước 2",
+            "text": "Biến cố đối $\\overline{A}$ (*\"cả $2$ đều lỗi\"*): $n(\\overline{A}) = C_3^2 = \\placeholder[s2]{}$."
+          },
+          {
+            "label": "Kết luận",
+            "text": "Vậy $P(A) = 1 - \\dfrac{3}{28} = \\placeholder[s3]{}$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "28"
+            ],
+            "bank": [
+              "28",
+              "56",
+              "15",
+              "24"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "3"
+            ],
+            "bank": [
+              "3",
+              "6",
+              "1",
+              "10"
+            ]
+          },
+          "s3": {
+            "accepted": [
+              "\\dfrac{25}{28}"
+            ],
+            "bank": [
+              "\\dfrac{25}{28}",
+              "\\dfrac{3}{28}",
+              "\\dfrac{22}{28}",
+              "\\dfrac{5}{7}"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Dùng biến cố đối: không có sản phẩm tốt nào nghĩa là cả $2$ đều lỗi ($C_3^2 = 3$).",
+      "$1 - \\dfrac{3}{28} = \\dfrac{25}{28}$.",
+      "Điền đủ 3 ô."
+    ],
+    "solution": {
+      "text": "$n(\\Omega) = C_8^2 = 28$, $n(\\overline{A}) = C_3^2 = 3 \\implies P(A) = 1 - \\dfrac{3}{28} = \\dfrac{25}{28}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác!",
+      "diagnostic_explanation": "Lấy ít nhất $1$ tốt trong bài toán kiểm định chất lượng luôn giải bằng biến cố đối!"
+    }
+  },
+  {
+    "id": "v2_g10_b26_s2_4",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g10-b26",
+    "stage": 2,
+    "metadata": {
+      "id6": "0D9V1-5",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 9,
+      "difficulty": "van_dung",
+      "content_focus": "xac_suat_co_dien",
+      "xp_reward": 16,
+      "source": "SGK KNTT 2026 - Bài 26",
+      "error_tags": [
+        "xac_suat_chia_het_2_5"
+      ]
+    },
+    "prompt": {
+      "text": "Chọn ngẫu nhiên $1$ số trong tập $\\{1; 2; \\dots; 20\\}$. Tính xác suất số đó **chia hết cho $2$ hoặc $5$**:",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Bài giải từng bước",
+        "lines": [
+          {
+            "label": "Bước 1",
+            "text": "Số bội của $2$ là $10$; số bội của $5$ là $4$; số bội của cả $2$ và $5$ (tức bội $10$) là $\\placeholder[s1]{}$."
+          },
+          {
+            "label": "Bước 2",
+            "text": "Áp dụng bù trừ: $n(A) = 10 + 4 - 2 = \\placeholder[s2]{}$."
+          },
+          {
+            "label": "Kết luận",
+            "text": "Xác suất $P(A) = \\dfrac{12}{20} = \\placeholder[s3]{}$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "2"
+            ],
+            "bank": [
+              "2",
+              "1",
+              "4",
+              "0"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "12"
+            ],
+            "bank": [
+              "12",
+              "14",
+              "10",
+              "16"
+            ]
+          },
+          "s3": {
+            "accepted": [
+              "\\dfrac{3}{5}"
+            ],
+            "bank": [
+              "\\dfrac{3}{5}",
+              "\\dfrac{7}{10}",
+              "\\dfrac{1}{2}",
+              "\\dfrac{2}{5}"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Trong $1..20$, có đúng $2$ số vừa chia hết $2$ vừa chia hết $5$: $10$ và $20$.",
+      "$10 + 4 - 2 = 12$.",
+      "$\\dfrac{12}{20} = \\dfrac{3}{5}$."
+    ],
+    "solution": {
+      "text": "$n(A) = 10 + 4 - 2 = 12 \\implies P(A) = \\dfrac{12}{20} = \\dfrac{3}{5}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác! (Trừ đúng $2$ số $10, 20$ bị đếm lặp).",
+      "diagnostic_explanation": "Khi gặp \"chia hết cho $a$ **hoặc** $b$\", luôn trừ phần chia hết cho $\\text{BCNN}(a, b)$!"
+    }
+  },
+  {
+    "id": "v2_g10_b26_s2_5",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g10-b26",
+    "stage": 2,
+    "metadata": {
+      "id6": "0D9V1-6",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 9,
+      "difficulty": "van_dung",
+      "content_focus": "xac_suat_co_dien",
+      "xp_reward": 16,
+      "source": "SGK KNTT 2026 - Bài 26",
+      "error_tags": [
+        "xuc_xac_tich_chan"
+      ]
+    },
+    "prompt": {
+      "text": "Gieo một con xúc xắc cân đối $2$ lần liên tiếp. Tính xác suất để **tích số chấm của hai lần là số chẵn**:",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Bài giải từng bước",
+        "lines": [
+          {
+            "label": "Bước 1",
+            "text": "Tích hai số là số **lẻ** $\\iff$ **cả hai số đều lẻ**."
+          },
+          {
+            "label": "Bước 2",
+            "text": "Số cặp cả hai đều lẻ: $n(\\overline{A}) = 3 \\cdot 3 = \\placeholder[s1]{}$."
+          },
+          {
+            "label": "Kết luận",
+            "text": "Xác suất tích chẵn: $P(A) = 1 - \\dfrac{9}{36} = \\placeholder[s2]{}$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "9"
+            ],
+            "bank": [
+              "9",
+              "6",
+              "18",
+              "12"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "\\dfrac{3}{4}"
+            ],
+            "bank": [
+              "\\dfrac{3}{4}",
+              "\\dfrac{1}{2}",
+              "\\dfrac{1}{4}",
+              "\\dfrac{2}{3}"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Các mặt lẻ: $\\{1; 3; 5\\}$ ($3$ mặt mỗi lần).",
+      "$n(\\overline{A}) = 3 \\cdot 3 = 9 \\implies P(\\overline{A}) = \\dfrac{9}{36} = \\dfrac{1}{4}$.",
+      "$P(A) = 1 - \\dfrac{1}{4} = \\dfrac{3}{4}$."
+    ],
+    "solution": {
+      "text": "$n(\\overline{A}) = 9 \\implies P(A) = 1 - \\dfrac{9}{36} = \\dfrac{3}{4}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! (Tích dễ ra chẵn hơn lẻ rất nhiều: $75\\%$ vs $25\\%$!).",
+      "diagnostic_explanation": "Bài toán \"tích chẵn\" luôn giải cực gọn qua biến cố đối \"**tích lẻ** (tất cả đều lẻ)\"!"
+    }
+  },
+  {
+    "id": "v2_g10_b26_s2_6",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g10-b26",
+    "stage": 2,
+    "metadata": {
+      "id6": "0D9H1-14",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 9,
+      "difficulty": "thong_hieu",
+      "content_focus": "xac_suat_co_dien",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Bài 26",
+      "error_tags": [
+        "xac_suat_chon_nam_nu"
+      ]
+    },
+    "prompt": {
+      "text": "Một tổ học sinh gồm $4$ nam và $3$ nữ. Chọn ngẫu nhiên $2$ bạn đi trực nhật. Tính xác suất chọn được **$1$ nam và $1$ nữ**:",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Bài giải từng bước",
+        "lines": [
+          {
+            "label": "Bước 1",
+            "text": "Số cách chọn $2$ bạn bất kì từ $7$ bạn: $n(\\Omega) = C_7^2 = \\placeholder[s1]{}$."
+          },
+          {
+            "label": "Bước 2",
+            "text": "Số cách chọn $1$ nam và $1$ nữ: $n(A) = 4 \\cdot 3 = \\placeholder[s2]{}$."
+          },
+          {
+            "label": "Kết luận",
+            "text": "Xác suất $P(A) = \\dfrac{12}{21} = \\placeholder[s3]{}$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "21"
+            ],
+            "bank": [
+              "21",
+              "42",
+              "12",
+              "14"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "12"
+            ],
+            "bank": [
+              "12",
+              "7",
+              "24",
+              "6"
+            ]
+          },
+          "s3": {
+            "accepted": [
+              "\\dfrac{4}{7}"
+            ],
+            "bank": [
+              "\\dfrac{4}{7}",
+              "\\dfrac{2}{7}",
+              "\\dfrac{3}{7}",
+              "\\dfrac{12}{42}"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "$C_7^2 = 21$.",
+      "Chọn $1$ nam ($4$) và $1$ nữ ($3$): $12$ cách.",
+      "Rút gọn $\\dfrac{12}{21}$ chia cho $3$ được $\\dfrac{4}{7}$."
+    ],
+    "solution": {
+      "text": "$n(\\Omega) = 21$, $n(A) = 12 \\implies P(A) = \\dfrac{12}{21} = \\dfrac{4}{7}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác!",
+      "diagnostic_explanation": "Mẹo kiểm tra: $P(2\\text{ nam}) = \\dfrac{6}{21}$, $P(2\\text{ nữ}) = \\dfrac{3}{21}$, cộng lại $\\dfrac{6+3+12}{21} = 1$!"
+    }
+  },
+  {
+    "id": "v2_g10_b26_s2_7",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g10-b26",
+    "stage": 2,
+    "metadata": {
+      "id6": "0D9V1-7",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 9,
+      "difficulty": "van_dung",
+      "content_focus": "xac_suat_co_dien",
+      "xp_reward": 18,
+      "source": "SGK KNTT 2026 - Bài 26",
+      "error_tags": [
+        "xuc_xac_tong_khong_nho_hon_10"
+      ]
+    },
+    "prompt": {
+      "text": "Gieo một con xúc xắc cân đối $2$ lần liên tiếp. Tính xác suất để **tổng số chấm không nhỏ hơn $10$**:",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Chốt chặng (Proof Gate)",
+        "lines": [
+          {
+            "label": "Bước 1",
+            "text": "Không nhỏ hơn $10$ nghĩa là tổng $\\in \\{10; 11; 12\\}$."
+          },
+          {
+            "label": "Bước 2",
+            "text": "Tổng $10$: $3$ cặp; tổng $11$: $2$ cặp; tổng $12$: $1$ cặp $\\implies n(A) = \\placeholder[s1]{}$."
+          },
+          {
+            "label": "Kết luận",
+            "text": "Xác suất $P(A) = \\dfrac{6}{36} = \\placeholder[s2]{}$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "6"
+            ],
+            "bank": [
+              "6",
+              "3",
+              "5",
+              "9"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "\\dfrac{1}{6}"
+            ],
+            "bank": [
+              "\\dfrac{1}{6}",
+              "\\dfrac{1}{12}",
+              "\\dfrac{1}{9}",
+              "\\dfrac{5}{36}"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Tổng $10$: $(4;6), (5;5), (6;4)$ ($3$ cặp). Tổng $11$: $(5;6), (6;5)$ ($2$ cặp). Tổng $12$: $(6;6)$ ($1$ cặp).",
+      "$3 + 2 + 1 = 6$.",
+      "$\\dfrac{6}{36} = \\dfrac{1}{6}$."
+    ],
+    "solution": {
+      "text": "$n(A) = 3 + 2 + 1 = 6$, $n(\\Omega) = 36 \\implies P(A) = \\dfrac{6}{36} = \\dfrac{1}{6}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Tuyệt vời! Vượt qua Proof Gate Chặng 4!",
+      "diagnostic_explanation": "Lưu ý \"**không nhỏ hơn $10$**\" là $\\ge 10$ (lấy cả tổng $10$!)."
+    }
+  },
+  {
+    "id": "v2_g10_b26_s3_1",
+    "type": "spot_the_mistake",
+    "status": "published",
+    "topic_id": "g10-b26",
+    "stage": 3,
+    "metadata": {
+      "id6": "0D9V1-8",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 9,
+      "difficulty": "van_dung",
+      "content_focus": "xac_suat_co_dien",
+      "xp_reward": 20,
+      "source": "SGK KNTT 2026 - Bài 26",
+      "error_tags": [
+        "khong_dong_kha_nang"
+      ]
+    },
+    "prompt": {
+      "text": "Bạn An tung $2$ đồng xu cân đối để tính xác suất được *$1$ sấp, $1$ ngửa*. **Bài giải này sai từ bước nào?**",
+      "assets": []
+    },
+    "interaction_data": {
+      "mistake_line_id": "l1",
+      "solution_lines": [
+        {
+          "id": "l1",
+          "content": "Bước 1: Không gian mẫu $\\Omega = \\{2\\text{ sấp};\\; 1\\text{ sấp } 1\\text{ ngửa};\\; 2\\text{ ngửa}\\}$, nên $n(\\Omega) = 3$."
+        },
+        {
+          "id": "l2",
+          "content": "Bước 2: Biến cố $A$ chỉ có $1$ kết quả ($1$ sấp $1$ ngửa) nên $n(A) = 1$."
+        },
+        {
+          "id": "l3",
+          "content": "Bước 3: Kết luận $P(A) = \\dfrac{1}{3}$."
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Các phần tử trong $\\Omega = \\{2S; 1S1N; 2N\\}$ có **đồng khả năng** không?",
+      "Không! Phải liệt kê $\\Omega = \\{SS; SN; NS; NN\\}$ ($4$ kết quả đồng khả năng)!",
+      "Sai ngay từ Bước 1."
+    ],
+    "solution": {
+      "text": "Bước 1 chọn không gian mẫu **không đồng khả năng**. Đúng phải là $\\Omega = \\{SS; SN; NS; NN\\}$ ($n(\\Omega)=4$), $A = \\{SN; NS\\}$ ($n(A)=2$) $\\implies P(A) = \\dfrac{1}{2}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Mắt tinh lắm! (Lỗi sai kinh điển nhất trong lịch sử xác suất!).",
+      "diagnostic_explanation": "Chỉ được chia $\\dfrac{n(A)}{n(\\Omega)}$ khi các phần tử trong $\\Omega$ **hoàn toàn đồng khả năng**!"
+    }
+  },
+  {
+    "id": "v2_g10_b26_s3_2",
+    "type": "spot_the_mistake",
+    "status": "published",
+    "topic_id": "g10-b26",
+    "stage": 3,
+    "metadata": {
+      "id6": "0D9V1-9",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 9,
+      "difficulty": "van_dung",
+      "content_focus": "xac_suat_co_dien",
+      "xp_reward": 20,
+      "source": "SGK KNTT 2026 - Bài 26",
+      "error_tags": [
+        "dem_trung_bien_co"
+      ]
+    },
+    "prompt": {
+      "text": "Bạn Bình tính xác suất rút ngẫu nhiên $1$ lá bài được **lá Át hoặc lá chất Bích** từ bộ bài $52$ lá. **Bài giải này sai từ bước nào?**",
+      "assets": []
+    },
+    "interaction_data": {
+      "mistake_line_id": "l2",
+      "solution_lines": [
+        {
+          "id": "l1",
+          "content": "Bước 1: Bộ bài có $4$ lá Át và $13$ lá chất Bích."
+        },
+        {
+          "id": "l2",
+          "content": "Bước 2: Số kết quả thuận lợi là $n(A) = 4 + 13 = 17$."
+        },
+        {
+          "id": "l3",
+          "content": "Bước 3: Kết luận $P(A) = \\dfrac{17}{52}$."
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Lá **Át Bích** đã bị đếm mấy lần ở Bước 2?",
+      "Bị đếm **$2$ lần** (vừa trong $4$ lá Át, vừa trong $13$ lá Bích)!",
+      "Sai từ Bước 2."
+    ],
+    "solution": {
+      "text": "Bước 2 quên trừ $1$ lá Át Bích bị đếm trùng. Đáp án đúng là $n(A) = 4 + 13 - 1 = 16 \\implies P(A) = \\dfrac{16}{52} = \\dfrac{4}{13}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác!",
+      "diagnostic_explanation": "Luôn kiểm tra xem hai nhóm có **phần tử giao nhau** không trước khi cộng!"
+    }
+  },
+  {
+    "id": "v2_g10_b26_s3_3",
+    "type": "spot_the_mistake",
+    "status": "published",
+    "topic_id": "g10-b26",
+    "stage": 3,
+    "metadata": {
+      "id6": "0D9V1-10",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 9,
+      "difficulty": "van_dung",
+      "content_focus": "xac_suat_co_dien",
+      "xp_reward": 20,
+      "source": "SGK KNTT 2026 - Bài 26",
+      "error_tags": [
+        "dao_nguoc_tu_mau"
+      ]
+    },
+    "prompt": {
+      "text": "Bạn Chi tính xác suất biến cố $A$ biết $n(\\Omega) = 6$ và $n(A) = 4$. **Bài giải này sai từ bước nào?**",
+      "assets": []
+    },
+    "interaction_data": {
+      "mistake_line_id": "l2",
+      "solution_lines": [
+        {
+          "id": "l1",
+          "content": "Bước 1: Xác định $n(\\Omega) = 6$ và $n(A) = 4$."
+        },
+        {
+          "id": "l2",
+          "content": "Bước 2: Áp dụng công thức $P(A) = \\dfrac{n(\\Omega)}{n(A)} = \\dfrac{6}{4}$."
+        },
+        {
+          "id": "l3",
+          "content": "Bước 3: Kết luận $P(A) = \\dfrac{3}{2}$."
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Xác suất có thể lớn hơn $1$ không?",
+      "Công thức đúng là $P(A) = \\dfrac{n(A)}{n(\\Omega)}$ (số nhỏ ở trên, số lớn ở dưới)!",
+      "Sai từ Bước 2."
+    ],
+    "solution": {
+      "text": "Bước 2 viết ngược tử và mẫu. Đáp án đúng là $P(A) = \\dfrac{4}{6} = \\dfrac{2}{3}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Tuyệt vời!",
+      "diagnostic_explanation": "Thấy kết quả $> 1$ là dừng lại kiểm tra ngay!"
+    }
+  },
+  {
+    "id": "v2_g10_b26_s3_4",
+    "type": "counterexample_hunter",
+    "status": "published",
+    "topic_id": "g10-b26",
+    "stage": 3,
+    "metadata": {
+      "id6": "0D9V1-11",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 9,
+      "difficulty": "van_dung",
+      "content_focus": "xac_suat_co_dien",
+      "xp_reward": 20,
+      "source": "SGK KNTT 2026 - Bài 26",
+      "error_tags": [
+        "phan_vi_du_xac_suat"
+      ]
+    },
+    "prompt": {
+      "text": "Chọn **phản ví dụ** để bác bỏ mệnh đề sai sau: *\"Khi gieo $1$ con xúc xắc cân đối $2$ lần, mọi giá trị tổng số chấm từ $2$ đến $12$ đều có cùng xác suất xảy ra\"*:",
+      "assets": []
+    },
+    "interaction_data": {
+      "candidates": [
+        {
+          "id": "c1",
+          "content": "So sánh tổng $2$ ($P = \\dfrac{1}{36}$) và tổng $7$ ($P = \\dfrac{6}{36}$)",
+          "is_counterexample": true
+        },
+        {
+          "id": "c2",
+          "content": "So sánh tổng $2$ ($P = \\dfrac{1}{36}$) và tổng $12$ ($P = \\dfrac{1}{36}$)",
+          "is_counterexample": false
+        },
+        {
+          "id": "c3",
+          "content": "So sánh tổng $3$ ($P = \\dfrac{2}{36}$) và tổng $11$ ($P = \\dfrac{2}{36}$)",
+          "is_counterexample": false
+        },
+        {
+          "id": "c4",
+          "content": "So sánh tổng $4$ ($P = \\dfrac{3}{36}$) và tổng $10$ ($P = \\dfrac{3}{36}$)",
+          "is_counterexample": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Phải chọn cặp hai tổng có **xác suất KHÁC nhau**.",
+      "Tổng $2$ chỉ có $(1;1)$, còn tổng $7$ có tới $6$ cặp!",
+      "Chọn c1."
+    ],
+    "solution": {
+      "text": "Tổng $2$ có xác suất $\\dfrac{1}{36}$ còn tổng $7$ có xác suất $\\dfrac{6}{36}$ (gấp $6$ lần!), bác bỏ mệnh đề.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Săn phản ví dụ chuẩn xác!",
+      "diagnostic_explanation": "Đó là lý do vì sao trong các trò chơi xúc xắc, tổng $7$ hay xuất hiện nhất!"
+    }
+  },
+  {
+    "id": "v2_g10_b26_s3_5",
+    "type": "noise_filter_sufficiency",
+    "status": "published",
+    "topic_id": "g10-b26",
+    "stage": 3,
+    "metadata": {
+      "id6": "0D9V1-12",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 9,
+      "difficulty": "van_dung",
+      "content_focus": "xac_suat_co_dien",
+      "xp_reward": 20,
+      "source": "SGK KNTT 2026 - Bài 26",
+      "error_tags": [
+        "loc_du_kien_nhieu"
+      ]
+    },
+    "prompt": {
+      "text": "Để tính **xác suất rút được $1$ viên bi đỏ** từ một hộp chỉ gồm bi đỏ và bi xanh, hãy chọn **đúng các dữ kiện cần thiết** (bỏ dữ kiện nhiễu):",
+      "assets": []
+    },
+    "interaction_data": {
+      "segments": [
+        {
+          "id": "g1",
+          "text": "Số viên bi đỏ có trong hộp",
+          "is_essential": true
+        },
+        {
+          "id": "g2",
+          "text": "Số viên bi xanh có trong hộp",
+          "is_essential": true
+        },
+        {
+          "id": "g3",
+          "text": "Màu sắc vỏ hộp đựng bi",
+          "is_essential": false
+        },
+        {
+          "id": "g4",
+          "text": "Giá tiền mua $1$ viên bi",
+          "is_essential": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Cần biết $n(A)$ (bi đỏ) và $n(\\Omega)$ (bi đỏ $+$ bi xanh).",
+      "Vỏ hộp và giá tiền không ảnh hưởng xác suất.",
+      "Chọn 2 dữ kiện."
+    ],
+    "solution": {
+      "text": "Chỉ cần số bi đỏ và số bi xanh để tính $P = \\dfrac{\\text{đỏ}}{\\text{đỏ} + \\text{xanh}}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Lọc nhiễu chuẩn xác!",
+      "diagnostic_explanation": "Gạch bỏ ngay dữ kiện không đi vào công thức $P(A) = \\dfrac{n(A)}{n(\\Omega)}$."
+    }
+  },
+  {
+    "id": "v2_g10_b26_s3_6",
+    "type": "ordering_steps",
+    "status": "published",
+    "topic_id": "g10-b26",
+    "stage": 3,
+    "metadata": {
+      "id6": "0D9V1-13",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 9,
+      "difficulty": "van_dung",
+      "content_focus": "xac_suat_co_dien",
+      "xp_reward": 20,
+      "source": "SGK KNTT 2026 - Bài 26",
+      "error_tags": [
+        "quy_trinh_tinh_xac_suat"
+      ]
+    },
+    "prompt": {
+      "text": "Sắp xếp đúng thứ tự $4$ bước tính xác suất bằng **định nghĩa cổ điển**:",
+      "assets": []
+    },
+    "interaction_data": {
+      "correct_order": [
+        "st1",
+        "st2",
+        "st3",
+        "st4"
+      ],
+      "steps": [
+        {
+          "id": "st3",
+          "content": "Đếm số kết quả thuận lợi $n(A)$ cho biến cố $A$."
+        },
+        {
+          "id": "st1",
+          "content": "Mô tả không gian mẫu $\\Omega$ (đồng khả năng) và tính $n(\\Omega)$."
+        },
+        {
+          "id": "st4",
+          "content": "Tính xác suất $P(A) = \\dfrac{n(A)}{n(\\Omega)}$ và rút gọn tối giản."
+        },
+        {
+          "id": "st2",
+          "content": "Gọi tên và mô tả rõ biến cố $A$ cần tính xác suất."
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Luôn xác định $\\Omega$ và $n(\\Omega)$ trước tiên.",
+      "Sau đó gọi tên $A$, đếm $n(A)$, cuối cùng lập tỉ số và rút gọn.",
+      "Xếp đúng 4 bước."
+    ],
+    "solution": {
+      "text": "Quy trình chuẩn: (1) Tìm $n(\\Omega)$ $\\to$ (2) Mô tả $A$ $\\to$ (3) Đếm $n(A)$ $\\to$ (4) Tính $P(A)$ tối giản.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Sắp xếp chuẩn quy trình!",
+      "diagnostic_explanation": "Làm đúng 4 bước này trong bài tự luận sẽ luôn đạt điểm tối đa."
+    }
+  },
+  {
+    "id": "v2_g10_b26_s3_7",
+    "type": "bucket_sorting",
+    "status": "published",
+    "topic_id": "g10-b26",
+    "stage": 3,
+    "metadata": {
+      "id6": "0D9V1-14",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 9,
+      "difficulty": "van_dung",
+      "content_focus": "xac_suat_co_dien",
+      "xp_reward": 20,
+      "source": "SGK KNTT 2026 - Bài 26",
+      "error_tags": [
+        "phan_loai_bien_co_doi"
+      ]
+    },
+    "prompt": {
+      "text": "Khi gieo $1$ con xúc xắc cân đối $2$ lần liên tiếp, phân loại $4$ biến cố sau vào đúng nhóm **cách tính nhanh nhất**:",
+      "assets": []
+    },
+    "interaction_data": {
+      "buckets": [
+        {
+          "id": "b1",
+          "label": "Nên dùng **Biến cố đối**"
+        },
+        {
+          "id": "b2",
+          "label": "Nên đếm **trực tiếp**"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "content": "Có **ít nhất $1$ lần** ra mặt $6$ chấm",
+          "correct_bucket_id": "b1"
+        },
+        {
+          "id": "i2",
+          "content": "Hai lần có số chấm bằng nhau",
+          "correct_bucket_id": "b2"
+        },
+        {
+          "id": "i3",
+          "content": "Tích hai số chấm là số chẵn",
+          "correct_bucket_id": "b1"
+        },
+        {
+          "id": "i4",
+          "content": "Tổng số chấm bằng $12$",
+          "correct_bucket_id": "b2"
+        }
+      ]
+    },
+    "socratic_hints": [
+      "i1 và i3 có phần đối cực ít trường hợp (cả 2 không ra $6$; cả 2 đều lẻ).",
+      "i2 ($6$ cặp) và i4 ($1$ cặp) đếm thẳng cực nhanh.",
+      "Xếp đúng 4 thẻ."
+    ],
+    "solution": {
+      "text": "i1, i3 nên dùng biến cố đối. i2, i4 đếm trực tiếp nhanh hơn.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Phân loại 4/4 chuẩn xác!",
+      "diagnostic_explanation": "Luôn chọn phía nào **ít kết quả hơn** để đếm cho nhanh và chính xác!"
+    }
+  },
+  {
+    "id": "v2_g10_b26_s4_1",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g10-b26",
+    "stage": 4,
+    "metadata": {
+      "id6": "0D9C1-1",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 9,
+      "difficulty": "van_dung_cao",
+      "content_focus": "xac_suat_co_dien",
+      "xp_reward": 25,
+      "source": "SGK KNTT 2026 - Bài 26",
+      "error_tags": [
+        "xuc_xac_tong_chia_het_3"
+      ]
+    },
+    "prompt": {
+      "text": "Gieo một con xúc xắc cân đối $2$ lần liên tiếp. Tính xác suất để **tổng số chấm chia hết cho $3$**:",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Bài giải từng bước",
+        "lines": [
+          {
+            "label": "Bước 1",
+            "text": "Tổng chia hết cho $3$ có thể là $3,\\; 6,\\; 9$ hoặc $12$."
+          },
+          {
+            "label": "Bước 2",
+            "text": "Đếm số cặp: tổng $3$ ($2$ cặp), tổng $6$ ($5$ cặp), tổng $9$ ($\\placeholder[s1]{}$ cặp), tổng $12$ ($1$ cặp)."
+          },
+          {
+            "label": "Bước 3",
+            "text": "Tổng số kết quả thuận lợi: $n(A) = 2 + 5 + 4 + 1 = \\placeholder[s2]{}$."
+          },
+          {
+            "label": "Kết luận",
+            "text": "Xác suất $P(A) = \\dfrac{12}{36} = \\placeholder[s3]{}$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "4"
+            ],
+            "bank": [
+              "4",
+              "3",
+              "5",
+              "6"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "12"
+            ],
+            "bank": [
+              "12",
+              "11",
+              "10",
+              "9"
+            ]
+          },
+          "s3": {
+            "accepted": [
+              "\\dfrac{1}{3}"
+            ],
+            "bank": [
+              "\\dfrac{1}{3}",
+              "\\dfrac{1}{4}",
+              "\\dfrac{1}{6}",
+              "\\dfrac{2}{9}"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Tổng $9$: $(3;6), (4;5), (5;4), (6;3)$ ($4$ cặp).",
+      "Cộng: $2 + 5 + 4 + 1 = 12$.",
+      "Cách nhanh hơn: lần $1$ ra gì cũng được, lần $2$ luôn có đúng $2$ mặt để tổng chia hết $3 \\implies P = \\dfrac{2}{6} = \\dfrac{1}{3}$!"
+    ],
+    "solution": {
+      "text": "$n(A) = 2 + 5 + 4 + 1 = 12 \\implies P(A) = \\dfrac{12}{36} = \\dfrac{1}{3}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Tuyệt vời! (Nhận xét đẹp: xác suất đúng bằng $\\dfrac{1}{3}$!).",
+      "diagnostic_explanation": "Dù gieo lần 1 ra mặt nào, mặt 2 luôn có đúng $2$ giá trị giúp tổng $\\vdots\\, 3$!"
+    }
+  },
+  {
+    "id": "v2_g10_b26_s4_2",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g10-b26",
+    "stage": 4,
+    "metadata": {
+      "id6": "0D9C1-2",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 9,
+      "difficulty": "van_dung_cao",
+      "content_focus": "xac_suat_co_dien",
+      "xp_reward": 25,
+      "source": "SGK KNTT 2026 - Bài 26",
+      "error_tags": [
+        "xuc_xac_hieu_bang_2"
+      ]
+    },
+    "prompt": {
+      "text": "Gieo một con xúc xắc cân đối $2$ lần liên tiếp. Tính xác suất để **hiệu tuyệt đối** số chấm giữa hai lần **bằng $2$**:",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Bài giải từng bước",
+        "lines": [
+          {
+            "label": "Bước 1",
+            "text": "Các cặp có lần $2 - $ lần $1 = 2$: $(1;3), (2;4), (3;5), (4;6)$ có $\\placeholder[s1]{}$ cặp."
+          },
+          {
+            "label": "Bước 2",
+            "text": "Tương tự có $4$ cặp đảo lại (lần $1 - $ lần $2 = 2$) $\\implies n(A) = \\placeholder[s2]{}$."
+          },
+          {
+            "label": "Kết luận",
+            "text": "Xác suất $P(A) = \\dfrac{8}{36} = \\placeholder[s3]{}$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "4"
+            ],
+            "bank": [
+              "4",
+              "3",
+              "5",
+              "6"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "8"
+            ],
+            "bank": [
+              "8",
+              "4",
+              "6",
+              "10"
+            ]
+          },
+          "s3": {
+            "accepted": [
+              "\\dfrac{2}{9}"
+            ],
+            "bank": [
+              "\\dfrac{2}{9}",
+              "\\dfrac{1}{9}",
+              "\\dfrac{1}{6}",
+              "\\dfrac{1}{3}"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Nhớ lấy **cả $2$ thứ tự**: $(1;3)$ lẫn $(3;1)$!",
+      "Tổng cộng $4 + 4 = 8$ cặp.",
+      "Rút gọn $\\dfrac{8}{36}$ chia cho $4$ được $\\dfrac{2}{9}$."
+    ],
+    "solution": {
+      "text": "$n(A) = 8$, $n(\\Omega) = 36 \\implies P(A) = \\dfrac{8}{36} = \\dfrac{2}{9}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác!",
+      "diagnostic_explanation": "Mỗi khi đề ghi \"độ lệch / hiệu tuyệt đối\", nhớ **nhân đôi** các cặp $(a < b)$."
+    }
+  },
+  {
+    "id": "v2_g10_b26_s4_3",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g10-b26",
+    "stage": 4,
+    "metadata": {
+      "id6": "0D9C1-3",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 9,
+      "difficulty": "van_dung_cao",
+      "content_focus": "xac_suat_co_dien",
+      "xp_reward": 25,
+      "source": "SGK KNTT 2026 - Bài 26",
+      "error_tags": [
+        "xac_suat_tong_chu_so"
+      ]
+    },
+    "prompt": {
+      "text": "Chọn ngẫu nhiên $1$ số tự nhiên có $2$ chữ số ($10$ đến $99$). Tính xác suất chọn được số có **tổng hai chữ số bằng $8$**:",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Bài giải từng bước",
+        "lines": [
+          {
+            "label": "Bước 1",
+            "text": "Không gian mẫu: $n(\\Omega) = \\placeholder[s1]{}$."
+          },
+          {
+            "label": "Bước 2",
+            "text": "Liệt kê các số có $2$ chữ số tổng bằng $8$: $17; 26; 35; 44; 53; 62; 71; 80$ $\\implies n(A) = \\placeholder[s2]{}$."
+          },
+          {
+            "label": "Kết luận",
+            "text": "Xác suất $P(A) = \\dfrac{8}{90} = \\placeholder[s3]{}$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "90"
+            ],
+            "bank": [
+              "90",
+              "89",
+              "100",
+              "99"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "8"
+            ],
+            "bank": [
+              "8",
+              "7",
+              "9",
+              "6"
+            ]
+          },
+          "s3": {
+            "accepted": [
+              "\\dfrac{4}{45}"
+            ],
+            "bank": [
+              "\\dfrac{4}{45}",
+              "\\dfrac{1}{10}",
+              "\\dfrac{8}{99}",
+              "\\dfrac{2}{45}"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Lưu ý: **$80$ hợp lệ**, nhưng **$08$ KHÔNG phải số có $2$ chữ số**!",
+      "Đếm được đúng $8$ số.",
+      "Rút gọn $\\dfrac{8}{90}$ chia cho $2$ được $\\dfrac{4}{45}$."
+    ],
+    "solution": {
+      "text": "$n(\\Omega) = 90$, $n(A) = 8 \\implies P(A) = \\dfrac{8}{90} = \\dfrac{4}{45}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác! (Không quên $80$ và không đếm nhầm $08$!).",
+      "diagnostic_explanation": "Chữ số hàng chục chạy từ $1$ đến $8$ $\\implies$ luôn có đúng $8$ số!"
+    }
+  },
+  {
+    "id": "v2_g10_b26_s4_4",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g10-b26",
+    "stage": 4,
+    "metadata": {
+      "id6": "0D9C1-4",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 9,
+      "difficulty": "van_dung_cao",
+      "content_focus": "xac_suat_co_dien",
+      "xp_reward": 25,
+      "source": "SGK KNTT 2026 - Bài 26",
+      "error_tags": [
+        "xac_suat_xep_ke_nhau"
+      ]
+    },
+    "prompt": {
+      "text": "Xếp ngẫu nhiên $2$ bạn nam và $2$ bạn nữ thành một hàng ngang. Tính xác suất để **$2$ bạn nữ đứng cạnh nhau**:",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Bài giải từng bước",
+        "lines": [
+          {
+            "label": "Bước 1",
+            "text": "Tổng số cách xếp $4$ bạn: $n(\\Omega) = 4! = \\placeholder[s1]{}$."
+          },
+          {
+            "label": "Bước 2",
+            "text": "Buộc $2$ nữ thành $1$ khối, xếp $3$ phần tử và đổi chỗ $2$ nữ: $n(A) = 3! \\cdot 2! = \\placeholder[s2]{}$."
+          },
+          {
+            "label": "Kết luận",
+            "text": "Xác suất $P(A) = \\dfrac{12}{24} = \\placeholder[s3]{}$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "24"
+            ],
+            "bank": [
+              "24",
+              "12",
+              "16",
+              "6"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "12"
+            ],
+            "bank": [
+              "12",
+              "6",
+              "8",
+              "4"
+            ]
+          },
+          "s3": {
+            "accepted": [
+              "\\dfrac{1}{2}"
+            ],
+            "bank": [
+              "\\dfrac{1}{2}",
+              "\\dfrac{1}{4}",
+              "\\dfrac{1}{3}",
+              "\\dfrac{2}{3}"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Phương pháp buộc khối: $3! \\cdot 2! = 6 \\cdot 2 = 12$.",
+      "$P = \\dfrac{12}{24} = \\dfrac{1}{2}$.",
+      "Điền đủ 3 ô."
+    ],
+    "solution": {
+      "text": "$n(\\Omega) = 4! = 24$, $n(A) = 3! \\cdot 2! = 12 \\implies P(A) = \\dfrac{1}{2}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác!",
+      "diagnostic_explanation": "Cũng nhanh hơn nữa: xếp $n$ người sao cho $2$ người cụ thể cạnh nhau luôn có xác suất $\\dfrac{2}{n}$ (với $n=4$: $\\dfrac{2}{4}=\\dfrac{1}{2}$)!"
+    }
+  },
+  {
+    "id": "v2_g10_b26_s4_5",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g10-b26",
+    "stage": 4,
+    "metadata": {
+      "id6": "0D9C1-5",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 9,
+      "difficulty": "van_dung_cao",
+      "content_focus": "xac_suat_co_dien",
+      "xp_reward": 25,
+      "source": "SGK KNTT 2026 - Bài 26",
+      "error_tags": [
+        "xac_suat_nghiem_kep"
+      ]
+    },
+    "prompt": {
+      "text": "Gieo một con xúc xắc cân đối $2$ lần liên tiếp, ghi số chấm lần $1$ là $b$, lần $2$ là $c$. Tính xác suất để phương trình $x^2 + bx + c = 0$ **có nghiệm kép**:",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Bài giải từng bước",
+        "lines": [
+          {
+            "label": "Bước 1",
+            "text": "Phương trình có nghiệm kép $\\iff \\Delta = b^2 - 4c = 0 \\iff c = \\dfrac{b^2}{4}$."
+          },
+          {
+            "label": "Bước 2",
+            "text": "Thử $b \\in \\{1;\\dots;6\\}$ để $c \\in \\{1;\\dots;6\\}$: chỉ nhận $(2; 1)$ và $(4; \\placeholder[s1]{})$."
+          },
+          {
+            "label": "Kết luận",
+            "text": "Vậy $n(A) = 2$, xác suất $P(A) = \\dfrac{2}{36} = \\placeholder[s2]{}$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "4"
+            ],
+            "bank": [
+              "4",
+              "2",
+              "6",
+              "1"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "\\dfrac{1}{18}"
+            ],
+            "bank": [
+              "\\dfrac{1}{18}",
+              "\\dfrac{1}{9}",
+              "\\dfrac{1}{12}",
+              "\\dfrac{1}{6}"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Chỉ $b$ chẵn mới cho $b^2$ chia hết cho $4$: thử $b = 2, 4, 6$.",
+      "$b = 2 \\to c = 1$ (nhận); $b = 4 \\to c = 4$ (nhận); $b = 6 \\to c = 9$ (loại vì $> 6$!).",
+      "$P = \\dfrac{2}{36} = \\dfrac{1}{18}$."
+    ],
+    "solution": {
+      "text": "$\\Delta = b^2 - 4c = 0$ chỉ có $2$ cặp $(2; 1)$ và $(4; 4)$ thoả $1 \\le b, c \\le 6$. Vậy $P = \\dfrac{2}{36} = \\dfrac{1}{18}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Xuất sắc! (Không bị bẫy lấy nhầm cặp $(6; 9)$!).",
+      "diagnostic_explanation": "Bài toán kết hợp cực hay giữa biệt thức $\\Delta$ và xác suất cổ điển!"
+    }
+  },
+  {
+    "id": "v2_g10_b26_s4_6",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g10-b26",
+    "stage": 4,
+    "metadata": {
+      "id6": "0D9C1-6",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 9,
+      "difficulty": "van_dung_cao",
+      "content_focus": "xac_suat_co_dien",
+      "xp_reward": 25,
+      "source": "SGK KNTT 2026 - Bài 26",
+      "error_tags": [
+        "xac_suat_khong_chia_het"
+      ]
+    },
+    "prompt": {
+      "text": "Chọn ngẫu nhiên $1$ số trong tập $\\{1; 2; \\dots; 30\\}$. Tính xác suất chọn được số **KHÔNG chia hết cho $2$ và KHÔNG chia hết cho $3$**:",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Bài giải từng bước",
+        "lines": [
+          {
+            "label": "Bước 1",
+            "text": "Biến cố đối $\\overline{A}$: số chia hết cho $2$ **hoặc** $3$. Có $15$ bội của $2$, $10$ bội của $3$, $5$ bội của $6$."
+          },
+          {
+            "label": "Bước 2",
+            "text": "Theo bù trừ: $n(\\overline{A}) = 15 + 10 - 5 = \\placeholder[s1]{}$."
+          },
+          {
+            "label": "Bước 3",
+            "text": "Suy ra $n(A) = 30 - 20 = \\placeholder[s2]{}$."
+          },
+          {
+            "label": "Kết luận",
+            "text": "Xác suất $P(A) = \\dfrac{10}{30} = \\placeholder[s3]{}$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "20"
+            ],
+            "bank": [
+              "20",
+              "25",
+              "15",
+              "10"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "10"
+            ],
+            "bank": [
+              "10",
+              "5",
+              "15",
+              "20"
+            ]
+          },
+          "s3": {
+            "accepted": [
+              "\\dfrac{1}{3}"
+            ],
+            "bank": [
+              "\\dfrac{1}{3}",
+              "\\dfrac{2}{3}",
+              "\\dfrac{1}{6}",
+              "\\dfrac{1}{2}"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Dùng phủ định của (\"không chia hết $2$ VÀ không chia hết $3$\") là (\"chia hết $2$ HOẶC chia hết $3$\").",
+      "Trừ đi $5$ bội của $6$ ($6, 12, 18, 24, 30$) bị đếm lặp.",
+      "$n(A) = 10 \\implies P(A) = \\dfrac{1}{3}$."
+    ],
+    "solution": {
+      "text": "$n(\\overline{A}) = 15 + 10 - 5 = 20 \\implies n(A) = 10 \\implies P(A) = \\dfrac{10}{30} = \\dfrac{1}{3}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Tuyệt vời! (Định luật De Morgan + bao hàm loại trừ quá mượt!).",
+      "diagnostic_explanation": "Chính xác tuyệt đối — trong mỗi chu kỳ $6$ số liên tiếp luôn có đúng $2$ số nguyên tố cùng nhau với $6$ ($\\dfrac{2}{6} = \\dfrac{1}{3}$)!"
+    }
+  },
+  {
+    "id": "v2_g10_b26_s4_7",
+    "type": "swipe_true_false",
+    "status": "published",
+    "topic_id": "g10-b26",
+    "stage": 4,
+    "metadata": {
+      "id6": "0D9C1-7",
+      "grade": 10,
+      "subject_code": "D",
+      "chapter_num": 9,
+      "difficulty": "van_dung_cao",
+      "content_focus": "xac_suat_co_dien",
+      "xp_reward": 25,
+      "source": "SGK KNTT 2026 - Bài 26",
+      "error_tags": [
+        "chot_bai_26"
+      ]
+    },
+    "prompt": {
+      "text": "**Về đích Bài 26:** Xét tính **Đúng / Sai** của $4$ khẳng định vận dụng cao sau:",
+      "assets": []
+    },
+    "interaction_data": {
+      "statements": [
+        {
+          "stmt_id": "a",
+          "text": "Gieo $1$ con xúc xắc cân đối $2$ lần, xác suất tổng số chấm chia hết cho $3$ bằng $\\dfrac{1}{3}$.",
+          "is_true": true
+        },
+        {
+          "stmt_id": "b",
+          "text": "Gieo $1$ xúc xắc $2$ lần lấy $(b; c)$, xác suất $x^2 + bx + c = 0$ có nghiệm kép là $\\dfrac{1}{12}$.",
+          "is_true": false
+        },
+        {
+          "stmt_id": "c",
+          "text": "Chọn $1$ số trong $1..30$, xác suất không chia hết cho $2$ và không chia hết cho $3$ bằng $\\dfrac{1}{3}$.",
+          "is_true": true
+        },
+        {
+          "stmt_id": "d",
+          "text": "Khi tung $2$ đồng xu, hai kết quả \"$2$ sấp\" và \"$1$ sấp $1$ ngửa\" KHÔNG đồng khả năng.",
+          "is_true": true
+        }
+      ]
+    },
+    "socratic_hints": [
+      "a) $12/36 = 1/3$ (Đúng).",
+      "b) Chỉ có $2$ cặp $(2;1)$ và $(4;4)$ nên phải là $\\dfrac{2}{36} = \\dfrac{1}{18}$ (Sai!).",
+      "c) Đúng ($10/30 = 1/3$). d) Đúng ($1/4$ vs $1/2$)."
+    ],
+    "solution": {
+      "text": "a) Đúng. b) Sai (phải là $\\dfrac{1}{18}$). c) Đúng. d) Đúng.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chúc mừng bạn đã hoàn thành trọn vẹn Bài 26!",
+      "diagnostic_explanation": "Còn 2 bài nữa (Bài 27 và Ôn tập cuối chương IX) là hoàn tất 100% chương trình Toán 10 HK2!"
+    }
+  }
+]

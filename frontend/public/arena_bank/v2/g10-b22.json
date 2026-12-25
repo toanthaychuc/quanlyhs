@@ -1,0 +1,3235 @@
+[
+  {
+    "id": "v2_g10_b22_s1_1",
+    "type": "speed_match",
+    "status": "published",
+    "topic_id": "g10-b22",
+    "stage": 1,
+    "metadata": {
+      "id6": "0H7N4-1",
+      "grade": 10,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "nhan_biet",
+      "content_focus": "ba_duong_conic",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Bài 22",
+      "error_tags": [
+        "nham_pt_conic"
+      ]
+    },
+    "prompt": {
+      "text": "Ghép mỗi **đường conic** với **phương trình chính tắc / đại lượng đúng**:",
+      "assets": []
+    },
+    "interaction_data": {
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "Elip ($a > b > 0$)",
+          "right": "$\\dfrac{x^2}{a^2} + \\dfrac{y^2}{b^2} = 1$"
+        },
+        {
+          "id": "p2",
+          "left": "Hypebol ($a, b > 0$)",
+          "right": "$\\dfrac{x^2}{a^2} - \\dfrac{y^2}{b^2} = 1$"
+        },
+        {
+          "id": "p3",
+          "left": "Parabol ($p > 0$)",
+          "right": "$y^2 = 2px$"
+        },
+        {
+          "id": "p4",
+          "left": "Tiêu cự của elip và hypebol",
+          "right": "$2c = F_1 F_2$"
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Elip mang dấu **$+$**, hypebol mang dấu **$-$**.",
+      "Parabol chính tắc có $y$ bậc $2$, $x$ bậc $1$: $y^2 = 2px$.",
+      "Ghép đúng 4 cặp."
+    ],
+    "solution": {
+      "text": "Ba phương trình chính tắc: Elip $\\dfrac{x^2}{a^2}+\\dfrac{y^2}{b^2}=1$ ($a>b>0$), Hypebol $\\dfrac{x^2}{a^2}-\\dfrac{y^2}{b^2}=1$, Parabol $y^2=2px$ ($p>0$). Tiêu cự luôn là $2c$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Thuộc làu cả 3 phương trình chính tắc!",
+      "diagnostic_explanation": "Phân biệt nhanh: **Elip ($+$), Hypebol ($-$), Parabol ($y^2 = 2px$)**."
+    }
+  },
+  {
+    "id": "v2_g10_b22_s1_2",
+    "type": "mcq",
+    "status": "published",
+    "topic_id": "g10-b22",
+    "stage": 1,
+    "metadata": {
+      "id6": "0H7N4-2",
+      "grade": 10,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "nhan_biet",
+      "content_focus": "ba_duong_conic",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Bài 22",
+      "error_tags": [
+        "nhan_dien_do_thi_conic"
+      ]
+    },
+    "prompt": {
+      "text": "Quan sát hình minh họa $3$ đường conic. Khẳng định nào **ĐÚNG** về đặc điểm của **hình giữa (Hypebol)**?",
+      "assets": [
+        "/arena_bank/v2/assets/g10-b22_three_conics.svg"
+      ]
+    },
+    "interaction_data": {
+      "layout": "grid",
+      "options": [
+        {
+          "id": "A",
+          "text": "Gồm $2$ nhánh đối xứng qua $Oy$ và có $2$ tiêu điểm nằm ngoài $2$ đỉnh",
+          "is_true": true
+        },
+        {
+          "id": "B",
+          "text": "Là đường cong khép kín có $2$ tiêu điểm nằm bên trong",
+          "is_true": false
+        },
+        {
+          "id": "C",
+          "text": "Chỉ có $1$ tiêu điểm và $1$ đường chuẩn",
+          "is_true": false
+        },
+        {
+          "id": "D",
+          "text": "Không cắt trục hoành $Ox$",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Elip khép kín (hình trái), Parabol có $1$ nhánh (hình phải).",
+      "Hypebol có $2$ nhánh rời nhau, cắt $Ox$ tại $(\\pm a; 0)$, còn tiêu điểm ở $(\\pm c; 0)$ với $c > a$.",
+      "Chọn A."
+    ],
+    "solution": {
+      "text": "Hypebol $\\dfrac{x^2}{9}-\\dfrac{y^2}{16}=1$ có $2$ nhánh, đỉnh $(\\pm 3;0)$ và tiêu điểm $(\\pm 5;0)$ nằm phía ngoài đỉnh ($c = 5 > a = 3$).",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! Phân biệt rõ hình dạng của 3 đường conic.",
+      "diagnostic_explanation": "Ở elip $c < a$ (tiêu điểm bên trong); ở hypebol $c > a$ (tiêu điểm bên ngoài)."
+    }
+  },
+  {
+    "id": "v2_g10_b22_s1_3",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g10-b22",
+    "stage": 1,
+    "metadata": {
+      "id6": "0H7N4-3",
+      "grade": 10,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "nhan_biet",
+      "content_focus": "ba_duong_conic",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Bài 22",
+      "error_tags": [
+        "he_thuc_abc_conic"
+      ]
+    },
+    "prompt": {
+      "text": "Điền dấu thích hợp vào hệ thức liên hệ giữa $a, b, c$ của **elip** và **hypebol**:",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "\\text{Elip: } c^2 = a^2 \\placeholder[s1]{} b^2 \\qquad ; \\qquad \\text{Hypebol: } c^2 = a^2 \\placeholder[s2]{} b^2",
+      "slots": [
+        {
+          "slot_id": "s1",
+          "accepted_answers": [
+            "-"
+          ]
+        },
+        {
+          "slot_id": "s2",
+          "accepted_answers": [
+            "+"
+          ]
+        }
+      ],
+      "word_bank": [
+        "-",
+        "+",
+        "\\cdot",
+        "/"
+      ]
+    },
+    "socratic_hints": [
+      "Trong elip, $a$ lớn nhất nên $c^2 = a^2 - b^2$ (ngược dấu với PT).",
+      "Trong hypebol, $c$ lớn nhất nên $c^2 = a^2 + b^2$ (ngược dấu với PT).",
+      "Điền $-$ rồi $+$."
+    ],
+    "solution": {
+      "text": "Elip: $c^2 = a^2 - b^2$ (tức $b^2 + c^2 = a^2$). Hypebol: $c^2 = a^2 + b^2$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác! Mẹo vàng: **dấu tính $c^2$ luôn ngược với dấu phương trình**.",
+      "diagnostic_explanation": "Elip PT dấu $+$ $\\to$ tính $c^2$ dấu $-$; Hypebol PT dấu $-$ $\\to$ tính $c^2$ dấu $+$."
+    }
+  },
+  {
+    "id": "v2_g10_b22_s1_4",
+    "type": "swipe_true_false",
+    "status": "published",
+    "topic_id": "g10-b22",
+    "stage": 1,
+    "metadata": {
+      "id6": "0H7N4-4",
+      "grade": 10,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "nhan_biet",
+      "content_focus": "ba_duong_conic",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Bài 22",
+      "error_tags": [
+        "ly_thuyet_conic"
+      ]
+    },
+    "prompt": {
+      "text": "Xét tính **Đúng / Sai** của các mệnh đề sau về $3$ đường conic:",
+      "assets": []
+    },
+    "interaction_data": {
+      "statements": [
+        {
+          "stmt_id": "a",
+          "text": "Trong elip chính tắc $\\dfrac{x^2}{a^2} + \\dfrac{y^2}{b^2} = 1$, ta luôn có $a > b > c$.",
+          "is_true": false
+        },
+        {
+          "stmt_id": "b",
+          "text": "Parabol $y^2 = 2px$ ($p > 0$) có tiêu điểm $F\\left(\\dfrac{p}{2}; 0\\right)$ và đường chuẩn $\\Delta: x = -\\dfrac{p}{2}$.",
+          "is_true": true
+        },
+        {
+          "stmt_id": "c",
+          "text": "Trong hypebol chính tắc, luôn bắt buộc $a > b$.",
+          "is_true": false
+        },
+        {
+          "stmt_id": "d",
+          "text": "Định nghĩa elip: tập hợp điểm $M$ thỏa $MF_1 + MF_2 = 2a$ (với $2a > F_1 F_2$).",
+          "is_true": true
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Ở a) có thể xảy ra $b < c$ (ví dụ $a=5, b=3, c=4$).",
+      "Ở c) hypebol không đòi hỏi $a > b$ (ví dụ $\\dfrac{x^2}{9}-\\dfrac{y^2}{16}=1$).",
+      "b) và d) đúng hoàn toàn."
+    ],
+    "solution": {
+      "text": "a) Sai (có thể $b \\le c$). b) Đúng. c) Sai (hypebol có thể $a < b$ hoặc $a = b$). d) Đúng.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! Nắm chắc từng định nghĩa của cả 3 conic.",
+      "diagnostic_explanation": "Ở elip chỉ có $a > b$ và $a > c$; giữa $b$ và $c$ không có thứ tự cố định!"
+    }
+  },
+  {
+    "id": "v2_g10_b22_s1_5",
+    "type": "mcq",
+    "status": "published",
+    "topic_id": "g10-b22",
+    "stage": 1,
+    "metadata": {
+      "id6": "0H7N4-5",
+      "grade": 10,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "nhan_biet",
+      "content_focus": "ba_duong_conic",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Bài 22",
+      "error_tags": [
+        "do_dai_truc_elip"
+      ]
+    },
+    "prompt": {
+      "text": "Elip $(E): \\dfrac{x^2}{25} + \\dfrac{y^2}{16} = 1$ có **độ dài trục lớn** và **độ dài trục nhỏ** lần lượt là:",
+      "assets": []
+    },
+    "interaction_data": {
+      "layout": "grid",
+      "options": [
+        {
+          "id": "A",
+          "text": "$10$ và $8$",
+          "is_true": true
+        },
+        {
+          "id": "B",
+          "text": "$5$ và $4$",
+          "is_true": false
+        },
+        {
+          "id": "C",
+          "text": "$25$ và $16$",
+          "is_true": false
+        },
+        {
+          "id": "D",
+          "text": "$10$ và $6$",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "$a^2 = 25 \\implies a = 5$; $b^2 = 16 \\implies b = 4$.",
+      "Độ dài trục lớn là **$2a$**, trục nhỏ là **$2b$**.",
+      "Chọn A."
+    ],
+    "solution": {
+      "text": "$a = 5, b = 4 \\implies$ độ dài trục lớn $2a = 10$ và độ dài trục nhỏ $2b = 8$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! (Không bị bẫy quên nhân đôi $a, b$).",
+      "diagnostic_explanation": "Cẩn thận phân biệt **nửa trục ($a, b$)** với **độ dài trục ($2a, 2b$)**."
+    }
+  },
+  {
+    "id": "v2_g10_b22_s1_6",
+    "type": "bucket_sorting",
+    "status": "published",
+    "topic_id": "g10-b22",
+    "stage": 1,
+    "metadata": {
+      "id6": "0H7N4-6",
+      "grade": 10,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "nhan_biet",
+      "content_focus": "ba_duong_conic",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Bài 22",
+      "error_tags": [
+        "phan_loai_conic"
+      ]
+    },
+    "prompt": {
+      "text": "Phân loại $4$ phương trình chính tắc sau vào đúng nhóm **Elip** hoặc **Hypebol / Parabol**:",
+      "assets": []
+    },
+    "interaction_data": {
+      "buckets": [
+        {
+          "id": "b1",
+          "label": "Elip"
+        },
+        {
+          "id": "b2",
+          "label": "Hypebol hoặc Parabol"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "content": "$\\dfrac{x^2}{9} + \\dfrac{y^2}{4} = 1$",
+          "correct_bucket_id": "b1"
+        },
+        {
+          "id": "i2",
+          "content": "$\\dfrac{x^2}{9} - \\dfrac{y^2}{4} = 1$",
+          "correct_bucket_id": "b2"
+        },
+        {
+          "id": "i3",
+          "content": "$y^2 = 6x$",
+          "correct_bucket_id": "b2"
+        },
+        {
+          "id": "i4",
+          "content": "$\\dfrac{x^2}{16} + \\dfrac{y^2}{1} = 1$",
+          "correct_bucket_id": "b1"
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Elip có hai bình phương nối bởi dấu **$+$** và mẫu khác nhau ($a > b$).",
+      "Hypebol có dấu **$-$**, parabol có dạng $y^2 = 2px$.",
+      "Xếp đúng 4 thẻ."
+    ],
+    "solution": {
+      "text": "i1 và i4 là Elip; i2 là Hypebol; i3 là Parabol.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Phân loại chuẩn xác 4/4!",
+      "diagnostic_explanation": "Chỉ cần nhìn dấu giữa hai phân số là tách được ngay Elip ($+$) và Hypebol ($-$)."
+    }
+  },
+  {
+    "id": "v2_g10_b22_s1_7",
+    "type": "mcq",
+    "status": "published",
+    "topic_id": "g10-b22",
+    "stage": 1,
+    "metadata": {
+      "id6": "0H7N4-7",
+      "grade": 10,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "nhan_biet",
+      "content_focus": "ba_duong_conic",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Bài 22",
+      "error_tags": [
+        "tieu_diem_parabol"
+      ]
+    },
+    "prompt": {
+      "text": "Parabol $(P): y^2 = 8x$ có **tiêu điểm $F$** và **đường chuẩn $\\Delta$** là:",
+      "assets": []
+    },
+    "interaction_data": {
+      "layout": "grid",
+      "options": [
+        {
+          "id": "A",
+          "text": "$F(2; 0)$ và $\\Delta: x = -2$",
+          "is_true": true
+        },
+        {
+          "id": "B",
+          "text": "$F(4; 0)$ và $\\Delta: x = -4$",
+          "is_true": false
+        },
+        {
+          "id": "C",
+          "text": "$F(8; 0)$ và $\\Delta: x = -8$",
+          "is_true": false
+        },
+        {
+          "id": "D",
+          "text": "$F(0; 2)$ và $\\Delta: y = -2$",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Đối chiếu $y^2 = 2px$ với $y^2 = 8x \\implies 2p = 8 \\implies p = 4$.",
+      "Tiêu điểm là $F\\left(\\dfrac{p}{2}; 0\\right) = (2; 0)$.",
+      "Đường chuẩn là $x = -\\dfrac{p}{2} = -2$."
+    ],
+    "solution": {
+      "text": "$2p = 8 \\implies p = 4 \\implies \\dfrac{p}{2} = 2$. Vậy $F(2; 0)$ và $\\Delta: x = -2$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác! (Mẹo nhanh: **chia hệ số của $x$ cho $4$** là ra $\\dfrac{p}{2}$!).",
+      "diagnostic_explanation": "Đừng nhầm $p = 4$ với $\\dfrac{p}{2} = 2$: hệ số trước $x$ phải chia **$4$**!"
+    }
+  },
+  {
+    "id": "v2_g10_b22_dr_1",
+    "type": "mcq",
+    "status": "published",
+    "topic_id": "g10-b22",
+    "stage": 1,
+    "metadata": {
+      "id6": "0H7H4-1",
+      "grade": 10,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "thong_hieu",
+      "content_focus": "ba_duong_conic",
+      "xp_reward": 12,
+      "source": "SGK KNTT 2026 - Bài 22",
+      "error_tags": [
+        "tieu_diem_elip"
+      ],
+      "node_role": "drill"
+    },
+    "prompt": {
+      "text": "Quan sát hình minh họa Elip $(E): \\dfrac{x^2}{25} + \\dfrac{y^2}{16} = 1$. Toạ độ hai tiêu điểm $F_1, F_2$ là:",
+      "assets": [
+        "/arena_bank/v2/assets/g10-b22_three_conics.svg"
+      ]
+    },
+    "interaction_data": {
+      "layout": "grid",
+      "options": [
+        {
+          "id": "A",
+          "text": "$F_1(-3; 0)$ và $F_2(3; 0)$",
+          "is_true": true
+        },
+        {
+          "id": "B",
+          "text": "$F_1(-5; 0)$ và $F_2(5; 0)$",
+          "is_true": false
+        },
+        {
+          "id": "C",
+          "text": "$F_1(-4; 0)$ và $F_2(4; 0)$",
+          "is_true": false
+        },
+        {
+          "id": "D",
+          "text": "$F_1(0; -3)$ và $F_2(0; 3)$",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Trong elip: $c = \\sqrt{a^2 - b^2} = \\sqrt{25 - 16} = 3$.",
+      "Hai tiêu điểm luôn nằm trên trục hoành $Ox$: $(\\pm c; 0)$.",
+      "Chọn A."
+    ],
+    "solution": {
+      "text": "$c = \\sqrt{25 - 16} = 3 \\implies F_1(-3; 0)$ và $F_2(3; 0)$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! Khớp ngay trên hình Elip ở trên.",
+      "diagnostic_explanation": "Trong phương trình chính tắc SGK Lớp 10, tiêu điểm elip và hypebol luôn nằm trên trục $Ox$."
+    }
+  },
+  {
+    "id": "v2_g10_b22_dr_2",
+    "type": "mcq",
+    "status": "published",
+    "topic_id": "g10-b22",
+    "stage": 1,
+    "metadata": {
+      "id6": "0H7H4-2",
+      "grade": 10,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "thong_hieu",
+      "content_focus": "ba_duong_conic",
+      "xp_reward": 12,
+      "source": "SGK KNTT 2026 - Bài 22",
+      "error_tags": [
+        "truc_thuc_hypebol"
+      ],
+      "node_role": "drill"
+    },
+    "prompt": {
+      "text": "Độ dài **trục thực** của hypebol $(H): \\dfrac{x^2}{9} - \\dfrac{y^2}{16} = 1$ bằng bao nhiêu?",
+      "assets": []
+    },
+    "interaction_data": {
+      "layout": "grid",
+      "options": [
+        {
+          "id": "A",
+          "text": "$6$",
+          "is_true": true
+        },
+        {
+          "id": "B",
+          "text": "$8$",
+          "is_true": false
+        },
+        {
+          "id": "C",
+          "text": "$10$",
+          "is_true": false
+        },
+        {
+          "id": "D",
+          "text": "$3$",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Ở hypebol, $a^2$ luôn là mẫu đứng **trước dấu trừ** ($a^2 = 9 \\implies a = 3$).",
+      "Độ dài trục thực là $2a = 6$ (không phải $2b = 8$!).",
+      "Chọn A."
+    ],
+    "solution": {
+      "text": "$a^2 = 9 \\implies a = 3 \\implies$ độ dài trục thực $2a = 6$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác! (Dù $a < b$, $a$ vẫn gắn với trục thực!).",
+      "diagnostic_explanation": "Nhớ: trục thực $= 2a$ (đi với dấu $+$), trục ảo $= 2b$ (đi với dấu $-$)."
+    }
+  },
+  {
+    "id": "v2_g10_b22_dr_3",
+    "type": "mcq",
+    "status": "published",
+    "topic_id": "g10-b22",
+    "stage": 1,
+    "metadata": {
+      "id6": "0H7H4-3",
+      "grade": 10,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "thong_hieu",
+      "content_focus": "ba_duong_conic",
+      "xp_reward": 12,
+      "source": "SGK KNTT 2026 - Bài 22",
+      "error_tags": [
+        "tieu_cu_hypebol"
+      ],
+      "node_role": "drill"
+    },
+    "prompt": {
+      "text": "**Tiêu cự** của hypebol $(H): \\dfrac{x^2}{9} - \\dfrac{y^2}{16} = 1$ bằng:",
+      "assets": []
+    },
+    "interaction_data": {
+      "layout": "grid",
+      "options": [
+        {
+          "id": "A",
+          "text": "$10$",
+          "is_true": true
+        },
+        {
+          "id": "B",
+          "text": "$5$",
+          "is_true": false
+        },
+        {
+          "id": "C",
+          "text": "$6$",
+          "is_true": false
+        },
+        {
+          "id": "D",
+          "text": "$2\\sqrt{7}$",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Ở hypebol: $c^2 = a^2 + b^2 = 9 + 16 = 25 \\implies c = 5$.",
+      "Đề hỏi **tiêu cự** ($2c$), nhớ nhân đôi $c$!",
+      "Chọn A."
+    ],
+    "solution": {
+      "text": "$c = \\sqrt{9 + 16} = 5 \\implies$ tiêu cự $2c = 10$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! (Tránh cả 2 bẫy: trừ thay vì cộng, và quên nhân đôi $c$).",
+      "diagnostic_explanation": "Luôn đọc kỹ đề: **nửa tiêu cự ($c$)** hay **tiêu cự ($2c$)**."
+    }
+  },
+  {
+    "id": "v2_g10_b22_dr_4",
+    "type": "elimination_drill",
+    "status": "published",
+    "topic_id": "g10-b22",
+    "stage": 1,
+    "metadata": {
+      "id6": "0H7H4-4",
+      "grade": 10,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "thong_hieu",
+      "content_focus": "ba_duong_conic",
+      "xp_reward": 12,
+      "source": "SGK KNTT 2026 - Bài 22",
+      "error_tags": [
+        "tieu_diem_parabol"
+      ],
+      "node_role": "drill"
+    },
+    "prompt": {
+      "text": "Xét parabol chính tắc $(P): y^2 = 4x$. Hãy **loại bỏ $2$ điểm chắc chắn KHÔNG thể là tiêu điểm** của $(P)$:",
+      "assets": []
+    },
+    "interaction_data": {
+      "eliminate_count": 2,
+      "options": [
+        {
+          "id": "o1",
+          "text": "$F(0; 1)$",
+          "is_obviously_wrong": true
+        },
+        {
+          "id": "o2",
+          "text": "$F(1; 0)$",
+          "is_obviously_wrong": false
+        },
+        {
+          "id": "o3",
+          "text": "$F(-1; 0)$",
+          "is_obviously_wrong": true
+        },
+        {
+          "id": "o4",
+          "text": "$F(2; 0)$",
+          "is_obviously_wrong": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Tiêu điểm của parabol chính tắc $y^2 = 2px$ ($p > 0$) luôn nằm trên **tia $Ox$ dương** ($x > 0, y = 0$).",
+      "Loại điểm nằm trên $Oy$ và điểm có hoành độ âm.",
+      "Loại $F(0; 1)$ và $F(-1; 0)$."
+    ],
+    "solution": {
+      "text": "Vì $p > 0$, tiêu điểm luôn có dạng $\\left(\\dfrac{p}{2}; 0\\right)$ với hoành độ dương. Do đó $F(0; 1)$ và $F(-1; 0)$ chắc chắn sai.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác! (Đáp án đúng của $y^2 = 4x$ là $F(1; 0)$).",
+      "diagnostic_explanation": "Quét nhanh dấu hoành độ tiêu điểm parabol chính tắc: luôn **$> 0$**!"
+    }
+  },
+  {
+    "id": "v2_g10_b22_dr_5",
+    "type": "speed_match",
+    "status": "published",
+    "topic_id": "g10-b22",
+    "stage": 1,
+    "metadata": {
+      "id6": "0H7H4-5",
+      "grade": 10,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "thong_hieu",
+      "content_focus": "ba_duong_conic",
+      "xp_reward": 12,
+      "source": "SGK KNTT 2026 - Bài 22",
+      "error_tags": [
+        "nham_thong_so_conic"
+      ],
+      "node_role": "drill"
+    },
+    "prompt": {
+      "text": "Ghép mỗi **đường conic** với **thông số đúng**:",
+      "assets": []
+    },
+    "interaction_data": {
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "$(E): \\dfrac{x^2}{16} + \\dfrac{y^2}{7} = 1$",
+          "right": "Tiêu cự $2c = 6$"
+        },
+        {
+          "id": "p2",
+          "left": "$(H): \\dfrac{x^2}{4} - \\dfrac{y^2}{5} = 1$",
+          "right": "Tiêu điểm $F_2(3; 0)$"
+        },
+        {
+          "id": "p3",
+          "left": "$(P): y^2 = 12x$",
+          "right": "Đường chuẩn $x = -3$"
+        },
+        {
+          "id": "p4",
+          "left": "$(E): \\dfrac{x^2}{9} + \\dfrac{y^2}{4} = 1$",
+          "right": "Đỉnh trên $Ox$: $(\\pm 3; 0)$"
+        }
+      ]
+    },
+    "socratic_hints": [
+      "p1: $c = \\sqrt{16 - 7} = 3 \\implies 2c = 6$.",
+      "p2: $c = \\sqrt{4 + 5} = 3 \\implies F_2(3; 0)$.",
+      "p3: $p = 6 \\implies \\dfrac{p}{2} = 3 \\implies x = -3$."
+    ],
+    "solution": {
+      "text": "Kiểm tra lần lượt: $16-7=9$ ($2c=6$); $4+5=9$ ($F_2(3;0)$); $12/4=3$ ($x=-3$); $a=3$ ($(\\pm 3;0)$).",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Ghép chuẩn xác 4/4!",
+      "diagnostic_explanation": "Cả 4 thông số đều tính nhẩm cực nhanh."
+    }
+  },
+  {
+    "id": "v2_g10_b22_dr_6",
+    "type": "mcq",
+    "status": "published",
+    "topic_id": "g10-b22",
+    "stage": 1,
+    "metadata": {
+      "id6": "0H7H4-6",
+      "grade": 10,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "thong_hieu",
+      "content_focus": "ba_duong_conic",
+      "xp_reward": 12,
+      "source": "SGK KNTT 2026 - Bài 22",
+      "error_tags": [
+        "tiem_can_hypebol"
+      ],
+      "node_role": "drill"
+    },
+    "prompt": {
+      "text": "Hai đường tiệm cận của hypebol $(H): \\dfrac{x^2}{9} - \\dfrac{y^2}{16} = 1$ có phương trình là:",
+      "assets": []
+    },
+    "interaction_data": {
+      "layout": "grid",
+      "options": [
+        {
+          "id": "A",
+          "text": "$y = \\pm \\dfrac{4}{3}x$",
+          "is_true": true
+        },
+        {
+          "id": "B",
+          "text": "$y = \\pm \\dfrac{3}{4}x$",
+          "is_true": false
+        },
+        {
+          "id": "C",
+          "text": "$y = \\pm \\dfrac{16}{9}x$",
+          "is_true": false
+        },
+        {
+          "id": "D",
+          "text": "$y = \\pm \\dfrac{5}{3}x$",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Cho vế phải bằng $0$: $\\dfrac{x^2}{9} - \\dfrac{y^2}{16} = 0 \\iff \\dfrac{y^2}{16} = \\dfrac{x^2}{9}$.",
+      "Khai căn: $y = \\pm \\dfrac{4}{3}x$.",
+      "Chọn A."
+    ],
+    "solution": {
+      "text": "Phương trình tiệm cận hypebol là $y = \\pm \\dfrac{b}{a}x$. Với $a = 3, b = 4$: $y = \\pm \\dfrac{4}{3}x$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! (Mẹo nhớ: **thay số $1$ ở vế phải bằng $0$ rồi rút $y$**).",
+      "diagnostic_explanation": "Đừng nhầm $y = \\pm \\dfrac{b}{a}x$ với $y = \\pm \\dfrac{a}{b}x$!"
+    }
+  },
+  {
+    "id": "v2_g10_b22_dr_7",
+    "type": "mcq",
+    "status": "published",
+    "topic_id": "g10-b22",
+    "stage": 1,
+    "metadata": {
+      "id6": "0H7H4-7",
+      "grade": 10,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "thong_hieu",
+      "content_focus": "ba_duong_conic",
+      "xp_reward": 12,
+      "source": "SGK KNTT 2026 - Bài 22",
+      "error_tags": [
+        "tam_sai_conic"
+      ],
+      "node_role": "drill"
+    },
+    "prompt": {
+      "text": "**Tâm sai** $e = \\dfrac{c}{a}$ của elip $(E): \\dfrac{x^2}{25} + \\dfrac{y^2}{16} = 1$ bằng:",
+      "assets": []
+    },
+    "interaction_data": {
+      "layout": "grid",
+      "options": [
+        {
+          "id": "A",
+          "text": "$\\dfrac{3}{5}$",
+          "is_true": true
+        },
+        {
+          "id": "B",
+          "text": "$\\dfrac{4}{5}$",
+          "is_true": false
+        },
+        {
+          "id": "C",
+          "text": "$\\dfrac{5}{3}$",
+          "is_true": false
+        },
+        {
+          "id": "D",
+          "text": "$\\dfrac{3}{4}$",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "$a = 5, b = 4 \\implies c = \\sqrt{25 - 16} = 3$.",
+      "Tâm sai elip luôn thỏa $0 < e < 1$.",
+      "$e = \\dfrac{c}{a} = \\dfrac{3}{5}$."
+    ],
+    "solution": {
+      "text": "$a = 5, c = 3 \\implies e = \\dfrac{c}{a} = \\dfrac{3}{5}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác! (Elip: $0 < e < 1$; Hypebol: $e > 1$; Parabol: $e = 1$).",
+      "diagnostic_explanation": "Mẹo loại ngay C ($\\dfrac{5}{3} > 1$ không thể là tâm sai elip!)."
+    }
+  },
+  {
+    "id": "v2_g10_b22_p1_1",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g10-b22",
+    "stage": 2,
+    "metadata": {
+      "id6": "0H7H4-8",
+      "grade": 10,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "thong_hieu",
+      "content_focus": "ba_duong_conic",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Bài 22",
+      "error_tags": [
+        "thong_so_elip"
+      ],
+      "node_role": "practice_1"
+    },
+    "prompt": {
+      "text": "Tìm độ dài trục lớn, độ dài trục nhỏ và tiêu cự của elip $(E): \\dfrac{x^2}{100} + \\dfrac{y^2}{36} = 1$:",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Bài giải từng bước",
+        "lines": [
+          {
+            "label": "Bước 1",
+            "text": "Từ phương trình: $a = \\sqrt{100} = 10$ và $b = \\sqrt{36} = \\placeholder[s1]{}$."
+          },
+          {
+            "label": "Bước 2",
+            "text": "Tính $c = \\sqrt{a^2 - b^2} = \\sqrt{100 - 36} = \\placeholder[s2]{}$."
+          },
+          {
+            "label": "Kết luận",
+            "text": "Trục lớn $2a = 20$, trục nhỏ $2b = 12$ và tiêu cự $2c = \\placeholder[s3]{}$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "6"
+            ],
+            "bank": [
+              "6",
+              "36",
+              "8",
+              "10"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "8"
+            ],
+            "bank": [
+              "8",
+              "64",
+              "6",
+              "2\\sqrt{34}"
+            ]
+          },
+          "s3": {
+            "accepted": [
+              "16"
+            ],
+            "bank": [
+              "16",
+              "8",
+              "12",
+              "20"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Bộ ba Pythagoras $6 - 8 - 10$.",
+      "Tiêu cự bằng $2c = 2 \\cdot 8 = 16$.",
+      "Điền đủ 3 ô."
+    ],
+    "solution": {
+      "text": "$a = 10, b = 6 \\implies c = \\sqrt{100 - 36} = 8$. Trục lớn $20$, trục nhỏ $12$, tiêu cự $16$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! (Bộ ba $6-8-10$ tính trong 1 giây).",
+      "diagnostic_explanation": "Nhớ nhân đôi $c = 8$ ra tiêu cự $2c = 16$."
+    }
+  },
+  {
+    "id": "v2_g10_b22_p1_2",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g10-b22",
+    "stage": 2,
+    "metadata": {
+      "id6": "0H7H4-9",
+      "grade": 10,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "thong_hieu",
+      "content_focus": "ba_duong_conic",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Bài 22",
+      "error_tags": [
+        "lap_pt_elip"
+      ],
+      "node_role": "practice_1"
+    },
+    "prompt": {
+      "text": "Lập phương trình chính tắc của elip $(E)$ có độ dài trục lớn bằng $10$ và tiêu cự bằng $6$:",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Bài giải từng bước",
+        "lines": [
+          {
+            "label": "Bước 1",
+            "text": "Từ đề bài: $2a = 10 \\implies a = 5$; $2c = 6 \\implies c = \\placeholder[s1]{}$."
+          },
+          {
+            "label": "Bước 2",
+            "text": "Tính $b^2 = a^2 - c^2 = 25 - 9 = \\placeholder[s2]{}$."
+          },
+          {
+            "label": "Kết luận",
+            "text": "PT chính tắc: $\\dfrac{x^2}{25} + \\dfrac{y^2}{\\placeholder[s3]{}} = 1$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "3"
+            ],
+            "bank": [
+              "3",
+              "6",
+              "5",
+              "4"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "16"
+            ],
+            "bank": [
+              "16",
+              "4",
+              "34",
+              "9"
+            ]
+          },
+          "s3": {
+            "accepted": [
+              "16"
+            ],
+            "bank": [
+              "16",
+              "4",
+              "9",
+              "34"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Chia đôi để lấy $a = 5, c = 3$.",
+      "Trong elip: $b^2 = a^2 - c^2 = 25 - 9 = 16$.",
+      "Viết $b^2 = 16$ dưới mẫu của $y^2$."
+    ],
+    "solution": {
+      "text": "$a = 5, c = 3 \\implies b^2 = 25 - 9 = 16$. Vậy $(E): \\dfrac{x^2}{25} + \\dfrac{y^2}{16} = 1$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác! (Đừng quên để $b^2 = 16$, không phải $b = 4$).",
+      "diagnostic_explanation": "Mẫu số trong PT chính tắc luôn là **$a^2$ và $b^2$**!"
+    }
+  },
+  {
+    "id": "v2_g10_b22_p1_3",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g10-b22",
+    "stage": 2,
+    "metadata": {
+      "id6": "0H7H4-10",
+      "grade": 10,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "thong_hieu",
+      "content_focus": "ba_duong_conic",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Bài 22",
+      "error_tags": [
+        "lap_pt_elip_diem"
+      ],
+      "node_role": "practice_1"
+    },
+    "prompt": {
+      "text": "Lập phương trình chính tắc của elip $(E)$ có một tiêu điểm $F_1(-4; 0)$ và đi qua điểm $M(0; 3)$:",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Bài giải từng bước",
+        "lines": [
+          {
+            "label": "Bước 1",
+            "text": "Tiêu điểm $F_1(-4; 0)$ suy ra $c = \\placeholder[s1]{}$."
+          },
+          {
+            "label": "Bước 2",
+            "text": "Điểm $M(0; 3) \\in (E)$ cho $\\dfrac{0}{a^2} + \\dfrac{9}{b^2} = 1 \\implies b^2 = \\placeholder[s2]{}$."
+          },
+          {
+            "label": "Bước 3",
+            "text": "Tính $a^2 = b^2 + c^2 = 9 + 16 = \\placeholder[s3]{}$."
+          },
+          {
+            "label": "Kết luận",
+            "text": "PT chính tắc: $\\dfrac{x^2}{25} + \\dfrac{y^2}{9} = 1$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "4"
+            ],
+            "bank": [
+              "4",
+              "-4",
+              "8",
+              "3"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "9"
+            ],
+            "bank": [
+              "9",
+              "3",
+              "16",
+              "25"
+            ]
+          },
+          "s3": {
+            "accepted": [
+              "25"
+            ],
+            "bank": [
+              "25",
+              "7",
+              "16",
+              "5"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "$c$ luôn dương: $c = 4$.",
+      "Điểm trên trục $Oy$ là đỉnh nhỏ $(0; b) \\implies b = 3, b^2 = 9$.",
+      "Trong elip: $a^2 = b^2 + c^2 = 9 + 16 = 25$."
+    ],
+    "solution": {
+      "text": "$c = 4, b = 3 \\implies a^2 = 3^2 + 4^2 = 25$. Vậy $(E): \\dfrac{x^2}{25} + \\dfrac{y^2}{9} = 1$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác!",
+      "diagnostic_explanation": "Lưu ý $a$ là lớn nhất nên muốn tìm $a^2$ ta phải **cộng** $b^2 + c^2$!"
+    }
+  },
+  {
+    "id": "v2_g10_b22_p1_4",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g10-b22",
+    "stage": 2,
+    "metadata": {
+      "id6": "0H7H4-11",
+      "grade": 10,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "thong_hieu",
+      "content_focus": "ba_duong_conic",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Bài 22",
+      "error_tags": [
+        "thong_so_hypebol"
+      ],
+      "node_role": "practice_1"
+    },
+    "prompt": {
+      "text": "Tìm độ dài trục thực, trục ảo và tiêu cự của hypebol $(H): \\dfrac{x^2}{16} - \\dfrac{y^2}{9} = 1$:",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Bài giải từng bước",
+        "lines": [
+          {
+            "label": "Bước 1",
+            "text": "Từ phương trình: $a = 4,\\; b = \\placeholder[s1]{}$."
+          },
+          {
+            "label": "Bước 2",
+            "text": "Trong hypebol: $c = \\sqrt{a^2 + b^2} = \\sqrt{16 + 9} = \\placeholder[s2]{}$."
+          },
+          {
+            "label": "Kết luận",
+            "text": "Trục thực $2a = 8$, trục ảo $2b = 6$ và tiêu cự $2c = \\placeholder[s3]{}$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "3"
+            ],
+            "bank": [
+              "3",
+              "9",
+              "4",
+              "5"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "5"
+            ],
+            "bank": [
+              "5",
+              "\\sqrt{7}",
+              "25",
+              "7"
+            ]
+          },
+          "s3": {
+            "accepted": [
+              "10"
+            ],
+            "bank": [
+              "10",
+              "5",
+              "8",
+              "6"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Nhớ dấu tính $c^2$ ở hypebol là **$+$**: $16 + 9 = 25$.",
+      "Tiêu cự là $2c = 2 \\cdot 5 = 10$.",
+      "Điền đủ 3 ô."
+    ],
+    "solution": {
+      "text": "$a = 4, b = 3 \\implies c = \\sqrt{16 + 9} = 5$. Trục thực $8$, trục ảo $6$, tiêu cự $10$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác!",
+      "diagnostic_explanation": "Mẹo: ở hypebol luôn **cộng** hai mẫu để ra $c^2$!"
+    }
+  },
+  {
+    "id": "v2_g10_b22_p1_5",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g10-b22",
+    "stage": 2,
+    "metadata": {
+      "id6": "0H7H4-12",
+      "grade": 10,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "thong_hieu",
+      "content_focus": "ba_duong_conic",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Bài 22",
+      "error_tags": [
+        "lap_pt_hypebol"
+      ],
+      "node_role": "practice_1"
+    },
+    "prompt": {
+      "text": "Lập phương trình chính tắc của hypebol $(H)$ có một đỉnh $A_2(3; 0)$ và một tiêu điểm $F_2(5; 0)$:",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Bài giải từng bước",
+        "lines": [
+          {
+            "label": "Bước 1",
+            "text": "Đỉnh $A_2(3; 0) \\implies a = 3$. Tiêu điểm $F_2(5; 0) \\implies c = \\placeholder[s1]{}$."
+          },
+          {
+            "label": "Bước 2",
+            "text": "Tính $b^2 = c^2 - a^2 = 25 - 9 = \\placeholder[s2]{}$."
+          },
+          {
+            "label": "Kết luận",
+            "text": "PT chính tắc: $\\dfrac{x^2}{9} - \\dfrac{y^2}{\\placeholder[s3]{}} = 1$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "5"
+            ],
+            "bank": [
+              "5",
+              "3",
+              "10",
+              "4"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "16"
+            ],
+            "bank": [
+              "16",
+              "4",
+              "34",
+              "9"
+            ]
+          },
+          "s3": {
+            "accepted": [
+              "16"
+            ],
+            "bank": [
+              "16",
+              "4",
+              "9",
+              "25"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Trong hypebol $c$ lớn nhất nên $b^2 = c^2 - a^2 = 25 - 9 = 16$.",
+      "Giữa hai phân số là dấu **$-$**.",
+      "Điền đủ 3 ô."
+    ],
+    "solution": {
+      "text": "$a = 3, c = 5 \\implies b^2 = 5^2 - 3^2 = 16$. Vậy $(H): \\dfrac{x^2}{9} - \\dfrac{y^2}{16} = 1$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác!",
+      "diagnostic_explanation": "Cả $a, b, c$ đều thoả mãn bộ ba $3 - 4 - 5$ cực đẹp."
+    }
+  },
+  {
+    "id": "v2_g10_b22_p1_6",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g10-b22",
+    "stage": 2,
+    "metadata": {
+      "id6": "0H7H4-13",
+      "grade": 10,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "thong_hieu",
+      "content_focus": "ba_duong_conic",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Bài 22",
+      "error_tags": [
+        "lap_pt_parabol_f"
+      ],
+      "node_role": "practice_1"
+    },
+    "prompt": {
+      "text": "Lập phương trình chính tắc của parabol $(P)$ có tiêu điểm $F(3; 0)$:",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Bài giải từng bước",
+        "lines": [
+          {
+            "label": "Bước 1",
+            "text": "Tiêu điểm là $F\\left(\\dfrac{p}{2}; 0\\right) = (3; 0) \\implies \\dfrac{p}{2} = 3$."
+          },
+          {
+            "label": "Bước 2",
+            "text": "Suy ra tham số tiêu $p = \\placeholder[s1]{}$."
+          },
+          {
+            "label": "Kết luận",
+            "text": "PT chính tắc $y^2 = 2px$ là $y^2 = \\placeholder[s2]{}x$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "6"
+            ],
+            "bank": [
+              "6",
+              "3",
+              "12",
+              "1,5"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "12"
+            ],
+            "bank": [
+              "12",
+              "6",
+              "3",
+              "24"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "$\\dfrac{p}{2} = 3 \\implies p = 6$.",
+      "Thay $p = 6$ vào $y^2 = 2px \\implies y^2 = 12x$.",
+      "Điền đủ 2 ô."
+    ],
+    "solution": {
+      "text": "$\\dfrac{p}{2} = 3 \\implies p = 6 \\implies (P): y^2 = 12x$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác! (Mẹo nhanh: **nhân hoành độ $F$ với $4$** ra ngay $2p = 12$!).",
+      "diagnostic_explanation": "Đừng dừng ở $p = 6$ — nhớ hệ số của $x$ là **$2p = 12$**!"
+    }
+  },
+  {
+    "id": "v2_g10_b22_p1_7",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g10-b22",
+    "stage": 2,
+    "metadata": {
+      "id6": "0H7H4-14",
+      "grade": 10,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "thong_hieu",
+      "content_focus": "ba_duong_conic",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Bài 22",
+      "error_tags": [
+        "lap_pt_parabol_chuan"
+      ],
+      "node_role": "practice_1"
+    },
+    "prompt": {
+      "text": "Lập phương trình chính tắc của parabol $(P)$ có đường chuẩn $\\Delta: x + 2 = 0$:",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Bài giải từng bước",
+        "lines": [
+          {
+            "label": "Bước 1",
+            "text": "Chuyển về dạng $x = -2$. Đối chiếu $x = -\\dfrac{p}{2}$ suy ra $\\dfrac{p}{2} = \\placeholder[s1]{}$."
+          },
+          {
+            "label": "Bước 2",
+            "text": "Suy ra $p = \\placeholder[s2]{}$."
+          },
+          {
+            "label": "Kết luận",
+            "text": "Vậy PT chính tắc là $y^2 = \\placeholder[s3]{}x$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "2"
+            ],
+            "bank": [
+              "2",
+              "-2",
+              "4",
+              "1"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "4"
+            ],
+            "bank": [
+              "4",
+              "2",
+              "8",
+              "-4"
+            ]
+          },
+          "s3": {
+            "accepted": [
+              "8"
+            ],
+            "bank": [
+              "8",
+              "4",
+              "2",
+              "-8"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Tham số tiêu $p$ luôn **dương** ($p > 0$).",
+      "$\\dfrac{p}{2} = 2 \\implies p = 4 \\implies 2p = 8$.",
+      "Điền đủ 3 ô."
+    ],
+    "solution": {
+      "text": "$\\Delta: x = -2 = -\\dfrac{p}{2} \\implies p = 4 \\implies (P): y^2 = 8x$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! (Kiểm tra: $y^2 = 8x$ có $F(2; 0)$ và $\\Delta: x = -2$).",
+      "diagnostic_explanation": "Từ $x + 2 = 0$ nhớ chuyển thành $x = -2$, sau đó lấy giá trị dương $2$ làm $\\dfrac{p}{2}$."
+    }
+  },
+  {
+    "id": "v2_g10_b22_s2_1",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g10-b22",
+    "stage": 2,
+    "metadata": {
+      "id6": "0H7V4-1",
+      "grade": 10,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "van_dung",
+      "content_focus": "ba_duong_conic",
+      "xp_reward": 16,
+      "source": "SGK KNTT 2026 - Bài 22",
+      "error_tags": [
+        "ban_kinh_qua_tieu_elip"
+      ]
+    },
+    "prompt": {
+      "text": "Cho elip $(E): \\dfrac{x^2}{25} + \\dfrac{y^2}{9} = 1$ có hai tiêu điểm $F_1, F_2$. Biết điểm $M \\in (E)$ thỏa mãn $MF_1 = 3$. Tính **$MF_2$**:",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Bài giải từng bước",
+        "lines": [
+          {
+            "label": "Bước 1",
+            "text": "Từ $(E)$ có $a^2 = 25 \\implies a = \\placeholder[s1]{}$."
+          },
+          {
+            "label": "Bước 2",
+            "text": "Theo định nghĩa elip: $MF_1 + MF_2 = 2a = \\placeholder[s2]{}$."
+          },
+          {
+            "label": "Kết luận",
+            "text": "Suy ra $MF_2 = 10 - 3 = \\placeholder[s3]{}$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "5"
+            ],
+            "bank": [
+              "5",
+              "25",
+              "3",
+              "4"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "10"
+            ],
+            "bank": [
+              "10",
+              "5",
+              "6",
+              "25"
+            ]
+          },
+          "s3": {
+            "accepted": [
+              "7"
+            ],
+            "bank": [
+              "7",
+              "2",
+              "13",
+              "6"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Theo định nghĩa elip, tổng khoảng cách từ $M$ đến hai tiêu điểm luôn không đổi bằng $2a$.",
+      "$2a = 2 \\cdot 5 = 10$.",
+      "$MF_2 = 10 - 3 = 7$."
+    ],
+    "solution": {
+      "text": "$a = 5 \\implies MF_1 + MF_2 = 2a = 10 \\implies MF_2 = 10 - 3 = 7$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! Cực nhanh chỉ với 1 phép trừ.",
+      "diagnostic_explanation": "Không cần tìm toạ độ $M$ — cứ áp thẳng định nghĩa **$MF_1 + MF_2 = 2a$**!"
+    }
+  },
+  {
+    "id": "v2_g10_b22_s2_2",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g10-b22",
+    "stage": 2,
+    "metadata": {
+      "id6": "0H7V4-2",
+      "grade": 10,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "van_dung",
+      "content_focus": "ba_duong_conic",
+      "xp_reward": 16,
+      "source": "SGK KNTT 2026 - Bài 22",
+      "error_tags": [
+        "ban_kinh_qua_tieu_hypebol"
+      ]
+    },
+    "prompt": {
+      "text": "Cho hypebol $(H): \\dfrac{x^2}{9} - \\dfrac{y^2}{16} = 1$ có hai tiêu điểm $F_1, F_2$. Biết điểm $M \\in (H)$ thỏa mãn $MF_1 = 10$ và $MF_2 < MF_1$. Tính **$MF_2$**:",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Bài giải từng bước",
+        "lines": [
+          {
+            "label": "Bước 1",
+            "text": "Từ $(H)$ có $a^2 = 9 \\implies a = \\placeholder[s1]{}$."
+          },
+          {
+            "label": "Bước 2",
+            "text": "Theo định nghĩa hypebol: $|MF_1 - MF_2| = 2a = \\placeholder[s2]{}$."
+          },
+          {
+            "label": "Kết luận",
+            "text": "Vì $MF_2 < MF_1 = 10$ nên $MF_2 = 10 - 6 = \\placeholder[s3]{}$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "3"
+            ],
+            "bank": [
+              "3",
+              "9",
+              "4",
+              "5"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "6"
+            ],
+            "bank": [
+              "6",
+              "3",
+              "8",
+              "10"
+            ]
+          },
+          "s3": {
+            "accepted": [
+              "4"
+            ],
+            "bank": [
+              "4",
+              "16",
+              "2",
+              "7"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Theo định nghĩa hypebol, **hiệu** khoảng cách từ $M$ đến hai tiêu điểm luôn bằng $2a$.",
+      "Vì $MF_2 < MF_1$, ta có $MF_1 - MF_2 = 2a = 6$.",
+      "$MF_2 = 10 - 6 = 4$."
+    ],
+    "solution": {
+      "text": "$a = 3 \\implies |MF_1 - MF_2| = 6$. Do $MF_2 < MF_1$ nên $MF_2 = 10 - 6 = 4$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác! (Kiểm tra BĐT tam giác: $MF_1 - MF_2 = 6 < F_1 F_2 = 10$).",
+      "diagnostic_explanation": "Nhớ phân biệt: **Elip (tổng $MF_1+MF_2=2a$)** vs **Hypebol (hiệu $|MF_1-MF_2|=2a$)**."
+    }
+  },
+  {
+    "id": "v2_g10_b22_s2_3",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g10-b22",
+    "stage": 2,
+    "metadata": {
+      "id6": "0H7V4-3",
+      "grade": 10,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "van_dung",
+      "content_focus": "ba_duong_conic",
+      "xp_reward": 16,
+      "source": "SGK KNTT 2026 - Bài 22",
+      "error_tags": [
+        "ban_kinh_qua_tieu_parabol"
+      ]
+    },
+    "prompt": {
+      "text": "Cho parabol $(P): y^2 = 12x$ và điểm $M(3; 6) \\in (P)$. Tính khoảng cách từ $M$ đến tiêu điểm $F$ của $(P)$:",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Bài giải từng bước",
+        "lines": [
+          {
+            "label": "Bước 1",
+            "text": "Từ $y^2 = 12x \\implies p = 6 \\implies \\dfrac{p}{2} = \\placeholder[s1]{}$."
+          },
+          {
+            "label": "Bước 2",
+            "text": "Theo công thức bán kính qua tiêu: $MF = d(M, \\Delta) = x_M + \\dfrac{p}{2}$."
+          },
+          {
+            "label": "Kết luận",
+            "text": "Thay $x_M = 3$: $MF = 3 + 3 = \\placeholder[s2]{}$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "3"
+            ],
+            "bank": [
+              "3",
+              "6",
+              "12",
+              "1,5"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "6"
+            ],
+            "bank": [
+              "6",
+              "9",
+              "3",
+              "3\\sqrt{5}"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Theo định nghĩa parabol: $MF = d(M, \\Delta)$.",
+      "Vì đường chuẩn là $x = -3$ và $x_M = 3 \\ge 0$, nên $d(M, \\Delta) = 3 - (-3) = 6$.",
+      "Điền đủ 2 ô."
+    ],
+    "solution": {
+      "text": "$p = 6 \\implies F(3; 0), \\Delta: x = -3$. Do đó $MF = x_M + \\dfrac{p}{2} = 3 + 3 = 6$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! (Kiểm tra trực tiếp: $M(3;6)$ và $F(3;0)$ thẳng đứng, đúng $6$!).",
+      "diagnostic_explanation": "Công thức bán kính qua tiêu của parabol: **$MF = x_M + \\dfrac{p}{2}$**!"
+    }
+  },
+  {
+    "id": "v2_g10_b22_s2_4",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g10-b22",
+    "stage": 2,
+    "metadata": {
+      "id6": "0H7V4-4",
+      "grade": 10,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "van_dung",
+      "content_focus": "ba_duong_conic",
+      "xp_reward": 16,
+      "source": "SGK KNTT 2026 - Bài 22",
+      "error_tags": [
+        "ung_dung_elip_vom_ham"
+      ]
+    },
+    "prompt": {
+      "text": "Một vòm hầm đường bộ có mặt cắt hình **nửa elip** rộng $10\\,\\text{m}$ và cao tối đa $4\\,\\text{m}$. Tính **chiều cao của vòm hầm** tại vị trí cách tâm mặt đường $3\\,\\text{m}$:",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Bài giải từng bước",
+        "lines": [
+          {
+            "label": "Bước 1",
+            "text": "Chọn gốc $O$ tại tâm mặt đường: $2a = 10 \\implies a = 5$ và $b = \\placeholder[s1]{}$."
+          },
+          {
+            "label": "Bước 2",
+            "text": "Phương trình elip là $\\dfrac{x^2}{25} + \\dfrac{y^2}{16} = 1$. Thay $x = 3$: $\\dfrac{9}{25} + \\dfrac{y^2}{16} = 1 \\implies \\dfrac{y^2}{16} = \\placeholder[s2]{}$."
+          },
+          {
+            "label": "Kết luận",
+            "text": "Chiều cao vòm ($y > 0$) là $y = \\dfrac{16}{5} = \\placeholder[s3]{}\\,\\text{m}$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "4"
+            ],
+            "bank": [
+              "4",
+              "2",
+              "8",
+              "5"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "\\dfrac{16}{25}"
+            ],
+            "bank": [
+              "\\dfrac{16}{25}",
+              "\\dfrac{9}{25}",
+              "\\dfrac{4}{5}",
+              "\\dfrac{3}{5}"
+            ]
+          },
+          "s3": {
+            "accepted": [
+              "3,2"
+            ],
+            "bank": [
+              "3,2",
+              "2,4",
+              "3,6",
+              "4"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Nửa elip nằm phía trên trục $Ox$: bề rộng là **$2a = 10$**, chiều cao là **$b = 4$** (không phải $2b$!).",
+      "$1 - \\dfrac{9}{25} = \\dfrac{16}{25} \\implies y^2 = \\dfrac{256}{25}$.",
+      "Khai căn: $y = \\dfrac{16}{5} = 3,2\\,\\text{m}$."
+    ],
+    "solution": {
+      "text": "Elip $\\dfrac{x^2}{25}+\\dfrac{y^2}{16}=1$. Với $x = 3$: $\\dfrac{y^2}{16}=1-\\dfrac{9}{25}=\\dfrac{16}{25} \\implies y=\\dfrac{16}{5}=3,2\\,\\text{m}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Tuyệt vời! Bài toán vòm hầm nửa elip cực kỳ hay gặp trong đề thi thực tế.",
+      "diagnostic_explanation": "Nhớ phân biệt: bề rộng hầm là **$2a$**, nhưng chiều cao tối đa của nửa elip chỉ là **$b$**!"
+    }
+  },
+  {
+    "id": "v2_g10_b22_s2_5",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g10-b22",
+    "stage": 2,
+    "metadata": {
+      "id6": "0H7V4-5",
+      "grade": 10,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "van_dung",
+      "content_focus": "ba_duong_conic",
+      "xp_reward": 16,
+      "source": "SGK KNTT 2026 - Bài 22",
+      "error_tags": [
+        "ung_dung_chao_parabol"
+      ]
+    },
+    "prompt": {
+      "text": "Mặt cắt qua trục của một chảo ăng-ten parabol có phương trình $y^2 = 8x$ (đơn vị: mét). Đầu thu tín hiệu đặt tại **tiêu điểm $F$**. Tính khoảng cách từ đỉnh chảo $O(0; 0)$ đến đầu thu $F$:",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Bài giải từng bước",
+        "lines": [
+          {
+            "label": "Bước 1",
+            "text": "Từ $y^2 = 8x$ đối chiếu $y^2 = 2px \\implies p = \\placeholder[s1]{}$."
+          },
+          {
+            "label": "Bước 2",
+            "text": "Tiêu điểm là $F\\left(\\dfrac{p}{2}; 0\\right) = (\\placeholder[s2]{}; 0)$."
+          },
+          {
+            "label": "Kết luận",
+            "text": "Khoảng cách từ đỉnh chảo $O$ đến đầu thu $F$ là $OF = \\placeholder[s3]{}\\,\\text{m}$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "4"
+            ],
+            "bank": [
+              "4",
+              "8",
+              "2",
+              "16"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "2"
+            ],
+            "bank": [
+              "2",
+              "4",
+              "8",
+              "1"
+            ]
+          },
+          "s3": {
+            "accepted": [
+              "2"
+            ],
+            "bank": [
+              "2",
+              "4",
+              "8",
+              "1"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Trong quang học & viễn thông, mọi tia song song trục parabol đều phản xạ tụ đúng tại tiêu điểm $F$!",
+      "$2p = 8 \\implies p = 4 \\implies \\dfrac{p}{2} = 2$.",
+      "$OF = 2\\,\\text{m}$."
+    ],
+    "solution": {
+      "text": "$2p = 8 \\implies p = 4 \\implies F(2; 0)$. Vậy khoảng cách $OF = 2\\,\\text{m}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác! (Đúng ứng dụng thực tế của chảo parabol & đèn pha).",
+      "diagnostic_explanation": "Ghi nhớ: khoảng cách từ đỉnh $O$ đến tiêu điểm $F$ luôn bằng $\\dfrac{p}{2}$."
+    }
+  },
+  {
+    "id": "v2_g10_b22_s2_6",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g10-b22",
+    "stage": 2,
+    "metadata": {
+      "id6": "0H7V4-6",
+      "grade": 10,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "van_dung",
+      "content_focus": "ba_duong_conic",
+      "xp_reward": 16,
+      "source": "SGK KNTT 2026 - Bài 22",
+      "error_tags": [
+        "lap_elip_tam_sai"
+      ]
+    },
+    "prompt": {
+      "text": "Lập phương trình chính tắc của elip $(E)$ đi qua điểm $M(0; 3)$ và có tâm sai $e = \\dfrac{4}{5}$:",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Bài giải từng bước",
+        "lines": [
+          {
+            "label": "Bước 1",
+            "text": "Điểm $M(0; 3) \\in (E) \\implies b = 3 \\implies b^2 = \\placeholder[s1]{}$."
+          },
+          {
+            "label": "Bước 2",
+            "text": "Từ $e = \\dfrac{c}{a} = \\dfrac{4}{5} \\implies c^2 = \\dfrac{16}{25}a^2$. Thay vào $a^2 - c^2 = b^2$: $\\dfrac{9}{25}a^2 = \\placeholder[s2]{}$."
+          },
+          {
+            "label": "Kết luận",
+            "text": "Suy ra $a^2 = \\placeholder[s3]{}$, vậy $(E): \\dfrac{x^2}{25} + \\dfrac{y^2}{9} = 1$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "9"
+            ],
+            "bank": [
+              "9",
+              "3",
+              "16",
+              "25"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "9"
+            ],
+            "bank": [
+              "9",
+              "3",
+              "16",
+              "25"
+            ]
+          },
+          "s3": {
+            "accepted": [
+              "25"
+            ],
+            "bank": [
+              "25",
+              "5",
+              "16",
+              "15"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Từ $e = \\dfrac{c}{a} = \\dfrac{4}{5}$, bình phương được $\\dfrac{c^2}{a^2} = \\dfrac{16}{25}$.",
+      "$a^2 - c^2 = \\left(1 - \\dfrac{16}{25}\\right)a^2 = \\dfrac{9}{25}a^2 = 9$.",
+      "Chia cho $\\dfrac{9}{25}$ được $a^2 = 25$."
+    ],
+    "solution": {
+      "text": "$b^2 = 9$ và $\\left(1 - e^2\\right)a^2 = b^2 \\implies \\dfrac{9}{25}a^2 = 9 \\implies a^2 = 25$. Vậy $(E): \\dfrac{x^2}{25}+\\dfrac{y^2}{9}=1$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! Mẹo đẹp: **$b^2 = a^2(1 - e^2)$**.",
+      "diagnostic_explanation": "Khi đề cho $e$ và $b$, dùng ngay $b^2 = a^2(1 - e^2)$ là ra $a^2$ trong 1 dòng!"
+    }
+  },
+  {
+    "id": "v2_g10_b22_s2_7",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g10-b22",
+    "stage": 2,
+    "metadata": {
+      "id6": "0H7V4-7",
+      "grade": 10,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "van_dung",
+      "content_focus": "ba_duong_conic",
+      "xp_reward": 18,
+      "source": "SGK KNTT 2026 - Bài 22",
+      "error_tags": [
+        "tim_diem_tren_parabol"
+      ]
+    },
+    "prompt": {
+      "text": "Tìm toạ độ điểm $M(x_0; y_0)$ ($y_0 > 0$) nằm trên parabol $(P): y^2 = 8x$ sao cho khoảng cách từ $M$ đến tiêu điểm $F$ bằng $6$:",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Chốt chặng (Proof Gate)",
+        "lines": [
+          {
+            "label": "Bước 1",
+            "text": "Từ $y^2 = 8x \\implies p = 4 \\implies \\dfrac{p}{2} = \\placeholder[s1]{}$."
+          },
+          {
+            "label": "Bước 2",
+            "text": "Công thức bán kính qua tiêu: $MF = x_0 + 2 = 6 \\implies x_0 = \\placeholder[s2]{}$."
+          },
+          {
+            "label": "Bước 3",
+            "text": "Thay $x_0 = 4$ vào $(P)$: $y_0^2 = 8 \\cdot 4 = \\placeholder[s3]{}$."
+          },
+          {
+            "label": "Kết luận",
+            "text": "Vì $y_0 > 0$ nên $y_0 = \\placeholder[s4]{}$, vậy $M(4; 4\\sqrt{2})$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "2"
+            ],
+            "bank": [
+              "2",
+              "4",
+              "8",
+              "1"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "4"
+            ],
+            "bank": [
+              "4",
+              "8",
+              "2",
+              "3"
+            ]
+          },
+          "s3": {
+            "accepted": [
+              "32"
+            ],
+            "bank": [
+              "32",
+              "16",
+              "24",
+              "64"
+            ]
+          },
+          "s4": {
+            "accepted": [
+              "4\\sqrt{2}"
+            ],
+            "bank": [
+              "4\\sqrt{2}",
+              "2\\sqrt{2}",
+              "8",
+              "4"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "$\\dfrac{p}{2} = \\dfrac{8}{4} = 2$.",
+      "$x_0 + 2 = 6 \\implies x_0 = 4$.",
+      "$y_0 = \\sqrt{32} = \\sqrt{16 \\cdot 2} = 4\\sqrt{2}$."
+    ],
+    "solution": {
+      "text": "$MF = x_0 + 2 = 6 \\implies x_0 = 4 \\implies y_0^2 = 32 \\implies y_0 = 4\\sqrt{2}$ (vì $y_0 > 0$). Vậy $M(4; 4\\sqrt{2})$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Tuyệt vời! Vượt qua Proof Gate Chặng 4!",
+      "diagnostic_explanation": "Dùng **$MF = x_0 + \\dfrac{p}{2}$** biến bài toán căn thành phương trình bậc nhất cực dễ!"
+    }
+  },
+  {
+    "id": "v2_g10_b22_s3_1",
+    "type": "spot_the_mistake",
+    "status": "published",
+    "topic_id": "g10-b22",
+    "stage": 3,
+    "metadata": {
+      "id6": "0H7V4-8",
+      "grade": 10,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "van_dung",
+      "content_focus": "ba_duong_conic",
+      "xp_reward": 20,
+      "source": "SGK KNTT 2026 - Bài 22",
+      "error_tags": [
+        "nham_c2_elip_hypebol"
+      ]
+    },
+    "prompt": {
+      "text": "Bạn An tìm tiêu điểm của elip $(E): \\dfrac{x^2}{25} + \\dfrac{y^2}{9} = 1$. **Bài giải này sai từ bước nào?**",
+      "assets": []
+    },
+    "interaction_data": {
+      "mistake_line_id": "l2",
+      "solution_lines": [
+        {
+          "id": "l1",
+          "content": "Bước 1: Đọc từ phương trình được $a^2 = 25$ và $b^2 = 9$."
+        },
+        {
+          "id": "l2",
+          "content": "Bước 2: Áp dụng công thức $c^2 = a^2 + b^2 = 25 + 9 = 34$."
+        },
+        {
+          "id": "l3",
+          "content": "Bước 3: Kết luận hai tiêu điểm là $F_1(-\\sqrt{34}; 0)$ và $F_2(\\sqrt{34}; 0)$."
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Trong **elip**, công thức tính $c^2$ là $a^2 - b^2$ hay $a^2 + b^2$?",
+      "Bạn An dùng nhầm công thức của **hypebol**!",
+      "Sai từ Bước 2."
+    ],
+    "solution": {
+      "text": "Bước 2 sai công thức: đối với **elip**, $c^2 = a^2 - b^2 = 25 - 9 = 16 \\implies c = 4$. Hai tiêu điểm đúng là $F_1(-4; 0)$ và $F_2(4; 0)$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Mắt tinh lắm! Không bị lẫn công thức elip và hypebol.",
+      "diagnostic_explanation": "Kiểm tra nhanh: tiêu điểm của elip **bắt buộc nhỏ hơn đỉnh** ($c < a = 5$); ra $\\sqrt{34} > 5$ là biết sai ngay!"
+    }
+  },
+  {
+    "id": "v2_g10_b22_s3_2",
+    "type": "spot_the_mistake",
+    "status": "published",
+    "topic_id": "g10-b22",
+    "stage": 3,
+    "metadata": {
+      "id6": "0H7V4-9",
+      "grade": 10,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "van_dung",
+      "content_focus": "ba_duong_conic",
+      "xp_reward": 20,
+      "source": "SGK KNTT 2026 - Bài 22",
+      "error_tags": [
+        "nham_p_voi_2p"
+      ]
+    },
+    "prompt": {
+      "text": "Bạn Bình tìm tiêu điểm của parabol $(P): y^2 = 8x$. **Bài giải này sai từ bước nào?**",
+      "assets": []
+    },
+    "interaction_data": {
+      "mistake_line_id": "l1",
+      "solution_lines": [
+        {
+          "id": "l1",
+          "content": "Bước 1: So sánh với $y^2 = 2px$ suy ra $p = 8$."
+        },
+        {
+          "id": "l2",
+          "content": "Bước 2: Tính $\\dfrac{p}{2} = \\dfrac{8}{2} = 4$."
+        },
+        {
+          "id": "l3",
+          "content": "Bước 3: Kết luận tiêu điểm $F(4; 0)$."
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Trong phương trình $y^2 = 2px$, hệ số đứng trước $x$ là **$2p$**, không phải $p$!",
+      "Nên $2p = 8 \\implies p = 4$, chứ không phải $p = 8$.",
+      "Sai ngay từ Bước 1."
+    ],
+    "solution": {
+      "text": "Bước 1 sai ngay khi đọc $p$. Đúng là $2p = 8 \\implies p = 4 \\implies F(2; 0)$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác! Lỗi nhầm $2p$ với $p$ là lỗi phổ biến nhất ở phần parabol.",
+      "diagnostic_explanation": "Mẹo: **chia hệ số của $x$ cho $4$** ra thẳng hoành độ tiêu điểm!"
+    }
+  },
+  {
+    "id": "v2_g10_b22_s3_3",
+    "type": "spot_the_mistake",
+    "status": "published",
+    "topic_id": "g10-b22",
+    "stage": 3,
+    "metadata": {
+      "id6": "0H7V4-10",
+      "grade": 10,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "van_dung",
+      "content_focus": "ba_duong_conic",
+      "xp_reward": 20,
+      "source": "SGK KNTT 2026 - Bài 22",
+      "error_tags": [
+        "nham_c_voi_2c"
+      ]
+    },
+    "prompt": {
+      "text": "Bạn Chi tính **tiêu cự** của elip $(E): \\dfrac{x^2}{25} + \\dfrac{y^2}{9} = 1$. **Bài giải này sai từ bước nào?**",
+      "assets": []
+    },
+    "interaction_data": {
+      "mistake_line_id": "l3",
+      "solution_lines": [
+        {
+          "id": "l1",
+          "content": "Bước 1: Từ phương trình có $a^2 = 25, b^2 = 9$."
+        },
+        {
+          "id": "l2",
+          "content": "Bước 2: Tính $c = \\sqrt{25 - 9} = \\sqrt{16} = 4$."
+        },
+        {
+          "id": "l3",
+          "content": "Bước 3: Kết luận tiêu cự của elip $(E)$ bằng $4$."
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Bước 1 và Bước 2 hoàn toàn đúng!",
+      "Nhưng **tiêu cự** là khoảng cách giữa hai tiêu điểm $F_1 F_2 = 2c$!",
+      "Sai ở Bước 3."
+    ],
+    "solution": {
+      "text": "Bước 3 kết luận sai vì quên nhân đôi: **tiêu cự $= 2c = 8$** (còn $c = 4$ là nửa tiêu cự).",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Tuyệt vời! Luôn tỉnh táo trước chữ \"tiêu cự\" ($2c$) và \"trục lớn\" ($2a$).",
+      "diagnostic_explanation": "Tương tự: độ dài trục lớn là $2a$, trục nhỏ là $2b$, tiêu cự là $2c$ — tất cả đều có số **$2$**!"
+    }
+  },
+  {
+    "id": "v2_g10_b22_s3_4",
+    "type": "counterexample_hunter",
+    "status": "published",
+    "topic_id": "g10-b22",
+    "stage": 3,
+    "metadata": {
+      "id6": "0H7V4-11",
+      "grade": 10,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "van_dung",
+      "content_focus": "ba_duong_conic",
+      "xp_reward": 20,
+      "source": "SGK KNTT 2026 - Bài 22",
+      "error_tags": [
+        "phan_vi_du_hypebol"
+      ]
+    },
+    "prompt": {
+      "text": "Chọn **phản ví dụ** để bác bỏ mệnh đề sai sau: *\"Trong mọi hypebol chính tắc $\\dfrac{x^2}{a^2} - \\dfrac{y^2}{b^2} = 1$, ta luôn có $a > b$\"*:",
+      "assets": []
+    },
+    "interaction_data": {
+      "candidates": [
+        {
+          "id": "c1",
+          "content": "$\\dfrac{x^2}{9} - \\dfrac{y^2}{16} = 1$",
+          "is_counterexample": true
+        },
+        {
+          "id": "c2",
+          "content": "$\\dfrac{x^2}{16} - \\dfrac{y^2}{9} = 1$",
+          "is_counterexample": false
+        },
+        {
+          "id": "c3",
+          "content": "$\\dfrac{x^2}{25} - \\dfrac{y^2}{4} = 1$",
+          "is_counterexample": false
+        },
+        {
+          "id": "c4",
+          "content": "$\\dfrac{x^2}{9} + \\dfrac{y^2}{16} = 1$",
+          "is_counterexample": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Cần tìm một **hypebol** (dấu $-$) có $a \\le b$.",
+      "Ở c1: $a = 3 < b = 4$. (c4 mang dấu $+$ nên không phải hypebol!).",
+      "Chọn c1."
+    ],
+    "solution": {
+      "text": "Hypebol $\\dfrac{x^2}{9}-\\dfrac{y^2}{16}=1$ có $a = 3 < b = 4$ vẫn hoàn toàn hợp lệ, bác bỏ mệnh đề.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Săn phản ví dụ chuẩn xác!",
+      "diagnostic_explanation": "Cẩn thận loại c4 vì đó không phải hypebol!"
+    }
+  },
+  {
+    "id": "v2_g10_b22_s3_5",
+    "type": "noise_filter_sufficiency",
+    "status": "published",
+    "topic_id": "g10-b22",
+    "stage": 3,
+    "metadata": {
+      "id6": "0H7V4-12",
+      "grade": 10,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "van_dung",
+      "content_focus": "ba_duong_conic",
+      "xp_reward": 20,
+      "source": "SGK KNTT 2026 - Bài 22",
+      "error_tags": [
+        "loc_du_kien_nhieu"
+      ]
+    },
+    "prompt": {
+      "text": "Để lập **phương trình chính tắc** của một elip $(E)$, hãy chọn **đúng các dữ kiện cần thiết** (bỏ dữ kiện nhiễu):",
+      "assets": []
+    },
+    "interaction_data": {
+      "segments": [
+        {
+          "id": "g1",
+          "text": "Độ dài trục lớn $2a = 10$",
+          "is_essential": true
+        },
+        {
+          "id": "g2",
+          "text": "Tiêu cự $2c = 6$",
+          "is_essential": true
+        },
+        {
+          "id": "g3",
+          "text": "Diện tích khung tranh treo hình elip",
+          "is_essential": false
+        },
+        {
+          "id": "g4",
+          "text": "Độ dày nét bút vẽ đường elip",
+          "is_essential": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Cần tìm $a^2$ và $b^2$ ($= a^2 - c^2$).",
+      "Độ dài trục lớn cho $a$, tiêu cự cho $c$ $\\implies$ tính được $b^2$.",
+      "Chọn 2 dữ kiện."
+    ],
+    "solution": {
+      "text": "Từ $2a$ và $2c$, ta xác định duy nhất $a, c$ rồi suy ra $b^2 = a^2 - c^2$ để viết PT chính tắc.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Lọc nhiễu chuẩn xác!",
+      "diagnostic_explanation": "Hai thông số độc lập đủ để xác định duy nhất một elip chính tắc."
+    }
+  },
+  {
+    "id": "v2_g10_b22_s3_6",
+    "type": "ordering_steps",
+    "status": "published",
+    "topic_id": "g10-b22",
+    "stage": 3,
+    "metadata": {
+      "id6": "0H7V4-13",
+      "grade": 10,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "van_dung",
+      "content_focus": "ba_duong_conic",
+      "xp_reward": 20,
+      "source": "SGK KNTT 2026 - Bài 22",
+      "error_tags": [
+        "quy_trinh_lap_elip"
+      ]
+    },
+    "prompt": {
+      "text": "Sắp xếp đúng thứ tự $4$ bước lập **phương trình chính tắc elip** khi biết tiêu điểm $F_1(-c; 0)$ và một đỉnh nhỏ $B_2(0; b)$:",
+      "assets": []
+    },
+    "interaction_data": {
+      "correct_order": [
+        "st1",
+        "st2",
+        "st3",
+        "st4"
+      ],
+      "steps": [
+        {
+          "id": "st3",
+          "content": "Tính $a^2 = b^2 + c^2$."
+        },
+        {
+          "id": "st1",
+          "content": "Gọi PT chính tắc $(E): \\dfrac{x^2}{a^2} + \\dfrac{y^2}{b^2} = 1$ ($a > b > 0$)."
+        },
+        {
+          "id": "st4",
+          "content": "Thay $a^2, b^2$ vào dạng chính tắc và kết luận."
+        },
+        {
+          "id": "st2",
+          "content": "Xác định $c$ từ $F_1(-c; 0)$ và $b$ từ $B_2(0; b)$."
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Luôn bắt đầu bằng việc gọi dạng PT chính tắc.",
+      "Đọc $c$ và $b$, rồi dùng $a^2 = b^2 + c^2$.",
+      "Cuối cùng thay $a^2, b^2$ vào phương trình."
+    ],
+    "solution": {
+      "text": "Quy trình chuẩn: (1) Gọi PT $(E)$ $\\to$ (2) Xác định $c, b$ $\\to$ (3) Tính $a^2 = b^2 + c^2$ $\\to$ (4) Kết luận.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Sắp xếp chuẩn quy trình!",
+      "diagnostic_explanation": "Trình bày tự luận theo đúng 4 bước này luôn được điểm tối đa."
+    }
+  },
+  {
+    "id": "v2_g10_b22_s3_7",
+    "type": "bucket_sorting",
+    "status": "published",
+    "topic_id": "g10-b22",
+    "stage": 3,
+    "metadata": {
+      "id6": "0H7V4-14",
+      "grade": 10,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "van_dung",
+      "content_focus": "ba_duong_conic",
+      "xp_reward": 20,
+      "source": "SGK KNTT 2026 - Bài 22",
+      "error_tags": [
+        "so_sanh_elip_hypebol"
+      ]
+    },
+    "prompt": {
+      "text": "Phân loại $4$ tính chất sau vào đúng nhóm **Elip** hoặc **Hypebol**:",
+      "assets": []
+    },
+    "interaction_data": {
+      "buckets": [
+        {
+          "id": "b1",
+          "label": "Đúng cho Elip"
+        },
+        {
+          "id": "b2",
+          "label": "Đúng cho Hypebol"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "content": "$MF_1 + MF_2 = 2a$",
+          "correct_bucket_id": "b1"
+        },
+        {
+          "id": "i2",
+          "content": "$|MF_1 - MF_2| = 2a$",
+          "correct_bucket_id": "b2"
+        },
+        {
+          "id": "i3",
+          "content": "Tâm sai $0 < e < 1$",
+          "correct_bucket_id": "b1"
+        },
+        {
+          "id": "i4",
+          "content": "Có hai đường tiệm cận $y = \\pm \\dfrac{b}{a}x$",
+          "correct_bucket_id": "b2"
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Tổng khoảng cách và $0 < e < 1$ là của **Elip**.",
+      "Hiệu khoảng cách và hai đường tiệm cận là của **Hypebol**.",
+      "Xếp đúng 4 thẻ."
+    ],
+    "solution": {
+      "text": "Elip: $MF_1+MF_2=2a$, $0<e<1$. Hypebol: $|MF_1-MF_2|=2a$, tiệm cận $y=\\pm\\dfrac{b}{a}x$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Phân loại 4/4 chuẩn xác!",
+      "diagnostic_explanation": "Đặt cạnh nhau để so sánh giúp không bao giờ nhầm giữa Elip và Hypebol."
+    }
+  },
+  {
+    "id": "v2_g10_b22_s4_1",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g10-b22",
+    "stage": 4,
+    "metadata": {
+      "id6": "0H7C4-1",
+      "grade": 10,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "van_dung_cao",
+      "content_focus": "ba_duong_conic",
+      "xp_reward": 25,
+      "source": "SGK KNTT 2026 - Bài 22",
+      "error_tags": [
+        "elip_tham_so_m"
+      ]
+    },
+    "prompt": {
+      "text": "Tìm tất cả giá trị của tham số $m$ để phương trình $\\dfrac{x^2}{m + 2} + \\dfrac{y^2}{5 - m} = 1$ là phương trình chính tắc của một **elip** (tiêu điểm trên trục $Ox$):",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Bài giải từng bước",
+        "lines": [
+          {
+            "label": "Bước 1",
+            "text": "Điều kiện PT chính tắc elip ($a^2 > b^2 > 0$): $m + 2 > 5 - m > \\placeholder[s1]{}$."
+          },
+          {
+            "label": "Bước 2",
+            "text": "Từ $5 - m > 0 \\implies m < \\placeholder[s2]{}$."
+          },
+          {
+            "label": "Bước 3",
+            "text": "Từ $m + 2 > 5 - m \\iff 2m > 3 \\implies m > \\placeholder[s3]{}$."
+          },
+          {
+            "label": "Kết luận",
+            "text": "Vậy $\\placeholder[s4]{}$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "0"
+            ],
+            "bank": [
+              "0",
+              "1",
+              "-1",
+              "2"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "5"
+            ],
+            "bank": [
+              "5",
+              "-5",
+              "2",
+              "3"
+            ]
+          },
+          "s3": {
+            "accepted": [
+              "\\dfrac{3}{2}"
+            ],
+            "bank": [
+              "\\dfrac{3}{2}",
+              "\\dfrac{2}{3}",
+              "-\\dfrac{3}{2}",
+              "3"
+            ]
+          },
+          "s4": {
+            "accepted": [
+              "\\dfrac{3}{2}<m<5"
+            ],
+            "bank": [
+              "\\dfrac{3}{2}<m<5",
+              "-2<m<5",
+              "\\dfrac{3}{2}\\le m\\le 5",
+              "m>\\dfrac{3}{2}"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Điều kiện elip chính tắc (tiêu điểm trên $Ox$): **mẫu $x^2 >$ mẫu $y^2 > 0$**.",
+      "Chú ý: nếu $m + 2 = 5 - m$ ($m = \\dfrac{3}{2}$) thì đó là **đường tròn**, không phải elip thực sự.",
+      "Giao hai bất phương trình được $\\dfrac{3}{2} < m < 5$."
+    ],
+    "solution": {
+      "text": "$m + 2 > 5 - m > 0 \\iff \\begin{cases} m < 5 \\\\ m > \\dfrac{3}{2} \\end{cases} \\iff \\dfrac{3}{2} < m < 5$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! Rất nhạy bén ở điều kiện chặt $m + 2 > 5 - m > 0$.",
+      "diagnostic_explanation": "Nếu chỉ đặt $m+2>0$ và $5-m>0$, bạn sẽ dính cả đường tròn ($m=1,5$) và elip dọc!"
+    }
+  },
+  {
+    "id": "v2_g10_b22_s4_2",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g10-b22",
+    "stage": 4,
+    "metadata": {
+      "id6": "0H7C4-2",
+      "grade": 10,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "van_dung_cao",
+      "content_focus": "ba_duong_conic",
+      "xp_reward": 25,
+      "source": "SGK KNTT 2026 - Bài 22",
+      "error_tags": [
+        "hypebol_tham_so_m"
+      ]
+    },
+    "prompt": {
+      "text": "Có bao nhiêu **giá trị nguyên** của tham số $m$ để $\\dfrac{x^2}{9 - m} - \\dfrac{y^2}{m + 1} = 1$ là phương trình chính tắc của một **hypebol**?",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Bài giải từng bước",
+        "lines": [
+          {
+            "label": "Bước 1",
+            "text": "Điều kiện để là hypebol chính tắc: $9 - m > 0$ **và** $m + 1 \\placeholder[s1]{} 0$."
+          },
+          {
+            "label": "Bước 2",
+            "text": "Giải hệ: $\\placeholder[s2]{} < m < 9$."
+          },
+          {
+            "label": "Kết luận",
+            "text": "Các giá trị nguyên là $\\{0; 1; 2; \\dots; 8\\}$, gồm $\\placeholder[s3]{}$ giá trị."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              ">"
+            ],
+            "bank": [
+              ">",
+              "\\ge",
+              "<",
+              "\\neq"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "-1"
+            ],
+            "bank": [
+              "-1",
+              "1",
+              "-9",
+              "0"
+            ]
+          },
+          "s3": {
+            "accepted": [
+              "9"
+            ],
+            "bank": [
+              "9",
+              "10",
+              "11",
+              "8"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Hypebol KHÔNG yêu cầu $a > b$, chỉ cần **cả hai mẫu đều dương**!",
+      "Giải ra $-1 < m < 9$.",
+      "Đếm số nguyên từ $0$ đến $8$: $8 - 0 + 1 = 9$ số."
+    ],
+    "solution": {
+      "text": "$9 - m > 0$ và $m + 1 > 0 \\iff -1 < m < 9 \\implies m \\in \\{0;1;2;3;4;5;6;7;8\\}$: có $9$ giá trị nguyên.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác! (Không bị bẫy đặt thêm $9 - m > m + 1$).",
+      "diagnostic_explanation": "Khác với elip, hypebol **chỉ cần $a^2 > 0$ và $b^2 > 0$**!"
+    }
+  },
+  {
+    "id": "v2_g10_b22_s4_3",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g10-b22",
+    "stage": 4,
+    "metadata": {
+      "id6": "0H7C4-3",
+      "grade": 10,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "van_dung_cao",
+      "content_focus": "ba_duong_conic",
+      "xp_reward": 25,
+      "source": "SGK KNTT 2026 - Bài 22",
+      "error_tags": [
+        "dien_tich_tam_giac_tieu_elip"
+      ]
+    },
+    "prompt": {
+      "text": "Cho elip $(E): \\dfrac{x^2}{25} + \\dfrac{y^2}{9} = 1$ có hai tiêu điểm $F_1, F_2$. Điểm $M \\in (E)$ thỏa mãn $\\widehat{F_1 M F_2} = 90^\\circ$. Tính **diện tích tam giác $MF_1 F_2$**:",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Bài giải từng bước",
+        "lines": [
+          {
+            "label": "Bước 1",
+            "text": "Ta có $a = 5, b = 3, c = 4$. Theo định nghĩa elip: $MF_1 + MF_2 = 2a = \\placeholder[s1]{}$."
+          },
+          {
+            "label": "Bước 2",
+            "text": "Do $\\Delta MF_1 F_2$ vuông tại $M$: $MF_1^2 + MF_2^2 = F_1 F_2^2 = (2c)^2 = \\placeholder[s2]{}$."
+          },
+          {
+            "label": "Bước 3",
+            "text": "Bình phương bước 1: $(MF_1+MF_2)^2 = 100 \\implies 2 MF_1 \\cdot MF_2 = 100 - 64 = \\placeholder[s3]{}$."
+          },
+          {
+            "label": "Kết luận",
+            "text": "Diện tích $S_{\\Delta MF_1 F_2} = \\dfrac{1}{2} MF_1 \\cdot MF_2 = \\placeholder[s4]{}$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "10"
+            ],
+            "bank": [
+              "10",
+              "5",
+              "8",
+              "6"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "64"
+            ],
+            "bank": [
+              "64",
+              "16",
+              "32",
+              "100"
+            ]
+          },
+          "s3": {
+            "accepted": [
+              "36"
+            ],
+            "bank": [
+              "36",
+              "18",
+              "16",
+              "64"
+            ]
+          },
+          "s4": {
+            "accepted": [
+              "9"
+            ],
+            "bank": [
+              "9",
+              "18",
+              "36",
+              "16"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Dùng hằng đẳng thức $(x + y)^2 = x^2 + y^2 + 2xy$.",
+      "Với $2xy = 36 \\implies xy = 18 \\implies S = \\dfrac{1}{2}xy = 9$.",
+      "Nhận xét đẹp: $S = 9 = b^2$!"
+    ],
+    "solution": {
+      "text": "$MF_1+MF_2=10$ và $MF_1^2+MF_2^2=64 \\implies 2MF_1\\cdot MF_2 = 36 \\implies S = \\dfrac{1}{2}MF_1\\cdot MF_2 = 9$ (luôn bằng $b^2$!).",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Tuyệt vời! (Công thức bỏ túi cực đỉnh: **khi $\\widehat{F_1MF_2}=90^\\circ$, $S = b^2$**!).",
+      "diagnostic_explanation": "Bài toán này không cần tìm toạ độ $M$ — dùng hằng đẳng thức tính ra số nguyên cực đẹp!"
+    }
+  },
+  {
+    "id": "v2_g10_b22_s4_4",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g10-b22",
+    "stage": 4,
+    "metadata": {
+      "id6": "0H7C4-4",
+      "grade": 10,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "van_dung_cao",
+      "content_focus": "ba_duong_conic",
+      "xp_reward": 25,
+      "source": "SGK KNTT 2026 - Bài 22",
+      "error_tags": [
+        "dien_tich_tam_giac_tieu_hypebol"
+      ]
+    },
+    "prompt": {
+      "text": "Cho hypebol $(H): \\dfrac{x^2}{9} - \\dfrac{y^2}{16} = 1$ có hai tiêu điểm $F_1, F_2$. Điểm $M \\in (H)$ thỏa mãn $MF_1 \\perp MF_2$. Tính **diện tích tam giác $MF_1 F_2$**:",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Bài giải từng bước",
+        "lines": [
+          {
+            "label": "Bước 1",
+            "text": "Ta có $a = 3, b = 4, c = 5$. Theo định nghĩa hypebol: $|MF_1 - MF_2| = 2a = \\placeholder[s1]{}$."
+          },
+          {
+            "label": "Bước 2",
+            "text": "Do $MF_1 \\perp MF_2$: $MF_1^2 + MF_2^2 = F_1 F_2^2 = (2c)^2 = \\placeholder[s2]{}$."
+          },
+          {
+            "label": "Bước 3",
+            "text": "Bình phương bước 1: $MF_1^2 + MF_2^2 - 2 MF_1 \\cdot MF_2 = 36 \\implies 2 MF_1 \\cdot MF_2 = \\placeholder[s3]{}$."
+          },
+          {
+            "label": "Kết luận",
+            "text": "Diện tích $S_{\\Delta MF_1 F_2} = \\dfrac{1}{2} MF_1 \\cdot MF_2 = \\placeholder[s4]{}$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "6"
+            ],
+            "bank": [
+              "6",
+              "3",
+              "8",
+              "10"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "100"
+            ],
+            "bank": [
+              "100",
+              "25",
+              "64",
+              "36"
+            ]
+          },
+          "s3": {
+            "accepted": [
+              "64"
+            ],
+            "bank": [
+              "64",
+              "32",
+              "16",
+              "36"
+            ]
+          },
+          "s4": {
+            "accepted": [
+              "16"
+            ],
+            "bank": [
+              "16",
+              "32",
+              "9",
+              "25"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Dùng hằng đẳng thức $(x - y)^2 = x^2 + y^2 - 2xy$.",
+      "$100 - 36 = 64 \\implies xy = 32$.",
+      "$S = \\dfrac{1}{2}xy = 16$ (cũng bằng $b^2$!)."
+    ],
+    "solution": {
+      "text": "$|MF_1-MF_2|=6$ và $MF_1^2+MF_2^2=100 \\implies 2MF_1\\cdot MF_2 = 64 \\implies S = \\dfrac{1}{2}MF_1\\cdot MF_2 = 16$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! Cả elip lẫn hypebol khi $MF_1 \\perp MF_2$ đều cho **$S_{\\Delta MF_1 F_2} = b^2$**!",
+      "diagnostic_explanation": "Lưu ý: ở hypebol, $S = b^2$ cũng đúng đẹp tuyệt đối như elip!"
+    }
+  },
+  {
+    "id": "v2_g10_b22_s4_5",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g10-b22",
+    "stage": 4,
+    "metadata": {
+      "id6": "0H7C4-5",
+      "grade": 10,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "van_dung_cao",
+      "content_focus": "ba_duong_conic",
+      "xp_reward": 25,
+      "source": "SGK KNTT 2026 - Bài 22",
+      "error_tags": [
+        "tuong_giao_parabol_dt"
+      ]
+    },
+    "prompt": {
+      "text": "Tìm giao điểm của parabol $(P): y^2 = 4x$ và đường thẳng $d: x - y + 1 = 0$:",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Bài giải từng bước",
+        "lines": [
+          {
+            "label": "Bước 1",
+            "text": "Từ $d$ rút $x = y - \\placeholder[s1]{}$, thay vào $(P)$ được $y^2 = 4(y - 1)$."
+          },
+          {
+            "label": "Bước 2",
+            "text": "Chuyển vế: $y^2 - 4y + 4 = 0 \\iff (y - \\placeholder[s2]{})^2 = 0$."
+          },
+          {
+            "label": "Kết luận",
+            "text": "Có duy nhất $y = 2 \\implies x = 1$. Vậy $d$ **tiếp xúc** $(P)$ tại $M(\\placeholder[s3]{}; 2)$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "1"
+            ],
+            "bank": [
+              "1",
+              "-1",
+              "4",
+              "2"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "2"
+            ],
+            "bank": [
+              "2",
+              "-2",
+              "4",
+              "1"
+            ]
+          },
+          "s3": {
+            "accepted": [
+              "1"
+            ],
+            "bank": [
+              "1",
+              "2",
+              "-1",
+              "0"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Rút $x$ theo $y$ (gọn hơn rút $y$ theo $x$ vì không bị căn!).",
+      "$y^2 - 4y + 4 = (y - 2)^2 = 0$ có nghiệm kép $y = 2$.",
+      "Thay lại $x = 2 - 1 = 1$."
+    ],
+    "solution": {
+      "text": "Thế $x = y - 1$ vào $y^2 = 4x$ được $(y - 2)^2 = 0 \\iff y = 2, x = 1$. Vậy $d$ tiếp xúc với $(P)$ tại $M(1; 2)$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác! (Nghiệm kép $\\implies$ đường thẳng tiếp xúc parabol!).",
+      "diagnostic_explanation": "Khi xét tương giao với $y^2 = 2px$, luôn **rút $x$ theo $y$** để ra phương trình bậc hai gọn đẹp!"
+    }
+  },
+  {
+    "id": "v2_g10_b22_s4_6",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g10-b22",
+    "stage": 4,
+    "metadata": {
+      "id6": "0H7C4-6",
+      "grade": 10,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "van_dung_cao",
+      "content_focus": "ba_duong_conic",
+      "xp_reward": 25,
+      "source": "SGK KNTT 2026 - Bài 22",
+      "error_tags": [
+        "lap_elip_qua_2_diem"
+      ]
+    },
+    "prompt": {
+      "text": "Lập phương trình chính tắc của elip $(E)$ đi qua hai điểm $A(5; 0)$ và $B\\left(3; \\dfrac{16}{5}\\right)$:",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Bài giải từng bước",
+        "lines": [
+          {
+            "label": "Bước 1",
+            "text": "Điểm $A(5; 0) \\in (E) \\implies a = 5 \\implies a^2 = \\placeholder[s1]{}$."
+          },
+          {
+            "label": "Bước 2",
+            "text": "Thay $B\\left(3; \\dfrac{16}{5}\\right)$: $\\dfrac{9}{25} + \\dfrac{256}{25 b^2} = 1 \\iff \\dfrac{256}{25 b^2} = \\placeholder[s2]{}$."
+          },
+          {
+            "label": "Kết luận",
+            "text": "Giải ra $b^2 = \\placeholder[s3]{}$, vậy $(E): \\dfrac{x^2}{25} + \\dfrac{y^2}{16} = 1$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "25"
+            ],
+            "bank": [
+              "25",
+              "5",
+              "16",
+              "9"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "\\dfrac{16}{25}"
+            ],
+            "bank": [
+              "\\dfrac{16}{25}",
+              "\\dfrac{9}{25}",
+              "\\dfrac{4}{5}",
+              "1"
+            ]
+          },
+          "s3": {
+            "accepted": [
+              "16"
+            ],
+            "bank": [
+              "16",
+              "4",
+              "9",
+              "25"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Từ $A(5; 0)$ có ngay $a^2 = 25$.",
+      "Tính $1 - \\dfrac{9}{25} = \\dfrac{16}{25}$.",
+      "Rút gọn $25$ hai vế: $b^2 = \\dfrac{256}{16} = 16$."
+    ],
+    "solution": {
+      "text": "$a^2 = 25$. Thay $B$ được $\\dfrac{256}{25 b^2} = \\dfrac{16}{25} \\implies b^2 = 16$. Vậy $(E): \\dfrac{x^2}{25} + \\dfrac{y^2}{16} = 1$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! Rất gọn khi triệt tiêu ngay mẫu số $25$.",
+      "diagnostic_explanation": "Khi tìm PT elip/hypebol đi qua 2 điểm tổng quát, hãy đặt ẩn là $u = \\dfrac{1}{a^2}$ và $v = \\dfrac{1}{b^2}$!"
+    }
+  },
+  {
+    "id": "v2_g10_b22_s4_7",
+    "type": "swipe_true_false",
+    "status": "published",
+    "topic_id": "g10-b22",
+    "stage": 4,
+    "metadata": {
+      "id6": "0H7C4-7",
+      "grade": 10,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "van_dung_cao",
+      "content_focus": "ba_duong_conic",
+      "xp_reward": 25,
+      "source": "SGK KNTT 2026 - Bài 22",
+      "error_tags": [
+        "chot_bai_22"
+      ]
+    },
+    "prompt": {
+      "text": "**Về đích Bài 22:** Xét tính **Đúng / Sai** của $4$ khẳng định vận dụng cao sau:",
+      "assets": []
+    },
+    "interaction_data": {
+      "statements": [
+        {
+          "stmt_id": "a",
+          "text": "Với elip hoặc hypebol bất kì, nếu $M$ thỏa $MF_1 \\perp MF_2$ thì $S_{\\Delta MF_1 F_2} = b^2$.",
+          "is_true": true
+        },
+        {
+          "stmt_id": "b",
+          "text": "Phương trình $\\dfrac{x^2}{m+2} + \\dfrac{y^2}{5-m} = 1$ là elip (tiêu điểm trên $Ox$) với $m = 1$.",
+          "is_true": false
+        },
+        {
+          "stmt_id": "c",
+          "text": "Đường thẳng $x - y + 1 = 0$ tiếp xúc với parabol $y^2 = 4x$ tại điểm $M(1; 2)$.",
+          "is_true": true
+        },
+        {
+          "stmt_id": "d",
+          "text": "Có đúng $9$ giá trị nguyên của $m$ để $\\dfrac{x^2}{9-m} - \\dfrac{y^2}{m+1} = 1$ là hypebol chính tắc.",
+          "is_true": true
+        }
+      ]
+    },
+    "socratic_hints": [
+      "a) Đúng — cả hai đều đã chứng minh ngay trên!",
+      "b) Thay $m = 1$: mẫu $x^2$ là $3$, mẫu $y^2$ là $4$ ($3 < 4$, tiêu điểm nằm trên $Oy$!).",
+      "c) Đúng ($(y-2)^2 = 0$). d) Đúng ($m \\in \\{0; 1; \\dots; 8\\}$)."
+    ],
+    "solution": {
+      "text": "a) Đúng. b) Sai ($m=1 < \\dfrac{3}{2}$ nên $3 < 4$). c) Đúng. d) Đúng.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chúc mừng bạn đã hoàn thành trọn vẹn Bài 22: Ba đường conic!",
+      "diagnostic_explanation": "Cẩn thận kiểm tra điều kiện $a^2 > b^2$ khi xét elip chính tắc có tiêu điểm trên $Ox$."
+    }
+  }
+]

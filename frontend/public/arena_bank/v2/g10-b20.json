@@ -1,0 +1,3243 @@
+[
+  {
+    "id": "v2_g10_b20_s1_1",
+    "type": "speed_match",
+    "status": "published",
+    "topic_id": "g10-b20",
+    "stage": 1,
+    "metadata": {
+      "id6": "0H7N2-1",
+      "grade": 10,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "nhan_biet",
+      "content_focus": "vi_tri_goc_khoang_cach",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Bài 20",
+      "error_tags": [
+        "nham_cong_thuc_b20"
+      ]
+    },
+    "prompt": {
+      "text": "Ghép mỗi **công thức / điều kiện** với **ý nghĩa hình học đúng**:",
+      "assets": []
+    },
+    "interaction_data": {
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "$d_1, d_2$ có $a_1 b_2 - a_2 b_1 \\neq 0$",
+          "right": "Hai đường thẳng **cắt nhau**"
+        },
+        {
+          "id": "p2",
+          "left": "$a_1 a_2 + b_1 b_2 = 0$",
+          "right": "Hai đường thẳng **vuông góc**"
+        },
+        {
+          "id": "p3",
+          "left": "$\\dfrac{|a_1 a_2 + b_1 b_2|}{\\sqrt{a_1^2+b_1^2}\\sqrt{a_2^2+b_2^2}}$",
+          "right": "$\\cos(d_1, d_2)$"
+        },
+        {
+          "id": "p4",
+          "left": "$\\dfrac{|ax_0 + by_0 + c|}{\\sqrt{a^2 + b^2}}$",
+          "right": "Khoảng cách $d(M, \\Delta)$"
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Hai VTPT không cùng phương ($a_1 b_2 \\neq a_2 b_1$) $\\implies$ hai đường thẳng cắt nhau.",
+      "Hai VTPT vuông góc ($\\vec{n}_1 \\cdot \\vec{n}_2 = 0$) $\\implies d_1 \\perp d_2$.",
+      "Cả $\\cos(d_1, d_2)$ và $d(M, \\Delta)$ đều bắt buộc có **giá trị tuyệt đối** ở tử số."
+    ],
+    "solution": {
+      "text": "4 công thức nền tảng Bài 20: cắt nhau ($a_1 b_2 \\neq a_2 b_1$), vuông góc ($a_1 a_2 + b_1 b_2 = 0$), góc ($\\cos\\varphi$) và khoảng cách ($d(M,\\Delta)$).",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Thuộc làu 4 công thức cốt lõi của Bài 20!",
+      "diagnostic_explanation": "Nhớ dấu **trị tuyệt đối $|\\cdot|$** ở tử số của cả $\\cos(d_1, d_2)$ và $d(M, \\Delta)$!"
+    }
+  },
+  {
+    "id": "v2_g10_b20_s1_2",
+    "type": "mcq",
+    "status": "published",
+    "topic_id": "g10-b20",
+    "stage": 1,
+    "metadata": {
+      "id6": "0H7N2-2",
+      "grade": 10,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "nhan_biet",
+      "content_focus": "vi_tri_goc_khoang_cach",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Bài 20",
+      "error_tags": [
+        "tinh_khoang_cach_co_ban"
+      ]
+    },
+    "prompt": {
+      "text": "Quan sát hình minh họa. Khoảng cách từ điểm $M(4; 5)$ đến đường thẳng $d: 3x + 4y - 12 = 0$ bằng bao nhiêu?",
+      "assets": [
+        "/arena_bank/v2/assets/g10-b20_dist_and_angle.svg"
+      ]
+    },
+    "interaction_data": {
+      "layout": "grid",
+      "options": [
+        {
+          "id": "A",
+          "text": "$4$",
+          "is_true": true
+        },
+        {
+          "id": "B",
+          "text": "$5$",
+          "is_true": false
+        },
+        {
+          "id": "C",
+          "text": "$3$",
+          "is_true": false
+        },
+        {
+          "id": "D",
+          "text": "$20$",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Áp dụng công thức $d(M, d) = \\dfrac{|3(4) + 4(5) - 12|}{\\sqrt{3^2 + 4^2}}$.",
+      "Tử số: $|12 + 20 - 12| = 20$. Mẫu số: $\\sqrt{25} = 5$.",
+      "Kết quả $20 / 5 = 4$."
+    ],
+    "solution": {
+      "text": "$d(M, d) = \\dfrac{|3\\cdot 4 + 4\\cdot 5 - 12|}{\\sqrt{3^2 + 4^2}} = \\dfrac{20}{5} = 4$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! (Đừng quên chia cho mẫu số $\\sqrt{a^2 + b^2} = 5$).",
+      "diagnostic_explanation": "Bộ ba Pythagoras $3-4-5$ giúp tính nhanh mẫu số $\\sqrt{3^2+4^2} = 5$!"
+    }
+  },
+  {
+    "id": "v2_g10_b20_s1_3",
+    "type": "drag_drop_slots",
+    "status": "published",
+    "topic_id": "g10-b20",
+    "stage": 1,
+    "metadata": {
+      "id6": "0H7N2-3",
+      "grade": 10,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "nhan_biet",
+      "content_focus": "vi_tri_goc_khoang_cach",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Bài 20",
+      "error_tags": [
+        "cong_thuc_khoang_cach"
+      ]
+    },
+    "prompt": {
+      "text": "Điền vào chỗ trống để hoàn thành công thức **khoảng cách** từ điểm $M(x_0; y_0)$ đến đường thẳng $\\Delta: ax + by + c = 0$:",
+      "assets": []
+    },
+    "interaction_data": {
+      "mode": "drag_drop",
+      "renderer": "inline",
+      "template": "d(M, \\Delta) = \\dfrac{|a x_0 + b y_0 + \\placeholder[s1]{}|}{\\sqrt{\\placeholder[s2]{} + b^2}}",
+      "slots": [
+        {
+          "slot_id": "s1",
+          "accepted_answers": [
+            "c"
+          ]
+        },
+        {
+          "slot_id": "s2",
+          "accepted_answers": [
+            "a^2"
+          ]
+        }
+      ],
+      "word_bank": [
+        "c",
+        "a^2",
+        "x_0^2",
+        "2a"
+      ]
+    },
+    "socratic_hints": [
+      "Tử số là trị tuyệt đối của **vế trái phương trình** khi thay $(x_0; y_0)$ vào.",
+      "Mẫu số là **độ dài VTPT** $\\vec{n} = (a; b)$, tức $\\sqrt{a^2 + b^2}$.",
+      "Điền $c$ và $a^2$."
+    ],
+    "solution": {
+      "text": "Công thức khoảng cách: $d(M, \\Delta) = \\dfrac{|ax_0 + by_0 + c|}{\\sqrt{a^2 + b^2}}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác! (Tử nhớ giữ dấu $+ c$, mẫu nhớ dùng $a^2 + b^2$).",
+      "diagnostic_explanation": "Đường thẳng **bắt buộc chuyển về dạng tổng quát $= 0$** trước khi áp dụng công thức!"
+    }
+  },
+  {
+    "id": "v2_g10_b20_s1_4",
+    "type": "swipe_true_false",
+    "status": "published",
+    "topic_id": "g10-b20",
+    "stage": 1,
+    "metadata": {
+      "id6": "0H7N2-4",
+      "grade": 10,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "nhan_biet",
+      "content_focus": "vi_tri_goc_khoang_cach",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Bài 20",
+      "error_tags": [
+        "ly_thuyet_goc_kc"
+      ]
+    },
+    "prompt": {
+      "text": "Xét tính **Đúng / Sai** của các mệnh đề sau:",
+      "assets": []
+    },
+    "interaction_data": {
+      "statements": [
+        {
+          "stmt_id": "a",
+          "text": "Góc giữa hai đường thẳng luôn nằm trong đoạn $[0^\\circ; 90^\\circ]$.",
+          "is_true": true
+        },
+        {
+          "stmt_id": "b",
+          "text": "Khoảng cách từ $M$ đến $\\Delta$ có thể nhận giá trị âm nếu $M$ nằm dưới $\\Delta$.",
+          "is_true": false
+        },
+        {
+          "stmt_id": "c",
+          "text": "Hai đường thẳng song song hoặc trùng nhau có góc bằng $0^\\circ$.",
+          "is_true": true
+        },
+        {
+          "stmt_id": "d",
+          "text": "Hai đường thẳng vuông góc khi và chỉ khi $a_1 b_2 + a_2 b_1 = 0$.",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Góc giữa 2 đường thẳng quy ước là góc nhọn/vuông/không ($0^\\circ \\le \\varphi \\le 90^\\circ$).",
+      "Khoảng cách luôn **không âm** ($d \\ge 0$).",
+      "Điều kiện vuông góc là **$a_1 a_2 + b_1 b_2 = 0$** (tích vô hướng hai VTPT)."
+    ],
+    "solution": {
+      "text": "a) Đúng. b) Sai ($d \\ge 0$). c) Đúng. d) Sai (phải là $a_1 a_2 + b_1 b_2 = 0$).",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! Nắm chắc từng định nghĩa của Bài 20.",
+      "diagnostic_explanation": "Cẩn thận: $a_1 a_2 + b_1 b_2 = 0$ là vuông góc, còn $a_1 b_2 - a_2 b_1 = 0$ là cùng phương!"
+    }
+  },
+  {
+    "id": "v2_g10_b20_s1_5",
+    "type": "mcq",
+    "status": "published",
+    "topic_id": "g10-b20",
+    "stage": 1,
+    "metadata": {
+      "id6": "0H7N2-5",
+      "grade": 10,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "nhan_biet",
+      "content_focus": "vi_tri_goc_khoang_cach",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Bài 20",
+      "error_tags": [
+        "goc_vuong_hai_dt"
+      ]
+    },
+    "prompt": {
+      "text": "Góc giữa hai đường thẳng $d_1: x - y + 1 = 0$ và $d_2: x + y - 3 = 0$ bằng:",
+      "assets": []
+    },
+    "interaction_data": {
+      "layout": "grid",
+      "options": [
+        {
+          "id": "A",
+          "text": "$90^\\circ$",
+          "is_true": true
+        },
+        {
+          "id": "B",
+          "text": "$45^\\circ$",
+          "is_true": false
+        },
+        {
+          "id": "C",
+          "text": "$60^\\circ$",
+          "is_true": false
+        },
+        {
+          "id": "D",
+          "text": "$0^\\circ$",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Tính tích vô hướng hai VTPT $\\vec{n}_1 = (1; -1)$ và $\\vec{n}_2 = (1; 1)$.",
+      "$1\\cdot 1 + (-1)\\cdot 1 = 0$.",
+      "Hai đường thẳng vuông góc $\\implies$ góc bằng $90^\\circ$."
+    ],
+    "solution": {
+      "text": "Ta có $\\vec{n}_1 \\cdot \\vec{n}_2 = 1\\cdot 1 + (-1)\\cdot 1 = 0 \\implies d_1 \\perp d_2 \\implies (d_1, d_2) = 90^\\circ$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Nhẩm cực nhanh bằng tích vô hướng!",
+      "diagnostic_explanation": "Trước khi bấm công thức $\\cos\\varphi$, hãy thử nhẩm nhanh $a_1 a_2 + b_1 b_2$: nếu $=0$ thì chốt ngay $90^\\circ$!"
+    }
+  },
+  {
+    "id": "v2_g10_b20_s1_6",
+    "type": "bucket_sorting",
+    "status": "published",
+    "topic_id": "g10-b20",
+    "stage": 1,
+    "metadata": {
+      "id6": "0H7N2-6",
+      "grade": 10,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "nhan_biet",
+      "content_focus": "vi_tri_goc_khoang_cach",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Bài 20",
+      "error_tags": [
+        "vi_tri_tuong_doi"
+      ]
+    },
+    "prompt": {
+      "text": "Cho đường thẳng $d: x - 2y + 3 = 0$. Hãy phân loại các đường thẳng sau theo **vị trí tương đối với $d$**:",
+      "assets": []
+    },
+    "interaction_data": {
+      "buckets": [
+        {
+          "id": "b1",
+          "label": "Cắt $d$"
+        },
+        {
+          "id": "b2",
+          "label": "Song song hoặc trùng $d$"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "content": "$d_1: 2x - 4y + 1 = 0$",
+          "correct_bucket_id": "b2"
+        },
+        {
+          "id": "i2",
+          "content": "$d_2: 2x + y - 3 = 0$",
+          "correct_bucket_id": "b1"
+        },
+        {
+          "id": "i3",
+          "content": "$d_3: -x + 2y - 3 = 0$",
+          "correct_bucket_id": "b2"
+        },
+        {
+          "id": "i4",
+          "content": "$d_4: x + y = 0$",
+          "correct_bucket_id": "b1"
+        }
+      ]
+    },
+    "socratic_hints": [
+      "So sánh tỉ số $\\dfrac{a_1}{a_2}$ và $\\dfrac{b_1}{b_2}$ với $(1; -2)$.",
+      "$d_1$ có $(2; -4) = 2(1; -2)$ (song song); $d_3$ có $(-1; 2) = -(1; -2)$ (trùng).",
+      "$d_2$ và $d_4$ không tỉ lệ nên cắt $d$."
+    ],
+    "solution": {
+      "text": "$d_1$ song song $d$ (tỉ lệ $2$ nhưng $1 \\neq 6$), $d_3$ trùng $d$ (tỉ lệ $-1$). $d_2$ (vuông góc) và $d_4$ đều cắt $d$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Phân loại chuẩn xác 4/4!",
+      "diagnostic_explanation": "Mẹo nhanh: **cùng phương VTPT $\\implies$ song song/trùng**, **không cùng phương $\\implies$ cắt**."
+    }
+  },
+  {
+    "id": "v2_g10_b20_s1_7",
+    "type": "mcq",
+    "status": "published",
+    "topic_id": "g10-b20",
+    "stage": 1,
+    "metadata": {
+      "id6": "0H7N2-7",
+      "grade": 10,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "nhan_biet",
+      "content_focus": "vi_tri_goc_khoang_cach",
+      "xp_reward": 10,
+      "source": "SGK KNTT 2026 - Bài 20",
+      "error_tags": [
+        "dieu_kien_vuong_goc"
+      ]
+    },
+    "prompt": {
+      "text": "Hai đường thẳng $d_1: a_1 x + b_1 y + c_1 = 0$ và $d_2: a_2 x + b_2 y + c_2 = 0$ **vuông góc** với nhau khi và chỉ khi:",
+      "assets": []
+    },
+    "interaction_data": {
+      "layout": "grid",
+      "options": [
+        {
+          "id": "A",
+          "text": "$a_1 a_2 + b_1 b_2 = 0$",
+          "is_true": true
+        },
+        {
+          "id": "B",
+          "text": "$a_1 b_2 - a_2 b_1 = 0$",
+          "is_true": false
+        },
+        {
+          "id": "C",
+          "text": "$a_1 a_2 - b_1 b_2 = 0$",
+          "is_true": false
+        },
+        {
+          "id": "D",
+          "text": "$a_1 b_1 + a_2 b_2 = 0$",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Hai đường thẳng vuông góc $\\iff$ hai VTPT $\\vec{n}_1 = (a_1; b_1)$ và $\\vec{n}_2 = (a_2; b_2)$ vuông góc.",
+      "Điều kiện hai vectơ vuông góc là tích vô hướng bằng $0$.",
+      "Chọn A."
+    ],
+    "solution": {
+      "text": "$d_1 \\perp d_2 \\iff \\vec{n}_1 \\cdot \\vec{n}_2 = 0 \\iff a_1 a_2 + b_1 b_2 = 0$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác!",
+      "diagnostic_explanation": "Hoành nhân hoành cộng tung nhân tung bằng $0$."
+    }
+  },
+  {
+    "id": "v2_g10_b20_dr_1",
+    "type": "mcq",
+    "status": "published",
+    "topic_id": "g10-b20",
+    "stage": 1,
+    "metadata": {
+      "id6": "0H7H2-1",
+      "grade": 10,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "thong_hieu",
+      "content_focus": "vi_tri_goc_khoang_cach",
+      "xp_reward": 12,
+      "source": "SGK KNTT 2026 - Bài 20",
+      "error_tags": [
+        "doc_giao_diem_truc"
+      ],
+      "node_role": "drill"
+    },
+    "prompt": {
+      "text": "Quan sát hình minh họa đường thẳng $d: 3x + 4y - 12 = 0$. Toạ độ giao điểm của $d$ với hai trục $Ox$ và $Oy$ lần lượt là:",
+      "assets": [
+        "/arena_bank/v2/assets/g10-b20_dist_and_angle.svg"
+      ]
+    },
+    "interaction_data": {
+      "layout": "grid",
+      "options": [
+        {
+          "id": "A",
+          "text": "$(4; 0)$ và $(0; 3)$",
+          "is_true": true
+        },
+        {
+          "id": "B",
+          "text": "$(3; 0)$ và $(0; 4)$",
+          "is_true": false
+        },
+        {
+          "id": "C",
+          "text": "$(-4; 0)$ và $(0; -3)$",
+          "is_true": false
+        },
+        {
+          "id": "D",
+          "text": "$(4; 3)$ và $(0; 0)$",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Giao với $Ox$: cho $y = 0 \\implies 3x = 12 \\implies x = 4$.",
+      "Giao với $Oy$: cho $x = 0 \\implies 4y = 12 \\implies y = 3$.",
+      "Chọn A."
+    ],
+    "solution": {
+      "text": "Từ hình vẽ và phương trình $3x + 4y = 12$: $d$ cắt $Ox$ tại $A(4; 0)$ và cắt $Oy$ tại $B(0; 3)$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác! (Diện tích tam giác $OAB$ là $\\dfrac{1}{2}\\cdot 4\\cdot 3 = 6$).",
+      "diagnostic_explanation": "Nhớ viết giao điểm $Ox$ là $(x; 0)$ và giao điểm $Oy$ là $(0; y)$."
+    }
+  },
+  {
+    "id": "v2_g10_b20_dr_2",
+    "type": "mcq",
+    "status": "published",
+    "topic_id": "g10-b20",
+    "stage": 1,
+    "metadata": {
+      "id6": "0H7H2-2",
+      "grade": 10,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "thong_hieu",
+      "content_focus": "vi_tri_goc_khoang_cach",
+      "xp_reward": 12,
+      "source": "SGK KNTT 2026 - Bài 20",
+      "error_tags": [
+        "khoang_cach_tu_O"
+      ],
+      "node_role": "drill"
+    },
+    "prompt": {
+      "text": "Khoảng cách từ gốc toạ độ $O(0; 0)$ đến đường thẳng $d: 3x - 4y + 10 = 0$ bằng:",
+      "assets": []
+    },
+    "interaction_data": {
+      "layout": "grid",
+      "options": [
+        {
+          "id": "A",
+          "text": "$2$",
+          "is_true": true
+        },
+        {
+          "id": "B",
+          "text": "$10$",
+          "is_true": false
+        },
+        {
+          "id": "C",
+          "text": "$\\dfrac{10}{7}$",
+          "is_true": false
+        },
+        {
+          "id": "D",
+          "text": "$-2$",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Thay $(0; 0)$ vào tử số: $|c| = |10| = 10$.",
+      "Mẫu số: $\\sqrt{3^2 + (-4)^2} = 5$.",
+      "$10 / 5 = 2$."
+    ],
+    "solution": {
+      "text": "$d(O, d) = \\dfrac{|10|}{\\sqrt{3^2 + (-4)^2}} = \\dfrac{10}{5} = 2$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Nhẩm siêu nhanh!",
+      "diagnostic_explanation": "Công thức nhanh từ gốc toạ độ: $d(O, d) = \\dfrac{|c|}{\\sqrt{a^2 + b^2}}$."
+    }
+  },
+  {
+    "id": "v2_g10_b20_dr_3",
+    "type": "mcq",
+    "status": "published",
+    "topic_id": "g10-b20",
+    "stage": 1,
+    "metadata": {
+      "id6": "0H7H2-3",
+      "grade": 10,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "thong_hieu",
+      "content_focus": "vi_tri_goc_khoang_cach",
+      "xp_reward": 12,
+      "source": "SGK KNTT 2026 - Bài 20",
+      "error_tags": [
+        "phan_biet_song_song_trung"
+      ],
+      "node_role": "drill"
+    },
+    "prompt": {
+      "text": "Vị trí tương đối của hai đường thẳng $d_1: 2x - y + 1 = 0$ và $d_2: 4x - 2y + 2 = 0$ là:",
+      "assets": []
+    },
+    "interaction_data": {
+      "layout": "grid",
+      "options": [
+        {
+          "id": "A",
+          "text": "Trùng nhau",
+          "is_true": true
+        },
+        {
+          "id": "B",
+          "text": "Song song",
+          "is_true": false
+        },
+        {
+          "id": "C",
+          "text": "Cắt nhau nhưng không vuông góc",
+          "is_true": false
+        },
+        {
+          "id": "D",
+          "text": "Vuông góc",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Lập tỉ số $\\dfrac{2}{4}$, $\\dfrac{-1}{-2}$, $\\dfrac{1}{2}$.",
+      "Cả ba tỉ số đều bằng $\\dfrac{1}{2}$.",
+      "Hai đường thẳng **trùng nhau**."
+    ],
+    "solution": {
+      "text": "Vì $\\dfrac{2}{4} = \\dfrac{-1}{-2} = \\dfrac{1}{2}$ (tức $d_2$ gấp đôi $d_1$), nên $d_1 \\equiv d_2$ (trùng nhau).",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! (Kiểm tra đủ cả tỉ số thứ ba $\\dfrac{c_1}{c_2}$).",
+      "diagnostic_explanation": "Rất nhiều bạn thấy $\\dfrac{a_1}{a_2} = \\dfrac{b_1}{b_2}$ vội kết luận song song mà quên kiểm tra $c$!"
+    }
+  },
+  {
+    "id": "v2_g10_b20_dr_4",
+    "type": "elimination_drill",
+    "status": "published",
+    "topic_id": "g10-b20",
+    "stage": 1,
+    "metadata": {
+      "id6": "0H7H2-4",
+      "grade": 10,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "thong_hieu",
+      "content_focus": "vi_tri_goc_khoang_cach",
+      "xp_reward": 12,
+      "source": "SGK KNTT 2026 - Bài 20",
+      "error_tags": [
+        "quy_uoc_goc_dt"
+      ],
+      "node_role": "drill"
+    },
+    "prompt": {
+      "text": "Hỏi **góc giữa hai đường thẳng** có thể nhận giá trị nào? Hãy **loại bỏ $2$ giá trị chắc chắn KHÔNG thể** là góc giữa hai đường thẳng:",
+      "assets": []
+    },
+    "interaction_data": {
+      "eliminate_count": 2,
+      "options": [
+        {
+          "id": "o1",
+          "text": "$135^\\circ$",
+          "is_obviously_wrong": true
+        },
+        {
+          "id": "o2",
+          "text": "$45^\\circ$",
+          "is_obviously_wrong": false
+        },
+        {
+          "id": "o3",
+          "text": "$-45^\\circ$",
+          "is_obviously_wrong": true
+        },
+        {
+          "id": "o4",
+          "text": "$90^\\circ$",
+          "is_obviously_wrong": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Quy ước SGK: góc giữa hai đường thẳng luôn thuộc $[0^\\circ; 90^\\circ]$.",
+      "Do đó mọi góc âm hoặc góc tù ($>90^\\circ$) đều bị loại ngay.",
+      "Loại $135^\\circ$ và $-45^\\circ$."
+    ],
+    "solution": {
+      "text": "Góc giữa hai đường thẳng không bao giờ âm và không vượt quá $90^\\circ$, nên $-45^\\circ$ và $135^\\circ$ chắc chắn sai.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác! (Hai giá trị còn lại $45^\\circ$ và $90^\\circ$ đều hợp lệ).",
+      "diagnostic_explanation": "Khi tính góc giữa hai đường thẳng, luôn kiểm tra đáp số nằm trong $[0^\\circ; 90^\\circ]$."
+    }
+  },
+  {
+    "id": "v2_g10_b20_dr_5",
+    "type": "speed_match",
+    "status": "published",
+    "topic_id": "g10-b20",
+    "stage": 1,
+    "metadata": {
+      "id6": "0H7H2-5",
+      "grade": 10,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "thong_hieu",
+      "content_focus": "vi_tri_goc_khoang_cach",
+      "xp_reward": 12,
+      "source": "SGK KNTT 2026 - Bài 20",
+      "error_tags": [
+        "nham_kc_dac_biet"
+      ],
+      "node_role": "drill"
+    },
+    "prompt": {
+      "text": "Ghép mỗi **yêu cầu hình học đặc biệt** với **kết quả đúng**:",
+      "assets": []
+    },
+    "interaction_data": {
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "$d(O;\\; x = 3)$",
+          "right": "$3$"
+        },
+        {
+          "id": "p2",
+          "left": "$d(O;\\; y = -4)$",
+          "right": "$4$"
+        },
+        {
+          "id": "p3",
+          "left": "Khoảng cách giữa $x = 1$ và $x = 5$",
+          "right": "$4$"
+        },
+        {
+          "id": "p4",
+          "left": "Góc giữa trục $Ox$ và trục $Oy$",
+          "right": "$90^\\circ$"
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Khoảng cách từ $O$ đến $y = -4$ là $|-4| = 4$.",
+      "Hai đường thẳng đứng $x = 1$ và $x = 5$ cách nhau $|5 - 1| = 4$.",
+      "Ghép đúng 4 cặp."
+    ],
+    "solution": {
+      "text": "$d(O; x=3)=3$; $d(O; y=-4)=4$; $d(x=1, x=5)=|5-1|=4$; $(Ox, Oy)=90^\\circ$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Ghép 4/4 cực gọn!",
+      "diagnostic_explanation": "Với đường thẳng song song trục toạ độ, tính khoảng cách bằng hiệu toạ độ (lấy trị tuyệt đối)."
+    }
+  },
+  {
+    "id": "v2_g10_b20_dr_6",
+    "type": "mcq",
+    "status": "published",
+    "topic_id": "g10-b20",
+    "stage": 1,
+    "metadata": {
+      "id6": "0H7H2-6",
+      "grade": 10,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "thong_hieu",
+      "content_focus": "vi_tri_goc_khoang_cach",
+      "xp_reward": 12,
+      "source": "SGK KNTT 2026 - Bài 20",
+      "error_tags": [
+        "kc_hai_dt_song_song"
+      ],
+      "node_role": "drill"
+    },
+    "prompt": {
+      "text": "Khoảng cách giữa hai đường thẳng song song $d_1: 3x + 4y - 2 = 0$ và $d_2: 3x + 4y + 8 = 0$ bằng:",
+      "assets": []
+    },
+    "interaction_data": {
+      "layout": "grid",
+      "options": [
+        {
+          "id": "A",
+          "text": "$2$",
+          "is_true": true
+        },
+        {
+          "id": "B",
+          "text": "$\\dfrac{6}{5}$",
+          "is_true": false
+        },
+        {
+          "id": "C",
+          "text": "$10$",
+          "is_true": false
+        },
+        {
+          "id": "D",
+          "text": "$\\dfrac{10}{7}$",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Hai đường đã cùng hệ số $(a; b) = (3; 4)$.",
+      "Dùng công thức nhanh: $d(d_1, d_2) = \\dfrac{|c_1 - c_2|}{\\sqrt{a^2 + b^2}}$.",
+      "$|-2 - 8| / 5 = 10 / 5 = 2$."
+    ],
+    "solution": {
+      "text": "$d(d_1, d_2) = \\dfrac{|-2 - 8|}{\\sqrt{3^2 + 4^2}} = \\dfrac{10}{5} = 2$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! (Đừng cộng $8 + (-2) = 6$, phải **trừ** $c_1 - c_2$!).",
+      "diagnostic_explanation": "Công thức $\\dfrac{|c_1 - c_2|}{\\sqrt{a^2 + b^2}}$ chỉ dùng được khi **$(a_1; b_1) = (a_2; b_2)$**!"
+    }
+  },
+  {
+    "id": "v2_g10_b20_dr_7",
+    "type": "mcq",
+    "status": "published",
+    "topic_id": "g10-b20",
+    "stage": 1,
+    "metadata": {
+      "id6": "0H7H2-7",
+      "grade": 10,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "thong_hieu",
+      "content_focus": "vi_tri_goc_khoang_cach",
+      "xp_reward": 12,
+      "source": "SGK KNTT 2026 - Bài 20",
+      "error_tags": [
+        "nhan_dien_vuong_goc"
+      ],
+      "node_role": "drill"
+    },
+    "prompt": {
+      "text": "Vị trí tương đối của hai đường thẳng $d_1: x - 2y + 1 = 0$ và $d_2: 2x + y - 5 = 0$ là:",
+      "assets": []
+    },
+    "interaction_data": {
+      "layout": "grid",
+      "options": [
+        {
+          "id": "A",
+          "text": "Cắt nhau và vuông góc",
+          "is_true": true
+        },
+        {
+          "id": "B",
+          "text": "Song song",
+          "is_true": false
+        },
+        {
+          "id": "C",
+          "text": "Trùng nhau",
+          "is_true": false
+        },
+        {
+          "id": "D",
+          "text": "Cắt nhau nhưng không vuông góc",
+          "is_true": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Kiểm tra tích vô hướng hai VTPT: $\\vec{n}_1 = (1; -2)$ và $\\vec{n}_2 = (2; 1)$.",
+      "$1\\cdot 2 + (-2)\\cdot 1 = 0$.",
+      "Chọn A."
+    ],
+    "solution": {
+      "text": "Vì $\\vec{n}_1 \\cdot \\vec{n}_2 = 1\\cdot 2 + (-2)\\cdot 1 = 0$, nên $d_1$ và $d_2$ cắt nhau và vuông góc.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác!",
+      "diagnostic_explanation": "Mẹo nhẩm nhanh: $(1; -2)$ và $(2; 1)$ đổi chỗ + đổi dấu 1 lần $\\implies$ vuông góc ngay."
+    }
+  },
+  {
+    "id": "v2_g10_b20_p1_1",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g10-b20",
+    "stage": 2,
+    "metadata": {
+      "id6": "0H7H2-8",
+      "grade": 10,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "thong_hieu",
+      "content_focus": "vi_tri_goc_khoang_cach",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Bài 20",
+      "error_tags": [
+        "tim_giao_diem"
+      ],
+      "node_role": "practice_1"
+    },
+    "prompt": {
+      "text": "Xét vị trí tương đối và tìm toạ độ giao điểm của $d_1: 2x - y - 1 = 0$ và $d_2: x + y - 5 = 0$:",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Bài giải từng bước",
+        "lines": [
+          {
+            "label": "Bước 1",
+            "text": "Xét tỉ số $\\dfrac{2}{1} \\neq \\dfrac{-1}{1}$ nên $d_1$ và $d_2$ $\\placeholder[s1]{}$."
+          },
+          {
+            "label": "Bước 2",
+            "text": "Cộng hai phương trình $\\begin{cases} 2x - y = 1 \\\\ x + y = 5 \\end{cases}$ được $3x = 6 \\implies x = \\placeholder[s2]{}$."
+          },
+          {
+            "label": "Kết luận",
+            "text": "Thay $x = 2$ vào $x + y = 5$ được $y = \\placeholder[s3]{}$, vậy giao điểm là $I(2; 3)$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "\\text{cắt nhau}"
+            ],
+            "bank": [
+              "\\text{cắt nhau}",
+              "\\text{song song}",
+              "\\text{trùng nhau}",
+              "\\text{vuông góc}"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "2"
+            ],
+            "bank": [
+              "2",
+              "3",
+              "1",
+              "-2"
+            ]
+          },
+          "s3": {
+            "accepted": [
+              "3"
+            ],
+            "bank": [
+              "3",
+              "2",
+              "5",
+              "1"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "So sánh $\\dfrac{a_1}{a_2}$ và $\\dfrac{b_1}{b_2}$: $2 \\neq -1$.",
+      "Cộng theo vế để khử $y$: $(2x + x) = 1 + 5 \\iff 3x = 6$.",
+      "Thay $x = 2$ được $y = 5 - 2 = 3$."
+    ],
+    "solution": {
+      "text": "Vì $2 \\neq -1$, $d_1$ cắt $d_2$. Giải hệ thu được $x = 2, y = 3$, giao điểm $I(2; 3)$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! (Kiểm tra: $2(2)-3-1=0$ và $2+3-5=0$).",
+      "diagnostic_explanation": "Luôn thử lại giao điểm $I$ vào cả hai phương trình để chắc chắn."
+    }
+  },
+  {
+    "id": "v2_g10_b20_p1_2",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g10-b20",
+    "stage": 2,
+    "metadata": {
+      "id6": "0H7H2-9",
+      "grade": 10,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "thong_hieu",
+      "content_focus": "vi_tri_goc_khoang_cach",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Bài 20",
+      "error_tags": [
+        "xet_vi_tri_song_song"
+      ],
+      "node_role": "practice_1"
+    },
+    "prompt": {
+      "text": "Xét vị trí tương đối của hai đường thẳng $d_1: 2x - 3y + 4 = 0$ và $d_2: -4x + 6y - 5 = 0$:",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Bài giải từng bước",
+        "lines": [
+          {
+            "label": "Bước 1",
+            "text": "Tính các tỉ số: $\\dfrac{2}{-4} = -\\dfrac{1}{2}$ và $\\dfrac{-3}{6} = \\placeholder[s1]{}$."
+          },
+          {
+            "label": "Bước 2",
+            "text": "Tính tỉ số hằng số: $\\dfrac{4}{-5} = -\\dfrac{4}{5} \\placeholder[s2]{} -\\dfrac{1}{2}$."
+          },
+          {
+            "label": "Kết luận",
+            "text": "Vì $\\dfrac{a_1}{a_2} = \\dfrac{b_1}{b_2} \\neq \\dfrac{c_1}{c_2}$ nên $d_1$ và $d_2$ $\\placeholder[s3]{}$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "-\\dfrac{1}{2}"
+            ],
+            "bank": [
+              "-\\dfrac{1}{2}",
+              "\\dfrac{1}{2}",
+              "-2",
+              "2"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "\\neq"
+            ],
+            "bank": [
+              "\\neq",
+              "=",
+              ">",
+              "<"
+            ]
+          },
+          "s3": {
+            "accepted": [
+              "\\text{song song}"
+            ],
+            "bank": [
+              "\\text{song song}",
+              "\\text{trùng nhau}",
+              "\\text{cắt nhau}",
+              "\\text{vuông góc}"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Rút gọn $\\dfrac{-3}{6} = -\\dfrac{1}{2}$.",
+      "So sánh $-\\dfrac{4}{5}$ với $-\\dfrac{1}{2}$: khác nhau.",
+      "Bằng nhau ở $a, b$ và khác ở $c \\implies$ song song."
+    ],
+    "solution": {
+      "text": "Ta có $\\dfrac{2}{-4} = \\dfrac{-3}{6} \\neq \\dfrac{4}{-5}$, nên hai đường thẳng song song với nhau.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác! (Kiểm tra kỹ dấu âm khi rút gọn tỉ số).",
+      "diagnostic_explanation": "Gặp mẫu âm như $-4, -5$, hãy đưa dấu $-$ lên trước phân số cho dễ so sánh."
+    }
+  },
+  {
+    "id": "v2_g10_b20_p1_3",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g10-b20",
+    "stage": 2,
+    "metadata": {
+      "id6": "0H7H2-10",
+      "grade": 10,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "thong_hieu",
+      "content_focus": "vi_tri_goc_khoang_cach",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Bài 20",
+      "error_tags": [
+        "tinh_khoang_cach"
+      ],
+      "node_role": "practice_1"
+    },
+    "prompt": {
+      "text": "Tính khoảng cách từ điểm $M(1; -2)$ đến đường thẳng $d: 3x - 4y + 4 = 0$:",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Bài giải từng bước",
+        "lines": [
+          {
+            "label": "Bước 1",
+            "text": "Thay $M(1; -2)$ vào tử số: $|3(1) - 4(-2) + 4| = |3 + 8 + 4| = \\placeholder[s1]{}$."
+          },
+          {
+            "label": "Bước 2",
+            "text": "Tính mẫu số: $\\sqrt{3^2 + (-4)^2} = \\sqrt{9 + 16} = \\placeholder[s2]{}$."
+          },
+          {
+            "label": "Kết luận",
+            "text": "Vậy $d(M, d) = \\dfrac{15}{5} = \\placeholder[s3]{}$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "15"
+            ],
+            "bank": [
+              "15",
+              "1",
+              "-15",
+              "7"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "5"
+            ],
+            "bank": [
+              "5",
+              "7",
+              "25",
+              "1"
+            ]
+          },
+          "s3": {
+            "accepted": [
+              "3"
+            ],
+            "bank": [
+              "3",
+              "5",
+              "15",
+              "-3"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Cẩn thận dấu: $-4 \\cdot (-2) = +8$.",
+      "Tổng tử số: $3 + 8 + 4 = 15$.",
+      "Mẫu số: $\\sqrt{25} = 5 \\implies 15/5 = 3$."
+    ],
+    "solution": {
+      "text": "$d(M, d) = \\dfrac{|3\\cdot 1 - 4\\cdot(-2) + 4|}{\\sqrt{3^2 + (-4)^2}} = \\dfrac{15}{5} = 3$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! Cẩn thận dấu $-4(-2) = +8$ là ăn điểm trọn.",
+      "diagnostic_explanation": "Một lỗi rất phổ biến là quên bình phương dấu âm hoặc quên đổi dấu $-4(-2)$."
+    }
+  },
+  {
+    "id": "v2_g10_b20_p1_4",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g10-b20",
+    "stage": 2,
+    "metadata": {
+      "id6": "0H7H2-11",
+      "grade": 10,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "thong_hieu",
+      "content_focus": "vi_tri_goc_khoang_cach",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Bài 20",
+      "error_tags": [
+        "kc_tu_diem_den_ptts"
+      ],
+      "node_role": "practice_1"
+    },
+    "prompt": {
+      "text": "Tính khoảng cách từ điểm $A(2; 1)$ đến đường thẳng $d: \\begin{cases} x = 1 + 4t \\\\ y = 2 + 3t \\end{cases}$:",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Bài giải từng bước",
+        "lines": [
+          {
+            "label": "Bước 1",
+            "text": "Đưa $d$ về PTTQ: đi qua $B(1; 2)$, VTCP $\\vec{u} = (4; 3) \\implies$ VTPT $\\vec{n} = (3; \\placeholder[s1]{})$."
+          },
+          {
+            "label": "Bước 2",
+            "text": "PTTQ của $d$: $3(x - 1) - 4(y - 2) = 0 \\iff 3x - 4y + \\placeholder[s2]{} = 0$."
+          },
+          {
+            "label": "Kết luận",
+            "text": "Khoảng cách $d(A, d) = \\dfrac{|3(2) - 4(1) + 5|}{\\sqrt{3^2 + (-4)^2}} = \\placeholder[s3]{}$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "-4"
+            ],
+            "bank": [
+              "-4",
+              "4",
+              "3",
+              "-3"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "5"
+            ],
+            "bank": [
+              "5",
+              "-11",
+              "-5",
+              "11"
+            ]
+          },
+          "s3": {
+            "accepted": [
+              "\\dfrac{7}{5}"
+            ],
+            "bank": [
+              "\\dfrac{7}{5}",
+              "\\dfrac{15}{5}",
+              "\\dfrac{3}{5}",
+              "7"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Từ VTCP $(4; 3)$ đổi thành VTPT $(3; -4)$.",
+      "Khai triển: $3x - 3 - 4y + 8 = 3x - 4y + 5 = 0$.",
+      "Thay $A(2; 1)$: $|6 - 4 + 5| / 5 = \\dfrac{7}{5}$."
+    ],
+    "solution": {
+      "text": "$d$ có PTTQ $3x - 4y + 5 = 0$. Do đó $d(A, d) = \\dfrac{|6 - 4 + 5|}{5} = \\dfrac{7}{5}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác! Chuyển từ PTTS sang PTTQ trước khi tính khoảng cách.",
+      "diagnostic_explanation": "Không được áp dụng trực tiếp công thức khoảng cách khi đường thẳng đang ở dạng tham số!"
+    }
+  },
+  {
+    "id": "v2_g10_b20_p1_5",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g10-b20",
+    "stage": 2,
+    "metadata": {
+      "id6": "0H7H2-12",
+      "grade": 10,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "thong_hieu",
+      "content_focus": "vi_tri_goc_khoang_cach",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Bài 20",
+      "error_tags": [
+        "kc_hai_dt_song_song_quy_doi"
+      ],
+      "node_role": "practice_1"
+    },
+    "prompt": {
+      "text": "Tính khoảng cách giữa hai đường thẳng song song $d_1: 6x + 8y - 4 = 0$ và $d_2: 3x + 4y + 8 = 0$:",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Bài giải từng bước",
+        "lines": [
+          {
+            "label": "Bước 1",
+            "text": "Đồng nhất hệ số $a, b$: chia hai vế của $d_1$ cho $2$ được $3x + 4y \\placeholder[s1]{} = 0$."
+          },
+          {
+            "label": "Bước 2",
+            "text": "Áp dụng công thức với $c_1 = -2,\\; c_2 = 8$: tử số là $|8 - (-2)| = \\placeholder[s2]{}$."
+          },
+          {
+            "label": "Kết luận",
+            "text": "Khoảng cách $d(d_1, d_2) = \\dfrac{10}{\\sqrt{3^2 + 4^2}} = \\placeholder[s3]{}$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "-2"
+            ],
+            "bank": [
+              "-2",
+              "-4",
+              "+2",
+              "-8"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "10"
+            ],
+            "bank": [
+              "10",
+              "6",
+              "12",
+              "-10"
+            ]
+          },
+          "s3": {
+            "accepted": [
+              "2"
+            ],
+            "bank": [
+              "2",
+              "\\dfrac{12}{5}",
+              "\\dfrac{6}{5}",
+              "10"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Bắt buộc chia $d_1$ cho $2$ để có cùng hệ số $(3; 4)$ với $d_2$.",
+      "Khi đó $c_1 = -2$ và $c_2 = 8$, nên $|c_2 - c_1| = |8 - (-2)| = 10$.",
+      "Chia cho $\\sqrt{3^2 + 4^2} = 5$ được $2$."
+    ],
+    "solution": {
+      "text": "Rút gọn $d_1: 3x + 4y - 2 = 0$. Vậy $d(d_1, d_2) = \\dfrac{|8 - (-2)|}{5} = \\dfrac{10}{5} = 2$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! Rất tỉnh táo bước đồng nhất hệ số $(a; b)$.",
+      "diagnostic_explanation": "Quên đồng nhất hệ số $a, b$ là cái bẫy kinh điển nhất khi tính khoảng cách giữa 2 đường song song!"
+    }
+  },
+  {
+    "id": "v2_g10_b20_p1_6",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g10-b20",
+    "stage": 2,
+    "metadata": {
+      "id6": "0H7H2-13",
+      "grade": 10,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "thong_hieu",
+      "content_focus": "vi_tri_goc_khoang_cach",
+      "xp_reward": 15,
+      "source": "SGK KNTT 2026 - Bài 20",
+      "error_tags": [
+        "tinh_goc_hai_dt"
+      ],
+      "node_role": "practice_1"
+    },
+    "prompt": {
+      "text": "Tính góc $\\varphi$ giữa hai đường thẳng $d_1: x - 2y + 1 = 0$ và $d_2: 3x - y + 5 = 0$:",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Bài giải từng bước",
+        "lines": [
+          {
+            "label": "Bước 1",
+            "text": "Đọc VTPT: $\\vec{n}_1 = (1; -2)$ và $\\vec{n}_2 = (3; \\placeholder[s1]{})$."
+          },
+          {
+            "label": "Bước 2",
+            "text": "Tử số: $|\\vec{n}_1 \\cdot \\vec{n}_2| = |1\\cdot 3 + (-2)(-1)| = \\placeholder[s2]{}$."
+          },
+          {
+            "label": "Bước 3",
+            "text": "Mẫu số: $\\sqrt{5} \\cdot \\sqrt{10} = 5\\sqrt{2} \\implies \\cos\\varphi = \\dfrac{5}{5\\sqrt{2}} = \\placeholder[s3]{}$."
+          },
+          {
+            "label": "Kết luận",
+            "text": "Vậy góc giữa hai đường thẳng là $\\varphi = \\placeholder[s4]{}$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "-1"
+            ],
+            "bank": [
+              "-1",
+              "1",
+              "3",
+              "-3"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "5"
+            ],
+            "bank": [
+              "5",
+              "1",
+              "3",
+              "-5"
+            ]
+          },
+          "s3": {
+            "accepted": [
+              "\\dfrac{\\sqrt{2}}{2}"
+            ],
+            "bank": [
+              "\\dfrac{\\sqrt{2}}{2}",
+              "\\dfrac{1}{2}",
+              "\\dfrac{\\sqrt{3}}{2}",
+              "1"
+            ]
+          },
+          "s4": {
+            "accepted": [
+              "45^\\circ"
+            ],
+            "bank": [
+              "45^\\circ",
+              "30^\\circ",
+              "60^\\circ",
+              "135^\\circ"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Tính $|1(3) + (-2)(-1)| = |3 + 2| = 5$.",
+      "Độ dài: $|\\vec{n}_1| = \\sqrt{1 + 4} = \\sqrt{5}$; $|\\vec{n}_2| = \\sqrt{9 + 1} = \\sqrt{10}$.",
+      "$\\cos\\varphi = \\dfrac{\\sqrt{2}}{2} \\implies \\varphi = 45^\\circ$."
+    ],
+    "solution": {
+      "text": "$\\cos\\varphi = \\dfrac{|3 + 2|}{\\sqrt{5}\\sqrt{10}} = \\dfrac{5}{5\\sqrt{2}} = \\dfrac{\\sqrt{2}}{2} \\implies \\varphi = 45^\\circ$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! Rút gọn đẹp về $45^\\circ$.",
+      "diagnostic_explanation": "Lưu ý $\\sqrt{5}\\cdot\\sqrt{10} = \\sqrt{50} = 5\\sqrt{2}$."
+    }
+  },
+  {
+    "id": "v2_g10_b20_p1_7",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g10-b20",
+    "stage": 2,
+    "metadata": {
+      "id6": "0H7V2-1",
+      "grade": 10,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "van_dung",
+      "content_focus": "vi_tri_goc_khoang_cach",
+      "xp_reward": 16,
+      "source": "SGK KNTT 2026 - Bài 20",
+      "error_tags": [
+        "dien_tich_tam_giac_toa_do"
+      ],
+      "node_role": "practice_1"
+    },
+    "prompt": {
+      "text": "Tính diện tích tam giác $ABC$ biết $A(1; 4)$, $B(4; 0)$ và $C(0; -3)$:",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Bài giải từng bước",
+        "lines": [
+          {
+            "label": "Bước 1",
+            "text": "Độ dài cạnh đáy $BC = \\sqrt{(0-4)^2 + (-3-0)^2} = \\placeholder[s1]{}$."
+          },
+          {
+            "label": "Bước 2",
+            "text": "Đường thẳng $BC$ có PTTQ $3x - 4y - 12 = 0$. Đường cao $h_A = d(A, BC) = \\dfrac{|3(1)-4(4)-12|}{5} = \\placeholder[s2]{}$."
+          },
+          {
+            "label": "Kết luận",
+            "text": "Diện tích $S_{ABC} = \\dfrac{1}{2} BC \\cdot h_A = \\dfrac{1}{2}\\cdot 5\\cdot 5 = \\placeholder[s3]{}$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "5"
+            ],
+            "bank": [
+              "5",
+              "7",
+              "25",
+              "4"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "5"
+            ],
+            "bank": [
+              "5",
+              "25",
+              "3",
+              "4"
+            ]
+          },
+          "s3": {
+            "accepted": [
+              "12,5"
+            ],
+            "bank": [
+              "12,5",
+              "25",
+              "10",
+              "15"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "$BC = \\sqrt{16 + 9} = \\sqrt{25} = 5$.",
+      "Tử số: $|3 - 16 - 12| = |-25| = 25 \\implies h_A = 25 / 5 = 5$.",
+      "$S = \\dfrac{1}{2}\\cdot 5\\cdot 5 = 12,5$."
+    ],
+    "solution": {
+      "text": "$BC = 5$, PT $BC: 3x - 4y - 12 = 0$, $h_A = d(A, BC) = \\dfrac{|-25|}{5} = 5$. Vậy $S_{ABC} = \\dfrac{1}{2}\\cdot 5\\cdot 5 = 12,5$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác! (Một ứng dụng cực hay của công thức khoảng cách).",
+      "diagnostic_explanation": "Cách tính diện tích $\\Delta ABC$: **Độ dài $BC$ $\\times$ $d(A, BC)$ $\\div 2$**!"
+    }
+  },
+  {
+    "id": "v2_g10_b20_s2_1",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g10-b20",
+    "stage": 2,
+    "metadata": {
+      "id6": "0H7V2-2",
+      "grade": 10,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "van_dung",
+      "content_focus": "vi_tri_goc_khoang_cach",
+      "xp_reward": 16,
+      "source": "SGK KNTT 2026 - Bài 20",
+      "error_tags": [
+        "tinh_goc_chua_can"
+      ]
+    },
+    "prompt": {
+      "text": "Tính góc $\\varphi$ giữa hai đường thẳng $d_1: \\sqrt{3}x - y + 1 = 0$ và $d_2: x - \\sqrt{3}y + 2 = 0$:",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Bài giải từng bước",
+        "lines": [
+          {
+            "label": "Bước 1",
+            "text": "VTPT lần lượt là $\\vec{n}_1 = (\\sqrt{3}; -1)$ và $\\vec{n}_2 = (1; -\\sqrt{3})$. Độ dài $|\\vec{n}_1| = |\\vec{n}_2| = \\placeholder[s1]{}$."
+          },
+          {
+            "label": "Bước 2",
+            "text": "Tử số: $|\\vec{n}_1 \\cdot \\vec{n}_2| = |\\sqrt{3} + \\sqrt{3}| = \\placeholder[s2]{}$."
+          },
+          {
+            "label": "Bước 3",
+            "text": "Suy ra $\\cos\\varphi = \\dfrac{2\\sqrt{3}}{4} = \\dfrac{\\sqrt{3}}{2}$."
+          },
+          {
+            "label": "Kết luận",
+            "text": "Vậy $\\varphi = \\placeholder[s3]{}$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "2"
+            ],
+            "bank": [
+              "2",
+              "4",
+              "\\sqrt{2}",
+              "1"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "2\\sqrt{3}"
+            ],
+            "bank": [
+              "2\\sqrt{3}",
+              "\\sqrt{3}",
+              "0",
+              "3"
+            ]
+          },
+          "s3": {
+            "accepted": [
+              "30^\\circ"
+            ],
+            "bank": [
+              "30^\\circ",
+              "60^\\circ",
+              "45^\\circ",
+              "150^\\circ"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Độ dài: $\\sqrt{(\\sqrt{3})^2 + (-1)^2} = \\sqrt{3 + 1} = 2$.",
+      "Tích vô hướng: $\\sqrt{3}\\cdot 1 + (-1)(-\\sqrt{3}) = 2\\sqrt{3}$.",
+      "$\\cos 30^\\circ = \\dfrac{\\sqrt{3}}{2}$."
+    ],
+    "solution": {
+      "text": "$\\cos\\varphi = \\dfrac{|\\sqrt{3} + \\sqrt{3}|}{2\\cdot 2} = \\dfrac{\\sqrt{3}}{2} \\implies \\varphi = 30^\\circ$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! Đừng nhầm $\\cos 30^\\circ = \\dfrac{\\sqrt{3}}{2}$ với $\\cos 60^\\circ = \\dfrac{1}{2}$ nhé.",
+      "diagnostic_explanation": "Mẹo nhớ: góc **càng nhỏ**, $\\cos$ **càng lớn** ($\\cos 30^\\circ > \\cos 45^\\circ > \\cos 60^\\circ$)."
+    }
+  },
+  {
+    "id": "v2_g10_b20_s2_2",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g10-b20",
+    "stage": 2,
+    "metadata": {
+      "id6": "0H7V2-3",
+      "grade": 10,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "van_dung",
+      "content_focus": "vi_tri_goc_khoang_cach",
+      "xp_reward": 16,
+      "source": "SGK KNTT 2026 - Bài 20",
+      "error_tags": [
+        "goc_pttq_va_ptts"
+      ]
+    },
+    "prompt": {
+      "text": "Tính góc $\\varphi$ giữa đường thẳng $d_1: 2x - y + 3 = 0$ và đường thẳng $d_2: \\begin{cases} x = 1 + t \\\\ y = -2 - 3t \\end{cases}$:",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Bài giải từng bước",
+        "lines": [
+          {
+            "label": "Bước 1",
+            "text": "Từ $d_1$ có VTPT $\\vec{n}_1 = (2; -1)$. Từ $d_2$ có VTCP $\\vec{u}_2 = (1; -3)$, đổi sang VTPT $\\vec{n}_2 = (3; \\placeholder[s1]{})$."
+          },
+          {
+            "label": "Bước 2",
+            "text": "Áp dụng công thức: $\\cos\\varphi = \\dfrac{|2\\cdot 3 + (-1)\\cdot 1|}{\\sqrt{5}\\cdot\\sqrt{10}} = \\dfrac{5}{5\\sqrt{2}} = \\placeholder[s2]{}$."
+          },
+          {
+            "label": "Kết luận",
+            "text": "Vậy $\\varphi = \\placeholder[s3]{}$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "1"
+            ],
+            "bank": [
+              "1",
+              "-1",
+              "3",
+              "-3"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "\\dfrac{\\sqrt{2}}{2}"
+            ],
+            "bank": [
+              "\\dfrac{\\sqrt{2}}{2}",
+              "\\dfrac{1}{2}",
+              "\\dfrac{\\sqrt{3}}{2}",
+              "0"
+            ]
+          },
+          "s3": {
+            "accepted": [
+              "45^\\circ"
+            ],
+            "bank": [
+              "45^\\circ",
+              "30^\\circ",
+              "60^\\circ",
+              "90^\\circ"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Bắt buộc đưa về **cùng loại vectơ** (cùng VTPT hoặc cùng VTCP) trước khi tính $\\cos\\varphi$!",
+      "$\\vec{u}_2 = (1; -3) \\implies \\vec{n}_2 = (3; 1)$.",
+      "$\\cos\\varphi = \\dfrac{5}{5\\sqrt{2}} = \\dfrac{\\sqrt{2}}{2} \\implies \\varphi = 45^\\circ$."
+    ],
+    "solution": {
+      "text": "Đổi $\\vec{u}_2=(1;-3)$ sang $\\vec{n}_2=(3;1)$. Ta có $\\cos\\varphi = \\dfrac{|6-1|}{\\sqrt{5}\\sqrt{10}} = \\dfrac{\\sqrt{2}}{2} \\implies \\varphi = 45^\\circ$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Tuyệt vời! Tránh hoàn toàn lỗi trộn VTPT với VTCP.",
+      "diagnostic_explanation": "Một bẫy rất hay gặp: nếu dùng nhầm $\\vec{n}_1$ với $\\vec{u}_2$, bạn sẽ tính ra **$\\sin\\varphi$** chứ không phải $\\cos\\varphi$!"
+    }
+  },
+  {
+    "id": "v2_g10_b20_s2_3",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g10-b20",
+    "stage": 2,
+    "metadata": {
+      "id6": "0H7V2-4",
+      "grade": 10,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "van_dung",
+      "content_focus": "vi_tri_goc_khoang_cach",
+      "xp_reward": 16,
+      "source": "SGK KNTT 2026 - Bài 20",
+      "error_tags": [
+        "khoang_cach_truc_can"
+      ]
+    },
+    "prompt": {
+      "text": "Tính khoảng cách từ điểm $M(1; 2)$ đến đường thẳng $d: x + y - 7 = 0$ (rút gọn căn ở mẫu):",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Bài giải từng bước",
+        "lines": [
+          {
+            "label": "Bước 1",
+            "text": "Tử số: $|1 + 2 - 7| = |-4| = \\placeholder[s1]{}$."
+          },
+          {
+            "label": "Bước 2",
+            "text": "Mẫu số: $\\sqrt{1^2 + 1^2} = \\placeholder[s2]{}$."
+          },
+          {
+            "label": "Kết luận",
+            "text": "Trục căn thức: $d(M, d) = \\dfrac{4}{\\sqrt{2}} = \\placeholder[s3]{}$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "4"
+            ],
+            "bank": [
+              "4",
+              "-4",
+              "10",
+              "6"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "\\sqrt{2}"
+            ],
+            "bank": [
+              "\\sqrt{2}",
+              "2",
+              "1",
+              "4"
+            ]
+          },
+          "s3": {
+            "accepted": [
+              "2\\sqrt{2}"
+            ],
+            "bank": [
+              "2\\sqrt{2}",
+              "4\\sqrt{2}",
+              "2",
+              "\\sqrt{2}"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Thay $x=1, y=2$: $|1 + 2 - 7| = |-4| = 4$.",
+      "Trục căn: $\\dfrac{4}{\\sqrt{2}} = \\dfrac{4\\sqrt{2}}{2} = 2\\sqrt{2}$.",
+      "Điền đủ 3 ô."
+    ],
+    "solution": {
+      "text": "$d(M, d) = \\dfrac{|1 + 2 - 7|}{\\sqrt{1^2 + 1^2}} = \\dfrac{4}{\\sqrt{2}} = 2\\sqrt{2}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác! Rút gọn căn gọn gàng.",
+      "diagnostic_explanation": "Luôn kiểm tra mẫu số là $\\sqrt{a^2 + b^2}$, đừng nhầm thành $a^2 + b^2$."
+    }
+  },
+  {
+    "id": "v2_g10_b20_s2_4",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g10-b20",
+    "stage": 2,
+    "metadata": {
+      "id6": "0H7V2-5",
+      "grade": 10,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "van_dung",
+      "content_focus": "vi_tri_goc_khoang_cach",
+      "xp_reward": 16,
+      "source": "SGK KNTT 2026 - Bài 20",
+      "error_tags": [
+        "ung_dung_khoang_cach"
+      ]
+    },
+    "prompt": {
+      "text": "Một đường ống nước chính nằm dọc theo đường thẳng $d: 3x + 4y - 10 = 0$. Một ngôi nhà đặt tại toạ độ $M(5; 4)$ (đơn vị: mét). Tính **độ dài đoạn ống ngắn nhất** nối từ nhà $M$ ra đường ống chính $d$:",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Bài giải từng bước",
+        "lines": [
+          {
+            "label": "Bước 1",
+            "text": "Đoạn nối ngắn nhất từ $M$ đến $d$ chính là khoảng cách $\\placeholder[s1]{}$."
+          },
+          {
+            "label": "Bước 2",
+            "text": "Tử số: $|3(5) + 4(4) - 10| = |15 + 16 - 10| = \\placeholder[s2]{}$."
+          },
+          {
+            "label": "Kết luận",
+            "text": "Độ dài đoạn ống ngắn nhất là $\\dfrac{21}{5} = \\placeholder[s3]{}\\,\\text{m}$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "d(M,d)"
+            ],
+            "bank": [
+              "d(M,d)",
+              "OM",
+              "3+4",
+              "x_M+y_M"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "21"
+            ],
+            "bank": [
+              "21",
+              "41",
+              "11",
+              "-21"
+            ]
+          },
+          "s3": {
+            "accepted": [
+              "4,2"
+            ],
+            "bank": [
+              "4,2",
+              "2,1",
+              "4,5",
+              "5,2"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Khoảng cách ngắn nhất từ 1 điểm đến 1 đường thẳng luôn là đoạn **vuông góc**.",
+      "$15 + 16 - 10 = 21$.",
+      "Mẫu số $\\sqrt{3^2 + 4^2} = 5 \\implies 21 / 5 = 4,2\\,\\text{m}$."
+    ],
+    "solution": {
+      "text": "Độ dài ngắn nhất bằng $d(M, d) = \\dfrac{|15 + 16 - 10|}{\\sqrt{9 + 16}} = \\dfrac{21}{5} = 4,2\\,\\text{m}$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! Đổi phân số ra số thập phân cực mượt.",
+      "diagnostic_explanation": "Mọi bài toán thực tế hỏi \"ngắn nhất từ điểm tới đường\" đều quy về $d(M, d)$."
+    }
+  },
+  {
+    "id": "v2_g10_b20_s2_5",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g10-b20",
+    "stage": 2,
+    "metadata": {
+      "id6": "0H7V2-6",
+      "grade": 10,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "van_dung",
+      "content_focus": "vi_tri_goc_khoang_cach",
+      "xp_reward": 16,
+      "source": "SGK KNTT 2026 - Bài 20",
+      "error_tags": [
+        "ung_dung_kc_song_song"
+      ]
+    },
+    "prompt": {
+      "text": "Hai tuyến đường thẳng song song được mô hình hóa bởi $d_1: x - y + 2 = 0$ và $d_2: x - y - 4 = 0$ (đơn vị: km). Tính **khoảng cách** giữa hai tuyến đường đó:",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Bài giải từng bước",
+        "lines": [
+          {
+            "label": "Bước 1",
+            "text": "Hai đường đã cùng hệ số $(a; b) = (1; -1)$ với $c_1 = 2$ và $c_2 = \\placeholder[s1]{}$."
+          },
+          {
+            "label": "Bước 2",
+            "text": "Áp dụng công thức: $d(d_1, d_2) = \\dfrac{|2 - (-4)|}{\\sqrt{1^2 + (-1)^2}} = \\dfrac{6}{\\placeholder[s2]{}}$."
+          },
+          {
+            "label": "Kết luận",
+            "text": "Khoảng cách giữa hai tuyến đường là $\\placeholder[s3]{}\\,\\text{km}$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "-4"
+            ],
+            "bank": [
+              "-4",
+              "4",
+              "2",
+              "-2"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "\\sqrt{2}"
+            ],
+            "bank": [
+              "\\sqrt{2}",
+              "2",
+              "0",
+              "1"
+            ]
+          },
+          "s3": {
+            "accepted": [
+              "3\\sqrt{2}"
+            ],
+            "bank": [
+              "3\\sqrt{2}",
+              "6\\sqrt{2}",
+              "3",
+              "2\\sqrt{2}"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Chú ý dấu của $c_2 = -4$: $2 - (-4) = 6$.",
+      "Mẫu số: $\\sqrt{1 + 1} = \\sqrt{2}$.",
+      "$\\dfrac{6}{\\sqrt{2}} = 3\\sqrt{2}\\,\\text{km}$."
+    ],
+    "solution": {
+      "text": "$d(d_1, d_2) = \\dfrac{|2 - (-4)|}{\\sqrt{2}} = \\dfrac{6}{\\sqrt{2}} = 3\\sqrt{2}\\,\\text{km}$ ($\\approx 4,24\\,\\text{km}$).",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác! (Đừng nhầm $2 - 4 = -2$ nhé!).",
+      "diagnostic_explanation": "Luôn viết rõ ngoặc `|2 - (-4)|` khi $c_2$ âm."
+    }
+  },
+  {
+    "id": "v2_g10_b20_s2_6",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g10-b20",
+    "stage": 2,
+    "metadata": {
+      "id6": "0H7V2-7",
+      "grade": 10,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "van_dung",
+      "content_focus": "vi_tri_goc_khoang_cach",
+      "xp_reward": 16,
+      "source": "SGK KNTT 2026 - Bài 20",
+      "error_tags": [
+        "tim_diem_theo_kc"
+      ]
+    },
+    "prompt": {
+      "text": "Tìm các giá trị hoành độ $x$ của điểm $M(x; 0)$ trên trục $Ox$ sao cho khoảng cách từ $M$ đến $d: 3x - 4y + 2 = 0$ bằng $2$:",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Bài giải từng bước",
+        "lines": [
+          {
+            "label": "Bước 1",
+            "text": "Thiết lập phương trình: $\\dfrac{|3x - 4(0) + 2|}{5} = 2 \\iff |3x + 2| = \\placeholder[s1]{}$."
+          },
+          {
+            "label": "Bước 2",
+            "text": "Tách 2 trường hợp: $3x + 2 = 10$ hoặc $3x + 2 = \\placeholder[s2]{}$."
+          },
+          {
+            "label": "Kết luận",
+            "text": "Giải ra $x = \\dfrac{8}{3}$ hoặc $x = \\placeholder[s3]{}$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "10"
+            ],
+            "bank": [
+              "10",
+              "2",
+              "5",
+              "12"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "-10"
+            ],
+            "bank": [
+              "-10",
+              "-2",
+              "8",
+              "-12"
+            ]
+          },
+          "s3": {
+            "accepted": [
+              "-4"
+            ],
+            "bank": [
+              "-4",
+              "4",
+              "-\\dfrac{8}{3}",
+              "-2"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Nhân chéo với mẫu $\\sqrt{3^2 + (-4)^2} = 5$: $|3x + 2| = 10$.",
+      "Phương trình trị tuyệt đối $|A| = k$ luôn có **hai** trường hợp: $A = k$ và $A = -k$.",
+      "$3x = -12 \\implies x = -4$; $3x = 8 \\implies x = \\dfrac{8}{3}$."
+    ],
+    "solution": {
+      "text": "$|3x + 2| = 10 \\iff 3x + 2 = 10$ hoặc $3x + 2 = -10 \\iff x = \\dfrac{8}{3}$ hoặc $x = -4$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! Lấy đủ cả hai điểm $M_1\\left(\\dfrac{8}{3}; 0\\right)$ và $M_2(-4; 0)$.",
+      "diagnostic_explanation": "Đừng quên trường hợp âm của trị tuyệt đối — luôn có **2 điểm** ở hai phía của đường thẳng $d$!"
+    }
+  },
+  {
+    "id": "v2_g10_b20_s2_7",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g10-b20",
+    "stage": 2,
+    "metadata": {
+      "id6": "0H7V2-8",
+      "grade": 10,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "van_dung",
+      "content_focus": "vi_tri_goc_khoang_cach",
+      "xp_reward": 18,
+      "source": "SGK KNTT 2026 - Bài 20",
+      "error_tags": [
+        "duong_tron_tiep_xuc_dt"
+      ]
+    },
+    "prompt": {
+      "text": "Một đường tròn có tâm $I(2; -1)$ và **tiếp xúc** với đường thẳng $\\Delta: 3x + 4y + 13 = 0$. Tính **bán kính $R$** của đường tròn đó:",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Chốt chặng (Proof Gate)",
+        "lines": [
+          {
+            "label": "Bước 1",
+            "text": "Vì đường tròn tiếp xúc với $\\Delta$ nên $R = \\placeholder[s1]{}$."
+          },
+          {
+            "label": "Bước 2",
+            "text": "Thay $I(2; -1)$ vào tử số: $|3(2) + 4(-1) + 13| = |6 - 4 + 13| = \\placeholder[s2]{}$."
+          },
+          {
+            "label": "Bước 3",
+            "text": "Mẫu số: $\\sqrt{3^2 + 4^2} = \\placeholder[s3]{}$."
+          },
+          {
+            "label": "Kết luận",
+            "text": "Vậy bán kính đường tròn là $R = \\placeholder[s4]{}$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "d(I,\\Delta)"
+            ],
+            "bank": [
+              "d(I,\\Delta)",
+              "OI",
+              "2\\cdot d(I,\\Delta)",
+              "\\sqrt{R}"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "15"
+            ],
+            "bank": [
+              "15",
+              "23",
+              "11",
+              "19"
+            ]
+          },
+          "s3": {
+            "accepted": [
+              "5"
+            ],
+            "bank": [
+              "5",
+              "7",
+              "25",
+              "1"
+            ]
+          },
+          "s4": {
+            "accepted": [
+              "3"
+            ],
+            "bank": [
+              "3",
+              "5",
+              "15",
+              "9"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Điều kiện tiếp xúc của đường tròn tâm $I$ và đường thẳng $\\Delta$ là $R = d(I, \\Delta)$.",
+      "Tính cẩn thận: $6 - 4 + 13 = 15$.",
+      "$15 / 5 = 3$."
+    ],
+    "solution": {
+      "text": "Đường tròn tiếp xúc với $\\Delta \\iff R = d(I, \\Delta) = \\dfrac{|3(2) + 4(-1) + 13|}{\\sqrt{9 + 16}} = \\dfrac{15}{5} = 3$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Tuyệt vời! Vượt qua Proof Gate Chặng 4 (và chuẩn bị rất tốt cho Bài 21 – Đường tròn)!",
+      "diagnostic_explanation": "Ghi nhớ công thức cầu nối sang Bài 21: **tiếp xúc $\\iff R = d(I, \\Delta)$**."
+    }
+  },
+  {
+    "id": "v2_g10_b20_s3_1",
+    "type": "spot_the_mistake",
+    "status": "published",
+    "topic_id": "g10-b20",
+    "stage": 3,
+    "metadata": {
+      "id6": "0H7V2-9",
+      "grade": 10,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "van_dung",
+      "content_focus": "vi_tri_goc_khoang_cach",
+      "xp_reward": 20,
+      "source": "SGK KNTT 2026 - Bài 20",
+      "error_tags": [
+        "quen_tri_tuyet_doi_kc"
+      ]
+    },
+    "prompt": {
+      "text": "Bạn An tính khoảng cách từ $M(0; 0)$ đến $d: 3x + 4y - 10 = 0$. **Bài giải này sai từ bước nào?**",
+      "assets": []
+    },
+    "interaction_data": {
+      "mistake_line_id": "l1",
+      "solution_lines": [
+        {
+          "id": "l1",
+          "content": "Bước 1: Áp dụng công thức $d(M, d) = \\dfrac{3(0) + 4(0) - 10}{\\sqrt{3^2 + 4^2}}$."
+        },
+        {
+          "id": "l2",
+          "content": "Bước 2: Tính toán được $d(M, d) = \\dfrac{-10}{5}$."
+        },
+        {
+          "id": "l3",
+          "content": "Bước 3: Kết luận khoảng cách bằng $-2$."
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Khoảng cách hình học có bao giờ mang giá trị âm không?",
+      "Ở tử số thiếu **dấu giá trị tuyệt đối $|\\cdot|$**!",
+      "Sai ngay từ Bước 1."
+    ],
+    "solution": {
+      "text": "Bước 1 sai ngay khi viết công thức vì thiếu dấu trị tuyệt đối $|\\cdot|$ ở tử số. Đáp án đúng là $d(M, d) = \\dfrac{|-10|}{5} = 2$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Mắt tinh lắm! Khoảng cách luôn $\\ge 0$.",
+      "diagnostic_explanation": "Luôn viết dấu $|\\cdot|$ trước khi thay số để không bao giờ ra khoảng cách âm."
+    }
+  },
+  {
+    "id": "v2_g10_b20_s3_2",
+    "type": "spot_the_mistake",
+    "status": "published",
+    "topic_id": "g10-b20",
+    "stage": 3,
+    "metadata": {
+      "id6": "0H7V2-10",
+      "grade": 10,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "van_dung",
+      "content_focus": "vi_tri_goc_khoang_cach",
+      "xp_reward": 20,
+      "source": "SGK KNTT 2026 - Bài 20",
+      "error_tags": [
+        "quen_dong_nhat_he_so"
+      ]
+    },
+    "prompt": {
+      "text": "Bạn Bình tính khoảng cách giữa hai đường song song $d_1: 6x + 8y - 4 = 0$ và $d_2: 3x + 4y + 8 = 0$. **Bài giải này sai từ bước nào?**",
+      "assets": []
+    },
+    "interaction_data": {
+      "mistake_line_id": "l2",
+      "solution_lines": [
+        {
+          "id": "l1",
+          "content": "Bước 1: Nhận thấy hai đường song song vì $\\dfrac{6}{3} = \\dfrac{8}{4} \\neq \\dfrac{-4}{8}$."
+        },
+        {
+          "id": "l2",
+          "content": "Bước 2: Áp dụng công thức $d(d_1, d_2) = \\dfrac{|8 - (-4)|}{\\sqrt{3^2 + 4^2}}$."
+        },
+        {
+          "id": "l3",
+          "content": "Bước 3: Kết luận $d(d_1, d_2) = \\dfrac{12}{5}$."
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Trước khi dùng $\\dfrac{|c_1 - c_2|}{\\sqrt{a^2 + b^2}}$, hệ số $(a; b)$ của hai đường phải như thế nào?",
+      "Hai đường phải **cùng $(a; b)$** — phải chia $d_1$ cho $2$ thành $3x + 4y - 2 = 0$ trước!",
+      "Sai từ Bước 2."
+    ],
+    "solution": {
+      "text": "Bước 2 áp dụng sai công thức vì chưa đồng nhất $(a; b)$ của $d_1$ và $d_2$. Sau khi chia $d_1$ cho $2$ ($c_1 = -2$), kết quả đúng là $\\dfrac{|8 - (-2)|}{5} = 2$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác! Phát hiện ngay cái bẫy $c_1 = -4$ thay vì $-2$.",
+      "diagnostic_explanation": "Hoặc có thể lấy $1$ điểm bất kì trên $d_1$ rồi tính $d(M, d_2)$ sẽ không bao giờ sập bẫy!"
+    }
+  },
+  {
+    "id": "v2_g10_b20_s3_3",
+    "type": "spot_the_mistake",
+    "status": "published",
+    "topic_id": "g10-b20",
+    "stage": 3,
+    "metadata": {
+      "id6": "0H7V2-11",
+      "grade": 10,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "van_dung",
+      "content_focus": "vi_tri_goc_khoang_cach",
+      "xp_reward": 20,
+      "source": "SGK KNTT 2026 - Bài 20",
+      "error_tags": [
+        "quen_tri_tuyet_doi_cos"
+      ]
+    },
+    "prompt": {
+      "text": "Bạn Chi tính góc giữa $d_1: x - 2y + 1 = 0$ và $d_2: -3x + y + 2 = 0$. **Bài giải này sai từ bước nào?**",
+      "assets": []
+    },
+    "interaction_data": {
+      "mistake_line_id": "l2",
+      "solution_lines": [
+        {
+          "id": "l1",
+          "content": "Bước 1: Đọc VTPT $\\vec{n}_1 = (1; -2)$ và $\\vec{n}_2 = (-3; 1)$."
+        },
+        {
+          "id": "l2",
+          "content": "Bước 2: Tính $\\cos(d_1, d_2) = \\dfrac{1(-3) + (-2)(1)}{\\sqrt{5}\\sqrt{10}} = -\\dfrac{\\sqrt{2}}{2}$."
+        },
+        {
+          "id": "l3",
+          "content": "Bước 3: Kết luận góc giữa hai đường thẳng là $135^\\circ$."
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Công thức góc giữa hai **đường thẳng** khác gì góc giữa hai **vectơ**?",
+      "Góc giữa hai đường thẳng phải có **dấu $|\\cdot|$** ở tử số để $\\cos \\ge 0$!",
+      "Sai từ Bước 2."
+    ],
+    "solution": {
+      "text": "Bước 2 thiếu dấu giá trị tuyệt đối ở tử số. Đúng là $\\cos(d_1, d_2) = \\dfrac{|-5|}{5\\sqrt{2}} = \\dfrac{\\sqrt{2}}{2} \\implies \\varphi = 45^\\circ$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Xuất sắc! Nhớ phân biệt rõ góc 2 vectơ (không có $|\\cdot|$) và góc 2 đường thẳng (có $|\\cdot|$).",
+      "diagnostic_explanation": "Góc giữa hai đường thẳng luôn là góc nhọn (hoặc $0^\\circ, 90^\\circ$)."
+    }
+  },
+  {
+    "id": "v2_g10_b20_s3_4",
+    "type": "counterexample_hunter",
+    "status": "published",
+    "topic_id": "g10-b20",
+    "stage": 3,
+    "metadata": {
+      "id6": "0H7V2-12",
+      "grade": 10,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "van_dung",
+      "content_focus": "vi_tri_goc_khoang_cach",
+      "xp_reward": 20,
+      "source": "SGK KNTT 2026 - Bài 20",
+      "error_tags": [
+        "phan_vi_du_song_song"
+      ]
+    },
+    "prompt": {
+      "text": "Chọn **phản ví dụ** để bác bỏ mệnh đề sai sau: *\"Nếu hai đường thẳng $d_1, d_2$ có $a_1 b_2 = a_2 b_1$ thì $d_1$ và $d_2$ luôn song song với nhau\"*:",
+      "assets": []
+    },
+    "interaction_data": {
+      "candidates": [
+        {
+          "id": "c1",
+          "content": "$d_1: x - y + 1 = 0$ và $d_2: 2x - 2y + 2 = 0$",
+          "is_counterexample": true
+        },
+        {
+          "id": "c2",
+          "content": "$d_1: x - y + 1 = 0$ và $d_2: 2x - 2y + 5 = 0$",
+          "is_counterexample": false
+        },
+        {
+          "id": "c3",
+          "content": "$d_1: x + y = 0$ và $d_2: x - y = 0$",
+          "is_counterexample": false
+        },
+        {
+          "id": "c4",
+          "content": "$d_1: 2x + y = 0$ và $d_2: 4x + 2y + 1 = 0$",
+          "is_counterexample": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Cần tìm cặp có $a_1 b_2 = a_2 b_1$ nhưng **không song song** (tức là **trùng nhau**).",
+      "Kiểm tra $d_2 = 2 d_1$ ở phương án nào?",
+      "Chọn c1."
+    ],
+    "solution": {
+      "text": "Cặp $d_1: x-y+1=0$ và $d_2: 2x-2y+2=0$ có $1(-2)=2(-1)$ nhưng **trùng nhau** (không song song), nên bác bỏ mệnh đề.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Săn phản ví dụ chuẩn xác!",
+      "diagnostic_explanation": "Điều kiện $a_1 b_2 = a_2 b_1$ cho phép cả **song song** lẫn **trùng nhau**."
+    }
+  },
+  {
+    "id": "v2_g10_b20_s3_5",
+    "type": "noise_filter_sufficiency",
+    "status": "published",
+    "topic_id": "g10-b20",
+    "stage": 3,
+    "metadata": {
+      "id6": "0H7V2-13",
+      "grade": 10,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "van_dung",
+      "content_focus": "vi_tri_goc_khoang_cach",
+      "xp_reward": 20,
+      "source": "SGK KNTT 2026 - Bài 20",
+      "error_tags": [
+        "loc_du_kien_nhieu"
+      ]
+    },
+    "prompt": {
+      "text": "Để tính **góc giữa hai đường thẳng** $d_1: a_1 x + b_1 y + c_1 = 0$ và $d_2: a_2 x + b_2 y + c_2 = 0$, hãy chọn **đúng các dữ kiện cần thiết** (bỏ dữ kiện nhiễu):",
+      "assets": []
+    },
+    "interaction_data": {
+      "segments": [
+        {
+          "id": "g1",
+          "text": "Vectơ pháp tuyến $\\vec{n}_1 = (a_1; b_1)$ của $d_1$",
+          "is_essential": true
+        },
+        {
+          "id": "g2",
+          "text": "Hệ số tự do $c_1$ và $c_2$",
+          "is_essential": false
+        },
+        {
+          "id": "g3",
+          "text": "Vectơ pháp tuyến $\\vec{n}_2 = (a_2; b_2)$ của $d_2$",
+          "is_essential": true
+        },
+        {
+          "id": "g4",
+          "text": "Toạ độ giao điểm của $d_1$ và $d_2$",
+          "is_essential": false
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Nhìn công thức $\\cos(d_1, d_2)$: chỉ có $a_1, b_1, a_2, b_2$!",
+      "Tịnh tiến đường thẳng (đổi $c_1, c_2$) không làm thay đổi góc.",
+      "Chọn 2 dữ kiện."
+    ],
+    "solution": {
+      "text": "Góc giữa hai đường thẳng chỉ phụ thuộc vào hướng ($\\vec{n}_1, \\vec{n}_2$), hoàn toàn không phụ thuộc $c_1, c_2$ hay toạ độ giao điểm.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Lọc nhiễu chuẩn xác!",
+      "diagnostic_explanation": "Tư duy này giúp giải nhanh mọi bài toán góc khi hai đường có hằng số $c$ phức tạp."
+    }
+  },
+  {
+    "id": "v2_g10_b20_s3_6",
+    "type": "ordering_steps",
+    "status": "published",
+    "topic_id": "g10-b20",
+    "stage": 3,
+    "metadata": {
+      "id6": "0H7V2-14",
+      "grade": 10,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "van_dung",
+      "content_focus": "vi_tri_goc_khoang_cach",
+      "xp_reward": 20,
+      "source": "SGK KNTT 2026 - Bài 20",
+      "error_tags": [
+        "quy_trinh_kc_ptts"
+      ]
+    },
+    "prompt": {
+      "text": "Sắp xếp đúng thứ tự $4$ bước tính **khoảng cách** từ điểm $M(x_0; y_0)$ đến đường thẳng $d$ cho dưới **dạng tham số**:",
+      "assets": []
+    },
+    "interaction_data": {
+      "correct_order": [
+        "st1",
+        "st2",
+        "st3",
+        "st4"
+      ],
+      "steps": [
+        {
+          "id": "st3",
+          "content": "Áp dụng công thức $d(M, d) = \\dfrac{|ax_0 + by_0 + c|}{\\sqrt{a^2 + b^2}}$."
+        },
+        {
+          "id": "st1",
+          "content": "Đọc một điểm $A$ và VTCP $\\vec{u}$ của đường thẳng $d$, đổi sang VTPT $\\vec{n} = (a; b)$."
+        },
+        {
+          "id": "st4",
+          "content": "Rút gọn phân số (và trục căn thức ở mẫu nếu cần)."
+        },
+        {
+          "id": "st2",
+          "content": "Viết phương trình tổng quát của $d$: $ax + by + c = 0$."
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Phải đổi từ PTTS sang PTTQ trước tiên.",
+      "Bước 1: lấy điểm $A$ và VTPT $\\vec{n}$. Bước 2: viết PTTQ.",
+      "Bước 3: thay số vào công thức. Bước 4: rút gọn."
+    ],
+    "solution": {
+      "text": "Quy trình chuẩn: (1) Lấy $A, \\vec{n}$ $\\to$ (2) Viết PTTQ $\\to$ (3) Áp dụng công thức $d(M, d)$ $\\to$ (4) Rút gọn kết quả.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Sắp xếp chuẩn quy trình!",
+      "diagnostic_explanation": "Bám chắc 4 bước này không bao giờ nhầm giữa VTCP và hệ số $(a; b)$!"
+    }
+  },
+  {
+    "id": "v2_g10_b20_s3_7",
+    "type": "bucket_sorting",
+    "status": "published",
+    "topic_id": "g10-b20",
+    "stage": 3,
+    "metadata": {
+      "id6": "0H7V2-15",
+      "grade": 10,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "van_dung",
+      "content_focus": "vi_tri_goc_khoang_cach",
+      "xp_reward": 20,
+      "source": "SGK KNTT 2026 - Bài 20",
+      "error_tags": [
+        "phan_loai_vuong_goc"
+      ]
+    },
+    "prompt": {
+      "text": "Phân loại $4$ cặp vectơ pháp tuyến $(\\vec{n}_1, \\vec{n}_2)$ sau vào đúng nhóm **quan hệ giữa hai đường thẳng**:",
+      "assets": []
+    },
+    "interaction_data": {
+      "buckets": [
+        {
+          "id": "b1",
+          "label": "Vuông góc ($\\vec{n}_1 \\cdot \\vec{n}_2 = 0$)"
+        },
+        {
+          "id": "b2",
+          "label": "Không vuông góc ($\\vec{n}_1 \\cdot \\vec{n}_2 \\neq 0$)"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "content": "$(1; 2)$ và $(2; -1)$",
+          "correct_bucket_id": "b1"
+        },
+        {
+          "id": "i2",
+          "content": "$(1; 2)$ và $(2; 1)$",
+          "correct_bucket_id": "b2"
+        },
+        {
+          "id": "i3",
+          "content": "$(3; -4)$ và $(4; 3)$",
+          "correct_bucket_id": "b1"
+        },
+        {
+          "id": "i4",
+          "content": "$(3; -4)$ và $(3; 4)$",
+          "correct_bucket_id": "b2"
+        }
+      ]
+    },
+    "socratic_hints": [
+      "Tính nhanh tích vô hướng $a_1 a_2 + b_1 b_2$.",
+      "$(1)(2)+(2)(-1)=0$; $(3)(4)+(-4)(3)=0$.",
+      "$(1)(2)+(2)(1)=4 \\neq 0$; $(3)(3)+(-4)(4)=-7 \\neq 0$."
+    ],
+    "solution": {
+      "text": "Hai cặp $(1;2)-(2;-1)$ và $(3;-4)-(4;3)$ có tích vô hướng bằng $0$ (vuông góc). Hai cặp còn lại khác $0$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Phân loại 4/4 chuẩn xác!",
+      "diagnostic_explanation": "Cẩn thận: $(3; -4)$ và $(3; 4)$ **không** vuông góc nhau đâu nhé!"
+    }
+  },
+  {
+    "id": "v2_g10_b20_s4_1",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g10-b20",
+    "stage": 4,
+    "metadata": {
+      "id6": "0H7C2-1",
+      "grade": 10,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "van_dung_cao",
+      "content_focus": "vi_tri_goc_khoang_cach",
+      "xp_reward": 25,
+      "source": "SGK KNTT 2026 - Bài 20",
+      "error_tags": [
+        "song_song_tham_so_m"
+      ]
+    },
+    "prompt": {
+      "text": "Tìm tất cả giá trị của tham số $m$ để hai đường thẳng $d_1: mx + y - 2 = 0$ và $d_2: x + my + 2 = 0$ **song song** với nhau:",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Bài giải từng bước",
+        "lines": [
+          {
+            "label": "Bước 1",
+            "text": "Điều kiện cần (cùng phương VTPT): $m\\cdot m - 1\\cdot 1 = 0 \\iff m^2 = 1 \\implies m = \\pm \\placeholder[s1]{}$."
+          },
+          {
+            "label": "Bước 2",
+            "text": "Thử $m = 1$: $d_1: x + y - 2 = 0$ và $d_2: x + y + 2 = 0$ $\\implies$ $\\placeholder[s2]{}$."
+          },
+          {
+            "label": "Bước 3",
+            "text": "Thử $m = -1$: $d_1: -x + y - 2 = 0 \\iff x - y + 2 = 0$, giống hệt $d_2$ $\\implies$ $\\placeholder[s3]{}$."
+          },
+          {
+            "label": "Kết luận",
+            "text": "Giá trị tham số $m$ cần tìm là $\\placeholder[s4]{}$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "1"
+            ],
+            "bank": [
+              "1",
+              "2",
+              "0",
+              "-2"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "\\text{song song}"
+            ],
+            "bank": [
+              "\\text{song song}",
+              "\\text{trùng nhau}",
+              "\\text{cắt nhau}",
+              "\\text{vuông góc}"
+            ]
+          },
+          "s3": {
+            "accepted": [
+              "\\text{trùng nhau}"
+            ],
+            "bank": [
+              "\\text{trùng nhau}",
+              "\\text{song song}",
+              "\\text{cắt nhau}",
+              "\\text{vuông góc}"
+            ]
+          },
+          "s4": {
+            "accepted": [
+              "m=1"
+            ],
+            "bank": [
+              "m=1",
+              "m=\\pm 1",
+              "m=-1",
+              "m\\neq\\pm 1"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Nhân chéo $a_1 b_2 = a_2 b_1$ cho $m^2 = 1 \\implies m = 1$ hoặc $m = -1$.",
+      "Bắt buộc **thay trực tiếp** từng giá trị $m$ để loại trường hợp trùng nhau!",
+      "Với $m = -1$, nhân $d_1$ với $-1$ thu được đúng $d_2: x - y + 2 = 0$ (trùng, loại)."
+    ],
+    "solution": {
+      "text": "$m^2 - 1 = 0 \\iff m = \\pm 1$. Thử lại: $m = 1$ song song (nhận), $m = -1$ trùng nhau (loại). Vậy $m = 1$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Tuyệt vời! Thoát ngoạn mục cái bẫy $m = -1$ trùng nhau!",
+      "diagnostic_explanation": "Mỗi khi tìm $m$ để hai đường thẳng song song, **luôn thử trực tiếp từng nghiệm $m$**!"
+    }
+  },
+  {
+    "id": "v2_g10_b20_s4_2",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g10-b20",
+    "stage": 4,
+    "metadata": {
+      "id6": "0H7C2-2",
+      "grade": 10,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "van_dung_cao",
+      "content_focus": "vi_tri_goc_khoang_cach",
+      "xp_reward": 25,
+      "source": "SGK KNTT 2026 - Bài 20",
+      "error_tags": [
+        "vuong_goc_tham_so_m"
+      ]
+    },
+    "prompt": {
+      "text": "Tìm tham số $m$ để hai đường thẳng $d_1: (m + 1)x - 2y + 1 = 0$ và $d_2: x + my - 3 = 0$ **vuông góc** với nhau:",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Bài giải từng bước",
+        "lines": [
+          {
+            "label": "Bước 1",
+            "text": "Đọc VTPT: $\\vec{n}_1 = (m + 1; -2)$ và $\\vec{n}_2 = (1; m)$."
+          },
+          {
+            "label": "Bước 2",
+            "text": "Điều kiện $d_1 \\perp d_2$: $(m + 1)\\cdot 1 + (-2)\\cdot m = \\placeholder[s1]{}$."
+          },
+          {
+            "label": "Bước 3",
+            "text": "Thu gọn: $1 - m = 0$."
+          },
+          {
+            "label": "Kết luận",
+            "text": "Vậy $m = \\placeholder[s2]{}$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "0"
+            ],
+            "bank": [
+              "0",
+              "1",
+              "-1",
+              "2"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "1"
+            ],
+            "bank": [
+              "1",
+              "-1",
+              "2",
+              "0"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Hai đường thẳng vuông góc $\\iff \\vec{n}_1 \\cdot \\vec{n}_2 = 0$.",
+      "$(m + 1) - 2m = 1 - m = 0$.",
+      "Suy ra $m = 1$."
+    ],
+    "solution": {
+      "text": "$(m+1)\\cdot 1 + (-2)\\cdot m = 0 \\iff 1 - m = 0 \\iff m = 1$. (Thử lại: $d_1: 2x-2y+1=0, d_2: x+y-3=0$, tích vô hướng $2-2=0$).",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! Rất gọn và sạch.",
+      "diagnostic_explanation": "Điều kiện vuông góc không cần kiểm tra trường hợp trùng nhau (hai đường vuông góc luôn cắt nhau!)."
+    }
+  },
+  {
+    "id": "v2_g10_b20_s4_3",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g10-b20",
+    "stage": 4,
+    "metadata": {
+      "id6": "0H7C2-3",
+      "grade": 10,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "van_dung_cao",
+      "content_focus": "vi_tri_goc_khoang_cach",
+      "xp_reward": 25,
+      "source": "SGK KNTT 2026 - Bài 20",
+      "error_tags": [
+        "khoang_cach_tham_so_m"
+      ]
+    },
+    "prompt": {
+      "text": "Tìm tất cả giá trị của tham số $m$ để khoảng cách từ điểm $A(1; 2)$ đến đường thẳng $d: 3x + 4y + m = 0$ bằng $2$:",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Bài giải từng bước",
+        "lines": [
+          {
+            "label": "Bước 1",
+            "text": "Áp dụng công thức: $\\dfrac{|3(1) + 4(2) + m|}{\\sqrt{3^2 + 4^2}} = 2 \\iff |m + 11| = \\placeholder[s1]{}$."
+          },
+          {
+            "label": "Bước 2",
+            "text": "Tách 2 trường hợp: $m + 11 = 10$ hoặc $m + 11 = \\placeholder[s2]{}$."
+          },
+          {
+            "label": "Kết luận",
+            "text": "Giải ra $m = -1$ hoặc $m = \\placeholder[s3]{}$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "10"
+            ],
+            "bank": [
+              "10",
+              "2",
+              "5",
+              "25"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "-10"
+            ],
+            "bank": [
+              "-10",
+              "-2",
+              "11",
+              "-11"
+            ]
+          },
+          "s3": {
+            "accepted": [
+              "-21"
+            ],
+            "bank": [
+              "-21",
+              "21",
+              "-1",
+              "1"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Tử số: $|3 + 8 + m| = |m + 11|$. Mẫu số: $5$.",
+      "Nhân chéo: $|m + 11| = 2 \\cdot 5 = 10$.",
+      "Giải ra $m = -1$ và $m = -21$."
+    ],
+    "solution": {
+      "text": "$\\dfrac{|11 + m|}{5} = 2 \\iff |m + 11| = 10 \\iff m = -1$ hoặc $m = -21$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác! Lấy đủ cả hai giá trị $m$.",
+      "diagnostic_explanation": "Tổng hai giá trị $m$ luôn bằng $-22$ (đối xứng qua $m = -11$, lúc $A \\in d$)."
+    }
+  },
+  {
+    "id": "v2_g10_b20_s4_4",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g10-b20",
+    "stage": 4,
+    "metadata": {
+      "id6": "0H7C2-4",
+      "grade": 10,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "van_dung_cao",
+      "content_focus": "vi_tri_goc_khoang_cach",
+      "xp_reward": 25,
+      "source": "SGK KNTT 2026 - Bài 20",
+      "error_tags": [
+        "duong_phan_giac"
+      ]
+    },
+    "prompt": {
+      "text": "Viết phương trình **hai đường phân giác** của góc tạo bởi hai đường thẳng cắt nhau $d_1: 3x + 4y - 1 = 0$ và $d_2: 4x - 3y + 2 = 0$:",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Bài giải từng bước",
+        "lines": [
+          {
+            "label": "Bước 1",
+            "text": "Mọi điểm $M(x; y)$ trên đường phân giác thỏa $d(M, d_1) = d(M, d_2)$. Do hai mẫu cùng bằng $\\placeholder[s1]{}$ nên $|3x + 4y - 1| = |4x - 3y + 2|$."
+          },
+          {
+            "label": "Bước 2",
+            "text": "TH1 ($3x + 4y - 1 = 4x - 3y + 2$): thu gọn được $\\placeholder[s2]{} = 0$."
+          },
+          {
+            "label": "Bước 3",
+            "text": "TH2 ($3x + 4y - 1 = -(4x - 3y + 2)$): thu gọn được $7x + y + \\placeholder[s3]{} = 0$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "5"
+            ],
+            "bank": [
+              "5",
+              "7",
+              "25",
+              "1"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "x-7y+3"
+            ],
+            "bank": [
+              "x-7y+3",
+              "x+7y-3",
+              "x-7y-3",
+              "7x-y+3"
+            ]
+          },
+          "s3": {
+            "accepted": [
+              "1"
+            ],
+            "bank": [
+              "1",
+              "-1",
+              "3",
+              "-3"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "$\\sqrt{3^2 + 4^2} = \\sqrt{4^2 + (-3)^2} = 5$ nên hai mẫu số tự triệt tiêu!",
+      "TH1: $4x - 3y + 2 - (3x + 4y - 1) = x - 7y + 3 = 0$.",
+      "TH2: $3x + 4y - 1 + 4x - 3y + 2 = 7x + y + 1 = 0$."
+    ],
+    "solution": {
+      "text": "$|3x+4y-1| = |4x-3y+2| \\iff \\begin{cases} x - 7y + 3 = 0 \\\\ 7x + y + 1 = 0 \\end{cases}$ (hai phân giác vuông góc nhau: $1\\cdot 7 + (-7)\\cdot 1 = 0$).",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chính xác! Mẹo kiểm tra: hai đường phân giác **luôn vuông góc** với nhau.",
+      "diagnostic_explanation": "Tích vô hướng $(1;-7)\\cdot(7;1) = 0$ xác nhận kết quả chính xác 100%!"
+    }
+  },
+  {
+    "id": "v2_g10_b20_s4_5",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g10-b20",
+    "stage": 4,
+    "metadata": {
+      "id6": "0H7C2-5",
+      "grade": 10,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "van_dung_cao",
+      "content_focus": "vi_tri_goc_khoang_cach",
+      "xp_reward": 25,
+      "source": "SGK KNTT 2026 - Bài 20",
+      "error_tags": [
+        "duong_cach_deu_2_dt_ss"
+      ]
+    },
+    "prompt": {
+      "text": "Tìm phương trình đường thẳng $\\Delta$ **cách đều** hai đường thẳng song song $d_1: x - 2y + 3 = 0$ và $d_2: x - 2y - 5 = 0$:",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Bài giải từng bước",
+        "lines": [
+          {
+            "label": "Bước 1",
+            "text": "Đường $\\Delta$ song song với $d_1, d_2$ nên có dạng $x - 2y + c = 0$."
+          },
+          {
+            "label": "Bước 2",
+            "text": "Điều kiện $d(\\Delta, d_1) = d(\\Delta, d_2) \\iff |c - 3| = |c + \\placeholder[s1]{}|$."
+          },
+          {
+            "label": "Bước 3",
+            "text": "Vì $c$ nằm chính giữa $3$ và $-5$: $c = \\dfrac{3 + (-5)}{2} = \\placeholder[s2]{}$."
+          },
+          {
+            "label": "Kết luận",
+            "text": "Vậy phương trình đường thẳng $\\Delta$ là $\\placeholder[s3]{} = 0$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "5"
+            ],
+            "bank": [
+              "5",
+              "-5",
+              "3",
+              "-3"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "-1"
+            ],
+            "bank": [
+              "-1",
+              "1",
+              "-4",
+              "4"
+            ]
+          },
+          "s3": {
+            "accepted": [
+              "x-2y-1"
+            ],
+            "bank": [
+              "x-2y-1",
+              "x-2y+1",
+              "x-2y-4",
+              "x-2y+4"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Khoảng cách $|c - c_1| = |c - c_2|$ với $c_1 = 3, c_2 = -5$.",
+      "Số nằm chính giữa $3$ và $-5$ là trung bình cộng: $\\dfrac{3 - 5}{2} = -1$.",
+      "Thay $c = -1$ vào $x - 2y + c = 0$."
+    ],
+    "solution": {
+      "text": "Trung bình cộng hai hằng số: $c = \\dfrac{3 + (-5)}{2} = -1$. Vậy $\\Delta: x - 2y - 1 = 0$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chuẩn xác! (Kiểm tra: $|-1 - 3| = 4$ và $|-1 - (-5)| = 4$).",
+      "diagnostic_explanation": "Công thức nhanh: đường cách đều $ax+by+c_1=0$ và $ax+by+c_2=0$ có $c = \\dfrac{c_1 + c_2}{2}$."
+    }
+  },
+  {
+    "id": "v2_g10_b20_s4_6",
+    "type": "scaffolded_word_problem",
+    "status": "published",
+    "topic_id": "g10-b20",
+    "stage": 4,
+    "metadata": {
+      "id6": "0H7C2-6",
+      "grade": 10,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "van_dung_cao",
+      "content_focus": "vi_tri_goc_khoang_cach",
+      "xp_reward": 25,
+      "source": "SGK KNTT 2026 - Bài 20",
+      "error_tags": [
+        "lap_dt_theo_khoang_cach"
+      ]
+    },
+    "prompt": {
+      "text": "Viết phương trình $2$ đường thẳng đi qua $A(2; 1)$ và cách gốc toạ độ $O(0; 0)$ một khoảng bằng $2$:",
+      "assets": []
+    },
+    "interaction_data": {
+      "guided_proof": {
+        "title": "Bài giải từng bước",
+        "lines": [
+          {
+            "label": "TH1",
+            "text": "Đường thẳng đứng qua $A(2; 1)$ là $x = 2$. Khoảng cách $d(O; x=2) = \\placeholder[s1]{}$ (nhận!)."
+          },
+          {
+            "label": "TH2",
+            "text": "Đường không đứng có dạng $kx - y + (1 - 2k) = 0$. Điều kiện $d(O, \\Delta) = 2 \\iff |1 - 2k| = 2\\sqrt{k^2 + 1}$."
+          },
+          {
+            "label": "Giải",
+            "text": "Bình phương: $1 - 4k + 4k^2 = 4k^2 + 4 \\iff -4k = 3 \\implies k = \\placeholder[s2]{}$."
+          },
+          {
+            "label": "Kết luận",
+            "text": "Vậy có $2$ đường thẳng: $x = 2$ và $\\placeholder[s3]{} = 0$."
+          }
+        ],
+        "slots": {
+          "s1": {
+            "accepted": [
+              "2"
+            ],
+            "bank": [
+              "2",
+              "1",
+              "0",
+              "4"
+            ]
+          },
+          "s2": {
+            "accepted": [
+              "-\\dfrac{3}{4}"
+            ],
+            "bank": [
+              "-\\dfrac{3}{4}",
+              "\\dfrac{3}{4}",
+              "-\\dfrac{4}{3}",
+              "1"
+            ]
+          },
+          "s3": {
+            "accepted": [
+              "3x+4y-10"
+            ],
+            "bank": [
+              "3x+4y-10",
+              "3x-4y-2",
+              "4x+3y-11",
+              "3x+4y+10"
+            ]
+          }
+        }
+      }
+    },
+    "socratic_hints": [
+      "Từ một điểm ngoài đường tròn ($OA = \\sqrt{5} > 2$), **luôn có $2$ tiếp tuyến** (đừng quên đường thẳng đứng $x = 2$!).",
+      "Thay $k = -\\dfrac{3}{4}$ vào $kx - y + 1 - 2k = 0$: $-\\dfrac{3}{4}x - y + \\dfrac{5}{2} = 0$.",
+      "Nhân hai vế với $-4$ được $3x + 4y - 10 = 0$."
+    ],
+    "solution": {
+      "text": "TH1: $x = 2$ ($d(O, d) = 2$, nhận). TH2: $k = -\\dfrac{3}{4} \\implies -\\dfrac{3}{4}x - y + \\dfrac{5}{2} = 0 \\iff 3x + 4y - 10 = 0$.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Tuyệt vời! Nhiều bạn giải ra mỗi $3x + 4y - 10 = 0$ mà sót mất $x = 2$!",
+      "diagnostic_explanation": "Mẹo vàng: **nếu $k^2$ tự triệt tiêu** khi bình phương, chắc chắn nghiệm còn lại là **đường thẳng đứng $x = x_A$**!"
+    }
+  },
+  {
+    "id": "v2_g10_b20_s4_7",
+    "type": "swipe_true_false",
+    "status": "published",
+    "topic_id": "g10-b20",
+    "stage": 4,
+    "metadata": {
+      "id6": "0H7C2-7",
+      "grade": 10,
+      "subject_code": "H",
+      "chapter_num": 7,
+      "difficulty": "van_dung_cao",
+      "content_focus": "vi_tri_goc_khoang_cach",
+      "xp_reward": 25,
+      "source": "SGK KNTT 2026 - Bài 20",
+      "error_tags": [
+        "chot_bai_20"
+      ]
+    },
+    "prompt": {
+      "text": "**Về đích Bài 20:** Xét tính **Đúng / Sai** của $4$ khẳng định vận dụng cao sau:",
+      "assets": []
+    },
+    "interaction_data": {
+      "statements": [
+        {
+          "stmt_id": "a",
+          "text": "Với $m = -1$, hai đường $mx + y - 2 = 0$ và $x + my + 2 = 0$ song song nhau.",
+          "is_true": false
+        },
+        {
+          "stmt_id": "b",
+          "text": "Hai đường phân giác của góc tạo bởi hai đường thẳng cắt nhau luôn vuông góc với nhau.",
+          "is_true": true
+        },
+        {
+          "stmt_id": "c",
+          "text": "Có đúng $2$ đường thẳng đi qua $A(2; 1)$ và cách gốc toạ độ $O(0; 0)$ một khoảng bằng $2$.",
+          "is_true": true
+        },
+        {
+          "stmt_id": "d",
+          "text": "Đường thẳng cách đều $x - 2y + 3 = 0$ và $x - 2y - 5 = 0$ là $x - 2y - 1 = 0$.",
+          "is_true": true
+        }
+      ]
+    },
+    "socratic_hints": [
+      "a) Thay $m = -1$: hai đường **trùng nhau**, không song song!",
+      "b) Hai đường phân giác kề bù luôn tạo góc $\\dfrac{180^\\circ}{2} = 90^\\circ$.",
+      "c) $x = 2$ và $3x + 4y - 10 = 0$. d) $\\dfrac{3 + (-5)}{2} = -1$."
+    ],
+    "solution": {
+      "text": "a) Sai ($m = -1$ trùng nhau; phải là $m = 1$). b) Đúng. c) Đúng. d) Đúng.",
+      "assets": []
+    },
+    "feedback": {
+      "correct_message": "Chúc mừng bạn đã hoàn thành trọn vẹn Bài 20!",
+      "diagnostic_explanation": "Cẩn thận nhớ kiểm tra $m = -1$ khi xét song song để không dính bẫy trùng nhau!"
+    }
+  }
+]

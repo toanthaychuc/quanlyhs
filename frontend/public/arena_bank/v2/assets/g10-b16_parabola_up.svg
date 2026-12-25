@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 265" width="420" height="265" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
+  <rect width="420" height="265" rx="14" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+  <!-- Origin (160, 130), unit x = 40, unit y = 20 -->
+  <g stroke="#E2E8F0" stroke-width="1">
+    <line x1="80" y1="30" x2="80" y2="230"/>
+    <line x1="120" y1="30" x2="120" y2="230"/>
+    <line x1="160" y1="30" x2="160" y2="230"/>
+    <line x1="200" y1="30" x2="200" y2="230"/>
+    <line x1="240" y1="30" x2="240" y2="230"/>
+    <line x1="280" y1="30" x2="280" y2="230"/>
+    <line x1="320" y1="30" x2="320" y2="230"/>
+    <line x1="50" y1="50" x2="355" y2="50"/>
+    <line x1="50" y1="90" x2="355" y2="90"/>
+    <line x1="50" y1="130" x2="355" y2="130"/>
+    <line x1="50" y1="170" x2="355" y2="170"/>
+    <line x1="50" y1="190" x2="355" y2="190"/>
+    <line x1="50" y1="210" x2="355" y2="210"/>
+  </g>
+
+  <!-- Axis of symmetry x = 1 -->
+  <line x1="200" y1="22" x2="200" y2="232" stroke="#D97706" stroke-width="1.6" stroke-dasharray="6 4"/>
+  <text x="206" y="34" font-size="11.5" font-style="italic" font-weight="700" fill="#B45309">x = 1</text>
+
+  <!-- Axes -->
+  <line x1="42" y1="130" x2="372" y2="130" stroke="#334155" stroke-width="1.8"/>
+  <polygon points="372,130 364,125 364,135" fill="#334155"/>
+  <text x="379" y="134" font-size="13" font-style="italic" font-weight="700" fill="#334155">x</text>
+
+  <line x1="160" y1="234" x2="160" y2="18" stroke="#334155" stroke-width="1.8"/>
+  <polygon points="160,18 155,26 165,26" fill="#334155"/>
+  <text x="147" y="25" font-size="13" font-style="italic" font-weight="700" fill="#334155">y</text>
+
+  <!-- Labels -->
+  <g font-size="11" fill="#475569" font-weight="600">
+    <text x="120" y="146" text-anchor="middle">−1</text>
+    <text x="152" y="145" text-anchor="end">O</text>
+    <text x="208" y="146" text-anchor="start">1</text>
+    <text x="240" y="146" text-anchor="middle">2</text>
+    <text x="280" y="146" text-anchor="middle">3</text>
+    <text x="152" y="194" text-anchor="end">−3</text>
+    <text x="152" y="214" text-anchor="end">−4</text>
+  </g>
+
+  <!-- Guide for vertex I(1,-4) -->
+  <line x1="160" y1="210" x2="200" y2="210" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="4 3"/>
+
+  <!-- Exact parabola y = x^2 - 2x - 3 on [-2, 4] -->
+  <path d="M 80 30 Q 200 390 320 30" fill="none" stroke="#1D4ED8" stroke-width="2.8" stroke-linecap="round"/>
+
+  <!-- Key points -->
+  <circle cx="120" cy="130" r="4.5" fill="#0F766E" stroke="#FFFFFF" stroke-width="1.4"/>
+  <circle cx="280" cy="130" r="4.5" fill="#0F766E" stroke="#FFFFFF" stroke-width="1.4"/>
+  <circle cx="160" cy="190" r="4.5" fill="#0F766E" stroke="#FFFFFF" stroke-width="1.4"/>
+  <circle cx="200" cy="210" r="5" fill="#DC2626" stroke="#FFFFFF" stroke-width="1.5"/>
+  <text x="210" y="220" font-size="11.5" font-weight="700" fill="#DC2626">I(1; −4)</text>
+
+  <text x="210" y="253" text-anchor="middle" font-size="11.8" font-weight="600" fill="#334155">Đồ thị (P): y = ax² + bx + c có đỉnh I(1; −4), qua (−1; 0), (3; 0), (0; −3)</text>
+</svg>

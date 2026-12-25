@@ -59,6 +59,23 @@ const TOPIC_CURVE_INDEX = {
   'g11-b26': 1,
   'g11-b27': 3,
   'g11-c7': 5,
+  'g10-b15': 3,
+  'g10-b16': 6,
+  'g10-b17': 2,
+  'g10-b18': 5,
+  'g10-c6': 7,
+  'g10-b19': 0,
+  'g10-b20': 4,
+  'g10-b21': 1,
+  'g10-b22': 5,
+  'g10-c7': 2,
+  'g10-b23': 6,
+  'g10-b24': 3,
+  'g10-b25': 7,
+  'g10-c8': 1,
+  'g10-b26': 4,
+  'g10-b27': 0,
+  'g10-c9': 6,
   'g11-b28': 1,
   'g11-b29': 4,
   'g11-b30': 2,
@@ -982,6 +999,468 @@ const EXTENDED_NODE_META_BY_TOPIC = {
     stage_4: {
       label: '6. Vận dụng cao, Tham số m & Về đích',
       subtitle: '2 bài tham số m, tìm n tối thiểu, mạch nối tiếp–song song, Vi-ét & 3 xạ thủ',
+    },
+  },
+  'g10-b15': {
+    stage_1: {
+      label: '1. Lý thuyết hàm số & tính đơn điệu',
+      subtitle: 'Định nghĩa duy nhất, đường thẳng đứng, ĐKXĐ, đồng biến/nghịch biến & bẫy ∪',
+    },
+    drill: {
+      label: '2. Phản xạ đọc đồ thị & bảng giá trị',
+      subtitle: 'Đọc f(x), tập giá trị, khoảng nghịch biến, tương giao y=1 & hàm tách nhánh',
+    },
+    practice_1: {
+      label: '3. Tìm tập xác định từng bước',
+      subtitle: '7 bài guided_proof: phân thức, 2 căn, căn tử/mẫu, 3 điều kiện & mẫu vô nghiệm',
+    },
+    stage_2: {
+      label: '4. Chứng minh đơn điệu & Tập giá trị',
+      subtitle: 'Chứng minh bằng định nghĩa, TGT, bài cước taxi, tham số & proof_gate đồ thị',
+    },
+    stage_3: {
+      label: '5. Bắt lỗi, Phản ví dụ & Lọc nhiễu',
+      subtitle: 'Soi lỗi căn dưới mẫu/ký hiệu ∪/sai nhánh, phản ví dụ, lọc nhiễu & xếp bước',
+    },
+    stage_4: {
+      label: '6. Vận dụng cao, Tham số m & Về đích',
+      subtitle: '3 bài tham số m, BĐT |A|+|B|, TXĐ hàm tách nhánh & proof_gate chốt bài',
+    },
+  },
+  'g10-b16': {
+    stage_1: {
+      label: '1. Lý thuyết hàm số bậc hai',
+      subtitle: 'Đỉnh, trục đối xứng, bề lõm, dạng đỉnh y=a(x−h)²+k & quy tắc dấu a, b',
+    },
+    drill: {
+      label: '2. Phản xạ đỉnh, trục & dấu a, b, c',
+      subtitle: 'Đọc dấu từ 2 đồ thị parabol, ghép trục, loại bẫy & điểm đối xứng',
+    },
+    practice_1: {
+      label: '3. Tìm đỉnh, BBT & Tập giá trị',
+      subtitle: '7 bài guided_proof: đỉnh, GTNN/GTLN trên đoạn (trong/ngoài đỉnh), giao trục & dạng đỉnh',
+    },
+    stage_2: {
+      label: '4. Xác định công thức parabol (P)',
+      subtitle: 'Từ đỉnh + 1 điểm, trục đối xứng, 2 giao điểm Ox, 3 điểm & proof_gate',
+    },
+    leapfrog: {
+      label: '5. Toán thực tế cổng, quỹ đạo & tối ưu',
+      subtitle: '7 bài guided_proof: rào 3 cạnh, ném bóng, cổng parabol, doanh thu, cầu treo & lợi nhuận',
+    },
+    stage_3: {
+      label: '6. Bắt lỗi, Phản ví dụ & Lọc nhiễu',
+      subtitle: 'Soi lỗi −x² vs (−x)²/đỉnh ngoài đoạn/−b/a, phản ví dụ, lọc nhiễu & xếp bước',
+    },
+    stage_4: {
+      label: '7. Vận dụng cao, Tham số m & Về đích',
+      subtitle: '3 bài tham số m, ẩn phụ t=x²−2x, đối xứng, GTLN theo c & proof_gate chốt bài',
+    },
+  },
+  'g10-b17': {
+    stage_1: {
+      label: '1. Định lí dấu tam thức bậc hai',
+      subtitle: '3 trường hợp Δ, điều kiện luôn đúng ∀x, trong trái ngoài cùng & bẫy −(x−3)²≥0',
+    },
+    drill: {
+      label: '2. Phản xạ giải nhanh BPT bậc hai',
+      subtitle: 'Giải nhanh, ghép cặp, đếm nghiệm nguyên, loại bẫy & TXĐ chứa căn',
+    },
+    practice_1: {
+      label: '3. Giải BPT bậc hai & tích–thương',
+      subtitle: '7 bài guided_proof: phân số, chia số âm, vô nghiệm, phân thức, ẩn phụ t=x² & ném bóng',
+    },
+    stage_2: {
+      label: '4. Thực tế, phân thức & hệ BPT',
+      subtitle: 'Lợi nhuận, mẫu luôn dương, chuyển vế quy đồng, hệ BPT, căn mẫu & proof_gate',
+    },
+    stage_3: {
+      label: '5. Bắt lỗi, Phản ví dụ & Lọc nhiễu',
+      subtitle: 'Soi lỗi ngược Δ/nhân chéo/quên a=0, phản ví dụ, lọc nhiễu & xếp bước',
+    },
+    stage_4: {
+      label: '6. Vận dụng cao, Tham số m & Về đích',
+      subtitle: '4 bài tham số m (có TH a=0), khử mẫu, |x²−2x|<3 & proof_gate chốt bài',
+    },
+  },
+  'g10-b18': {
+    stage_1: {
+      label: '1. Lý thuyết 2 dạng phương trình căn',
+      subtitle: '√f=√g, √f=g (g≥0), căn bằng số âm, nghiệm ngoại lai & bẫy √(a²)=|a|',
+    },
+    drill: {
+      label: '2. Phản xạ giải nhanh & thử nghiệm',
+      subtitle: 'Nhẩm nhanh, loại nghiệm âm theo VP, ghép cặp & √(x−1)=1−x',
+    },
+    practice_1: {
+      label: '3. Giải từng bước 2 dạng phương trình',
+      subtitle: '7 bài guided_proof: √f=√g có/không ngoại lai, √f=g & đối chiếu ĐK vế phải',
+    },
+    stage_2: {
+      label: '4. Luyện sâu & Toán thực tế',
+      subtitle: 'A=2A, bộ 3−4−5 Pythagoras, bài đi bộ bờ sông, x=3 & proof_gate',
+    },
+    stage_3: {
+      label: '5. Bắt lỗi, Phản ví dụ & Lọc nhiễu',
+      subtitle: 'Soi lỗi quên thử lại/căn âm/sai (x+1)², phản ví dụ, lọc nhiễu & xếp bước',
+    },
+    stage_4: {
+      label: '6. Vận dụng cao, Tham số m & Về đích',
+      subtitle: '2 bài tham số m, đặt ẩn phụ t=√(...), tổng 2 căn, √(x−2)² & proof_gate chốt bài',
+    },
+  },
+  'g10-c6': {
+    stage_1: {
+      label: '1. Lý thuyết tổng hợp Chương VI',
+      subtitle: 'TXĐ, parabol, định lí dấu tam thức, điều kiện PT căn & phép thử đường thẳng đứng',
+    },
+    drill: {
+      label: '2. Phản xạ đọc đồ thị & tính nhanh',
+      subtitle: 'Đọc GTLN, dấu a,b,c, BPT từ đồ thị, loại nghiệm âm, đỉnh & đếm nghiệm nguyên',
+    },
+    practice_1: {
+      label: '3. Ôn tập Hàm số, Parabol & Xét dấu',
+      subtitle: '7 bài guided_proof: TXĐ căn tử/mẫu, đơn điệu, GTNN/GTLN, tìm (P) & BPT phân thức',
+    },
+    stage_2: {
+      label: '4. Phương trình căn & Toán thực tế',
+      subtitle: '2 dạng PT căn (có ngoại lai), cổng parabol, hàng rào tối ưu & ném bóng proof_gate',
+    },
+    leapfrog: {
+      label: '5. Luyện tập phối hợp tổng hợp',
+      subtitle: '7 bài guided_proof: TXĐ kết hợp BPT, PT căn, trục đối xứng, tương giao & hệ BPT',
+    },
+    stage_3: {
+      label: '6. Bắt lỗi, Phản ví dụ & Lọc nhiễu',
+      subtitle: 'Soi lỗi thiếu x≠−2/quên a=0/ngoại lai, phản ví dụ, lọc nhiễu & xếp bước',
+    },
+    stage_4: {
+      label: '7. Vận dụng cao, Tham số m & Về đích C6',
+      subtitle: '3 bài tham số m, ẩn phụ căn, Vi-ét tương giao, |x²−4x+3|<3 & chốt Chương VI',
+    },
+  },
+  'g10-b19': {
+    stage_1: {
+      label: '1. VTPT, VTCP & các dạng phương trình',
+      subtitle: 'PTTQ, PTTS, PT đoạn chắn, đổi n↔u & đọc vectơ từ hình vẽ',
+    },
+    drill: {
+      label: '2. Phản xạ đọc nhanh & chuyển đổi',
+      subtitle: 'Điểm thuộc Δ, hệ số góc, loại điểm sai, ghép đặc trưng & PTTS tại t=2',
+    },
+    practice_1: {
+      label: '3. Lập PTTQ & PTTS từng bước',
+      subtitle: '7 bài guided_proof: qua điểm+n/u, qua 2 điểm, chuyển đổi PTTQ↔PTTS & vuông góc',
+    },
+    stage_2: {
+      label: '4. Song song, Trung trực, Đường cao & Thực tế',
+      subtitle: 'Đường song song, trung trực, đường cao AH, trung tuyến x=2, tàu thuỷ & proof_gate',
+    },
+    stage_3: {
+      label: '5. Bắt lỗi, Phản ví dụ & Lọc nhiễu',
+      subtitle: 'Soi lỗi nhầm VTPT/dấu/đoạn chắn, phản ví dụ x−3=0, lọc nhiễu & xếp bước',
+    },
+    stage_4: {
+      label: '6. Vận dụng cao, Tham số m & Về đích',
+      subtitle: 'Điểm cố định, tham số m, Cauchy S_OAB min, cách đều, hình chiếu & đối xứng',
+    },
+  },
+  'g10-b20': {
+    stage_1: {
+      label: '1. Vị trí tương đối, Góc & Khoảng cách',
+      subtitle: 'Điều kiện cắt/song song/vuông góc, công thức cos(d₁,d₂) & d(M,Δ) kèm hình minh họa',
+    },
+    drill: {
+      label: '2. Phản xạ vị trí, góc & khoảng cách',
+      subtitle: 'Giao trục, d(O,d), phân biệt trùng/song song, loại góc sai & d(d₁,d₂)',
+    },
+    practice_1: {
+      label: '3. Giải từng bước Vị trí, Góc & Khoảng cách',
+      subtitle: '7 bài guided_proof: giao điểm, song song, PTTS, đồng nhất hệ số & diện tích ΔABC',
+    },
+    stage_2: {
+      label: '4. Góc chứa căn & Toán thực tế',
+      subtitle: 'Góc PTTQ–PTTS, trục căn, đường ống ngắn nhất, 2 tuyến đường & tiếp xúc proof_gate',
+    },
+    stage_3: {
+      label: '5. Bắt lỗi, Phản ví dụ & Lọc nhiễu',
+      subtitle: 'Soi lỗi quên |·|/đồng nhất hệ số, phản ví dụ trùng, lọc nhiễu & xếp bước',
+    },
+    stage_4: {
+      label: '6. Vận dụng cao, Tham số m & Về đích',
+      subtitle: '3 bài tham số m (bẫy trùng m=−1), 2 phân giác, cách đều & bẫy đường đứng x=2',
+    },
+  },
+  'g10-b21': {
+    stage_1: {
+      label: '1. Phương trình đường tròn & Tiếp tuyến',
+      subtitle: 'Chính tắc, khai triển, điều kiện a²+b²−c>0, tiếp tuyến & hình vẽ minh họa',
+    },
+    drill: {
+      label: '2. Phản xạ tâm, bán kính & nhận diện',
+      subtitle: 'VTPT tiếp tuyến, R từ khai triển, tâm trên Ox, loại elip/xy & vị trí điểm',
+    },
+    practice_1: {
+      label: '3. Lập PT đường tròn & tiếp tuyến',
+      subtitle: '7 bài guided_proof: qua điểm, đường kính, tiếp xúc Δ, Δ vuông & tiếp tuyến tại M',
+    },
+    stage_2: {
+      label: '4. Qua 3 điểm, Dây cung & Thực tế',
+      subtitle: 'Qua O,A,B, vị trí Δ–(C), dây cung, Wi-Fi, tiếp tuyến // & đoạn MA proof_gate',
+    },
+    stage_3: {
+      label: '5. Bắt lỗi, Phản ví dụ & Lọc nhiễu',
+      subtitle: 'Soi lỗi dấu tâm/dấu −c/quên a²+b²−c>0, phản ví dụ, lọc nhiễu & xếp bước',
+    },
+    stage_4: {
+      label: '6. Vận dụng cao, Tham số m & Về đích',
+      subtitle: '2 bài tham số m, R_max, tiếp tuyến ngoài (x=3), tiếp xúc ngoài & AM min/max',
+    },
+  },
+  'g10-b22': {
+    stage_1: {
+      label: '1. Phương trình chính tắc 3 đường conic',
+      subtitle: 'Elip, Hypebol, Parabol, hệ thức a,b,c & hình minh họa 3 đường conic',
+    },
+    drill: {
+      label: '2. Phản xạ tiêu điểm, tiêu cự & tiệm cận',
+      subtitle: 'Đọc F₁,F₂, trục thực 2a, tiêu cự 2c, tiệm cận y=±(b/a)x & tâm sai e=c/a',
+    },
+    practice_1: {
+      label: '3. Lập phương trình chính tắc từng bước',
+      subtitle: '7 bài guided_proof: xác định thông số & lập PT elip, hypebol, parabol',
+    },
+    stage_2: {
+      label: '4. Bán kính qua tiêu & Toán thực tế',
+      subtitle: 'MF₁±MF₂=2a, MF=x+p/2, vòm hầm elip, chảo parabol, tâm sai & proof_gate',
+    },
+    stage_3: {
+      label: '5. Bắt lỗi, Phản ví dụ & Lọc nhiễu',
+      subtitle: 'Soi lỗi c²=a²+b²/nhầm 2p/nhầm 2c, phản ví dụ a<b, lọc nhiễu & xếp bước',
+    },
+    stage_4: {
+      label: '6. Vận dụng cao, Tham số m & Về đích',
+      subtitle: '2 bài tham số m, S_ΔMF₁F₂=b² (elip & hypebol), tiếp xúc parabol & qua 2 điểm',
+    },
+  },
+  'g10-c7': {
+    stage_1: {
+      label: '1. Lý thuyết tổng hợp Chương VII',
+      subtitle: 'Đường thẳng, góc & khoảng cách, đường tròn & 3 đường conic kèm hình minh họa',
+    },
+    drill: {
+      label: '2. Phản xạ đọc hình & tính nhanh C7',
+      subtitle: 'S_ΔOAB, IM, d(d₁,d₂), loại góc sai, tiêu điểm hypebol & nhận diện vuông góc',
+    },
+    practice_1: {
+      label: '3. Ôn tập Đường thẳng, Góc & Khoảng cách',
+      subtitle: '7 bài guided_proof: PTTQ, trung trực, vuông góc, PTTS, song song & S_ΔABC',
+    },
+    stage_2: {
+      label: '4. Ôn tập Đường tròn & Ba đường conic',
+      subtitle: 'Tâm/R, tiếp xúc Ox, tiếp tuyến, dây cung, elip, hypebol & cầu vòm proof_gate',
+    },
+    leapfrog: {
+      label: '5. Phối hợp Đường thẳng – Đường tròn – Conic',
+      subtitle: '7 bài guided_proof: giao d–(C), qua F₂, tâm A₂, Δ qua F, d(F₂, tiệm cận)=b',
+    },
+    stage_3: {
+      label: '6. Bắt lỗi, Phản ví dụ & Lọc nhiễu C7',
+      subtitle: 'Soi lỗi quên chia −2/chuyển vế/c² hypebol, phản ví dụ b<c, lọc nhiễu & xếp bước',
+    },
+    stage_4: {
+      label: '7. Vận dụng cao, Tham số m & Về đích C7',
+      subtitle: 'Điểm cố định, tiếp xúc m, elip m, dây qua tâm, cực trị d_min/d_max & chốt C7',
+    },
+  },
+  'g10-b23': {
+    stage_1: {
+      label: '1. Quy tắc cộng, Nhân & Sơ đồ cây',
+      subtitle: 'Phân biệt Hoặc/Và, sơ đồ hình cây bữa sáng, đếm bù & chọn đường đi',
+    },
+    drill: {
+      label: '2. Phản xạ cộng – nhân siêu nhanh',
+      subtitle: 'Mở rộng sơ đồ cây, xúc xắc, lập số có/không lặp, ghép nhanh & loại bẫy',
+    },
+    practice_1: {
+      label: '3. Lập số tự nhiên từng bước',
+      subtitle: '7 bài guided_proof: số có/không lặp, lẻ, chẵn có 0, <400, chia hết 5 & mã thẻ',
+    },
+    stage_2: {
+      label: '4. Mật khẩu, Khứ hồi & Đếm bù',
+      subtitle: 'Mã PIN kề khác, khứ hồi, ít nhất 1 số 5, phân vai, ước của 72 & proof_gate',
+    },
+    stage_3: {
+      label: '5. Bắt lỗi, Phản ví dụ & Lọc nhiễu',
+      subtitle: 'Soi lỗi quên a≠0/gộp c=0/nhầm nhân, phản ví dụ {0;1;2}, lọc nhiễu & xếp bước',
+    },
+    stage_4: {
+      label: '6. Vận dụng cao & Đếm nâng cao',
+      subtitle: 'Luôn có 0, >230, ước chẵn của 360, tô màu kề khác, chia hết 3 & mã bảo mật',
+    },
+  },
+  'g10-b24': {
+    stage_1: {
+      label: '1. Phân biệt Pₙ, Aₙᵏ, Cₙᵏ & Công thức',
+      subtitle: 'Công thức, bảng so sánh P₃–A₃²–C₃², A=k!·C & phân loại có/không thứ tự',
+    },
+    drill: {
+      label: '2. Phản xạ tính nhanh Pₙ, Aₙᵏ, Cₙᵏ',
+      subtitle: 'Tính 4!, A₅², C₅², đoạn thẳng C₆², vectơ A₅² & loại bẫy phân vai',
+    },
+    practice_1: {
+      label: '3. Xếp chỗ, Chọn nhóm & Hình học',
+      subtitle: '7 bài guided_proof: buộc khối, xen kẽ, ít nhất 1 nữ, tam giác, đường chéo & bắt tay',
+    },
+    stage_2: {
+      label: '4. Bàn tròn, Hình học & Phương trình',
+      subtitle: 'Bàn tròn 4!, Δ trên d₁//d₂, PT Aₙ²/Cₙ², 2 bạn không kề & đếm HCN proof_gate',
+    },
+    stage_3: {
+      label: '5. Bắt lỗi, Phản ví dụ & Lọc nhiễu',
+      subtitle: 'Soi lỗi nhầm A/C, quên trừ thẳng hàng/hoán vị nội bộ, phản ví dụ k=1 & xếp bước',
+    },
+    stage_4: {
+      label: '6. Vận dụng cao, Phương trình & Khe hở',
+      subtitle: 'PT Cₙ¹+Cₙ²=55, 35 đường chéo, khe hở 5!·A₆³, chia sách & chọn 4 bi đủ 3 màu',
+    },
+  },
+  'g10-b25': {
+    stage_1: {
+      label: '1. Công thức khai triển & Tam giác Pascal',
+      subtitle: 'Số số hạng n+1, tổng 2ⁿ, tam giác Pascal n=0→5 & đan dấu',
+    },
+    drill: {
+      label: '2. Phản xạ hệ số, dấu & tổng hệ số',
+      subtitle: 'Mở rộng hàng n=6, dấu mũ lẻ, P(1) & ghép nhanh hệ số',
+    },
+    practice_1: {
+      label: '3. Khai triển & Tìm hệ số từng bước',
+      subtitle: '7 bài guided_proof: (x+2)⁴, (2x−1)⁵, (3x−2)⁴, x³y², số hạng không chứa x & P(0)',
+    },
+    stage_2: {
+      label: '4. Ứng dụng căn, gần đúng & S_chẵn',
+      subtitle: '(1+√2)⁴, (2−√3)⁴, 1,01⁴, số hạng giữa, thu gọn 3⁵ & S_chẵn proof_gate',
+    },
+    stage_3: {
+      label: '5. Bắt lỗi, Phản ví dụ & Lọc nhiễu',
+      subtitle: 'Soi lỗi quên luỹ thừa hệ số/dấu/nhầm số hạng, phản ví dụ & xếp bước',
+    },
+    stage_4: {
+      label: '6. Vận dụng cao & Tổng hợp tổ hợp',
+      subtitle: 'Tổng/tích đa thức, hệ số max (1+2x)⁵, đếm tập con 2⁵, không chứa x & S_lẻ',
+    },
+  },
+  'g10-c8': {
+    stage_1: {
+      label: '1. Lý thuyết tổng hợp Chương VIII',
+      subtitle: 'Quy tắc đếm, Pₙ–Aₙᵏ–Cₙᵏ, bàn tròn, đường chéo & tam giác Pascal',
+    },
+    drill: {
+      label: '2. Phản xạ đếm & tính nhanh C8',
+      subtitle: 'C₆², A₆², P(1), tập con 2⁴, hệ số (x+1)⁴ & đường chéo lục giác',
+    },
+    practice_1: {
+      label: '3. Ôn tập Lập số & Chọn nhóm',
+      subtitle: '7 bài guided_proof: số lẻ/chẵn có 0, chọn 2 nam 2 nữ, ít nhất 1 nam & xếp sách',
+    },
+    stage_2: {
+      label: '4. Ôn tập Nhị thức Newton & Ứng dụng',
+      subtitle: '(x−2)⁵, (2x+3)⁴, không chứa x, (1+√3)⁴, 4⁴, 0,99⁴ & S_chẵn proof_gate',
+    },
+    leapfrog: {
+      label: '5. Phối hợp Đếm – Tổ hợp – Newton',
+      subtitle: '7 bài guided_proof: chọn rồi xếp, hình bình hành, PT n, tổng 2 nhị thức & ước lẻ',
+    },
+    stage_3: {
+      label: '6. Bắt lỗi, Phản ví dụ & Lọc nhiễu C8',
+      subtitle: 'Soi lỗi b≠0/cộng thay nhân/quên 2², phản ví dụ (2x+1)⁴, lọc nhiễu & xếp bước',
+    },
+    stage_4: {
+      label: '7. Vận dụng cao & Về đích C8',
+      subtitle: 'Chọn đề đủ 3 mức, khe hở 4!·A₅³, Δ không chung cạnh, tích (x+2)(1−2x)⁴ & chốt C8',
+    },
+  },
+  'g10-b26': {
+    stage_1: {
+      label: '1. Không gian mẫu, Biến cố & Công thức',
+      subtitle: 'Ω, biến cố đối Ā, P(A)=n(A)/n(Ω), 0≤P(A)≤1 & sơ đồ Ven xúc xắc',
+    },
+    drill: {
+      label: '2. Phản xạ n(Ω), biến cố đối & P(A)',
+      subtitle: 'P(Ā)=1−P(A), 2 xúc xắc n(Ω)=36, loại xác suất sai & số nguyên tố',
+    },
+    practice_1: {
+      label: '3. Mô tả biến cố & Tính P(A) từng bước',
+      subtitle: '7 bài guided_proof: 3 đồng xu, tổng 7, mặt kép, 2 bi đỏ, chia hết 5 & Át hoặc Bích',
+    },
+    stage_2: {
+      label: '4. Biến cố đối & Bài toán đếm cổ điển',
+      subtitle: 'Ít nhất 1 sấp/mặt 6/SP tốt, chia hết 2 hoặc 5, tích chẵn & tổng ≥10 proof_gate',
+    },
+    stage_3: {
+      label: '5. Bắt lỗi, Phản ví dụ & Lọc nhiễu',
+      subtitle: 'Soi lỗi không đồng khả năng/trùng Át Bích/ngược tử mẫu, phản ví dụ & xếp bước',
+    },
+    stage_4: {
+      label: '6. Vận dụng cao & Đồng khả năng',
+      subtitle: 'Tổng⋮3, |a−b|=2, tổng chữ số 8, buộc khối, PT nghiệm kép Δ=0 & De Morgan',
+    },
+  },
+  'g10-b27': {
+    stage_1: {
+      label: '1. Chọn công cụ đếm & Sơ đồ thực hành',
+      subtitle: 'Phân biệt C, A, P, QT nhân, quy trình 4 bước, lục giác đều & lập số',
+    },
+    drill: {
+      label: '2. Phản xạ đếm n(Ω) & n(A) nhanh',
+      subtitle: 'Rút thẻ, chọn đại biểu, ghế giữa, loại xác suất >1, bàn tròn & nhẩm tổ hợp',
+    },
+    practice_1: {
+      label: '3. Chọn bi, thẻ, sản phẩm & học sinh',
+      subtitle: '7 bài guided_proof: cùng/khác màu, tổng/tích chẵn, đúng 1 lỗi & đủ nam nữ',
+    },
+    stage_2: {
+      label: '4. Xếp người, Lập số & Hình học',
+      subtitle: 'Buộc khối, khe hở, bàn tròn, lập số chẵn có 0, đa giác đều & tổng⋮3 proof_gate',
+    },
+    stage_3: {
+      label: '5. Bắt lỗi tổ hợp, Phản ví dụ & Lọc nhiễu',
+      subtitle: 'Nhầm A/C, quên a≠0, thiếu k!, phản ví dụ cùng màu, lọc nhiễu & xếp bước',
+    },
+    stage_4: {
+      label: '6. Vận dụng cao thực tế & Về đích',
+      subtitle: '4 bi đủ 3 màu, bài Tây cùng chất, tổng 3 số chẵn, xen kẽ & chia bảng đấu',
+    },
+  },
+  'g10-c9': {
+    stage_1: {
+      label: '1. Lý thuyết tổng hợp Chương IX',
+      subtitle: 'P(A)=n(A)/n(Ω), biến cố đối, bao hàm – loại trừ, sơ đồ Ven & quy trình 4 bước',
+    },
+    drill: {
+      label: '2. Phản xạ xác suất nhanh C9',
+      subtitle: 'P(A) từ P(Ā), đồng xu 4 lần, tổng 2/12, loại >1, ghép n(Ω) & ngũ giác đều',
+    },
+    practice_1: {
+      label: '3. Ôn tập Không gian mẫu & Biến cố đối',
+      subtitle: '7 bài guided_proof: đồng xu 4 lần, tổng 8/<5, chia hết 3 hoặc 5 & ít nhất 1 chẵn',
+    },
+    stage_2: {
+      label: '4. Ôn tập Chọn bi, Thẻ, Học sinh & Bài Tây',
+      subtitle: 'Đúng 1 đỏ, ít nhất 1 trắng, 2 nam 1 nữ, số nguyên tố, lá hình/đỏ & 3 bi khác màu',
+    },
+    leapfrog: {
+      label: '5. Xếp người, Lập số & Hình học C9',
+      subtitle: '7 bài guided_proof: kề/không kề, bàn tròn, chia hết 5, số lẻ có 0 & lục/ngũ giác',
+    },
+    stage_3: {
+      label: '6. Bắt lỗi, Phản ví dụ & Lọc nhiễu C9',
+      subtitle: 'Soi lỗi cộng trùng/bàn tròn 4!/số 1 nguyên tố, phản ví dụ, lọc nhiễu & xếp bước',
+    },
+    stage_4: {
+      label: '7. Vận dụng cao & Về đích C9',
+      subtitle: '3 xúc xắc khác nhau, xếp sách, tích 3 số chẵn, ≥2 nữ, đường chéo qua tâm & Δ>0',
     },
   },
   'g11-c8': {

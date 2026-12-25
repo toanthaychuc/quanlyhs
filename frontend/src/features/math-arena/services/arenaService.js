@@ -15,7 +15,7 @@ const EXAM_DATE_KEY = 'edumanager_arena_target_exam_date_v1';
 
 const DEFAULT_TARGET_EXAM_DATE = '2027-06-26';
 const ENABLE_LEGACY_ARENA_BANK = false;
-const FALLBACK_V2_TOPICS = ['g11-b18', 'g11-b19', 'g11-b20', 'g11-b21', 'g11-c6', 'g11-b22', 'g11-b23', 'g11-b24', 'g11-b25', 'g11-b26', 'g11-b27', 'g11-c7', 'g11-b28', 'g11-b29', 'g11-b30', 'g11-c8', 'g11-b31', 'g11-b32', 'g11-b33', 'g11-c9', 'g12-b1', 'g12-b11', 'g12-b12', 'g12-b13', 'g12-c4', 'g12-b14', 'g12-b15', 'g12-b16', 'g12-b17', 'g12-c5', 'g12-b18', 'g12-b19', 'g12-c6'];
+const FALLBACK_V2_TOPICS = ['g10-b15', 'g10-b16', 'g10-b17', 'g10-b18', 'g10-c6', 'g10-b19', 'g10-b20', 'g10-b21', 'g10-b22', 'g10-c7', 'g10-b23', 'g10-b24', 'g10-b25', 'g10-c8', 'g10-b26', 'g10-b27', 'g10-c9', 'g11-b18', 'g11-b19', 'g11-b20', 'g11-b21', 'g11-c6', 'g11-b22', 'g11-b23', 'g11-b24', 'g11-b25', 'g11-b26', 'g11-b27', 'g11-c7', 'g11-b28', 'g11-b29', 'g11-b30', 'g11-c8', 'g11-b31', 'g11-b32', 'g11-b33', 'g11-c9', 'g12-b1', 'g12-b11', 'g12-b12', 'g12-b13', 'g12-c4', 'g12-b14', 'g12-b15', 'g12-b16', 'g12-b17', 'g12-c5', 'g12-b18', 'g12-b19', 'g12-c6'];
 const staticBankCache = new Map();
 const v2TopicBankCache = new Map();
 let v2ManifestCache = null;
